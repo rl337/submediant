@@ -56,3 +56,6 @@ Before calling a single finished, render its exact sequence, check its credits
 and artwork inputs, inspect every booklet page at actual size, and open the
 published asset paths. Imported arrangements without cover art or booklets stay
 marked **packaging pending**; that does not mean playback is unverified.
+
+Agents carrying out this workflow should use the
+[`submediant-single-packaging` skill](../../.agents/skills/submediant-single-packaging/SKILL.md).

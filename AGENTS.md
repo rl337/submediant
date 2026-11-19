@@ -37,6 +37,7 @@ This repository is **Submediant**, a Python composition and rendering project de
 | `skill-eval-gate` | Before/after/no-skill evals before promoting a skill revision |
 | `fresh-context-review` | Independent spec review with no author-context leakage |
 | `wiggle-conformance` | Importing, rendering, or verifying Wiggle assets and sequences |
+| `submediant-single-packaging` | Finishing a serialized single: cover art, sourced liner notes, and a square PDF booklet |
 
 ## Writing new meta
 
