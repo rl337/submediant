@@ -297,7 +297,7 @@ def draw_instrument_rig(board,start,stop,helpers):
         (painter_tape_label if tube else tape_label)(d,xy,label[:98],size=12)
 
     header(m,(50,24) if tube else (42,26))
-    header(kit,(66,284) if tube else (69,304))
+    header(kit,(66,269) if tube else (69,304))
 
     def face(group,box,tone,rows):
         # One enclosing device face, not a cable-level decomposition. Draw
