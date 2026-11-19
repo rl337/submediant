@@ -56,13 +56,35 @@ class CoverVideoTests(unittest.TestCase):
         before = Image.new("RGB", COVER_STAGE_SIZE, "#252525")
         art = Image.new("RGB", (w,h), "#2188ae")
         photographed = before.copy()
-        paint_jewel_case(photographed, art, title="A different title")
+        paint_jewel_case(photographed, art, title="A different title", angle=0)
         self.assertEqual(photographed.crop((x,y,x+w,y+h)).tobytes(), art.tobytes())
         labelled = before.copy()
-        paint_jewel_case(labelled, None, title="Long title for the currently playing sequence")
+        paint_jewel_case(labelled, None, title="Long title for the currently playing sequence", angle=0)
         other = before.copy()
-        paint_jewel_case(other, None, title="Another sequence")
+        paint_jewel_case(other, None, title="Another sequence", angle=0)
         self.assertNotEqual(labelled.tobytes(), other.tobytes())
         self.assertIn((221,204,160), [c for _,c in labelled.getcolors(4096)])
         self.assertEqual(labelled.crop((0,0,1280,720)).tobytes(),
                          before.crop((0,0,1280,720)).tobytes())
+
+
+    def test_empty_well_and_tilt(self):
+        try:
+            from PIL import Image
+        except ImportError:
+            self.skipTest("Pillow is optional")
+        from submediant.jewel_case import ART_BOX, COVER_STAGE_SIZE, jewel_case_angle, paint_jewel_case
+
+        x, y, w, h = ART_BOX
+        cx, cy = x + w//2, y + h//2
+        flat = Image.new("RGB", COVER_STAGE_SIZE, "#252525")
+        paint_jewel_case(flat, title="Black Canal", angle=0)
+        self.assertEqual(flat.getpixel((cx,cy)), (23,30,30))  # Center spindle recess.
+        self.assertNotEqual(flat.getpixel((cx,cy+115)), flat.getpixel((cx,cy+119)))
+        posed = Image.new("RGB", COVER_STAGE_SIZE, "#252525")
+        paint_jewel_case(posed, title="Black Canal")
+        self.assertNotEqual(posed.tobytes(), flat.tobytes())
+        self.assertEqual(posed.crop((0,0,1280,720)).tobytes(),
+                         flat.crop((0,0,1280,720)).tobytes())
+        angles = [jewel_case_angle(str(i)) for i in range(20)]
+        self.assertTrue(min(angles) < 0 < max(angles))

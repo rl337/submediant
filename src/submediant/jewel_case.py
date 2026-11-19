@@ -1,4 +1,6 @@
 """Physical CD jewel-case insert for an optional song cover."""
+from hashlib import blake2s
+
 COVER_STAGE_SIZE=(1680,720)
 
 # No cable route or instrument occupies this dedicated part of the tabletop.
@@ -30,8 +32,55 @@ def _tape_lines(title, width):
     return 8,lines
 
 
-def paint_jewel_case(image, cover=None, *, title=""):
-    """Place the supplied cover in clear plastic without retouching the artwork."""
+def jewel_case_angle(title):
+    """Give a title a stable off-square angle that never changes mid-shot."""
+    key=blake2s(title.encode('utf-8'),digest_size=2).digest()
+    return (1 if key[0]&1 else -1)*(3+key[1]%3)
+
+
+def paint_jewel_case(image, cover=None, *, title="", angle=None):
+    """Composite case, insert or tape, and shadow as one angled object."""
+    from PIL import Image
+
+    if angle is None:
+        angle=jewel_case_angle(title)
+    if angle==0:
+        _paint_case(image,cover,title)
+        return
+    layer=Image.new('RGBA',image.size)
+    _paint_case(layer,cover,title)
+    # This exclusive region has room for both the rotated case and its shadow.
+    bounds=(1280,145,1680,552)
+    cut=layer.crop(bounds).rotate(angle,resample=Image.Resampling.BICUBIC)
+    image.paste(cut,bounds[:2],cut)
+
+
+def _paint_disc_well(draw, box):
+    """Recess in the empty molded tray, with a ridged snap-fit spindle."""
+    from math import cos, radians, sin
+
+    ax,ay,aw,ah=box
+    cx,cy=ax+aw//2,ay+ah//2
+    def ring(radius):
+        return cx-radius,cy-radius,cx+radius,cy+radius
+    r=min(aw,ah)//2-15
+    draw.ellipse(ring(r),fill='#171d1e',outline='#5a6564',width=2)
+    draw.arc(ring(r-3),27,199,fill='#687372',width=2)
+    draw.arc(ring(r-3),207,384,fill='#101414',width=2)
+    draw.ellipse(ring(r-7),fill='#252c2c',outline='#373f3e',width=1)
+    draw.arc(ring(r-10),198,312,fill='#485151',width=1)
+    draw.ellipse(ring(25),fill='#202626',outline='#394343',width=2)
+    draw.ellipse(ring(18),fill='#424b4b',outline='#788080',width=1)
+    for i in range(10):
+        t=i*36
+        points=[(cx+radius*cos(radians(t+offset)),cy+radius*sin(radians(t+offset)))
+                for radius,offset in ((8,-11),(17,-10),(17,10),(8,11))]
+        draw.polygon(points,fill='#596464',outline='#232b2b')
+    draw.ellipse(ring(7),fill='#171e1e',outline='#748081',width=1)
+
+
+def _paint_case(image, cover, title):
+    """Paint horizontal case artwork before the whole object is posed."""
     from PIL import Image, ImageDraw, ImageFilter
 
     x,y,w,h=CASE_BOX
@@ -61,15 +110,18 @@ def paint_jewel_case(image, cover=None, *, title=""):
     if cover is not None:
         _paint_cover(image,cover)
     else:
-        # No paper insert, just a blank molded tray and a handwritten tape title.
+        # No paper insert: the molded disc recess and spindle show through.
         from .chalk import tape_label
         d.rounded_rectangle((ax+2,ay+2,ax+aw-3,ay+ah-3),radius=4,
                             fill='#2d3232',outline='#454e4d')
         d.rectangle((ax+8,ay+8,ax+aw-9,ay+ah-9),outline='#262b2b')
+        _paint_disc_well(d,ART_BOX)
         size,lines=_tape_lines(title,aw-40)
         step=size+17
         for i,line in enumerate(lines):
-            yy=ay+(ah-(len(lines)-1)*step-size)//2+i*step
+            # Normal titles sit above the pin so the snap hub remains visible.
+            center=ay+ah//2-(47 if len(lines)==1 else 0)
+            yy=center-((len(lines)-1)*step+size)//2+i*step
             tape_label(d,(ax+aw//2+(2 if i%2 else -2),yy),line,size=size,anchor='mt')
 
     # Clear retaining tabs and small, white highlights stay outside the art.

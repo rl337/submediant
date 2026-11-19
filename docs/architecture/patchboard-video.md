@@ -28,7 +28,9 @@ floor for a CD jewel case. It uses a square `cover.png` beside the sequence
 when present. Use `--cover path/to/cover.png` to choose explicit single or album
 art. Artwork is a local image, not in the sequence or its audio hash. In the
 absence of cover art, the case uses tan masking tape and the track name in
-black handwritten lettering; it never invents a cover. Set `--title` to the
+black handwritten lettering above the visible disc recess and snap hub; it
+never invents a cover. The whole case gets a stable, slight tilt so it sits
+naturally alongside the gear. Set `--title` to the
 actual track title for opaque filenames or when film credits need exact casing.
 
 The instrument video is 1680 × 720 to fit the case without covering cables or
