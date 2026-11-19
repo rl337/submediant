@@ -101,6 +101,26 @@ def component_section_pages(component, rows):
     return tuple(all_sections[i:i+rows] for i in range(0,len(all_sections),rows))
 
 
+def atomcore_section_grid(sections, box):
+    """Assign every section a permanent rectangle; never advance with transport."""
+    if not sections:
+        return ()
+    x,y,w,h=box
+    rows=max(1,h//25)
+    cols=min(max(1,w//75),max(1,(len(sections)+rows-1)//rows))
+    rows=(len(sections)+cols-1)//cols
+    return tuple((stage,(x+(i//rows)*w//cols,y+(i%rows)*h//rows,
+                         ((i//rows+1)*w//cols)-(i//rows)*w//cols-2,
+                         ((i%rows+1)*h//rows)-(i%rows)*h//rows-1))
+                 for i,stage in enumerate(sections))
+
+
+def atomcore_stage_setting(stage):
+    """A panel's control identity comes from the declared graph, not its RMS."""
+    from .rig_controls import controls_for
+    return next((node for node in stage.settings if controls_for(node)),None)
+
+
 def _port_labels(component,direction):
     if component is None:
         return ()
@@ -308,7 +328,9 @@ def draw_instrument_rig(board,start,stop,helpers):
         # authored stage labels and their actual controls/statistics.
         from .rig_controls import controls_for
         comp=getattr(group,"component",None)
-        pages=component_section_pages(comp,rows)
+        if comp is None or not comp.sections:
+            return False
+        pages=(tuple(comp.sections),) if tube else component_section_pages(comp,rows)
         if not pages:
             return False
         x,y,w,h=box
@@ -316,22 +338,26 @@ def draw_instrument_rig(board,start,stop,helpers):
         f=font(8,True)
         d.text((x,y),_textfit(d,comp.label.upper(),w-29 if len(pages)>1 else w,f),font=f,fill=board.faint)
         if len(pages)>1:
-            if tube:
-                for i in range(len(pages)):
-                    px=x+w-2-4*(len(pages)-1-i)
-                    d.ellipse((px-1,y+3,px+1,y+5),fill=board.ink if i==idx else board.edge)
-            else:
-                d.text((x+w,y),f"{idx+1}/{len(pages)}",anchor="ra",font=f,fill=board.faint)
+            d.text((x+w,y),f"{idx+1}/{len(pages)}",anchor="ra",font=f,fill=board.faint)
         has_ports=bool(comp.ports)
         card_y=y+13
         ih=(h-13-(12 if has_ports else 0))//rows
-        for i,stage in enumerate(pages[idx]):
+        if tube:
+            available=h-13-(12 if has_ports else 0)
+            for stage,(sx,sy,sw,sh) in atomcore_section_grid(comp.sections,(x,card_y,w,available)):
+                if sh < 5:
+                    continue
+                d.rounded_rectangle((sx,sy,sx+sw-1,sy+sh-1),radius=3,fill=(49,34,24),outline=(116,86,62))
+                if sh>=21:
+                    paint_face_analog(d,(sx,sy,sw,sh),atomcore_stage_setting(stage),0.,label=stage.label)
+                else:
+                    tiny=font(min(8,max(5,sh-2)),True)
+                    d.text((sx+3,sy+1),_textfit(d,stage.label.upper(),sw-7,tiny),font=tiny,fill=board.ink)
+        for i,stage in enumerate(pages[idx] if not tube else ()):
             yy=card_y+i*ih
             if ih<14:
                 break
-            bg=(49,34,24) if tube else (18,27,32)
-            border=(116,86,62) if tube else (55,76,86)
-            d.rounded_rectangle((x,yy,x+w-1,yy+ih-2),radius=3,fill=bg,outline=border)
+            d.rounded_rectangle((x,yy,x+w-1,yy+ih-2),radius=3,fill=(18,27,32),outline=(55,76,86))
             active=[]
             for q in stage.nodes:
                 arr=cut(q.samples,q.start_frame,start,stop)
@@ -341,12 +367,6 @@ def draw_instrument_rig(board,start,stop,helpers):
             candidates=[item[1] for item in active if item[0]>0]+list(stage.settings)
             settings=next((node for node in candidates if controls_for(node)),None)
             stage_audio=active[0][2] if active else empty
-            if tube:
-                if ih>=23:
-                    paint_face_analog(d,(x,yy,w,ih-2),settings,amp(stage_audio),label=stage.label)
-                else:
-                    d.text((x+4,yy+2),_textfit(d,stage.label.upper(),w-9,f),font=f,fill=board.ink)
-                continue
             d.text((x+4,yy+2),_textfit(d,stage.label.upper(),w-9,f),font=f,fill=board.ink)
             if ih>=36 and settings is not None:
                 paint_controls(d,(x+3,yy+12,w-6,ih-15),settings,tube,font)
@@ -373,9 +393,9 @@ def draw_instrument_rig(board,start,stop,helpers):
         x,y,w,h=box
         a=clip(group); c=board.colors[index%4]
         d.text((x+12,y+9),group.label.upper()[:max(1,(w-31)//7)],font=font(11,True),fill=board.ink)
-        authored=face(group,(x+12,y+31,w-24,h-52),c,2)
+        authored=face(group,(x+12,y+31,w-24,h-(64 if tube else 52)),c,2)
         if not authored:
-            settings=_settings(board,group,start,stop,cut)
+            settings=_settings(board,group,start,stop,cut) if not tube else tuple(getattr(group,"settings",()))
             for i,n in enumerate(settings[:2]):
                 cell=(x+12,y+29+i*41,w-24,39) if tube else (x+12,y+34+i*26,w-24,24)
                 if tube:
@@ -384,8 +404,9 @@ def draw_instrument_rig(board,start,stop,helpers):
                     paint_controls(d,cell,n,False,font)
         yy=y+h-17 if authored else y+89
         height=12 if authored else (36 if kind=="music" else 30)
-        if tube and not authored:
-            paint_analog_meter(d,(x+15,y+113,w-30,h-123),board._level(("meter",group.key),a))
+        if tube:
+            mh=27 if authored else h-123
+            paint_analog_meter(d,(x+15,y+h-mh-7,w-30,mh),board._level(("meter",group.key),a))
         elif not tube and kind=="drum":
             spectrum(d,(x+14,yy,w-28,height),a,c,("meter",group.key))
         else:
@@ -433,18 +454,18 @@ def draw_instrument_rig(board,start,stop,helpers):
             if i:
                 d.line((cx-3,y+34,cx-3,y+h-12),fill=board.edge,width=1)
             d.text((cx+7,y+34),g.label.upper()[:max(1,(col-13)//7)],font=font(10,True),fill=board.ink)
-            authored=face(g,(cx+5,y+46,col-10,h-74),c,2)
+            authored=face(g,(cx+5,y+46,col-10,h-(84 if tube else 74)),c,2)
             if not authored:
-                for j,n in enumerate(_settings(board,g,start,stop,cut)[:2]):
+                settings=_settings(board,g,start,stop,cut) if not tube else tuple(getattr(g,"settings",()))
+                for j,n in enumerate(settings[:2]):
                     cell=(cx+5,y+50+j*36,col-10,34) if tube else (cx+5,y+53+j*25,col-10,24)
                     if tube:
                         paint_face_analog(d,cell,n,amp(a))
                     else:
                         paint_controls(d,cell,n,False,font)
-            if tube and not authored:
-                paint_analog_meter(d,(cx+11,y+125,col-30,52),board._level(("drum",g.key),a))
-            elif tube:
-                scope(d,_kit_meter_box(kit_box,cx,col,True),a,c)
+            if tube:
+                mh=30 if authored else 49
+                paint_analog_meter(d,(cx+11,y+h-mh-7,col-30,mh),board._level(("drum",g.key),a))
             else:
                 spectrum(d,_kit_meter_box(kit_box,cx,col,authored),a,c,("drum",g.key))
 
