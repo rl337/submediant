@@ -13,10 +13,18 @@ import numpy as np
 
 SKINS={
     'led-city': ('LED CITY','SPECTRAL PATCHBOARD / SERIES 90','#090f19','#142734','#4a7a90','#e1fff6','#80bcc4',('#4af1b9','#71bfff','#ff89d1','#ffc684')),
-    'vacuum-tube-core': ('VACUUM TUBE CORE','ANALOG MONITOR / SERIES VT','#261910','#422c1c','#91653b','#ffe7b4','#d0a877',('#ffa657','#ffa86c','#ffe0a0','#f78456')),
+    'atomcore': ('ATOMCORE','ANALOG MONITOR / SERIES AT','#261910','#422c1c','#91653b','#ffe7b4','#d0a877',('#ffa657','#ffa86c','#ffe0a0','#f78456')),
 }
 W,H=1280,720
 MAX_VIDEO_SECONDS=12
+
+
+def canonical_skin(skin):
+    """Normalize a historical spelling at the public video boundary."""
+    result='atomcore' if skin=='vacuum-tube-core' else skin
+    if result not in SKINS:
+        raise ValueError(f'Unknown skin: {skin}')
+    return result
 
 
 def frame_intervals(start,stop,sample_rate,fps):
@@ -146,8 +154,9 @@ class Board:
     """Aesthetic display of actual node and bus PCM, driven by sample intervals."""
     def __init__(self,trace,skin,title):
         self.trace=trace
-        self.name,self.subtitle,self.bg,self.panel,self.edge,self.ink,self.faint,self.colors=SKINS[skin]
-        self.tube=skin=='vacuum-tube-core'
+        self.skin=canonical_skin(skin)
+        self.name,self.subtitle,self.bg,self.panel,self.edge,self.ink,self.faint,self.colors=SKINS[self.skin]
+        self.tube=self.skin=='atomcore'
         self.title=title
         self.groups={};self.heat={};self.peak={}
         for n in trace.nodes:
@@ -189,7 +198,6 @@ class Board:
             d.text((x,581),k.upper(),font=font(12,True),fill=self.faint)
             if self.tube:
                 _meter(d,(x,609,94,56),v,c)
-                _tube(d,x+79,595,v)
             else:
                 self._spectrum(d,(x,609,94,52),a,c,('bus',k))
         d.line((936,586,936,678),fill=self.edge,width=2)
@@ -204,7 +212,7 @@ def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration
     from .sequence import replay
     from .trace import RenderTrace
 
-    if skin not in SKINS:raise ValueError(f'Unknown skin: {skin}')
+    skin=canonical_skin(skin)
     if not shutil.which('ffmpeg'):raise RuntimeError('Video rendering requires FFmpeg on PATH')
     try:
         import PIL  # noqa: F401

@@ -24,3 +24,10 @@ class RigCLITests(unittest.TestCase):
         native = replay(json.loads(body))
         self.assertEqual(replay(got),native)
         self.assertEqual(hashlib.sha256(native).hexdigest(),got["expectedWavSha256"])
+
+    def test_atomcore_selector_accepts_old_spelling(self):
+        fixture = EXAMPLES / "tabletop.sequence.json"
+        for name in ("atomcore", "vacuum-tube-core"):
+            with self.subTest(name=name), patch("submediant.visual.render_video") as render:
+                self.assertEqual(main(["video", str(fixture), "unused.mp4", "--skin", name]), 0)
+                self.assertEqual(render.call_args.kwargs["skin"], "atomcore")

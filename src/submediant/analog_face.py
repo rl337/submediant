@@ -1,6 +1,8 @@
 """Opaque, tactile control faces for the optional analog instrument rig."""
+from dataclasses import replace
 from functools import lru_cache
 import math
+import re
 
 from .rig_controls import controls_for
 
@@ -45,23 +47,99 @@ def paint_analog_lamp(draw, center, level, size=4):
                      fill=(int(167+83*level),int(104+110*level),int(49+58*level)))
 
 
-def _knob(draw, center, radius, position, style):
+_WAVE_DETENTS = ('sine', 'triangle', 'square', 'sawtooth', 'noise')
+_SEGMENTS = {
+    '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg',
+    '5': 'acdfg', '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg',
+    '-': 'g', '+': '',
+}
+_NUMBER = re.compile(r'([+-]?(?:[0-9]+(?:[.][0-9]+)?|[.][0-9]+))([A-Za-z%]*)$')
+
+
+def analog_controls_for(node):
+    """Only controls with a direct serialized value (not derived counters)."""
+    controls = []
+    for control in controls_for(node):
+        if control.mode == 'selector':
+            # The op is a real discrete parameter: the selector's physical
+            # path is stable, not a decorative switch stuck at one position.
+            detent = _WAVE_DETENTS.index(node['op'])
+            control = replace(control, position=detent/(len(_WAVE_DETENTS)-1))
+        if control.mode not in ('dial', 'selector', 'fader') or control.position is None:
+            continue
+        controls.append(control)
+    return tuple(controls)
+
+
+def _knob(draw, center, radius, position):
     cx,cy = center
     r = max(3,radius)
     for i in range(7):
         a=math.radians(140 + 260*i/6)
-        rad=r+3
-        mid=r+2 if i in (0,3,6) else r+2.5
-        draw.line((cx+mid*math.cos(a),cy+mid*math.sin(a),
-                   cx+rad*math.cos(a),cy+rad*math.sin(a)),fill=_PRINT)
-    draw.ellipse((cx-r-1,cy-r+1,cx+r+2,cy+r+2),fill='#8c7955')
+        reach=r+2.5
+        inner=r+1.0 if i in (0,3,6) else r+1.5
+        draw.line((cx+inner*math.cos(a),cy+inner*math.sin(a),
+                   cx+reach*math.cos(a),cy+reach*math.sin(a)),fill=_PRINT)
+    draw.ellipse((cx-r,cy-r+1,cx+r+1,cy+r+1),fill='#8c7955')
     draw.ellipse((cx-r,cy-r,cx+r,cy+r), fill='#28251e',outline='#574835')
-    draw.arc((cx-r+1,cy-r+1,cx+r-1,cy+r-1),start=186,end=325,fill='#6e6453')
+    draw.arc((cx-r+1,cy-r+1,cx+r-1,cy+r-1),start=186,end=325,fill='#86755d')
     draw.arc((cx-r+1,cy-r+1,cx+r-1,cy+r-1),start=18,end=155,fill='#161711')
-    turn= .25 if style == 'selector' else float(position or 0.)
-    a=math.radians(140+260*turn)
-    p=(cx+(r-2)*math.cos(a),cy+(r-2)*math.sin(a))
-    draw.line((cx,cy,p[0],p[1]),fill='#efe0b9',width=1 if r<7 else 2)
+    a=math.radians(140+260*position)
+    p=(cx+(r-1)*math.cos(a),cy+(r-1)*math.sin(a))
+    draw.line((cx,cy,p[0],p[1]),fill='#fff3cb',width=1 if r<7 else 2)
+
+
+def _travel(draw, x, y, width, position, detents=False):
+    # A five-stop switch and continuous fader use real parameter positions.
+    draw.rounded_rectangle((x,y-2,x+width,y+2),radius=2,fill='#61523f')
+    draw.line((x+1,y-1,x+width-1,y-1),fill='#2c281f')
+    for i in range(5 if detents else 3):
+        at=x+i*width/(4 if detents else 2)
+        draw.line((at,y-4,at,y-3),fill=_PRINT)
+    at=x+position*width
+    draw.rounded_rectangle((at-3,y-4,at+3,y+4),radius=1,
+                           fill='#28251e',outline='#574835')
+    draw.line((at-2,y-2,at+2,y-2),fill='#e6d1a6')
+
+
+def _readout(draw, x, y, width, printed, font):
+    """Optional bezel: numeric content is drawn as seven segments, not text."""
+    m=_NUMBER.fullmatch(printed)
+    if not m:
+        return False
+    number=m[1].lstrip('+')
+    unit=m[2].upper()
+    digit_w, digit_h=5, 9
+    sizes=[3 if k=='.' else digit_w+1 for k in number]
+    unitw=math.ceil(draw.textlength(unit,font=font))+3 if unit else 0
+    real_width=sum(sizes)+unitw+5
+    if width<real_width:
+        return False
+    on,off='#efad4b','#432e1c'
+    draw.rounded_rectangle((x,y,x+real_width-1,y+digit_h+3),radius=2,
+                           fill='#221b15',outline='#705438')
+    xx=x+3
+    yy=y+2
+    for char,glyph in zip(number,sizes):
+        if char=='.':
+            draw.point((xx,yy+digit_h-1),fill=on)
+        else:
+            w=digit_w-1
+            h=digit_h-1
+            draw_specs=(
+                ('a',(1,0,w-1,0)), ('b',(w,1,w,h//2-1)),
+                ('c',(w,h//2+1,w,h-1)), ('d',(1,h,w-1,h)),
+                ('e',(0,h//2+1,0,h-1)), ('f',(0,1,0,h//2-1)),
+                ('g',(1,h//2,w-1,h//2)),
+            )
+            for segment,line in draw_specs:
+                x1,y1,x2,y2=line
+                draw.line((xx+x1,yy+y1,xx+x2,yy+y2),
+                          fill=on if segment in _SEGMENTS[char] else off)
+        xx+=glyph
+    if unit:
+        draw.text((xx+1,yy+2),unit,font=font,fill='#bd9259',anchor='lt')
+    return True
 
 
 def _plate(draw, box, cream=True):
@@ -92,33 +170,42 @@ def paint_face_analog(draw, box, node=None, level=0.0, *, label=None, font=None)
     if label is None:
         label=(node or {}).get('op','').replace('lowpass','low pass').upper()
     labels=f(8,True) if h>=25 else f(7,True)
-    numbers=f(8,False) if h>=26 else f(7,False)
+    tiny=f(7,False)
     _plate(draw,(x,y,w,h))
     lamp=(x+w-9,y+7)
-    if h>=20 and w>=48:
+    if h>=20 and w>=48 and node is not None:
         paint_analog_lamp(draw,lamp,level,3)
-    title=_fit(draw,label.upper(),w-24 if h>=20 else w-12,labels)
-    if title:
+    title=_fit(draw,label.upper(),w-24 if w>=48 else w-12,labels)
+    if h>=20 and title:
         draw.text((x+7,y+3),title,font=labels,fill=_INK,anchor='lt')
-    controls=controls_for(node or {})
-    if h<21 or w<47:
+    controls=analog_controls_for(node or {})
+    if h<21 or w<46:
         return ()
-    controls=controls[:max(1,(w-12)//40)]
+    controls=controls[:max(1,(w-12)//31)]
     if not controls:
         return ()
     cw=(w-14)/len(controls)
-    ny=y+h-5
+    compact = h < 32
+    ny=y+h-(7 if compact else 10)
     for i,c in enumerate(controls):
-        sx=x+7+i*cw
-        show_knob=h>=32 and c.mode!='readout'
-        if show_knob:
-            _knob(draw,(round(sx+5),ny-6),4 if h<40 else 5,c.position,c.mode)
-        indent=13 if show_knob else 0
-        printed=f'{c.name} {c.text}'
-        if draw.textlength(printed,font=numbers)>cw-indent-1:
-            printed=c.text if show_knob else f'{c.name[:3]} {c.text}'
-        v=_fit(draw,printed,cw-indent-1,numbers)
-        draw.text((sx+indent,max(y+12,ny-8)),v,font=numbers,fill=_INK,anchor='lt')
+        sx=int(x+7+i*cw)
+        rest=max(0,int(cw)-16)
+        if c.mode=='dial':
+            radius=3 if compact else min(7,max(4,int(cw/11)))
+            _knob(draw,(sx+5,ny),radius,c.position)
+        else:
+            _travel(draw,sx+3,ny,11,c.position,detents=c.mode=='selector')
+        # Every value printed has a corresponding physical control. In the
+        # tiny plates, the needle/throw alone is preferable to fake digits.
+        markup = c.text if c.mode=='selector' else c.name
+        if not compact and c.mode!='selector':
+            if _readout(draw,sx+16,ny-6,rest,c.text,tiny):
+                if h>=39:
+                    draw.text((sx+17,ny-15),_fit(draw,c.name,rest,tiny),font=tiny,
+                              fill=_INK,anchor='lt')
+                continue
+        draw.text((sx+16,ny-3),_fit(draw,markup,rest,tiny),font=tiny,
+                  fill=_INK,anchor='lt')
     return tuple(c.key for c in controls)
 
 
@@ -133,7 +220,7 @@ def paint_analog_meter(draw, box, level, label='VU', *, font=None):
     draw.rounded_rectangle((x+2,y+2,x+w-3,y+h-3),radius=3,fill='#e0c99b',outline='#695434')
     cx=x+w*.5
     cy=y+h-4
-    r=min(w*.48,h*1.2)
+    r=min(w*.44,h-8)
     for i in range(11):
         a=math.radians(220+100*i/10)
         es=r*.88 if i%2 else r*.76

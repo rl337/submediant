@@ -14,7 +14,7 @@ submediant album album.json --out-dir renders
 
 python -m pip install '.[video]'
 submediant video sequence.json led-city.mp4 --skin led-city --duration 8
-submediant video sequence.json tubes.mp4 --skin vacuum-tube-core --duration 8
+submediant video sequence.json atomcore.mp4 --skin atomcore --duration 8
 submediant video sequence.json circuit.mp4 --view circuit --duration 8
 ```
 

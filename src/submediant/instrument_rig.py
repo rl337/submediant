@@ -4,6 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 
 KIT_BOX=(68,338,871,173)
+ATOMCORE_KIT_BOX=(49,327,888,197)
 
 
 @dataclass(frozen=True)
@@ -146,12 +147,13 @@ def draw_instrument_rig(board,start,stop,helpers):
     from PIL import ImageDraw
 
     from .materials import floor, paint_shadow, paint_chassis
+    from .chalk import chalk_label, tape_label
     from .physical import _plug, _cable, cable_path
     from .rig_controls import paint_controls
     from .analog_face import paint_face_analog, paint_analog_meter
     from .rig_geometry import stagger_devices
 
-    font,scope,meter,spectrum,glow,amp,cut,timecode,_=helpers
+    font,scope,meter,spectrum,_glow,amp,cut,timecode,_=helpers
     tube=board.tube
     if not hasattr(board,"_floor"):
         board._floor=floor((1280,720),tube)
@@ -185,6 +187,25 @@ def draw_instrument_rig(board,start,stop,helpers):
                                           x_jitter=12,y_jitter=22,bounds=(954,97,290,424))
     master,monitor=stagger_devices([master,monitor],["master","scope"],
                                    x_jitter=18,y_jitter=12,bounds=(105,538,1094,169))
+    if tube:
+        # The larger enclosures make room for things you could reach over
+        # and turn. These are deliberately hand-set, not uniform shelves.
+        voice_boxes=_strip(37,937,len(m.channels),77,163,145)
+        offsets=(12,-16,27,-12,12)
+        voice_boxes=[(x,y+offsets[i%5],w,h) for i,(x,y,w,h) in enumerate(voice_boxes)]
+        voice_boxes=stagger_devices(voice_boxes,[g.key for g in m.channels],
+                                    x_jitter=23,y_jitter=7,min_gap=13,bounds=(27,48,919,234))
+        drum_boxes=_strip(42,975,len(kit.channels),346,153,124) if not kit.enclosure else []
+        offsets=(9,-22,17,-9,2,11)
+        drum_boxes=[(x,y+offsets[i%6],w,h) for i,(x,y,w,h) in enumerate(drum_boxes)]
+        if drum_boxes:
+            drum_boxes=stagger_devices(drum_boxes,[g.key for g in kit.channels],
+                                       x_jitter=17,y_jitter=9,min_gap=12,bounds=(27,319,962,207))
+        voice_mixer=(988,116,236,161)
+        drum_mixer=(1002,383,225,128)
+        kit_box=ATOMCORE_KIT_BOX
+        master=(138,569,256,128)
+        monitor=(490,543,710,137)
     chassis=[]
     for g,box in zip(m.channels,voice_boxes):
         chassis.append((g.key,box,"pedal"))
@@ -252,7 +273,7 @@ def draw_instrument_rig(board,start,stop,helpers):
         bp=_port(master,"left",1,2)
         ap=((29,632),"right")
         cable(ap,bp,sig.get("room",empty),board.colors[2],((64,647),(72,667)),True,jacket="#916941")
-        d.text((15,601),"ROOM RETURN",font=font(9,True),fill="#29231e")
+        (chalk_label if tube else tape_label)(d,(17,697),"ROOM RETURN",size=10)
     cable(_port(master,"right",2,3),_port(monitor,"left"),sig.get("output",empty),board.colors[0],
           ((408,660),(404,622)),True,jacket="#5a4964")
     for key,(x,y,w,h),kind in chassis:
@@ -266,12 +287,10 @@ def draw_instrument_rig(board,start,stop,helpers):
         label=page.label.upper()
         if page.count>1:
             label+=f"  /  PAGE {page.index} OF {page.count}"
-        d.text(xy,label[:98],font=font(13,True),fill="#29231e")
+        (chalk_label if tube else tape_label)(d,xy,label[:98],size=12)
 
-    header(m,(42,33))
-    header(kit,(69,310))
-    if not tube:
-        d.text((1233,34),timecode(start)+" / 24 kHz",anchor="ra",font=font(12,True),fill="#29231e")
+    header(m,(50,24) if tube else (42,26))
+    header(kit,(83,301) if tube else (69,304))
 
     def face(group,box,tone,rows):
         # One enclosing device face, not a cable-level decomposition. Draw
@@ -286,7 +305,12 @@ def draw_instrument_rig(board,start,stop,helpers):
         f=font(8,True)
         d.text((x,y),_textfit(d,comp.label.upper(),w-29 if len(pages)>1 else w,f),font=f,fill=board.faint)
         if len(pages)>1:
-            d.text((x+w,y),f"{idx+1}/{len(pages)}",anchor="ra",font=f,fill=board.faint)
+            if tube:
+                for i in range(len(pages)):
+                    px=x+w-2-4*(len(pages)-1-i)
+                    d.ellipse((px-1,y+3,px+1,y+5),fill=board.ink if i==idx else board.edge)
+            else:
+                d.text((x+w,y),f"{idx+1}/{len(pages)}",anchor="ra",font=f,fill=board.faint)
         has_ports=bool(comp.ports)
         card_y=y+13
         ih=(h-13-(12 if has_ports else 0))//rows
@@ -306,8 +330,11 @@ def draw_instrument_rig(board,start,stop,helpers):
             candidates=[item[1] for item in active if item[0]>0]+list(stage.settings)
             settings=next((node for node in candidates if controls_for(node)),None)
             stage_audio=active[0][2] if active else empty
-            if tube and ih>=22:
-                paint_face_analog(d,(x,yy,w,ih-2),settings,amp(stage_audio),label=stage.label)
+            if tube:
+                if ih>=23:
+                    paint_face_analog(d,(x,yy,w,ih-2),settings,amp(stage_audio),label=stage.label)
+                else:
+                    d.text((x+4,yy+2),_textfit(d,stage.label.upper(),w-9,f),font=f,fill=board.ink)
                 continue
             d.text((x+4,yy+2),_textfit(d,stage.label.upper(),w-9,f),font=f,fill=board.ink)
             if ih>=36 and settings is not None:
@@ -333,13 +360,11 @@ def draw_instrument_rig(board,start,stop,helpers):
         x,y,w,h=box
         a=clip(group); c=board.colors[index%4]
         d.text((x+12,y+9),group.label.upper()[:max(1,(w-31)//7)],font=font(11,True),fill=board.ink)
-        if tube and w>=120:
-            glow(d,x+w-29,y+7,board._level((kind,group.key),a))
         authored=face(group,(x+12,y+31,w-24,h-52),c,2)
         if not authored:
             settings=_settings(board,group,start,stop,cut)
             for i,n in enumerate(settings[:2]):
-                cell=(x+12,y+34+i*26,w-24,24)
+                cell=(x+12,y+29+i*41,w-24,39) if tube else (x+12,y+34+i*26,w-24,24)
                 if tube:
                     paint_face_analog(d,cell,n,amp(a))
                 else:
@@ -347,7 +372,7 @@ def draw_instrument_rig(board,start,stop,helpers):
         yy=y+h-17 if authored else y+89
         height=12 if authored else (36 if kind=="music" else 30)
         if tube and not authored:
-            paint_analog_meter(d,(x+15,yy,w-30,height),board._level(("meter",group.key),a))
+            paint_analog_meter(d,(x+15,y+113,w-30,h-123),board._level(("meter",group.key),a))
         elif not tube and kind=="drum":
             spectrum(d,(x+14,yy,w-28,height),a,c,("meter",group.key))
         else:
@@ -380,7 +405,8 @@ def draw_instrument_rig(board,start,stop,helpers):
 
     if kit.enclosure:
         x,y,w,h=kit_box
-        d.text((x+17,y+9),f"{kit.label.upper()} / {len(kit.channels)} CHANNELS",font=font(13,True),fill=board.ink)
+        kit_title=kit.label.upper() if tube else f"{kit.label.upper()} / {len(kit.channels)} CHANNELS"
+        d.text((x+17,y+9),kit_title,font=font(13,True),fill=board.ink)
         d.text((x+w-17,y+9),"CHANNEL GROUP OUT",anchor="ra",font=font(10,True),fill=board.faint)
         cwidth=(w-37)/len(kit.channels)
         for i,g in enumerate(kit.channels):
@@ -391,14 +417,13 @@ def draw_instrument_rig(board,start,stop,helpers):
             authored=face(g,(cx+5,y+46,col-10,h-74),c,2)
             if not authored:
                 for j,n in enumerate(_settings(board,g,start,stop,cut)[:2]):
-                    cell=(cx+5,y+53+j*25,col-10,24)
+                    cell=(cx+5,y+50+j*36,col-10,34) if tube else (cx+5,y+53+j*25,col-10,24)
                     if tube:
                         paint_face_analog(d,cell,n,amp(a))
                     else:
                         paint_controls(d,cell,n,False,font)
             if tube and not authored:
-                paint_analog_meter(d,(cx+11,y+111,col-38,43),board._level(("drum",g.key),a))
-                glow(d,cx+col-29,y+120,board._level(("filament",g.key),a))
+                paint_analog_meter(d,(cx+11,y+125,col-30,52),board._level(("drum",g.key),a))
             elif tube:
                 scope(d,_kit_meter_box(kit_box,cx,col,True),a,c)
             else:
@@ -419,6 +444,8 @@ def draw_instrument_rig(board,start,stop,helpers):
     x,y,w,h=monitor
     d.text((x+13,y+9),"OUTPUT MONITOR",font=font(12,True),fill=board.ink)
     d.text((x+18,y+35),board.title[:55],font=font(12,True),fill=board.faint)
+    if not tube:
+        d.text((x+w-18,y+35),timecode(start)+" / 24 kHz",anchor="rt",font=font(11,True),fill=board.faint)
     scope(d,(x+20,y+61,w-40,48),sig.get("output",empty),board.colors[0])
     for p,color,a in connections:
         _plug(d,p,tube,color,amp(a)>.09)

@@ -5,6 +5,7 @@ Boxes are (x, y, width, height), in display pixels.
 """
 from functools import lru_cache
 from hashlib import blake2b
+from math import cos, radians, sin
 import random
 
 import numpy as np
@@ -37,15 +38,21 @@ def _floor_data(size, tube):
         value = light + 5.0 * noise(w//74, h//74) + 3.2 * noise(w//16, h//16) + 1.5 * noise(w//5, h//5) + fine
         base = np.broadcast_to(np.array([111., 107., 101.]), (h, w, 3))
     else:
-        # Stagger neither the tile courses nor the alternating colorway: this
-        # is patterned household vinyl, not parquet or a wooden studio floor.
+        # Evaluate the infinite vinyl pattern in rotated tile coordinates.
+        # An inverse map gives a slight leftward lean, with no blank wedges
+        # because every screen pixel is covered rather than rotating a crop.
         length = 160
-        u, v = (x + 44) % length, (y + 19) % length
-        tile = ((x + 44) // length + (y + 19) // length) % 2
+        angle = radians(4)
+        sx, sy = x - (w-1)/2, y - (h-1)/2
+        u0 = sx*cos(angle) - sy*sin(angle) + (w-1)/2 + 44
+        v0 = sx*sin(angle) + sy*cos(angle) + (h-1)/2 + 19
+        u, v = u0 % length, v0 % length
+        tile = (np.floor(u0/length) + np.floor(v0/length)) % 2 != 0
         base = np.where(tile[..., None], [125., 131., 122.], [157., 148., 124.])
         value = light + 1.6 * noise(w//81, h//31) + 2.8 * noise(w//14, h//45) + 1.0 * fine
-        value -= 13 * ((u < 2) | (v < 2))
-        value += 6 * ((u == 2) | (v == 2))
+        seam = np.minimum(np.minimum(u, length-u), np.minimum(v, length-v))
+        value -= 13 * np.clip(1.5-seam, 0, 1)
+        value += 6 * np.clip(1-abs(np.minimum(u,v)-2.5), 0, 1)
 
     raster = Image.fromarray(np.clip(base + value[..., None], 0, 255).astype(np.uint8))
     draw = ImageDraw.Draw(raster, 'RGBA')

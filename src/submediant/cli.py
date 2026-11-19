@@ -22,7 +22,10 @@ def main(argv=None):
         p.add_argument("output", type=Path)
     video.add_argument("--rig",type=Path,help="Optional visual-rig JSON; overrides the inline visualRig only for video")
     video.add_argument("--view", choices=("instruments", "circuit"))
-    video.add_argument("--skin", choices=("led-city", "vacuum-tube-core"), default="led-city")
+    video.add_argument(
+        "--skin", type=lambda value: "atomcore" if value == "vacuum-tube-core" else value,
+        choices=("led-city", "atomcore"), default="led-city",
+    )
     video.add_argument("--start", type=float, default=0, metavar="SECONDS")
     video.add_argument("--duration", type=float, metavar="SECONDS")
     video.add_argument("--fps", type=int, default=30)

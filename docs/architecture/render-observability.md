@@ -6,4 +6,4 @@ A node observation identifies the event occurrence, bundle, asset, canonical nod
 
 The patchboard design carries over the Wiggle application's labeled appliances, IN/OUT jacks, and cable routing, with the source in [Wiggle's appliance board](https://github.com/rl337/wiggle-dash-token/blob/375b4bade85a879930f89f88077cee7bbbe73d25/src/appliances.mjs). Submediant's offline traces, movie composition, and skins are new. It does not import browser editor state, an existing movie format, or token/account logic.
 
-LED City and Vacuum Tube Core read the same signal data. Their meter mapping, colors, and embellishments are presentation choices only. Use a local excerpt to review performance and layout before attempting long exports.
+LED City and Atomcore read the same signal data. Their meter mapping, colors, and embellishments are presentation choices only. Use a local excerpt to review performance and layout before attempting long exports.

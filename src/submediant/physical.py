@@ -173,6 +173,38 @@ _ROOM_LAYOUT={
     'roomTone':(1030,165,171,113), 'delay-bank':(671,364,415,164), 'roomReturn':(435,380,148,138),
     'master':(211,366,150,126), 'monitor':(353,565,711,123),
 }
+# Deep cases are placed before cables are calculated, keeping the actual
+# external plugs and route tangents in sync with their physical enclosures.
+_ATOM_ROOM_LAYOUT={
+    'bus':(42,127,152,126), 'damped':(236,84,156,126), 'box':(437,123,151,124),
+    'sub':(641,45,150,122), 'invert':(609,235,157,119), 'withoutSub':(832,92,155,129),
+    'roomTone':(1031,155,176,130), 'delay-bank':(664,369,424,171), 'roomReturn':(419,384,166,145),
+    'master':(184,385,155,132), 'monitor':(348,565,716,125),
+}
+
+
+def atomcore_room_layout():
+    """Case positions are independent from the frame sample clock."""
+    from .rig_geometry import stagger_devices
+    return dict(zip(_ATOM_ROOM_LAYOUT,stagger_devices(
+        _ATOM_ROOM_LAYOUT.values(),_ATOM_ROOM_LAYOUT,
+        x_jitter=11,y_jitter=13,min_gap=7,bounds=(23,30,1231,672))))
+
+
+def atomcore_pedal_zones(box, has_controls):
+    """Reserve separate mechanical knob and needle areas on one faceplate."""
+    x,y,w,h=box
+    if w<44 or h<47:
+        return None,None
+    cx,cw=x+11,w-22
+    if not has_controls or h<78 or cw<48:
+        return None,(cx,y+27,cw,h-37)
+    # The 5 px gap keeps the raised brass plate below the meter glass.
+    ctl=min(44,max(30,(h-29)//2))
+    remaining=h-39-ctl
+    return (cx,y+h-8-ctl,cw,ctl),((cx,y+26,cw,remaining) if remaining>=15 else None)
+
+
 _ROOM_NAMES={
     'bus':'SEND / INPUT','damped':'DAMPER','box':'CABINET EQ','sub':'BASS EXTRACTION',
     'invert':'POLARITY DRIVER','withoutSub':'MULTIPLIER','roomTone':'ROOM MIXER',
@@ -180,8 +212,9 @@ _ROOM_NAMES={
 }
 
 
-def room_wiring(nodes):
+def room_wiring(nodes, layout=None):
     """Fold delay nodes into one enclosure without folding their graph edges."""
+    layout=_ROOM_LAYOUT if layout is None else layout
     delays=sorted(k for k,n in nodes.items() if n['op']=='delay')
     records=[]
     return_ports=list(nodes['roomReturn']['inputs'])
@@ -191,17 +224,20 @@ def room_wiring(nodes):
                 continue
             if dest in delays:
                 tap=delays.index(dest)
-                a=_unit(_ROOM_LAYOUT[src],'right',tap,len(delays))
-                b=_unit(_ROOM_LAYOUT['delay-bank'],'right',tap,len(delays))
-                via=((1248-tap*3,290+tap*2),(1187-tap*6,b[0][1]))
+                a=_unit(layout[src],'right',tap,len(delays))
+                b=_unit(layout['delay-bank'],'right',tap,len(delays))
+                if layout is _ROOM_LAYOUT:
+                    via=((1248-tap*3,290+tap*2),(1187-tap*6,b[0][1]))
+                else:
+                    via=((1257+tap*2,301+tap*5),(1190-tap*6,b[0][1]))
             elif src in delays:
                 tap=delays.index(src)
-                a=_unit(_ROOM_LAYOUT['delay-bank'],'left',tap,len(delays))
-                b=_unit(_ROOM_LAYOUT[dest],'right',i,len(return_ports))
+                a=_unit(layout['delay-bank'],'left',tap,len(delays))
+                b=_unit(layout[dest],'right',i,len(return_ports))
                 via=()
             else:
-                a=_unit(_ROOM_LAYOUT[src],'right')
-                b=_unit(_ROOM_LAYOUT[dest],'left',i,len(n['inputs']))
+                a=_unit(layout[src],'right')
+                b=_unit(layout[dest],'left',i,len(n['inputs']))
                 via={
                     ('damped','roomTone'):((415,258),(478,277),(965,257)),
                     ('box','roomTone'):((632,237),(786,248),(960,238)),
@@ -215,6 +251,7 @@ def draw_rig(board,start,stop,helpers):
     from PIL import ImageDraw
     from .materials import floor, paint_shadow, paint_chassis
     from .rig_controls import controls_for, paint_controls
+    from .analog_face import paint_face_analog, paint_analog_meter
     font,scope,meter,spectral,tube,amp,_slice,timecode,columns=helpers
     tube_mode=board.tube
     def substrate():
@@ -228,12 +265,15 @@ def draw_rig(board,start,stop,helpers):
     values={name:_slice(q.samples,q.start_frame,start,stop) for name,q in shown.items()}
     sig={name:_slice(a,board.trace.start_frame,start,stop) for name,a in board.trace.signals.items()}
     room=all(n in nodes for n in _PASS) and len([n for n in nodes.values() if n['op']=='delay'])==8
+    from .rig_geometry import stagger_devices
     if room:
-        boxes=_ROOM_LAYOUT
-        delays, records=room_wiring(nodes)
+        if tube_mode:
+            boxes=atomcore_room_layout()
+        else:
+            boxes=_ROOM_LAYOUT
+        delays, records=room_wiring(nodes,boxes)
     else:
         delays=[]
-        from .rig_geometry import stagger_devices
         boxes=columns(list(nodes.values()),(40,70,1192,400))
         boxes=dict(zip(boxes,stagger_devices(list(boxes.values()),list(boxes),
                                  x_jitter=7,y_jitter=14,min_gap=4,bounds=(25,55,1225,435))))
@@ -254,13 +294,15 @@ def draw_rig(board,start,stop,helpers):
     master=boxes['master']; mon=boxes['monitor']
     wet_input=_unit(master,'right',0,3)
     if room:
-        wiring.append(('room',_unit(boxes['roomReturn'],'left'),wet_input,((407,430),),False))
+        wiring.append(('room',_unit(boxes['roomReturn'],'left'),wet_input,
+                       () if tube_mode else ((407,430),),False))
     for i,ch in enumerate(('music','drums'),1):
         b=_unit(master,'left',i-1,2)
         a=((42,b[0][1]-135+66*i),'right')
         wiring.append((ch,a,b,((105,b[0][1]-75+29*i),(145,b[0][1]-9)),True))
     a=_unit(master,'right',2,3); b=_unit(mon,'left')
-    wiring.append(('output',a,b,((408,511),(377,549),(311,581)),True))
+    out_via=((401,538),(329,553),(294,578),(298,b[0][1])) if tube_mode else ((408,511),(377,549),(311,581))
+    wiring.append(('output',a,b,out_via,True))
     empty=np.empty(0,dtype=np.int32)
     for src,a,b,via,coil in wiring:
         level=amp(values.get(src,sig.get(src,empty)))
@@ -269,6 +311,8 @@ def draw_rig(board,start,stop,helpers):
         x,y,w,h=box
         kind='bank' if name=='delay-bank' else 'monitor' if name=='monitor' else 'pedal'
         display=(x+12,y+30,w-24,max(3,h-41))
+        if tube_mode and kind!='monitor':
+            display=None
         paint_chassis(im,box,tube_mode,kind,name,display)
     d=ImageDraw.Draw(im)
     for name,box in boxes.items():
@@ -283,27 +327,38 @@ def draw_rig(board,start,stop,helpers):
         elif name=='master':
             d.text((x+11,y+8),'MASTER MIXER',font=font(12,True),fill=board.ink)
             for i,ch in enumerate(('music','drums','room','output')):
-                y1=y+38+i*17
-                d.text((x+20,y1),ch.upper(),font=font(9,True),fill=color[ch])
-                d.rectangle((x+69,y1+2,x+69+int(63*amp(sig.get(ch,empty))),y1+6),fill=color[ch])
+                if tube_mode:
+                    cw=(w-22)//2; row=(h-33)//2
+                    bx=x+11+i%2*cw; by=y+24+i//2*row
+                    paint_analog_meter(d,(bx,by,cw-4,row-4),amp(sig.get(ch,empty)),ch.upper(),font=font)
+                else:
+                    y1=y+38+i*17
+                    d.text((x+20,y1),ch.upper(),font=font(9,True),fill=color[ch])
+                    d.rectangle((x+69,y1+2,x+69+int(63*amp(sig.get(ch,empty))),y1+6),fill=color[ch])
         elif name=='delay-bank':
             d.text((x+15,y+8),'EIGHT-TAP DELAY  /  TRUE I/O',font=font(13,True),fill=board.ink)
             for i,node in enumerate(delays):
                 yy=_unit(box,'left',i,len(delays))[0][1]
                 c=color[node]; out=values.get(node,empty); g=board._level(('bank',node),out)
-                d.text((x+12,yy),f"{nodes[node]['params']['delayMs']:>3} ms",font=font(10),anchor='lm',fill=board.faint)
-                meterbox=(x+72,yy-5,w-101,10)
                 if tube_mode:
-                    d.line((x+73,yy,x+w-22,yy),fill='#604532',width=2)
-                    d.line((x+73,yy,x+73+(w-98)*g,yy),fill=c,width=2)
-                    d.ellipse((x+w-20,yy-2,x+w-16,yy+2),fill=c if g>.07 else '#76502c')
+                    cw=(w-42)//4
+                    bx=x+21+(i%4)*cw; by=y+34+i//4*61
+                    paint_face_analog(d,(bx,by,cw-7,52),nodes[node],g,label=f'TAP {i+1:02}',font=font)
                 else:
-                    spectral(d,meterbox,out,c,('bank',node))
+                    d.text((x+12,yy),f"{nodes[node]['params']['delayMs']:>3} ms",font=font(10),anchor='lm',fill=board.faint)
+                    spectral(d,(x+72,yy-5,w-101,10),out,c,('bank',node))
         elif name in nodes:
             c=color[name]; n=nodes[name]
             label=_ROOM_NAMES.get(name,n['op'].upper())
             d.text((x+9,y+9),label[:max(1,(w-14)//7)],font=font(11,True),fill=board.ink)
-            if h>=46 and w>=58:
+            if tube_mode:
+                knobs,meter_box=atomcore_pedal_zones(box,bool(controls_for(n)))
+                g=board._level(('pedal',name),values[name])
+                if knobs:
+                    paint_face_analog(d,knobs,n,g,label='',font=font)
+                if meter_box:
+                    paint_analog_meter(d,meter_box,g,font=font)
+            elif h>=46 and w>=58:
                 arg=''
                 p=n['params']
                 if 'frequencyMilliHz' in p:arg=f"{p['frequencyMilliHz']/1000:g} Hz"
@@ -318,10 +373,7 @@ def draw_rig(board,start,stop,helpers):
                     d.text((x+13,y+h-21),arg,font=font(9),fill=board.faint)
                 g=board._level(('pedal',name),values[name])
                 chart=(x+18,y+31,max(4,w-36),max(7,h-66))
-                if tube_mode:
-                    meter(d,chart,g,c)
-                    if w>84:tube(d,x+w-24,y+7,g)
-                elif n['op'] in ('sine','square','sawtooth','triangle','envelope','transport','delay','lowpass'):
+                if n['op'] in ('sine','square','sawtooth','triangle','envelope','transport','delay','lowpass'):
                     if n['op'] in ('delay','lowpass'):
                         origin=next(iter(n['inputs'].values()),None)
                         if origin in values:scope(d,chart,values[origin],board.edge)
@@ -340,7 +392,9 @@ def draw_rig(board,start,stop,helpers):
             if p not in done:
                 _plug(d,p,tube_mode,color.get(src,board.ink),level>.09)
                 done.add(p)
+    from .chalk import chalk_label, tape_label
+    label_feed=chalk_label if tube_mode else tape_label
     for i,ch in enumerate(('music','drums'),1):
         y=_unit(master,'left',i-1,2)[0][1]-135+66*i
-        d.text((22,y-19),ch.upper()+' FEED',font=font(10,True),fill='#201f1a')
+        label_feed(d,(21,y-25),ch.upper()+' FEED',size=12)
     return im
