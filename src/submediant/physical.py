@@ -1,6 +1,7 @@
 """Physical stage blocking, patch plugs and cable routing for focused Wiggle graphs."""
 import math
 from functools import lru_cache
+from hashlib import blake2s
 import numpy as np
 
 
@@ -112,11 +113,38 @@ def _cached_path(start_port,end_port,via,coil):
                         start_direction=start,end_direction=end))
 
 
-def _cable(d,path,tube,color,live,start):
+_RUBBER_JACKETS=(
+    "#6e3c37",  # oxblood
+    "#77613c",  # ochre
+    "#526043",  # faded olive
+    "#5a4964",  # plum
+    "#7b4939",  # rust
+)
+_COOL_JACKETS=("#633941","#7b6548","#4d635c","#594c68","#704f40")
+
+
+@lru_cache(maxsize=256)
+def _jacket_index(a,b):
+    token=f"{a[0]:.2f},{a[1]:.2f}>{b[0]:.2f},{b[1]:.2f}".encode("ascii")
+    return int.from_bytes(blake2s(token,digest_size=2).digest(),"big")%len(_RUBBER_JACKETS)
+
+
+def cable_jacket(path,tube):
+    """Individual jacket rubber color, stable across frames and independent of gain."""
+    palette=_RUBBER_JACKETS if tube else _COOL_JACKETS
+    return palette[_jacket_index(tuple(path[0]),tuple(path[-1]))]
+
+
+def _cable(d,path,tube,color,live,start,*,jacket=None):
+    from PIL import ImageColor
     shadow=[(x+3,y+6) for x,y in path]
+    edge='#211b17' if tube else '#121a20'
+    main=ImageColor.getrgb(jacket or cable_jacket(path,tube))
+    sheen=tuple((3*c+w)//4 for c,w in zip(main,(182,156,127) if tube else (144,165,178)))
     d.line(shadow,fill='#34312b' if tube else '#48484b',width=8,joint='curve')
-    d.line(path,fill='#211e1b' if tube else '#11151c',width=6,joint='curve')
-    d.line([(x,y-1) for x,y in path],fill='#775b42' if tube else '#566173',width=1,joint='curve')
+    d.line(path,fill=edge,width=7,joint='curve')
+    d.line(path,fill=main,width=5,joint='curve')
+    d.line([(x,y-1) for x,y in path],fill=sheen,width=1,joint='curve')
     if live>.09:
         x,y=path[(start//230)%len(path)]
         d.ellipse((x-2,y-2,x+2,y+2),fill=color)
@@ -205,7 +233,10 @@ def draw_rig(board,start,stop,helpers):
         delays, records=room_wiring(nodes)
     else:
         delays=[]
+        from .rig_geometry import stagger_devices
         boxes=columns(list(nodes.values()),(40,70,1192,400))
+        boxes=dict(zip(boxes,stagger_devices(list(boxes.values()),list(boxes),
+                                 x_jitter=7,y_jitter=14,min_gap=4,bounds=(25,55,1225,435))))
         boxes.update(master=(187,502,150,100),monitor=(430,552,690,125))
         records=[]
         for dst,n in nodes.items():

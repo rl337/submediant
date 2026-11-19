@@ -5,9 +5,9 @@ The video renderer observes the same integer PCM that the Python Wiggle runtime 
 The two scenes interpret Wiggle's patchboard as top-down physical gear. The style name is a CLI selector, not an on-screen title:
 
 - **LED City**: matte-black 1990s stereo electronics on patterned linoleum, with glass readouts, segmented spectral bands, peak markers, and phosphor-style traces. The spectrum uses measured log-spaced FFT bands.
-- **Vacuum Tube Core**: worn pedals on textured concrete, with analog needles, glowing tubes, and small shadows.
+- **Vacuum Tube Core**: worn pedals on textured concrete, with cream silkscreen, rotary controls, analog VU needles, glowing tubes, and small shadows.
 
-Devices are deliberately staggered like hand-placed gear rather than aligned to graph columns. Quarter-inch-style plugs have visible barrels and a short strain relief. Patch cables begin and end aligned with their plug barrels, follow rounded Bézier bends, and take up surplus length in loops. Parallel delay lines share a physical multi-tap enclosure with distinct ports; the DSP graph and tap ordering are unchanged. The scope is a separate physical unit cabled to the master output, not to the room-only return.
+Devices are deliberately staggered like hand-placed gear rather than aligned to graph columns. Quarter-inch-style plugs have visible barrels and a short strain relief. Patch cables begin and end aligned with their plug barrels, follow rounded Bézier bends, and take up surplus length in loops. Rubber jacket colors vary independently of moving signal indicators. Parallel delay lines share a physical multi-tap enclosure with distinct ports; the DSP graph and tap ordering are unchanged. The scope is a separate physical unit cabled to the master output, not to the room-only return.
 
 The default CLI view discovers separate source devices, with an optional [visual rig definition](visual-rig.md) to give them named groups and shared enclosures. There is no implicit album-specific drum kit or voice assignment. The music devices feed a Voice Mixer, whose output is the actual music bus. Scopes for individual channels show observed component traces, not isolated post-mix stems. Selectors, knobs, and faders display serialized settings; the video does not edit them.
 

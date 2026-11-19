@@ -1,0 +1,37 @@
+"""Off-grid tabletop placement and stable colored rubber cable jackets."""
+import unittest
+
+from submediant.physical import _cable, cable_jacket, cable_path
+from submediant.rig_geometry import _overlaps, stagger_devices
+
+
+class RigGeometryTests(unittest.TestCase):
+    def test_off_grid_positions_keep_same_case_and_clearance(self):
+        base=[(50+i*168,70,126,102) for i in range(5)]
+        keys=["amp","chord","snare","lead","bass"]
+        limits=(25,38,850,180)
+        actual=stagger_devices(base,keys,bounds=limits)
+        self.assertEqual(actual,stagger_devices(base,keys,bounds=limits))
+        self.assertGreater(len({p[1] for p in actual}),2)
+        for index,(x,y,w,h) in enumerate(actual):
+            u,v,a,b=base[index]
+            self.assertEqual((w,h),(a,b))
+            self.assertLessEqual(abs(x-u),10)
+            self.assertLessEqual(abs(y-v),19)
+            self.assertTrue(limits[0]<=x and limits[1]<=y)
+            self.assertTrue(x+w<=limits[0]+limits[2] and y+h<=limits[1]+limits[3])
+            self.assertFalse(any(_overlaps((x,y,w,h),other,11) for other in actual[:index]))
+
+    def test_jackets_are_distinct_stable_and_not_the_trace(self):
+        paths=[cable_path(((20,y),"right"),((256,y),"left")) for y in range(20,150,7)]
+        palette={cable_jacket(path,True) for path in paths}
+        self.assertGreater(len(palette),3)
+        self.assertEqual([cable_jacket(p,False) for p in paths],
+                         [cable_jacket(tuple(list(p)),False) for p in paths])
+        try:
+            from PIL import Image, ImageDraw
+        except ImportError:
+            self.skipTest("Pillow is optional")
+        im=Image.new("RGB",(300,80))
+        _cable(ImageDraw.Draw(im),paths[0],True,"#ffffff",0.,42,jacket="#805332")
+        self.assertEqual(im.getpixel((120,20)),(128,83,50))
