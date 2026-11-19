@@ -172,11 +172,17 @@ def draw_instrument_rig(board,start,stop,helpers):
     from .rig_controls import paint_controls
     from .analog_face import paint_face_analog, paint_analog_meter
     from .rig_geometry import CaseLayers, stagger_devices
+    from .jewel_case import COVER_STAGE_SIZE, paint_jewel_case
 
     font,scope,meter,spectrum,_glow,amp,cut,timecode,_=helpers
     tube=board.tube
-    if not hasattr(board,"_floor"):
-        board._floor=floor((1280,720),tube)
+    cover=getattr(board,"cover",None)
+    show_case=getattr(board,"show_case",False) or cover is not None
+    size=COVER_STAGE_SIZE if show_case else (1280,720)
+    if not hasattr(board,"_floor") or board._floor.size!=size:
+        board._floor=floor(size,tube)
+        if show_case:
+            paint_jewel_case(board._floor,cover,title=board.title)
     if not hasattr(board,"_rig_pages"):
         board._settings={}
         board._rig_pages=rig_pages(board.instruments)

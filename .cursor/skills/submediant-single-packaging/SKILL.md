@@ -31,7 +31,9 @@ an arrangement and its packaging belong together, not in a duplicate song folder
    If finishing an album, make a distinct cover beside its tracklist; that cover
    does not replace the member singles’ covers. Check the specific rights basis
    of the historical edition, transcription, and visual assets independently.
-   Private source intake is not publication clearance.
+   Private source intake is not publication clearance. The component overview
+   uses adjacent `cover.png` automatically; unpackaged tracks show their name
+   on masking tape instead of provisional artwork.
 4. **Review the result.** Check the cover at thumbnail size. Inspect every
    exported PDF page at actual size for trim-safe, readable type and usable
    artwork. Verify the page dimensions, selectable text, clickable citations,
