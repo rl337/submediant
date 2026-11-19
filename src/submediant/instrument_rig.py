@@ -3,6 +3,8 @@ from dataclasses import dataclass
 
 import numpy as np
 
+KIT_BOX=(68,338,871,173)
+
 
 @dataclass(frozen=True)
 class RigPage:
@@ -125,6 +127,21 @@ def _port(box,side,i=0,n=1):
     return _unit(box,side,i,n)
 
 
+def _display_box(box):
+    x,y,w,h=box
+    return x+13,y+29,w-26,h-41
+
+
+def _kit_meter_box(kit_box, ch_x, ch_width, compact):
+    """Inset the complete signal widget, including the peak marker, in the glass."""
+    gx,gy,gw,gh=_display_box(kit_box)
+    bottom=gy+gh-4
+    height=12 if compact else 35
+    left=max(gx+4,ch_x+8)
+    right=min(gx+gw-4,ch_x+ch_width-14)
+    return left,bottom-height,max(1,right-left),height
+
+
 def draw_instrument_rig(board,start,stop,helpers):
     from PIL import ImageDraw
 
@@ -152,7 +169,7 @@ def draw_instrument_rig(board,start,stop,helpers):
     voice_boxes=_strip(38,923,len(m.channels),89,143)
     drum_mixer=(1014,373,211,128)
     drum_boxes=_strip(47,981,len(kit.channels),362,133,125) if not kit.enclosure else []
-    kit_box=(68,338,871,173)
+    kit_box=KIT_BOX
     master=(116,554,241,131)
     monitor=(469,560,708,129)
     chassis=[]
@@ -226,7 +243,7 @@ def draw_instrument_rig(board,start,stop,helpers):
     cable(_port(master,"right",2,3),_port(monitor,"left"),sig.get("output",empty),board.colors[0],
           ((408,660),(404,622)),True)
     for key,(x,y,w,h),kind in chassis:
-        paint_chassis(im,(x,y,w,h),tube,kind,key,(x+13,y+29,w-26,h-41))
+        paint_chassis(im,(x,y,w,h),tube,kind,key,_display_box((x,y,w,h)))
     d=ImageDraw.Draw(im)
 
     def header(page,xy):
@@ -346,7 +363,7 @@ def draw_instrument_rig(board,start,stop,helpers):
             if i:
                 d.line((cx-3,y+34,cx-3,y+h-12),fill=board.edge,width=1)
             d.text((cx+7,y+34),g.label.upper()[:max(1,(col-13)//7)],font=font(10,True),fill=board.ink)
-            authored=face(g,(cx+5,y+51,col-10,h-74),c,2)
+            authored=face(g,(cx+5,y+46,col-10,h-74),c,2)
             if not authored:
                 for j,n in enumerate(_settings(board,g,start,stop,cut)[:2]):
                     paint_controls(d,(cx+5,y+53+j*25,col-10,24),n,tube,font)
@@ -354,10 +371,9 @@ def draw_instrument_rig(board,start,stop,helpers):
                 meter(d,(cx+11,y+111,col-38,43),board._level(("drum",g.key),a),c)
                 glow(d,cx+col-29,y+120,board._level(("filament",g.key),a))
             elif tube:
-                scope(d,(cx+8,y+h-20,col-19,12),a,c)
+                scope(d,_kit_meter_box(kit_box,cx,col,True),a,c)
             else:
-                yy=y+h-20 if authored else y+111
-                spectrum(d,(cx+8,yy,col-22,12 if authored else 35),a,c,("drum",g.key))
+                spectrum(d,_kit_meter_box(kit_box,cx,col,authored),a,c,("drum",g.key))
 
     x,y,w,h=master
     d.text((x+13,y+9),"MASTER MIXER",font=font(13,True),fill=board.ink)

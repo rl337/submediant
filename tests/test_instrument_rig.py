@@ -3,7 +3,7 @@ import unittest
 from unittest.mock import patch
 from types import SimpleNamespace as Group
 
-from submediant.instrument_rig import _page, _port_labels, component_section_pages, rig_pages
+from submediant.instrument_rig import KIT_BOX, _display_box, _kit_meter_box, _page, _port_labels, component_section_pages, rig_pages
 
 
 class InstrumentRigLayoutTests(unittest.TestCase):
@@ -11,6 +11,22 @@ class InstrumentRigLayoutTests(unittest.TestCase):
         return [Group(key=f"{group_id}/{i}", kind=kind, label=f"custom_{i}",
                       defined=defined, group_id=group_id, group_label=title)
                 for i in range(count)]
+
+    def test_drum_meter_and_peak_marks_stay_inside_glass(self):
+        rack=KIT_BOX
+        gx,gy,gw,gh=_display_box(rack)
+        for count in range(1,9):
+            width=(rack[2]-37)/count
+            for i in range(count):
+                for compact in (False,True):
+                    x,y,w,h=_kit_meter_box(rack,int(rack[0]+19+i*width),int(width),compact)
+                    self.assertGreaterEqual(x,gx+4)
+                    self.assertGreater(y,gy)
+                    self.assertLessEqual(x+w,gx+gw-4)
+                    self.assertLessEqual(y+h,gy+gh-4)
+                    if compact:
+                        # Clear the authored face and its boundary labels.
+                        self.assertGreaterEqual(y,rack[1]+46+rack[3]-74)
 
     def test_component_face_paging_preserves_authored_sections_and_boundaries(self):
         stages=tuple(Group(id=k,label=k) for k in ("mixer","amp","tone","delay","output"))
