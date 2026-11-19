@@ -104,3 +104,79 @@ def chalk_label(draw, xy, text, *, size=14, anchor='lt'):
 def tape_label(draw, xy, text, *, size=14, anchor='lt'):
     """Letter a slightly skewed, torn strip of masking tape with marker."""
     _draw(draw, xy, text, size, anchor, True)
+
+
+@lru_cache(maxsize=160)
+def _painter_layout(text, size):
+    """Stable but independent tilts/tears, without disturbing the LED tape."""
+    from math import cos, radians, sin
+
+    width, strokes = _label(text, size, True)
+    if not strokes:
+        return 0, (), (), (), ()
+    key = int.from_bytes(blake2b(('painters:'+text).encode(),digest_size=8).digest(),'big')
+    rng = random.Random(key)
+    # Angle the actual torn strip and ink together; the hand lettering's
+    # existing slight rise remains too, like a quickly lettered cable label.
+    angle = radians((-1 if key & 1 else 1)*rng.uniform(3.2, 5.6))
+    ca, sa = cos(angle), sin(angle)
+    left, right = -7, width+7
+    top, bottom = -6, size+5
+    strip = [
+        (left+1,top+1), (right-1,top), (right+1,top+3),
+        (right-2,top+6), (right+2,top+10), (right,top+13),
+        (right+1,bottom-3), (right-1,bottom),
+        (left+1,bottom-1), (left-2,bottom-4), (left+1,bottom-7),
+        (left-1,top+11), (left+2,top+7), (left-2,top+4),
+    ]
+    center = width / 2
+    transformed = [((a-center)*ca-b*sa, (a-center)*sa+b*ca) for a,b in strip]
+    min_x, max_x = min(a for a,_ in transformed),max(a for a,_ in transformed)
+    min_y = min(b for _,b in transformed)
+
+    def point(a,b):
+        return ((a-center)*ca-b*sa-min_x, (a-center)*sa+b*ca-min_y)
+
+    outline = tuple(point(a,b) for a,b in strip)
+    ink = tuple(tuple(point(a,b+width*.014) for a,b in path) for path in strokes)
+    edge = (point(left+4,top+2),point(right-4,top+2),
+            point(left+4,bottom-2),point(right-4,bottom-2))
+    fibers = []
+    for _ in range(max(3,int(width//4))):
+        a = rng.uniform(left+3,right-3)
+        b = rng.uniform(top+3,bottom-3)
+        fibers.append((point(a,b),point(a+rng.uniform(.5,1.6),b)))
+    return max_x-min_x, outline, ink, edge, tuple(fibers)
+
+
+def painter_tape_label(draw, xy, text, *, size=14, anchor='lt'):
+    """Letter a torn, angled strip of blue painter's tape in black marker."""
+    width, border, ink, edge, fibers = _painter_layout(text, size)
+    if not border:
+        return
+    x,y=xy
+    if anchor=='rt':
+        x-=width
+    elif anchor=='mt':
+        x-=width/2
+    elif anchor!='lt':
+        raise ValueError('Expected a top anchor for a floor label')
+    # Keep the ink near the prior chalk anchor, not the outer tape margin.
+    if anchor=='lt':
+        x-=5
+    elif anchor=='rt':
+        x+=5
+    y-=3
+
+    def move(points, dx=0, dy=0):
+        return [(x+a+dx,y+b+dy) for a,b in points]
+
+    draw.polygon(move(border,1,2),fill='#435358')
+    draw.polygon(move(border),fill='#528aca')
+    draw.line(move(edge[:2]),fill='#70a3d8',width=1)
+    draw.line(move(edge[2:]),fill='#3e6ea7',width=1)
+    for j,fiber in enumerate(fibers):
+        draw.line(move(fiber),fill='#588dca' if j%3 else '#4e85c3')
+    for j,path in enumerate(ink):
+        draw.line(move(path),fill='#15171a' if j%3 else '#202023',
+                  width=1 if size<13 else 2)

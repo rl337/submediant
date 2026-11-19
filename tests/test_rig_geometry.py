@@ -35,3 +35,31 @@ class RigGeometryTests(unittest.TestCase):
         im=Image.new("RGB",(300,80))
         _cable(ImageDraw.Draw(im),paths[0],True,"#ffffff",0.,42,jacket="#805332")
         self.assertEqual(im.getpixel((120,20)),(128,83,50))
+
+
+class ChassisRotationTest(unittest.TestCase):
+    def test_rotation_stable_alternating_and_fitted(self):
+        from submediant.physical import atomcore_room_layout
+        from submediant.rig_geometry import case_angles, rotated_bounds, _overlaps
+        boxes=atomcore_room_layout()
+        angles=case_angles(boxes)
+        self.assertEqual(angles,case_angles(boxes))
+        self.assertTrue(min(angles.values()) < -3 < 3 < max(angles.values()))
+        footprints=[rotated_bounds(box,angles[k]) for k,box in boxes.items()]
+        for i,(x,y,w,h) in enumerate(footprints):
+            self.assertTrue(5<=x and x+w<=1275 and 5<=y and y+h<=715)
+            self.assertFalse(any(_overlaps(footprints[i],b,5.99) for b in footprints[i+1:]))
+
+    def test_rotated_plugs_meet_the_cable_along_socket_axis(self):
+        from submediant.rig_geometry import rotate_port
+        from submediant.physical import _unit, _heading, cable_path
+        a,b=(30,50,180,110),(340,100,180,110)
+        left=rotate_port(_unit(a,"right"),a,7)
+        right=rotate_port(_unit(b,"left"),b,-7)
+        cable=cable_path(left,right)
+        for end,tip,adjacent in ((left,cable[0],cable[1]),(right,cable[-1],cable[-2])):
+            point,axis=end
+            self.assertAlmostEqual(tip[0],point[0]+23*axis[0])
+            self.assertAlmostEqual(tip[1],point[1]+23*axis[1])
+            tangent=_heading(tip,adjacent)
+            self.assertGreater(sum(a*b for a,b in zip(tangent,axis)),.998)

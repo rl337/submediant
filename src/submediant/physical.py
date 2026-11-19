@@ -13,7 +13,14 @@ def _unit(rect,side,index=0,count=1):
 
 def _extended(p):
     (x,y),side=p
-    return (x+(-23 if side=='left' else 23),y)
+    vx,vy=_axis(side)
+    return x+23*vx,y+23*vy
+
+
+def _axis(side):
+    if isinstance(side,tuple):
+        return side
+    return (-1.,0.) if side=='left' else (1.,0.)
 
 
 def _vadd(a,b,scale=1.):
@@ -107,8 +114,9 @@ def cable_path(start_port,end_port,via=(),coil=False):
 @lru_cache(maxsize=1024)
 def _cached_path(start_port,end_port,via,coil):
     # A left-side plug points left as we leave it, but right as we enter it.
-    start=(-1.,0.) if start_port[1]=='left' else (1.,0.)
-    end=(1.,0.) if end_port[1]=='left' else (-1.,0.)
+    start=_axis(start_port[1])
+    direction=_axis(end_port[1])
+    end=(-direction[0],-direction[1])
     return tuple(_route(_extended(start_port),_extended(end_port),via,coil,
                         start_direction=start,end_direction=end))
 
@@ -155,13 +163,21 @@ def _plug(d,p,tube,accent,active):
     # jack, exposed quarter-inch tip/shaft, insulating ring, metal barrel and strain relief
     d.ellipse((x-6,y-6,x+6,y+6),fill='#211d18',outline='#b19a79' if tube else '#8d969b',width=2)
     def section(n,m,r,body,edge=None):
+        if isinstance(side,tuple):
+            vx,vy=side
+            d.polygon([(x+t*vx-q*vy,y+t*vy+q*vx) for t,q in ((n,-r),(m,-r),(m,r),(n,r))],fill=body,outline=edge)
+            return
         a,b=sorted((x+n*sign,x+m*sign))
         d.rounded_rectangle((a,y-r,b,y+r),radius=1,fill=body,outline=edge)
     section(1,7,2,'#dbccb5' if tube else '#d0d7df')
     section(5,6,2,'#2b2927')
     section(7,16,4,'#9d8869' if tube else '#83939f','#d7c2a4' if tube else '#c8d6de')
     section(15,23,3,'#40352d' if tube else '#252c35')
-    d.line((x+8*sign,y-2,x+14*sign,y-2),fill='#f2ddbc' if tube else '#ecf6fb')
+    if isinstance(side,tuple):
+        vx,vy=side
+        d.line([(x+t*vx+2*vy,y+t*vy-2*vx) for t in (8,14)],fill='#f2ddbc')
+    else:
+        d.line((x+8*sign,y-2,x+14*sign,y-2),fill='#f2ddbc' if tube else '#ecf6fb')
     if active:
         d.ellipse((x-3,y-3,x+3,y+3),outline=accent,width=1)
 
@@ -212,9 +228,10 @@ _ROOM_NAMES={
 }
 
 
-def room_wiring(nodes, layout=None):
+def room_wiring(nodes, layout=None, socket=None):
     """Fold delay nodes into one enclosure without folding their graph edges."""
     layout=_ROOM_LAYOUT if layout is None else layout
+    port_at=socket or (lambda k,*args:_unit(layout[k],*args))
     delays=sorted(k for k,n in nodes.items() if n['op']=='delay')
     records=[]
     return_ports=list(nodes['roomReturn']['inputs'])
@@ -224,20 +241,20 @@ def room_wiring(nodes, layout=None):
                 continue
             if dest in delays:
                 tap=delays.index(dest)
-                a=_unit(layout[src],'right',tap,len(delays))
-                b=_unit(layout['delay-bank'],'right',tap,len(delays))
+                a=port_at(src,'right',tap,len(delays))
+                b=port_at('delay-bank','right',tap,len(delays))
                 if layout is _ROOM_LAYOUT:
                     via=((1248-tap*3,290+tap*2),(1187-tap*6,b[0][1]))
                 else:
                     via=((1257+tap*2,301+tap*5),(1190-tap*6,b[0][1]))
             elif src in delays:
                 tap=delays.index(src)
-                a=_unit(layout['delay-bank'],'left',tap,len(delays))
-                b=_unit(layout[dest],'right',i,len(return_ports))
+                a=port_at('delay-bank','left',tap,len(delays))
+                b=port_at(dest,'right',i,len(return_ports))
                 via=()
             else:
-                a=_unit(layout[src],'right')
-                b=_unit(layout[dest],'left',i,len(n['inputs']))
+                a=port_at(src,'right')
+                b=port_at(dest,'left',i,len(n['inputs']))
                 via={
                     ('damped','roomTone'):((415,258),(478,277),(965,257)),
                     ('box','roomTone'):((632,237),(786,248),(960,238)),
@@ -249,7 +266,7 @@ def room_wiring(nodes, layout=None):
 
 def draw_rig(board,start,stop,helpers):
     from PIL import ImageDraw
-    from .materials import floor, paint_shadow, paint_chassis
+    from .materials import floor, paint_chassis
     from .rig_controls import controls_for, paint_controls
     from .analog_face import paint_face_analog, paint_analog_meter
     font,scope,meter,spectral,tube,amp,_slice,timecode,columns=helpers
@@ -265,42 +282,47 @@ def draw_rig(board,start,stop,helpers):
     values={name:_slice(q.samples,q.start_frame,start,stop) for name,q in shown.items()}
     sig={name:_slice(a,board.trace.start_frame,start,stop) for name,a in board.trace.signals.items()}
     room=all(n in nodes for n in _PASS) and len([n for n in nodes.values() if n['op']=='delay'])==8
-    from .rig_geometry import stagger_devices
+    from .rig_geometry import CaseLayers, stagger_devices
     if room:
         if tube_mode:
             boxes=atomcore_room_layout()
         else:
             boxes=_ROOM_LAYOUT
-        delays, records=room_wiring(nodes,boxes)
+
     else:
         delays=[]
         boxes=columns(list(nodes.values()),(40,70,1192,400))
         boxes=dict(zip(boxes,stagger_devices(list(boxes.values()),list(boxes),
                                  x_jitter=7,y_jitter=14,min_gap=4,bounds=(25,55,1225,435))))
         boxes.update(master=(187,502,150,100),monitor=(430,552,690,125))
+    layers=CaseLayers(im,boxes,tube_mode)
+    def port_at(k,*args):
+        return layers.socket(k,_unit(boxes[k],*args))
+    if room:
+        delays,records=room_wiring(nodes,boxes,port_at)
+    else:
         records=[]
         for dst,n in nodes.items():
             for i,(port,src) in enumerate(n['inputs'].items()):
                 if src in boxes:
-                    records.append((src,dst,port,_unit(boxes[src],'right'),
-                                    _unit(boxes[dst],'left',i,len(n['inputs'])),()))
+                    records.append((src,dst,port,port_at(src,'right'),
+                                    port_at(dst,'left',i,len(n['inputs'])),()))
     color={n:board.colors[i%len(board.colors)] for i,n in enumerate(nodes)}
     color.update(music=board.colors[0],drums=board.colors[1],room=board.colors[2],output=board.colors[3])
-    for box in boxes.values():
-        paint_shadow(im,box,tube_mode)
+    for name in boxes:
+        layers.shadow(name)
     d=ImageDraw.Draw(im)
     wiring=[(src,a,b,via,False) for src,_,_,a,b,via in records]
     # The wet return is only one contribution; the instrument monitor is driven by actual post-gain output.
-    master=boxes['master']; mon=boxes['monitor']
-    wet_input=_unit(master,'right',0,3)
+    wet_input=port_at('master','right',0,3)
     if room:
-        wiring.append(('room',_unit(boxes['roomReturn'],'left'),wet_input,
+        wiring.append(('room',port_at('roomReturn','left'),wet_input,
                        () if tube_mode else ((407,430),),False))
     for i,ch in enumerate(('music','drums'),1):
-        b=_unit(master,'left',i-1,2)
+        b=port_at('master','left',i-1,2)
         a=((42,b[0][1]-135+66*i),'right')
         wiring.append((ch,a,b,((105,b[0][1]-75+29*i),(145,b[0][1]-9)),True))
-    a=_unit(master,'right',2,3); b=_unit(mon,'left')
+    a=port_at('master','right',2,3); b=port_at('monitor','left')
     out_via=((401,538),(329,553),(294,578),(298,b[0][1])) if tube_mode else ((408,511),(377,549),(311,581))
     wiring.append(('output',a,b,out_via,True))
     empty=np.empty(0,dtype=np.int32)
@@ -313,17 +335,22 @@ def draw_rig(board,start,stop,helpers):
         display=(x+12,y+30,w-24,max(3,h-41))
         if tube_mode and kind!='monitor':
             display=None
-        paint_chassis(im,box,tube_mode,kind,name,display)
-    d=ImageDraw.Draw(im)
-    for name,box in boxes.items():
-        x,y,w,h=box
+        layer,d=layers.begin(name)
+        paint_chassis(layer,box,tube_mode,kind,name,display)
         if w<18 or h<18:
+            layers.end(name)
             continue
         if name=='monitor':
-            d.text((x+19,y+8),'OUTPUT MONITOR',font=font(12,True),fill=board.ink)
+            d.text((x+19,y+8),'CRT SIGNAL MONITOR' if tube_mode else 'OUTPUT MONITOR',font=font(12,True),fill=board.ink)
             d.text((x+w-17,y+8),timecode(start)+'  |  PCM',anchor='ra',font=font(11),fill=board.faint)
             d.text((x+22,y+37),board.title[:53],font=font(12,True),fill=board.faint)
-            scope(d,(x+24,y+58,w-48,h-73),sig.get('output',empty),board.colors[0])
+            if tube_mode:
+                from .crt import paint_crt_monitor
+                origin=board.trace.start_frame
+                history=_slice(board.trace.signals.get('output',empty),origin,max(origin,stop-4096),stop)
+                paint_crt_monitor(d,(x+24,y+55,w-48,h-62),history,font=font)
+            else:
+                scope(d,(x+24,y+58,w-48,h-73),sig.get('output',empty),board.colors[0])
         elif name=='master':
             d.text((x+11,y+8),'MASTER MIXER',font=font(12,True),fill=board.ink)
             for i,ch in enumerate(('music','drums','room','output')):
@@ -385,6 +412,8 @@ def draw_rig(board,start,stop,helpers):
                         cx,cy,cw,ch=chart
                         d.line((cx+cw*pos,cy,cx+cw*pos,cy+ch),fill=c,width=1)
                 else:spectral(d,chart,values[name],c,('pedal',name))
+        layers.end(name)
+    d=ImageDraw.Draw(im)
     done=set()
     for src,a,b,_,_ in wiring:
         level=amp(values.get(src,sig.get(src,empty)))
@@ -392,9 +421,9 @@ def draw_rig(board,start,stop,helpers):
             if p not in done:
                 _plug(d,p,tube_mode,color.get(src,board.ink),level>.09)
                 done.add(p)
-    from .chalk import chalk_label, tape_label
-    label_feed=chalk_label if tube_mode else tape_label
+    from .chalk import painter_tape_label, tape_label
+    label_feed=painter_tape_label if tube_mode else tape_label
     for i,ch in enumerate(('music','drums'),1):
-        y=_unit(master,'left',i-1,2)[0][1]-135+66*i
+        y=port_at('master','left',i-1,2)[0][1]-135+66*i
         label_feed(d,(21,y-25),ch.upper()+' FEED',size=12)
     return im

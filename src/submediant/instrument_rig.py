@@ -4,7 +4,7 @@ from dataclasses import dataclass
 import numpy as np
 
 KIT_BOX=(68,338,871,173)
-ATOMCORE_KIT_BOX=(49,327,888,197)
+ATOMCORE_KIT_BOX=(49,320,888,197)
 
 
 @dataclass(frozen=True)
@@ -146,12 +146,12 @@ def _kit_meter_box(kit_box, ch_x, ch_width, compact):
 def draw_instrument_rig(board,start,stop,helpers):
     from PIL import ImageDraw
 
-    from .materials import floor, paint_shadow, paint_chassis
-    from .chalk import chalk_label, tape_label
+    from .materials import floor, paint_chassis
+    from .chalk import painter_tape_label, tape_label
     from .physical import _plug, _cable, cable_path
     from .rig_controls import paint_controls
     from .analog_face import paint_face_analog, paint_analog_meter
-    from .rig_geometry import stagger_devices
+    from .rig_geometry import CaseLayers, stagger_devices
 
     font,scope,meter,spectrum,_glow,amp,cut,timecode,_=helpers
     tube=board.tube
@@ -218,8 +218,13 @@ def draw_instrument_rig(board,start,stop,helpers):
     if kit.enclosure:
         chassis.append(("casing:"+kit.label,kit_box,"bank"))
     chassis.extend((("master",master,"pedal"),("monitor",monitor,"monitor")))
-    for _,box,_ in chassis:
-        paint_shadow(im,box,tube)
+    layers=CaseLayers(im,{k:b for k,b,_ in chassis},tube)
+    by_box={b:k for k,b,_ in chassis}
+    kinds={k:kind for k,_,kind in chassis}
+    for key,_,_ in chassis:
+        layers.shadow(key)
+    def socket(box,*args):
+        return layers.socket(by_box[box], _port(box,*args))
     d=ImageDraw.Draw(im)
     connections=[]
     def cable(ap,bp,signal,color,via=(),coil=False,*,jacket=None):
@@ -233,21 +238,21 @@ def draw_instrument_rig(board,start,stop,helpers):
     # representation of the music bus. The shared output uses native music PCM,
     # not the sum of approximate group monitor taps.
     for i,(g,box) in enumerate(zip(m.channels,voice_boxes)):
-        ap=_port(box,"right")
-        bp=_port(voice_mixer,"left",i,len(voice_boxes))
+        ap=socket(box,"right")
+        bp=socket(voice_mixer,"left",i,len(voice_boxes))
         x,y=ap[0]
         ht=250+i*13
         cable(ap,bp,clip(g),board.colors[i%4],
               ((x+26,y+32),(x+31,ht),(886+i*9,ht),(922,bp[0][1])))
     if voice_boxes:
-        ap=_port(voice_mixer,"right")
-        bp=_port(master,"right",0,3)
+        ap=socket(voice_mixer,"right")
+        bp=socket(master,"right",0,3)
         cable(ap,bp,sig.get("music",empty),board.colors[0],
               ((1267,365),(1261,519),(779,524),(402,527),(399,bp[0][1])),True,jacket="#686440")
 
     for i,(g,box) in enumerate(zip(kit.channels,drum_boxes)):
-        ap=_port(box,"right")
-        bp=_port(drum_mixer,"left",i,len(drum_boxes))
+        ap=socket(box,"right")
+        bp=socket(drum_mixer,"left",i,len(drum_boxes))
         x,y=ap[0]; ht=503+i*6
         cable(ap,bp,clip(g),board.colors[i%4],((x+25,y+32),(x+30,ht),(972-i*5,ht),(988,bp[0][1])))
 
@@ -258,28 +263,30 @@ def draw_instrument_rig(board,start,stop,helpers):
         for group in kit.channels:
             part=clip(group)
             taps[:len(part)]+=part
-        ap=_port(kit_box,"right")
-        bp=_port(drum_mixer,"left")
+        ap=socket(kit_box,"right")
+        bp=socket(drum_mixer,"left")
         cable(ap,bp,taps,board.colors[1],((977,430),))
     if kit.channels:
-        ap=_port(drum_mixer,"right")
-        bp=_port(master,"left",0,2)
+        ap=socket(drum_mixer,"right")
+        bp=socket(master,"left",0,2)
         cable(ap,bp,sig.get("drums",empty),board.colors[1],
               ((1258,524),(1237,535),(59,542),(70,595)),jacket="#884e40")
 
     # Room input is explicitly a return (not another dry instrument). Its
     # waveform is separately represented in the mixer, even in this cutaway.
     if amp(sig.get("room",empty))>0. or np.any(board.trace.signals.get("room",empty)):
-        bp=_port(master,"left",1,2)
+        bp=socket(master,"left",1,2)
         ap=((29,632),"right")
         cable(ap,bp,sig.get("room",empty),board.colors[2],((64,647),(72,667)),True,jacket="#916941")
-        (chalk_label if tube else tape_label)(d,(17,697),"ROOM RETURN",size=10)
-    cable(_port(master,"right",2,3),_port(monitor,"left"),sig.get("output",empty),board.colors[0],
+        (painter_tape_label if tube else tape_label)(d,(17,675 if tube else 697),"ROOM RETURN",size=10)
+    cable(socket(master,"right",2,3),socket(monitor,"left"),sig.get("output",empty),board.colors[0],
           ((408,660),(404,622)),True,jacket="#5a4964")
-    for key,(x,y,w,h),kind in chassis:
-        display=_display_box((x,y,w,h)) if not tube or key=="monitor" else None
-        paint_chassis(im,(x,y,w,h),tube,kind,key,display)
-    d=ImageDraw.Draw(im)
+    def begin(box):
+        key=by_box[box]
+        lay,draw=layers.begin(key)
+        display=_display_box(box) if not tube or key=="monitor" else None
+        paint_chassis(lay,box,tube,kinds[key],key,display)
+        return draw
 
     def header(page,xy):
         if not page.channels:
@@ -287,10 +294,10 @@ def draw_instrument_rig(board,start,stop,helpers):
         label=page.label.upper()
         if page.count>1:
             label+=f"  /  PAGE {page.index} OF {page.count}"
-        (chalk_label if tube else tape_label)(d,xy,label[:98],size=12)
+        (painter_tape_label if tube else tape_label)(d,xy,label[:98],size=12)
 
     header(m,(50,24) if tube else (42,26))
-    header(kit,(83,301) if tube else (69,304))
+    header(kit,(66,284) if tube else (69,304))
 
     def face(group,box,tone,rows):
         # One enclosing device face, not a cable-level decomposition. Draw
@@ -357,6 +364,8 @@ def draw_instrument_rig(board,start,stop,helpers):
         return True
 
     def module(group,box,index,kind):
+        nonlocal d
+        d=begin(box)
         x,y,w,h=box
         a=clip(group); c=board.colors[index%4]
         d.text((x+12,y+9),group.label.upper()[:max(1,(w-31)//7)],font=font(11,True),fill=board.ink)
@@ -378,12 +387,16 @@ def draw_instrument_rig(board,start,stop,helpers):
         else:
             scope(d,(x+14,yy,w-28,height),a,c)
 
+        layers.end(by_box[box])
+
     for i,(g,b) in enumerate(zip(m.channels,voice_boxes)):
         module(g,b,i,"music")
     for i,(g,b) in enumerate(zip(kit.channels,drum_boxes)):
         module(g,b,i,"drum")
 
     def mixer(box,title,out,groups,bus,count):
+        nonlocal d
+        d=begin(box)
         x,y,w,h=box
         d.text((x+12,y+9),title,font=font(12,True),fill=board.ink)
         for i,g in enumerate(groups):
@@ -394,6 +407,7 @@ def draw_instrument_rig(board,start,stop,helpers):
             paint_analog_meter(d,(x+w-105,y+42,82,50),board._level(("analog-out",bus),sig.get(bus,empty)))
         else:
             scope(d,(x+w-100,y+51,74,48),sig.get(bus,empty),board.colors[count])
+        layers.end(by_box[box])
     if voice_boxes:
         declared=any(_declared(g) for page in all_m for g in page.channels)
         mixer(voice_mixer,"VOICE MIXER" if declared else "SOURCE MIXER",
@@ -404,6 +418,7 @@ def draw_instrument_rig(board,start,stop,helpers):
         mixer(drum_mixer,"DRUM SOURCE MIXER","DRUM BUS OUT",kit.channels,"drums",1)
 
     if kit.enclosure:
+        d=begin(kit_box)
         x,y,w,h=kit_box
         kit_title=kit.label.upper() if tube else f"{kit.label.upper()} / {len(kit.channels)} CHANNELS"
         d.text((x+17,y+9),kit_title,font=font(13,True),fill=board.ink)
@@ -429,6 +444,9 @@ def draw_instrument_rig(board,start,stop,helpers):
             else:
                 spectrum(d,_kit_meter_box(kit_box,cx,col,authored),a,c,("drum",g.key))
 
+        layers.end(by_box[kit_box])
+
+    d=begin(master)
     x,y,w,h=master
     d.text((x+13,y+9),"MASTER MIXER",font=font(13,True),fill=board.ink)
     for i,ch in enumerate(("music","drums","room","output")):
@@ -441,12 +459,21 @@ def draw_instrument_rig(board,start,stop,helpers):
         else:
             d.text((x+16,yy),ch.upper(),font=font(10,True),fill=color)
             d.rectangle((x+82,yy+2,x+82+(w-112)*v,yy+7),fill=color)
+    layers.end("master")
+    d=begin(monitor)
     x,y,w,h=monitor
-    d.text((x+13,y+9),"OUTPUT MONITOR",font=font(12,True),fill=board.ink)
+    d.text((x+13,y+9),"CRT SIGNAL MONITOR" if tube else "OUTPUT MONITOR",font=font(12,True),fill=board.ink)
     d.text((x+18,y+35),board.title[:55],font=font(12,True),fill=board.faint)
     if not tube:
         d.text((x+w-18,y+35),timecode(start)+" / 24 kHz",anchor="rt",font=font(11,True),fill=board.faint)
-    scope(d,(x+20,y+61,w-40,48),sig.get("output",empty),board.colors[0])
+    if tube:
+        from .crt import paint_crt_monitor
+        history=cut(board.trace.signals.get("output",empty),origin,max(origin,stop-4096),stop)
+        paint_crt_monitor(d,(x+20,y+54,w-40,h-61),history,font=font)
+    else:
+        scope(d,(x+20,y+61,w-40,48),sig.get("output",empty),board.colors[0])
+    layers.end("monitor")
+    d=ImageDraw.Draw(im)
     for p,color,a in connections:
         _plug(d,p,tube,color,amp(a)>.09)
     return im
