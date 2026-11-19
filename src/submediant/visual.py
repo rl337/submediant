@@ -173,95 +173,10 @@ class Board:
         return v
 
     def image(self,start,stop):
-        from PIL import Image,ImageDraw
-        im=Image.new('RGB',(W,H),self.bg);d=ImageDraw.Draw(im)
-        for y in range(0,H,12):
-            d.line((0,y,W,y),fill='#35251b' if self.tube else '#121f30')
-        if not self.tube:
-            for x in range(0,W,18):
-                d.line((x,113,x,568),fill='#132132')
-        for b in [(28,18,1252,107),(28,567,1252,693)]:
-            d.rounded_rectangle(b,radius=10,fill=self.panel,outline=self.edge,width=2)
-            for x in (b[0]+13,b[2]-13):
-                for y in (b[1]+12,b[3]-12):
-                    d.ellipse((x-2,y-2,x+2,y+2),fill=self.faint)
-        d.text((57,29),self.name,font=font(34,True),fill=self.ink)
-        d.text((60,77),self.subtitle,font=font(13,True),fill=self.colors[0])
-        d.text((1214,40),self.title[:50],anchor='ra',font=font(19,True),fill=self.ink)
-        d.text((1214,77),f'SAMPLE CLOCK  {_time(start)}  /  24 kHz MONO',anchor='ra',font=font(13),fill=self.faint)
-        key,group=self._components(start,stop)
-        data={k:_slice(a,self.trace.start_frame,start,stop) for k,a in self.trace.signals.items()}
-        self._master(d,data,stop-start)
-        if not group:
-            d.text((640,330),'NO ACTIVE PATCH IN THIS INTERVAL',anchor='mm',font=font(20,True),fill=self.faint)
-            return im
-        nodes=[q.node for q in group]; lookup={q.node['id']:q for q in group}
-        values={k:_slice(q.samples,q.start_frame,start,stop) for k,q in lookup.items()}
-        coords=_columns(nodes,(45,148,1190,402))
-        color={k:self.colors[i%len(self.colors)] for i,k in enumerate(lookup)}
-        outs={};ins={}
-        for n in nodes:
-            x,y,w,h=coords[n['id']]
-            outs[n['id']]=(x+w,y+h//2)
-            for i,p in enumerate(n['inputs'],1):
-                ins[n['id'],p]=(x,y+20+(h-20)*i//(len(n['inputs'])+1))
-        for n in nodes:
-            for port,source in n['inputs'].items():
-                if source not in outs:continue
-                cord=_line(outs[source],ins[n['id'],port]);g=_gain(values[source])
-                d.line(cord,fill=self.bg,width=6)
-                d.line(cord,fill=color[source] if g>.28 else self.edge,width=2)
-                if g>.30:
-                    dot=cord[(start//210)%len(cord)]
-                    d.ellipse((dot[0]-2,dot[1]-2,dot[0]+2,dot[1]+2),fill=color[source])
-        for n in nodes:
-            name=n['id']; q=lookup[name]; x,y,w,h=coords[name]; c=color[name]
-            k=(q.bundle,q.asset,q.scope,name)
-            level=self._level(k,values[name])
-            if h<18 or w<30:
-                d.rectangle((x,y,x+w,y+h),fill=self.panel,outline=c)
-                continue
-            d.rounded_rectangle((x,y,x+w,y+h),radius=4,outline=c if level>.46 else self.edge,fill=self.panel)
-            d.rectangle((x+2,y+2,x+w-2,y+20),fill='#634028' if self.tube else '#244355')
-            f=font(11 if w>95 else 9,True)
-            name_limit=max(1,(w-17)//7)
-            heading=n['op'].replace('lowpass','low-pass').upper()
-            if h<=65 and n['op']=='delay':heading+=' / '+_param(n)
-            d.text((x+6,y+4),heading[:name_limit],font=f,fill=self.ink)
-            top=y+23; left=x+(46 if len(n['inputs'])>1 else 8)
-            if h>65:
-                d.text((x+(17 if len(n['inputs'])>1 else 8),y+22),(name+' / '+_param(n))[:max(1,(w-16)//6)],font=font(9),fill=self.faint)
-                top+=13
-            if self.tube and h>=43 and w>=72:_tube(d,x+w-21,y+4,level)
-            chart=(left,top,max(7,x+w-10-left),max(5,y+h-4-top))
-            op=n['op'];a=values[name]
-            if self.tube and op in ('input','mix','gain','multiply','delay','split3'):
-                _meter(d,chart,level,c)
-            elif not self.tube and op in ('input','mix','gain','multiply','noise','split3'):
-                self._spectrum(d,chart,a,c,k)
-            else:
-                if op in ('lowpass','delay'):
-                    src=next(iter(n['inputs'].values()),None)
-                    if src in values:_scope(d,chart,values[src],self.edge)
-                _scope(d,chart,a,c)
-            if op in ('transport','envelope'):
-                p=n['params']; end=max(1,p.get('durationMs',0)*24 if op=='transport' else q.source_offset_frames+len(q.samples))
-                path=[(v['atMs']*24/end,v['positionMilli']/1000) for v in p['points']] if op=='transport' else [(0,0),(min(.48,p['attackMs']*24/end),1),(max(.52,1-p['releaseMs']*24/end),1),(1,0)]
-                xx,yy,ww,hh=chart
-                d.line([(xx+u*ww,yy+hh-v*hh) for u,v in path],fill=self.faint,width=1)
-                t=np.clip((start-q.origin_frame)/end,0,1);xp=xx+t*ww
-                d.line((xp,yy,xp,yy+hh),fill=c,width=2)
-            x0,y0=outs[name]
-            d.ellipse((x0-4,y0-4,x0+4,y0+4),fill=self.bg,outline=c,width=2)
-            for p,src in n['inputs'].items():
-                xx,yy=ins[name,p]
-                d.ellipse((xx-4,yy-4,xx+4,yy+4),fill=self.bg,outline=color.get(src,self.faint),width=2)
-                if len(n['inputs'])>1 and h>=65 and yy>=y+34:
-                    d.text((xx+6,yy),p[:8],anchor='lm',font=font(8),fill=self.faint)
-        d.text((49,122),f'PATCH RACK  /  {key[1].upper()} : {key[2].upper()}',
-               font=font(13,True),fill=self.faint)
-        d.text((1228,122),f'{len(nodes):02d} LIVE MODULES  //  {sum(len(n["inputs"]) for n in nodes):02d} LINKS',anchor='ra',font=font(12),fill=self.faint)
-        return im
+        from .physical import draw_rig
+
+        return draw_rig(self,start,stop,(
+            font,_scope,_meter,self._spectrum,_tube,_gain,_slice,_time,_columns))
 
     def _master(self,d,data,frames):
         d.text((53,581),'FINAL WAVEFORM  /  MONO',font=font(13,True),fill=self.ink)
