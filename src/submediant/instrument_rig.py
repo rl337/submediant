@@ -221,6 +221,22 @@ def draw_instrument_rig(board,start,stop,helpers):
     layers=CaseLayers(im,{k:b for k,b,_ in chassis},tube)
     by_box={b:k for k,b,_ in chassis}
     kinds={k:kind for k,_,kind in chassis}
+    # Tape is part of the floor, beneath shadows, wires, and hardware.
+    d=ImageDraw.Draw(im)
+    def header(page,xy):
+        if not page.channels:
+            return
+        label=page.label.upper()
+        if page.count>1:
+            label+=f"  /  PAGE {page.index} OF {page.count}"
+        (painter_tape_label if tube else tape_label)(d,xy,label[:98],size=12)
+
+    header(m,(50,24) if tube else (42,26))
+    header(kit,(66,269) if tube else (69,304))
+
+    has_room_return=amp(sig.get("room",empty))>0. or np.any(board.trace.signals.get("room",empty))
+    if has_room_return:
+        (painter_tape_label if tube else tape_label)(d,(17,675 if tube else 697),"ROOM RETURN",size=10)
     for key,_,_ in chassis:
         layers.shadow(key)
     def socket(box,*args):
@@ -274,11 +290,10 @@ def draw_instrument_rig(board,start,stop,helpers):
 
     # Room input is explicitly a return (not another dry instrument). Its
     # waveform is separately represented in the mixer, even in this cutaway.
-    if amp(sig.get("room",empty))>0. or np.any(board.trace.signals.get("room",empty)):
+    if has_room_return:
         bp=socket(master,"left",1,2)
         ap=((29,632),"right")
         cable(ap,bp,sig.get("room",empty),board.colors[2],((64,647),(72,667)),True,jacket="#916941")
-        (painter_tape_label if tube else tape_label)(d,(17,675 if tube else 697),"ROOM RETURN",size=10)
     cable(socket(master,"right",2,3),socket(monitor,"left"),sig.get("output",empty),board.colors[0],
           ((408,660),(404,622)),True,jacket="#5a4964")
     def begin(box):
@@ -287,17 +302,6 @@ def draw_instrument_rig(board,start,stop,helpers):
         display=_display_box(box) if not tube or key=="monitor" else None
         paint_chassis(lay,box,tube,kinds[key],key,display)
         return draw
-
-    def header(page,xy):
-        if not page.channels:
-            return
-        label=page.label.upper()
-        if page.count>1:
-            label+=f"  /  PAGE {page.index} OF {page.count}"
-        (painter_tape_label if tube else tape_label)(d,xy,label[:98],size=12)
-
-    header(m,(50,24) if tube else (42,26))
-    header(kit,(66,269) if tube else (69,304))
 
     def face(group,box,tone,rows):
         # One enclosing device face, not a cable-level decomposition. Draw

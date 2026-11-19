@@ -309,22 +309,30 @@ def draw_rig(board,start,stop,helpers):
                                     port_at(dst,'left',i,len(n['inputs'])),()))
     color={n:board.colors[i%len(board.colors)] for i,n in enumerate(nodes)}
     color.update(music=board.colors[0],drums=board.colors[1],room=board.colors[2],output=board.colors[3])
-    for name in boxes:
-        layers.shadow(name)
-    d=ImageDraw.Draw(im)
     wiring=[(src,a,b,via,False) for src,_,_,a,b,via in records]
     # The wet return is only one contribution; the instrument monitor is driven by actual post-gain output.
     wet_input=port_at('master','right',0,3)
     if room:
         wiring.append(('room',port_at('roomReturn','left'),wet_input,
                        () if tube_mode else ((407,430),),False))
+    feed_labels=[]
     for i,ch in enumerate(('music','drums'),1):
         b=port_at('master','left',i-1,2)
         a=((42,b[0][1]-135+66*i),'right')
+        feed_labels.append(((21,a[0][1]-25),ch.upper()+' FEED'))
         wiring.append((ch,a,b,((105,b[0][1]-75+29*i),(145,b[0][1]-9)),True))
     a=port_at('master','right',2,3); b=port_at('monitor','left')
     out_via=((401,538),(329,553),(294,578),(298,b[0][1])) if tube_mode else ((408,511),(377,549),(311,581))
     wiring.append(('output',a,b,out_via,True))
+    # Paint on the floor before placing any shadows, cables, or controls.
+    d=ImageDraw.Draw(im)
+    from .chalk import painter_tape_label, tape_label
+    label_feed=painter_tape_label if tube_mode else tape_label
+    for xy,label in feed_labels:
+        label_feed(d,xy,label,size=12)
+    for name in boxes:
+        layers.shadow(name)
+    d=ImageDraw.Draw(im)
     empty=np.empty(0,dtype=np.int32)
     for src,a,b,via,coil in wiring:
         level=amp(values.get(src,sig.get(src,empty)))
@@ -421,9 +429,4 @@ def draw_rig(board,start,stop,helpers):
             if p not in done:
                 _plug(d,p,tube_mode,color.get(src,board.ink),level>.09)
                 done.add(p)
-    from .chalk import painter_tape_label, tape_label
-    label_feed=painter_tape_label if tube_mode else tape_label
-    for i,ch in enumerate(('music','drums'),1):
-        y=port_at('master','left',i-1,2)[0][1]-135+66*i
-        label_feed(d,(21,y-25),ch.upper()+' FEED',size=12)
     return im
