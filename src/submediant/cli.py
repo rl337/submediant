@@ -20,12 +20,13 @@ def main(argv=None):
     for p in (audio, video):
         p.add_argument("sequence", type=Path)
         p.add_argument("output", type=Path)
+    video.add_argument("--view", choices=("instruments", "circuit"))
     video.add_argument("--skin", choices=("led-city", "vacuum-tube-core"), default="led-city")
     video.add_argument("--start", type=float, default=0, metavar="SECONDS")
     video.add_argument("--duration", type=float, metavar="SECONDS")
     video.add_argument("--fps", type=int, default=30)
     video.add_argument("--title", default="Submediant")
-    video.add_argument("--focus", nargs=2, metavar=("BUNDLE", "ASSET"), default=("room", "room"))
+    video.add_argument("--focus", nargs=2, metavar=("BUNDLE", "ASSET"), default=None)
     args = parser.parse_args(args0)
     try:
         seq = json.loads(args.sequence.read_text(encoding="utf-8"))
@@ -35,7 +36,8 @@ def main(argv=None):
             from .visual import render_video
             render_video(seq, args.output, skin=args.skin, start_seconds=args.start,
                          duration_seconds=args.duration, fps=args.fps, title=args.title,
-                         focus=tuple(args.focus))
+                         focus=tuple(args.focus or ("room","room")),
+                         view=args.view or ("circuit" if args.focus else "instruments"))
         print(args.output)
         return 0
     except (ValueError, KeyError, OSError, ImportError, RuntimeError) as exc:

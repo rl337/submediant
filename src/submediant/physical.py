@@ -1,5 +1,6 @@
 """Physical stage blocking, patch plugs and cable routing for focused Wiggle graphs."""
 import math
+from functools import lru_cache
 import numpy as np
 
 
@@ -14,34 +15,101 @@ def _extended(p):
     return (x+(-23 if side=='left' else 23),y)
 
 
-def _quad(a,b,c):
-    return [((1-t)**2*a[0]+2*(1-t)*t*b[0]+t*t*c[0],
-             (1-t)**2*a[1]+2*(1-t)*t*b[1]+t*t*c[1]) for t in np.linspace(0,1,17)]
+def _vadd(a,b,scale=1.):
+    return (a[0]+b[0]*scale,a[1]+b[1]*scale)
 
 
-def _route(a,b,via=(),coil=False):
-    pts=[a,*via,b]
-    if len(pts)==2:
-        dx=max(24,abs(b[0]-a[0])*.36)
-        s=1 if b[0]>=a[0] else -1
-        return [((1-t)**3*a[0]+3*(1-t)**2*t*(a[0]+s*dx)+3*(1-t)*t*t*(b[0]-s*dx)+t**3*b[0],
-                 (1-t)**3*a[1]+3*(1-t)**2*t*a[1]+3*(1-t)*t*t*b[1]+t**3*b[1])
-                for t in np.linspace(0,1,40)]
-    out=[a]; here=a
-    for i in range(1,len(pts)-1):
-        corner=pts[i]; to=pts[i+1]
-        pre=tuple(.13*here[j]+.87*corner[j] for j in (0,1))
-        post=tuple(.83*corner[j]+.17*to[j] for j in (0,1))
-        out.extend(_quad(pre,corner,post)); here=post
-        if coil and i==1:
-            dx,dy=post[0]-pre[0],post[1]-pre[1]
-            theta=math.atan2(dy,dx)
-            # A physically slack loop wraps back across itself only at its entry.
-            radius=23
-            for t in np.linspace(0,2*math.pi,45):
-                out.append((post[0]+radius*math.sin(t)*math.cos(theta)-radius*(1-math.cos(t))*math.sin(theta),
-                            post[1]+radius*math.sin(t)*math.sin(theta)+radius*(1-math.cos(t))*math.cos(theta)))
-    return out+[b]
+def _heading(a,b):
+    dist=math.dist(a,b)
+    return ((b[0]-a[0])/dist,(b[1]-a[1])/dist) if dist else (0.,0.)
+
+
+def _bezier(a,b,c,d,steps):
+    out=[]
+    for i in range(1,steps+1):
+        t=i/steps
+        u=1-t
+        out.append(tuple(u**3*a[j]+3*u*u*t*b[j]+3*u*t*t*c[j]+t**3*d[j]
+                         for j in range(2)))
+    return out
+
+
+def _straight(out,b,spacing=4):
+    a=out[-1]
+    n=max(1,math.ceil(math.dist(a,b)/spacing))
+    out.extend((a[0]+(b[0]-a[0])*i/n,a[1]+(b[1]-a[1])*i/n)
+               for i in range(1,n+1))
+
+
+def _route(a,b,via=(),coil=False,*,start_direction=None,end_direction=None):
+    """Tangent-aligned cubic Béziers joined by straight cable; no hard vertices.
+
+    End directions are vectors in order of travel.  Optional slack is a real
+    loop tangent to the entering and leaving portion, not a jagged spiral.
+    """
+    if not via and not coil:
+        heading=_heading(a,b)
+        if heading==(0.,0.):
+            return [a,b]
+        tin=start_direction or heading
+        tout=end_direction or heading
+        reach=max(12.,math.dist(a,b)*.43)
+        return [a]+_bezier(a,_vadd(a,tin,reach),_vadd(b,tout,-reach),b,
+                           max(34,math.ceil(math.dist(a,b)/2)))
+    points=[a,*via,b]
+    lead=min(29.,max(14.,math.dist(a,b)*.14))
+    if start_direction:
+        points.insert(1,_vadd(a,start_direction,lead))
+    if end_direction:
+        points.insert(-1,_vadd(b,end_direction,-lead))
+    points=[p for i,p in enumerate(points) if not i or p!=points[i-1]]
+    out=[a]
+    spans=[]
+    for x,y,z in zip(points,points[1:],points[2:]):
+        vin,vout=_heading(x,y),_heading(y,z)
+        back=min(58.,math.dist(x,y)*.44)
+        onward=min(58.,math.dist(y,z)*.44)
+        pre,post=_vadd(y,vin,-back),_vadd(y,vout,onward)
+        spans.append((pre,_vadd(pre,vin,back*.61),_vadd(post,vout,-onward*.61),post))
+    # Coil uses the first sufficiently long straight after any plug lead.
+    legs=[(a if i==0 else spans[i-1][-1],span[0]) for i,span in enumerate(spans)]
+    legs.append((spans[-1][-1] if spans else a,b))
+    distances=[math.dist(*leg) for leg in legs]
+    coil_leg=max(range(len(legs)),key=lambda i:distances[i]) if coil else -1
+    for i,(_,target) in enumerate(legs):
+        if i==coil_leg and distances[i]>1.:
+            x,y=out[-1]
+            mid=((x+target[0])/2,(y+target[1])/2)
+            _straight(out,mid)
+            vx,vy=_heading(mid,target)
+            inward=-1 if mid[1]>555 else 1
+            radius=24
+            for j in range(1,65):
+                t=2*math.pi*j/64
+                dr=radius*math.sin(t)
+                side=inward*radius*(1-math.cos(t))
+                out.append((mid[0]+vx*dr-vy*side,mid[1]+vy*dr+vx*side))
+            out[-1]=mid
+        _straight(out,target)
+        if i<len(spans):
+            x,c1,c2,y=spans[i]
+            count=max(33,math.ceil((math.dist(x,c1)+math.dist(c1,c2)+math.dist(c2,y))/2))
+            out.extend(_bezier(x,c1,c2,y,count))
+    return out
+
+
+def cable_path(start_port,end_port,via=(),coil=False):
+    """Generate an immutable path exiting and entering the actual plugs."""
+    return _cached_path(start_port,end_port,tuple(via),coil)
+
+
+@lru_cache(maxsize=1024)
+def _cached_path(start_port,end_port,via,coil):
+    # A left-side plug points left as we leave it, but right as we enter it.
+    start=(-1.,0.) if start_port[1]=='left' else (1.,0.)
+    end=(1.,0.) if end_port[1]=='left' else (-1.,0.)
+    return tuple(_route(_extended(start_port),_extended(end_port),via,coil,
+                        start_direction=start,end_direction=end))
 
 
 def _cable(d,path,tube,color,live,start):
@@ -73,7 +141,7 @@ def _plug(d,p,tube,accent,active):
 _PASS=('bus','damped','box','sub','invert','withoutSub','roomTone','roomReturn')
 _ROOM_LAYOUT={
     'bus':(61,134,130,102), 'damped':(250,104,135,104), 'box':(446,129,135,104),
-    'sub':(625,68,137,99), 'invert':(624,238,134,97), 'withoutSub':(815,115,140,105),
+    'sub':(650,68,137,99), 'invert':(618,248,134,103), 'withoutSub':(842,115,140,105),
     'roomTone':(1030,165,171,113), 'delay-bank':(671,364,415,164), 'roomReturn':(435,380,148,138),
     'master':(211,366,150,126), 'monitor':(353,565,711,123),
 }
@@ -108,8 +176,8 @@ def room_wiring(nodes):
                 b=_unit(_ROOM_LAYOUT[dest],'left',i,len(n['inputs']))
                 via={
                     ('damped','roomTone'):((415,258),(478,277),(965,257)),
-                    ('box','roomTone'):((597,222),(591,239),(786,245),(960,235)),
-                    ('invert','withoutSub'):((775,280),(793,241)),
+                    ('box','roomTone'):((632,237),(786,248),(960,238)),
+                    ('invert','withoutSub'):((798,281),(806,212)),
                 }.get((src,dest),())
             records.append((src,dest,port,a,b,via))
     return delays,records
@@ -118,6 +186,7 @@ def room_wiring(nodes):
 def draw_rig(board,start,stop,helpers):
     from PIL import ImageDraw
     from .materials import floor, paint_shadow, paint_chassis
+    from .rig_controls import controls_for, paint_controls
     font,scope,meter,spectral,tube,amp,_slice,timecode,columns=helpers
     tube_mode=board.tube
     def substrate():
@@ -164,7 +233,7 @@ def draw_rig(board,start,stop,helpers):
     empty=np.empty(0,dtype=np.int32)
     for src,a,b,via,coil in wiring:
         level=amp(values.get(src,sig.get(src,empty)))
-        _cable(d,_route(_extended(a),_extended(b),via,coil),tube_mode,color.get(src,board.ink),level,start)
+        _cable(d,cable_path(a,b,via,coil),tube_mode,color.get(src,board.ink),level,start)
     for name,box in boxes.items():
         x,y,w,h=box
         kind='bank' if name=='delay-bank' else 'monitor' if name=='monitor' else 'pedal'
@@ -211,9 +280,13 @@ def draw_rig(board,start,stop,helpers):
                 elif 'attackMs' in p:arg=f"A {p['attackMs']} R {p['releaseMs']} ms"
                 elif 'delayMs' in p:arg=f"{p['delayMs']} ms"
                 elif 'semitones' in p:arg=f"{p['semitones']:+d} st"
-                if arg:d.text((x+13,y+h-23),arg,font=font(9),fill=board.faint)
+                knobs=w>=99 and h>=79 and bool(controls_for(n))
+                if knobs:
+                    paint_controls(d,(x+11,y+h-30,w-22,26),n,tube_mode,font)
+                elif arg:
+                    d.text((x+13,y+h-21),arg,font=font(9),fill=board.faint)
                 g=board._level(('pedal',name),values[name])
-                chart=(x+18,y+38,max(4,w-36),max(4,h-66))
+                chart=(x+18,y+31,max(4,w-36),max(7,h-66))
                 if tube_mode:
                     meter(d,chart,g,c)
                     if w>84:tube(d,x+w-24,y+7,g)

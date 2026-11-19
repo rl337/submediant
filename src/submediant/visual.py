@@ -199,7 +199,7 @@ class Board:
 
 
 def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration_seconds=None,
-                 fps=30,title='Submediant',focus=('room','room')):
+                 fps=30,title='Submediant',focus=('room','room'),view='circuit'):
     """Mux trace frames with the same lossless, sample-aligned audio excerpt."""
     from .sequence import replay
     from .trace import RenderTrace
@@ -219,9 +219,18 @@ def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration
         raise ValueError(f'Video excerpts must be no longer than {MAX_VIDEO_SECONDS} seconds')
     stop=min(stop,start+round(duration_seconds*rate))
     intervals=list(frame_intervals(start,stop,rate,fps))
-    trace=RenderTrace(start_frame=start,stop_frame=stop,focus=focus)
+    if view not in ('circuit','instruments'):
+        raise ValueError('Unknown video view')
+    trace=RenderTrace(start_frame=start,stop_frame=stop,focus=focus if view=='circuit' else None)
     pcm=replay(sequence,trace=trace)
     board=Board(trace,skin,title)
+    if view=='instruments':
+        from .instruments import instrument_groups
+        from .instrument_rig import draw_instrument_rig
+        board.instruments=instrument_groups(sequence,trace)
+        frame_image=lambda a,b:draw_instrument_rig(board,a,b,(font,_scope,_meter,board._spectrum,_tube,_gain,_slice,_time,_columns))
+    else:
+        frame_image=board.image
     out=Path(destination)
     out.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.TemporaryDirectory() as tmp:
@@ -236,7 +245,7 @@ def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration
         with errors.open('wb') as log:
             proc=subprocess.Popen(cmd,stdin=subprocess.PIPE,stderr=log)
             try:
-                for a,b in intervals:proc.stdin.write(board.image(a,b).tobytes())
+                for a,b in intervals:proc.stdin.write(frame_image(a,b).tobytes())
                 proc.stdin.close()
             except BrokenPipeError:
                 proc.wait()
