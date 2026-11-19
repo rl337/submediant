@@ -1,0 +1,52 @@
+# Agent guide
+
+This repository is **Submediant**, a Python composition and rendering project descended from a ChucK-inspired prototype. The first milestone is faithful Wiggle VM interoperability; preserve the distinction between importing an authored performance and composing a new one.
+
+## Before you change anything
+
+1. Read this file and `.cursor/rules/` (always-apply rules first).
+2. Check `docs/requirements/` for any constraints that already exist.
+3. Before changing compatibility behavior, read [the Wiggle interoperability requirements](docs/requirements/wiggle-interop.md) and the `wiggle-conformance` skill.
+
+## Where things live
+
+| Kind | Location |
+|------|----------|
+| Always-on guidance | `.cursor/rules/*.mdc` with `alwaysApply: true` |
+| Opt-in / stack guidance | `.cursor/rules/*.mdc` with `alwaysApply: false` (e.g. DI-first) |
+| Repeatable workflows | `.cursor/skills/<name>/SKILL.md` (canonical); `.agents/skills/` (Codex discovery wrappers) |
+| Product / tech requirements | `docs/requirements/` |
+| Non-normative research | `docs/inspiration/` (REQ-04 — not authority) |
+| Architecture notes | `docs/architecture/` |
+| Why these skills exist | `docs/meta/COMMON-THREADS.md` |
+| Editor defaults | `.vscode/`, `.editorconfig` |
+| Secrets / local env | `.env/` only (gitignored + dockerignored; see `env-secrets`) |
+
+## Skills
+
+| Skill | Use when |
+|-------|----------|
+| `bootstrap-new-project` | Starting a new repo from this template |
+| `di-config-ownership` | Settings/provider knobs in pyiv DI projects |
+| `project-docs` | Writing or syncing `docs/` + README |
+| `data-driven-tests` | Fixture matrices instead of clone tests |
+| `user-stories` | Acceptance stories tied to validation |
+| `write-requirements` | Normative MUST/SHOULD under `docs/requirements/` |
+| `docker-dev-workflow` | Reproducible CLI/tests via Docker |
+| `ub-mode` | `/ub-mode` — Make it Work → Right → Practice (see also `work-right-practice` rule) |
+| `skill-eval-gate` | Before/after/no-skill evals before promoting a skill revision |
+| `fresh-context-review` | Independent spec review with no author-context leakage |
+| `wiggle-conformance` | Importing, rendering, or verifying Wiggle assets and sequences |
+
+## Writing new meta
+
+- **Rules** — short, enforceable, one concern per file. Use `alwaysApply: true` sparingly.
+- **Skills** — procedural “how to do X” with clear trigger descriptions in frontmatter.
+- **Requirements** — durable decisions and constraints (must/should), not chat notes. Follow `write-requirements` and `docs/requirements/requirements-style.md`.
+- **Requirements → skills** — when requirements are added or change, create or update `.cursor/skills/` in the same effort (see `.cursor/rules/requirements-skills-sync.mdc`).
+
+## Do not
+
+- Commit anything under `.env/` (except the tracked `.env/README.md`), or put secrets anywhere else in the tree.
+- Claim interoperability from a listening comparison alone; prove the supported scope with fixtures.
+- Commit complete private sessions or rendered albums merely to run tests; use a distributable example fixture and store generated output under ignored build paths.

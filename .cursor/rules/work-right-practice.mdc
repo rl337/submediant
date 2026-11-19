@@ -1,0 +1,17 @@
+---
+description: Every code change follows Make it Work, then Make it Right, then Practice — see ub-mode skill for the full checklist
+alwaysApply: true
+---
+
+# Work → Right → Practice
+
+For every code change, follow this order:
+
+1. **Make it Work** — smallest honest edit; data shape before logic; failing test before production change when an honest test is practical; do not bolt a new requirement onto a bad design.
+2. **Make it Right** — fix root causes; sequence verifiable units; test behavior (not implementation); reduce complexity/duplication when project quality gates exist.
+3. **Practice** — keep the thread small; report what you did and how you proved it; commit/push **only when the user asks**.
+
+Details, anti-patterns, and optional crapper/dryer/mutator gates:
+`.cursor/skills/ub-mode/SKILL.md`. Invoke when the user runs `/ub-mode` or asks for the reduced principles.
+
+Do not expand scope in “Make it Right” beyond what the change needs. Prefer subtracting complexity before adding.
