@@ -8,7 +8,7 @@ import unittest
 import numpy as np
 
 from submediant import RenderTrace, replay
-from submediant.instruments import instrument_groups
+from submediant.instruments import harbor_visual_rig, instrument_groups
 
 
 class InstrumentsTests(unittest.TestCase):
@@ -16,6 +16,7 @@ class InstrumentsTests(unittest.TestCase):
     def setUpClass(cls):
         path=Path(__file__).parent/'fixtures'/'black-canal.sequence.json.gz'
         cls.seq=json.loads(gzip.decompress(path.read_bytes()))
+        cls.seq['visualRig']=harbor_visual_rig(cls.seq)
         cls.trace=RenderTrace(int(34.4*24000),int(40.5*24000))
         cls.wav=replay(cls.seq,trace=cls.trace)
         cls.groups={g.key:g for g in instrument_groups(cls.seq,cls.trace)}

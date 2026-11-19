@@ -20,6 +20,7 @@ def main(argv=None):
     for p in (audio, video):
         p.add_argument("sequence", type=Path)
         p.add_argument("output", type=Path)
+    video.add_argument("--rig",type=Path,help="Optional visual-rig JSON; overrides the inline visualRig only for video")
     video.add_argument("--view", choices=("instruments", "circuit"))
     video.add_argument("--skin", choices=("led-city", "vacuum-tube-core"), default="led-city")
     video.add_argument("--start", type=float, default=0, metavar="SECONDS")
@@ -34,6 +35,8 @@ def main(argv=None):
             args.output.write_bytes(replay(seq))
         else:
             from .visual import render_video
+            if args.rig is not None:
+                seq = dict(seq, visualRig=json.loads(args.rig.read_text(encoding="utf-8")))
             render_video(seq, args.output, skin=args.skin, start_seconds=args.start,
                          duration_seconds=args.duration, fps=args.fps, title=args.title,
                          focus=tuple(args.focus or ("room","room")),

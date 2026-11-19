@@ -10,3 +10,5 @@ A track has `format: "submediant.wiggle-sequence"`, `version: 1`, `sampleRate: 2
 4. Add music, scaled drums, and room return. Apply `masterGain`, quantize, and retain the first `outputFrames`. The timeline quantization uses JS `Math.round` (nearest, half toward +infinity); within a native graph, DSP operations instead use Wiggle's specified truncation/saturation. No encoded audio is used at any point. Output canonical 44-byte RIFF PCM WAV header, one channel, 16-bit signed little-endian, and verify `expectedWavSha256`.
 
 This is a portable album sequence profile, not a proposal to relax the native graph or 60-second composition limits. A compatible runtime can layer this exact offline sequencing above an existing editor or audio engine rather than replacing it.
+
+An optional `visualRig` object, specified in [visual rig definitions](visual-rig.md), is display metadata and has no effect on the WAV digest. Use a sidecar to add visual grouping without changing sequence bytes pinned by an album.

@@ -1,0 +1,579 @@
+{
+  "format": "submediant.wiggle-sequence",
+  "version": 1,
+  "sampleRate": 24000,
+  "frames": 96000,
+  "outputFrames": 96000,
+  "assets": {
+    "pitch": [
+      {
+        "id": "ribbon-osc",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "triangle",
+              "params": {
+                "durationMs": 370,
+                "amplitudeMilli": 315,
+                "frequencyMilliHz": 328000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 22,
+                "releaseMs": 80
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "shape"
+        },
+        "recipeHash": "3d359d52b85c83ccc7091225170208162c48e0556b61dc36b2816b4415c2b9e6",
+        "manifestHash": "842117e5d6f052c11bfb7633389dfb899bc19dd150deaaf0887dc08dd8c463ce"
+      },
+      {
+        "id": "sunstreak",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "square",
+              "params": {
+                "durationMs": 230,
+                "amplitudeMilli": 150,
+                "frequencyMilliHz": 164000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 5,
+                "releaseMs": 70
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "shape"
+        },
+        "recipeHash": "67821a74a4175ee8cc212e3ddf792a0fca9a03ba815f535ee562a8bb0914fe9d",
+        "manifestHash": "40ce760951ad759539aacc18ce3cdc7c4d3fdaa1dadcfc8fd67fcba6f6341728"
+      }
+    ],
+    "rhythm": [
+      {
+        "id": "stone-tap",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "sine",
+              "params": {
+                "durationMs": 160,
+                "amplitudeMilli": 540,
+                "frequencyMilliHz": 72000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 390,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 1,
+                "releaseMs": 98
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "3050d1623d64e86678f53eba546f05f953a7fa5fd86c521e735a02b8ccb9f4ec",
+        "manifestHash": "3c62919498c5426ac23cbf91fc0ea53ea199d7b3e7fe6a5404399322db64e94d"
+      },
+      {
+        "id": "bristle",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "noise",
+              "params": {
+                "durationMs": 90,
+                "amplitudeMilli": 300,
+                "seed": 171
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 650,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 2,
+                "releaseMs": 84
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "299a7c457a831dc8f9be36826ddfb2b0d1d6946c37ff8fb3b21efdc70b2337d7",
+        "manifestHash": "debf353f952c5793bfde2c5887ffc04a5d76ed8e2058e866ddc60a16df9f3700"
+      },
+      {
+        "id": "metal-ring",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "sine",
+              "params": {
+                "durationMs": 145,
+                "amplitudeMilli": 125,
+                "frequencyMilliHz": 1800000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 760,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 2,
+                "releaseMs": 137
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "3d57ab555a15f17accc0c0cda84264659a58973c0360212f0a16c90a6d2ccb79",
+        "manifestHash": "2b516e16e6952f8badf17180135ebcd9c9f67fa6f46f794a3e3b0757ea317d19"
+      }
+    ]
+  },
+  "roomRecipe": {
+    "version": 1,
+    "engine": "wiggle-vm-v1",
+    "kind": "filter",
+    "nodes": [
+      {
+        "id": "room-out",
+        "op": "gain",
+        "params": {
+          "gainMilli": 180
+        },
+        "inputs": {
+          "in": "socket"
+        }
+      },
+      {
+        "id": "socket",
+        "op": "input",
+        "params": {
+          "name": "send",
+          "maxDurationMs": 5000
+        },
+        "inputs": {}
+      }
+    ],
+    "output": "room-out"
+  },
+  "events": [
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "ribbon-osc",
+      "offsetFrames": 0,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "stone-tap",
+      "offsetFrames": 0,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "sunstreak",
+      "offsetFrames": 5280,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "bristle",
+      "offsetFrames": 5520,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "stone-tap",
+      "offsetFrames": 11520,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "ribbon-osc",
+      "offsetFrames": 12720,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "bristle",
+      "offsetFrames": 18000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "sunstreak",
+      "offsetFrames": 19920,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "stone-tap",
+      "offsetFrames": 24240,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "metal-ring",
+      "offsetFrames": 25680,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "ribbon-osc",
+      "offsetFrames": 26880,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "bristle",
+      "offsetFrames": 30480,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "sunstreak",
+      "offsetFrames": 32640,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "stone-tap",
+      "offsetFrames": 37440,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "ribbon-osc",
+      "offsetFrames": 41520,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "bristle",
+      "offsetFrames": 42720,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "stone-tap",
+      "offsetFrames": 48480,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "sunstreak",
+      "offsetFrames": 49440,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "metal-ring",
+      "offsetFrames": 50880,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "bristle",
+      "offsetFrames": 54720,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "ribbon-osc",
+      "offsetFrames": 60960,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "stone-tap",
+      "offsetFrames": 61440,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "bristle",
+      "offsetFrames": 66720,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "sunstreak",
+      "offsetFrames": 69360,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "stone-tap",
+      "offsetFrames": 72720,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "metal-ring",
+      "offsetFrames": 76080,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "ribbon-osc",
+      "offsetFrames": 76800,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "bristle",
+      "offsetFrames": 78960,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "pitch",
+      "rootId": "sunstreak",
+      "offsetFrames": 83280,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "stone-tap",
+      "offsetFrames": 86160,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "rhythm",
+      "rootId": "bristle",
+      "offsetFrames": 90960,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 1,
+      "gainMode": "ratio"
+    }
+  ],
+  "drumGain": 1,
+  "masterGain": 0.82,
+  "roomWindowFrames": 96000,
+  "roomPrerollFrames": 0,
+  "expectedWavSha256": "1f132f42611fdfdb19fa9c9c06089a2c5f3ee833b55df75112c8e5e82ef21c97"
+}

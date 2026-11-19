@@ -1,195 +1,375 @@
-"""A physical cutaway of the sources feeding the song mixer."""
-from __future__ import annotations
+"""Physical instrument view derived from declared groups or actual source roots."""
+from dataclasses import dataclass
 
 import numpy as np
 
-DRUMS = ("KICK", "SNARE", "HIGH TOM", "LOW TOM", "CLOSED HAT", "OPEN HAT", "CRASH")
-DRUM_KEYS = {
-    "deep-hull-kick": 0, "parade-snare": 1, "kit-high-tom": 2,
-    "kit-low-tom": 3, "kit-hat-closed": 4, "kit-hat-open": 5, "kit-crash": 6,
-}
+
+@dataclass(frozen=True)
+class RigPage:
+    channels: tuple
+    label: str
+    enclosure: bool
+    index: int
+    count: int
 
 
-def _active_nodes(group, start, stop, sample_slice):
-    if group is None:
-        return []
-    result = []
-    for item in group.nodes:
-        a = sample_slice(item.samples, item.start_frame, start, stop)
+def _declared(group):
+    return bool(getattr(group, "defined", getattr(group, "declared", False)))
+
+
+def _mode(group):
+    return "drum" if group.kind in ("drum","drums") else "music"
+
+
+def rig_pages(groups, width=1160):
+    """Return stable, explicit display pages; capacities come from readable widths.
+
+    Every group channel appears once. Grouped drum channels retain their
+    authored casing; unlabelled roots always get individual enclosures.
+    """
+    voices=[g for g in groups if _mode(g)=="music"]
+    drums=[g for g in groups if _mode(g)=="drum"]
+
+    def build(records):
+        n=len(records)
+        return [RigPage(tuple(values),label,case,i+1,n)
+                for i,(values,label,case) in enumerate(records)]
+
+    voice_limit=max(1,(width-276)//175)
+    music_label=("VOICES / SYNTH DEVICES" if any(_declared(g) for g in voices)
+                 else "MUSIC / SOURCE DEVICES")
+    vs=[(voices[i:i+voice_limit],music_label,False)
+        for i in range(0,len(voices),voice_limit)]
+    ds=[]
+    # Metadata order is authoritative. Cases stay separate, even if titles repeat.
+    racks={}
+    for g in drums:
+        key=(getattr(g,"group_id",""),getattr(g,"group_label",""),True) if _declared(g) else ("", "DRUM BUS / SOURCE DEVICES",False)
+        racks.setdefault(key,[]).append(g)
+    for (_,label,case),values in racks.items():
+        cap=max(1,(width-310)//105) if case else max(1,(width-225)//155)
+        for i in range(0,len(values),cap):
+            ds.append((values[i:i+cap],label or "DRUM GROUP",case))
+    return build(vs),build(ds)
+
+
+def _page(pages, start, origin, stop):
+    if not pages:
+        return RigPage((),"",False,0,0)
+    # Bounded, deterministic paging across the excerpt; no level-based reshuffle.
+    index=min(len(pages)-1,max(0,(start-origin)*len(pages)//max(1,stop-origin)))
+    return pages[index]
+
+
+def _active_nodes(group,start,stop,cut):
+    result=[]
+    for q in group.nodes:
+        a=cut(q.samples,q.start_frame,start,stop)
         if len(a):
-            # Pick real strong representative settings, not an average preset.
-            peak = int(np.max(np.abs(a)))
-            result.append((peak, item.node))
-    return [n for _, n in sorted(result, key=lambda t:t[0], reverse=True)]
+            result.append((int(np.max(np.abs(a))),q.node))
+    return [n for _,n in sorted(result,key=lambda t:t[0],reverse=True)]
 
 
-def _find(nodes, ops):
-    return next((n for n in nodes if n["op"] in ops), None)
+def _settings(board,group,start,stop,cut):
+    current=_active_nodes(group,start,stop,cut)
+    prior=board._settings.get(group.key)
+    if prior is None:
+        prior=list(getattr(group,"settings",())) or [q.node for q in group.nodes]
+    families=[("sine","square","triangle","sawtooth","noise"),("envelope",),
+              ("lowpass","gain","multiply","mix","transport","tune","delay","filter")]
+    settings=[]
+    for family in families:
+        value=next((n for n in current if n["op"] in family),None)
+        if value is None:
+            value=next((n for n in prior if n["op"] in family),None)
+        if value is not None:
+            settings.append(value)
+    board._settings[group.key]=settings
+    return settings
 
 
-def draw_instrument_rig(board, start, stop, helpers):
+def component_section_pages(component, rows):
+    """Keep declared face sections in their authored order without dropping any."""
+    if not isinstance(rows,int) or isinstance(rows,bool) or rows<1:
+        raise ValueError("Expected at least one physical face row")
+    if component is None:
+        return ()
+    all_sections=tuple(component.sections)
+    return tuple(all_sections[i:i+rows] for i in range(0,len(all_sections),rows))
+
+
+def _port_labels(component,direction):
+    if component is None:
+        return ()
+    return tuple(p["label"] for p in component.ports if p["direction"]==direction)
+
+
+def _textfit(draw,text,available,font):
+    while len(text)>1 and draw.textlength(text,font=font)>available:
+        text=text[:-1]
+    return text
+
+
+def _strip(start,end,count,top,height,minimum=130):
+    if not count:
+        return []
+    span=end-start
+    cell=span/count
+    width=min(232,max(minimum,int(cell-38)))
+    return [(int(start+(i+.5)*cell-width/2),top+(0,-8,7,-3,4)[i%5],
+             width,height) for i in range(count)]
+
+
+def _port(box,side,i=0,n=1):
+    from .physical import _unit
+    return _unit(box,side,i,n)
+
+
+def draw_instrument_rig(board,start,stop,helpers):
     from PIL import ImageDraw
 
     from .materials import floor, paint_shadow, paint_chassis
-    from .physical import _unit, _plug, _cable, cable_path
+    from .physical import _plug, _cable, cable_path
     from .rig_controls import paint_controls
 
-    font, scope, meter, spectrum, glow, amp, cut, timecode, _ = helpers
-    tube = board.tube
-    if not hasattr(board, "_floor"):
-        board._floor = floor((1280, 720), tube)
-    im = board._floor.copy()
-    empty = np.empty(0, dtype=np.int32)
-    sig = {k: cut(v,board.trace.start_frame,start,stop) for k,v in board.trace.signals.items()}
-    if not hasattr(board,"_instrument_rows"):
-        all_groups = list(board.instruments)
-        # Fixed for the clip: hardware never jumps positions between frames.
-        voice_groups = [g for g in all_groups if g.kind in ("music","voice")]
-        voice_groups.sort(key=lambda g: -int(np.max(np.abs(g.samples),initial=0)))
-        drum_groups = [g for g in all_groups if g.kind in ("drum","kit","percussion")]
-        drums = [None]*7
-        extras = []
-        for g in drum_groups:
-            key = str(g.key).rsplit("/",1)[-1].rsplit(":",1)[-1]
-            label = g.label.upper().replace("-", " ")
-            index=DRUM_KEYS.get(key)
-            if index is None:
-                index=next((i for i,n in enumerate(DRUMS) if label==n),None)
-            if index is None:
-                extras.append(g)
-            elif drums[index] is None:
-                drums[index]=g
-        for i in range(7):
-            if drums[i] is None and extras:
-                drums[i]=extras.pop(0)
-        board._instrument_rows=(voice_groups,drums)
-    voices, drums = board._instrument_rows
+    font,scope,meter,spectrum,glow,amp,cut,timecode,_=helpers
+    tube=board.tube
+    if not hasattr(board,"_floor"):
+        board._floor=floor((1280,720),tube)
+    if not hasattr(board,"_rig_pages"):
+        board._settings={}
+        board._rig_pages=rig_pages(board.instruments)
+    im=board._floor.copy()
+    empty=np.empty(0,dtype=np.int32)
+    origin=board.trace.start_frame
+    end=board.trace.stop_frame
+    sig={k:cut(v,origin,start,stop) for k,v in board.trace.signals.items()}
+    all_m,all_d=board._rig_pages
+    m=_page(all_m,start,origin,end)
+    kit=_page(all_d,start,origin,end)
 
-    # Leave patch corridors around opaque cases. Different y positions retain
-    # the hand-placed look, while bounded positions keep ports attached.
-    vboxes = [(44,75,235,140),(322,54,237,140),(605,85,235,140),(887,67,234,140)]
-    shown = [(f"voice-{i}", box) for i,box in enumerate(vboxes) if i<len(voices)]
-    kitbox=(67,278,1111,193)
-    mixbox=(132,518,244,134)
-    monitor=(452,550,699,134)
-    voice_out=(79,221,136,52)
-    chassis=shown+([("voice-out",voice_out)] if shown else [])+[("kit",kitbox),("mix",mixbox),("monitor",monitor)]
-    for _,box in chassis:paint_shadow(im,box,tube)
+    voice_mixer=(971,135,251,152)
+    voice_boxes=_strip(38,923,len(m.channels),89,143)
+    drum_mixer=(1014,373,211,128)
+    drum_boxes=_strip(47,981,len(kit.channels),362,133,125) if not kit.enclosure else []
+    kit_box=(68,338,871,173)
+    master=(116,554,241,131)
+    monitor=(469,560,708,129)
+    chassis=[]
+    for g,box in zip(m.channels,voice_boxes):
+        chassis.append((g.key,box,"pedal"))
+    if voice_boxes:
+        chassis.append(("voice-mixer",voice_mixer,"pedal"))
+    for g,box in zip(kit.channels,drum_boxes):
+        chassis.append((g.key,box,"pedal"))
+    if kit.channels:
+        chassis.append(("drum-mixer",drum_mixer,"pedal"))
+    if kit.enclosure:
+        chassis.append(("casing:"+kit.label,kit_box,"bank"))
+    chassis.extend((("master",master,"pedal"),("monitor",monitor,"monitor")))
+    for _,box,_ in chassis:
+        paint_shadow(im,box,tube)
     d=ImageDraw.Draw(im)
-    connectors=[]
-    def cable(box_a,side_a,box_b,side_b,bus,color,via=(),coil=False,a_index=0,a_count=1,b_index=0,b_count=1):
-        a=_unit(box_a,side_a,a_index,a_count)
-        b=_unit(box_b,side_b,b_index,b_count)
-        _cable(d,cable_path(a,b,via,coil),tube,color,amp(bus),start)
-        connectors.extend(((a,color,bus),(b,color,bus)))
+    connections=[]
+    def cable(ap,bp,signal,color,via=(),coil=False):
+        _cable(d,cable_path(ap,bp,via,coil),tube,color,amp(signal),start)
+        connections.extend(((ap,color,signal),(bp,color,signal)))
 
-    # Device signals are a display approximation of DSP partitions before peak
-    # clipping, but the bus taps and final waveform are exact render buffers.
-    # One physical bus cable represents the grouped source row, not a claim
-    # that an individual DSP leaf is the whole audio mix.
-    if shown:
-        cable(voice_out,"left",mixbox,"left",sig.get("music",empty),board.colors[0],
-              ((37,288),(39,485),(74,530)),False,b_index=0,b_count=3)
-    cable(kitbox,"left",mixbox,"left",sig.get("drums",empty),board.colors[1],
-          ((42,390),(52,580),(85,589)),False,b_index=1,b_count=3)
-    cable(mixbox,"right",monitor,"left",sig.get("output",empty),board.colors[0],
-          ((423,532),(407,590)),True)
-    for name,box in chassis:
-        x,y,w,h=box
-        if name=="kit":
-            display=(x+18,y+31,w-36,h-48)
-        else:
-            display=(x+13,y+29,w-26,h-41)
-        kind="bank" if name=="kit" else ("monitor" if name=="monitor" else "pedal")
-        paint_chassis(im,box,tube,kind,name,display)
+    def clip(group):
+        return cut(group.samples,group.start_frame,start,stop)
+
+    # Each Voice has a real monitor signal and its own inlet on the rack's
+    # representation of the music bus. The shared output uses native music PCM,
+    # not the sum of approximate group monitor taps.
+    for i,(g,box) in enumerate(zip(m.channels,voice_boxes)):
+        ap=_port(box,"right")
+        bp=_port(voice_mixer,"left",i,len(voice_boxes))
+        x,y=ap[0]
+        ht=250+i*13
+        cable(ap,bp,clip(g),board.colors[i%4],
+              ((x+26,y+32),(x+31,ht),(886+i*9,ht),(922,bp[0][1])))
+    if voice_boxes:
+        ap=_port(voice_mixer,"right")
+        bp=_port(master,"right",0,3)
+        cable(ap,bp,sig.get("music",empty),board.colors[0],
+              ((1267,365),(1261,519),(779,524),(402,527),(399,bp[0][1])),True)
+
+    for i,(g,box) in enumerate(zip(kit.channels,drum_boxes)):
+        ap=_port(box,"right")
+        bp=_port(drum_mixer,"left",i,len(drum_boxes))
+        x,y=ap[0]; ht=503+i*6
+        cable(ap,bp,clip(g),board.colors[i%4],((x+25,y+32),(x+30,ht),(972-i*5,ht),(988,bp[0][1])))
+
+    if kit.enclosure:
+        # Aggregate only visible monitor taps for the case's own cable;
+        # master receives the exact drum bus, including off-page channels.
+        taps=np.zeros(stop-start,dtype=np.int64)
+        for group in kit.channels:
+            part=clip(group)
+            taps[:len(part)]+=part
+        ap=_port(kit_box,"right")
+        bp=_port(drum_mixer,"left")
+        cable(ap,bp,taps,board.colors[1],((977,430),))
+    if kit.channels:
+        ap=_port(drum_mixer,"right")
+        bp=_port(master,"left",0,2)
+        cable(ap,bp,sig.get("drums",empty),board.colors[1],
+              ((1258,524),(1237,535),(59,542),(70,595)))
+
+    # Room input is explicitly a return (not another dry instrument). Its
+    # waveform is separately represented in the mixer, even in this cutaway.
+    if amp(sig.get("room",empty))>0. or np.any(board.trace.signals.get("room",empty)):
+        bp=_port(master,"left",1,2)
+        ap=((29,632),"right")
+        cable(ap,bp,sig.get("room",empty),board.colors[2],((64,647),(72,667)),True)
+        d.text((15,601),"ROOM RETURN",font=font(9,True),fill="#29231e")
+    cable(_port(master,"right",2,3),_port(monitor,"left"),sig.get("output",empty),board.colors[0],
+          ((408,660),(404,622)),True)
+    for key,(x,y,w,h),kind in chassis:
+        paint_chassis(im,(x,y,w,h),tube,kind,key,(x+13,y+29,w-26,h-41))
     d=ImageDraw.Draw(im)
 
-    floor_text="#26231f" if tube else "#25252c"
-    d.text((44,31),"VOICES  /  SYNTH ENGINES",font=font(14,True),fill=floor_text)
-    d.text((1238,28),timecode(start)+"  /  24 kHz",anchor="ra",font=font(12,True),fill=floor_text)
-    for i,(_,box) in enumerate(shown):
+    def header(page,xy):
+        if not page.channels:
+            return
+        label=page.label.upper()
+        if page.count>1:
+            label+=f"  /  PAGE {page.index} OF {page.count}"
+        d.text(xy,label[:98],font=font(13,True),fill="#29231e")
+
+    header(m,(42,33))
+    header(kit,(69,310))
+    d.text((1233,34),timecode(start)+" / 24 kHz",anchor="ra",font=font(12,True),fill="#29231e")
+
+    def face(group,box,tone,rows):
+        # One enclosing device face, not a cable-level decomposition. Draw
+        # authored stage labels and their actual controls/statistics.
+        from .rig_controls import controls_for
+        comp=getattr(group,"component",None)
+        pages=component_section_pages(comp,rows)
+        if not pages:
+            return False
         x,y,w,h=box
-        group=voices[i]
-        combined=voices[i:] if i==3 and len(voices)>4 else [group]
-        label=(f"OTHER VOICES x{len(combined)}" if len(combined)>1 else group.label).upper()
-        a=np.zeros(stop-start,dtype=np.int32)
-        for lane in combined:
-            c=cut(lane.samples,lane.start_frame,start,stop)
-            a[:len(c)]+=c
-        color=board.colors[i%len(board.colors)]
-        settings=_active_nodes(group,start,stop,cut)
-        # Release tails may have no oscillator spans left in this frame.
-        # Keep the latest actual controls visible until another note changes them.
-        if not hasattr(board,"_settings"):board._settings={}
-        prior=board._settings.get(group.key)
-        if prior is None:
-            prior=list(getattr(group,"settings",())) or [q.node for q in group.nodes]
-        ops=[_find(settings,z) or _find(prior,z) for z in [
-            ("sine","square","triangle","sawtooth","noise"),
-            ("envelope",),("lowpass","gain","multiply","mix")]]
-        board._settings[group.key]=[n for n in ops if n is not None]
-        d.text((x+12,y+9),label[:27],font=font(12,True),fill=board.ink)
-        if tube: glow(d,x+w-29,y+7,board._level(("voice",i),a))
-        stages=[("OSC",None),("ENV",None),("OUT",None)]
-        gen=ops[0]
-        if gen:
-            stages[0]=(gen["op"].upper(),gen)
-        if ops[1]:
-            stages[1]=("SHAPE",ops[1])
-        if ops[2]:
-            stages[2]=("TONE" if ops[2]["op"]=="lowpass" else "MIX",ops[2])
-        for j,(name,node) in enumerate(stages[:2]):
-            cx=x+14+j*104
-            d.text((cx,y+34),name[:8],font=font(9,True),fill=board.faint)
-            if j==0:
-                d.line((cx+75,y+38,cx+92,y+38),fill=color,width=1)
-                d.line((cx+89,y+35,cx+92,y+38,cx+89,y+41),fill=color,width=1)
-            if node:
-                paint_controls(d,(cx,y+46,101,32),node,tube,font)
-        if ops[2]:
-            filter_setting=ops[2]["params"].get("alphaMilli")
-            if filter_setting is not None:
-                d.text((x+w-12,y+119),f"LP α {filter_setting/1000:.2f}",
-                       anchor="ra",font=font(9),fill=board.faint)
-        scope(d,(x+15,y+88,w-30,35),a,color)
-    if shown:
-        x,y,w,h=voice_out
-        d.text((x+10,y+8),"VOICE BUS OUT",font=font(11,True),fill=board.ink)
-        scope(d,(x+14,y+29,w-28,15),sig.get("music",empty),board.colors[0])
-    x,y,w,h=kitbox
-    d.text((x+14,y+9),"DRUM KIT  /  SEVEN SYNTH CHANNELS",font=font(13,True),fill=board.ink)
-    d.text((x+w-20,y+11),"DRY FEED  >  ROOM + MASTER",anchor="ra",font=font(10,True),fill=board.faint)
-    for i,group in enumerate(drums):
-        col=(w-40)//7
-        cx=x+20+i*col
-        a=cut(group.samples,group.start_frame,start,stop) if group else empty
-        color=board.colors[i%len(board.colors)]
-        if i:
-            d.line((cx-4,y+39,cx-4,y+h-14),fill=board.edge,width=1)
-        d.text((cx+7,y+38),DRUMS[i],font=font(11,True),fill=board.ink)
-        nodes=_active_nodes(group,start,stop,cut)
-        if not nodes and group is not None:nodes=list(getattr(group,"settings",())) or [q.node for q in group.nodes[:48]]
-        wave=_find(nodes,("noise","sine","triangle","square","sawtooth"))
-        env=_find(nodes,("envelope","lowpass","transport"))
-        if wave:paint_controls(d,(cx+6,y+57,col-15,27),wave,tube,font)
-        if env:paint_controls(d,(cx+6,y+86,col-15,26),env,tube,font)
-        if tube:
-            meter(d,(cx+12,y+121,col-45,43),board._level(("drum",i),a),color)
-            glow(d,cx+col-32,y+129,board._level(("filament",i),a))
+        idx=min(len(pages)-1,max(0,(start-origin)*len(pages)//max(1,end-origin)))
+        f=font(8,True)
+        d.text((x,y),_textfit(d,comp.label.upper(),w-29 if len(pages)>1 else w,f),font=f,fill=board.faint)
+        if len(pages)>1:
+            d.text((x+w,y),f"{idx+1}/{len(pages)}",anchor="ra",font=f,fill=board.faint)
+        has_ports=bool(comp.ports)
+        card_y=y+13
+        ih=(h-13-(12 if has_ports else 0))//rows
+        for i,stage in enumerate(pages[idx]):
+            yy=card_y+i*ih
+            if ih<14:
+                break
+            bg=(49,34,24) if tube else (18,27,32)
+            border=(116,86,62) if tube else (55,76,86)
+            d.rounded_rectangle((x,yy,x+w-1,yy+ih-2),radius=3,fill=bg,outline=border)
+            active=[]
+            for q in stage.nodes:
+                arr=cut(q.samples,q.start_frame,start,stop)
+                if len(arr):
+                    active.append((int(np.max(np.abs(arr))),q.node,arr))
+            active.sort(key=lambda item:item[0],reverse=True)
+            candidates=[item[1] for item in active if item[0]>0]+list(stage.settings)
+            settings=next((node for node in candidates if controls_for(node)),None)
+            stage_audio=active[0][2] if active else empty
+            d.text((x+4,yy+2),_textfit(d,stage.label.upper(),w-9,f),font=f,fill=board.ink)
+            if ih>=36 and settings is not None:
+                paint_controls(d,(x+3,yy+12,w-6,ih-15),settings,tube,font)
+            else:
+                if settings is not None and ih>=26:
+                    vals="  ".join(c.text for c in controls_for(settings))
+                    d.text((x+4,yy+12),_textfit(d,vals,w-9,font(8)),font=font(8),fill=board.faint)
+                rate=amp(stage_audio)
+                d.line((x+5,yy+ih-5,x+5+(w-11)*rate,yy+ih-5),fill=tone,width=2)
+        if has_ports:
+            inp=" / ".join(_port_labels(comp,"in"))
+            out=" / ".join(_port_labels(comp,"out"))
+            yy=y+h-10
+            if inp:
+                d.text((x+2,yy),_textfit(d,"IN "+inp,w//2-4,f),font=f,fill=board.faint)
+            if out:
+                d.text((x+w-2,yy),_textfit(d,"OUT "+out,w//2-4 if inp else w-4,f),
+                       anchor="ra",font=f,fill=board.faint)
+        return True
+
+    def module(group,box,index,kind):
+        x,y,w,h=box
+        a=clip(group); c=board.colors[index%4]
+        d.text((x+12,y+9),group.label.upper()[:max(1,(w-31)//7)],font=font(11,True),fill=board.ink)
+        if tube and w>=120:
+            glow(d,x+w-29,y+7,board._level((kind,group.key),a))
+        authored=face(group,(x+12,y+31,w-24,h-52),c,2)
+        if not authored:
+            settings=_settings(board,group,start,stop,cut)
+            for i,n in enumerate(settings[:2]):
+                paint_controls(d,(x+12,y+34+i*26,w-24,25),n,tube,font)
+        yy=y+h-17 if authored else y+89
+        height=12 if authored else (36 if kind=="music" else 30)
+        if tube and kind=="drum" and not authored:
+            meter(d,(x+15,yy,w-30,height),board._level(("meter",group.key),a),c)
+        elif not tube and kind=="drum":
+            spectrum(d,(x+14,yy,w-28,height),a,c,("meter",group.key))
         else:
-            spectrum(d,(cx+8,y+122,col-24,37),a,color,("drum",i))
-    x,y,w,h=mixbox
-    d.text((x+11,y+10),"MASTER MIXER",font=font(13,True),fill=board.ink)
+            scope(d,(x+14,yy,w-28,height),a,c)
+
+    for i,(g,b) in enumerate(zip(m.channels,voice_boxes)):
+        module(g,b,i,"music")
+    for i,(g,b) in enumerate(zip(kit.channels,drum_boxes)):
+        module(g,b,i,"drum")
+
+    def mixer(box,title,out,groups,bus,count):
+        x,y,w,h=box
+        d.text((x+12,y+9),title,font=font(12,True),fill=board.ink)
+        for i,g in enumerate(groups):
+            yy=_port(box,"left",i,len(groups))[0][1]
+            d.text((x+14,yy),g.label[:17].upper(),anchor="lm",font=font(8),fill=board.faint)
+        d.text((x+w-11,y+h-30),out,anchor="ra",font=font(10,True),fill=board.ink)
+        scope(d,(x+w-100,y+51,74,48),sig.get(bus,empty),board.colors[count])
+    if voice_boxes:
+        declared=any(_declared(g) for page in all_m for g in page.channels)
+        mixer(voice_mixer,"VOICE MIXER" if declared else "SOURCE MIXER",
+              "VOICE BUS OUT" if declared else "MUSIC BUS OUT",m.channels,"music",0)
+    if kit.enclosure:
+        mixer(drum_mixer,"DRUM BUS MIXER","DRUM BUS OUT",(),"drums",1)
+    elif drum_boxes:
+        mixer(drum_mixer,"DRUM SOURCE MIXER","DRUM BUS OUT",kit.channels,"drums",1)
+
+    if kit.enclosure:
+        x,y,w,h=kit_box
+        d.text((x+17,y+9),f"{kit.label.upper()} / {len(kit.channels)} CHANNELS",font=font(13,True),fill=board.ink)
+        d.text((x+w-17,y+9),"CHANNEL GROUP OUT",anchor="ra",font=font(10,True),fill=board.faint)
+        cwidth=(w-37)/len(kit.channels)
+        for i,g in enumerate(kit.channels):
+            cx=int(x+19+i*cwidth); col=int(cwidth); a=clip(g); c=board.colors[i%4]
+            if i:
+                d.line((cx-3,y+34,cx-3,y+h-12),fill=board.edge,width=1)
+            d.text((cx+7,y+34),g.label.upper()[:max(1,(col-13)//7)],font=font(10,True),fill=board.ink)
+            authored=face(g,(cx+5,y+51,col-10,h-74),c,2)
+            if not authored:
+                for j,n in enumerate(_settings(board,g,start,stop,cut)[:2]):
+                    paint_controls(d,(cx+5,y+53+j*25,col-10,24),n,tube,font)
+            if tube and not authored:
+                meter(d,(cx+11,y+111,col-38,43),board._level(("drum",g.key),a),c)
+                glow(d,cx+col-29,y+120,board._level(("filament",g.key),a))
+            elif tube:
+                scope(d,(cx+8,y+h-20,col-19,12),a,c)
+            else:
+                yy=y+h-20 if authored else y+111
+                spectrum(d,(cx+8,yy,col-22,12 if authored else 35),a,c,("drum",g.key))
+
+    x,y,w,h=master
+    d.text((x+13,y+9),"MASTER MIXER",font=font(13,True),fill=board.ink)
     for i,ch in enumerate(("music","drums","room","output")):
-        yy=y+37+i*19
-        color=board.colors[i]
-        d.text((x+17,yy),ch.upper(),font=font(10,True),fill=color)
-        level=board._level(("bus",ch),sig.get(ch,empty))
-        d.rectangle((x+83,yy+2,x+83+(w-112)*level,yy+7),fill=color)
+        yy=y+36+i*19; color=board.colors[i]
+        d.text((x+16,yy),ch.upper(),font=font(10,True),fill=color)
+        v=board._level(("bus",ch),sig.get(ch,empty))
+        d.rectangle((x+82,yy+2,x+82+(w-112)*v,yy+7),fill=color)
     x,y,w,h=monitor
-    d.text((x+12,y+9),"OUTPUT MONITOR",font=font(12,True),fill=board.ink)
+    d.text((x+13,y+9),"OUTPUT MONITOR",font=font(12,True),fill=board.ink)
     d.text((x+18,y+35),board.title[:55],font=font(12,True),fill=board.faint)
-    scope(d,(x+21,y+61,w-45,48),sig.get("output",empty),board.colors[0])
-    for p,color,a in connectors:
+    scope(d,(x+20,y+61,w-40,48),sig.get("output",empty),board.colors[0])
+    for p,color,a in connections:
         _plug(d,p,tube,color,amp(a)>.09)
     return im

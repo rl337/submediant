@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "id": "duo",
+      "label": "Pocket Duo",
+      "kind": "music",
+      "channels": [
+        {
+          "id": "ribbon-osc",
+          "label": "Ribbon Oscillator",
+          "sources": [
+            {
+              "bundle": "pitch",
+              "asset": "ribbon-osc"
+            }
+          ],
+          "component": "tone-module"
+        },
+        {
+          "id": "sunstreak",
+          "label": "Sun Streak",
+          "sources": [
+            {
+              "bundle": "pitch",
+              "asset": "sunstreak"
+            }
+          ],
+          "component": "tone-module"
+        }
+      ]
+    },
+    {
+      "id": "handmade",
+      "label": "Tabletop Percussion",
+      "kind": "drum",
+      "channels": [
+        {
+          "id": "stone-tap",
+          "label": "Stone Tap",
+          "sources": [
+            {
+              "bundle": "rhythm",
+              "asset": "stone-tap"
+            }
+          ],
+          "component": "percussion-cell"
+        },
+        {
+          "id": "bristle",
+          "label": "Bristle",
+          "sources": [
+            {
+              "bundle": "rhythm",
+              "asset": "bristle"
+            }
+          ],
+          "component": "percussion-cell"
+        },
+        {
+          "id": "metal-ring",
+          "label": "Metal Ring",
+          "sources": [
+            {
+              "bundle": "rhythm",
+              "asset": "metal-ring"
+            }
+          ],
+          "component": "percussion-cell"
+        }
+      ]
+    }
+  ],
+  "components": [
+    {
+      "id": "tone-module",
+      "label": "Voice Module",
+      "sections": [
+        {
+          "id": "source",
+          "label": "Exciter",
+          "nodeIds": [
+            "carrier"
+          ]
+        },
+        {
+          "id": "shape",
+          "label": "Envelope",
+          "nodeIds": [
+            "shape"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "out",
+          "label": "Out",
+          "direction": "out",
+          "section": "shape",
+          "node": "shape"
+        }
+      ]
+    },
+    {
+      "id": "percussion-cell",
+      "label": "Percussion Cell",
+      "sections": [
+        {
+          "id": "source",
+          "label": "Exciter",
+          "nodeIds": [
+            "carrier"
+          ]
+        },
+        {
+          "id": "shape",
+          "label": "Envelope",
+          "nodeIds": [
+            "shape"
+          ]
+        },
+        {
+          "id": "color",
+          "label": "Tone Filter",
+          "nodeIds": [
+            "color"
+          ]
+        }
+      ],
+      "ports": [
+        {
+          "id": "out",
+          "label": "Out",
+          "direction": "out",
+          "section": "color",
+          "node": "color"
+        }
+      ]
+    }
+  ]
+}
