@@ -20,3 +20,18 @@ submediant video sequences/B4.json atomcore.mp4 --rig black-canal.rig.json --sta
 ```
 
 Install the optional Pillow extra and make FFmpeg available on PATH. Video currently focuses one graph occurrence at a time, with the timeline mixer continuously visible. `--view circuit` shows the room graph; `--focus BUNDLE ASSET` picks another graph. An interval without a selected graph shows the master/mixer panel and identifies the graph view as inactive. This first version supports excerpts up to twelve seconds (default twelve or the remainder of the track). It does not lay out every occurrence in a full album on one screen. Frame encoding is H.264 in an MP4 with a lossless ALAC track containing exactly the corresponding PCM range; a final partial video frame is rounded up to one video interval, without padding or trimming the audio.
+
+## Jewel case in the instrument view
+
+The component view leaves the circuitry in place and adds a spot on the same
+floor for a CD jewel case. It uses a square `cover.png` beside the sequence
+when present. Use `--cover path/to/cover.png` to choose explicit single or album
+art. Artwork is a local image, not in the sequence or its audio hash. In the
+absence of cover art, the case uses tan masking tape and the track name in
+black handwritten lettering above the visible disc recess and snap hub; it
+never invents a cover. The whole case gets a stable, slight tilt so it sits
+naturally alongside the gear. Set `--title` to the
+actual track title for opaque filenames or when film credits need exact casing.
+
+The instrument video is 1680 × 720 to fit the case without covering cables or
+controls. The circuit view stays 1280 × 720 and has no jewel case.

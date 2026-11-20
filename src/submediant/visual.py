@@ -158,6 +158,8 @@ class Board:
         self.name,self.subtitle,self.bg,self.panel,self.edge,self.ink,self.faint,self.colors=SKINS[self.skin]
         self.tube=self.skin=='atomcore'
         self.title=title
+        self.cover=None
+        self.show_case=False
         self.groups={};self.heat={};self.peak={}
         for n in trace.nodes:
             key=(n.occurrence,n.bundle,n.asset,n.scope)
@@ -206,8 +208,24 @@ class Board:
         d.text((956,665),f'{frames:,} SAMPLES  /  REAL DSP',font=font(10),fill=self.faint)
 
 
+def load_cover(path):
+    """Decode the local single artwork; never fetch a URL or edit the sequence."""
+    from PIL import Image, ImageOps, UnidentifiedImageError
+
+    try:
+        with Image.open(path) as art:
+            if art.width != art.height or not 1 <= art.width <= 4096:
+                raise ValueError('Cover art must be square and no larger than 4096 × 4096 pixels')
+            rgba=ImageOps.exif_transpose(art).convert('RGBA')
+            background=Image.new('RGBA',rgba.size,'#f1ece2')
+            background.alpha_composite(rgba)
+            return background.convert('RGB')
+    except (UnidentifiedImageError, Image.DecompressionBombError) as exc:
+        raise ValueError(f'Cannot read cover art: {path}') from exc
+
+
 def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration_seconds=None,
-                 fps=30,title='Submediant',focus=('room','room'),view='circuit'):
+                 fps=30,title=None,focus=('room','room'),view='circuit',cover=None):
     """Mux trace frames with the same lossless, sample-aligned audio excerpt."""
     from .sequence import replay
     from .trace import RenderTrace
@@ -229,9 +247,22 @@ def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration
     intervals=list(frame_intervals(start,stop,rate,fps))
     if view not in ('circuit','instruments'):
         raise ValueError('Unknown video view')
+    if cover is not None and view!='instruments':
+        raise ValueError('Cover artwork is only supported in the instruments view')
+    width,height=(W,H)
+    show_case=view=='instruments'
+    if show_case:
+        from .jewel_case import COVER_STAGE_SIZE
+        width,height=COVER_STAGE_SIZE
+    cover_image=load_cover(cover) if cover is not None else None
     trace=RenderTrace(start_frame=start,stop_frame=stop,focus=focus if view=='circuit' else None)
     pcm=replay(sequence,trace=trace)
-    board=Board(trace,skin,title)
+    title_from_sequence=sequence.get('title')
+    if not isinstance(title_from_sequence,str) or not title_from_sequence.strip():
+        title_from_sequence=None
+    board=Board(trace,skin,title or title_from_sequence or ('Untitled sequence' if show_case else 'Submediant'))
+    board.cover=cover_image
+    board.show_case=show_case
     if view=='instruments':
         from .instruments import instrument_groups
         from .instrument_rig import draw_instrument_rig
@@ -246,7 +277,7 @@ def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration
         with wave.open(io.BytesIO(pcm),'rb') as src,wave.open(str(audio),'wb') as dst:
             src.setpos(start);dst.setparams((1,2,rate,stop-start,'NONE','not compressed'))
             dst.writeframes(src.readframes(stop-start))
-        cmd=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{W}x{H}',
+        cmd=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{width}x{height}',
              '-r',str(fps),'-i','pipe:0','-i',str(audio),'-map','0:v:0','-map','1:a:0','-c:v','libx264',
              '-threads','2','-preset','fast','-crf','17','-pix_fmt','yuv420p','-c:a','alac',
              '-movflags','+faststart',str(video)]
