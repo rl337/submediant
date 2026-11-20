@@ -174,13 +174,20 @@ def render_asset(root_id, assets):
     return Bundle(assets).render(root_id)
 
 
-def replay(s, *, trace: RenderTrace | None = None):
-    """Verify a serialized sequence and render its pinned 24 kHz PCM WAV."""
+def replay(s, *, trace: RenderTrace | None = None, signals=None):
+    """Verify a serialized sequence and render its pinned 24 kHz PCM WAV.
+
+    Optional signals observe begin(used), placement(event, at, samples), and
+    final_busses(music, kit, room, output). Sample arrays are read-only; this
+    lightweight observer never invokes the detailed node trace path.
+    """
     require(isinstance(s,dict) and s.get('format')=='submediant.wiggle-sequence' and type(s.get('version')) is int and s['version']==1 and s.get('sampleRate')==RATE,'Unsupported sequence version')
     frames=integer(s['frames'],1,240*RATE,'frame count')
     used=integer(s['outputFrames'],1,frames,'output frame count')
     if trace is not None:
         trace.begin(used)
+    if signals is not None:
+        signals.begin(used)
     window=integer(s['roomWindowFrames'],1,10*RATE,'room window')
     preroll=integer(s['roomPrerollFrames'],0,10*RATE,'room preroll')
     dg=number(s['drumGain'],2,'drum gain')
@@ -213,7 +220,11 @@ def replay(s, *, trace: RenderTrace | None = None):
         part=values[start:start+take].astype(np.float64)*gain
         if mode=='milli':
             part/=1000
-        buses[bus][at:at+take]+=js_round(part)
+        contribution=js_round(part)
+        buses[bus][at:at+take]+=contribution
+        if signals is not None:
+            contribution.setflags(write=False)
+            signals.placement(e, at, contribution)
         if trace is not None and trace.overlaps(at,at+take):
             trace.events.append(dict(e,occurrence=occurrence,endFrame=at+take))
             if trace.focus is None or trace.focus[0]==bundle:
@@ -245,6 +256,13 @@ def replay(s, *, trace: RenderTrace | None = None):
     require(digest(wav)==expected,'Rendered WAV SHA-256 mismatch')
     if trace is not None:
         trace.final_busses(music=buses['music'],drums=drums,room=wet,output=pcm)
+    if signals is not None:
+        observed={}
+        for name,values in dict(music=buses['music'],kit=drums,room=wet,output=pcm).items():
+            view=values[:used].view()
+            view.setflags(write=False)
+            observed[name]=view
+        signals.final_busses(**observed)
     return wav
 
 

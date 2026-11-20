@@ -1,5 +1,7 @@
 # Build full-length song video into Submediant
 
+Implemented by the normal `audio ... --video ...` path. See the [full-song video guide](full-song-video.md) for setup, metadata, and verification. The text below preserves the original handoff acceptance criteria.
+
 The per-single `render-patchboard.py` files are working reference implementations, not the final runtime API:
 
 - [Tumble of the Bumblebee](../../songs/nikolai-rimsky-korsakov/flight-of-the-bumblebee/arrangements/tumble-of-the-bumblebee/README.md)

@@ -13,6 +13,8 @@ submediant album album.json
 submediant album album.json --out-dir renders
 
 python -m pip install '.[video]'
+submediant audio sequence.json track.wav --video track.mp4
+submediant audio sequence.json track.wav --video track-led-city.mp4 --skin led-city
 submediant video sequence.json led-city.mp4 --skin led-city --duration 8
 submediant video sequence.json atomcore.mp4 --skin atomcore --duration 8
 submediant video sequence.json circuit.mp4 --view circuit --duration 8
@@ -20,7 +22,7 @@ submediant video sequence.json circuit.mp4 --view circuit --duration 8
 
 A compressed, graph-only *Black Canal* input is at `tests/fixtures/black-canal.sequence.json.gz`. Decompress with `gzip -dc tests/fixtures/black-canal.sequence.json.gz > black-canal.json`. The 11-track Harbor After Hours sequence archive in ChatGPT Library is the full album fixture. No prerecorded audio is needed for either input.
 
-Experimental video currently renders excerpts up to 12 seconds. `--start` selects an excerpt in track seconds. The CLI defaults to an instrument view derived from the sequence. Use `--rig` to supply a [visual rig definition](docs/architecture/visual-rig.md) with named channels and housings. Choose `--view circuit` for the room circuit, or `--focus BUNDLE ASSET` for another graph. Both skins use the same 24 kHz render clock and signals. They lay out Wiggle components as physical gear, with quarter-inch-style cables and a separate scope fed by the master output. Parallel delay taps can share a chassis without merging their DSP. This is an offline video view, not a clone of the Wiggle editor or a new native Wiggle video format.
+Opt in to a complete movie with `audio ... --video song.mp4`; its lossless audio comes from the same execution as the WAV. See [full-song video setup and verification](docs/production/full-song-video.md). The `video` command renders excerpts up to 12 seconds. `--start` selects an excerpt in track seconds. The CLI defaults to an instrument view derived from the sequence. Use `--rig` to supply a [visual rig definition](docs/architecture/visual-rig.md) with named channels and housings. Choose `--view circuit` for the room circuit, or `--focus BUNDLE ASSET` for another graph. Both skins use the same 24 kHz render clock and signals. They lay out Wiggle components as physical gear, with quarter-inch-style cables and a separate scope fed by the master output. Parallel delay taps can share a chassis without merging their DSP. This is an offline video view, not a clone of the Wiggle editor or a new native Wiggle video format.
 
 ## Verify
 
