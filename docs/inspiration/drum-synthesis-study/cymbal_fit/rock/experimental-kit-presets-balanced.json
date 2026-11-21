@@ -1,0 +1,98 @@
+{
+  "schema": "submediant-band-probe-v1",
+  "sample_rate": 24000,
+  "model": "fixed overlapping bandpasses; short excitation, longer wash with spectral decay tilt, transient and modal ring",
+  "production_integrated": false,
+  "source_pcm_needed": false,
+  "presets": {
+    "closed-hat": {
+      "voice": "hhc",
+      "duration": 1.3,
+      "parameters": {
+        "fast_rt60_s": 0.15366,
+        "slow_base_rt60_s": 0.52578,
+        "fast_rise_s": 0.00338,
+        "slow_rise_s": 0.20826,
+        "slow_gain": 1.0551,
+        "tick_gain": 0.06534,
+        "soft_knock_gain": 0.37819,
+        "ring_gain": 0.05323,
+        "band_120_450_db": -8.54055,
+        "band_350_930_db": -14.33267,
+        "band_750_1700_db": -19.70185,
+        "band_1400_3100_db": -20.09475,
+        "band_2500_5100_db": -17.28237,
+        "band_4300_8100_db": -14.29645,
+        "band_7000_11300_db": -14.12893,
+        "slow_spectral_tilt_octaves": 0.44261
+      },
+      "calibration": "balanced mid and matched overhead target"
+    },
+    "open-hat": {
+      "voice": "hho",
+      "duration": 3.2,
+      "parameters": {
+        "fast_rt60_s": 0.29766,
+        "slow_base_rt60_s": 3.49471,
+        "fast_rise_s": 0.00379,
+        "slow_rise_s": 0.16042,
+        "slow_gain": 0.64947,
+        "tick_gain": 0.66609,
+        "soft_knock_gain": 0.64687,
+        "ring_gain": 0.40758,
+        "band_120_450_db": -21.60762,
+        "band_350_930_db": -12.02463,
+        "band_750_1700_db": -9.81847,
+        "band_1400_3100_db": -7.43082,
+        "band_2500_5100_db": -2.83898,
+        "band_4300_8100_db": -10.03281,
+        "band_7000_11300_db": -10.48676,
+        "slow_spectral_tilt_octaves": -0.99836
+      }
+    },
+    "crash": {
+      "voice": "crash",
+      "duration": 5.0,
+      "parameters": {
+        "fast_rt60_s": 0.54764,
+        "slow_base_rt60_s": 5.87543,
+        "fast_rise_s": 0.02744,
+        "slow_rise_s": 0.14987,
+        "slow_gain": 1.34374,
+        "tick_gain": 0.66275,
+        "soft_knock_gain": 0.57956,
+        "ring_gain": 0.54589,
+        "band_120_450_db": -25.23948,
+        "band_350_930_db": -14.7828,
+        "band_750_1700_db": -10.30884,
+        "band_1400_3100_db": -7.3773,
+        "band_2500_5100_db": -4.30633,
+        "band_4300_8100_db": -18.96625,
+        "band_7000_11300_db": -23.80042,
+        "slow_spectral_tilt_octaves": -0.94246
+      }
+    },
+    "ride": {
+      "voice": "ride",
+      "duration": 5.0,
+      "parameters": {
+        "fast_rt60_s": 0.36986,
+        "slow_base_rt60_s": 5.95116,
+        "fast_rise_s": 0.02416,
+        "slow_rise_s": 0.13773,
+        "slow_gain": 0.24614,
+        "tick_gain": 0.62264,
+        "soft_knock_gain": 0.19948,
+        "ring_gain": 0.25219,
+        "band_120_450_db": -11.2973,
+        "band_350_930_db": -13.08613,
+        "band_750_1700_db": -13.99115,
+        "band_1400_3100_db": -8.99687,
+        "band_2500_5100_db": -5.21386,
+        "band_4300_8100_db": -7.84539,
+        "band_7000_11300_db": -8.61599,
+        "slow_spectral_tilt_octaves": -0.84818
+      }
+    }
+  }
+}

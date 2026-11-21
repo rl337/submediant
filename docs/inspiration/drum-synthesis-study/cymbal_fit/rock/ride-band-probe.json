@@ -1,0 +1,266 @@
+{
+  "voice": "ride",
+  "native_compatibility": false,
+  "train_synthesis_seed": 138,
+  "check_synthesis_seed": 338,
+  "observables": {
+    "e50_ms": 130.29,
+    "e90_ms": 869.29,
+    "e99_ms": 2187.04,
+    "centroid_hz": 3417.26,
+    "bass_pct": 1.81
+  },
+  "evaluations": 1680,
+  "parameters": {
+    "fast_rt60_s": 0.36986,
+    "slow_base_rt60_s": 5.95116,
+    "fast_rise_s": 0.02416,
+    "slow_rise_s": 0.13773,
+    "slow_gain": 0.24614,
+    "tick_gain": 0.62264,
+    "soft_knock_gain": 0.19948,
+    "ring_gain": 0.25219,
+    "band_120_450_db": -11.2973,
+    "band_350_930_db": -13.08613,
+    "band_750_1700_db": -13.99115,
+    "band_1400_3100_db": -8.99687,
+    "band_2500_5100_db": -5.21386,
+    "band_4300_8100_db": -7.84539,
+    "band_7000_11300_db": -8.61599,
+    "slow_spectral_tilt_octaves": -0.84818
+  },
+  "reports": {
+    "fit": [
+      {
+        "reference": "../cymbal_refs/raw_wav/ride_vl2_rr1.wav",
+        "target": {
+          "e50_ms": 194.71,
+          "e90_ms": 1171.96,
+          "e99_ms": 4231.58,
+          "centroid_hz": 3251.71,
+          "bass_pct": 4.52
+        },
+        "baseline": {
+          "weighted_distance": 8.358102005264369,
+          "spectrum_db_mae": 2.8356387180126394,
+          "envelope_db_mae": 14.24738304777661,
+          "evolving_spectrum_db_mae": 8.765640927719739
+        },
+        "native_fit": {
+          "weighted_distance": 6.851760487175064,
+          "spectrum_db_mae": 2.6598931418062257,
+          "envelope_db_mae": 10.707258641515306,
+          "evolving_spectrum_db_mae": 8.329235419203165
+        },
+        "probe": {
+          "weighted_distance": 3.146613697815245,
+          "spectrum_db_mae": 1.551436165921644,
+          "envelope_db_mae": 4.6167826507480285,
+          "evolving_spectrum_db_mae": 3.7031655042195175
+        }
+      },
+      {
+        "reference": "../cymbal_refs/raw_wav/ride_vl2_rr2.wav",
+        "target": {
+          "e50_ms": 152.42,
+          "e90_ms": 845.42,
+          "e99_ms": 2472.38,
+          "centroid_hz": 3882.57,
+          "bass_pct": 1.26
+        },
+        "baseline": {
+          "weighted_distance": 8.092396675657788,
+          "spectrum_db_mae": 3.6152493426363033,
+          "envelope_db_mae": 12.551785101546663,
+          "evolving_spectrum_db_mae": 9.021568065814048
+        },
+        "native_fit": {
+          "weighted_distance": 6.022350046005002,
+          "spectrum_db_mae": 1.990241600848737,
+          "envelope_db_mae": 9.302311364140246,
+          "evolving_spectrum_db_mae": 8.257851276376192
+        },
+        "probe": {
+          "weighted_distance": 2.9276057525239385,
+          "spectrum_db_mae": 1.9445128806274992,
+          "envelope_db_mae": 3.5967408997963757,
+          "evolving_spectrum_db_mae": 3.7207440036888317
+        }
+      },
+      {
+        "reference": "../cymbal_refs/raw_wav/ride_vl2_rr3.wav",
+        "target": {
+          "e50_ms": 175.75,
+          "e90_ms": 879.21,
+          "e99_ms": 2533.04,
+          "centroid_hz": 3709.25,
+          "bass_pct": 1.38
+        },
+        "baseline": {
+          "weighted_distance": 8.152236305562221,
+          "spectrum_db_mae": 3.6281318147543247,
+          "envelope_db_mae": 12.655028326993923,
+          "evolving_spectrum_db_mae": 9.09755089553857
+        },
+        "native_fit": {
+          "weighted_distance": 6.018673235984437,
+          "spectrum_db_mae": 2.031123636765846,
+          "envelope_db_mae": 9.264013413237066,
+          "evolving_spectrum_db_mae": 8.226381057563486
+        },
+        "probe": {
+          "weighted_distance": 2.8559631211341356,
+          "spectrum_db_mae": 2.0903877794331436,
+          "envelope_db_mae": 3.2752196791780976,
+          "evolving_spectrum_db_mae": 3.6670838784226887
+        }
+      }
+    ],
+    "same-kit-heldout": [
+      {
+        "reference": "../cymbal_refs/raw_wav/ride_vl3_rr1.wav",
+        "target": {
+          "e50_ms": 232.58,
+          "e90_ms": 1030.25,
+          "e99_ms": 4376.79,
+          "centroid_hz": 3386.83,
+          "bass_pct": 2.38
+        },
+        "baseline": {
+          "weighted_distance": 8.517995364905588,
+          "spectrum_db_mae": 3.1910061853961538,
+          "envelope_db_mae": 14.101022888437367,
+          "evolving_spectrum_db_mae": 9.096920347165023
+        },
+        "native_fit": {
+          "weighted_distance": 6.884990618177774,
+          "spectrum_db_mae": 2.7552242442166754,
+          "envelope_db_mae": 10.647642773371691,
+          "evolving_spectrum_db_mae": 8.408460908627635
+        },
+        "probe": {
+          "weighted_distance": 3.160764271660682,
+          "spectrum_db_mae": 1.8989964062881164,
+          "envelope_db_mae": 4.24090763879374,
+          "evolving_spectrum_db_mae": 3.75820439139026
+        }
+      },
+      {
+        "reference": "../cymbal_refs/raw_wav/ride_vl3_rr2.wav",
+        "target": {
+          "e50_ms": 224.71,
+          "e90_ms": 1001.58,
+          "e99_ms": 2322.83,
+          "centroid_hz": 3253.49,
+          "bass_pct": 0.76
+        },
+        "baseline": {
+          "weighted_distance": 8.725487697091252,
+          "spectrum_db_mae": 3.8677712082767766,
+          "envelope_db_mae": 13.624636665132314,
+          "evolving_spectrum_db_mae": 9.61830928432363
+        },
+        "native_fit": {
+          "weighted_distance": 6.978612796109784,
+          "spectrum_db_mae": 3.159582382914205,
+          "envelope_db_mae": 10.201137086840006,
+          "evolving_spectrum_db_mae": 8.875780511433078
+        },
+        "probe": {
+          "weighted_distance": 3.101216566853598,
+          "spectrum_db_mae": 2.0761921907134666,
+          "envelope_db_mae": 3.743573800215981,
+          "evolving_spectrum_db_mae": 4.0332890133593455
+        }
+      },
+      {
+        "reference": "../cymbal_refs/raw_wav/ride_vl3_rr3.wav",
+        "target": {
+          "e50_ms": 206.71,
+          "e90_ms": 961.17,
+          "e99_ms": 2169.54,
+          "centroid_hz": 3388.76,
+          "bass_pct": 0.74
+        },
+        "baseline": {
+          "weighted_distance": 8.500227021214757,
+          "spectrum_db_mae": 3.6167471615629254,
+          "envelope_db_mae": 13.50142584185948,
+          "evolving_spectrum_db_mae": 9.253256967258624
+        },
+        "native_fit": {
+          "weighted_distance": 6.6632544883809475,
+          "spectrum_db_mae": 2.7111655799560124,
+          "envelope_db_mae": 10.045437069497009,
+          "evolving_spectrum_db_mae": 8.536494291952797
+        },
+        "probe": {
+          "weighted_distance": 3.107378522492583,
+          "spectrum_db_mae": 2.091393275028885,
+          "envelope_db_mae": 3.8388869689454923,
+          "evolving_spectrum_db_mae": 3.8510814939058227
+        }
+      }
+    ],
+    "independent-heldout": [
+      {
+        "reference": "../cymbal_refs/salamander/ride1_OH_MP_1.wav",
+        "target": {
+          "e50_ms": 135.46,
+          "e90_ms": 948.58,
+          "e99_ms": 3252.29,
+          "centroid_hz": 6801.93,
+          "bass_pct": 0.07
+        },
+        "baseline": {
+          "weighted_distance": 9.113908653811748,
+          "spectrum_db_mae": 4.779076423047691,
+          "envelope_db_mae": 13.71544881464971,
+          "evolving_spectrum_db_mae": 9.474130032824137
+        },
+        "native_fit": {
+          "weighted_distance": 6.871843859689643,
+          "spectrum_db_mae": 2.5787953524084197,
+          "envelope_db_mae": 10.759380441267027,
+          "evolving_spectrum_db_mae": 8.500926219983182
+        },
+        "probe": {
+          "weighted_distance": 5.216974581601593,
+          "spectrum_db_mae": 5.013876510417021,
+          "envelope_db_mae": 5.108284269367527,
+          "evolving_spectrum_db_mae": 5.849992124333921
+        }
+      }
+    ],
+    "matched-mic-check": [
+      {
+        "reference": "../cymbal_refs/raw_oh/ride_vl2_rr1.wav",
+        "target": {
+          "e50_ms": 50.5,
+          "e90_ms": 754.58,
+          "e99_ms": 3581.88,
+          "centroid_hz": 5064.41,
+          "bass_pct": 2.97
+        },
+        "baseline": {
+          "weighted_distance": 8.883716427814297,
+          "spectrum_db_mae": 3.6953521698999214,
+          "envelope_db_mae": 14.711554474995456,
+          "evolving_spectrum_db_mae": 8.706389079790286
+        },
+        "native_fit": {
+          "weighted_distance": 7.047236974003679,
+          "spectrum_db_mae": 2.1732682434605803,
+          "envelope_db_mae": 11.834715297417214,
+          "evolving_spectrum_db_mae": 8.18636249365847
+        },
+        "probe": {
+          "weighted_distance": 4.670111889749967,
+          "spectrum_db_mae": 3.0040546197897484,
+          "envelope_db_mae": 6.771840758050146,
+          "evolving_spectrum_db_mae": 4.175547306896085
+        }
+      }
+    ]
+  }
+}

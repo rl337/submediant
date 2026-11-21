@@ -1,0 +1,96 @@
+{
+  "rate": 24000,
+  "take_seconds": 9.0,
+  "part_a_stock_s": 0,
+  "part_b_hybrid_s": 9.7,
+  "signal_route": "dry; same base Rock stems, kit levels and arrangement; no EQ, no room",
+  "notes": "Preferred reference waveforms regenerated parametrically at fixed audition seed 338; close and accent differences drawn only from hashed native strikes/velocity as documented, no source recordings used. Fixed seed for the three positive-anchor voices is deliberate, not a production round-robin test.",
+  "attack_match_window_ms": 30,
+  "attack_gains": {
+    "closed-hat": 0.42905984062526925,
+    "open-hat": 0.21192358037500478,
+    "ride": 0.6310681653947885,
+    "crash": 0.612807327018693
+  },
+  "attack_gain_db": {
+    "closed-hat": -7.349642657892011,
+    "open-hat": -13.47641434789973,
+    "ride": -3.9984745502706467,
+    "crash": -4.2535210142204125
+  },
+  "articulation_times_s": {
+    "closed-hat": [
+      0.12,
+      0.37,
+      0.62,
+      0.87,
+      1.12,
+      1.37,
+      1.62,
+      2.37,
+      2.62
+    ],
+    "open-hat": [
+      1.87,
+      2.87
+    ],
+    "ride": [
+      3.12,
+      3.37,
+      3.62
+    ],
+    "crash": [
+      3.87
+    ]
+  },
+  "causal_chokes": {
+    "open-strike": {
+      "at_s": 2.03,
+      "release_ms": 5
+    }
+  },
+  "body_inputs_identical": [
+    "floor-tom",
+    "high-tom",
+    "kick",
+    "low-tom",
+    "snare"
+  ],
+  "sources": {
+    "open-hat": {
+      "stored_wav_sha256": "48775082fe69bea540d0eb8eaa62da26d209b97a83e870864faba4ba69c4a3f6",
+      "regenerated_float32_exact": true
+    },
+    "ride": {
+      "stored_wav_sha256": "d3ea6590a5b6f1af7ea880b00b803465b9664734793e2fb158bb7ea7be085ac6",
+      "regenerated_float32_exact": true
+    },
+    "crash": {
+      "stored_wav_sha256": "a5fa0e5fc68f27647d5b514c990238c926d1ab058ba255e25b67e24d20f05bbb",
+      "regenerated_float32_exact": true
+    }
+  },
+  "outputs": {
+    "rock-stock": {
+      "wav_sha256": "9d5b75cceef0928809812f3bee0ab2762bb50024bc2af27017a39af7989a2109",
+      "peak": 0.8237929697020452,
+      "gain": 3.3670641761124966,
+      "duration_s": 9.0,
+      "rms_active": 0.06949782020297884
+    },
+    "hybrid-cymbals": {
+      "wav_sha256": "b4f04dd7057e9a7ac0882184b198465475f2caaa4adcaa14ddfb1bd06ac52672",
+      "peak": 0.86,
+      "gain": 3.3670641761124966,
+      "duration_s": 9.0,
+      "rms_active": 0.0599224026655148
+    },
+    "cymbal-groove-ab": {
+      "wav_sha256": "4f2adc7d899f6e1efaeceab3625251076bda783aa46a343d0583d15cfed1bf2d",
+      "peak": 0.86,
+      "gain": 3.3670641761124966,
+      "duration_s": 18.7,
+      "rms_active": 0.06392151160510674
+    }
+  }
+}

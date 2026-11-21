@@ -1,0 +1,206 @@
+{
+  "commit": "122cdc86719d0b819dd15e66b72bfa13ee4409f2",
+  "sample_rate": 24000,
+  "zone": "edge",
+  "native_parameters": {
+    "tuning": 522.0,
+    "decay": 3.0,
+    "bell": 0.425,
+    "wash": 0.184,
+    "zone_decay_ratio": 1.0
+  },
+  "native_defaults": {
+    "tuning": 340.0,
+    "decay": 2.4,
+    "bell": 0.2,
+    "wash": 0.65
+  },
+  "valid_evaluations": 648,
+  "render_seeds": [
+    338,
+    723
+  ],
+  "voices": {
+    "crash": {
+      "baseline": {
+        "e50_ms": 99.54,
+        "e90_ms": 353.62,
+        "e99_ms": 749.5,
+        "centroid_hz": 5396.45,
+        "bass_pct": 0.01
+      },
+      "fitted": {
+        "e50_ms": 87.96,
+        "e90_ms": 321.0,
+        "e99_ms": 713.25,
+        "centroid_hz": 1906.53,
+        "bass_pct": 0.0
+      },
+      "comparisons": [
+        {
+          "file": "../cymbal_refs/raw_wav/crash_vl2_rr1.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 402.83,
+            "e90_ms": 1097.54,
+            "e99_ms": 2162.25,
+            "centroid_hz": 2724.0,
+            "bass_pct": 0.06
+          },
+          "baseline": {
+            "weighted_distance": 11.202542371556955,
+            "spectrum_db_mae": 9.22257607300503,
+            "envelope_db_mae": 13.234602700505672,
+            "evolving_spectrum_db_mae": 11.499556973513434
+          },
+          "fitted": {
+            "weighted_distance": 9.327970961948008,
+            "spectrum_db_mae": 6.172263688510231,
+            "envelope_db_mae": 13.180724769560362,
+            "evolving_spectrum_db_mae": 8.63472400170386
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/crash_vl2_rr2.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 387.96,
+            "e90_ms": 1147.92,
+            "e99_ms": 2316.5,
+            "centroid_hz": 2409.38,
+            "bass_pct": 0.1
+          },
+          "baseline": {
+            "weighted_distance": 11.29077820467221,
+            "spectrum_db_mae": 9.367353310505376,
+            "envelope_db_mae": 13.121555455676958,
+            "evolving_spectrum_db_mae": 11.851493705513535
+          },
+          "fitted": {
+            "weighted_distance": 9.132851150008651,
+            "spectrum_db_mae": 5.77873337576181,
+            "envelope_db_mae": 13.067677524731652,
+            "evolving_spectrum_db_mae": 8.700328363953322
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/crash_vl2_rr3.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 391.0,
+            "e90_ms": 1133.08,
+            "e99_ms": 2335.04,
+            "centroid_hz": 2611.19,
+            "bass_pct": 0.13
+          },
+          "baseline": {
+            "weighted_distance": 11.430026142800905,
+            "spectrum_db_mae": 9.42907857817957,
+            "envelope_db_mae": 13.468470193230289,
+            "evolving_spectrum_db_mae": 11.75897233268988
+          },
+          "fitted": {
+            "weighted_distance": 9.429698975041664,
+            "spectrum_db_mae": 6.114008299857849,
+            "envelope_db_mae": 13.414592262284978,
+            "evolving_spectrum_db_mae": 8.821352147165383
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/crash_vl3_rr1.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 352.08,
+            "e90_ms": 921.42,
+            "e99_ms": 1900.5,
+            "centroid_hz": 3579.72,
+            "bass_pct": 0.05
+          },
+          "baseline": {
+            "weighted_distance": 9.956379857615417,
+            "spectrum_db_mae": 7.802245515712481,
+            "envelope_db_mae": 12.288393107986092,
+            "evolving_spectrum_db_mae": 10.049236799907298
+          },
+          "fitted": {
+            "weighted_distance": 8.86210608897224,
+            "spectrum_db_mae": 6.286271375422851,
+            "envelope_db_mae": 12.234515177040784,
+            "evolving_spectrum_db_mae": 7.863781720095729
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/crash_vl3_rr2.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 380.08,
+            "e90_ms": 958.33,
+            "e99_ms": 1953.92,
+            "centroid_hz": 3458.97,
+            "bass_pct": 0.05
+          },
+          "baseline": {
+            "weighted_distance": 10.549766796929429,
+            "spectrum_db_mae": 8.18130444440293,
+            "envelope_db_mae": 13.398669473647203,
+            "evolving_spectrum_db_mae": 10.110622651471301
+          },
+          "fitted": {
+            "weighted_distance": 9.360740187217647,
+            "spectrum_db_mae": 6.450485427606743,
+            "envelope_db_mae": 13.344791542701895,
+            "evolving_spectrum_db_mae": 7.902577606980472
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/crash_vl3_rr3.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 358.67,
+            "e90_ms": 950.62,
+            "e99_ms": 1926.83,
+            "centroid_hz": 3401.17,
+            "bass_pct": 0.05
+          },
+          "baseline": {
+            "weighted_distance": 10.383849861092727,
+            "spectrum_db_mae": 8.164318750202588,
+            "envelope_db_mae": 12.93537788317519,
+            "evolving_spectrum_db_mae": 10.196961952005346
+          },
+          "fitted": {
+            "weighted_distance": 9.147144943342576,
+            "spectrum_db_mae": 6.345138570937703,
+            "envelope_db_mae": 12.881499952229882,
+            "evolving_spectrum_db_mae": 7.936083808506926
+          }
+        },
+        {
+          "file": "../cymbal_refs/salamander/crash1_OH_FF_1.wav",
+          "split": "independent-heldout",
+          "target": {
+            "e50_ms": 255.67,
+            "e90_ms": 728.96,
+            "e99_ms": 1524.17,
+            "centroid_hz": 4568.51,
+            "bass_pct": 0.02
+          },
+          "baseline": {
+            "weighted_distance": 7.5630773724129545,
+            "spectrum_db_mae": 5.361469176070077,
+            "envelope_db_mae": 9.757542609092443,
+            "evolving_spectrum_db_mae": 8.016970635041972
+          },
+          "fitted": {
+            "weighted_distance": 7.009073301821755,
+            "spectrum_db_mae": 5.152657409090179,
+            "envelope_db_mae": 9.703664678147137,
+            "evolving_spectrum_db_mae": 5.787823061539839
+          }
+        }
+      ],
+      "target_pair_distance_mean": 0.6607588085218684,
+      "duration": 5.0
+    }
+  }
+}

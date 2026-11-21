@@ -1,0 +1,903 @@
+{
+  "sha": "f07ce00df34a46b6b08375be56fe116cf15782bc",
+  "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/trees/f07ce00df34a46b6b08375be56fe116cf15782bc",
+  "tree": [
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl1_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6581e51f4e7b01b1f3c8a04866b73522e460fd73",
+      "size": 47356,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/6581e51f4e7b01b1f3c8a04866b73522e460fd73"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl1_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "939c77863e15a945628ff206ad04aef8a2c4a88b",
+      "size": 46769,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/939c77863e15a945628ff206ad04aef8a2c4a88b"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl1_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0103a6d80b4e8b31dce32d739f70629c78765a6a",
+      "size": 47049,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/0103a6d80b4e8b31dce32d739f70629c78765a6a"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl1_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f4b761cdb00a715e240b5cee8edb6176016c2b96",
+      "size": 46766,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/f4b761cdb00a715e240b5cee8edb6176016c2b96"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl2_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e1ad1b3660084122d6f8a790d5b3afa10b1c566e",
+      "size": 48746,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/e1ad1b3660084122d6f8a790d5b3afa10b1c566e"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl2_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7d1d44c72939399fc7d5dedc202f92b693bdb0a0",
+      "size": 49318,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/7d1d44c72939399fc7d5dedc202f92b693bdb0a0"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl2_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f7678311acb6ffa0b1696778ff1599da5a0f4997",
+      "size": 48961,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/f7678311acb6ffa0b1696778ff1599da5a0f4997"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl2_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a3a5c7d89a59acc0c5c88fb0e8db084c9eed28aa",
+      "size": 49371,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/a3a5c7d89a59acc0c5c88fb0e8db084c9eed28aa"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl3_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c0fc64ab342ee0afc13e1fdb0c414ccaa4698c9",
+      "size": 49303,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/5c0fc64ab342ee0afc13e1fdb0c414ccaa4698c9"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl3_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6596ed35d7609e692ceabbee409e10ba8f12d754",
+      "size": 49373,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/6596ed35d7609e692ceabbee409e10ba8f12d754"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl3_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d19939eb2d4228f70ff8d2cce04d4ff9b66bb80e",
+      "size": 49328,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/d19939eb2d4228f70ff8d2cce04d4ff9b66bb80e"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl3_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c5b7c2e34106dedc052c2ae2c5b4e7cc5596053",
+      "size": 50255,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/5c5b7c2e34106dedc052c2ae2c5b4e7cc5596053"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl4_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a53427000fc2c448a71e6b06cfd4ffdd1d9a60c0",
+      "size": 50576,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/a53427000fc2c448a71e6b06cfd4ffdd1d9a60c0"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl4_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "668bc1c542e7086261a7c62367706a9207ecd497",
+      "size": 50867,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/668bc1c542e7086261a7c62367706a9207ecd497"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl4_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a9120d052d7b1eafa53346fc26c2ab40a3794300",
+      "size": 50188,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/a9120d052d7b1eafa53346fc26c2ab40a3794300"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl4_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ad74419650e9f6dedc7bc1707b2337dd57c456b",
+      "size": 51068,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/0ad74419650e9f6dedc7bc1707b2337dd57c456b"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl5_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c3d84ecbe6939db23b24f4c0ff480ad4e513082",
+      "size": 54846,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/0c3d84ecbe6939db23b24f4c0ff480ad4e513082"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl5_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "54cdb607816dda03d0949d7807406d3759b43975",
+      "size": 53068,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/54cdb607816dda03d0949d7807406d3759b43975"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl5_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f0ab75c739ff671d4975c2f2c36784252d0e995c",
+      "size": 55189,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/f0ab75c739ff671d4975c2f2c36784252d0e995c"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl5_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cdefe41f567543a12986ee4126996f8c9566bc63",
+      "size": 54754,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/cdefe41f567543a12986ee4126996f8c9566bc63"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl6_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "008ba2771f250b7851bcbfc7010813353df1bfcd",
+      "size": 53850,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/008ba2771f250b7851bcbfc7010813353df1bfcd"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl6_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c9922fa398020447c5cb6eb8231f76e6565d639c",
+      "size": 54861,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/c9922fa398020447c5cb6eb8231f76e6565d639c"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl6_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a070e34abfd4eebe1c85261aaac42867642a14e",
+      "size": 54789,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/4a070e34abfd4eebe1c85261aaac42867642a14e"
+    },
+    {
+      "path": "Samples/tom_14/center/cl/t14_vl6_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "edf6010adb9ab373ababfdd87be7639e39d148be",
+      "size": 56549,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/edf6010adb9ab373ababfdd87be7639e39d148be"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl1_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0ec19a0d2a81332b925b71f5fda764aa32bd7b26",
+      "size": 43983,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/0ec19a0d2a81332b925b71f5fda764aa32bd7b26"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl1_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0a819afb2638380f99b540f525126ea7fc3f19cd",
+      "size": 44443,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/0a819afb2638380f99b540f525126ea7fc3f19cd"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl1_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28268e03ad1bb6f6a89ce019d97e8392e7487dde",
+      "size": 43656,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/28268e03ad1bb6f6a89ce019d97e8392e7487dde"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl1_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e332c303e8530fd2a0dd1f18d9ccb48a9d0f9ef",
+      "size": 44207,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/3e332c303e8530fd2a0dd1f18d9ccb48a9d0f9ef"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl2_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "91a3383172db7c315ddc2130ae0ef004ae8d50e6",
+      "size": 45711,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/91a3383172db7c315ddc2130ae0ef004ae8d50e6"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl2_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ab56464b283e799176c44f220412450127acb85f",
+      "size": 46004,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/ab56464b283e799176c44f220412450127acb85f"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl2_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0588ac0e80d5b2529a5ee27e6e4c834bab9cc767",
+      "size": 45675,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/0588ac0e80d5b2529a5ee27e6e4c834bab9cc767"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl2_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b0f34f0d8cb85fad91ad379b2a3f3782b1a9935",
+      "size": 45324,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/0b0f34f0d8cb85fad91ad379b2a3f3782b1a9935"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl3_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93f99570d1d211741b0c6bb437773dde5331b18c",
+      "size": 46205,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/93f99570d1d211741b0c6bb437773dde5331b18c"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl3_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "05fbdca367b41a7b0575a1f2b840e7562c753771",
+      "size": 45977,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/05fbdca367b41a7b0575a1f2b840e7562c753771"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl3_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2250bd451b42447472bd4e91a722b6d0663a0001",
+      "size": 46128,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/2250bd451b42447472bd4e91a722b6d0663a0001"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl3_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b66494d87a1ce4c4d0c2663830c5e08102bc039",
+      "size": 45727,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/6b66494d87a1ce4c4d0c2663830c5e08102bc039"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl4_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "992c074dfccb9b6278369312fe7a3641928ea265",
+      "size": 46700,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/992c074dfccb9b6278369312fe7a3641928ea265"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl4_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d9f3d6d612f70b377757a17d428c75f1296e929",
+      "size": 47185,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/6d9f3d6d612f70b377757a17d428c75f1296e929"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl4_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d8d029661bae3fcddc1c4ef934f1ea5e18ce9e40",
+      "size": 46909,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/d8d029661bae3fcddc1c4ef934f1ea5e18ce9e40"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl4_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37c6dfbdffb948a7058f1b6f42e1eabb4d98a2d6",
+      "size": 47226,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/37c6dfbdffb948a7058f1b6f42e1eabb4d98a2d6"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl5_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c36fd30b3289fe993f68c3dd39e830a8148f2a44",
+      "size": 47935,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/c36fd30b3289fe993f68c3dd39e830a8148f2a44"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl5_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2f91ddc92117e5a5ff6d32f998d9978deac4a7a1",
+      "size": 47992,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/2f91ddc92117e5a5ff6d32f998d9978deac4a7a1"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl5_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c45139a7ad157142bdbd4498f1e94d0a92580398",
+      "size": 48381,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/c45139a7ad157142bdbd4498f1e94d0a92580398"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl5_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6ba834bca56acfb052cea0b73f2bd84a1b83b316",
+      "size": 47996,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/6ba834bca56acfb052cea0b73f2bd84a1b83b316"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl6_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "cbde86851d5713295aad676dbe0eaac3a7afb5ba",
+      "size": 48967,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/cbde86851d5713295aad676dbe0eaac3a7afb5ba"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl6_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e8704eb7856c559b8a91dc7ba30a4c0276bbc74f",
+      "size": 48665,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/e8704eb7856c559b8a91dc7ba30a4c0276bbc74f"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl6_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "992baec919af0bc415a45a27067a3140d8665f29",
+      "size": 48551,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/992baec919af0bc415a45a27067a3140d8665f29"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl6_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0c609ab380d0d82cc6bb043a4b65c50b9fd5952c",
+      "size": 49297,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/0c609ab380d0d82cc6bb043a4b65c50b9fd5952c"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl7_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4201421a0fa4532494c751bdac39dd10242487b3",
+      "size": 49892,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/4201421a0fa4532494c751bdac39dd10242487b3"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl7_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "95959c6096dfa5a6e5daf577696f9bd8f53908f7",
+      "size": 49306,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/95959c6096dfa5a6e5daf577696f9bd8f53908f7"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl7_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4a3ac995ce85ba20ed8b0be258531eef6de40b25",
+      "size": 50058,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/4a3ac995ce85ba20ed8b0be258531eef6de40b25"
+    },
+    {
+      "path": "Samples/tom_15/center/cl/t15_vl7_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "04d494c4615304ba25a058bb45e41b6d8c5c3037",
+      "size": 49791,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/04d494c4615304ba25a058bb45e41b6d8c5c3037"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl1_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "689499641272c4ec8f94ea485f3bd487f54949d4",
+      "size": 45588,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/689499641272c4ec8f94ea485f3bd487f54949d4"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl1_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "330caaa91fb46d5cc9aac90cb0b73d279f5e7da8",
+      "size": 45734,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/330caaa91fb46d5cc9aac90cb0b73d279f5e7da8"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl1_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9955745797325f8c7fc7057878c6caf6e59b87e7",
+      "size": 45415,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/9955745797325f8c7fc7057878c6caf6e59b87e7"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl1_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8318f4475a0fb727e3eede1ef5151f33a59dce62",
+      "size": 45886,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/8318f4475a0fb727e3eede1ef5151f33a59dce62"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl2_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8acc0e6264701380ff8c1b92f0ee0a4a638ab7ee",
+      "size": 46353,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/8acc0e6264701380ff8c1b92f0ee0a4a638ab7ee"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl2_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae95f05279a1a5f7ad6a89b42c584131518f33c4",
+      "size": 46799,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/ae95f05279a1a5f7ad6a89b42c584131518f33c4"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl2_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "28554c653ac427d2915181dec521a445156b9156",
+      "size": 46132,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/28554c653ac427d2915181dec521a445156b9156"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl2_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "88da5d9f575fda26fad8c928df9198c4fb8c20be",
+      "size": 46038,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/88da5d9f575fda26fad8c928df9198c4fb8c20be"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl3_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3eb58f7863d170d04809ea73c6dcd1f89aa50872",
+      "size": 47031,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/3eb58f7863d170d04809ea73c6dcd1f89aa50872"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl3_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c0756e8b5107475aabb5ede62147cbbede33e9a5",
+      "size": 48056,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/c0756e8b5107475aabb5ede62147cbbede33e9a5"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl3_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "52d1856788212e8c056a269b5dad2b3d0904fed7",
+      "size": 47264,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/52d1856788212e8c056a269b5dad2b3d0904fed7"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl3_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "349dbf752a548bdb055481041cc43f83ea5af1ea",
+      "size": 47779,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/349dbf752a548bdb055481041cc43f83ea5af1ea"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl4_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "927fe4636562401816e19018dc92d846bd8891c3",
+      "size": 48056,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/927fe4636562401816e19018dc92d846bd8891c3"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl4_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9e02a576584d7782c2afa9ab1931de40f7d6a369",
+      "size": 47968,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/9e02a576584d7782c2afa9ab1931de40f7d6a369"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl4_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1864814b95f20c59d6e8c0c25628b2556afe5e3b",
+      "size": 48249,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/1864814b95f20c59d6e8c0c25628b2556afe5e3b"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl4_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b8996a67e677dbcb771dc6a63e9fdef087d9a2d5",
+      "size": 47776,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/b8996a67e677dbcb771dc6a63e9fdef087d9a2d5"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl5_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ae9b9e43ff43b474869339442d40fbc38437b064",
+      "size": 48843,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/ae9b9e43ff43b474869339442d40fbc38437b064"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl5_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "00927acb7779a2001dd8444819cd10e8605c3461",
+      "size": 48824,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/00927acb7779a2001dd8444819cd10e8605c3461"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl5_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "41019d8baaf8ed60656a02d544cd6b258a2332d4",
+      "size": 49027,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/41019d8baaf8ed60656a02d544cd6b258a2332d4"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl5_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5a8afc3216e2792a9d77172cbc3853abf0e59202",
+      "size": 48820,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/5a8afc3216e2792a9d77172cbc3853abf0e59202"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl6_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19c43d7c68d989d945d4e582e66f4b4fa63f355f",
+      "size": 49657,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/19c43d7c68d989d945d4e582e66f4b4fa63f355f"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl6_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "93dcd59ca92d427d347b1b45f7007b6aa4537425",
+      "size": 49465,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/93dcd59ca92d427d347b1b45f7007b6aa4537425"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl6_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "eff98a07ab2eae20119c34b029b962130df2a71c",
+      "size": 50742,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/eff98a07ab2eae20119c34b029b962130df2a71c"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl6_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "19a986abc1b08e7e5586bb0e89db4967f8c31bdc",
+      "size": 50203,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/19a986abc1b08e7e5586bb0e89db4967f8c31bdc"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl7_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "67ef0dca65e0fb587be3614a9ab2edbf6f8d6331",
+      "size": 51067,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/67ef0dca65e0fb587be3614a9ab2edbf6f8d6331"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl7_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c354e0a8beccee0c429d5ad9f4986ca946188c10",
+      "size": 50495,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/c354e0a8beccee0c429d5ad9f4986ca946188c10"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl7_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "58e7427df2b4ea3789a1e99d63e673f986079620",
+      "size": 50668,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/58e7427df2b4ea3789a1e99d63e673f986079620"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl7_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "305493b3ec0105671021f978df1670f93da5d841",
+      "size": 50689,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/305493b3ec0105671021f978df1670f93da5d841"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl8_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f94a75a7b9e4e4bfeec49701cdabd41d9c949f6",
+      "size": 51674,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/9f94a75a7b9e4e4bfeec49701cdabd41d9c949f6"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl8_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6dc76c89962bbf3de189fbca9e791664a5aa6a70",
+      "size": 51513,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/6dc76c89962bbf3de189fbca9e791664a5aa6a70"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl8_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74d77d3875413d4bcfabe5ca70a2df14333ed21d",
+      "size": 51663,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/74d77d3875413d4bcfabe5ca70a2df14333ed21d"
+    },
+    {
+      "path": "Samples/tom_18/center/cl/t18_vl8_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "174673f5c2256e5637bc00f9b1c6e1f2a40ec602",
+      "size": 51544,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/174673f5c2256e5637bc00f9b1c6e1f2a40ec602"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl1_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f6a712a7db124838defb3b346680e8aec7dd8ce9",
+      "size": 57232,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/f6a712a7db124838defb3b346680e8aec7dd8ce9"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl1_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "be4426d4d1588ce6357ed93adfa508e389d67582",
+      "size": 57477,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/be4426d4d1588ce6357ed93adfa508e389d67582"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl1_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "565dc318fb21f0f96a813b4f9ed2205df8801864",
+      "size": 56994,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/565dc318fb21f0f96a813b4f9ed2205df8801864"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl1_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "dfa698e0283dbaf559f83605065ba1116b38a8ea",
+      "size": 57428,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/dfa698e0283dbaf559f83605065ba1116b38a8ea"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl2_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5c7cca5018e9c1f54aca3316a245c05364df04e2",
+      "size": 58424,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/5c7cca5018e9c1f54aca3316a245c05364df04e2"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl2_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "2902b60c2b1bd4cc31b078d72336db7c12c3a09a",
+      "size": 58568,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/2902b60c2b1bd4cc31b078d72336db7c12c3a09a"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl2_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "92b44196b0e2c9082b1719c16bf4e360fe994645",
+      "size": 58332,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/92b44196b0e2c9082b1719c16bf4e360fe994645"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl2_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "fe1dae4b5e45bd96aa50dc9f39baf8010836cab1",
+      "size": 58414,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/fe1dae4b5e45bd96aa50dc9f39baf8010836cab1"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl3_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d6c6d820c0d5d024558f1ab688b9b87abfefe3ae",
+      "size": 59293,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/d6c6d820c0d5d024558f1ab688b9b87abfefe3ae"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl3_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "091293541377b6c4f978f67f3535056363854305",
+      "size": 59277,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/091293541377b6c4f978f67f3535056363854305"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl3_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "79836b4ee9512c80c774c383ef2256d8176447ec",
+      "size": 58897,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/79836b4ee9512c80c774c383ef2256d8176447ec"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl3_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5e65c5a3976d92a30122dbb6e2114c6bbc4d777",
+      "size": 59380,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/c5e65c5a3976d92a30122dbb6e2114c6bbc4d777"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl4_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4c62b94ee26bce562bda4a3768d562e7662ff8c4",
+      "size": 60171,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/4c62b94ee26bce562bda4a3768d562e7662ff8c4"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl4_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "96e4bf59ec329487b03f2915109a854e883a3b19",
+      "size": 60014,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/96e4bf59ec329487b03f2915109a854e883a3b19"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl4_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f018a23bb9eefa1e7461442ba971d8954a5fa911",
+      "size": 60300,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/f018a23bb9eefa1e7461442ba971d8954a5fa911"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl4_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "271571e27d53894e77b78ab2b8ceee1d713e9cb0",
+      "size": 60158,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/271571e27d53894e77b78ab2b8ceee1d713e9cb0"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl5_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3e366c34bb934a052cffa5a385f73437a12906f6",
+      "size": 61048,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/3e366c34bb934a052cffa5a385f73437a12906f6"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl5_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "d9d764ae445747ecd1bc57e69d972913a67073d9",
+      "size": 61404,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/d9d764ae445747ecd1bc57e69d972913a67073d9"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl5_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de2ce6485aa27ead63d72bc5f8d953b4127714c3",
+      "size": 61154,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/de2ce6485aa27ead63d72bc5f8d953b4127714c3"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl5_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "17406c8ba9e88462c593aab52657528a93d2543a",
+      "size": 61376,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/17406c8ba9e88462c593aab52657528a93d2543a"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl6_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1d865edf3f2d57986c1a457df6f4a2394059cf56",
+      "size": 62047,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/1d865edf3f2d57986c1a457df6f4a2394059cf56"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl6_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a23b5d569b84f0c4f6a44b3867491774270ee431",
+      "size": 62396,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/a23b5d569b84f0c4f6a44b3867491774270ee431"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl6_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "23daec4e97a4d0e23192f05493b14ba25f2a7508",
+      "size": 62127,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/23daec4e97a4d0e23192f05493b14ba25f2a7508"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl6_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8228d65715a31ab379f5f608ef15d5366755a5ba",
+      "size": 62050,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/8228d65715a31ab379f5f608ef15d5366755a5ba"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl7_rr1.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e6cc9fdd51af75041cc774b4cd239d6db612fb6",
+      "size": 63754,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/8e6cc9fdd51af75041cc774b4cd239d6db612fb6"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl7_rr2.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1e84264e7efba881079e6af5a651dbf90ec9bb06",
+      "size": 63556,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/1e84264e7efba881079e6af5a651dbf90ec9bb06"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl7_rr3.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3a09714a110593e62d6e396dc54af21f5e136ced",
+      "size": 63547,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/3a09714a110593e62d6e396dc54af21f5e136ced"
+    },
+    {
+      "path": "Samples/tom_22/center/cl/t22_vl7_rr4.flac",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "10f3f1396e2cf91756a400bd64a4d2a4ade1234d",
+      "size": 63661,
+      "url": "https://api.github.com/repos/sfzinstruments/karoryfer.big-rusty-drums/git/blobs/10f3f1396e2cf91756a400bd64a4d2a4ade1234d"
+    }
+  ],
+  "truncated": false
+}

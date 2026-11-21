@@ -1,0 +1,240 @@
+{
+  "method": "Weighted log proportional band energy and 0\u201397ms attack energy bins, 67/33%; 0.18 normalized quadratic anchor. No waveform matching. Source-free playback. Split by bar within ONE historical recording. Swept hit onset locally within \u00b19ms to compensate analysis stem offset only. Masked score hits omitted. 12kHz fit; renders 24kHz.",
+  "examples_train": 8,
+  "examples_held": 6,
+  "nfev": 2388,
+  "bands_hz": [
+    0,
+    90,
+    130,
+    160,
+    200,
+    250,
+    300,
+    500,
+    1000,
+    2600,
+    6000
+  ],
+  "energy_window_ms": [
+    0,
+    8,
+    18,
+    32,
+    50,
+    72,
+    97
+  ],
+  "approved_parameters": {
+    "main_low_hz": 119,
+    "main_mid_hz": 183,
+    "low_mode_gain": 0.54,
+    "mid_mode_gain": 0.74,
+    "upper_mode_gain": 0.31,
+    "decay_scale": 1,
+    "sub_gain": 0.135,
+    "contact_gain": 0.052
+  },
+  "hand_tuned_parameters": {
+    "main_low_hz": 119,
+    "main_mid_hz": 183,
+    "low_mode_gain": 0.61,
+    "mid_mode_gain": 0.705,
+    "upper_mode_gain": 0.31,
+    "decay_scale": 1,
+    "sub_gain": 0.135,
+    "contact_gain": 0.052
+  },
+  "parameter_bounds": {
+    "main_low_hz": [
+      107,
+      135
+    ],
+    "main_mid_hz": [
+      170,
+      198
+    ],
+    "low_mode_gain": [
+      0.4,
+      0.8
+    ],
+    "mid_mode_gain": [
+      0.59,
+      0.84
+    ],
+    "upper_mode_gain": [
+      0.24,
+      0.45
+    ],
+    "decay_scale": [
+      0.85,
+      1.32
+    ],
+    "sub_gain": [
+      0.08,
+      0.19
+    ],
+    "contact_gain": [
+      0.028,
+      0.082
+    ]
+  },
+  "candidate_parameters": {
+    "main_low_hz": 124.859479,
+    "main_mid_hz": 173.53172,
+    "low_mode_gain": 0.506973,
+    "mid_mode_gain": 0.59,
+    "upper_mode_gain": 0.442201,
+    "decay_scale": 1.035061,
+    "sub_gain": 0.166455,
+    "contact_gain": 0.072643
+  },
+  "train": {
+    "approved": {
+      "band_mae_db": 3.4101660553702757,
+      "envelope_mae_db": 1.8907252201681994,
+      "weighted_loss": 2.9087505797535913
+    },
+    "hand_tuned": {
+      "band_mae_db": 3.3537339331709304,
+      "envelope_mae_db": 1.917286455319962,
+      "weighted_loss": 2.8797062654801104
+    },
+    "learned": {
+      "band_mae_db": 2.5844273534839877,
+      "envelope_mae_db": 1.5027047985159445,
+      "weighted_loss": 2.2274589103445335
+    }
+  },
+  "held": {
+    "approved": {
+      "band_mae_db": 3.5377597267269523,
+      "envelope_mae_db": 6.973781661351026,
+      "weighted_loss": 4.671646965152898
+    },
+    "hand_tuned": {
+      "band_mae_db": 3.612607342676908,
+      "envelope_mae_db": 6.921962986419639,
+      "weighted_loss": 4.70469470511201
+    },
+    "learned": {
+      "band_mae_db": 3.1330402662067685,
+      "envelope_mae_db": 6.431749283132921,
+      "weighted_loss": 4.221614241792399
+    }
+  },
+  "hits": [
+    {
+      "bar": 1,
+      "onset_s": 0.0019166666666666666,
+      "original_s": 0.0,
+      "shift_ms": 1.9166666666666667,
+      "seed": 339,
+      "velocity": 0.88
+    },
+    {
+      "bar": 1,
+      "onset_s": 0.21533333333333332,
+      "original_s": 0.21525000000000002,
+      "shift_ms": 0.08333333333333333,
+      "seed": 340,
+      "velocity": 0.71
+    },
+    {
+      "bar": 1,
+      "onset_s": 1.0986666666666667,
+      "original_s": 1.0972083333333333,
+      "shift_ms": 1.5,
+      "seed": 342,
+      "velocity": 0.77
+    },
+    {
+      "bar": 1,
+      "onset_s": 1.2191666666666667,
+      "original_s": 1.2168333333333332,
+      "shift_ms": 2.3333333333333335,
+      "seed": 338,
+      "velocity": 0.86
+    },
+    {
+      "bar": 2,
+      "onset_s": 1.7576666666666667,
+      "original_s": 1.7539583333333333,
+      "shift_ms": 3.6666666666666665,
+      "seed": 339,
+      "velocity": 0.88
+    },
+    {
+      "bar": 2,
+      "onset_s": 1.974,
+      "original_s": 1.9697916666666664,
+      "shift_ms": 4.25,
+      "seed": 340,
+      "velocity": 0.71
+    },
+    {
+      "bar": 2,
+      "onset_s": 2.848,
+      "original_s": 2.842166666666667,
+      "shift_ms": 5.833333333333333,
+      "seed": 342,
+      "velocity": 0.77
+    },
+    {
+      "bar": 2,
+      "onset_s": 2.97475,
+      "original_s": 2.9680833333333334,
+      "shift_ms": 6.666666666666667,
+      "seed": 338,
+      "velocity": 0.86
+    },
+    {
+      "bar": 3,
+      "onset_s": 3.4966666666666666,
+      "original_s": 3.4967083333333333,
+      "shift_ms": 0.0,
+      "seed": 339,
+      "velocity": 0.88
+    },
+    {
+      "bar": 3,
+      "onset_s": 3.7185,
+      "original_s": 3.718541666666667,
+      "shift_ms": 0.0,
+      "seed": 340,
+      "velocity": 0.71
+    },
+    {
+      "bar": 3,
+      "onset_s": 4.579916666666667,
+      "original_s": 4.579875,
+      "shift_ms": 0.0,
+      "seed": 341,
+      "velocity": 0.77
+    },
+    {
+      "bar": 4,
+      "onset_s": 5.443666666666667,
+      "original_s": 5.443666666666667,
+      "shift_ms": 0.0,
+      "seed": 342,
+      "velocity": 0.71
+    },
+    {
+      "bar": 4,
+      "onset_s": 5.554833333333334,
+      "original_s": 5.554833333333334,
+      "shift_ms": 0.0,
+      "seed": 338,
+      "velocity": 0.79
+    },
+    {
+      "bar": 4,
+      "onset_s": 6.294,
+      "original_s": 6.293958333333333,
+      "shift_ms": 0.0,
+      "seed": 339,
+      "velocity": 0.77
+    }
+  ]
+}

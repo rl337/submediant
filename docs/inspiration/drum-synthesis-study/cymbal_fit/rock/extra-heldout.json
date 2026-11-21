@@ -1,0 +1,294 @@
+{
+  "hhc": {
+    "files": {
+      "hihatClosed_OH_F_1.wav": {
+        "reference": {
+          "e50_ms": 20.33,
+          "e90_ms": 50.83,
+          "e99_ms": 89.38,
+          "centroid_hz": 7213.2,
+          "bass_pct": 0.16
+        },
+        "baseline": {
+          "weighted_distance": 10.97457284450341,
+          "spectrum_db_mae": 7.464356865618665,
+          "envelope_db_mae": 14.706540013212807,
+          "evolving_spectrum_db_mae": 11.255288779613512
+        },
+        "native": {
+          "weighted_distance": 6.231564341816999,
+          "spectrum_db_mae": 5.775465550955146,
+          "envelope_db_mae": 7.132337669373716,
+          "evolving_spectrum_db_mae": 5.477902480269128
+        },
+        "experimental": {
+          "weighted_distance": 6.791551343876292,
+          "spectrum_db_mae": 6.244661644853623,
+          "envelope_db_mae": 7.502846460447699,
+          "evolving_spectrum_db_mae": 6.58855899033822
+        },
+        "balanced": {
+          "weighted_distance": 6.081734159019765,
+          "spectrum_db_mae": 5.893355880620424,
+          "envelope_db_mae": 6.419039382630302,
+          "evolving_spectrum_db_mae": 5.836448618798362
+        }
+      },
+      "hihatClosed_OH_F_2.wav": {
+        "reference": {
+          "e50_ms": 20.25,
+          "e90_ms": 50.5,
+          "e99_ms": 88.5,
+          "centroid_hz": 7210.08,
+          "bass_pct": 0.17
+        },
+        "baseline": {
+          "weighted_distance": 10.938982444669339,
+          "spectrum_db_mae": 7.913671793540738,
+          "envelope_db_mae": 14.209171928757096,
+          "evolving_spectrum_db_mae": 11.078774792272656
+        },
+        "native": {
+          "weighted_distance": 6.680941058629825,
+          "spectrum_db_mae": 6.492631827370243,
+          "envelope_db_mae": 7.146762938283353,
+          "evolving_spectrum_db_mae": 6.191328872933243
+        },
+        "experimental": {
+          "weighted_distance": 7.241718554274886,
+          "spectrum_db_mae": 6.961827921268722,
+          "envelope_db_mae": 7.476479035095541,
+          "evolving_spectrum_db_mae": 7.383443970028589
+        },
+        "balanced": {
+          "weighted_distance": 6.541393054754337,
+          "spectrum_db_mae": 6.610522157035521,
+          "envelope_db_mae": 6.505088968132264,
+          "evolving_spectrum_db_mae": 6.465199704545792
+        }
+      }
+    },
+    "mean_distance": {
+      "baseline": 10.956777644586374,
+      "native": 6.456252700223413,
+      "experimental": 7.0166349490755895,
+      "balanced": 6.311563606887051
+    }
+  },
+  "hho": {
+    "files": {
+      "hihatOpen_OH_F_1.wav": {
+        "reference": {
+          "e50_ms": 274.67,
+          "e90_ms": 1593.38,
+          "e99_ms": 2868.92,
+          "centroid_hz": 3337.77,
+          "bass_pct": 0.26
+        },
+        "baseline": {
+          "weighted_distance": 11.3866839688427,
+          "spectrum_db_mae": 4.905029471222803,
+          "envelope_db_mae": 19.15186208912097,
+          "evolving_spectrum_db_mae": 10.24431998531577
+        },
+        "native": {
+          "weighted_distance": 8.166543276476379,
+          "spectrum_db_mae": 4.852560081253948,
+          "envelope_db_mae": 11.117884828948744,
+          "evolving_spectrum_db_mae": 9.518359036745995
+        },
+        "experimental": {
+          "weighted_distance": 5.800926866554276,
+          "spectrum_db_mae": 5.698433834280262,
+          "envelope_db_mae": 5.878982909288224,
+          "evolving_spectrum_db_mae": 5.867855753135201
+        }
+      },
+      "hihatOpen_OH_F_2.wav": {
+        "reference": {
+          "e50_ms": 193.17,
+          "e90_ms": 1041.0,
+          "e99_ms": 2581.46,
+          "centroid_hz": 4167.77,
+          "bass_pct": 0.2
+        },
+        "baseline": {
+          "weighted_distance": 11.15328915991408,
+          "spectrum_db_mae": 5.250887366951688,
+          "envelope_db_mae": 18.15257745350152,
+          "evolving_spectrum_db_mae": 10.249685167318964
+        },
+        "native": {
+          "weighted_distance": 7.459639139475016,
+          "spectrum_db_mae": 4.484884112272241,
+          "envelope_db_mae": 9.863906066860245,
+          "evolving_spectrum_db_mae": 9.138517534568905
+        },
+        "experimental": {
+          "weighted_distance": 5.369989196339579,
+          "spectrum_db_mae": 5.822447942335248,
+          "envelope_db_mae": 4.528231598923184,
+          "evolving_spectrum_db_mae": 6.019165264839822
+        }
+      }
+    },
+    "mean_distance": {
+      "baseline": 11.269986564378389,
+      "native": 7.813091207975697,
+      "experimental": 5.585458031446928
+    }
+  },
+  "crash": {
+    "files": {
+      "crash1_OH_FF_1.wav": {
+        "reference": {
+          "e50_ms": 255.67,
+          "e90_ms": 728.96,
+          "e99_ms": 1524.17,
+          "centroid_hz": 4568.51,
+          "bass_pct": 0.02
+        },
+        "baseline": {
+          "weighted_distance": 7.586457583475455,
+          "spectrum_db_mae": 5.34577857935697,
+          "envelope_db_mae": 9.83339160158512,
+          "evolving_spectrum_db_mae": 8.022708857715909
+        },
+        "native": {
+          "weighted_distance": 7.0189964481297835,
+          "spectrum_db_mae": 5.128825029725559,
+          "envelope_db_mae": 9.748910149565257,
+          "evolving_spectrum_db_mae": 5.801520394051252
+        },
+        "experimental": {
+          "weighted_distance": 6.716087795474131,
+          "spectrum_db_mae": 7.678717871554071,
+          "envelope_db_mae": 5.104170882150496,
+          "evolving_spectrum_db_mae": 7.757206771021162
+        }
+      },
+      "crash1_OH_P_1.wav": {
+        "reference": {
+          "e50_ms": 265.21,
+          "e90_ms": 990.88,
+          "e99_ms": 2293.5,
+          "centroid_hz": 2543.35,
+          "bass_pct": 0.03
+        },
+        "baseline": {
+          "weighted_distance": 9.45281238272592,
+          "spectrum_db_mae": 7.504970927128715,
+          "envelope_db_mae": 11.134455339147348,
+          "evolving_spectrum_db_mae": 10.348157822279337
+        },
+        "native": {
+          "weighted_distance": 7.491888359313279,
+          "spectrum_db_mae": 4.518325218718733,
+          "envelope_db_mae": 11.049973887127484,
+          "evolving_spectrum_db_mae": 6.976008451714835
+        },
+        "experimental": {
+          "weighted_distance": 4.957856725002432,
+          "spectrum_db_mae": 5.3806573282680805,
+          "envelope_db_mae": 4.159660310688393,
+          "evolving_spectrum_db_mae": 5.586548645341242
+        }
+      },
+      "crash2_OH_FF_1.wav": {
+        "reference": {
+          "e50_ms": 285.33,
+          "e90_ms": 853.79,
+          "e99_ms": 1818.67,
+          "centroid_hz": 3262.63,
+          "bass_pct": 0.03
+        },
+        "baseline": {
+          "weighted_distance": 8.35821549076209,
+          "spectrum_db_mae": 5.532353897397278,
+          "envelope_db_mae": 11.296910932412931,
+          "evolving_spectrum_db_mae": 8.709003497691599
+        },
+        "native": {
+          "weighted_distance": 7.221536746591429,
+          "spectrum_db_mae": 4.131461168384318,
+          "envelope_db_mae": 11.212429480393068,
+          "evolving_spectrum_db_mae": 6.127999266603248
+        },
+        "experimental": {
+          "weighted_distance": 5.081024467586073,
+          "spectrum_db_mae": 5.828970694576549,
+          "envelope_db_mae": 3.582455526522577,
+          "evolving_spectrum_db_mae": 6.357618378926717
+        }
+      }
+    },
+    "mean_distance": {
+      "baseline": 8.465828485654487,
+      "native": 7.2441405180114975,
+      "experimental": 5.584989662687545
+    }
+  },
+  "ride": {
+    "files": {
+      "ride1_OH_MP_1.wav": {
+        "reference": {
+          "e50_ms": 135.46,
+          "e90_ms": 948.58,
+          "e99_ms": 3252.29,
+          "centroid_hz": 6801.93,
+          "bass_pct": 0.07
+        },
+        "baseline": {
+          "weighted_distance": 9.113908653811748,
+          "spectrum_db_mae": 4.779076423047691,
+          "envelope_db_mae": 13.71544881464971,
+          "evolving_spectrum_db_mae": 9.474130032824137
+        },
+        "native": {
+          "weighted_distance": 6.871843859689643,
+          "spectrum_db_mae": 2.5787953524084197,
+          "envelope_db_mae": 10.759380441267027,
+          "evolving_spectrum_db_mae": 8.500926219983182
+        },
+        "experimental": {
+          "weighted_distance": 5.216974578561771,
+          "spectrum_db_mae": 5.013876512845249,
+          "envelope_db_mae": 5.10828425708148,
+          "evolving_spectrum_db_mae": 5.849992127379022
+        }
+      },
+      "ride2_OH_MP_1.wav": {
+        "reference": {
+          "e50_ms": 187.29,
+          "e90_ms": 1595.54,
+          "e99_ms": 4170.08,
+          "centroid_hz": 3747.44,
+          "bass_pct": 0.08
+        },
+        "baseline": {
+          "weighted_distance": 8.822914654065105,
+          "spectrum_db_mae": 2.8353484802485567,
+          "envelope_db_mae": 15.456218818616762,
+          "evolving_spectrum_db_mae": 8.793525706431712
+        },
+        "native": {
+          "weighted_distance": 7.316690543631837,
+          "spectrum_db_mae": 2.1963238541891235,
+          "envelope_db_mae": 12.479463699836577,
+          "evolving_spectrum_db_mae": 8.260191594672529
+        },
+        "experimental": {
+          "weighted_distance": 4.284222010595001,
+          "spectrum_db_mae": 2.3721939192424855,
+          "envelope_db_mae": 6.713910662953012,
+          "evolving_spectrum_db_mae": 3.6830725629550627
+        }
+      }
+    },
+    "mean_distance": {
+      "baseline": 8.968411653938427,
+      "native": 7.09426720166074,
+      "experimental": 4.750598294578387
+    }
+  }
+}

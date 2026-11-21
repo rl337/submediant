@@ -1,0 +1,10 @@
+ride layers [1, 2, 3] rr [1, 2, 3]
+1 E90 2578 slope [-13.2 -10.6 -15.8 -27.4 -35.2] ratio [ -4.9  -6.7  -9.1 -16.3 -25.3] attack -21.7 min_dur 8.14
+2 E90 587 slope [ -8.9 -13.7  -7.5 -21.1 -33.6] ratio [ -7.7  -7.1  -8.7 -15.9 -25.6] attack -9.5 min_dur 8.12
+3 E90 655 slope [ -9.7 -13.   -7.8 -16.4 -34.8] ratio [ -7.7  -9.2  -8.5 -14.3 -25.8] attack -5.0 min_dur 6.34
+loo MAE sample by rr pooled vs linear [1.77 1.66 1.43] [1.58 1.31 1.09] 1.62 1.33
+crash layers [1, 2, 3] rr [1, 2, 3]
+1 E90 1105 slope [-11.3  -6.3  -1.9 -11.3 -25.1] ratio [ -5.   -0.7   0.6  -4.7 -12.6] attack -11.3 min_dur 10.96
+2 E90 1119 slope [-19.5  -6.7  -6.2  -3.8  -5.5] ratio [-9.3 -2.7  4.4  3.1 -4.9] attack -6.4 min_dur 10.83
+3 E90 928 slope [ -7.7 -10.  -12.3 -13.4  -7.7] ratio [-9.6 -5.4  1.2  3.5  1.6] attack -1.0 min_dur 13.05
+loo MAE sample by rr pooled vs linear [2.43 2.53 2.29] [1.33 1.38 1.64] 2.42 1.45
