@@ -1,0 +1,1427 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Porchlight / C-G-Am-F guitar noodle",
+  "sampleRate": 24000,
+  "durationFrames": 1440000,
+  "parts": [
+    {
+      "id": "lead",
+      "family": "string",
+      "notes": [
+        {
+          "id": "C-c1-001",
+          "startFrame": 0,
+          "durationFrames": 46800,
+          "pitch": 48,
+          "velocity": 0.62,
+          "voice": "string-2"
+        },
+        {
+          "id": "C-c1-002",
+          "startFrame": 9000,
+          "durationFrames": 12600,
+          "pitch": 52,
+          "velocity": 0.46,
+          "voice": "string-3"
+        },
+        {
+          "id": "C-c1-003",
+          "startFrame": 18000,
+          "durationFrames": 12600,
+          "pitch": 55,
+          "velocity": 0.53,
+          "voice": "string-4"
+        },
+        {
+          "id": "C-c1-004",
+          "startFrame": 27000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.48,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-c1-005",
+          "startFrame": 36000,
+          "durationFrames": 12600,
+          "pitch": 64,
+          "velocity": 0.61,
+          "voice": "string-6"
+        },
+        {
+          "id": "C-c1-006",
+          "startFrame": 45000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.47,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-c1-007",
+          "startFrame": 54000,
+          "durationFrames": 12600,
+          "pitch": 55,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "C-c1-008",
+          "startFrame": 63000,
+          "durationFrames": 12600,
+          "pitch": 52,
+          "velocity": 0.44,
+          "voice": "string-3"
+        },
+        {
+          "id": "G-c1-009",
+          "startFrame": 72000,
+          "durationFrames": 46800,
+          "pitch": 43,
+          "velocity": 0.62,
+          "voice": "string-1"
+        },
+        {
+          "id": "G-c1-010",
+          "startFrame": 81000,
+          "durationFrames": 12600,
+          "pitch": 50,
+          "velocity": 0.46,
+          "voice": "string-3"
+        },
+        {
+          "id": "G-c1-011",
+          "startFrame": 90000,
+          "durationFrames": 12600,
+          "pitch": 55,
+          "velocity": 0.53,
+          "voice": "string-4"
+        },
+        {
+          "id": "G-c1-012",
+          "startFrame": 99000,
+          "durationFrames": 12600,
+          "pitch": 59,
+          "velocity": 0.48,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c1-013",
+          "startFrame": 108000,
+          "durationFrames": 12600,
+          "pitch": 67,
+          "velocity": 0.61,
+          "voice": "string-6"
+        },
+        {
+          "id": "G-c1-014",
+          "startFrame": 117000,
+          "durationFrames": 12600,
+          "pitch": 59,
+          "velocity": 0.47,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c1-015",
+          "startFrame": 126000,
+          "durationFrames": 12600,
+          "pitch": 55,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "G-c1-016",
+          "startFrame": 135000,
+          "durationFrames": 12600,
+          "pitch": 50,
+          "velocity": 0.44,
+          "voice": "string-3"
+        },
+        {
+          "id": "Am-c1-017",
+          "startFrame": 144000,
+          "durationFrames": 46800,
+          "pitch": 45,
+          "velocity": 0.62,
+          "voice": "string-2"
+        },
+        {
+          "id": "Am-c1-018",
+          "startFrame": 153000,
+          "durationFrames": 12600,
+          "pitch": 52,
+          "velocity": 0.46,
+          "voice": "string-3"
+        },
+        {
+          "id": "Am-c1-019",
+          "startFrame": 162000,
+          "durationFrames": 12600,
+          "pitch": 57,
+          "velocity": 0.53,
+          "voice": "string-4"
+        },
+        {
+          "id": "Am-c1-020",
+          "startFrame": 171000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.48,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c1-021",
+          "startFrame": 180000,
+          "durationFrames": 12600,
+          "pitch": 64,
+          "velocity": 0.61,
+          "voice": "string-6"
+        },
+        {
+          "id": "Am-c1-022",
+          "startFrame": 189000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.47,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c1-023",
+          "startFrame": 198000,
+          "durationFrames": 12600,
+          "pitch": 57,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "Am-c1-024",
+          "startFrame": 207000,
+          "durationFrames": 12600,
+          "pitch": 52,
+          "velocity": 0.44,
+          "voice": "string-3"
+        },
+        {
+          "id": "F-c1-025",
+          "startFrame": 216000,
+          "durationFrames": 46800,
+          "pitch": 41,
+          "velocity": 0.62,
+          "voice": "string-1"
+        },
+        {
+          "id": "F-c1-026",
+          "startFrame": 225000,
+          "durationFrames": 12600,
+          "pitch": 53,
+          "velocity": 0.46,
+          "voice": "string-3"
+        },
+        {
+          "id": "F-c1-027",
+          "startFrame": 234000,
+          "durationFrames": 12600,
+          "pitch": 57,
+          "velocity": 0.53,
+          "voice": "string-4"
+        },
+        {
+          "id": "F-c1-028",
+          "startFrame": 243000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.48,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c1-029",
+          "startFrame": 252000,
+          "durationFrames": 12600,
+          "pitch": 65,
+          "velocity": 0.61,
+          "voice": "string-6"
+        },
+        {
+          "id": "F-c1-030",
+          "startFrame": 261000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.47,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c1-031",
+          "startFrame": 270000,
+          "durationFrames": 12600,
+          "pitch": 57,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "F-c1-032",
+          "startFrame": 279000,
+          "durationFrames": 12600,
+          "pitch": 53,
+          "velocity": 0.44,
+          "voice": "string-3"
+        },
+        {
+          "id": "C-c2-033",
+          "startFrame": 288000,
+          "durationFrames": 46800,
+          "pitch": 48,
+          "velocity": 0.62,
+          "voice": "string-2"
+        },
+        {
+          "id": "C-c2-034",
+          "startFrame": 297000,
+          "durationFrames": 12600,
+          "pitch": 52,
+          "velocity": 0.46,
+          "voice": "string-3"
+        },
+        {
+          "id": "C-c2-035",
+          "startFrame": 306000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-c2-036",
+          "startFrame": 315000,
+          "durationFrames": 12600,
+          "pitch": 55,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "C-c2-037",
+          "startFrame": 324000,
+          "durationFrames": 12600,
+          "pitch": 64,
+          "velocity": 0.61,
+          "voice": "string-6"
+        },
+        {
+          "id": "C-c2-038",
+          "startFrame": 337500,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.47,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-c2-039",
+          "startFrame": 346500,
+          "durationFrames": 12600,
+          "pitch": 55,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "C-c2-040",
+          "startFrame": 351000,
+          "durationFrames": 12600,
+          "pitch": 52,
+          "velocity": 0.44,
+          "voice": "string-3"
+        },
+        {
+          "id": "G-c2-041",
+          "startFrame": 360000,
+          "durationFrames": 46800,
+          "pitch": 43,
+          "velocity": 0.62,
+          "voice": "string-1"
+        },
+        {
+          "id": "G-c2-042",
+          "startFrame": 369000,
+          "durationFrames": 12600,
+          "pitch": 50,
+          "velocity": 0.46,
+          "voice": "string-3"
+        },
+        {
+          "id": "G-c2-043",
+          "startFrame": 378000,
+          "durationFrames": 12600,
+          "pitch": 59,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c2-044",
+          "startFrame": 387000,
+          "durationFrames": 12600,
+          "pitch": 55,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "G-c2-045",
+          "startFrame": 396000,
+          "durationFrames": 12600,
+          "pitch": 67,
+          "velocity": 0.61,
+          "voice": "string-6"
+        },
+        {
+          "id": "G-c2-046",
+          "startFrame": 409500,
+          "durationFrames": 12600,
+          "pitch": 59,
+          "velocity": 0.47,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c2-047",
+          "startFrame": 418500,
+          "durationFrames": 12600,
+          "pitch": 55,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "G-c2-048",
+          "startFrame": 423000,
+          "durationFrames": 12600,
+          "pitch": 50,
+          "velocity": 0.44,
+          "voice": "string-3"
+        },
+        {
+          "id": "Am-c2-049",
+          "startFrame": 432000,
+          "durationFrames": 46800,
+          "pitch": 45,
+          "velocity": 0.62,
+          "voice": "string-2"
+        },
+        {
+          "id": "Am-c2-050",
+          "startFrame": 441000,
+          "durationFrames": 12600,
+          "pitch": 52,
+          "velocity": 0.46,
+          "voice": "string-3"
+        },
+        {
+          "id": "Am-c2-051",
+          "startFrame": 450000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c2-052",
+          "startFrame": 459000,
+          "durationFrames": 12600,
+          "pitch": 57,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "Am-c2-053",
+          "startFrame": 468000,
+          "durationFrames": 12600,
+          "pitch": 64,
+          "velocity": 0.61,
+          "voice": "string-6"
+        },
+        {
+          "id": "Am-c2-054",
+          "startFrame": 481500,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.47,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c2-055",
+          "startFrame": 490500,
+          "durationFrames": 12600,
+          "pitch": 57,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "Am-c2-056",
+          "startFrame": 495000,
+          "durationFrames": 12600,
+          "pitch": 52,
+          "velocity": 0.44,
+          "voice": "string-3"
+        },
+        {
+          "id": "F-c2-057",
+          "startFrame": 504000,
+          "durationFrames": 46800,
+          "pitch": 41,
+          "velocity": 0.62,
+          "voice": "string-1"
+        },
+        {
+          "id": "F-c2-058",
+          "startFrame": 513000,
+          "durationFrames": 12600,
+          "pitch": 53,
+          "velocity": 0.46,
+          "voice": "string-3"
+        },
+        {
+          "id": "F-c2-059",
+          "startFrame": 522000,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c2-060",
+          "startFrame": 531000,
+          "durationFrames": 12600,
+          "pitch": 57,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "F-c2-061",
+          "startFrame": 540000,
+          "durationFrames": 12600,
+          "pitch": 65,
+          "velocity": 0.61,
+          "voice": "string-6"
+        },
+        {
+          "id": "F-c2-062",
+          "startFrame": 553500,
+          "durationFrames": 12600,
+          "pitch": 60,
+          "velocity": 0.47,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c2-063",
+          "startFrame": 562500,
+          "durationFrames": 12600,
+          "pitch": 57,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "F-c2-064",
+          "startFrame": 567000,
+          "durationFrames": 12600,
+          "pitch": 53,
+          "velocity": 0.44,
+          "voice": "string-3"
+        },
+        {
+          "id": "C-c3-065",
+          "startFrame": 576000,
+          "durationFrames": 28800,
+          "pitch": 48,
+          "velocity": 0.655,
+          "voice": "string-2"
+        },
+        {
+          "id": "C-c3-066",
+          "startFrame": 585000,
+          "durationFrames": 15300,
+          "pitch": 52,
+          "velocity": 0.495,
+          "voice": "string-3"
+        },
+        {
+          "id": "C-c3-067",
+          "startFrame": 594000,
+          "durationFrames": 15300,
+          "pitch": 55,
+          "velocity": 0.565,
+          "voice": "string-4"
+        },
+        {
+          "id": "C-c3-068",
+          "startFrame": 603000,
+          "durationFrames": 15300,
+          "pitch": 60,
+          "velocity": 0.515,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-c3-069",
+          "startFrame": 612000,
+          "durationFrames": 9000,
+          "pitch": 67,
+          "velocity": 0.645,
+          "voice": "string-6",
+          "fingerLift": false
+        },
+        {
+          "id": "C-c3-070",
+          "startFrame": 621000,
+          "durationFrames": 15300,
+          "pitch": 72,
+          "velocity": 0.505,
+          "voice": "string-6",
+          "slideFrom": "C-c3-069"
+        },
+        {
+          "id": "C-c3-071",
+          "startFrame": 630000,
+          "durationFrames": 15300,
+          "pitch": 64,
+          "velocity": 0.575,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-c3-072",
+          "startFrame": 639000,
+          "durationFrames": 15300,
+          "pitch": 60,
+          "velocity": 0.475,
+          "voice": "string-4"
+        },
+        {
+          "id": "G-c3-073",
+          "startFrame": 648000,
+          "durationFrames": 28800,
+          "pitch": 43,
+          "velocity": 0.655,
+          "voice": "string-1"
+        },
+        {
+          "id": "G-c3-074",
+          "startFrame": 657000,
+          "durationFrames": 15300,
+          "pitch": 50,
+          "velocity": 0.495,
+          "voice": "string-3"
+        },
+        {
+          "id": "G-c3-075",
+          "startFrame": 666000,
+          "durationFrames": 15300,
+          "pitch": 55,
+          "velocity": 0.565,
+          "voice": "string-4"
+        },
+        {
+          "id": "G-c3-076",
+          "startFrame": 675000,
+          "durationFrames": 15300,
+          "pitch": 59,
+          "velocity": 0.515,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c3-077",
+          "startFrame": 684000,
+          "durationFrames": 9000,
+          "pitch": 67,
+          "velocity": 0.645,
+          "voice": "string-6",
+          "fingerLift": false
+        },
+        {
+          "id": "G-c3-078",
+          "startFrame": 693000,
+          "durationFrames": 15300,
+          "pitch": 71,
+          "velocity": 0.505,
+          "voice": "string-6",
+          "slideFrom": "G-c3-077"
+        },
+        {
+          "id": "G-c3-079",
+          "startFrame": 702000,
+          "durationFrames": 15300,
+          "pitch": 62,
+          "velocity": 0.575,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c3-080",
+          "startFrame": 711000,
+          "durationFrames": 15300,
+          "pitch": 59,
+          "velocity": 0.475,
+          "voice": "string-4"
+        },
+        {
+          "id": "Am-c3-081",
+          "startFrame": 720000,
+          "durationFrames": 28800,
+          "pitch": 45,
+          "velocity": 0.655,
+          "voice": "string-2"
+        },
+        {
+          "id": "Am-c3-082",
+          "startFrame": 729000,
+          "durationFrames": 15300,
+          "pitch": 52,
+          "velocity": 0.495,
+          "voice": "string-3"
+        },
+        {
+          "id": "Am-c3-083",
+          "startFrame": 738000,
+          "durationFrames": 15300,
+          "pitch": 57,
+          "velocity": 0.565,
+          "voice": "string-4"
+        },
+        {
+          "id": "Am-c3-084",
+          "startFrame": 747000,
+          "durationFrames": 15300,
+          "pitch": 60,
+          "velocity": 0.515,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c3-085",
+          "startFrame": 756000,
+          "durationFrames": 9000,
+          "pitch": 69,
+          "velocity": 0.645,
+          "voice": "string-6",
+          "fingerLift": false
+        },
+        {
+          "id": "Am-c3-086",
+          "startFrame": 765000,
+          "durationFrames": 15300,
+          "pitch": 72,
+          "velocity": 0.505,
+          "voice": "string-6",
+          "slideFrom": "Am-c3-085"
+        },
+        {
+          "id": "Am-c3-087",
+          "startFrame": 774000,
+          "durationFrames": 15300,
+          "pitch": 64,
+          "velocity": 0.575,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c3-088",
+          "startFrame": 783000,
+          "durationFrames": 15300,
+          "pitch": 60,
+          "velocity": 0.475,
+          "voice": "string-4"
+        },
+        {
+          "id": "F-c3-089",
+          "startFrame": 792000,
+          "durationFrames": 28800,
+          "pitch": 41,
+          "velocity": 0.655,
+          "voice": "string-1"
+        },
+        {
+          "id": "F-c3-090",
+          "startFrame": 801000,
+          "durationFrames": 15300,
+          "pitch": 53,
+          "velocity": 0.495,
+          "voice": "string-3"
+        },
+        {
+          "id": "F-c3-091",
+          "startFrame": 810000,
+          "durationFrames": 15300,
+          "pitch": 57,
+          "velocity": 0.565,
+          "voice": "string-4"
+        },
+        {
+          "id": "F-c3-092",
+          "startFrame": 819000,
+          "durationFrames": 15300,
+          "pitch": 60,
+          "velocity": 0.515,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c3-093",
+          "startFrame": 828000,
+          "durationFrames": 9000,
+          "pitch": 69,
+          "velocity": 0.645,
+          "voice": "string-6",
+          "fingerLift": false
+        },
+        {
+          "id": "F-c3-094",
+          "startFrame": 837000,
+          "durationFrames": 15300,
+          "pitch": 72,
+          "velocity": 0.505,
+          "voice": "string-6",
+          "slideFrom": "F-c3-093"
+        },
+        {
+          "id": "F-c3-095",
+          "startFrame": 846000,
+          "durationFrames": 15300,
+          "pitch": 65,
+          "velocity": 0.575,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c3-096",
+          "startFrame": 855000,
+          "durationFrames": 15300,
+          "pitch": 60,
+          "velocity": 0.475,
+          "voice": "string-4"
+        },
+        {
+          "id": "C-c4-097",
+          "startFrame": 864000,
+          "durationFrames": 28800,
+          "pitch": 48,
+          "velocity": 0.635,
+          "voice": "string-2"
+        },
+        {
+          "id": "C-c4-098",
+          "startFrame": 873000,
+          "durationFrames": 8100,
+          "pitch": 52,
+          "velocity": 0.475,
+          "voice": "string-3"
+        },
+        {
+          "id": "C-c4-099",
+          "startFrame": 882000,
+          "durationFrames": 8100,
+          "pitch": 55,
+          "velocity": 0.545,
+          "voice": "string-4"
+        },
+        {
+          "id": "C-c4-100",
+          "startFrame": 891000,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.495,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-bass-107",
+          "startFrame": 900000,
+          "durationFrames": 28800,
+          "pitch": 43,
+          "velocity": 0.43,
+          "voice": "string-1"
+        },
+        {
+          "id": "C-c4-101",
+          "startFrame": 900000,
+          "durationFrames": 8100,
+          "pitch": 64,
+          "velocity": 0.625,
+          "voice": "string-6"
+        },
+        {
+          "id": "C-c4-102",
+          "startFrame": 909000,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.485,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-c4-103",
+          "startFrame": 918000,
+          "durationFrames": 8100,
+          "pitch": 55,
+          "velocity": 0.555,
+          "voice": "string-4"
+        },
+        {
+          "id": "C-c4-104",
+          "startFrame": 922500,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.455,
+          "voice": "string-5"
+        },
+        {
+          "id": "C-c4-105",
+          "startFrame": 927000,
+          "durationFrames": 8100,
+          "pitch": 64,
+          "velocity": 0.575,
+          "voice": "string-6"
+        },
+        {
+          "id": "C-c4-106",
+          "startFrame": 931500,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.505,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c4-108",
+          "startFrame": 936000,
+          "durationFrames": 28800,
+          "pitch": 43,
+          "velocity": 0.635,
+          "voice": "string-1"
+        },
+        {
+          "id": "G-c4-109",
+          "startFrame": 945000,
+          "durationFrames": 8100,
+          "pitch": 50,
+          "velocity": 0.475,
+          "voice": "string-3"
+        },
+        {
+          "id": "G-c4-110",
+          "startFrame": 954000,
+          "durationFrames": 8100,
+          "pitch": 55,
+          "velocity": 0.545,
+          "voice": "string-4"
+        },
+        {
+          "id": "G-c4-111",
+          "startFrame": 963000,
+          "durationFrames": 8100,
+          "pitch": 59,
+          "velocity": 0.495,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-bass-118",
+          "startFrame": 972000,
+          "durationFrames": 28800,
+          "pitch": 47,
+          "velocity": 0.43,
+          "voice": "string-2"
+        },
+        {
+          "id": "G-c4-112",
+          "startFrame": 972000,
+          "durationFrames": 8100,
+          "pitch": 67,
+          "velocity": 0.625,
+          "voice": "string-6"
+        },
+        {
+          "id": "G-c4-113",
+          "startFrame": 981000,
+          "durationFrames": 8100,
+          "pitch": 59,
+          "velocity": 0.485,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c4-114",
+          "startFrame": 990000,
+          "durationFrames": 8100,
+          "pitch": 55,
+          "velocity": 0.555,
+          "voice": "string-4"
+        },
+        {
+          "id": "G-c4-115",
+          "startFrame": 994500,
+          "durationFrames": 8100,
+          "pitch": 59,
+          "velocity": 0.455,
+          "voice": "string-5"
+        },
+        {
+          "id": "G-c4-116",
+          "startFrame": 999000,
+          "durationFrames": 8100,
+          "pitch": 67,
+          "velocity": 0.575,
+          "voice": "string-6"
+        },
+        {
+          "id": "G-c4-117",
+          "startFrame": 1003500,
+          "durationFrames": 8100,
+          "pitch": 59,
+          "velocity": 0.505,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c4-119",
+          "startFrame": 1008000,
+          "durationFrames": 28800,
+          "pitch": 45,
+          "velocity": 0.635,
+          "voice": "string-2"
+        },
+        {
+          "id": "Am-c4-120",
+          "startFrame": 1017000,
+          "durationFrames": 8100,
+          "pitch": 52,
+          "velocity": 0.475,
+          "voice": "string-3"
+        },
+        {
+          "id": "Am-c4-121",
+          "startFrame": 1026000,
+          "durationFrames": 8100,
+          "pitch": 57,
+          "velocity": 0.545,
+          "voice": "string-4"
+        },
+        {
+          "id": "Am-c4-122",
+          "startFrame": 1035000,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.495,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-bass-129",
+          "startFrame": 1044000,
+          "durationFrames": 28800,
+          "pitch": 52,
+          "velocity": 0.43,
+          "voice": "string-3"
+        },
+        {
+          "id": "Am-c4-123",
+          "startFrame": 1044000,
+          "durationFrames": 8100,
+          "pitch": 64,
+          "velocity": 0.625,
+          "voice": "string-6"
+        },
+        {
+          "id": "Am-c4-124",
+          "startFrame": 1053000,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.485,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c4-125",
+          "startFrame": 1062000,
+          "durationFrames": 8100,
+          "pitch": 57,
+          "velocity": 0.555,
+          "voice": "string-4"
+        },
+        {
+          "id": "Am-c4-126",
+          "startFrame": 1066500,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.455,
+          "voice": "string-5"
+        },
+        {
+          "id": "Am-c4-127",
+          "startFrame": 1071000,
+          "durationFrames": 8100,
+          "pitch": 64,
+          "velocity": 0.575,
+          "voice": "string-6"
+        },
+        {
+          "id": "Am-c4-128",
+          "startFrame": 1075500,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.505,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c4-130",
+          "startFrame": 1080000,
+          "durationFrames": 28800,
+          "pitch": 41,
+          "velocity": 0.635,
+          "voice": "string-1"
+        },
+        {
+          "id": "F-c4-131",
+          "startFrame": 1089000,
+          "durationFrames": 8100,
+          "pitch": 53,
+          "velocity": 0.475,
+          "voice": "string-3"
+        },
+        {
+          "id": "F-c4-132",
+          "startFrame": 1098000,
+          "durationFrames": 8100,
+          "pitch": 57,
+          "velocity": 0.545,
+          "voice": "string-4"
+        },
+        {
+          "id": "F-c4-133",
+          "startFrame": 1107000,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.495,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-bass-140",
+          "startFrame": 1116000,
+          "durationFrames": 28800,
+          "pitch": 48,
+          "velocity": 0.43,
+          "voice": "string-2"
+        },
+        {
+          "id": "F-c4-134",
+          "startFrame": 1116000,
+          "durationFrames": 8100,
+          "pitch": 65,
+          "velocity": 0.625,
+          "voice": "string-6"
+        },
+        {
+          "id": "F-c4-135",
+          "startFrame": 1125000,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.485,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c4-136",
+          "startFrame": 1134000,
+          "durationFrames": 8100,
+          "pitch": 57,
+          "velocity": 0.555,
+          "voice": "string-4"
+        },
+        {
+          "id": "F-c4-137",
+          "startFrame": 1138500,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.455,
+          "voice": "string-5"
+        },
+        {
+          "id": "F-c4-138",
+          "startFrame": 1143000,
+          "durationFrames": 8100,
+          "pitch": 65,
+          "velocity": 0.575,
+          "voice": "string-6"
+        },
+        {
+          "id": "F-c4-139",
+          "startFrame": 1147500,
+          "durationFrames": 8100,
+          "pitch": 60,
+          "velocity": 0.505,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-bass-148",
+          "startFrame": 1152000,
+          "durationFrames": 36000,
+          "pitch": 48,
+          "velocity": 0.41,
+          "voice": "string-2"
+        },
+        {
+          "id": "blues-rise-141",
+          "startFrame": 1152000,
+          "durationFrames": 7740,
+          "pitch": 60,
+          "velocity": 0.625,
+          "voice": "string-4"
+        },
+        {
+          "id": "blues-rise-142",
+          "startFrame": 1161000,
+          "durationFrames": 7740,
+          "pitch": 63,
+          "velocity": 0.58,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-rise-143",
+          "startFrame": 1170000,
+          "durationFrames": 7740,
+          "pitch": 65,
+          "velocity": 0.58,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-rise-144",
+          "startFrame": 1179000,
+          "durationFrames": 7740,
+          "pitch": 66,
+          "velocity": 0.58,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-rise-145",
+          "startFrame": 1188000,
+          "durationFrames": 7740,
+          "pitch": 67,
+          "velocity": 0.625,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-rise-146",
+          "startFrame": 1197000,
+          "durationFrames": 7740,
+          "pitch": 70,
+          "velocity": 0.58,
+          "voice": "string-6"
+        },
+        {
+          "id": "blues-rise-147",
+          "startFrame": 1206000,
+          "durationFrames": 15300,
+          "pitch": 72,
+          "velocity": 0.625,
+          "voice": "string-6"
+        },
+        {
+          "id": "blues-bass-156",
+          "startFrame": 1224000,
+          "durationFrames": 48600,
+          "pitch": 43,
+          "velocity": 0.4,
+          "voice": "string-1"
+        },
+        {
+          "id": "blues-answer-149",
+          "startFrame": 1224000,
+          "durationFrames": 7920,
+          "pitch": 72,
+          "velocity": 0.6,
+          "voice": "string-6"
+        },
+        {
+          "id": "blues-answer-150",
+          "startFrame": 1233000,
+          "durationFrames": 7920,
+          "pitch": 70,
+          "velocity": 0.565,
+          "voice": "string-6"
+        },
+        {
+          "id": "blues-answer-151",
+          "startFrame": 1242000,
+          "durationFrames": 7920,
+          "pitch": 67,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-answer-152",
+          "startFrame": 1251000,
+          "durationFrames": 7920,
+          "pitch": 66,
+          "velocity": 0.6,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-answer-153",
+          "startFrame": 1260000,
+          "durationFrames": 7920,
+          "pitch": 65,
+          "velocity": 0.565,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-answer-154",
+          "startFrame": 1269000,
+          "durationFrames": 7920,
+          "pitch": 63,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-answer-155",
+          "startFrame": 1278000,
+          "durationFrames": 14400,
+          "pitch": 60,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "blues-bass-162",
+          "startFrame": 1296000,
+          "durationFrames": 28800,
+          "pitch": 48,
+          "velocity": 0.43,
+          "voice": "string-2"
+        },
+        {
+          "id": "bend-call-157",
+          "startFrame": 1296000,
+          "durationFrames": 31500,
+          "pitch": 70,
+          "velocity": 0.7,
+          "voice": "string-6",
+          "bends": [
+            {
+              "offsetFrames": 4500,
+              "semitones": 0
+            },
+            {
+              "offsetFrames": 14400,
+              "semitones": 2
+            },
+            {
+              "offsetFrames": 21600,
+              "semitones": 1.92
+            },
+            {
+              "offsetFrames": 28800,
+              "semitones": 2
+            }
+          ]
+        },
+        {
+          "id": "blues-response-158",
+          "startFrame": 1332000,
+          "durationFrames": 7740,
+          "pitch": 67,
+          "velocity": 0.6,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-response-159",
+          "startFrame": 1341000,
+          "durationFrames": 7740,
+          "pitch": 65,
+          "velocity": 0.6,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-response-160",
+          "startFrame": 1350000,
+          "durationFrames": 7740,
+          "pitch": 63,
+          "velocity": 0.6,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-response-161",
+          "startFrame": 1359000,
+          "durationFrames": 7740,
+          "pitch": 60,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "blues-bass-168",
+          "startFrame": 1368000,
+          "durationFrames": 19800,
+          "pitch": 48,
+          "velocity": 0.4,
+          "voice": "string-2"
+        },
+        {
+          "id": "blues-final-walk-163",
+          "startFrame": 1368000,
+          "durationFrames": 3960,
+          "pitch": 60,
+          "velocity": 0.55,
+          "voice": "string-4"
+        },
+        {
+          "id": "blues-final-walk-164",
+          "startFrame": 1372500,
+          "durationFrames": 3960,
+          "pitch": 63,
+          "velocity": 0.575,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-final-walk-165",
+          "startFrame": 1377000,
+          "durationFrames": 3960,
+          "pitch": 65,
+          "velocity": 0.6,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-final-walk-166",
+          "startFrame": 1381500,
+          "durationFrames": 3960,
+          "pitch": 66,
+          "velocity": 0.625,
+          "voice": "string-5"
+        },
+        {
+          "id": "blues-final-walk-167",
+          "startFrame": 1386000,
+          "durationFrames": 7560,
+          "pitch": 67,
+          "velocity": 0.65,
+          "voice": "string-5"
+        },
+        {
+          "id": "tonic-bass-169",
+          "startFrame": 1395000,
+          "durationFrames": 45000,
+          "pitch": 48,
+          "velocity": 0.45,
+          "voice": "string-2"
+        },
+        {
+          "id": "tonic-bend-170",
+          "startFrame": 1395000,
+          "durationFrames": 45000,
+          "pitch": 70,
+          "velocity": 0.75,
+          "voice": "string-6",
+          "bends": [
+            {
+              "offsetFrames": 4500,
+              "semitones": 0
+            },
+            {
+              "offsetFrames": 13500,
+              "semitones": 2
+            },
+            {
+              "offsetFrames": 21600,
+              "semitones": 1.92
+            },
+            {
+              "offsetFrames": 27900,
+              "semitones": 2.08
+            },
+            {
+              "offsetFrames": 34200,
+              "semitones": 1.94
+            },
+            {
+              "offsetFrames": 39600,
+              "semitones": 2
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

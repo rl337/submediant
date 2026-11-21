@@ -7,13 +7,15 @@ from unittest.mock import patch
 
 from submediant.cli import main
 from submediant.visual import load_cover
+from test_audio_trace import sequence_fixture
 
 
 class CoverVideoTests(unittest.TestCase):
     def test_cli_explicit_and_adjacent_cover_only_in_instruments(self):
         with tempfile.TemporaryDirectory() as directory:
             seq = Path(directory) / "test-tune.sequence.json"
-            seq.write_text(json.dumps({}))
+            fixture,_=sequence_fixture()
+            seq.write_text(json.dumps(fixture))
             adjacent = seq.with_name("cover.png")
             adjacent.touch()
             output = seq.with_name("video.mp4")
@@ -21,7 +23,7 @@ class CoverVideoTests(unittest.TestCase):
                 self.assertEqual(main(["video", str(seq), str(output)]), 0)
                 self.assertEqual(render.call_args.kwargs["cover"], adjacent)
                 self.assertEqual(render.call_args.kwargs["title"], "Test Tune")
-                self.assertEqual(render.call_args.args[0], {})
+                self.assertEqual(render.call_args.args[0], fixture)
                 self.assertEqual(main(["video", str(seq), str(output), "--view", "circuit"]), 0)
                 self.assertIsNone(render.call_args.kwargs["cover"])
                 own = seq.with_name("a-different-cover.png")

@@ -1,6 +1,6 @@
 # Submediant
 
-A Python reboot of the ChucK-inspired audio project. This first compatibility lane plays serialized Wiggle graphs and song timelines; it does not replace the native Wiggle assets, or define the later composition workflow.
+A Python audio project for verified Wiggle playback and note-driven performances in reusable equipment studios.
 
 ## Run
 
@@ -9,6 +9,7 @@ Python 3.10+ and NumPy for audio. Install the optional video extra and make FFmp
 ```sh
 python -m pip install .
 submediant audio sequence.json track.wav
+submediant audio sequence.json track.wav --studio studios/wiggle.studio.json
 submediant album album.json
 submediant album album.json --out-dir renders
 
@@ -23,6 +24,17 @@ submediant video sequence.json circuit.mp4 --view circuit --duration 8
 A compressed, graph-only *Black Canal* input is at `tests/fixtures/black-canal.sequence.json.gz`. Decompress with `gzip -dc tests/fixtures/black-canal.sequence.json.gz > black-canal.json`. The 11-track Harbor After Hours sequence archive in ChatGPT Library is the full album fixture. No prerecorded audio is needed for either input.
 
 Opt in to a complete movie with `audio ... --video song.mp4`; its lossless audio comes from the same execution as the WAV. See [full-song video setup and verification](docs/production/full-song-video.md). The `video` command renders excerpts up to 12 seconds. `--start` selects an excerpt in track seconds. The CLI defaults to an instrument view derived from the sequence. Use `--rig` to supply a [visual rig definition](docs/architecture/visual-rig.md) with named channels and housings. Choose `--view circuit` for the room circuit, or `--focus BUNDLE ASSET` for another graph. Both skins use the same 24 kHz render clock and signals. They lay out Wiggle components as physical gear, with quarter-inch-style cables and a separate scope fed by the master output. Parallel delay taps can share a chassis without merging their DSP. This is an offline video view, not a clone of the Wiggle editor or a new native Wiggle video format.
+
+A [reusable studio](docs/architecture/studio-execution.md) supplies injectable instruments and effects for compatible song or album data. Studio descriptors select capabilities; song files do not import Python code.
+
+A [musical equipment studio](docs/architecture/equipment-studios.md) performs note
+data with configured instruments, amp/cabinet chains, room acoustics and skins.
+Try the clean electric solo (bends, hand/string squeaks and quiet finger-lift
+resonance) with:
+
+```sh
+python -m submediant audio examples/performance/slide-study.song.json build/solo.wav --studio studios/cedar-room.equipment.json --binding examples/performance/cedar.binding.json --video build/solo.mp4 --fps 12
+```
 
 ## Verify
 

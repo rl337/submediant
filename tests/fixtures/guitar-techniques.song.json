@@ -1,0 +1,185 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Cedar Strings / clean electric solo",
+  "sampleRate": 24000,
+  "durationFrames": 360000,
+  "parts": [
+    {
+      "id": "lead",
+      "family": "string",
+      "notes": [
+        {
+          "id": "n1",
+          "startFrame": 0,
+          "durationFrames": 12000,
+          "pitch": 64,
+          "velocity": 0.8,
+          "voice": "string-4"
+        },
+        {
+          "id": "n2",
+          "startFrame": 12000,
+          "durationFrames": 24000,
+          "pitch": 67,
+          "velocity": 0.8,
+          "voice": "string-4",
+          "slideFrom": "n1",
+          "bends": [
+            {
+              "offsetFrames": 9000,
+              "semitones": 0
+            },
+            {
+              "offsetFrames": 14000,
+              "semitones": 1
+            },
+            {
+              "offsetFrames": 20000,
+              "semitones": 0
+            }
+          ]
+        },
+        {
+          "id": "n3",
+          "startFrame": 42000,
+          "durationFrames": 24000,
+          "pitch": 69,
+          "velocity": 0.75,
+          "voice": "string-3"
+        },
+        {
+          "id": "n4",
+          "startFrame": 72000,
+          "durationFrames": 24000,
+          "pitch": 71,
+          "velocity": 0.8,
+          "voice": "string-3",
+          "bends": [
+            {
+              "offsetFrames": 4000,
+              "semitones": 0
+            },
+            {
+              "offsetFrames": 11000,
+              "semitones": 2
+            },
+            {
+              "offsetFrames": 18000,
+              "semitones": 1.8
+            },
+            {
+              "offsetFrames": 22000,
+              "semitones": 2
+            }
+          ]
+        },
+        {
+          "id": "n5",
+          "startFrame": 102000,
+          "durationFrames": 18000,
+          "pitch": 74,
+          "velocity": 0.7,
+          "voice": "string-2"
+        },
+        {
+          "id": "n6",
+          "startFrame": 120000,
+          "durationFrames": 24000,
+          "pitch": 76,
+          "velocity": 0.7,
+          "voice": "string-2",
+          "slideFrom": "n5"
+        },
+        {
+          "id": "n7",
+          "startFrame": 156000,
+          "durationFrames": 36000,
+          "pitch": 72,
+          "velocity": 0.8,
+          "voice": "string-2",
+          "bends": [
+            {
+              "offsetFrames": 12000,
+              "semitones": 0
+            },
+            {
+              "offsetFrames": 16000,
+              "semitones": 0.2
+            },
+            {
+              "offsetFrames": 20000,
+              "semitones": -0.1
+            },
+            {
+              "offsetFrames": 24000,
+              "semitones": 0.2
+            },
+            {
+              "offsetFrames": 28000,
+              "semitones": -0.1
+            },
+            {
+              "offsetFrames": 32000,
+              "semitones": 0
+            }
+          ]
+        },
+        {
+          "id": "n8",
+          "startFrame": 204000,
+          "durationFrames": 24000,
+          "pitch": 69,
+          "velocity": 0.7,
+          "voice": "string-3"
+        },
+        {
+          "id": "n9",
+          "startFrame": 240000,
+          "durationFrames": 24000,
+          "pitch": 67,
+          "velocity": 0.65,
+          "voice": "string-4"
+        },
+        {
+          "id": "n10",
+          "startFrame": 276000,
+          "durationFrames": 36000,
+          "pitch": 64,
+          "velocity": 0.8,
+          "voice": "string-4",
+          "bends": [
+            {
+              "offsetFrames": 12000,
+              "semitones": 0
+            },
+            {
+              "offsetFrames": 17000,
+              "semitones": 0.15
+            },
+            {
+              "offsetFrames": 21000,
+              "semitones": -0.1
+            },
+            {
+              "offsetFrames": 25000,
+              "semitones": 0.15
+            },
+            {
+              "offsetFrames": 30000,
+              "semitones": 0
+            }
+          ]
+        },
+        {
+          "id": "n11",
+          "startFrame": 324000,
+          "durationFrames": 36000,
+          "pitch": 64,
+          "velocity": 0.65,
+          "voice": "string-5"
+        }
+      ]
+    }
+  ]
+}

@@ -6,14 +6,16 @@ This repository is **Submediant**, a Python composition and rendering project de
 
 1. Read this file and `.cursor/rules/` (always-apply rules first).
 2. Check `docs/requirements/` for any constraints that already exist.
-3. Before changing compatibility behavior, read [the Wiggle interoperability requirements](docs/requirements/wiggle-interop.md) and the `wiggle-conformance` skill.
+3. For note-driven equipment, musical bindings or recursively composed panels, read [the equipment requirements](docs/requirements/equipment-performance.md) and `equipment-studio-development`.
+4. Before changing studio/model/injection boundaries, read [the studio requirements](docs/requirements/studio-execution.md) and the `studio-development` skill.
+5. Before changing compatibility behavior, read [the Wiggle interoperability requirements](docs/requirements/wiggle-interop.md) and the `wiggle-conformance` skill.
 
 ## Where things live
 
 | Kind | Location |
 |------|----------|
 | Always-on guidance | `.cursor/rules/*.mdc` with `alwaysApply: true` |
-| Opt-in / stack guidance | `.cursor/rules/*.mdc` with `alwaysApply: false` (e.g. DI-first) |
+| Opt-in / stack guidance | `.cursor/rules/*.mdc` with `alwaysApply: false` (e.g. Docker workflow) |
 | Repeatable workflows | `.cursor/skills/<name>/SKILL.md` (canonical); `.agents/skills/` (Codex discovery wrappers) |
 | Product / tech requirements | `docs/requirements/` |
 | Non-normative research | `docs/inspiration/` (REQ-04 — not authority) |
@@ -27,7 +29,9 @@ This repository is **Submediant**, a Python composition and rendering project de
 | Skill | Use when |
 |-------|----------|
 | `bootstrap-new-project` | Starting a new repo from this template |
-| `di-config-ownership` | Settings/provider knobs in pyiv DI projects |
+| `di-config-ownership` | Studio service options and pyiv Config hooks |
+| `equipment-studio-development` | Note-driven equipment, composite instruments, bindings and complete panels |
+| `studio-development` | Typed song/album models, reusable studios, compatibility and performance isolation |
 | `project-docs` | Writing or syncing `docs/` + README |
 | `data-driven-tests` | Fixture matrices instead of clone tests |
 | `user-stories` | Acceptance stories tied to validation |

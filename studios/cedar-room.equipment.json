@@ -1,0 +1,159 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "cedar-room",
+  "skin": "atomcore",
+  "devices": [
+    {
+      "id": "guitar",
+      "label": "Clean six-string electric",
+      "kind": "guitar",
+      "level": 0.3,
+      "decaySeconds": 1.2,
+      "brightness": 0.2,
+      "octaveUpLevel": 0.18,
+      "subOctaveLevel": 0.035,
+      "fourthHarmonicLevel": 0.04,
+      "quarterFrequencyLevel": 0,
+      "slideLevel": 0.045,
+      "liftLevel": 0.012,
+      "pluckStrength": 0.2,
+      "pluckDecaySeconds": 0.07,
+      "harmonicDecaySeconds": 0.5,
+      "skin": "guitar",
+      "showComponents": false,
+      "stringLeds": true,
+      "pressureCents": 6,
+      "pressureSettleMs": 35,
+      "pressureLiftMs": 25
+    },
+    {
+      "id": "amp",
+      "label": "Warm clean amplifier",
+      "kind": "amp",
+      "gain": 1.15,
+      "drive": 0,
+      "lowCutHz": 70,
+      "highCutHz": 4800
+    },
+    {
+      "id": "cabinet",
+      "label": "Cedar-style resonant cabinet",
+      "kind": "cabinet",
+      "taps": [
+        0.6,
+        0.25,
+        0.1,
+        0.05
+      ],
+      "description": "Authored 1x12-style body; modal response, not measured wood physics",
+      "modes": [
+        {
+          "id": "low-body",
+          "frequencyHz": 165,
+          "t60Seconds": 0.38,
+          "gain": 0.3
+        },
+        {
+          "id": "body",
+          "frequencyHz": 330,
+          "t60Seconds": 0.55,
+          "gain": 0.65
+        },
+        {
+          "id": "upper-body",
+          "frequencyHz": 660,
+          "t60Seconds": 0.23,
+          "gain": 0.2
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "label": "Cedar room reflections",
+      "kind": "room",
+      "reflections": [
+        {
+          "delayFrames": 1100,
+          "gain": 0.18
+        },
+        {
+          "delayFrames": 2600,
+          "gain": 0.1
+        },
+        {
+          "delayFrames": 4700,
+          "gain": 0.04
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "label": "Master mixer",
+      "kind": "mixer",
+      "gain": 1
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "guitar",
+        "out"
+      ],
+      "target": [
+        "amp",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "amp",
+        "out"
+      ],
+      "target": [
+        "cabinet",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "cabinet",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "cabinet",
+        "out"
+      ],
+      "target": [
+        "room",
+        "in"
+      ],
+      "gain": 0.25
+    },
+    {
+      "source": [
+        "room",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "in"
+      ],
+      "gain": 1
+    }
+  ],
+  "master": [
+    "mix",
+    "out"
+  ],
+  "layoutStyle": "tabletop"
+}

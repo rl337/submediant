@@ -14,7 +14,10 @@ import numpy as np
 from submediant.cli import main
 from submediant.full_song_video import SongSignals, render_song
 from submediant.full_video_config import default_config, validate_config
-from submediant.sequence import Bundle, replay
+from submediant.video_model import load_video_definition
+from submediant.sequence import replay
+from submediant.studio import Studio, StudioConfig
+from submediant.studio_instruments import GraphInstrument
 from test_audio_trace import asset, sequence_fixture, wav
 
 
@@ -39,7 +42,7 @@ class FullSongVideoTests(unittest.TestCase):
         drums = np.floor((contributions[2]+contributions[3])*.731+.5).astype(np.int32)
         expected = contributions[0]+contributions[1]+2*drums  # identity room return
         s['expectedWavSha256'] = sha256(wav(expected)).hexdigest()
-        config = validate_config(s)
+        config = load_video_definition(s)
         observer = SongSignals(config, s['drumGain'], fps=29)
         recorded = {}
         original_final = observer.final_busses
@@ -48,17 +51,18 @@ class FullSongVideoTests(unittest.TestCase):
             recorded.update({k:v.copy() for k,v in signals.items()})
             original_final(**signals)
         observer.final_busses = capture
-        original = Bundle.render
-        calls = []
-        def render(bundle, root, **kwargs):
-            calls.append(root)
-            return original(bundle, root, **kwargs)
-        with patch.object(Bundle, 'render', render):
-            ordinary = replay(s)
-            ordinary_calls = len(calls)
-            calls.clear()
-            self.assertEqual(replay(s, signals=observer), ordinary)
-            self.assertEqual(len(calls), ordinary_calls)
+        class CountedGraph(GraphInstrument):
+            def render(self,patch,library=()):
+                calls.append(patch.id)
+                return super().render(patch,library)
+        class CountedStudio(StudioConfig):
+            def get_graph_instrument_class(self): return CountedGraph
+        calls=[];studio=Studio(config_type=CountedStudio)
+        ordinary=replay(s,studio=studio)
+        ordinary_calls=len(calls);self.assertGreater(ordinary_calls,0)
+        calls.clear()
+        self.assertEqual(replay(s,signals=observer,studio=studio),ordinary)
+        self.assertEqual(len(calls),ordinary_calls)
         np.testing.assert_array_equal(recorded['music'], contributions[0]+contributions[1])
         np.testing.assert_array_equal(recorded['kit'], drums)
         np.testing.assert_array_equal(recorded['room'], drums)
@@ -76,7 +80,7 @@ class FullSongVideoTests(unittest.TestCase):
                           gainMode='milli',gain=500,trimStartFrames=1,trimEndFrames=5)]
         expected=np.zeros(140,np.int32);expected[:4]=[-1,0,1,2]
         s['expectedWavSha256']=sha256(wav(expected)).hexdigest()
-        observer=SongSignals(validate_config(s),1)
+        observer=SongSignals(load_video_definition(s),1)
         placement=observer.placement
         def capture(event,at,samples):
             np.testing.assert_array_equal(samples,[-1,0,1,2])
@@ -88,7 +92,7 @@ class FullSongVideoTests(unittest.TestCase):
 
     def test_meter_sample_clock_and_partial_final_window(self):
         s, _ = sequence_fixture()
-        observer = SongSignals(validate_config(s), 1, fps=29)
+        observer = SongSignals(load_video_definition(s), 1, fps=29)
         n = 24000+17
         observer.begin(n)
         signal = np.zeros(n, np.int32)
@@ -133,7 +137,7 @@ class FullSongVideoTests(unittest.TestCase):
 
     def test_observer_reuse_resets_observations_even_after_failure(self):
         s, _ = sequence_fixture()
-        observer=SongSignals(validate_config(s),s['drumGain'])
+        observer=SongSignals(load_video_definition(s),s['drumGain'])
         first=replay(s,signals=observer)
         pcm=observer.pcm.copy();levels=copy.deepcopy(observer.levels)
         self.assertEqual(replay(s,signals=observer),first)
@@ -242,11 +246,21 @@ class FullSongVideoTests(unittest.TestCase):
         s, expected = sequence_fixture()
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory); source=root/'sequence.json'; source.write_text(json.dumps(s))
+            from submediant.sequence_execution import SequenceRenderer
+            calls=[]
+            class CountedRenderer(SequenceRenderer):
+                def render(self,*args,**kwargs):
+                    calls.append(True)
+                    return super().render(*args,**kwargs)
+            class CountedStudio(StudioConfig):
+                def get_sequence_renderer_class(self): return CountedRenderer
             for skin in ('atomcore','led-city'):
-                with self.subTest(skin=skin), patch('submediant.full_song_video.replay',wraps=replay) as execution:
+                calls.clear()
+                with self.subTest(skin=skin):
                     self.assertEqual(main(['audio',str(source),str(root/'song.wav'),
-                                           '--video',str(root/'song.mp4'),'--skin',skin]),0)
-                    self.assertEqual(execution.call_count,1)
+                                           '--video',str(root/'song.mp4'),'--skin',skin],
+                                          studio=Studio(config_type=CountedStudio)),0)
+                    self.assertEqual(len(calls),1)
                 self.assertEqual((root/'song.wav').read_bytes(),wav(expected))
                 decoded=subprocess.run(['ffmpeg','-v','error','-i',str(root/'song.mp4'),
                                         '-map','0:a:0','-f','s16le','pipe:1'],
@@ -257,7 +271,7 @@ class FullSongVideoTests(unittest.TestCase):
         from PIL import Image
         from submediant.full_song_board import Atomcore
         s, _ = sequence_fixture()
-        config=validate_config(s)
+        config=load_video_definition(s)
         signals=SongSignals(config,s['drumGain']);replay(s,signals=signals)
         cover=Image.new('RGB',(32,32),'red')
         images={}

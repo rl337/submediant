@@ -1,6 +1,8 @@
 # Render a song and its full-length video
 
-Use one verified execution of the serialized song for both outputs:
+Use one verified execution of the serialized song for both outputs. Add
+`--studio studios/wiggle.studio.json` to choose the shared reusable
+[studio environment](../architecture/studio-execution.md):
 
 ```sh
 python -m submediant audio path/to/sequence.json song.wav --video song.mp4

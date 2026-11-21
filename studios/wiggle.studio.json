@@ -1,0 +1,12 @@
+{
+  "format": "submediant.studio",
+  "version": 1,
+  "id": "wiggle-graph-studio",
+  "skin": "atomcore",
+  "semanticProfile": "submediant.wiggle-sequence-v1",
+  "audio": {"sampleRate": 24000, "channels": 1, "sampleBits": 16},
+  "instruments": ["graph", "pcm", "composite"],
+  "engines": ["wiggle-vm-v1", "wiggle-vm-v2", "wiggle-vm-v3"],
+  "operations": ["sine", "square", "triangle", "sawtooth", "noise", "input", "gain", "mix", "multiply", "envelope", "lowpass", "delay", "transport", "tune", "split3", "filter"],
+  "buses": ["music", "drums"]
+}

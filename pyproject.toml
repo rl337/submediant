@@ -7,7 +7,7 @@ name = "submediant"
 version = "0.1.0"
 description = "Deterministic playback and visualization for serialized Wiggle sequences"
 requires-python = ">=3.10"
-dependencies = ["numpy>=1.24"]
+dependencies = ["numpy>=1.24", "pyiv>=1.1.1,<2"]
 
 [project.optional-dependencies]
 video = ["Pillow>=10"]

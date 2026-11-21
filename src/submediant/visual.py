@@ -8,23 +8,23 @@ import subprocess
 import tempfile
 import wave
 from functools import lru_cache
+from types import MappingProxyType
 
 import numpy as np
 
-SKINS={
-    'led-city': ('LED CITY','SPECTRAL PATCHBOARD / SERIES 90','#090f19','#142734','#4a7a90','#e1fff6','#80bcc4',('#4af1b9','#71bfff','#ff89d1','#ffc684')),
-    'atomcore': ('ATOMCORE','ANALOG MONITOR / SERIES AT','#261910','#422c1c','#91653b','#ffe7b4','#d0a877',('#ffa657','#ffa86c','#ffe0a0','#f78456')),
-}
+from .skin_model import ATOMCORE, LED_CITY, SkinStyle, resolve_skin, legacy_skin
+
+# Detached legacy tuple view; painters use the typed definitions directly.
+SKINS=MappingProxyType({s.id:(s.name,s.subtitle,s.excerpt.background,s.excerpt.panel,
+    s.excerpt.edge,s.excerpt.ink,s.excerpt.faint,s.excerpt.source_colors)
+    for s in (LED_CITY,ATOMCORE)})
 W,H=1280,720
 MAX_VIDEO_SECONDS=12
 
 
 def canonical_skin(skin):
     """Normalize a historical spelling at the public video boundary."""
-    result='atomcore' if skin=='vacuum-tube-core' else skin
-    if result not in SKINS:
-        raise ValueError(f'Unknown skin: {skin}')
-    return result
+    return resolve_skin(skin).id
 
 
 def frame_intervals(start,stop,sample_rate,fps):
@@ -154,9 +154,13 @@ class Board:
     """Aesthetic display of actual node and bus PCM, driven by sample intervals."""
     def __init__(self,trace,skin,title):
         self.trace=trace
-        self.skin=canonical_skin(skin)
-        self.name,self.subtitle,self.bg,self.panel,self.edge,self.ink,self.faint,self.colors=SKINS[self.skin]
-        self.tube=self.skin=='atomcore'
+        self.skin_definition=definition=legacy_skin(skin)
+        self.skin=definition.id
+        self.name,self.subtitle=definition.name,definition.subtitle
+        palette=definition.excerpt
+        self.bg,self.panel,self.edge=palette.background,palette.panel,palette.edge
+        self.ink,self.faint,self.colors=palette.ink,palette.faint,palette.source_colors
+        self.tube=definition.style is SkinStyle.ATOMCORE
         self.title=title
         self.cover=None
         self.show_case=False
@@ -224,13 +228,13 @@ def load_cover(path):
         raise ValueError(f'Cannot read cover art: {path}') from exc
 
 
-def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration_seconds=None,
-                 fps=30,title=None,focus=('room','room'),view='circuit',cover=None):
+def render_video(sequence,destination,*,skin=None,start_seconds=0,duration_seconds=None,
+                 fps=30,title=None,focus=('room','room'),view='circuit',cover=None,studio=None):
     """Mux trace frames with the same lossless, sample-aligned audio excerpt."""
     from .sequence import replay
     from .trace import RenderTrace
 
-    skin=canonical_skin(skin)
+    skin=legacy_skin(skin if skin is not None else studio.definition.default_skin if studio is not None else LED_CITY)
     if not shutil.which('ffmpeg'):raise RuntimeError('Video rendering requires FFmpeg on PATH')
     try:
         import PIL  # noqa: F401
@@ -256,7 +260,7 @@ def render_video(sequence,destination,*,skin='led-city',start_seconds=0,duration
         width,height=COVER_STAGE_SIZE
     cover_image=load_cover(cover) if cover is not None else None
     trace=RenderTrace(start_frame=start,stop_frame=stop,focus=focus if view=='circuit' else None)
-    pcm=replay(sequence,trace=trace)
+    pcm=replay(sequence,trace=trace,studio=studio)
     title_from_sequence=sequence.get('title')
     if not isinstance(title_from_sequence,str) or not title_from_sequence.strip():
         title_from_sequence=None

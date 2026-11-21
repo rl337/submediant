@@ -1,6 +1,6 @@
 ---
 description: pyiv dependency-injection-first wiring — Config hooks, not Settings grab-bags or string registries
-alwaysApply: false
+alwaysApply: true
 ---
 
 # DI-first (pyiv)
@@ -29,4 +29,4 @@ class AppConfig(ProjectConfig):
         return MyStrategy
 ```
 
-Enable `alwaysApply: true` on this rule in derived projects that are DI-first end-to-end.
+Submediant uses this pattern for reusable studios. Construct a fresh Config per performance; reuse the Config class and immutable definition, not an instance with scope caches. See `docs/architecture/studio-execution.md`.

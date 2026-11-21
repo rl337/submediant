@@ -1,0 +1,38 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "solid-wood-bass",
+  "skin": "atomcore",
+  "layoutStyle": "tabletop",
+  "devices": [
+    {
+      "id": "instrument",
+      "label": "Solid-wood bass",
+      "kind": "solid-wood-bass",
+      "showComponents": false,
+      "stringLeds": true
+    },
+    {
+      "id": "master",
+      "label": "Master",
+      "kind": "mixer"
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "instrument",
+        "out"
+      ],
+      "target": [
+        "master",
+        "in"
+      ],
+      "gain": 1
+    }
+  ],
+  "master": [
+    "master",
+    "out"
+  ]
+}

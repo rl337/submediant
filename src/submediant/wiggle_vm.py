@@ -9,6 +9,10 @@ import re
 
 import numpy as np
 
+from .song_model import (Recipe, RecipePlan, PlannedNode, FilterAsset, decode_node, encode_node,
+    OscillatorNode, NoiseNode, InputNode, GainNode, MixNode, MultiplyNode,
+    EnvelopeNode, LowpassNode, DelayNode, TransportNode, TuneNode, SplitNode, FilterNode)
+
 SAMPLE_RATE = 24_000
 MAX_SAMPLES = 240_000
 ENGINES = {f"wiggle-vm-v{i}": i for i in (1, 2, 3)}
@@ -150,7 +154,7 @@ def _normalize_node(raw):
 def _graph(raw):
     _record(raw, "recipe", {"version", "engine", "kind", "nodes", "output"})
     version, engine, kind = raw.get("version"), raw.get("engine"), raw.get("kind")
-    if type(version) is not int or version != 1 or engine not in ENGINES or kind not in {"sound", "filter"}:
+    if type(version) is not int or version != 1 or not isinstance(engine,str) or engine not in ENGINES or not isinstance(kind,str) or kind not in {"sound", "filter"}:
         raise ValueError("unsupported VM recipe version, engine or kind")
     raw_nodes = raw.get("nodes")
     if not isinstance(raw_nodes, list) or not 1 <= len(raw_nodes) <= 64:
@@ -205,6 +209,11 @@ def _library(entries):
         raise ValueError("filter library must be an array")
     result = {}
     for ent in entries:
+        if isinstance(ent,FilterAsset):
+            key=ent.recipe_hash
+            if key in result: raise ValueError('filter library must have unique SHA-256 references')
+            result[key]=ent.recipe
+            continue
         _record(ent, "filter library entry")
         key = ent.get("recipeHash")
         if not isinstance(key, str) or not SHA256.fullmatch(key) or key in result:
@@ -213,58 +222,65 @@ def _library(entries):
     return result
 
 
+def _recipe(value):
+    if isinstance(value,Recipe): return value
+    normalized,_,_=_graph(value)
+    return Recipe.from_normalized(normalized)
+
+
+def _recipe_ports(recipe):
+    return {n.name:n.max_duration_ms*24 for n in recipe.nodes if isinstance(n,InputNode)}
+
+
+def _recipe_order(recipe):
+    by_id={n.id:n for n in recipe.nodes};seen=set();order=[]
+    def visit(id_):
+        if id_ in seen: return
+        node=by_id[id_]
+        for source in node.inputs.values(): visit(source)
+        seen.add(id_);order.append(node)
+    visit(recipe.output)
+    return order
+
+
 def _plan(raw, library, input_lengths, budget, depth=1, refs=frozenset()):
-    if depth > 8:
-        raise ValueError("nested filter depth exceeds eight")
-    graph, order, ports = _graph(raw)
-    if set(input_lengths).difference(ports):
-        raise ValueError("unknown external input")
-    lengths, planned = {}, []
-    for node in order:
-        op, p = node["op"], node["params"]
-        sizes = {k: lengths[v] for k, v in node["inputs"].items()}
-        nested = None
-        if op in GENERATORS:
-            length = p["durationMs"] * 24
-        elif op == "input":
-            name = p["name"]
-            length = _integer(input_lengths.get(name, ports[name]), 1, ports[name], "input sample count")
-        elif op == "filter":
-            key = p["recipeHash"]
-            if key in refs or key not in library:
-                raise ValueError("cyclic or missing reusable filter")
-            definition = library[key]
-            inner, _, inner_ports = _graph(definition)
-            if inner["kind"] != "filter" or ENGINES[inner["engine"]] > ENGINES[graph["engine"]]:
-                raise ValueError("invalid reusable filter definition or engine")
-            _ports(sizes, inner_ports)
-            nested = _plan(inner, library, sizes, budget, depth + 1, refs | {key})
-            length = nested[-1]
-        elif op in {"transport", "tune"}:
-            length = p["durationMs"] * 24
-            if op == "tune":
-                required = ((length - 1) * TUNE_RATIOS[p["semitones"] + 24] + TUNE_SCALE - 1) // TUNE_SCALE + 1
-                if sizes["in"] < required:
-                    raise ValueError(f"tune needs at least {required} input samples")
-        elif op == "delay":
-            length = sizes["in"] + p["delayMs"] * 24
-        elif op == "lowpass":
-            length = sizes["in"] + p["tailMs"] * 24
-        else:
-            length = max(sizes.values())
-        _integer(length, 1, MAX_SAMPLES, "rendered sample count")
-        budget[0] += 1
-        budget[1] += length + (sizes["in"] if op in {"transport", "tune"} else 0)
-        if budget[0] > 128 or budget[1] > 16_000_000:
-            raise ValueError("expanded VM graph exceeds its resource budget")
-        lengths[node["id"]] = length
-        planned.append((node, length, nested))
-    return graph, planned, ports, lengths[graph["output"]]
+    if depth>8: raise ValueError('nested filter depth exceeds eight')
+    recipe=_recipe(raw);ports=_recipe_ports(recipe)
+    if set(input_lengths).difference(ports): raise ValueError('unknown external input')
+    lengths,planned={},[]
+    for node in _recipe_order(recipe):
+        sizes={k:lengths[v] for k,v in node.inputs.items()};nested=None
+        if isinstance(node,(OscillatorNode,NoiseNode)):
+            length=node.duration_ms*24
+        elif isinstance(node,InputNode):
+            length=_integer(input_lengths.get(node.name,ports[node.name]),1,ports[node.name],'input sample count')
+        elif isinstance(node,FilterNode):
+            key=node.recipe_hash
+            if key in refs or key not in library: raise ValueError('cyclic or missing reusable filter')
+            inner=_recipe(library[key]);inner_ports=_recipe_ports(inner)
+            if inner.kind!='filter' or ENGINES[inner.engine]>ENGINES[recipe.engine]:
+                raise ValueError('invalid reusable filter definition or engine')
+            _ports(sizes,inner_ports)
+            nested=_plan(inner,library,sizes,budget,depth+1,refs|{key});length=nested.frames
+        elif isinstance(node,(TransportNode,TuneNode)):
+            length=node.duration_ms*24
+            if isinstance(node,TuneNode):
+                required=((length-1)*TUNE_RATIOS[node.semitones+24]+TUNE_SCALE-1)//TUNE_SCALE+1
+                if sizes['in']<required: raise ValueError(f'tune needs at least {required} input samples')
+        elif isinstance(node,DelayNode): length=sizes['in']+node.delay_ms*24
+        elif isinstance(node,LowpassNode): length=sizes['in']+node.tail_ms*24
+        else: length=max(sizes.values())
+        _integer(length,1,MAX_SAMPLES,'rendered sample count')
+        budget[0]+=1
+        budget[1]+=length+(sizes['in'] if isinstance(node,(TransportNode,TuneNode)) else 0)
+        if budget[0]>128 or budget[1]>16_000_000: raise ValueError('expanded VM graph exceeds its resource budget')
+        lengths[node.id]=length;planned.append(PlannedNode(node,length,nested))
+    return RecipePlan(recipe,tuple(planned),ports,lengths[recipe.output])
 
 
 def normalize_recipe(recipe, library=()):
     """Return the same default-filled, ID-sorted recipe as the JS reference."""
-    return _plan(recipe, _library(library), {}, [0, 0])[0]
+    return _plan(recipe, _library(library), {}, [0, 0]).recipe.to_wire()
 
 
 # Alias for integrations using that name; hashing/JSON encoding are separate.
@@ -279,9 +295,10 @@ def _saturate(n):
     return np.clip(n, -32768, 32767).astype(np.int32, copy=False)
 
 
-def _oscillator(op, params, length):
+def _oscillator(node, length):
+    op=node.op
     if op == "noise":
-        seed = params["seed"]
+        seed = node.seed
         value = np.zeros(length, dtype=np.int64)
         for i in range(length):
             seed ^= (seed << 13) & 0xffffffff
@@ -289,8 +306,8 @@ def _oscillator(op, params, length):
             seed ^= (seed << 5) & 0xffffffff
             value[i] = (seed >> 16) - 32768
     else:
-        increment = params["frequencyMilliHz"] * (1 << 32) // 24_000_000
-        phase = (np.arange(length, dtype=np.int64) * increment + params["phase"]) & 0xffffffff
+        increment = node.frequency_millihz * (1 << 32) // 24_000_000
+        phase = (np.arange(length, dtype=np.int64) * increment + node.phase) & 0xffffffff
         if op == "square":
             value = np.where(phase < 0x80000000, 32767, -32768)
         elif op == "sawtooth":
@@ -309,7 +326,7 @@ def _oscillator(op, params, length):
                 value = SINE_TABLE[index] + ((SINE_TABLE[np.minimum(index+1, 256)] -
                                               SINE_TABLE[index]) * fraction >> 22)
                 value = np.where(quadrant >= 2, -value, value)
-    return _saturate(_trunc_div(value * params["amplitudeMilli"], 1000))
+    return _saturate(_trunc_div(value * node.amplitude_milli, 1000))
 
 
 def _lowpass(samples, length, alpha):
@@ -336,10 +353,10 @@ def _interpolate(samples, addr, scale):
     return _saturate(_trunc_div(left * (scale - fract) + right * fract, scale))
 
 
-def _transport(samples, p, length):
-    coords = [( (2 * x["atMs"] * (length - 1) + p["durationMs"]) // (2 * p["durationMs"]),
-                x["positionMilli"] * (len(samples) - 1) * 65536 // 1000)
-              for x in p["points"]]
+def _transport(samples, node, length):
+    coords = [( (2 * x.at_ms * (length - 1) + node.duration_ms) // (2 * node.duration_ms),
+                x.position_milli * (len(samples) - 1) * 65536 // 1000)
+              for x in node.points]
     out = np.empty(length, dtype=np.int32)
     begin = 0
     for (t0, a0), (t1, a1) in zip(coords, coords[1:]):
@@ -353,56 +370,55 @@ def _transport(samples, p, length):
     return out
 
 
-def _execute(plan, external, observe=None, scope=()):
-    graph, planned, _, _ = plan
+def _execute(plan: RecipePlan, external, observe=None, scope=()):
     buffers = {}
-    for node, length, nested in planned:
-        op, p = node["op"], node["params"]
-        sources = {k: buffers[v] for k, v in node["inputs"].items()}
+    for planned in plan.nodes:
+        node,length,nested=planned.node,planned.frames,planned.nested
+        sources = {k: buffers[v] for k,v in node.inputs.items()}
         a = sources.get("in")
-        if op in GENERATORS:
-            out = _oscillator(op, p, length)
-        elif op == "input":
-            out = external[p["name"]]
-        elif op == "filter":
-            out = _execute(nested, sources, observe, (*scope,node["id"]))
-        elif op == "split3":
+        if isinstance(node,(OscillatorNode,NoiseNode)):
+            out = _oscillator(node,length)
+        elif isinstance(node,InputNode):
+            out = external[node.name]
+        elif isinstance(node,FilterNode):
+            out = _execute(nested,sources,observe,(*scope,node.id))
+        elif isinstance(node,SplitNode):
             out = a
-        elif op == "gain":
-            out = _saturate(_trunc_div(a.astype(np.int64) * p["gainMilli"], 1000))
-        elif op == "mix":
-            accum = np.zeros(length, dtype=np.int64)
-            for key, samples in sources.items():
-                accum[:len(samples)] += samples.astype(np.int64) * p["weights"][key]
-            out = _saturate(_trunc_div(accum, 1000))
-        elif op == "multiply":
-            v, mod = sources["signal"], sources["mod"]
-            out = np.zeros(length, dtype=np.int32)
-            n = min(len(v), len(mod))
-            out[:n] = _saturate(_trunc_div(v[:n].astype(np.int64) * mod[:n], 32768))
-        elif op == "envelope":
-            f = np.arange(length, dtype=np.int64)
-            gain = np.full(length, 1000, dtype=np.int64)
-            if p["attackMs"]:
-                np.minimum(gain, f * 1000 // (p["attackMs"] * 24), out=gain)
-            if p["releaseMs"]:
-                np.minimum(gain, (length-1-f) * 1000 // (p["releaseMs"] * 24), out=gain)
-            gain[-1] = 0
-            out = _saturate(_trunc_div(a.astype(np.int64) * gain, 1000))
-        elif op == "lowpass":
-            out = _lowpass(a, length, p["alphaMilli"])
-        elif op == "delay":
-            out = np.zeros(length, dtype=np.int32)
-            out[p["delayMs"] * 24:] = a
-        elif op == "transport":
-            out = _transport(a, p, length)
-        elif op == "tune":
-            addr = np.arange(length, dtype=np.int64) * TUNE_RATIOS[p["semitones"] + 24]
-            out = _interpolate(a, addr, TUNE_SCALE)
-        buffers[node["id"]] = out
+        elif isinstance(node,GainNode):
+            out = _saturate(_trunc_div(a.astype(np.int64)*node.gain_milli,1000))
+        elif isinstance(node,MixNode):
+            accum = np.zeros(length,dtype=np.int64)
+            for key,samples in sources.items():
+                accum[:len(samples)] += samples.astype(np.int64)*node.weights[key]
+            out = _saturate(_trunc_div(accum,1000))
+        elif isinstance(node,MultiplyNode):
+            v,mod=sources["signal"],sources["mod"]
+            out=np.zeros(length,dtype=np.int32); n=min(len(v),len(mod))
+            out[:n]=_saturate(_trunc_div(v[:n].astype(np.int64)*mod[:n],32768))
+        elif isinstance(node,EnvelopeNode):
+            f=np.arange(length,dtype=np.int64);gain=np.full(length,1000,dtype=np.int64)
+            if node.attack_ms:
+                np.minimum(gain,f*1000//(node.attack_ms*24),out=gain)
+            if node.release_ms:
+                np.minimum(gain,(length-1-f)*1000//(node.release_ms*24),out=gain)
+            gain[-1]=0
+            out=_saturate(_trunc_div(a.astype(np.int64)*gain,1000))
+        elif isinstance(node,LowpassNode):
+            out=_lowpass(a,length,node.alpha_milli)
+        elif isinstance(node,DelayNode):
+            out=np.zeros(length,dtype=np.int32);out[node.delay_ms*24:]=a
+        elif isinstance(node,TransportNode):
+            out=_transport(a,node,length)
+        elif isinstance(node,TuneNode):
+            addr=np.arange(length,dtype=np.int64)*TUNE_RATIOS[node.semitones+24]
+            out=_interpolate(a,addr,TUNE_SCALE)
+        else:
+            raise ValueError(f'Unsupported executable node: {type(node).__name__}')
+        buffers[node.id]=out
         if observe is not None:
-            observe(node,out,scope)
-    return buffers[graph["output"]]
+            # Existing public trace callbacks receive detached wire records.
+            observe(encode_node(node),out,scope)
+    return buffers[plan.recipe.output]
 
 
 def render_recipe(recipe, library=(), inputs=None, *, _observe=None):
@@ -423,6 +439,6 @@ def render_recipe(recipe, library=(), inputs=None, *, _observe=None):
             raise ValueError("external audio must be int16-range mono PCM")
         external[port] = a.astype(np.int32, copy=False)
     plan = _plan(recipe, _library(library), {k: len(a) for k, a in external.items()}, [0, 0])
-    if set(plan[2]) != set(external):
+    if set(plan.inputs) != set(external):
         raise ValueError("every named filter input requires PCM")
     return _execute(plan, external, _observe)

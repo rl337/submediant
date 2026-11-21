@@ -2,7 +2,9 @@
 import math
 from PIL import ImageDraw
 from .sequence import RATE
-from .visual import font, canonical_skin, _scope, _band, _spectrum
+from .song_model import encode_node
+from .visual import font, _scope, _band, _spectrum
+from .skin_model import SkinStyle, legacy_skin
 from .materials import floor, paint_chassis
 from .chalk import painter_tape_label
 from .rig_geometry import CaseLayers, rotate_point, center_of
@@ -23,30 +25,29 @@ def text(d, xy, txt, size=11, color=INK, bold=False, anchor='lt', max_width=None
 
 class Atomcore:
     def __init__(self, cover, config, pcm, fps, skin='atomcore'):
-        self.skin=canonical_skin(skin)
-        self.tube=self.skin=='atomcore'
-        self.ink=INK if self.tube else '#e1fff6'
-        self.faint=FAINT if self.tube else '#80bcc4'
+        self.skin_definition=definition=legacy_skin(skin)
+        self.skin=definition.id
+        self.tube=definition.style is SkinStyle.ATOMCORE
+        appearance=definition.full_song
+        self.ink,self.faint=appearance.ink,appearance.faint
 
-        self.title=config['title']
+        self.title=config.title
         self.fps=fps
-        self.music=tuple(g['id'] for g in config['groups'] if g['bus']=='music')
-        self.drums=tuple(g['id'] for g in config['groups'] if g['bus']=='drums')
-        self.names={g['id']:g['label'] for g in config['groups']}
-        self.captions={g['id']:g['caption'] for g in config['groups']}
-        for key, panel in config['panels'].items():
-            self.names[key]=panel['label']; self.captions[key]=panel['caption']
-        palette=(('#ffd78b','#ffa562','#bddb95','#ef9882','#eeb172') if self.tube else
-                 ('#4af1b9','#71bfff','#ff89d1','#ffc684','#a6b1ff'))
-        self.colors={k:palette[i%5] for i,k in enumerate(self.music)}
-        self.colors.update(dict(music='#e7bd88',kit='#f0a97c',room='#d5b98f',output='#f2d6aa') if self.tube else
-                           dict(music='#4af1b9',kit='#71bfff',room='#ff89d1',output='#4af1b9'))
-        self.colors.update({g['id']:palette[i%5] for i,g in enumerate(config['groups']) if g['bus']=='drums'})
+        self.music=tuple(g.id for g in config.groups if g.bus.value=='music')
+        self.drums=tuple(g.id for g in config.groups if g.bus.value=='drums')
+        self.names={g.id:g.label for g in config.groups}
+        self.captions={g.id:g.caption for g in config.groups}
+        for key, panel in config.panels.items():
+            self.names[key]=panel.label; self.captions[key]=panel.caption
+        palette=appearance.source_colors
+        self.colors={k:palette[i%len(palette)] for i,k in enumerate(self.music)}
+        self.colors.update(music=appearance.music,kit=appearance.kit,room=appearance.room,output=appearance.output)
+        self.colors.update({g.id:palette[i%len(palette)] for i,g in enumerate(config.groups) if g.bus.value=='drums'})
         slots=((43,100,165,156),(246,89,163,156),(439,109,162,156),(634,88,166,156),(836,103,164,156))
         self.boxes=dict(zip(self.music,slots))
         self.boxes.update(music=(1059,120,169,154),kit=(82,358,527,139),room=(663,362,179,139),output=(940,370,182,139),scope=(599,554,633,125))
-        sections=config['chapters']
-        meta={'controls':config['controls']}
+        sections=config.chapters
+        meta={'controls':config.controls}
 
         size=COVER_STAGE_SIZE
         self.base=floor(size,self.tube).convert('RGB')
@@ -62,9 +63,9 @@ class Atomcore:
         painter_tape_label(d,(937,315),'SUMMING AMP',size=11)
         painter_tape_label(d,(1340,144),'SINGLE  /  INSERT',size=13)
         painter_tape_label(d,(65,535),self.title.upper()[:36],size=18)
-        text(d,(85,601),'SUBMEDIANT  /  '+self.skin.upper().replace('-',' '),13,'#242123',True)
+        text(d,(85,601),'SUBMEDIANT  /  '+self.skin_definition.name,13,'#242123',True)
         text(d,(85,622),f'{len(pcm)/RATE:.2f} S   •   MONO 24 kHz',11,'#31302e')
-        text(d,(85,640),config['credit'],11,'#31302e')
+        text(d,(85,640),config.credit,11,'#31302e')
         for k in self.boxes:ly.shadow(k)
         d=ImageDraw.Draw(self.base)
         def port(k,side,n=0,cnt=1):return ly.socket(k,_unit(self.boxes[k],side,n,cnt))
@@ -104,7 +105,7 @@ class Atomcore:
                 stages=meta['controls'][k]
                 same=stages
                 for j,n in enumerate(same):
-                    desc={'transport':'PITCH PATH','lowpass':'TONE STAGE','envelope':'CONTOUR','delay':'ROOM TAP'}.get(n['op'],n['op'].upper())
+                    desc={'transport':'PITCH PATH','lowpass':'TONE STAGE','envelope':'CONTOUR','delay':'ROOM TAP'}.get(n.op,n.op.upper())
                     self.paint_parameter(draw,(x+13,y+39+j*25,w-26,24),n,desc)
                 self.plate(draw,k,k,(x+13,y+94,w-26,h-106))
             elif k in self.music or k=='room':
@@ -128,9 +129,9 @@ class Atomcore:
     def paint_parameter(self,d,b,n,desc):
         # The control values are fixed (as on a cabinet); lamps/needles are live.
         if self.tube:
-            paint_face_analog(d,b,n,0.,label=desc)
+            paint_face_analog(d,b,encode_node(n),0.,label=desc)
         else:
-            paint_controls(d,b,n,False,font)
+            paint_controls(d,b,encode_node(n),False,font)
 
     def plate(self,d,cab,group,b):
         x,y,w,h=b
@@ -190,7 +191,7 @@ class Atomcore:
             bands=_band(window,32)
             _spectrum(d,(x+w//2+6,y+20,w//2-16,h-28),bands,bands,self.colors['kit'])
         sec=i/self.fps
-        chapter=next((x for x in reversed(self.sections) if x['frame']<=i*RATE//self.fps),{})
+        chapter=next((x for x in reversed(self.sections) if x.frame<=i*RATE//self.fps),None)
         d.rounded_rectangle((86,656,519,684),radius=4,fill='#2e2821' if self.tube else '#080d11',outline='#a68a5c' if self.tube else '#4a7a90')
-        text(d,(98,665),f'{int(sec)//60:02d}:{sec%60:05.2f}  /  {chapter.get("name","PERFORMANCE").upper()[:29]}',10,'#e6c291' if self.tube else self.ink,True)
+        text(d,(98,665),f'{int(sec)//60:02d}:{sec%60:05.2f}  /  {(chapter.name if chapter else "PERFORMANCE").upper()[:29]}',10,'#e6c291' if self.tube else self.ink,True)
         return im

@@ -1,0 +1,207 @@
+"""Compile typed musical bindings, then observe a single equipment execution."""
+from dataclasses import dataclass
+from hashlib import sha256
+from types import MappingProxyType
+from typing import Mapping
+import io
+import wave
+
+import numpy as np
+
+from .component_model import (RATE,MAX_FRAMES,Presentation,DisplayKind,PortKind,Direction,SignalRef,require,identity)
+from .equipment_model import EquipmentDefinition,EquipmentStudioDefinition,StringedInstrumentDefinition,DrumKitDefinition,PercussionKitDefinition
+from .performance_model import MusicalSong,PerformanceBinding,Note
+from .performance_layout import PerformanceLayout,DisplayId,PanelLayout,minimum_display_height
+from .equipment_dsp import EquipmentFactories
+from .performance_spool import SpoolingExecutor
+from .parameter_bindings import ParameterResolver
+from .equipment_binding_resolution import resolve_equipment
+
+# Explicit batch-oracle API only: <=720 MB captures, plus DSP buffers.
+# Normal exports instead use the globally bounded disk-backed capture cache.
+MAX_OBSERVED_SAMPLES=90_000_000
+from .ranged_values import RangedNumber
+
+
+@dataclass(frozen=True)
+class InputLink:
+    source_index: int
+    source_port: str
+    target_port: str
+    gain: RangedNumber
+
+
+@dataclass(frozen=True)
+class PlannedDevice:
+    definition: EquipmentDefinition
+    notes: tuple[Note,...]
+    inputs: tuple[InputLink,...]
+    output_frames: int
+
+
+@dataclass(frozen=True)
+class PerformancePlan:
+    devices: tuple[PlannedDevice,...]
+    master_index: int
+    master_port: str
+    output_frames: int
+    display_ids: tuple[DisplayId,...]
+    signals: tuple[SignalRef,...]
+    layout: PanelLayout
+    configuration_id: str
+    effective_studio: EquipmentStudioDefinition
+
+
+def compile_performance(song,studio,binding,layout_service,*,default_skin=None,video=False,parameters=None):
+    require(isinstance(song,MusicalSong) and isinstance(studio,EquipmentStudioDefinition) and isinstance(binding,PerformanceBinding),'Expected typed song, equipment studio and bindings')
+    from dataclasses import replace
+    parameters=parameters or ParameterResolver()
+    configuration_id=identity((song,studio,binding))
+    studio=replace(studio,devices=tuple(resolve_equipment(d,parameters) for d in studio.devices))
+    parts={p.id:p for p in song.parts};devices={d.id:d for d in studio.devices}
+    require({a.part for a in binding.assignments}==set(parts),'Bindings must assign every song part exactly once')
+    assigned={}
+    for a in binding.assignments:
+        require(a.device in devices,'Binding references missing device')
+        device=devices[a.device];part=parts[a.part]
+        require(device.family is part.family,'Instrument family does not match musical part')
+        if isinstance(device,StringedInstrumentDefinition):
+            for n in part.notes:
+                require(n.voice in {s.id for s in device.strings},f'Instrument provides string-1 through string-{device.string_count}')
+                require(440*2**((n.pitch+max((0,*[b.semitones for b in n.bends]))-69)/12)<RATE/2,'Guitar fundamental exceeds Nyquist')
+                require(n.pitch>=next(s.open_pitch.as_int() for s in device.strings if s.id==n.voice),'Note below configured open string')
+        elif isinstance(device,PercussionKitDefinition):
+            require(not part.notes,'This percussion kit requires strike/control events')
+            device.validate_events(part.events)
+        elif isinstance(device,DrumKitDefinition):
+            require(not part.events,'Legacy Pocket playback requires duration-preserving note events')
+            require(all(n.pitch in {v.note.as_int() for v in device.voices} and not n.bends and not n.slide_from for n in part.notes),'Unsupported drum-kit note or articulation')
+        assigned[a.device]=part.events if isinstance(device,PercussionKitDefinition) else part.notes
+    require({d.id for d in studio.devices if d.family is not None}==set(assigned),'Every instrument must have a part binding')
+    planned=[];indices={};display_ids=[];signal_refs=[]
+    for id_ in studio.topological_order():
+        d=devices[id_];links=tuple(InputLink(indices[c.source.device],c.source.port,c.target.port,c.gain)
+                                  for c in studio.connections if c.target.device==id_)
+        frames=max((planned[l.source_index].output_frames for l in links),default=song.duration_frames)+d.tail_frames
+        require(frames<=song.duration_frames+RATE*4,'Performance tail/allocation limit exceeded')
+        indices[id_]=len(planned);planned.append(PlannedDevice(d,assigned.get(id_,()),links,frames))
+        for path,component in d.component.walk():
+            signal_refs.extend(SignalRef(path,p.id) for p in component.ports if p.kind is PortKind.AUDIO and p.direction is Direction.OUTPUT)
+            if component.panel is not None:
+                for element in component.panel.elements:
+                    display_ids.append(DisplayId(path,element.id))
+    require(len(set(signal_refs))==len(signal_refs) and len(set(display_ids))==len(display_ids),'Duplicate component identity')
+    require(len(signal_refs)<=4096 and len(display_ids)<=4096,'Complete observation/metadata limit exceeded')
+    require(sum(len(d.parameter_projection.resolved.values) if d.parameter_projection else 0 for d in studio.devices)<=4096,'Declared parameter limit exceeded')
+    output_frames=planned[indices[studio.master.device]].output_frames
+    options={} if default_skin is None or default_skin==studio.skin else {'default_skin':default_skin}
+    if video: options['video']=True
+    layout=layout_service.build(studio,**options)
+    layout=layout.with_bindings(song,binding);layout.validate_coverage(display_ids)
+    layout.validate_connections(studio,binding)
+    expected_elements={DisplayId(path,e.id):(c.panel.title,e) for d in studio.devices for path,c in d.component.walk() if c.panel for e in c.panel.elements}
+    for p in layout.placements:
+        require((p.panel_title,p.element)==expected_elements[p.id],'Layout changed a declared display')
+        device=devices[p.id.path[0]]
+        painter=layout_service.skins.bind(device.resolved_skin(default_skin or studio.skin))
+        require(p.element.signal is None or p.element.signal in signal_refs,'Unresolved declared panel signal')
+        if p.text_flow:
+            require(p.fragments,'Text flow needs visible display fragments')
+            continue
+        width,height=painter.renderer.measure(p.element,p.presentation,hardware=p.hardware)
+        require(p.box.width>=width and p.box.height>=height,'Layout cannot fit a declared display')
+        if p.element.signal is not None and p.presentation is Presentation.STANDARD and not p.hardware and p.element.kind is not DisplayKind.LED_STRIP:
+            regions=painter.renderer.signal_regions(p);regions.validate(p.box)
+            painter.renderer.validate_reading(regions.reading)
+        require(p.element.signal is None or p.element.signal in signal_refs,'Unresolved declared panel signal')
+    if video:
+        for flow in layout.text_flows:
+            device=devices[flow.path[0]]
+            layout_service.skins.bind(device.resolved_skin(default_skin or studio.skin)).renderer.validate_flow(flow)
+    return PerformancePlan(tuple(planned),indices[studio.master.device],studio.master.port,output_frames,
+                           tuple(display_ids),tuple(signal_refs),layout,configuration_id,studio)
+
+
+class PerformancePlanner:
+    def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding,layout: PerformanceLayout,parameters: ParameterResolver):
+        self.plan=compile_performance(song,studio,binding,layout,parameters=parameters)
+
+
+@dataclass(frozen=True)
+class PerformanceResult:
+    wav: bytes
+    pcm: np.ndarray
+    signals: Mapping[SignalRef,np.ndarray]
+    render_id: str
+    wav_sha256: str
+    plan: PerformancePlan
+
+    def copy_wav(self,destination):
+        from pathlib import Path
+        Path(destination).write_bytes(self.wav)
+
+    def close(self): pass
+    def __enter__(self): return self
+    def __exit__(self,*args): self.close()
+
+    @property
+    def frames(self): return len(self.pcm)
+
+    @property
+    def layout(self): return self.plan.layout
+
+
+def readonly(samples,dtype=np.float64):
+    # bytes-backed arrays cannot be made writable by a consumer's setflags().
+    return np.frombuffer(np.asarray(samples,dtype=dtype).tobytes(),dtype=dtype)
+
+
+class PerformanceRenderer:
+    implementation_id='submediant.equipment-routing-pcm-v2'
+
+    def __init__(self,factories: EquipmentFactories,spooler: SpoolingExecutor,parameters: ParameterResolver): self.factories,self.spooler,self.parameters=factories,spooler,parameters
+
+    def render(self,song,studio,binding,plan,*,expected=None,spool=False):
+        require(plan.configuration_id==identity((song,studio,binding)),'Compiled plan belongs to a different configuration')
+        implementations=self.factories.implementation_ids(tuple(p.definition for p in plan.devices))
+        require(isinstance(self.parameters.implementation_id,str) and self.parameters.implementation_id.strip(),'Parameter resolver needs an implementation identity')
+        require(isinstance(self.implementation_id,str) and self.implementation_id.strip(),'Renderer needs an implementation identity')
+        render_id=identity(('submediant.equipment-performance-v1',self.implementation_id,self.parameters.implementation_id,song,studio,binding,implementations,('effective-plan',plan.devices,plan.master_index,plan.master_port,plan.output_frames,plan.signals),('numpy',np.__version__),('mono',RATE,16)))
+        if expected is not None:
+            require(expected[0]==render_id,'Expected WAV pin belongs to a different render identity')
+        if spool: return self.spooler.render(plan,render_id,expected)
+        require(plan.output_frames*len(plan.signals)<=MAX_OBSERVED_SAMPLES,'Batch observation sample limit exceeded; use spooled export')
+        outputs=[];signals={}
+        for p in plan.devices:
+            device=self.factories.factory_for(p.definition).create(p.definition)
+            inputs={}
+            for link in p.inputs:
+                values=outputs[link.source_index][link.source_port]
+                destination=inputs.setdefault(link.target_port,np.zeros(p.output_frames))
+                with np.errstate(over='ignore',invalid='ignore'):
+                    destination[:len(values)]+=values*link.gain.as_dsp_float()
+            require(all(np.isfinite(v).all() for v in inputs.values()),'Non-finite routed waveform')
+            result=device.process(p.notes,MappingProxyType(inputs),p.output_frames)
+            component=p.definition.component
+            expected_outputs={port.id for port in component.ports if port.kind is PortKind.AUDIO and port.direction is Direction.OUTPUT}
+            require(set(result.outputs)==expected_outputs,'Equipment output port contract mismatch')
+            frozen={}
+            for key,values in result.outputs.items():
+                require(isinstance(values,np.ndarray) and values.ndim==1 and len(values)==p.output_frames and np.isfinite(values).all(),'Invalid equipment waveform')
+                frozen[key]=readonly(values)
+                signals[SignalRef((p.definition.id,),key)]=frozen[key]
+            for ref,values in result.internal.items():
+                require(ref.path[0]==p.definition.id and ref not in signals and ref in plan.signals,'Unexpected internal signal reference')
+                require(isinstance(values,np.ndarray) and values.ndim==1 and len(values)==p.output_frames and np.isfinite(values).all(),'Invalid internal waveform')
+                signals[ref]=readonly(values)
+            outputs.append(frozen)
+        require(set(signals)==set(plan.signals),'Equipment did not observe every declared signal')
+        master=outputs[plan.master_index][plan.master_port]
+        require(np.max(np.abs(master))<=1,'Equipment master exceeds signed 16-bit range')
+        pcm=readonly(np.rint(master*32767),'<i2')
+        buffer=io.BytesIO()
+        with wave.open(buffer,'wb') as wav:
+            wav.setnchannels(1);wav.setsampwidth(2);wav.setframerate(RATE);wav.writeframes(pcm.tobytes())
+        payload=buffer.getvalue();digest=sha256(payload).hexdigest()
+        if expected is not None: require(expected[1]==digest,'Rendered equipment WAV SHA-256 mismatch')
+        return PerformanceResult(payload,pcm,MappingProxyType(signals),render_id,digest,plan)

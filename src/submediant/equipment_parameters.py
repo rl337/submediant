@@ -1,0 +1,20 @@
+"""Exact parameter specifications for authored equipment (not clocks or sample buffers)."""
+from .ranged_values import IntegerRange,FixedRange
+LEVEL=FixedRange(0,.5,3,3)
+GAIN=FixedRange(0,4,2,3)
+MIX_GAIN=FixedRange(0,2,2,3)
+DRIVE=FixedRange(0,8,1,3)
+LOW_CUT=IntegerRange(20,500,3,'Hz')
+HIGH_CUT=FixedRange(1,11,1,3,'kHz',1000)
+MODE_HZ=IntegerRange(20,999,3,'Hz')
+T60=FixedRange(.02,1,2,3,'s')
+MODE_GAIN=FixedRange(0,2,2,3)
+COEFFICIENT=FixedRange(-2,2,2,3)
+RETURN_GAIN=FixedRange(-1,1,2,3)
+ROUTE_GAIN=FixedRange(-4,4,2,3)
+DRUM_HZ=FixedRange(.02,10,2,3,'kHz',1000)
+NOISE=FixedRange(0,1,2,3)
+TUNING=IntegerRange(24,96,2,'MIDI')
+COUNT=IntegerRange(0,999,3)
+
+MIDI=IntegerRange(0,127,3,'MIDI')

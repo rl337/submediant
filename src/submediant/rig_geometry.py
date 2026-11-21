@@ -111,14 +111,18 @@ class CaseLayers:
         from PIL import ImageDraw
         return self.layer,ImageDraw.Draw(self.layer)
 
+    def extent(self,key,extra=0):
+        x,y,w,h=self.boxes[key];angle=self.angles[key]
+        pad=extra+18+round(max(w,h)*abs(angle)/100)
+        return (x-pad,y-pad,x+w+pad,y+h+pad)
+
     def end(self,key, *, extra=0):
         from PIL import Image
         if not self.tube:
             return
         x,y,w,h=self.boxes[key]
         angle=self.angles[key]
-        pad=extra+18+round(max(w,h)*abs(angle)/100)
-        ext=(x-pad,y-pad,x+w+pad,y+h+pad)
+        ext=self.extent(key,extra)
         cut=self.layer.crop(ext)
         if angle:
             cut=cut.rotate(angle,resample=Image.Resampling.BICUBIC)
@@ -139,3 +143,30 @@ class CaseLayers:
         shaded.putalpha(mask)
         self.layer.paste(shaded,(x-14,y-14))
         self.end(key,extra=26)
+
+
+from dataclasses import dataclass
+
+@dataclass(frozen=True)
+class ModulePose:
+    key: str
+    box: tuple[int,int,int,int]
+    angle: float
+
+    def __post_init__(self):
+        from math import isfinite
+        if not isinstance(self.key,str) or not self.key or not isinstance(self.box,tuple) or len(self.box)!=4:
+            raise ValueError('Invalid module pose')
+        if not all(type(v) is int and 0<=v<=3840 for v in self.box) or min(self.box[2:])<1:
+            raise ValueError('Invalid module rectangle')
+        if type(self.angle) not in (int,float) or not isfinite(self.angle) or abs(self.angle)>8:
+            raise ValueError('Invalid module angle')
+
+    def point(self,point): return rotate_point(point,center_of(self.box),self.angle)
+    def port(self,port): return rotate_port(port,self.box,self.angle)
+    @property
+    def bounds(self): return rotated_bounds(self.box,self.angle)
+    @property
+    def polygon(self):
+        x,y,w,h=self.box
+        return tuple(self.point(p) for p in ((x,y),(x+w,y),(x+w,y+h),(x,y+h)))

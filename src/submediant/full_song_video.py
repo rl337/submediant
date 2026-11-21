@@ -8,8 +8,10 @@ import tempfile
 
 import numpy as np
 
-from .full_video_config import validate_config, event_key, source_key
+from .full_video_config import event_key
+from .video_model import VideoDefinition, load_video_definition
 from .sequence import RATE, js_round, replay, require
+from .output_paths import check_output_paths as _check_paths
 
 
 class SongSignals:
@@ -17,14 +19,14 @@ class SongSignals:
     def __init__(self, config, drum_gain, fps=24):
         require(type(fps) is int and 1 <= fps <= 120, 'Invalid video FPS')
         self.config, self.drum_gain, self.fps = config, drum_gain, fps
-        self.routing = {source_key(s): g['id'] for g in config['groups'] for s in g['sources']}
-        self.drum_ids = {g['id'] for g in config['groups'] if g['bus'] == 'drums'}
+        self.routing = {(s.bus.value,s.bundle,s.asset):g.id for g in config.groups for s in g.sources}
+        self.drum_ids = {g.id for g in config.groups if g.bus.value=='drums'}
 
     def begin(self, frames):
         self.frames = frames
         self.levels = {}
         self.pcm = np.empty(0, dtype='<i2')
-        self.lanes = {g['id']: np.zeros(frames, np.int32) for g in self.config['groups']}
+        self.lanes = {g.id:np.zeros(frames,np.int32) for g in self.config.groups}
 
     def placement(self, event, at, samples):
         stop = min(self.frames, at + len(samples))
@@ -52,15 +54,6 @@ class SongSignals:
         self.lanes.clear()
 
 
-def _check_paths(inputs, outputs):
-    paths = [Path(p).resolve() for p in (*inputs, *outputs) if p is not None]
-    for i, path in enumerate(paths):
-        for other in paths[:i]:
-            require(path != other and not (path.exists() and other.exists() and path.samefile(other)),
-                    'Video inputs and outputs must use different files')
-    for output in outputs:
-        require(not Path(output).is_dir(), 'Output is a directory')
-
 
 def _preflight_encoder():
     require(shutil.which('ffmpeg') is not None, 'Video rendering requires FFmpeg on PATH (libx264 and ALAC)')
@@ -74,14 +67,16 @@ def _preflight_encoder():
             'FFmpeg must provide libx264 and ALAC encoders')
 
 
-def render_song(sequence, audio, video, *, sequence_path=None, config_path=None, cover=None, title=None, fps=24, skin='atomcore'):
+def _render_song(sequence, audio, video, *, renderer, boards, encoder, sequence_path=None, config_path=None, cover=None, title=None, fps=24, skin='atomcore'):
     """Stage WAV and MP4 from a single replay; publish only after successful encode.
 
     Each replacement is atomic, but two output paths are not a joint transaction.
     Existing destinations survive playback, painting, and encoder failures.
     """
-    from .visual import canonical_skin
-    skin = canonical_skin(skin)
+    from .song_model import SongData
+    song=SongData.from_dict(sequence)
+    from .skin_model import legacy_skin
+    skin = legacy_skin(skin)
     audio, video = Path(audio), Path(video)
     if sequence_path is not None:
         sequence_path = Path(sequence_path)
@@ -92,13 +87,12 @@ def render_song(sequence, audio, video, *, sequence_path=None, config_path=None,
         if cover is None and adjacent.is_file():
             cover = adjacent
     _check_paths([sequence_path, config_path, cover], [audio, video])
-    _preflight_encoder()
+    encoder.preflight()
     from .visual import load_cover
-    from .full_song_board import Atomcore
     config_data = json.loads(Path(config_path).read_text(encoding='utf-8')) if config_path else None
-    config = validate_config(sequence, config_data, title=title or sequence.get('title') or 'Untitled sequence')
+    config = load_video_definition(song, config_data, title=title or song.title or 'Untitled sequence')
     cover_image = load_cover(cover) if cover else None
-    observer = SongSignals(config, sequence['drumGain'], fps)
+    observer = SongSignals(config, song.drum_gain, fps)
     for dest in (audio, video):
         dest.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory(prefix='.submediant-', dir=audio.parent) as adir, \
@@ -107,17 +101,17 @@ def render_song(sequence, audio, video, *, sequence_path=None, config_path=None,
         mp4 = Path(vdir)/'result.mp4'
         errors = Path(vdir)/'ffmpeg.log'
         print('Rendering verified song audio and observing signals…', file=sys.stderr, flush=True)
-        wav.write_bytes(replay(sequence, signals=observer))
-        board = Atomcore(cover_image, config, observer.pcm, fps, skin=skin)
+        wav.write_bytes(renderer.render(song, signals=observer))
+        board = boards.create(cover_image, config, observer.pcm, fps, skin)
         width, height = board.base.size
         count = len(observer.levels['output'])
         command = ['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24',
                    '-s',f'{width}x{height}','-r',str(fps),'-i','pipe:0','-i',str(wav),
                    '-map','0:v:0','-map','1:a:0','-c:v','libx264','-threads','6',
                    '-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','alac',
-                   '-metadata',f"title={config['title']}",'-movflags','+faststart',str(mp4)]
+                   '-metadata',f"title={config.title}",'-movflags','+faststart',str(mp4)]
         with errors.open('wb') as log:
-            proc = subprocess.Popen(command, stdin=subprocess.PIPE, stderr=log)
+            proc = encoder.start(command, stdin=subprocess.PIPE, stderr=log)
             try:
                 for i in range(count):
                     proc.stdin.write(board.frame(i, observer.pcm, observer.levels).tobytes())
@@ -142,3 +136,12 @@ def render_song(sequence, audio, video, *, sequence_path=None, config_path=None,
         wav.replace(audio)
         mp4.replace(video)
     return audio, video
+
+
+def render_song(sequence,audio,video,*,sequence_path=None,config_path=None,cover=None,title=None,fps=24,skin=None,studio=None):
+    """Compatibility facade: perform song data using a selected reusable studio."""
+    from .studio import Studio
+    from .song_model import SongData
+    from .studio_video import VideoOptions
+    return (studio or Studio()).session(SongData.from_dict(sequence)).render_video(audio,video,
+        VideoOptions(skin,fps,sequence_path,config_path,cover,title))

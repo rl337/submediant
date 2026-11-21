@@ -49,7 +49,7 @@ def _straight(out,b,spacing=4):
                for i in range(1,n+1))
 
 
-def _route(a,b,via=(),coil=False,*,start_direction=None,end_direction=None):
+def _route(a,b,via=(),coil=False,*,start_direction=None,end_direction=None,corner_radius=58.):
     """Tangent-aligned cubic Béziers joined by straight cable; no hard vertices.
 
     End directions are vectors in order of travel.  Optional slack is a real
@@ -75,8 +75,8 @@ def _route(a,b,via=(),coil=False,*,start_direction=None,end_direction=None):
     spans=[]
     for x,y,z in zip(points,points[1:],points[2:]):
         vin,vout=_heading(x,y),_heading(y,z)
-        back=min(58.,math.dist(x,y)*.44)
-        onward=min(58.,math.dist(y,z)*.44)
+        back=min(corner_radius,math.dist(x,y)*.44)
+        onward=min(corner_radius,math.dist(y,z)*.44)
         pre,post=_vadd(y,vin,-back),_vadd(y,vout,onward)
         spans.append((pre,_vadd(pre,vin,back*.61),_vadd(post,vout,-onward*.61),post))
     # Coil uses the first sufficiently long straight after any plug lead.
@@ -106,19 +106,19 @@ def _route(a,b,via=(),coil=False,*,start_direction=None,end_direction=None):
     return out
 
 
-def cable_path(start_port,end_port,via=(),coil=False):
+def cable_path(start_port,end_port,via=(),coil=False,*,bend_radius=58.):
     """Generate an immutable path exiting and entering the actual plugs."""
-    return _cached_path(start_port,end_port,tuple(via),coil)
+    return _cached_path(start_port,end_port,tuple(via),coil,bend_radius)
 
 
 @lru_cache(maxsize=1024)
-def _cached_path(start_port,end_port,via,coil):
+def _cached_path(start_port,end_port,via,coil,bend_radius):
     # A left-side plug points left as we leave it, but right as we enter it.
     start=_axis(start_port[1])
     direction=_axis(end_port[1])
     end=(-direction[0],-direction[1])
     return tuple(_route(_extended(start_port),_extended(end_port),via,coil,
-                        start_direction=start,end_direction=end))
+                        start_direction=start,end_direction=end,corner_radius=bend_radius))
 
 
 _RUBBER_JACKETS=(

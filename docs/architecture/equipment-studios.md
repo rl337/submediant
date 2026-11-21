@@ -1,0 +1,637 @@
+# Perform musical data with equipment studios
+
+The equipment profile accepts notes and playing gestures. A studio supplies
+configured instruments, an amplifier/cabinet, acoustic response, routing and
+skin. Bindings connect song parts to equipment. The included Cedar and Neon
+rooms are authored examples, not measured reproductions of a real place or
+commercial instrument.
+
+## Run the clean electric solo
+
+Install `python -m pip install -e '.[video]'` and put FFmpeg on PATH for movies.
+The [platform setup](../production/full-song-video.md) covers macOS and Linux.
+Audio-only installation is `python -m pip install -e .` and needs no Pillow or
+FFmpeg. From the checkout root:
+
+```sh
+python -m submediant audio examples/performance/slide-study.song.json build/cedar-solo.wav --studio studios/cedar-room.equipment.json --binding examples/performance/cedar.binding.json --video build/cedar-solo.mp4 --fps 12
+python -m submediant audio examples/performance/slide-study.song.json build/neon-solo.wav --studio studios/neon-room.equipment.json --binding examples/performance/neon.binding.json --video build/neon-solo.mp4 --fps 12
+```
+
+Omit `--video` for WAV only. `--skin led-city` or `--skin atomcore` overrides a
+studio's default for that movie while preserving explicit device choices.
+The guitar declares `"skin": "guitar"` and keeps its glossy wood treatment in
+both studios; amps, cabinets and other equipment inherit the selected fallback. Adjacent `cover.png` is used in the jewel case;
+otherwise the case uses the song-title tape fallback. The new `audio --fps`
+option defaults to 24; the examples use 12 to keep the demonstration small.
+
+The solo has bends, two explicitly declared slides with hand/string squeaks,
+and quiet residual open-string vibration on finger lift. String generation
+layers the fundamental, 2×, ½×, a small third partial and a quiet 4× layer.
+¼× is available but off in the examples. `octaveUpLevel`, `subOctaveLevel`,
+`fourthHarmonicLevel`, `quarterFrequencyLevel`, `slideLevel` and `liftLevel`
+belong to the guitar definition. The example's `pluckStrength: 0.2`, `pluckDecaySeconds: 0.07`,
+`decaySeconds: 1.2` and `harmonicDecaySeconds: 0.5` give a falling pluck and
+faster upper-partial damping. Slides preserve the excitation age.
+The warm amp has `drive: 0` for clean gain,
+plus `lowCutHz` and `highCutHz`. It uses a finite causal high-pass/two-stage
+low-pass response. The cabinet has a separate short FIR branch and finite
+body modes. Cedar's modal frequencies are 165, 330 and 660 Hz, with amplitude
+T60 values 0.38, 0.55 and 0.23 seconds and resonant gains 0.3, 0.65 and 0.2.
+Each damped-sine kernel is faded over its final five percent, then normalized
+independently using that completed response at its modal frequency. The dry branch is not normalized away.
+`modes` entries carry `id`, `frequencyHz`, `t60Seconds` and `gain`; their
+configured duration determines the tail. Empty modes preserve the old FIR.
+The visible 'cedar-style' body is an authored modal preset, not wood physics. Room reflections
+are a separate wet return. These are deliberately modest authored synthesis
+models, not a physical guitar/amp or acoustic-space simulation.
+
+## Browser playback copies
+
+The verified MP4 uses ALAC for sample-exact audio. ALAC is not supported by
+many browser players ([codec support](https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs#alac_apple_lossless_audio_codec)).
+For in-app/browser delivery, make an AAC-LC copy and retain the lossless master:
+
+```sh
+ffmpeg -i build/solo.mp4 -map 0:v:0 -map 0:a:0 -c:v copy -c:a aac -profile:a aac_low -b:a 192k -ar 48000 -ac 2 -movflags +faststart build/solo-playback.mp4
+```
+
+The video is copied unchanged. AAC is a playback derivative, so sample-exact
+verification continues to use the original ALAC movie and WAV. Verify the
+playback copy's audio stream and non-silent decoded levels too; a source hash
+check alone does not establish preview playback compatibility.
+
+## Domain and lifetime
+
+- `MusicalSong` contains `MusicalPart`, `Note` and `BendPoint` objects.
+- `PerformanceBinding` contains explicit `PartAssignment` objects.
+- `EquipmentStudioDefinition` owns typed equipment definitions, audio
+  `Connection`/`Endpoint` objects, master endpoint and `SkinDefinition`.
+- `ComponentDefinition` owns ports, sub-components, internal connections and
+  an optional `ComponentPanel` with typed setting, waveform or meter elements.
+- `GuitarDefinition` requires musical input and contains string generators,
+  slide behavior and finger-lift resonance. Its external ports are just musical
+  input and audio output; internal panel visibility adds no external sockets.
+- `DrumKitDefinition` composes deterministic kick/snare/hat generators and an
+  internal summing component. Its explicit MIDI mapping is validated at binding.
+- `AmplifierDefinition`, `CabinetDefinition`, `RoomDefinition` and
+  `MixerDefinition` are configurable waveform processors.
+
+A model definition is immutable data. Factories create fresh mutable runtime
+objects for **each render**, including a second render of the same session.
+`CompositeAudioComponent` executes the declared internal connections against
+its already constructed children; these connections also establish the signal
+identities used for observations. Internal musical connections carry the
+containing instrument's note events. External version-1 cables carry mono audio
+only; each song part binds directly to one instrument's musical input.
+
+The compiler resolves external cables into source indices in topological order.
+It checks family/voice/kit compatibility, required ports, complete bindings,
+cycles, duplicate routes, reachability, complete panel layout and memory bounds
+before device execution. Multiple parts cannot share one instrument in this
+profile. Independent device instances of the same model are supported. Fan-in
+is allowed only on declared summing inputs.
+
+## Musical semantics
+
+JSON declares `format: "submediant.performance"`, `version: 1`, `sampleRate:
+24000`, `durationFrames` and `parts`. A part has an ID, family (`string` or
+`percussion`) and notes. Each note has an ID unique within that part,
+`startFrame`, `durationFrames`, integer MIDI `pitch`, finite `velocity` in 0–1,
+and `voice`. Guitar voices are `string-1` through `string-6`, corresponding to
+the configured low-to-high `tuning` tuple; pitches below that open string fail.
+
+Notes sort by start, voice and ID. Same-voice overlap fails; different voices
+may overlap. `slideFrom` names the immediately preceding note on the same
+voice. Its end must equal this note's start, and pitch must change. The guitar
+preserves phase/envelope during that handoff, glides pitch over up to 960 frames
+from the source's final bent pitch to the destination's bent pitch at the end
+of that glide,
+and adds a separately observed squeak. A note's `bends` are ordered
+`{offsetFrames, semitones}` points, linearly interpolated on the sample clock.
+The last value holds through release. `fingerLift` defaults to true. It adds a
+quiet decaying tone at the string's open pitch on fretted-note release, skips
+slide handoffs, and stops when the same string is played again.
+
+Partials taper from 90% to 98% of Nyquist and are suppressed above that to avoid
+folded harmonics. Guitar fundamentals reaching Nyquist fail preflight. MIDI
+pitch/velocity do not carry an assumed fingering, strum model or automatic slide
+inference beyond the explicitly assigned string and gestures.
+
+## Injection
+
+`EquipmentStudioConfig` binds concrete factories and performance services using
+pyiv Config plus constructor injection. Each `session()` uses a new Config and
+injector. Factories own their algorithms and receive a typed device definition
+in `create()`. A factory can construct coherent internal components normally;
+oscillators do not each need an injector registration.
+
+```python
+from submediant import EquipmentStudio, EquipmentStudioConfig
+from submediant import EquipmentStudioDefinition, MusicalSong, PerformanceBinding
+from submediant.equipment_dsp import AmplifierFactory
+
+class MyAmpFactory(AmplifierFactory):
+    implementation_id = 'my-amp-v1'  # Change when changing the algorithm.
+    # Override create(definition) to return a compatible concrete processor.
+
+class MyStudioConfig(EquipmentStudioConfig):
+    def get_amp_factory_class(self):
+        return MyAmpFactory
+
+studio = EquipmentStudio(
+    EquipmentStudioDefinition.load('studios/cedar-room.equipment.json'),
+    MyStudioConfig,
+)
+session = studio.session(
+    MusicalSong.load('examples/performance/slide-study.song.json'),
+    PerformanceBinding.load('examples/performance/cedar.binding.json'),
+)
+result = session.export('build/custom.wav')
+```
+
+Hooks also cover guitar, kit, cabinet, room, mixer, routing renderer, layout,
+video, board factory, encoder and session. Multiple same-model devices receive
+separate instances from the same injected factory. Runtime processors receive
+resolved data/collaborators, never an injector. Safe JSON selects supported
+kinds/settings only; it cannot import an implementation.
+
+## Device skin rendering
+
+An equipment JSON object can declare `"skin": "guitar"` independently of its
+studio. Programmatic definitions accept `skin=GUITAR` (from
+`submediant.skin_model`). Resolution is device override, render `--skin` fallback,
+then studio default. The selected root skin propagates through all internal
+component panels; internal components do not become independently patchable.
+
+`SkinDefinition.style` selects a typed rendering family. `EquipmentSkinFactory`
+receives concrete painters through constructor injection and returns a bound
+theme/renderer. `PerformanceBoardFactory` receives that factory; the board
+orchestrates layout and observations, then delegates drawing. Board constructors
+require the factory explicitly and never create injectors. Studio chrome uses
+the fallback renderer; internal links use their containing device skin, external
+audio links their source device skin, and musical links their target device skin.
+
+The guitar renderer provides procedural glossy wood, binding, f-hole accents,
+knobs, sliders, smoked display glass and seven-segment digits. Atomcore uses the
+physical chassis/floor and analog meter treatment; LED City uses its digital
+chassis/floor. Generic rounded diagram groups require the explicitly selected
+`diagnostic` family. Custom typed themes can reuse a family without a name lookup.
+
+NumericDisplay owns an immutable ranged value and control kind. Bounds,
+precision, units and digit capacity live in IntegerRange/FixedRange, shared by
+validation and display. RangedFixedFloat stores integer ticks; DSP explicitly
+calls `as_dsp_float()` (or `as_int()` for exact integer units). Authored values
+are never rounded. Equipment JSON still uses base units: `highCutHz: 4800`
+becomes a 4.8 kHz readout; 4801 fails the authored 0.1 kHz resolution. Cabinet
+mode frequencies are integer 20–999 Hz. Legacy Wiggle parameters stay unchanged.
+Timing/counts/seeds and computed samples/coefficients keep their existing types.
+Only declared adjustable parameters get knobs/faders. Ordinary numeric settings
+get readouts. Sign/decimal do not count toward one-to-three digit capacity;
+result-derived metric summaries are separate from parameter text. They use one
+decimal for dB and three fixed decimals for peak (scientific notation for
+nonzero peaks below 0.001 or at least 1000). A seven-character dB / ten-character
+peak envelope is reserved before DSP; RMS uses peak-scaled arithmetic to avoid
+overflow. Named scope/history/bar/readout/VU rectangles are disjoint and checked
+before audio and again on direct board construction. Renderer
+minimum sizes are queried during preflight, including a per-render fallback
+change; overlarge widgets fail before audio. Textures are painted once per board.
+
+EquipmentStudioConfig hooks include `get_guitar_skin_class()`,
+`get_atomcore_skin_class()`, `get_led_city_skin_class()`,
+`get_diagnostic_skin_class()` and `get_skin_factory_class()`. An algorithm can be
+replaced through these hooks without putting executable class paths in JSON.
+Skin modules import Pillow only inside painting methods. Audio and DSP are
+unchanged by a device skin. The legacy Wiggle path supports its existing
+Atomcore/LED City families and rejects guitar/diagnostic before playback.
+
+## Compact and tiny component presentation
+
+`ComponentDefinition.children_presentation=Presentation.COMPACT` applies only
+to descendants. Explicit compact declarations accumulate: zero is standard,
+one is compact, two or more is tiny. A standard declaration preserves inherited
+presentation; it does not increment it. This differs from counting tree depth.
+Compact uses labels and short seven-segment values; tiny uses ordinary text
+`name: value unit`. Neither removes a declaration, signal or connection. All
+measurement/painting goes through the resolved device skin.
+
+The guitar now has six independent string composites (generator → slide →
+finger lift), a string sum, neck/bridge volume/tone paths and a pickup sum.
+The guitar declares compact children, and each string declares compact children:
+its root readouts are compact; generator/slide/lift are tiny. Four guitar-level
+knobs remain standard: `neckVolume`, `neckTone`, `bridgeVolume`, `bridgeTone`
+(0–10, defaults 10/10/0/10). Tone 10 is bypass; lower tones use a causal 64-tap
+filter with a declared 63-frame tail for active pickups. Its finite DC gain is
+`1-(1-alpha)**64`; that small attenuation is intentional. Muted pickups do not
+extend the output. Both pickup volumes at 10 add both paths
+at unity without normalization. Factory ID is
+`submediant.stringed-instrument-v5` and its injected string implementation;
+this representation migration preserves existing PCM while updating render identities.
+
+Compact/tiny signals display actual frame RMS percent with explicit ties-to-even
+view quantization (two decimals ≤9.99, one ≤99.9, integer ≤999, `---` above).
+The lossless observations remain untouched. Standard plots retain their full
+scope/history/peak/dB presentation. Layout still rejects a canvas that cannot
+fit every declaration; compact is never a license to hide complexity.
+
+## Flowing text panels
+
+Tiny leaves become rich text; a nonstandard parent with all-text children
+recursively aggregates them. This is a presentation transform over the original
+component tree. It preserves titles, own settings, actual readouts and every
+scoped connection. Labels/titles are bold; values/units are regular.
+`text_flow.py` owns typed FlowToken/FlowWord/TextFlowBlock records and pure
+space-only wrapping. Whitespace is normalized; long words fail instead of
+being split. Separators come from structural levels, independent of soft wraps:
+leaf siblings use ` | `, parents of inline groups use a newline, and parents
+of line groups use double newlines. Mixed levels use the highest child level.
+
+The guitar's string bank explicitly declares compact children. Together with
+the existing declarations, this lets its six string trees become one text
+section while the four guitar knobs remain standard. `Flow:` entries preserve
+internal port-to-port connections (`->` audio, `~>` notes); graphical cables
+still connect the text section's boundary to pickups and the containing rig.
+Pipes organize siblings and do not imply wiring.
+
+Text fields/groups retain their original semantic IDs. Wrapped fragments are
+validated instead of treating overlapping bounding rectangles as collisions.
+The union of textual links and routed cables must exactly equal the original
+connection set, without duplicates. The selected skin supplies TextMetrics and
+paints each flow block. Video export requests exact Pillow font measurement
+before DSP and reserves dynamic reading widths once. The audio-only planner
+uses conservative metrics without loading Pillow; direct boards verify that
+their actual fonts fit those reserved slots. macOS uses Menlo when available,
+Linux uses installed DejaVu Sans Mono, and a measured Pillow fallback remains
+available. Fallback bold is painted with a reserved one-pixel stroke.
+
+## Parent-owned visibility of tiny descendants
+
+`ComponentDefinition.descendant_visibility` owns an immutable
+`DescendantVisibility(mute_tiny_from_depth=2)` policy. None is full detail;
+depth two starts at grandchildren, and larger depths defer hiding. Eligibility
+uses original effective TINY modes. `panel_visibility.py` derives disjoint
+HiddenSubtree/HiddenConnection records from the full tree, with the first
+applicable ancestor recorded as controller. It never edits the DSP graph.
+
+The examples opt in on the guitar string bank with:
+
+```json
+"stringDetail": {"muteTinyFromDepth": 2}
+```
+
+Remove `stringDetail`, use `{}`, or set `muteTinyFromDepth` to null to restore
+full detail. Any other composed parent can own the same typed policy through
+its definition. All six strings retain their names, tuning and output; their
+three inner components/17 fields become one explicit hidden-detail summary.
+Bank-to-string and string-to-sum connections remain visible. Wiring wholly
+behind the existing string interface is recorded as hidden-internal. Partial
+hidden/visible sibling dependencies require a valid boundary projection and
+are rejected if unsupported; hiding never creates independent sockets.
+
+The compiler validates disjoint visible/hidden sets against every original
+component, display and route, and independently derives the policy projection
+rather than trusting the layout. Summaries retain component/field counts;
+verification reports retain original hidden paths and controllers. Signal
+capture and audio execution still include every hidden component. Tests compare
+all captured arrays as well as WAV bytes. The visible text hierarchy supplies
+its separators after hiding; presentation counts still come from the original
+full hierarchy. Full-detail fixture tests keep the default policy off.
+
+## Panels, signals, and identity
+
+Every declared display gets a stable path such as
+`guitar/strings/string-4/slide/squeak`.
+Recursive composition prefixes child signal paths, preserving repeated names
+in different component instances. Each device gets one compound panel. Every
+composite puts its children in a shared rounded enclosure with white sibling
+dividers. Its own controls remain outside that enclosure. Every child retains
+its title, values and displays; nested composites repeat the same grouping.
+Real routes crossing a divider have a directional triangle. Unconnected
+neighbors have only their divider; crossing wires do not imply junctions.
+Actual internal audio/musical links have directional arrows; independent
+neighbors do not. Dashed blue links show musical bindings/events, solid links
+show waveform flow. A routing legend identifies every exposed source/target
+and gain without overlapping fan-out labels. Internal links remain inside their
+parent device boundary and add no external patch sockets.
+
+Layout validates group titles/ports, display coverage and source references,
+space, containment and exact scoped connection coverage. It packs children using typed flow/column/grid policies and stacks devices
+vertically, rejecting more than 256
+displays or any canvas dimension over 3840. The cover has a reserved column.
+A different injected layout must preserve the same declarations and flow.
+
+Waveforms, fixed-scale RMS bars/history (-60..0 dBFS) and numerical peak/RMS
+readouts use the actual recorded signals. Fades are never auto-normalized. A skin changes
+appearance without changing references or omitting internals. Observations are
+bytes-backed read-only arrays, separate from mutable DSP buffers. The one
+performance result supplies both WAV and video. The movie uses lossless ALAC;
+verification compares its whole decoded mono 24 kHz s16le stream to the WAV
+without trimming or padding removal. Output length includes the
+explicit authored duration plus conservative finite release/response tails
+propagated along the longest master path. Serial tails add and parallel paths
+take their maximum. More than 96,000 tail frames beyond the authored duration
+fails preflight; no tail is silently truncated. Version 1 has no extra scheduling
+latency; filter phase is part of its response. There is no general latency
+compensation or external feedback engine.
+
+`render_id` includes score, studio settings and skin, binding, model versions,
+effective factory and routing-renderer implementation IDs, NumPy version and
+output format. Source file locations are excluded. `wav_sha256` records the
+actual output. Routed and recorded signals must remain finite. A master
+exceeding magnitude 1 fails, rather than clipping; PCM conversion rounds
+`master * 32767` to nearest with ties to even. `session.render(expected=(render_id, wav_sha256))` checks a pin
+for that complete configuration. Different studios normally produce different
+PCM. This profile does not claim bit parity across arbitrary numerical runtimes.
+
+## Verification and migration
+
+```sh
+python -m unittest discover -s tests -v
+python scripts/check_equipment_performance.py
+```
+
+The slow check renders both complete studios and writes PCM, frame-count,
+proof-time, panel-coverage and render-identity evidence under
+`build/equipment-verification/`. Use `--output-dir build/compound-rig-verification`
+to keep a separate revision of the rendered evidence. Tests exercise nested composites, missing
+panels, spectral layers/bends, same-string technique behavior, dry/wet alignment,
+finite tails, actual factory overrides, read-only buffers, pinned render
+identity, file aliases, encoder failure and an audio-only subprocess without
+Pillow/FFmpeg.
+
+The legacy `Studio` still performs verified Wiggle `SongData` and albums. Its
+baked graph pitches are not transcribed into this new format. Existing excerpt
+commands remain in that profile. Equipment-format albums, arbitrary musical
+output ports, background ambience, spatial propagation, measured commercial
+models and real named-studio presets are future work.
+
+Requirements: [EQP-01 through EQP-13](../requirements/equipment-performance.md).
+
+## One-minute demonstration
+
+The stable `examples/performance/slide-study.song.json` path now contains
+**Porchlight**, an authored 170-note, 80 BPM guitar piece: four C–G–Am–F
+arpeggio cycles (48 seconds), followed by a four-bar C-blues coda with a final
+Bb-to-C bend. See the example README for the form. The authored duration is
+60 seconds; Cedar exports 61.117125 seconds including the natural tail.
+Routine regression tests use the separate 15-second
+`tests/fixtures/guitar-techniques.song.json` fixture.
+
+Normal exports spool full-rate float64 observations to temporary disk storage.
+See the storage contract below. `session.render()` remains the batch comparison
+API, with its 90-million-observation-sample guard. Routine exports need no budget
+flag. `check_equipment_performance.py --reuse` verifies existing masters without
+encoding them again.
+
+## Tabletop modules and string pressure
+
+The two demo studios now select `layoutStyle: "tabletop"`. Widgets are packed
+at selected-skin minima, modules use individual dimensions and deterministic
+small tilts, and CaseLayers composites each whole module with the same pose
+used by its cable sockets. The existing physical cable/plug painters are reused;
+flattened cable curves are validated against rotated cases, socket corridors,
+input cards and the reserved cover area. `compound` remains available for
+full-detail inspection. New tabletop board factories use Config injection.
+
+The guitar opts into `showComponents: false` and `stringLeds: true`: four knobs,
+a small scope and six output strips remain. The compact/tiny implementation
+interior is explicitly accounted for behind that surface. No hidden-count
+paragraphs are painted. This is a view selection, not the future parameter
+ownership/bubbling model. Each strip measures its own real string output with
+fixed -60..0 dBFS RMS scaling. It includes audible squeaks and residual vibration.
+
+Pitch bends are still musical JSON `bends` arrays containing `offsetFrames` and
+`semitones`; no phrase/bend shape is selected by song name. The optional
+instrument pressure articulation adds a separate cent offset to those pitches.
+The demo settings are `pressureCents: 6`, `pressureSettleMs: 35`, and
+`pressureLiftMs: 25`. A half-cosine settles from flat to tune, with a matching
+dip before finger lift. Their bounded union handles short notes. Open strings
+skip pressure, and legato slide handoffs skip contact reattack/release dips.
+Set pressure depth to zero to disable it. The current shared instrument/string implementations are v5; the pressure curve remains unchanged.
+
+## Disk-backed captures
+
+Normal `session.export(...)` and equipment CLI exports use `SpoolingExecutor`.
+It executes composite routing in the declared child order and runs the existing
+leaf DSP implementations once each. Completed arrays go into `SignalStore`,
+which shares one 30-million-sample float64 cache (240 MB) across every signal.
+Old chunks spill to private temporary files, at most one million samples per
+extent. Internal/external sums preserve the batch connection order; leaf inputs
+are explicitly materialized with the existing duration bound. Custom composites
+must supply `spool_plan` if they override `process`.
+
+This bounds retained observations, not total process memory. Each leaf still
+uses whole-duration input/output and FFT workspaces, bounded by the 90-second
+score/four-second tail constraints. A later block-DSP engine can remove that
+duration dependence. `SpoolOptions` belongs to the storage service and is
+provided by `EquipmentStudioConfig.get_spool_options()`; it is not song data and
+does not affect render identity. Tests force tiny caches to prove actual spills.
+
+A successful exported result owns the store. Use a context manager or call
+`close()` after consumers finish:
+
+```python
+with studio.session(song, binding).export("build/song.wav") as result:
+    samples = result.signals[signal_ref].read_slice(0, 2400)
+    print(result.wav_sha256)
+```
+
+Readers return immutable slice copies and reject implicit `np.asarray(reader)`.
+Video and history consume short windows; WAV quantization writes sequentially
+from the master, with the same header and ties-to-even s16 conversion as batch.
+The explicit `.wav` and `.pcm.tobytes()` compatibility accessors load only the
+final encoded audio, never all captures. The CLI closes its result automatically;
+export errors clean the store before propagating. Reads after closure fail.
+Audio-only export still imports neither Pillow nor FFmpeg. Each store is
+single-threaded; concurrent reads or close on one result are unsupported.
+Trusted factory algorithms must preserve the declared ports, observations and
+finite tail contract; their implementation IDs describe algorithm differences.
+
+`tests/test_signal_spool.py` and `tests/test_performance_spool.py` exercise cache
+bounds, disk failure, ownership, exact captures, nondefault filters and injected
+factories. Run `python scripts/check_performance_spool.py` to compare all full-minute
+signals and measure independent-process peaks. On this macOS run, batch peaks
+were 1282/1281 MiB (Cedar/Neon), compared with 496/494 MiB for normal spooled
+exports. Both retained fewer than 30 million cache samples and matched all 53
+signals plus the WAV exactly. Generated evidence belongs under ignored
+`build/spool-verification/`. Run `python scripts/check_equipment_performance.py
+--output-dir build/spool-verification` for both full movies, decoded PCM,
+734-frame timing, cover fallback and ending-bend proof frames.
+
+## String models and instrument families
+
+`StringVoicing` owns validated synthesis parameters, and each immutable
+`GuitarStringDefinition` pairs that voicing with one open pitch. Instruments own
+a tuple of complete strings; tuning derives from them. Optional 4x overtone and
+1/4x subharmonic levels use zero to disable waveform work. All audio is synthesized
+procedurally; there are no recorded guitar samples to provide.
+
+`StringedInstrumentDefinition` is abstract. `ElectricGuitarDefinition` and
+`BassDefinition` remain abstract musical roles. `CedarBassDefinition` and
+`SolidWoodBassDefinition` are abstract bass families. Concrete
+`FourStringCedarBassDefinition` / `FourStringSolidWoodBassDefinition` declare four
+strings, while `SixStringCedarElectricDefinition` /
+`SixStringSimpleElectricDefinition` declare six. A bass family can also underpin
+a concrete five-string definition; open MIDI 23 B is supported. Studio JSON
+kinds are `cedar-bass`, `solid-wood-bass`, `cedar-electric-guitar` and
+`simple-electric-guitar`. A kind selects a supported model, never Python imports.
+
+Cedar defaults enable richer 4x/1/4x layers; simple bass/electric defaults share
+less brightness, stronger harmonic damping, nine-cent pressure response and
+higher lift-resonance level. The simple models also use a darker pickup tone.
+These are authored family choices. They can be overridden in complete string
+records and do not assert that material alone determines a real instrument's
+sound. The two bass models have one actual pickup path, volume/tone controls,
+and reject bridge settings that would otherwise be invisible.
+
+Runtime classes are shallow: abstract `GuitarString`, shared
+`SynthesizedGuitarString`, and one instrument assembler. The Config hook
+`get_guitar_string_factory_class()` selects `GuitarStringFactory`; its identity
+joins the instrument factory identity in the performance pin. Internal components
+still use ordinary constructors. Direct factory clients now pass the explicit
+collaborator: `GuitarFactory(GuitarStringFactory())`.
+
+The public legacy `GuitarDefinition` constructor/flat `kind: guitar` loader is
+an adapter into complete six-string definitions. Compatibility properties read
+that data. `dataclasses.replace(old_guitar, level=...)` rewrites the owned voicing;
+there is no separate flat DSP parameter store. If the reconstruction constructor
+receives existing uniform strings plus flat keyword overrides, the flat keywords
+explicitly rewrite those strings; this is the documented `replace` behavior.
+The adapter preserves constructor/JSON behavior, not the former `asdict()` shape.
+Custom heterogeneous per-string
+settings use the new concrete definitions. Exact full-minute hashes and all 53
+signals remain unchanged for Cedar/Neon; render identities change to reflect
+the representation and effective factory hierarchy.
+
+New string records use `id`, `openPitch`, and optional `voicing` with the domain's
+snake_case parameter names, for example:
+
+```json
+{"id":"string-1","openPitch":28,"voicing":{"fourth_harmonic_level":0.045,"quarter_frequency_level":0.02,"pressure_depth_cents":6}}
+```
+
+Omitted voicing fields inherit the selected model's immutable family template;
+the resulting runtime definition is complete. Unknown/excess fields and precision
+fail validation. MIDI value validity does not bypass the existing fundamental/
+bend Nyquist checks and upper-partial taper. See `tests/test_guitar_families.py` and the distributable
+`examples/performance/string-families/` study for usage and acceptance.
+
+## Parent ownership, hardware families and the rock ensemble
+
+The normal planner injects `ParameterResolver`, resolves direct-child published
+slots, rebuilds immutable effective definitions and stores `effective_studio` in
+the plan. Existing factories receive those effective definitions; the render identity
+also includes the effective execution plan, not just authored configuration. Panel controls
+come from the same ranged values. Bindings retain origins, owner, alias and
+provenance; hidden bindings remove the child's control and publish no alias.
+Unbound parameters stay visible. Higher parents can override exposed aliases;
+fan-out requires identical specifications and defaults. The explicit no-binding
+flat-guitar visual adapter remains for compatibility.
+
+Studio device JSON can declare `parameterBindings`, for example:
+
+```json
+{"child":"strings","parameter":"s1-pressure","value":9,"exposeAs":{"id":"pressure","label":"Finger pressure"}}
+```
+
+Omitting `exposeAs` hides the bound parameter. Modern guitar constructors explicitly
+bind their internal settings when their parent selects `showComponents: false`.
+`powerDisplays` independently selects actual signals:
+
+```json
+{"id":"first-string","label":"String 1","path":["guitar","strings","string-1"],"port":"out","kind":"led-strip"}
+```
+
+An empty power list hides all signal displays. Controls and signal projections
+change appearance, not audio; collapsed children must be genuinely empty after
+ownership resolution. Complete metadata and visible widgets have separate limits.
+
+Device/family/render/studio skin precedence is shared by preflight and painting.
+`amp` paints matte black, knurled knobs, seven-segment values, scope and real VU;
+`mixer` shares black hardware with vertical channel faders/meters and white
+separators. `drum-machine` has activity pads, and `bass` is the shared glossy white
+resin finish. Cedar families use glossy wood. Numeric values still use the ranged
+parameter specifications, not strings parsed by a painter. The drum and mixer
+surfaces are authored hardware styles, not replicas of a measured commercial unit.
+
+`guitar-amp` and `bass-amp` inherit one amp skin/processor, with fixed cuts of
+70/4800 Hz and 30/3200 Hz. Those cuts are hidden parent bindings, not omitted DSP
+settings. The generic `amp` remains configurable. `channel-mixer` owns independent
+channel dB input gain/calibration/gain/three-band EQ, actual channel outputs and master. All-zero EQ
+is bypass; active finite EQ contributes 127 tail frames. The ensemble parent
+binds its flat EQs to zero and hides those controls, retaining trim/faders/meters.
+Tabletop `layoutWidth` is optional validated studio geometry. Tall-module escape
+rays clear the rotated padded bounds; multiple musical cards have real plug/cable
+gutters and wrap into extra header rows when needed.
+
+### Percussion events and pieces
+
+`RockDrumKitDefinition` owns a tuple of typed pieces. Abstract `DrumDefinition`
+and `SnareDefinition` use immutable membrane/wire data; kick/high/low/floor toms
+share the membrane algorithm with different parameters. The snare graph routes
+the real head through shaped wire noise. Abstract `CymbalDefinition` supplies
+bell/bow/edge excitation data; crash/ride differ by tuning/decay. A hi-hat creates
+two contributing cymbal elements and persistent position/contact behavior.
+The current authored tunings are kick 55 Hz, snare 196 Hz, high tom 147 Hz,
+low tom 110 Hz and floor tom 73 Hz; cymbal spectral references are 900/340/450 Hz
+(hi-hat/crash/ride), not claims of a single perceived cymbal note.
+
+These choices follow conventional relative tuning guidance, while remaining an
+authored preset: [tune-bot tuning guide](https://tune-bot.com/tuning-guide/),
+[Remo tuning basics](https://remo.com/support/faq/drum-set-tuning-basics), and
+[Zildjian's open/closed hi-hat examples](https://zildjian.com/products/a-zildjian-new-beat-hihats).
+There is no universal professional tuning and no recorded kit samples are used.
+
+Percussion parts use `events` instead of gated notes:
+
+```json
+{"type":"hat","id":"open","frame":0,"piece":"hi-hat","state":"open"}
+{"type":"cymbal","id":"hit","frame":0,"piece":"hi-hat","velocity":0.6,"zone":"bow"}
+{"type":"hat","id":"close","frame":6000,"piece":"hi-hat","state":"closed"}
+```
+
+Drum strikes use `type: drum`; cymbal `zone` is bell/bow/edge. Chokes use
+`type: choke`, ID/frame/piece. Controls precede same-frame strikes; remaining
+ordering is authored and stable. Rings overlap naturally. Hat closure/chokes
+use a 120-frame (5 ms) default release, affect existing rings only, and never
+change earlier samples. Preflight polyphony uses the same duration policy as
+DSP. The kit exports each named piece after kit level. A private output-bank
+fan-out binding keeps all piece branches and the summed branch tied to the same
+kit-level parameter. `out` preserves raw-piece summation followed by kit gain;
+summing the individual float outputs may differ only at rounding precision.
+The ensemble routes only individual dry outputs, with one console strip per
+piece. Lead fader gain is .52; kick/toms/snare are 1.25–1.3, hi-hat 1.9, crash 1.65,
+and ride 1.8. Console input gain adds 6 dB for bodies, 24 dB for the quiet hi-hat
+and 12 dB for crash/ride. The input stage is a validated ±24 dB control before
+EQ and fader, not a change to drum synthesis. Relative to the initial mix, lead
+is about 4 dB lower; individual percussion now has meaningful console gain. Channel meters are explicitly post-fader. `pocket-drum-kit` remains a versioned original-kernel adapter: original
+60/180/6000 Hz tuning, durations/noise/RNG and WAV are unchanged; historical hat
+strikes are bow. It intentionally retains the old sound, rather than retrofitting
+the clean algorithm into old performances.
+
+### After the Count-in
+
+The checked-in `examples/performance/session-ensemble.song.json` is 32 bars at
+96 BPM: one-bar drum-fill intro, 22 bars of guitar/bass harmony and rock time,
+an eight-bar bass feature from 32.5–52.5 seconds with the lead resting and
+restrained one-chord-per-bar accompaniment,
+and a closing fill. C–G–Am–F supplies the main form, with G–C cadence, lead
+ornaments/bends and a blues ending. Bass uses chord anchors and chromatic approach
+notes. The rhythm part's `strums` explicitly author up/down direction, string
+pitches, velocity and spread; the boundary expands those into validated note
+onsets. There is no random/song-name behavior in DSP.
+
+```sh
+python -m submediant audio examples/performance/session-ensemble.song.json build/session-ensemble/session.wav --studio studios/session-ensemble.equipment.json --binding examples/performance/session-ensemble.binding.json --video build/session-ensemble/session.mp4 --fps 12
+python scripts/check_session_ensemble.py --reuse
+```
+
+The authored music is 80 seconds; declared finite tails produce 1,980,500 mono
+24 kHz samples (82.520833 seconds) and 991 frames at 12 fps. Verification records
+178 actual signal digests, sample-exact decoded ALAC, intro/stem checks, selected
+proof timestamps and a playable AAC-LC derivative. The WAV is spooled from the
+same execution used by video. `--reuse` validates existing masters while exporting
+one independent normal audio reference. Run the full unittest suite with FFmpeg
+on PATH. macOS/Linux installation is documented in
+[the production setup](../production/full-song-video.md). Media and verification
+reports stay under ignored build paths.

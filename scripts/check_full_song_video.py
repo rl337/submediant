@@ -57,14 +57,18 @@ def check_movie(movie, audio, frames, directory, prefix):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--reuse',action='store_true',help='Reuse existing new exports; still render both references')
+    parser.add_argument('--studio',type=Path,help='Shared studio descriptor for both singles')
+    parser.add_argument('--output-dir',type=Path,default=ROOT/'build/full-song-verification')
     args=parser.parse_args()
-    out=ROOT/'build/full-song-verification';out.mkdir(parents=True,exist_ok=True)
+    out=args.output_dir.resolve();out.mkdir(parents=True,exist_ok=True)
     report={}
     for name, relative in SINGLES.items():
         source=ROOT/relative;seq=json.loads((source/'sequence.json').read_text())
         audio=out/f'{name}.wav';movie=out/f'{name}.mp4'
         if not args.reuse:
-            run([sys.executable,'-m','submediant','audio',str(source/'sequence.json'),str(audio),'--video',str(movie)])
+            command=[sys.executable,'-m','submediant','audio',str(source/'sequence.json'),str(audio),'--video',str(movie)]
+            if args.studio: command+=['--studio',str(args.studio.resolve())]
+            run(command)
         actual=check_movie(movie,audio,seq['outputFrames'],out,name)
         assert actual['wavSha256']==seq['expectedWavSha256']
         # Copy the unmodified reference script so its HERE-relative caches stay

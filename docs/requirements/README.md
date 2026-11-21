@@ -6,6 +6,8 @@ Durable product and technical constraints for agents and humans.
 
 | File | Topic |
 |------|-------|
+| [`equipment-performance.md`](./equipment-performance.md) | Note-driven instruments, equipment routing, acoustic spaces and complete panels |
+| [`studio-execution.md`](./studio-execution.md) | Typed data, reusable studios, capability checks and pyiv session lifetimes |
 | [`wiggle-interop.md`](./wiggle-interop.md) | Initial Python audio and video interoperability scope |
 | [`requirements-style.md`](./requirements-style.md) | How to write normative requirements |
 | [`validation-and-ci.md`](./validation-and-ci.md) | `run_checks`, PR CI, `build/` |
