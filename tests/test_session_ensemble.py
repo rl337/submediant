@@ -65,7 +65,7 @@ class SessionEnsembleTests(unittest.TestCase):
         for c in layout.connections:
             if not c.scope: validate_cable(layout,c)
         self.assertGreater(len(session.plan.signals),90)
-        self.assertEqual(session.plan.output_frames,1980500)
+        self.assertEqual(session.plan.output_frames,2014100)
         mixer=next(d for d in definition.devices if d.id=='mix')
         self.assertEqual(len(mixer.channels),11)
         routes=[c for c in definition.connections if c.source.device=='drums' and c.target.device=='mix']

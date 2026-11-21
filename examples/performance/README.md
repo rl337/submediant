@@ -73,3 +73,9 @@ The revised ensemble routes eight post-kit-level drum/cymbal outputs separately.
 Lead is lower and the drums are higher, especially hi-hat/crash/ride. Each has
 an actual post-fader console meter; the summed kit output remains available
 for compatibility or sends.
+
+`chicago-jazz.song.json` is a 16-second authored swung hi-hat/snare study with
+explicit ghost/accent comping. Its reusable `studios/chicago-jazz.equipment.json`
+contains the bounded attack-fit controls; musical timing remains in song data.
+Run it with `chicago-jazz.binding.json`. See
+[the provenance, fitting procedure and held-out results](../../docs/architecture/jazz-percussion-fitting.md).

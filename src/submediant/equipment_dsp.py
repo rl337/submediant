@@ -518,5 +518,6 @@ class EquipmentFactories:
                 child=self.guitar.strings.implementation_id
                 require(isinstance(child,str) and child.strip(),'String factory needs a stable implementation identity')
                 values.append((d.id,name,child))
+            elif isinstance(d,PercussionKitDefinition): values.append((d.id,*self.percussion.implementation_identity()))
             else: values.append((d.id,name))
         return tuple(values)

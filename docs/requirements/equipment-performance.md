@@ -544,23 +544,39 @@ Polyphony MUST be bounded using the same voice-lifetime policy as DSP, including
 closed-hat decay and choke release. No voice stealing or convenient truncation
 may hide an excess or shorten a declared tail.
 
-The model MUST include abstract tuned drums, abstract snares with a membrane and
-wire-noise component, abstract cymbals with parameterized excitations, and a dual
-hi-hat with separately observed contributing top/bottom signals. Concrete rock
-pieces MUST include kick, high/low/floor tom, snare, hi-hat, crash and ride. Kick
-MAY use the same deep-membrane algorithm as a tom. Snare noise MUST be shaped and
-coupled to the actual head signal. Piece tuning and decay MUST be validated data,
-not conditionals on song names. Synthesis MUST be deterministic and procedural.
+The model MUST include abstract tuned drums, abstract snares with resonant-head
+and wire/contact contributions, abstract cymbals with parameterized excitations,
+and a coupled two-plate hi-hat. Observations MUST represent actual computed
+contributions; a joint fitted hat response MUST NOT be presented as independently
+measured top/bottom plate signals. Concrete rock pieces MUST include kick,
+high/low/floor tom, snare, hi-hat, crash and ride. Snare ghost/accent articulation
+MUST be independent of strike strength. Piece tuning, coefficients and finite
+lifetimes MUST be validated immutable data, not song-name DSP branches.
+Synthesis MUST be deterministic and procedural, without recorded-hit playback.
 
-A versioned Pocket adapter MUST preserve existing note duration, tuning, RNG,
-output length and exact WAV. Historical Pocket cymbal strikes MUST map to bow;
-unsupported new articulation MUST fail rather than reinterpret old playback.
-New rock tuning is an authored session-style preset, not measured hardware or a
-universal professional tuning. The kit MUST expose each named piece after the shared kit-level setting.
+The default Rock model MUST use version-two coherent acoustic algorithm/profile
+pairs adapted from the checked-in Dot study. Full-precision fitted coefficients
+MUST remain separate from ranged user controls and carry source/provenance pins.
+Unmeasured floor-tom transpositions and alternate strike-zone voicings MUST be
+identified as authored adaptations. Explicit serialized modelVersion 1 MUST
+retain its previous algorithm. A versioned Pocket adapter MUST preserve existing
+note duration, tuning, RNG, output length and exact WAV. Historical Pocket
+cymbal strikes map to bow; unsupported new articulation MUST fail.
+
+The kit MUST expose each named piece after the shared kit-level setting.
 An aggregate output MAY remain for compatibility and sends; its original
 summation arithmetic MUST remain unchanged. Per-piece gains MUST share one
-resolved parameter source, not independent hidden settings. Per-piece signals, wire noise, hi-hat elements,
-amp returns and master MUST be observed from the WAV-producing execution.
+resolved parameter source. Actual piece, wire/contact, hat ring/wash, amp-return
+and master signals MUST come from the WAV-producing execution.
+
+A fixed natural-hit preparation stage MAY retain bounded algorithm scratch for
+whole-hit calibration/FFT excitation. Its injectable options MUST preflight a
+conservative per-algorithm bound independent of song duration and polyphony;
+the default allowance is 32 MiB. It MUST prepare sequentially and spool generated
+contributions with batched checked writes, retaining only bounded playback
+windows in RAM. Future chokes MUST NOT alter calibration or earlier samples.
+Cancellation and errors MUST remove private preparations. This exception does
+not permit whole-song/whole-note arrays in normal streaming execution.
 
 ### EQP-19: Authored rock ensemble acceptance
 
@@ -588,7 +604,9 @@ Every built-in waveform component MUST inherit the common AudioComponent block
 contract. Per-input lookback defaults to zero. Runtime instances MUST persist
 across blocks; algorithm state (phase, RNG, envelopes, convolution kernels) MUST
 be separate from retained audio history. Generators MUST produce current spans,
-including long notes, without allocating a whole-note waveform.
+including long notes, without allocating a whole-note waveform. The bounded
+natural-hit calibration exception in EQP-18 is permitted; its playback MUST still
+produce current blocks.
 
 Normal export MUST execute bounded blocks in the existing dependency order.
 Offline node-major execution MAY retain upstream recordings on disk. History

@@ -45,8 +45,9 @@ python -m pip install -e '.[video]'
 ffmpeg -hide_banner -encoders
 ```
 
-FFmpeg must include `libx264` and `alac`. NumPy is required for audio; Pillow is
-installed by the video extra. DejaVu Sans and DejaVu Sans Mono make typography
+FFmpeg must include `libx264` and `alac`. NumPy and SciPy are installed for audio;
+SciPy supplies the calibrated percussion filters. Pillow is installed by the
+video extra. DejaVu Sans and DejaVu Sans Mono make typography
 more consistent; install the same fonts on macOS if matching Linux reference
 frames matters. Pillow otherwise uses its fallback font. Audio parity is
 checked against the sequence's pinned hash. MP4 byte parity across systems is

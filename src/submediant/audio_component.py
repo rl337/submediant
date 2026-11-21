@@ -95,6 +95,7 @@ class AudioComponent:
     def process(self,notes,inputs,frames): raise NotImplementedError
     def input_history(self): return ()
     def block_state(self,notes,frames): return {}
+    def release_block_state(self,state): state.clear()
     def process_block(self,notes,inputs,block,state):
         raise ValueError('Component needs an explicit block implementation')
     def validate_blocks(self):
@@ -105,10 +106,12 @@ class AudioComponent:
                 and len({d.port for d in declarations})==len(declarations),'Invalid input history declarations')
     def audio_blocks(self,notes,inputs,frames,options):
         self.validate_blocks();state=self.block_state(notes,frames)
-        declarations={d.port:d.frames for d in self.input_history()}
-        require(set(declarations)<=set(inputs),'History declared for missing input')
-        leases={p:SampleHistory(source,declarations.get(p,0),options.frames*2) for p,source in inputs.items()}
+        leases={}
         try:
+            declarations={d.port:d.frames for d in self.input_history()}
+            require(set(declarations)<=set(inputs),'History declared for missing input')
+            for p,source in inputs.items():
+                leases[p]=SampleHistory(source,declarations.get(p,0),options.frames*2)
             for start in range(0,frames,options.frames):
                 block=AudioBlock(start,min(options.frames,frames-start),frames)
                 windows=MappingProxyType({p:l.open_block(block) for p,l in leases.items()})
@@ -117,4 +120,4 @@ class AudioComponent:
                 yield result
         finally:
             for lease in leases.values(): lease.close()
-            state.clear()
+            self.release_block_state(state)

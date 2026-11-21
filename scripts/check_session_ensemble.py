@@ -46,7 +46,7 @@ def main():
         bass_channel=result.signals[SignalRef(('mix','bass'),'out')]
         assert all(np.any(bass_channel[start:start+60000]) for start in range(feature_start,feature_end,60000))
         assert np.any(result.signals[SignalRef(('drums','snare','wires'),'noise')][:])
-        assert hashes['drums/hi-hat/top/out']!=hashes['drums/hi-hat/bottom/out']
+        assert hashes['drums/hi-hat/resonance/out']!=hashes['drums/hi-hat/wash/out']
         assert len(result.signals)>150 and result.signals.resident_samples<=30_000_000
         mixer=next(d for d in result.plan.effective_studio.devices if d.id=='mix')
         for channel in mixer.channels:

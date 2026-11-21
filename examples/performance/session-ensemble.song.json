@@ -5048,7 +5048,8 @@
           "id": "e0024",
           "frame": 101250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -5281,7 +5282,8 @@
           "id": "e0056",
           "frame": 221250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -5529,7 +5531,8 @@
           "id": "e0088",
           "frame": 341250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -5762,7 +5765,8 @@
           "id": "e0120",
           "frame": 461250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -6003,7 +6007,8 @@
           "id": "e0151",
           "frame": 581250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -6222,7 +6227,8 @@
           "id": "e0181",
           "frame": 701250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -7006,7 +7012,8 @@
           "id": "e0210",
           "frame": 1301250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -7225,7 +7232,8 @@
           "id": "e0240",
           "frame": 1421250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -7459,7 +7467,8 @@
           "id": "e0270",
           "frame": 1541250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -7692,7 +7701,8 @@
           "id": "e0302",
           "frame": 1661250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",
@@ -7940,7 +7950,8 @@
           "id": "e0334",
           "frame": 1781250,
           "piece": "snare",
-          "velocity": 0.2
+          "velocity": 0.2,
+          "articulation": "ghost"
         },
         {
           "type": "cymbal",

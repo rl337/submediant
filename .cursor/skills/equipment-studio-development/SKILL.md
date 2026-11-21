@@ -164,9 +164,17 @@ validate complete flattened cables. Use studio layoutWidth, not song-name cases.
 For percussion (EQP-18), use typed strikes/position/choke events, persistent hat
 state, controls-before-strikes ordering and natural overlapping rings. Share
 preflight/DSP voice lifetimes; test same-frame closure/new strike, causal prefixes,
-piece-local chokes, head/wire and top/bottom observations. Preserve Pocket through
-the duration-preserving legacy path; historical cymbals are bow. New tuning is an
-authored session preset. Validate all source identities and tails before DSP.
+piece-local chokes and actual head/wire/contact/ring/wash observations. Preserve
+Pocket through the duration-preserving legacy path; historical cymbals are bow.
+Default Rock v2 uses coherent Dot algorithm/profile pairs; explicit serialized v1
+retains the former sound. Keep full-precision pinned profiles separate from ranged
+controls, distinguish ghost/accent from strength, and label unmeasured adaptations.
+A joint hat fit does not identify separate measured plate signals. Use injected
+PreparationOptions/AcousticPreparation for sequential natural-hit calibration,
+preflight conservative per-algorithm scratch (default 32 MiB), spool contributions
+with checked batched writes, and play bounded blocks. Test workspace rejection,
+causal choke prefixes, block invariance and cancellation cleanup. Validate all
+source identities and tails before DSP.
 
 For the ensemble (EQP-19), run `python scripts/check_session_ensemble.py` with
 FFmpeg on PATH. Verify the authored 80 seconds, the eight-bar bass feature, lead-channel silence
@@ -184,3 +192,10 @@ For quiet percussion sources, use the console's explicit inputDb preamp stage
 (±24 dB at 0.1 dB precision), then calibration trim/EQ/fader. Keep it represented
 in the same parameter plan and meter the actual post-fader signal. Verify
 preamp gain and source gains without normalizing or altering old Pocket DSP.
+
+For reference fitting, follow [the jazz procedure](../../../docs/architecture/jazz-percussion-fitting.md).
+Separate source/license provenance, attack alignment, band-masked mixed-loop
+features and bounded control optimization from runtime DSP. Freeze and quantize
+controls before scoring a separate held-out arrangement with new seeds. Report
+bleed, codec, boundary-saturated parameters and attack-only limitations; do not
+claim isolated live-kit or long-tail validation from mixed programmed previews.

@@ -212,7 +212,8 @@
       "id": "drums",
       "label": "Rock session kit",
       "kind": "rock-drum-kit",
-      "level": 0.4
+      "level": 0.4,
+      "modelVersion": "2"
     },
     {
       "id": "rhythm-amp",
@@ -289,20 +290,20 @@
         {
           "id": "hi-hat",
           "label": "Hi-hat",
-          "gain": 1.9,
-          "inputDb": 24
+          "gain": 1,
+          "inputDb": 0
         },
         {
           "id": "crash",
           "label": "Crash",
-          "gain": 1.65,
-          "inputDb": 12
+          "gain": 1,
+          "inputDb": 0
         },
         {
           "id": "ride",
           "label": "Ride",
-          "gain": 1.8,
-          "inputDb": 12
+          "gain": 1,
+          "inputDb": 0
         }
       ],
       "parameterBindings": [

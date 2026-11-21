@@ -1,0 +1,129 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "chicago-jazz",
+  "skin": "atomcore",
+  "layoutStyle": "tabletop",
+  "devices": [
+    {
+      "id": "drums",
+      "label": "Chicago / hat and snare",
+      "kind": "rock-drum-kit",
+      "modelVersion": "2",
+      "level": 0.5,
+      "pieces": [
+        {
+          "id": "hi-hat",
+          "label": "Hi-hat",
+          "role": "hi-hat",
+          "controls": {
+            "brightness": 11.8,
+            "damping": 0.1,
+            "noise_gain": 0.84
+          }
+        },
+        {
+          "id": "snare",
+          "label": "Snare",
+          "role": "snare",
+          "controls": {
+            "pitch": -0.1,
+            "damping": 0.0,
+            "noise_gain": 1.98,
+            "wire_gain": 0.14
+          }
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "label": "Jazz console",
+      "kind": "channel-mixer",
+      "gain": 0.8,
+      "channels": [
+        {
+          "id": "hi-hat",
+          "label": "Hi-hat",
+          "inputDb": 18,
+          "gain": 1
+        },
+        {
+          "id": "snare",
+          "label": "Snare",
+          "inputDb": 18,
+          "gain": 1
+        }
+      ],
+      "parameterBindings": [
+        {
+          "child": "hi-hat",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "hi-hat",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "hi-hat",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "hi-hat",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "snare",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "snare",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "snare",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "snare",
+          "parameter": "trim",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "drums",
+        "hi-hat"
+      ],
+      "target": [
+        "mix",
+        "hi-hat"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "snare"
+      ],
+      "target": [
+        "mix",
+        "snare"
+      ],
+      "gain": 1
+    }
+  ],
+  "master": [
+    "mix",
+    "out"
+  ]
+}

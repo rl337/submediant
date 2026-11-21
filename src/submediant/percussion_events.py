@@ -1,7 +1,12 @@
 """Percussion triggers and persistent controls, independent of pitched-note gates."""
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 from enum import Enum
 from .component_model import identifier,integer,number,require,MAX_FRAMES
+
+class DrumArticulation(Enum):
+    NORMAL='normal'
+    ACCENT='accent'
+    GHOST='ghost'
 
 class StrikeZone(Enum):
     BELL='bell'
@@ -18,8 +23,9 @@ class DrumStrike:
     frame: int
     piece: str
     velocity: float
+    articulation: DrumArticulation=field(default=DrumArticulation.NORMAL,kw_only=True)
     def __post_init__(self):
-        identifier(self.id);identifier(self.piece);integer(self.frame,0,MAX_FRAMES-1,'strike frame');number(self.velocity,0,1,'strike velocity')
+        identifier(self.id);identifier(self.piece);integer(self.frame,0,MAX_FRAMES-1,'strike frame');number(self.velocity,0,1,'strike velocity');require(isinstance(self.articulation,DrumArticulation),'Invalid drum articulation')
 
 @dataclass(frozen=True)
 class CymbalStrike(DrumStrike):
@@ -54,9 +60,10 @@ def decode_event(data):
     require(isinstance(data,dict) and isinstance(data.get('type'),str),'Expected percussion event')
     kind=data['type']
     if kind in ('drum','cymbal'):
-        record(data,('type','id','frame','piece','velocity'),('zone',) if kind=='cymbal' else ())
+        record(data,('type','id','frame','piece','velocity'),('zone','articulation') if kind=='cymbal' else ('articulation',))
         args=(data['id'],data['frame'],data['piece'],data['velocity'])
-        return CymbalStrike(*args,StrikeZone(data.get('zone','bow'))) if kind=='cymbal' else DrumStrike(*args)
+        articulation=DrumArticulation(data.get('articulation','normal'))
+        return CymbalStrike(*args,StrikeZone(data.get('zone','bow')),articulation=articulation) if kind=='cymbal' else DrumStrike(*args,articulation=articulation)
     if kind=='hat':
         record(data,('type','id','frame','piece','state'))
         return HatPosition(data['id'],data['frame'],data['piece'],HatState(data['state']))

@@ -22,6 +22,7 @@ from .signal_spool import SpoolOptions
 from .audio_component import BlockOptions
 from .parameter_bindings import ParameterResolver
 from .percussion_factory import PercussionKitFactory
+from .percussion_config import PercussionConfig
 
 
 class EquipmentSession:
@@ -62,7 +63,7 @@ class EquipmentSession:
         return result
 
 
-class EquipmentStudioConfig(EquipmentSkinConfig):
+class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
     def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding):
         self.song,self.studio,self.binding=song,studio,binding
         super().__init__()
@@ -94,7 +95,7 @@ class EquipmentStudioConfig(EquipmentSkinConfig):
         self.register_instance(MusicalSong,self.song)
         self.register_instance(EquipmentStudioDefinition,self.studio)
         self.register_instance(PerformanceBinding,self.binding)
-        for contract,implementation in ((PercussionKitFactory,self.get_percussion_factory_class()),(ParameterResolver,self.get_parameter_resolver_class()),(GuitarStringFactory,self.get_guitar_string_factory_class()),(GuitarFactory,self.get_guitar_factory_class()),(DrumKitFactory,self.get_drum_kit_factory_class()),
+        for contract,implementation in ((ParameterResolver,self.get_parameter_resolver_class()),(GuitarStringFactory,self.get_guitar_string_factory_class()),(GuitarFactory,self.get_guitar_factory_class()),(DrumKitFactory,self.get_drum_kit_factory_class()),
             (AmplifierFactory,self.get_amp_factory_class()),(CabinetFactory,self.get_cabinet_factory_class()),(RoomFactory,self.get_room_factory_class()),
             (MixerFactory,self.get_mixer_factory_class()),(SpoolingExecutor,self.get_spooling_executor_class()),(PerformanceLayout,self.get_layout_class()),(PerformanceRenderer,self.get_renderer_class()),
             (TabletopBoardFactory,self.get_tabletop_board_factory_class()),(PerformancePlanner,PerformancePlanner),(EquipmentFactories,EquipmentFactories),(PerformanceVideo,self.get_video_class()),(PerformanceBoardFactory,self.get_board_factory_class()),

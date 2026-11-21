@@ -33,6 +33,7 @@ def wire(a,ap,b,bp): return InternalConnection(InternalEndpoint(a,ap),InternalEn
 
 @dataclass(frozen=True)
 class EquipmentDefinition:
+    MODEL_VERSIONS: ClassVar[tuple[str,...]]=('1',)
     id: str
     label: str
     model_version: str='1'
@@ -52,7 +53,7 @@ class EquipmentDefinition:
         require(self.parameter_projection is None or isinstance(self.parameter_projection,ParameterProjection),'Invalid parameter projection')
         identifier(self.id);text(self.label)
         require(self.skin is None or isinstance(self.skin,SkinDefinition),'Expected typed device skin')
-        require(self.model_version=='1','Unsupported equipment model version')
+        require(self.model_version in self.MODEL_VERSIONS,'Unsupported equipment model version')
 
     @property
     def parameter_node(self): return None
@@ -542,7 +543,7 @@ def decode_device(data):
 
 def _decode_device(data):
     record(data,('id','label','kind'),('skin','modelVersion','pressureCents','pressureSettleMs','pressureLiftMs','showComponents','stringLeds','stringDetail','neckVolume','neckTone','bridgeVolume','bridgeTone','level','pluckStrength','pluckDecaySeconds','harmonicDecaySeconds','decaySeconds','brightness','releaseFrames','slideLevel','liftLevel','liftFrames',
-        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices'))
+        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces'))
     skin=resolve_skin(data['skin']) if 'skin' in data else None
     kind=data['kind'];base=(data['id'],data['label'],data.get('modelVersion','1'))
     common={'id','label','kind','modelVersion','skin'}
@@ -578,8 +579,17 @@ def _decode_device(data):
         return ChannelMixerDefinition(*base,skin=skin,channels=tuple(channels),gain=data.get('gain',.8))
     if kind=='rock-drum-kit':
         from .percussion_models import RockDrumKitDefinition
-        require(set(data)<=common|{'level','seed','showComponents'},'Unknown rock kit setting')
-        return RockDrumKitDefinition(*base,skin=skin,level=data.get('level',.4),seed=data.get('seed',338),show_components=data.get('showComponents',False))
+        require(set(data)<=common|{'level','seed','showComponents','pieces'},'Unknown rock kit setting')
+        if 'modelVersion' not in data: base=(*base[:2],'2')
+        settings={}
+        if base[2]=='1':
+            require('pieces' not in data,'Version one kit has a fixed inventory')
+            from .percussion_legacy import RockDrumKitDefinition
+        elif 'pieces' in data:
+            from .percussion_models import decode_piece
+            require(isinstance(data['pieces'],list) and 1<=len(data['pieces'])<=16,'Invalid acoustic piece inventory')
+            settings['piece_definitions']=tuple(decode_piece(p) for p in data['pieces'])
+        return RockDrumKitDefinition(*base,skin=skin,level=data.get('level',.4),seed=data.get('seed',338),show_components=data.get('showComponents',False),**settings)
     if kind=='pocket-drum-kit':
         from .percussion_models import PocketDrumKitDefinition
         legacy=decode_device(dict(data,kind='drum-kit'))

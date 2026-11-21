@@ -1,3 +1,4 @@
+from percussion_render_support import kit_factory
 """Waveform contracts characterized before introducing scoped history buffers."""
 from dataclasses import replace
 import unittest
@@ -95,7 +96,7 @@ class AudioHistoryEdgeTests(unittest.TestCase):
 
 
 def percussion_boundary_audio():
-    from submediant.percussion_models import RockDrumKitDefinition
+    from submediant.percussion_legacy import RockDrumKitDefinition
     from submediant.percussion_events import DrumStrike,CymbalStrike,HatPosition,HatState,Choke
     from submediant.percussion_factory import PercussionKitFactory
     from submediant.equipment_binding_resolution import resolve_equipment
@@ -107,7 +108,7 @@ def percussion_boundary_audio():
         HatPosition('reopen',256,'hi-hat',HatState.OPEN),CymbalStrike('hat-c',257,'hi-hat',.6),
         CymbalStrike('crash',511,'crash',.5),Choke('stop',513,'hi-hat'))
     from audio_block_support import render_blocks
-    component=PercussionKitFactory().create(definition)
+    component=kit_factory().create(definition)
     result=component.process(events,{},1025)
     for size in (1,7,127,128,257):
         actual,signals=render_blocks(component,definition.component,events,{},1025,size)

@@ -1,0 +1,195 @@
+{
+  "rate": 24000,
+  "attack_frames": 2880,
+  "objective": "Dot .42 spectrum + .38 envelope + .20 evolving spectrum, masked dB MAE",
+  "limitation": "Mixed MP3 previews, heuristic candidates, possible ride/kick bleed; attack-only fitting does not validate long tails or live hardware.",
+  "sources": [
+    {
+      "url": "https://freesound.org/people/bassimat/sounds/853459/",
+      "sha256": "bd0e91b6c3adf8590fd4d076b13d43b77578779914a3f7b3194996dc09ea77f1"
+    },
+    {
+      "url": "https://freesound.org/people/bassimat/sounds/853456/",
+      "sha256": "a6f64dd879af7061a708ef062cded1a23d20890617eace970edda24a11b39e89"
+    }
+  ],
+  "voices": {
+    "hat": {
+      "parameters": [
+        "brightness",
+        "damping",
+        "noise_gain"
+      ],
+      "fitted": [
+        11.8,
+        0.1,
+        0.84
+      ],
+      "baseline": [
+        0,
+        0,
+        1
+      ],
+      "training_onsets": [
+        11640,
+        155640,
+        299640,
+        395640,
+        587640,
+        803640,
+        899640,
+        1019640,
+        1139640,
+        1235640,
+        1355640,
+        1475640
+      ],
+      "holdout_onsets": [
+        11640,
+        35640,
+        59640,
+        83880,
+        107640,
+        131640,
+        155640,
+        179640,
+        203880,
+        227760,
+        251640,
+        275880,
+        299760,
+        371640,
+        395664,
+        419880,
+        443640,
+        468000,
+        491640,
+        515640,
+        539640,
+        587880,
+        611640,
+        635880,
+        684000,
+        707640,
+        779640,
+        803640,
+        827640,
+        851640,
+        875640,
+        899640,
+        923760,
+        947640,
+        971880,
+        1019640,
+        1043760,
+        1067640,
+        1091640,
+        1115640,
+        1139640,
+        1163760,
+        1187880,
+        1211640,
+        1235640,
+        1259640,
+        1283880,
+        1307640,
+        1379760,
+        1403640,
+        1427640,
+        1451640,
+        1475640
+      ],
+      "optimizer_seed": 337,
+      "training_seed": 338,
+      "validation_seeds": [
+        991,
+        992,
+        993
+      ],
+      "evaluations": 315,
+      "training_before": 4.825779468760309,
+      "training_after": 3.2965538793702662,
+      "holdout_before": 4.187669513149431,
+      "holdout_after": 3.1821398242957555
+    },
+    "snare": {
+      "parameters": [
+        "pitch",
+        "damping",
+        "noise_gain",
+        "wire_gain"
+      ],
+      "fitted": [
+        -0.1,
+        0.0,
+        1.98,
+        0.14
+      ],
+      "baseline": [
+        0,
+        0,
+        1,
+        1
+      ],
+      "training_onsets": [
+        139680,
+        223776,
+        331800,
+        419784,
+        723720,
+        727680,
+        1099800,
+        1315776,
+        1495800,
+        1519920,
+        1531800
+      ],
+      "holdout_onsets": [
+        115824,
+        475824,
+        523824,
+        571824,
+        703824,
+        727824,
+        751920,
+        763800,
+        799800,
+        995640,
+        1327824
+      ],
+      "optimizer_seed": 337,
+      "training_seed": 338,
+      "validation_seeds": [
+        991,
+        992,
+        993
+      ],
+      "evaluations": 420,
+      "training_before": 5.897101012293816,
+      "training_after": 5.299102104661242,
+      "holdout_before": 5.4791516042413235,
+      "holdout_after": 4.752720056954456
+    }
+  },
+  "provenance": {
+    "author": "bassimat",
+    "license": "CC0",
+    "source_type": "Author states loops were generated with iPad Jazz Drummer; HQ MP3 previews decoded to mono24k16bit.",
+    "preview_urls": [
+      "https://cdn.freesound.org/previews/853/853459_15636277-hq.mp3",
+      "https://cdn.freesound.org/previews/853/853456_15636277-hq.mp3"
+    ]
+  },
+  "analysis_limits": [
+    "Candidate classifier frozen before fitting; no source separation. High-band hats can include ride/wire bleed.",
+    "Only120ms attacks; no fitted long-tail claim. Natural full hits remain bounded by existing profiles.",
+    "One fixed training synthesis seed; three new validation seeds. Both arrangements use the same synthetic source family.",
+    "Brightness11.8dB and snare noise_gain1.98 approach allowed bounds; gains are not inferred physical properties.",
+    "Snare noise_gain and wire_gain are coupled; chosen values are a useful preset, not unique component identification.",
+    "Features are individually scale-invariant; calibration gain is not fitted. Audition uses fixed console gain, no per-hit normalization."
+  ],
+  "versions": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

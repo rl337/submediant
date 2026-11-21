@@ -497,10 +497,11 @@ most 2e-12 absolute tolerance. The full-minute script compares all signals and
 measures independent-process peaks without claiming intermediate arrays remain
 bit-identical after FFT regrouping. The block renderer is explicitly versioned
 `submediant.equipment-block-pcm-v3`. Original imported Wiggle single/album pins
-remain a separate compatibility check. All media, profiles and reports belong
+remain a separate compatibility check. All media, profiling captures and generated reports belong
 under ignored build directories.
 
-On the measured macOS run, the 80-second ensemble preserved WAV SHA-256
+In the pre-acoustic-model buffer-refactor acceptance (explicit Rock v1),
+the measured macOS 80-second ensemble preserved WAV SHA-256
 `1497063035cd50773f7b64bb54762fd64e07091ca71b62b7d6e4b5460aa263bb`.
 Whole-leaf export peaked at 595.2 MiB; block processing at the same 240 MB cache
 peaked at 404.6 MiB. With the fixed 8 MB arena, it peaked at 75.0 MiB (about
@@ -620,21 +621,41 @@ gutters and wrap into extra header rows when needed.
 
 ### Percussion events and pieces
 
-`RockDrumKitDefinition` owns a tuple of typed pieces. Abstract `DrumDefinition`
-and `SnareDefinition` use immutable membrane/wire data; kick/high/low/floor toms
-share the membrane algorithm with different parameters. The snare graph routes
-the real head through shaped wire noise. Abstract `CymbalDefinition` supplies
-bell/bow/edge excitation data; crash/ride differ by tuning/decay. A hi-hat creates
-two contributing cymbal elements and persistent position/contact behavior.
-The current authored tunings are kick 55 Hz, snare 196 Hz, high tom 147 Hz,
-low tom 110 Hz and floor tom 73 Hz; cymbal spectral references are 900/340/450 Hz
-(hi-hat/crash/ride), not claims of a single perceived cymbal note.
+`RockDrumKitDefinition` defaults to model version 2: immutable acoustic profiles
+and ranged controls owned by abstract drum, snare, cymbal and hi-hat families.
+The [Dot study](../inspiration/drum-synthesis-study/) supplies coherent models:
+balanced open/closed band-probe hats; dense modal/FFT-noise crash and ride;
+energy-calibrated high/low toms; learned kick; separate snare accent/ghost voices.
+The floor tom transposes the low-tom fit by .625; alternate strike zones are
+authored voicings, not independent measured fits. No source recording is used
+by production DSP. Packaged coefficient data retains the original full precision
+and source SHA-256s, with no runtime import from the research directory.
 
-These choices follow conventional relative tuning guidance, while remaining an
-authored preset: [tune-bot tuning guide](https://tune-bot.com/tuning-guide/),
-[Remo tuning basics](https://remo.com/support/faq/drum-set-tuning-basics), and
-[Zildjian's open/closed hi-hat examples](https://zildjian.com/products/a-zildjian-new-beat-hihats).
-There is no universal professional tuning and no recorded kit samples are used.
+`AcousticPiece` owns an `AcousticProfile` and `AcousticControls`. `DrumDefinition`,
+`SnareDefinition`, `CymbalDefinition` and `HiHatDefinition` constrain profile and
+control compatibility. `HiHatAssembly` describes two plates but the fitted
+response observes contact, resonance and wash—not fabricated individual plate
+waveforms. Snare head, wire and contact contributions remain distinct before sum.
+A kit's optional serialized `pieces` inventory declares ID, label, role, validated
+profile ID, level, polyphony and role-compatible ranged `controls`. Parent binding
+can surface or hide those actual controls through the usual projection.
+
+`PercussionConfig` owns preparation options and constructor-injects the acoustic
+compiler, voice factory and kit factory. `EquipmentStudioConfig` inherits it.
+Effective identities include all three algorithms and SciPy version. Natural-hit
+calibration is sequential, independent of future choke, and bounded before
+allocation (default 32 MiB scratch; conservative 64 float arrays/frame for membrane
+calibration, 32 for other models). Generated contributions are immediately written
+in checked batches to private files; overlapping voices retain disk metadata and
+read only the current block. FFT excitation is a declared fixed-hit preparation
+exception, not whole-song streaming scratch. Source profiles cap preparations
+at 120000 frames; compiler options can impose stricter bounds. Cleanup includes
+cancellation and failure. The shared signal cache is a separate 8 MB arena;
+neither allowance is a total-process memory ceiling.
+
+Explicit `modelVersion: "1"` selects the former Rock adapter. Omitted version
+selects v2. Pocket's original procedural path is unchanged. Legacy waveform pins
+remain frozen; v2 is intentionally a different sound.
 
 Percussion parts use `events` instead of gated notes:
 
@@ -654,14 +675,10 @@ fan-out binding keeps all piece branches and the summed branch tied to the same
 kit-level parameter. `out` preserves raw-piece summation followed by kit gain;
 summing the individual float outputs may differ only at rounding precision.
 The ensemble routes only individual dry outputs, with one console strip per
-piece. Lead fader gain is .52; kick/toms/snare are 1.25–1.3, hi-hat 1.9, crash 1.65,
-and ride 1.8. Console input gain adds 6 dB for bodies, 24 dB for the quiet hi-hat
-and 12 dB for crash/ride. The input stage is a validated ±24 dB control before
-EQ and fader, not a change to drum synthesis. Relative to the initial mix, lead
-is about 4 dB lower; individual percussion now has meaningful console gain. Channel meters are explicitly post-fader. `pocket-drum-kit` remains a versioned original-kernel adapter: original
-60/180/6000 Hz tuning, durations/noise/RNG and WAV are unchanged; historical hat
-strikes are bow. It intentionally retains the old sound, rather than retrofitting
-the clean algorithm into old performances.
+piece. Lead gain remains .52; kick/toms/snare retain 6 dB input gain and 1.25–1.3
+faders. The former quiet-cymbal compensation is removed: v2 hats/crash/ride use
+0 dB input and unity faders. Channel meters are post-fader. Pocket retains
+original 60/180/6000 Hz tuning, durations, noise/RNG and exact WAV.
 
 ### After the Count-in
 
@@ -680,12 +697,46 @@ python -m submediant audio examples/performance/session-ensemble.song.json build
 python scripts/check_session_ensemble.py --reuse
 ```
 
-The authored music is 80 seconds; declared finite tails produce 1,980,500 mono
-24 kHz samples (82.520833 seconds) and 991 frames at 12 fps. Verification records
-178 actual signal digests, sample-exact decoded ALAC, intro/stem checks, selected
+The authored music is 80 seconds; declared finite tails produce 2,014,100 mono
+24 kHz samples (83.920833 seconds) and 1008 frames at 12 fps. Verification records
+211 actual signal digests, sample-exact decoded ALAC, intro/stem checks, selected
 proof timestamps and a playable AAC-LC derivative. The WAV is spooled from the
 same execution used by video. `--reuse` validates existing masters while exporting
 one independent normal audio reference. Run the full unittest suite with FFmpeg
 on PATH. macOS/Linux installation is documented in
 [the production setup](../production/full-song-video.md). Media and verification
 reports stay under ignored build paths.
+
+For the fitted 16-second hi-hat/snare study, see [jazz percussion fitting](jazz-percussion-fitting.md).
+
+### Acoustic-model acceptance (Rock v2)
+
+The default kit now intentionally differs from the v1 waveform. Its hi-hat
+uses the accepted jazz-fit controls: brightness 11.8 dB, damping 0.1/s and noise
+gain .84. The snare retains its original Dot-informed Rock controls. The complete
+ensemble WAV SHA-256 is
+`5361b52192a6ebbfdd0ef42761b3e759cb66f59e593fc68e2e3d216d360b3e6c`.
+The normal CLI export produced 2,014,100 samples, 1008 frames at 12 fps, and 211
+actual observations. Every decoded ALAC sample matches the WAV. AAC playback
+is finite and unclipped (peak 0.282). Proof frames cover the intro, bass feature,
+lead reentry, ending and final tail; the title fallback remains in the jewel case.
+The longer cymbal profiles intentionally extend the export from 82.52 to 83.92
+seconds. The former quiet-hat/crash/ride console boosts are removed.
+
+Fresh processes rendering the same fitted two-piece jazz studio for 8/80 authored
+seconds peaked at 118.9/128.0 MiB on macOS (NumPy 2.5.5, SciPy 1.18.1). Each uses
+one fixed 8 MB signal arena and a separately preflighted 32 MiB maximum natural-hit
+scratch allowance; the latter is not retained per active voice. The long run
+has 440 event records versus 44 and retains preparations on disk. These are
+observed process peaks, including interpreter/libraries and metadata, not total
+memory ceilings. Six overlapping long-crash preparations also pass a 32 MiB
+traced-allocation regression with disk-owned hit contributions.
+
+Pocket and explicit Rock-v1 characterizations retain their original waveform
+pins. Both original single WAV pins and all 11 imported album tracks pass.
+See the [review record](../inspiration/jazz-percussion-fit/review.md) for independent
+findings and resolution. Generated verification/media remains under build.
+
+The accepted-hi-hat ensemble rerender preserves the other seven drum stems
+exactly and the same runtime; all 272 regression tests pass. Verification and
+playback outputs are in `build/dot-kit/accepted-jazz-hat/`.

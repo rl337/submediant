@@ -5,7 +5,7 @@ from . import percussion_blocks as blocks
 import numpy as np
 from .component_model import RATE,require
 from .equipment_dsp import CompositeAudioComponent,DeviceAudio,random_for,SumAudio
-from .percussion_models import *
+from .percussion_legacy import *
 
 
 def strikes(events,piece): return tuple(e for e in events if isinstance(e,DrumStrike) and e.piece==piece)

@@ -1,231 +1,229 @@
-"""Authored tuned percussion families; no claim of a sampled commercial kit."""
-from abc import ABC,abstractmethod
+"""Acoustic percussion families based on calibrated excitation and response data."""
+from abc import ABC
 from dataclasses import dataclass,field,replace
 from typing import ClassVar
 from .component_model import *
-from .ranged_values import RangedNumber,FixedRange
-from .equipment_model import PercussionKitDefinition,DrumKitDefinition,panel,wire
-from .skin_model import DRUM_MACHINE,SkinDefinition
-from . import equipment_parameters as ep
+from .ranged_values import FixedRange,RangedNumber
+from .equipment_model import panel,wire
 from .parameter_bindings import *
 from .percussion_events import *
+from .percussion_profiles import *
+from . import percussion_legacy as legacy
+from . import equipment_parameters as ep
 
-DECAY=FixedRange(.02,3,2,3,'s')
-RATIO=FixedRange(.1,8,2,3)
-AMOUNT=FixedRange(0,1,3,3)
+# Explicit version-one serialized kits remain reproducible, not the default.
+PocketDrumKitDefinition=legacy.PocketDrumKitDefinition
+Membrane=legacy.Membrane
+SnareWires=legacy.SnareWires
+CymbalExcitation=legacy.CymbalExcitation
+EXCITATIONS=legacy.EXCITATIONS
+CymbalVoiceSpan=legacy.CymbalVoiceSpan
+PercussionPiece=legacy.PercussionPiece
+
+PITCH=FixedRange(-12,12,1,3,'st')
+DAMPING=FixedRange(0,30,1,3,'/s')
+BRIGHTNESS=FixedRange(-12,12,1,3,'dB')
+NOISE_GAIN=FixedRange(0,2,2,3)
+
 
 @dataclass(frozen=True)
-class Membrane:
-    tuning: RangedNumber=147
-    decay: RangedNumber=.5
-    pitch_drop: RangedNumber=.12
-    attack: RangedNumber=.025
+class AcousticControls:
+    pitch: RangedNumber=0
+    damping: RangedNumber=0
+    brightness: RangedNumber=0
+    noise_gain: RangedNumber=1
+    wire_gain: RangedNumber=1
     def __post_init__(self):
-        for name,spec in (('tuning',ep.MODE_HZ),('decay',DECAY),('pitch_drop',AMOUNT),('attack',AMOUNT)):
+        for name,spec in (('pitch',PITCH),('damping',DAMPING),('brightness',BRIGHTNESS),('noise_gain',NOISE_GAIN),('wire_gain',NOISE_GAIN)):
             object.__setattr__(self,name,spec.from_dsp(getattr(self,name)))
 
-@dataclass(frozen=True)
-class SnareWires:
-    gain: RangedNumber=.45
-    decay: RangedNumber=.16
-    def __post_init__(self):
-        object.__setattr__(self,'gain',AMOUNT.from_dsp(self.gain));object.__setattr__(self,'decay',DECAY.from_dsp(self.decay))
 
 @dataclass(frozen=True)
-class PercussionPiece(ABC):
-    id: str
-    label: str
-    level: RangedNumber=.5
-    polyphony: int=24
-    @property
-    @abstractmethod
-    def purpose(self): ...
+class AcousticPiece(PercussionPiece,ABC):
+    controls: AcousticControls=field(default_factory=AcousticControls,kw_only=True)
+    profile: AcousticProfile=field(default=ROCK_PROFILES.high_tom,kw_only=True)
     def __post_init__(self):
-        identifier(self.id);text(self.label);object.__setattr__(self,'level',ep.LEVEL.from_dsp(self.level));integer(self.polyphony,1,64,'piece polyphony')
+        super().__post_init__();require(isinstance(self.profile,AcousticProfile),'Expected typed acoustic response')
+        require(isinstance(self.controls,AcousticControls),'Expected typed acoustic controls')
+        require(isinstance(self.profile,SnareProfile) or self.controls.wire_gain.as_dsp_float()==1,'Wire gain requires a snare')
     @property
-    @abstractmethod
-    def tail_frames(self): ...
+    def tail_frames(self): return self.profile.frames
+    @property
+    def control_names(self): return ('damping','noise_gain')
+
 
 @dataclass(frozen=True)
-class DrumDefinition(PercussionPiece,ABC):
-    body: Membrane=Membrane()
+class DrumDefinition(AcousticPiece,ABC):
     def __post_init__(self):
-        super().__post_init__();require(isinstance(self.body,Membrane),'Expected membrane model')
+        super().__post_init__();require(isinstance(self.profile,(MembraneBandProfile,KickProfile,SnareProfile)),'Drum/model mismatch')
+        require(self.controls.brightness.as_dsp_float()==0,'Drum brightness is part of its calibrated profile')
+        require(not isinstance(self.profile,SnareProfile) or isinstance(self,SnareDefinition),'Snare profile requires wire topology')
     @property
-    def tail_frames(self): return int(self.body.decay.as_dsp_float()*RATE+.5)
+    def control_names(self): return ('pitch','damping','noise_gain')
+
 
 @dataclass(frozen=True)
 class HighTomDefinition(DrumDefinition):
     purpose: ClassVar[str]='high-tom'
-    body: Membrane=Membrane(147,.48,.1,.018)
+    profile: AcousticProfile=field(default=ROCK_PROFILES.high_tom,kw_only=True)
+
 
 @dataclass(frozen=True)
 class LowTomDefinition(DrumDefinition):
     purpose: ClassVar[str]='low-tom'
-    body: Membrane=Membrane(110,.58,.12,.02)
+    profile: AcousticProfile=field(default=ROCK_PROFILES.low_tom,kw_only=True)
+
 
 @dataclass(frozen=True)
 class FloorTomDefinition(DrumDefinition):
     purpose: ClassVar[str]='floor-tom'
-    body: Membrane=Membrane(73,.7,.14,.025)
+    profile: AcousticProfile=field(default=ROCK_PROFILES.floor_tom,kw_only=True)
+
 
 @dataclass(frozen=True)
 class KickDefinition(DrumDefinition):
     purpose: ClassVar[str]='kick'
-    body: Membrane=Membrane(55,.42,.35,.04)
+    profile: AcousticProfile=field(default=ROCK_PROFILES.kick,kw_only=True)
+
 
 @dataclass(frozen=True)
 class SnareDefinition(DrumDefinition,ABC):
-    wires: SnareWires=SnareWires()
+    profile: AcousticProfile=field(default=ROCK_PROFILES.snare,kw_only=True)
     def __post_init__(self):
-        super().__post_init__();require(isinstance(self.wires,SnareWires),'Expected snare wires')
+        super().__post_init__();require(isinstance(self.profile,SnareProfile),'Expected accent/ghost snare profile')
     @property
-    def tail_frames(self): return max(super().tail_frames,int(self.wires.decay.as_dsp_float()*RATE+.5))
+    def control_names(self): return (*super().control_names,'wire_gain')
+
 
 @dataclass(frozen=True)
 class RockSnareDefinition(SnareDefinition):
     purpose: ClassVar[str]='snare'
-    body: Membrane=Membrane(196,.3,.08,.03)
+
 
 @dataclass(frozen=True)
-class CymbalExcitation:
+class ZoneVoicing:
     zone: StrikeZone
-    bell: RangedNumber
-    wash: RangedNumber
-    decay_ratio: RangedNumber
+    contact: float=1
+    resonance: float=1
+    wash: float=1
     def __post_init__(self):
-        require(isinstance(self.zone,StrikeZone),'Invalid excitation zone')
-        for n in ('bell','wash'): object.__setattr__(self,n,AMOUNT.from_dsp(getattr(self,n)))
-        object.__setattr__(self,'decay_ratio',FixedRange(.05,1,3,3).from_dsp(self.decay_ratio))
+        require(isinstance(self.zone,StrikeZone),'Expected strike zone')
+        for name in ('contact','resonance','wash'): number(getattr(self,name),0,2,'zone voicing')
 
-EXCITATIONS=(CymbalExcitation(StrikeZone.BELL,1,.08,.55),CymbalExcitation(StrikeZone.BOW,.52,.32,.8),CymbalExcitation(StrikeZone.EDGE,.2,.65,1))
 
 @dataclass(frozen=True)
-class CymbalDefinition(PercussionPiece,ABC):
-    tuning: RangedNumber=450
-    decay: RangedNumber=2
-    excitations: tuple[CymbalExcitation,...]=EXCITATIONS
+class CymbalDefinition(AcousticPiece,ABC):
+    profile: AcousticProfile=field(default=ROCK_PROFILES.crash,kw_only=True)
+    zones: tuple[ZoneVoicing,...]=(ZoneVoicing(StrikeZone.BELL,.9,1.35,.25),ZoneVoicing(StrikeZone.BOW,1,1,1),ZoneVoicing(StrikeZone.EDGE,1,.8,1.25))
     choke_frames: int=120
     def __post_init__(self):
-        super().__post_init__();object.__setattr__(self,'tuning',ep.MODE_HZ.from_dsp(self.tuning));object.__setattr__(self,'decay',DECAY.from_dsp(self.decay))
-        typed_tuple(self,'excitations',CymbalExcitation);require({e.zone for e in self.excitations}==set(StrikeZone) and len(self.excitations)==3,'Cymbal needs three unique zones')
+        super().__post_init__();require(isinstance(self.profile,(DensePlateProfile,HatPairProfile)),'Cymbal/model mismatch')
+        require(self.controls.pitch.as_dsp_float()==0 and self.controls.wire_gain.as_dsp_float()==1,'Unsupported cymbal controls')
+        require(not isinstance(self.profile,HatPairProfile) or isinstance(self,HiHatDefinition),'Hat profile requires a coupled assembly')
+        typed_tuple(self,'zones',ZoneVoicing);require({v.zone for v in self.zones}==set(StrikeZone) and len(self.zones)==3,'Incomplete cymbal articulation voicings')
         integer(self.choke_frames,24,1200,'choke release')
     @property
-    def tail_frames(self): return int(self.decay.as_dsp_float()*RATE+.5)
+    def control_names(self): return ('brightness','damping','noise_gain')
+
 
 @dataclass(frozen=True)
 class CrashDefinition(CymbalDefinition):
     purpose: ClassVar[str]='crash'
-    tuning: RangedNumber=340
-    decay: RangedNumber=2.4
+    # Dot's crash reference is an edge strike. Other zones are authored voicings.
+    zones: tuple[ZoneVoicing,...]=(ZoneVoicing(StrikeZone.BELL,.9,1.35,.25),ZoneVoicing(StrikeZone.BOW,1,.8,.8),ZoneVoicing(StrikeZone.EDGE))
+
 
 @dataclass(frozen=True)
 class RideDefinition(CymbalDefinition):
     purpose: ClassVar[str]='ride'
-    tuning: RangedNumber=450
-    decay: RangedNumber=2
+    profile: AcousticProfile=field(default=ROCK_PROFILES.ride,kw_only=True)
+
+
+@dataclass(frozen=True)
+class HiHatAssembly:
+    plates: int=2
+    description: str='Coupled two-plate response; contact, ring and wash are observed, not measured individual plates.'
+    def __post_init__(self): require(self.plates==2 and type(self.plates) is int,'A hi-hat requires two plates')
+
 
 @dataclass(frozen=True)
 class HiHatDefinition(CymbalDefinition,ABC):
-    closed_decay: RangedNumber=.08
-    bottom_ratio: RangedNumber=1.04
+    profile: AcousticProfile=field(default=ROCK_PROFILES.hat,kw_only=True)
+    assembly: HiHatAssembly=HiHatAssembly()
     def __post_init__(self):
-        super().__post_init__();object.__setattr__(self,'closed_decay',DECAY.from_dsp(self.closed_decay));object.__setattr__(self,'bottom_ratio',FixedRange(.8,1.2,2,3).from_dsp(self.bottom_ratio))
-        require(self.closed_decay.as_dsp_float()<=self.decay.as_dsp_float(),'Closed hat decay exceeds open decay')
+        super().__post_init__();require(isinstance(self.profile,HatPairProfile) and isinstance(self.assembly,HiHatAssembly),'Expected coupled hat profiles')
+
 
 @dataclass(frozen=True)
 class RockHiHatDefinition(HiHatDefinition):
     purpose: ClassVar[str]='hi-hat'
-    tuning: RangedNumber=900
-    decay: RangedNumber=.9
+    controls: AcousticControls=field(default=AcousticControls(brightness=11.8,damping=.1,noise_gain=.84),kw_only=True)
 
 
-@dataclass(frozen=True)
-class CymbalVoiceSpan:
-    seconds: float
-    frames: int
-    choke_frame: int|None
+def selected_profile(piece,event,events):
+    if not isinstance(piece,HiHatDefinition): return piece.profile
+    state=HatState.CLOSED
+    for e in sorted(events,key=event_order):
+        if e.frame>event.frame: break
+        if e.piece==piece.id and isinstance(e,HatPosition): state=e.state
+    return piece.profile.opened if state is HatState.OPEN else piece.profile.closed
 
 
 def cymbal_voice_span(piece,event,events):
-    local=tuple(e for e in sorted(events,key=event_order) if e.piece==piece.id)
-    state=HatState.CLOSED
-    if isinstance(piece,HiHatDefinition):
-        for e in local:
-            if e.frame>event.frame: break
-            if isinstance(e,HatPosition): state=e.state
-    excitation=next(e for e in piece.excitations if e.zone is event.zone)
-    seconds=(piece.closed_decay.as_dsp_float() if isinstance(piece,HiHatDefinition) and state is HatState.CLOSED else piece.decay.as_dsp_float())*excitation.decay_ratio.as_dsp_float()
-    frames=max(1,int(seconds*RATE+.5))
-    stops=[e.frame for e in local if e.frame>event.frame and (isinstance(e,Choke) or isinstance(e,HatPosition) and e.state is HatState.CLOSED and state is HatState.OPEN)]
+    if not isinstance(piece,AcousticPiece): return legacy.cymbal_voice_span(piece,event,events)
+    profile=selected_profile(piece,event,events);frames=profile.frames
+    opened=isinstance(piece,HiHatDefinition) and profile is piece.profile.opened
+    stops=[e.frame for e in events if e.piece==piece.id and e.frame>event.frame and (isinstance(e,Choke) or opened and isinstance(e,HatPosition) and e.state is HatState.CLOSED)]
     stop=min(stops,default=None)
     if stop is not None: frames=min(frames,stop-event.frame+piece.choke_frames)
-    return CymbalVoiceSpan(seconds,frames,stop)
+    return CymbalVoiceSpan(profile.frames/RATE,frames,stop)
 
 
 def rock_pieces():
-    return (KickDefinition('kick','Kick'),RockSnareDefinition('snare','Snare'),HighTomDefinition('high-tom','High tom'),
-        LowTomDefinition('low-tom','Low tom'),FloorTomDefinition('floor-tom','Floor tom'),RockHiHatDefinition('hi-hat','Hi-hat'),CrashDefinition('crash','Crash'),RideDefinition('ride','Ride'))
+    return (KickDefinition('kick','Kick'),RockSnareDefinition('snare','Snare'),HighTomDefinition('high-tom','High tom'),LowTomDefinition('low-tom','Low tom'),FloorTomDefinition('floor-tom','Floor tom'),RockHiHatDefinition('hi-hat','Hi-hat'),CrashDefinition('crash','Crash'),RideDefinition('ride','Ride'))
 
 
-def piece_node(p):
-    own=(ParameterSlot('level','Level',p.level),)
-    if isinstance(p,DrumDefinition):
-        body=ParameterNode('head',tuple(ParameterSlot(n,n.title(),getattr(p.body,n)) for n in ('tuning','decay','pitch_drop','attack')))
-        children=(body,)
-        if isinstance(p,SnareDefinition): children+=(ParameterNode('wires',tuple(ParameterSlot(n,'Wires '+n,getattr(p.wires,n)) for n in ('gain','decay'))),)
-        published=tuple(ForwardedParameter(n,(ParameterTarget('head',n),)) for n in ('tuning','decay','pitch_drop','attack'))
-        if isinstance(p,SnareDefinition): published+=tuple(ForwardedParameter('wires-'+n,(ParameterTarget('wires',n),)) for n in ('gain','decay'))
-        return ParameterNode(p.id,own,children,published)
-    settings=('tuning','decay','closed_decay','bottom_ratio') if isinstance(p,HiHatDefinition) else ('tuning','decay')
-    return ParameterNode(p.id,(*own,*(ParameterSlot(n,n.replace('_',' ').title(),getattr(p,n)) for n in settings)))
+def piece_node(piece):
+    return ParameterNode(piece.id,(ParameterSlot('level','Level',piece.level),*(ParameterSlot(name,name.replace('_',' ').title(),getattr(piece.controls,name)) for name in piece.control_names)))
 
 
-def piece_component(p,path):
-    ports=(musical_in(),audio_out())
-    if isinstance(p,DrumDefinition):
-        head=ComponentDefinition('head','Tuned membrane',ports,generator=True,panel=panel((*path,'head'),'Tuned membrane'))
-        if isinstance(p,SnareDefinition):
-            wires=ComponentDefinition('wires','Snare wires',(musical_in(),audio_in(),audio_out(),audio_out('noise')),panel=panel((*path,'wires'),'Snare wires',signals=('out','noise')))
-            children=(head,wires);links=(wire(None,'notes','head','notes'),wire(None,'notes','wires','notes'),wire('head','out','wires','in'),wire('wires','out',None,'out'))
-        else: children=(head,);links=(wire(None,'notes','head','notes'),wire('head','out',None,'out'))
-        return ComponentDefinition(p.id,p.label,ports,children,links,panel(path,p.label),children_presentation=Presentation.COMPACT)
-    if isinstance(p,HiHatDefinition):
-        children=tuple(ComponentDefinition(id_,label,ports,generator=True,panel=panel((*path,id_),label)) for id_,label in [('top','Top cymbal'),('bottom','Bottom cymbal')])
-        output=ComponentDefinition('sum','Cymbal contact / sum',(audio_in(),audio_out()))
-        return ComponentDefinition(p.id,p.label,ports,(*children,output),
-            (wire(None,'notes','top','notes'),wire(None,'notes','bottom','notes'),wire('top','out','sum','in'),wire('bottom','out','sum','in'),wire('sum','out',None,'out')),panel(path,p.label),children_presentation=Presentation.COMPACT)
-    return ComponentDefinition(p.id,p.label,ports,generator=True,panel=panel(path,p.label))
+def part_names(piece):
+    if isinstance(piece.profile,SnareProfile): return ('contact','resonance','wires')
+    if isinstance(piece.profile,KickProfile): return ('contact','resonance')
+    if isinstance(piece.profile,HatPairProfile): return ('contact','resonance','wash')
+    return ('resonance','wash')
+
+
+def piece_component(piece,path):
+    outputs=part_names(piece)
+    source=ComponentDefinition('excitation','Prepared procedural excitation',(musical_in(),*(audio_out(p) for p in outputs)),generator=True)
+    children=[source];links=[wire(None,'notes','excitation','notes')]
+    if isinstance(piece,SnareDefinition):
+        head=ComponentDefinition('head','Resonant head',(audio_in(),audio_out()),panel=panel((*path,'head'),'Resonant head'))
+        wires=ComponentDefinition('wires','Wire contact and sum',(audio_in('head'),audio_in('excitation'),audio_out(),audio_out('noise')),panel=panel((*path,'wires'),'Wire contact',signals=('out','noise')))
+        children.extend((head,wires));links.extend((wire('excitation','resonance','head','in'),wire('head','out','wires','head'),wire('excitation','wires','wires','excitation'),wire('excitation','contact','wires','excitation'),wire('wires','out',None,'out')))
+    else:
+        for name in outputs:
+            children.append(ComponentDefinition(name,name.title(),(audio_in(),audio_out()),panel=panel((*path,name),name.title())))
+            links.append(wire('excitation',name,name,'in'))
+        children.append(ComponentDefinition('sum','Acoustic sum',(audio_in(),audio_out())))
+        links.extend(wire(name,'out','sum','in') for name in outputs);links.append(wire('sum','out',None,'out'))
+    return ComponentDefinition(piece.id,piece.label,(musical_in(),audio_out()),tuple(children),tuple(links),panel(path,piece.label),children_presentation=Presentation.COMPACT)
 
 
 @dataclass(frozen=True)
-class RockDrumKitDefinition(PercussionKitDefinition):
+class RockDrumKitDefinition(legacy.RockDrumKitDefinition):
+    model_version: str='2'
+    MODEL_VERSIONS: ClassVar[tuple[str,...]]=('2',)
     piece_definitions: tuple[PercussionPiece,...]=field(default_factory=rock_pieces)
-    level: RangedNumber=.4
-    show_components: bool=False
-    seed: int=338
-    FAMILY_SKIN: ClassVar[SkinDefinition]=DRUM_MACHINE
-    KIND: ClassVar[str]='rock-drum-kit'
-    @property
-    def pieces(self): return self.piece_definitions
     def __post_init__(self):
-        super().__post_init__();integer(self.seed,0,2**31-1,'kit seed');typed_tuple(self,'piece_definitions',PercussionPiece)
-        require(1<=len(self.pieces)<=16 and len({p.id for p in self.pieces})==len(self.pieces) and all(p.id not in ('output','out','outputs','notes') for p in self.pieces),'Invalid percussion inventory')
-        object.__setattr__(self,'level',ep.LEVEL.from_dsp(self.level));require(type(self.show_components) is bool,'Invalid kit presentation')
-    @property
-    def tail_frames(self): return max(p.tail_frames for p in self.pieces)
+        super().__post_init__();require(all(isinstance(p,AcousticPiece) for p in self.pieces),'Rock v2 requires acoustic-profile pieces')
     @property
     def parameter_node(self):
-        children=tuple(piece_node(p) for p in self.pieces)
-        defaults=[]
+        children=tuple(piece_node(p) for p in self.pieces);defaults=[]
         if not self.show_components:
             for p,node in zip(self.pieces,children):
-                pairs=[('level',p.level)]
-                if isinstance(p,DrumDefinition):
-                    pairs.extend((n,getattr(p.body,n)) for n in ('tuning','decay','pitch_drop','attack'))
-                    if isinstance(p,SnareDefinition): pairs.extend(('wires-'+n,getattr(p.wires,n)) for n in ('gain','decay'))
-                else: pairs.extend((n,getattr(p,n)) for n in (('tuning','decay','closed_decay','bottom_ratio') if isinstance(p,HiHatDefinition) else ('tuning','decay')))
-                defaults.extend(ParameterBinding(ParameterTarget(p.id,id_),value) for id_,value in pairs)
+                defaults.extend(ParameterBinding(ParameterTarget(p.id,s.id),s.value) for s in node.parameters)
         branches=tuple(ParameterNode(id_,(ParameterSlot('gain','Kit gain',self.level,NumericControlKind.SLIDER),)) for id_ in ('aggregate',*(f'piece-{i+1}' for i in range(len(self.pieces)))))
         outputs=ParameterNode('outputs',children=branches,published=(ForwardedParameter('level',tuple(ParameterTarget(n.id,'gain') for n in branches)),))
         defaults.append(ParameterBinding(ParameterTarget('outputs','level'),self.level,ParameterExposure('level','Kit level')))
@@ -233,13 +231,8 @@ class RockDrumKitDefinition(PercussionKitDefinition):
     def with_parameter_values(self,values):
         pieces=[]
         for p in self.pieces:
-            path=(self.id,p.id);changes={'level':values[ParameterAddress(path,'level')]}
-            if isinstance(p,DrumDefinition):
-                changes['body']=replace(p.body,**{n:values[ParameterAddress((*path,'head'),n)] for n in ('tuning','decay','pitch_drop','attack')})
-                if isinstance(p,SnareDefinition): changes['wires']=replace(p.wires,**{n:values[ParameterAddress((*path,'wires'),n)] for n in ('gain','decay')})
-            else:
-                for n in (('tuning','decay','closed_decay','bottom_ratio') if isinstance(p,HiHatDefinition) else ('tuning','decay')): changes[n]=values[ParameterAddress(path,n)]
-            pieces.append(replace(p,**changes))
+            path=(self.id,p.id);controls=replace(p.controls,**{n:values[ParameterAddress(path,n)] for n in p.control_names})
+            pieces.append(replace(p,level=values[ParameterAddress(path,'level')],controls=controls))
         return replace(self,piece_definitions=tuple(pieces),level=values[ParameterAddress((self.id,'outputs','aggregate'),'gain')])
     @property
     def component(self):
@@ -256,11 +249,15 @@ class RockDrumKitDefinition(PercussionKitDefinition):
             (*tuple(wire(None,'notes',p.id,'notes') for p in self.pieces),*tuple(wire(p.id,'out','outputs',inp) for p,inp,out,child in mappings),
              wire('outputs','out',None,'out'),*tuple(wire('outputs',out,None,p.id) for p,inp,out,child in mappings)),
             root,children_presentation=Presentation.COMPACT))
+
     def validate_events(self,events):
         pieces={p.id:p for p in self.pieces}
         for e in events:
             require(isinstance(e,EVENT_TYPES) and e.piece in pieces,'Unknown percussion piece/event')
             p=pieces[e.piece]
+            if isinstance(e,DrumStrike):
+                require(e.articulation is not DrumArticulation.GHOST or isinstance(p,SnareDefinition),'Ghost articulation requires a snare')
+                require(not isinstance(e,CymbalStrike) or e.articulation is DrumArticulation.NORMAL,'Cymbal articulation uses strike zones')
             if isinstance(e,HatPosition): require(isinstance(p,HiHatDefinition),'Hat position requires a hi-hat')
             elif isinstance(e,Choke): require(isinstance(p,CymbalDefinition),'Choke requires a cymbal')
             elif isinstance(p,CymbalDefinition): require(isinstance(e,CymbalStrike),'Cymbal strike requires a zone')
@@ -273,30 +270,27 @@ class RockDrumKitDefinition(PercussionKitDefinition):
                 require(len(active)<=p.polyphony,'Percussion polyphony limit exceeded')
 
 
-@dataclass(frozen=True)
-class PocketDrumKitDefinition(DrumKitDefinition):
-    """Versioned adapter: keep original tuning, duration, RNG and bow DSP."""
-    FAMILY_SKIN: ClassVar[SkinDefinition]=DRUM_MACHINE
-    KIND: ClassVar[str]='pocket-drum-kit'
-    cymbal_notes: tuple[int,...]=(42,)
-    show_components: bool=False
-    def __post_init__(self):
-        super().__post_init__()
-        require(isinstance(self.cymbal_notes,(tuple,list)) and all(type(n) is int and n in {v.note.as_int() for v in self.voices} for n in self.cymbal_notes),'Invalid legacy cymbal mapping')
-        object.__setattr__(self,'cymbal_notes',tuple(self.cymbal_notes))
-    @property
-    def parameter_node(self):
-        children=tuple(ParameterNode(v.id,(ParameterSlot('midi_note','MIDI note',v.note,NumericControlKind.READOUT),)) for v in self.voices)
-        return ParameterNode(self.id,(ParameterSlot('level','Kit level',self.level,NumericControlKind.SLIDER),),children,
-            bindings=replace_bindings(tuple(ParameterBinding(ParameterTarget(v.id,'midi_note'),v.note) for v in self.voices),self.parameter_bindings))
-    def with_parameter_values(self,values):
-        voices=tuple(replace(v,note=values[ParameterAddress((self.id,v.id),'midi_note')]) for v in self.voices)
-        return replace(self,voices=voices,level=values[ParameterAddress((self.id,),'level')])
-    @property
-    def component(self):
-        base=super().component
-        root=ComponentPanel(base.panel.title,(*base.panel.elements,*(DisplayElement(v.id,v.id.title(),DisplayKind.LED_STRIP,signal=SignalRef((self.id,),v.id)) for v in self.voices)))
-        return self.project_component(replace(base,panel=root,children_presentation=Presentation.COMPACT,ports=(*base.ports,*(audio_out(v.id) for v in self.voices)),connections=(*base.connections,*(wire(v.id,'out',None,v.id) for v in self.voices))))
-    def bow_events(self,notes):
-        voices={v.note.as_int():v for v in self.voices}
-        return tuple(CymbalStrike(n.id,n.start_frame,voices[n.pitch].id,n.velocity) if n.pitch in self.cymbal_notes else DrumStrike(n.id,n.start_frame,voices[n.pitch].id,n.velocity) for n in notes)
+
+def decode_piece(data):
+    record(data,('id','label','role'),('profile','level','polyphony','controls'))
+    role=data['role']
+    if role=='kick': model=KickDefinition
+    elif role=='snare': model=RockSnareDefinition
+    elif role=='high-tom': model=HighTomDefinition
+    elif role=='low-tom': model=LowTomDefinition
+    elif role=='floor-tom': model=FloorTomDefinition
+    elif role=='hi-hat': model=RockHiHatDefinition
+    elif role=='crash': model=CrashDefinition
+    elif role=='ride': model=RideDefinition
+    else: raise ValueError('Unknown percussion role')
+    controls=data.get('controls',{});record(controls,(),('pitch','damping','brightness','noise_gain','wire_gain'))
+    piece=model(data['id'],data['label'],level=data.get('level',.5),polyphony=data.get('polyphony',24))
+    require(set(controls)<=set(piece.control_names),'Unsupported piece control')
+    piece=replace(piece,controls=replace(piece.controls,**controls))
+    require(data.get('profile',piece.profile.id)==piece.profile.id,'Unknown or incompatible acoustic profile')
+    return piece
+
+
+def encode_piece(piece):
+    return dict(id=piece.id,label=piece.label,role=piece.purpose,profile=piece.profile.id,level=piece.level.as_dsp_float(),polyphony=piece.polyphony,
+                controls={n:getattr(piece.controls,n).as_dsp_float() for n in piece.control_names})

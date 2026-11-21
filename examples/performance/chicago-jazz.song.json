@@ -1,0 +1,719 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Chicago / swung hats and snare",
+  "sampleRate": 24000,
+  "durationFrames": 384000,
+  "parts": [
+    {
+      "id": "drums",
+      "family": "percussion",
+      "events": [
+        {
+          "type": "cymbal",
+          "id": "jazz-1",
+          "frame": 0,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-2",
+          "frame": 8000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-3",
+          "frame": 12000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-4",
+          "frame": 12000,
+          "piece": "snare",
+          "velocity": 0.48,
+          "articulation": "normal"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-5",
+          "frame": 20000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-6",
+          "frame": 24000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-7",
+          "frame": 28000,
+          "piece": "snare",
+          "velocity": 0.23,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-8",
+          "frame": 32000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-9",
+          "frame": 36000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-10",
+          "frame": 36000,
+          "piece": "snare",
+          "velocity": 0.56,
+          "articulation": "accent"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-11",
+          "frame": 44000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-12",
+          "frame": 48000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-13",
+          "frame": 56000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-14",
+          "frame": 56000,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-15",
+          "frame": 60000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-16",
+          "frame": 68000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-17",
+          "frame": 72000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-18",
+          "frame": 72000,
+          "piece": "snare",
+          "velocity": 0.44,
+          "articulation": "normal"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-19",
+          "frame": 80000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-20",
+          "frame": 84000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-21",
+          "frame": 92000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-22",
+          "frame": 92000,
+          "piece": "snare",
+          "velocity": 0.27,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-23",
+          "frame": 96000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-24",
+          "frame": 104000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-25",
+          "frame": 108000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-26",
+          "frame": 108000,
+          "piece": "snare",
+          "velocity": 0.48,
+          "articulation": "normal"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-27",
+          "frame": 116000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-28",
+          "frame": 120000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-29",
+          "frame": 124000,
+          "piece": "snare",
+          "velocity": 0.23,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-30",
+          "frame": 128000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-31",
+          "frame": 132000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-32",
+          "frame": 132000,
+          "piece": "snare",
+          "velocity": 0.56,
+          "articulation": "accent"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-33",
+          "frame": 140000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-34",
+          "frame": 144000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-35",
+          "frame": 152000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-36",
+          "frame": 152000,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-37",
+          "frame": 156000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-38",
+          "frame": 164000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-39",
+          "frame": 168000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-40",
+          "frame": 168000,
+          "piece": "snare",
+          "velocity": 0.44,
+          "articulation": "normal"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-41",
+          "frame": 176000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-42",
+          "frame": 180000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-43",
+          "frame": 188000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-44",
+          "frame": 188000,
+          "piece": "snare",
+          "velocity": 0.27,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-45",
+          "frame": 192000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-46",
+          "frame": 200000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-47",
+          "frame": 204000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-48",
+          "frame": 204000,
+          "piece": "snare",
+          "velocity": 0.48,
+          "articulation": "normal"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-49",
+          "frame": 212000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-50",
+          "frame": 216000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-51",
+          "frame": 220000,
+          "piece": "snare",
+          "velocity": 0.23,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-52",
+          "frame": 224000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-53",
+          "frame": 228000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-54",
+          "frame": 228000,
+          "piece": "snare",
+          "velocity": 0.56,
+          "articulation": "accent"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-55",
+          "frame": 236000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-56",
+          "frame": 240000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-57",
+          "frame": 248000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-58",
+          "frame": 248000,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-59",
+          "frame": 252000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-60",
+          "frame": 260000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-61",
+          "frame": 264000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-62",
+          "frame": 264000,
+          "piece": "snare",
+          "velocity": 0.44,
+          "articulation": "normal"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-63",
+          "frame": 272000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-64",
+          "frame": 276000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-65",
+          "frame": 284000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-66",
+          "frame": 284000,
+          "piece": "snare",
+          "velocity": 0.27,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-67",
+          "frame": 288000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-68",
+          "frame": 296000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-69",
+          "frame": 300000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-70",
+          "frame": 300000,
+          "piece": "snare",
+          "velocity": 0.48,
+          "articulation": "normal"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-71",
+          "frame": 308000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-72",
+          "frame": 312000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-73",
+          "frame": 316000,
+          "piece": "snare",
+          "velocity": 0.23,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-74",
+          "frame": 320000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-75",
+          "frame": 324000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-76",
+          "frame": 324000,
+          "piece": "snare",
+          "velocity": 0.56,
+          "articulation": "accent"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-77",
+          "frame": 332000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-78",
+          "frame": 336000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-79",
+          "frame": 344000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-80",
+          "frame": 344000,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-81",
+          "frame": 348000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-82",
+          "frame": 356000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-83",
+          "frame": 360000,
+          "piece": "hi-hat",
+          "velocity": 0.32,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-84",
+          "frame": 360000,
+          "piece": "snare",
+          "velocity": 0.44,
+          "articulation": "normal"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-85",
+          "frame": 368000,
+          "piece": "hi-hat",
+          "velocity": 0.27,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-86",
+          "frame": 372000,
+          "piece": "hi-hat",
+          "velocity": 0.44,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "jazz-87",
+          "frame": 380000,
+          "piece": "hi-hat",
+          "velocity": 0.22,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "jazz-88",
+          "frame": 380000,
+          "piece": "snare",
+          "velocity": 0.27,
+          "articulation": "ghost"
+        }
+      ]
+    }
+  ]
+}

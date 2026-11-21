@@ -1,9 +1,10 @@
+from percussion_render_support import kit_factory
 """Clean percussion articulation, causal choking, tuning and Pocket parity."""
 from dataclasses import replace
 import unittest
 import numpy as np
 from submediant.component_model import RATE,SignalRef,InstrumentFamily
-from submediant.percussion_models import *
+from submediant.percussion_legacy import *
 from submediant.percussion_dsp import CymbalAudio,MembraneAudio,WireAudio
 from submediant.percussion_factory import PercussionKitFactory
 from submediant.equipment_model import DrumKitDefinition,EquipmentStudioDefinition,MixerDefinition,Endpoint,Connection
@@ -47,7 +48,7 @@ class CleanPercussionTests(unittest.TestCase):
     def test_snare_wires_follow_actual_head_and_are_observed(self):
         definition=resolve_equipment(RockDrumKitDefinition('kit','Kit'),ParameterResolver())
         events=(DrumStrike('s',0,'snare',.7),)
-        result=PercussionKitFactory().create(definition).process(events,{},RATE*3)
+        result=kit_factory().create(definition).process(events,{},RATE*3)
         head=result.internal[SignalRef(('kit','snare','head'),'out')]
         noise=result.internal[SignalRef(('kit','snare','wires'),'noise')]
         combined=result.internal[SignalRef(('kit','snare','wires'),'out')]
@@ -79,7 +80,7 @@ class CleanPercussionTests(unittest.TestCase):
     def test_named_outputs_use_one_kit_level_and_preserve_aggregate_order(self):
         d=resolve_equipment(RockDrumKitDefinition('kit','Kit'),ParameterResolver())
         events=(DrumStrike('k',0,'kick',.7),DrumStrike('s',1000,'snare',.6),CymbalStrike('h',500,'hi-hat',.5))
-        audio=PercussionKitFactory().create(d).process(events,{},RATE*3)
+        audio=kit_factory().create(d).process(events,{},RATE*3)
         expected=np.zeros(RATE*3)
         for p in d.pieces:
             raw=audio.internal[SignalRef(('kit',p.id),'out')]
