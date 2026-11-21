@@ -365,7 +365,7 @@ commands remain in that profile. Equipment-format albums, arbitrary musical
 output ports, background ambience, spatial propagation, measured commercial
 models and real named-studio presets are future work.
 
-Requirements: [EQP-01 through EQP-13](../requirements/equipment-performance.md).
+Requirements: [EQP-01 through EQP-20](../requirements/equipment-performance.md).
 
 ## One-minute demonstration
 
@@ -409,26 +409,51 @@ dip before finger lift. Their bounded union handles short notes. Open strings
 skip pressure, and legato slide handoffs skip contact reattack/release dips.
 Set pressure depth to zero to disable it. The current shared instrument/string implementations are v5; the pressure curve remains unchanged.
 
-## Disk-backed captures
+## Block DSP and disk-backed captures
 
-Normal `session.export(...)` and equipment CLI exports use `SpoolingExecutor`.
-It executes composite routing in the declared child order and runs the existing
-leaf DSP implementations once each. Completed arrays go into `SignalStore`,
-which shares one 30-million-sample float64 cache (240 MB) across every signal.
-Old chunks spill to private temporary files, at most one million samples per
-extent. Internal/external sums preserve the batch connection order; leaf inputs
-are explicitly materialized with the existing duration bound. Custom composites
-must supply `spool_plan` if they override `process`.
+Normal `session.export(...)` and equipment CLI exports use offline node-major
+block processing. Composite and external routing keep their existing dependency
+and summation order. Each leaf inherits `AudioComponent`, declares per-input
+`InputHistory` (zero by default), and emits bounded `DeviceAudio` blocks. State
+persists across its blocks and is cleared when the iterator completes or closes.
+Sources generate current spans; phase, excitation age and note-local RNG state
+cross block boundaries without retaining a whole-note waveform. Terminal phase
+uses a bounded pairwise reduction matching the independent NumPy oracle order
+([algorithm reference](https://github.com/numpy/numpy/blob/v2.3.5/numpy/_core/src/umath/loops_utils.h.src)).
 
-This bounds retained observations, not total process memory. Each leaf still
-uses whole-duration input/output and FFT workspaces, bounded by the 90-second
-score/four-second tail constraints. A later block-DSP engine can remove that
-duration dependence. `SpoolOptions` belongs to the storage service and is
-provided by `EquipmentStudioConfig.get_spool_options()`; it is not song data and
-does not affect render identity. Tests force tiny caches to prove actual spills.
+`SampleHistory` leases expose checked absolute intervals over the existing spool.
+They reject undeclared lookback, accidental lookahead, stale windows and released
+buffers. Known pre-start and end-of-source ranges are zero-padded. A read is at
+most twice the configured block size; larger histories use tiles. Long finite
+filters use bounded tap partitions, and support checks preserve exact causal
+silence without thresholding quiet audio. This is not live time-major scheduling:
+upstream recordings remain on disk for later consumers and video. Leases do not
+create another recording or propagate a parent's retention into every child.
 
-A successful exported result owns the store. Use a context manager or call
-`close()` after consumers finish:
+`BlockOptions` defaults to 2048 frames and comes from
+`EquipmentStudioConfig.get_block_options()`. `SpoolOptions` defaults to one
+million float64 samples (8 MB), with a maximum of 30 million. Disk extents are at
+most one million samples. Both route staging and simultaneous output staging
+share that cache allowance; small incoming windows are coalesced before writes.
+All cached and pending pages occupy one fixed NumPy arena. A contiguous-span
+allocator coalesces released spans and evicts unpinned completed pages before
+reusing them. Pending-page ownership transfers its completed prefix and frees
+its unused tail exactly once. Public observations remain independent immutable
+copies, so arena reuse cannot mutate a caller's old samples. Reserving staging
+may spill cached input pages; offline latency is an accepted tradeoff.
+Block, read and extent sizes remain independent. The obsolete whole-leaf
+workspace option has been removed. Custom leaves must explicitly supply block
+behavior if they override whole-array processing; custom composites must supply
+a compatible `spool_plan`. All effective instances are checked before DSP starts.
+
+The cache ceiling is not a process-RSS ceiling: block scratch, active impulse
+kernels, event/extent metadata, Python and optional video/encoder memory remain
+separate. Modal kernels are constructed only for the currently executing leaf
+and released with its state. The score still has a 90-second validation bound.
+The independent `session.render()` whole-array path retains its explicit
+allocation guard and serves as the frozen oracle.
+
+A successful export owns its private files. Use a context manager:
 
 ```python
 with studio.session(song, binding).export("build/song.wav") as result:
@@ -436,27 +461,56 @@ with studio.session(song, binding).export("build/song.wav") as result:
     print(result.wav_sha256)
 ```
 
-Readers return immutable slice copies and reject implicit `np.asarray(reader)`.
-Video and history consume short windows; WAV quantization writes sequentially
-from the master, with the same header and ties-to-even s16 conversion as batch.
-The explicit `.wav` and `.pcm.tobytes()` compatibility accessors load only the
-final encoded audio, never all captures. The CLI closes its result automatically;
-export errors clean the store before propagating. Reads after closure fail.
-Audio-only export still imports neither Pillow nor FFmpeg. Each store is
-single-threaded; concurrent reads or close on one result are unsupported.
-Trusted factory algorithms must preserve the declared ports, observations and
-finite tail contract; their implementation IDs describe algorithm differences.
+Observers get immutable slice copies, and implicit `np.asarray(reader)` fails.
+Video/history read windows; WAV quantization writes sequentially with the same
+header and ties-to-even s16 conversion. Explicit `.wav`/`.pcm.tobytes()` load only
+the final encoded audio. Exceptions and cancellation release processing leases,
+staging and temporary storage; the CLI closes results automatically. Audio-only
+export imports neither Pillow nor FFmpeg. Stores remain single-threaded.
 
-`tests/test_signal_spool.py` and `tests/test_performance_spool.py` exercise cache
-bounds, disk failure, ownership, exact captures, nondefault filters and injected
-factories. Run `python scripts/check_performance_spool.py` to compare all full-minute
-signals and measure independent-process peaks. On this macOS run, batch peaks
-were 1282/1281 MiB (Cedar/Neon), compared with 496/494 MiB for normal spooled
-exports. Both retained fewer than 30 million cache samples and matched all 53
-signals plus the WAV exactly. Generated evidence belongs under ignored
-`build/spool-verification/`. Run `python scripts/check_equipment_performance.py
---output-dir build/spool-verification` for both full movies, decoded PCM,
-734-frame timing, cover fallback and ending-bend proof frames.
+### Refactor acceptance
+
+Before changing execution, the new edge tests found one existing room-reflection
+bug: a render shorter than its delay could produce a negative slice length. It
+was corrected independently; **231 tests passed before the refactor**. Frozen
+short-fixture WAV/per-signal hashes live in
+`tests/fixtures/audio-history-baseline.json` and
+`tests/fixtures/percussion-history-baseline.json`; they remain assertions on the
+unchanged whole-array oracle. Raw float-byte hashes are scoped to the original
+NumPy/CPU environment; fixed boundary probes and exact WAV pins remain
+unconditional for portable checks. The same delay/nested-graph/percussion boundary
+assertions now run on the block path, including blocks of one sample.
+
+Run these from the checkout with FFmpeg on PATH:
+
+```sh
+python -m unittest discover -s tests -v
+python scripts/check_audio_blocks.py
+python scripts/check_performance_spool.py
+python scripts/check_session_ensemble.py --output-dir build/ensemble-block-verification
+```
+
+The block acceptance script compares 127-, 2048- and 4093-frame blocks in both
+short studios. It requires exact PCM/WAV and reports every signal's maximum
+absolute difference; numerical comparisons have zero relative tolerance and at
+most 2e-12 absolute tolerance. The full-minute script compares all signals and
+measures independent-process peaks without claiming intermediate arrays remain
+bit-identical after FFT regrouping. The block renderer is explicitly versioned
+`submediant.equipment-block-pcm-v3`. Original imported Wiggle single/album pins
+remain a separate compatibility check. All media, profiles and reports belong
+under ignored build directories.
+
+On the measured macOS run, the 80-second ensemble preserved WAV SHA-256
+`1497063035cd50773f7b64bb54762fd64e07091ca71b62b7d6e4b5460aa263bb`.
+Whole-leaf export peaked at 595.2 MiB; block processing at the same 240 MB cache
+peaked at 404.6 MiB. With the fixed 8 MB arena, it peaked at 75.0 MiB (about
+15 seconds to render). The full-minute Cedar/Neon fixtures retained their pinned
+WAVs and all 53 observations within 1.7e-16 absolute error; their block process
+peaks were 81.0/85.6 MiB versus 1283.1/1283.0 MiB for the whole-array oracle.
+These are observed process peaks, not ceilings for every supported graph.
+Use the spool check's `--short` option in another output directory for a
+same-cache/block short-versus-long measurement. Detailed stage/allocator
+profiles and review resolutions remain ignored build evidence.
 
 ## String models and instrument families
 

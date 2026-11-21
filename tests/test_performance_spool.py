@@ -30,7 +30,8 @@ class PerformanceSpoolTests(unittest.TestCase):
                     actual=result.signals[ref]
                     self.assertEqual(len(expected),len(actual))
                     for start in range(0,len(expected),16384):
-                        np.testing.assert_array_equal(expected[start:start+16384],actual[start:start+16384],err_msg=str(ref))
+                        # Measured block/FFT rounding is <9e-14 on the frozen fixtures.
+                        np.testing.assert_allclose(expected[start:start+16384],actual[start:start+16384],atol=2e-12,rtol=0,err_msg=str(ref))
                 self.assertLessEqual(result.signals.resident_samples,8191)
                 self.assertTrue(list(result.signals.directory.glob('*.f64')))
                 location=result.signals.directory

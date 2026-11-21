@@ -5,7 +5,7 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
-Read [EQP-01 through EQP-19](../../../docs/requirements/equipment-performance.md)
+Read [EQP-01 through EQP-20](../../../docs/requirements/equipment-performance.md)
 and the relevant model/lifecycle section of [the design](../../../docs/architecture/equipment-studios.md).
 
 - Keep musical data, part-to-device bindings, configured equipment definitions
@@ -110,13 +110,33 @@ Do not claim disk streaming from these UI/articulation changes.
 
 For spooled exports (EQP-14), keep one shared 30-million-sample cache and extents
 no larger than one million samples; use constructor-injected SpoolOptions.
-Preserve batch leaf arithmetic/order/padding, execute supplied factories and
-require explicit plans for custom composites. Release raw leaf arrays after
-capture; keep routing, history, WAV quantization and video reads windowed.
-Own temporary files through a closeable result and clean failed exports. Force
-eviction in regression tests and compare every signal exactly; separately
-measure full-minute process peaks. Keep the 90-second score/four-second-tail leaf-workspace
-limitation explicit; default SpoolOptions must support the complete bound. This is disk-backed capture, not block DSP.
+Coalesce incoming windows before spilling; write full effective chunks and the
+final partial chunk. Force eviction with single-sample/uneven input windows in
+a regression, checking physical write sizes and exact disk read-back.
+Keep the whole-array process() oracle independent. Normal exports use EQP-20:
+shared AudioComponent block contracts, default-zero per-input lookback,
+persistent state, absolute checked history leases and streamed output pages.
+Never fall back to whole-array processing for unsupported custom overrides.
+Preflight all effective factory instances before DSP. Preserve node/connection
+order and each observation's valid length. Large histories live in the shared
+spool and are read in tiles; retained observer archives remain separate from
+execution leases. Bound input reads and long-note generation as well as outputs.
+
+Before refactoring execution, run characterization edges on the old path, fix
+and record pre-existing failures, and freeze waveform/WAV hashes. Keep those
+pins; exercise the same assertions across tiny/odd/default blocks. Test initial
+padding, final partial blocks, serial delays, shared branches/nested aliases,
+FFT support, note/slide/choke boundaries, released/expired windows, arbitrary
+output counts, disk failures and early cancellation. Count unfinished staging
+pages against the same cache. Verify actual page reuse, not only counters. Test allocator fragmentation,
+partial commits, coalescing, stale/double releases, spill failure, short system
+writes, and public copies surviving reuse of the same arena addresses.
+Use rtol=0 and atol<=2e-12 only for demonstrated floating-operation differences;
+retain exact PCM/WAV checks. Run `python scripts/check_audio_blocks.py` and
+`python scripts/check_performance_spool.py`, then full video verification.
+Measure process peaks independently of the encoder, separating cache capacity,
+block scratch, active kernel/state and event metadata. The current logical song
+limit remains 90 seconds; this no longer licenses whole-duration DSP arrays.
 
 For string families (EQP-15), keep StringVoicing/GuitarStringDefinition as the
 single synthesis owner. Derive tuning/count-dependent graphs and bindings from

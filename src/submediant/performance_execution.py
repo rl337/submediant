@@ -157,7 +157,7 @@ def readonly(samples,dtype=np.float64):
 
 
 class PerformanceRenderer:
-    implementation_id='submediant.equipment-routing-pcm-v2'
+    implementation_id='submediant.equipment-block-pcm-v3'
 
     def __init__(self,factories: EquipmentFactories,spooler: SpoolingExecutor,parameters: ParameterResolver): self.factories,self.spooler,self.parameters=factories,spooler,parameters
 

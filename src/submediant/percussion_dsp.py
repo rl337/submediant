@@ -1,5 +1,7 @@
 """Procedural membrane, wire and inharmonic-plate excitation with local state."""
 from dataclasses import replace
+from .audio_component import AudioComponent,InputHistory
+from . import percussion_blocks as blocks
 import numpy as np
 from .component_model import RATE,require
 from .equipment_dsp import CompositeAudioComponent,DeviceAudio,random_for,SumAudio
@@ -16,7 +18,8 @@ def tapered_decay(size,seconds):
     return t,envelope
 
 
-class MembraneAudio:
+class MembraneAudio(AudioComponent):
+    process_block=blocks.membrane
     def __init__(self,piece,seed): self.piece,self.seed=piece,seed
     def process(self,events,inputs,frames):
         p=self.piece;d=p.body;out=np.zeros(frames)
@@ -30,7 +33,9 @@ class MembraneAudio:
         return DeviceAudio({'out':out},{})
 
 
-class WireAudio:
+class WireAudio(AudioComponent):
+    process_block=blocks.wires
+    def input_history(self): return (InputHistory('in',23),)
     def __init__(self,piece,seed): self.piece,self.seed=piece,seed
     def process(self,events,inputs,frames):
         p=self.piece;noise_out=np.zeros(frames);head=inputs['in']
@@ -44,7 +49,8 @@ class WireAudio:
         return DeviceAudio({'out':head+noise_out,'noise':noise_out},{})
 
 
-class CymbalAudio:
+class CymbalAudio(AudioComponent):
+    process_block=blocks.cymbal
     def __init__(self,piece,seed,ratio=1,gain=1): self.piece,self.seed,self.ratio,self.gain=piece,seed,ratio,gain
     def process(self,events,inputs,frames):
         p=self.piece;out=np.zeros(frames);local=tuple(e for e in events if e.piece==p.id)
@@ -73,7 +79,8 @@ class CymbalAudio:
         return DeviceAudio({'out':out},{})
 
 
-class KitBus:
+class KitBus(AudioComponent):
+    def process_block(self,events,inputs,block,state): return DeviceAudio({'out':inputs['in'].current()*self.gain},{})
     def __init__(self,gain): self.gain=gain.as_dsp_float()
     def process(self,events,inputs,frames): return DeviceAudio({'out':inputs['in']*self.gain},{})
 

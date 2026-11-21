@@ -415,25 +415,27 @@ the guitar factory implementation ID when introducing this articulation.
 Normal equipment WAV/video export MUST retain observations in one global cache
 of at most 30 million float64 samples, spilling older chunks to private temporary
 files. An extent MUST contain at most one million samples. Cache limits apply
-across signals, not per signal. Small configured caches MUST force real eviction
+across signals, not per signal. Incoming windows MUST be coalesced into extents
+of the configured chunk size (limited by cache capacity), with a partial extent
+allowed at signal end. Disk eviction MUST write complete extents rather than
+individual incoming samples or undersized processing windows. Small configured caches MUST force real eviction
 and exact read-back. Service-owned SpoolOptions and the executor MUST be injectable
 through EquipmentStudioConfig. Resource tuning MUST NOT change sound identity.
 
-The first implementation MAY run one complete leaf DSP operation at a time,
-with workspace bounded by the 90-second song/four-second tail limits.
-It MUST release completed leaf arrays after capture, preserve execution order,
-input padding, per-sample summation order and quantization, and expose the same
-observed signals as the batch reference. It MUST NOT claim a duration-independent
-DSP engine or a total-process 240 MB memory ceiling. Custom composites MUST
-provide an explicit compatible execution plan or fail rather than silently
-bypassing overridden processing. Effective injected leaf factories MUST execute.
+Normal export MUST use the bounded block lifecycle in EQP-20. The independent
+whole-array renderer MAY remain as a test oracle, with its existing allocation
+guard. Both paths MUST preserve execution order, zero padding, signal identities,
+valid lengths and quantization. Custom composites MUST provide an explicit
+compatible execution plan or fail rather than bypassing overridden processing.
+Effective injected leaf factories MUST execute.
 
 Video/history and final WAV writing MUST consume bounded slices. Readers MUST
 NOT implicitly materialize entire captures through NumPy conversion. Successful
 results MUST own their temporary files and provide close/context-manager cleanup;
 reads after close MUST fail. Disk, validation and export failures MUST clean the
 store and preserve staged-export guarantees in EQP-06. Extent metadata MUST be
-bounded. Tests MUST prove exact per-signal and WAV equality under eviction,
+bounded. Tests MUST prove exact WAV equality on acceptance fixtures and bounded
+per-signal numerical error under eviction,
 nondefault filters, custom factories and failure cleanup. Acceptance MUST measure
 batch/spool peak memory in separate processes and compare full-minute hashes.
 
@@ -579,6 +581,51 @@ silence on guitars/bass, entire decoded ALAC PCM equality, exact video frame
 count and timed proof frames, and a non-silent AAC playback derivative. Media,
 caches, proofs and reports MUST remain ignored build artifacts. Full tests,
 Pocket parity and original Wiggle single/album pins MUST pass.
+
+### EQP-20: Scoped history and bounded block DSP
+
+Every built-in waveform component MUST inherit the common AudioComponent block
+contract. Per-input lookback defaults to zero. Runtime instances MUST persist
+across blocks; algorithm state (phase, RNG, envelopes, convolution kernels) MUST
+be separate from retained audio history. Generators MUST produce current spans,
+including long notes, without allocating a whole-note waveform.
+
+Normal export MUST execute bounded blocks in the existing dependency order.
+Offline node-major execution MAY retain upstream recordings on disk. History
+leases MUST share the spool backing rather than duplicate complete recordings.
+Absolute reads MUST reject lookahead, undeclared history, expired/released
+buffers and invalid clocks before reading storage. Known pre-start/end regions
+MAY be zero-padded; unavailable valid data MUST fail. Large historical reads
+MUST be tiled. All output ports and original signal lengths MUST be preserved.
+Parent nesting alone MUST NOT impose history retention on descendants.
+
+The shared cache budget MUST include unfinished route and output pages.
+Cached and pending pages MUST reuse fixed-capacity backing storage; public
+observation arrays MUST remain unchanged after that storage is recycled.
+Writes MUST remain batched. History, block and extent sizes MUST be independently
+owned service options, injected through Config. Final PCM, observer capture and
+processing-history lifetimes MUST remain distinct. Exceptions, cancellation and
+encoder failures MUST release leases, staging pages, algorithm state and private
+files. Unsupported custom whole-array overrides MUST fail before any DSP runs;
+they MUST NOT silently inherit a different block algorithm.
+
+Tests MUST establish an independent pre-refactor waveform baseline before
+changing execution, record/fix discovered pre-existing defects separately, and
+freeze the oracle hashes. The same timing/routing assertions MUST then run on
+blocks around impulses, notes, bends/slides, chokes, releases, unequal branch
+ends, nested fan-out and serial delays. Tests MUST cover stale windows, eviction,
+cleanup, long-source allocation and partial FFT partitions. Exact arithmetic
+paths MUST remain exact; FFT operation-order differences MAY use at most 2e-12
+absolute error with zero relative tolerance. Acceptance fixtures MUST retain
+exact quantized PCM/WAV across tested block sizes. Renderer profile identity
+MUST describe the new execution implementation; old pins MUST NOT be rewritten
+to conceal drift. Imported Wiggle execution remains unchanged.
+
+Memory acceptance MUST measure short and long runs separately from video and
+report retained-cache capacity separately from process peak memory. Fixed block
+scratch space, active kernel/state storage and bounded event/extent metadata
+MUST be included in the explanation; a cache bound MUST NOT be presented as a
+total-process memory ceiling.
 
 ## Acceptance
 

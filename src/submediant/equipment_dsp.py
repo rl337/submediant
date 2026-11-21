@@ -1,7 +1,9 @@
 """Authored deterministic device algorithms, not measured commercial emulations."""
 from dataclasses import dataclass
 from hashlib import sha256
-from typing import Mapping,Protocol
+from typing import Mapping
+from .audio_component import AudioComponent,DeviceAudio,InputHistory
+from . import equipment_blocks as blocks
 
 import numpy as np
 
@@ -23,16 +25,6 @@ def random_for(seed,note_id):
 
 
 @dataclass(frozen=True)
-class DeviceAudio:
-    outputs: Mapping[str,np.ndarray]
-    internal: Mapping[SignalRef,np.ndarray]
-
-
-class AudioComponent(Protocol):
-    def process(self,notes: tuple[Note,...],inputs: Mapping[str,np.ndarray],frames: int) -> DeviceAudio: ...
-
-
-@dataclass(frozen=True)
 class CompositeExecutionPlan:
     component: ComponentDefinition
     children: tuple[tuple[str,AudioComponent],...]
@@ -50,7 +42,7 @@ class CompositeExecutionPlan:
         require(isinstance(self.notes,tuple) and all(isinstance(n,(Note,*EVENT_TYPES)) for n in self.notes),'Invalid composite spool notes')
 
 
-class CompositeAudioComponent:
+class CompositeAudioComponent(AudioComponent):
     """Execute declared internal cables against already constructed child objects."""
     def __init__(self,definition,children: Mapping[str,AudioComponent]):
         self.component=definition
@@ -169,7 +161,8 @@ class FretPressureEnvelope:
 
 
 
-class StringGenerators:
+class StringGenerators(AudioComponent):
+    process_block=blocks.strings
     def process(self,notes,inputs,frames): return DeviceAudio({'out':self.render(notes,frames)},{})
 
     def __init__(self,definition: GuitarStringDefinition | StringedInstrumentDefinition):
@@ -229,7 +222,8 @@ class StringGenerators:
         return output
 
 
-class StringSlide:
+class StringSlide(AudioComponent):
+    process_block=blocks.slide
     def process(self,notes,inputs,frames):
         output,squeak=self.render(notes,inputs['in'])
         return DeviceAudio({'out':output,'squeak':squeak},{})
@@ -251,7 +245,8 @@ class StringSlide:
         return strings+squeak,squeak
 
 
-class FingerLiftResonance:
+class FingerLiftResonance(AudioComponent):
+    process_block=blocks.lift
     def process(self,notes,inputs,frames):
         output,residual=self.render(notes,inputs['in'])
         return DeviceAudio({'out':output,'residual':residual},{})
@@ -305,7 +300,9 @@ class StringBank(CompositeAudioComponent):
         super().__init__(bank,{**{s.id:strings.create(s,definition.string_component(i)) for i,s in enumerate(definition.strings)},'sum':SumAudio()})
 
 
-class PickupTone:
+class PickupTone(AudioComponent):
+    process_block=blocks.pickup
+    def input_history(self): return (InputHistory('in',0 if self.tone==10 else 63),)
     def __init__(self,volume,tone,neck):
         self.gain=volume.as_dsp_float()/10;self.tone=tone.as_dsp_float();self.neck=neck
     def process(self,notes,inputs,frames):
@@ -332,7 +329,8 @@ class GuitarFactory:
     def create(self,definition: StringedInstrumentDefinition): return GuitarInstrument(definition,self.strings)
 
 
-class DrumGenerator:
+class DrumGenerator(AudioComponent):
+    process_block=blocks.pocket
     def process(self,notes,inputs,frames): return DeviceAudio({'out':self.render(notes,frames)},{})
 
     def __init__(self,definition,voice): self.definition,self.voice=definition,voice
@@ -350,7 +348,8 @@ class DrumGenerator:
         return output
 
 
-class SumAudio:
+class SumAudio(AudioComponent):
+    def process_block(self,notes,inputs,block,state): return DeviceAudio({'out':blocks.current(inputs)},{})
     def process(self,notes,inputs,frames): return DeviceAudio({'out':inputs['in']},{})
 
 
@@ -367,7 +366,9 @@ class DrumKitFactory:
         return DrumKitInstrument(definition,tuple(DrumGenerator(definition,v) for v in definition.voices))
 
 
-class Amplifier:
+class Amplifier(AudioComponent):
+    process_block=blocks.amplifier
+    def input_history(self): return (InputHistory('in',self.definition.filter_frames-1),)
     def __init__(self,definition): self.definition=definition
 
     def process(self,notes,inputs,frames):
@@ -399,24 +400,34 @@ def finite_convolve(values,kernel,frames):
     return np.fft.irfft(np.fft.rfft(values,size)*np.fft.rfft(kernel,size),size)[:min(frames,count)]
 
 
-class CabinetToneFilter:
+class CabinetToneFilter(AudioComponent):
+    def input_history(self): return (InputHistory('in',len(self.taps)-1),)
+    def process_block(self,notes,inputs,block,state): return DeviceAudio({'out':blocks.convolve(inputs['in'],self.taps,block)},{})
     def __init__(self,taps): self.taps=taps
     def process(self,notes,inputs,frames):
         return DeviceAudio({'out':finite_convolve(inputs['in'],self.taps,frames)},{})
 
 
-class ModalResonator:
-    def __init__(self,mode):
+class ModalResonator(AudioComponent):
+    def input_history(self): return (InputHistory('in',self.mode.frames-1),)
+    def process_block(self,notes,inputs,block,state):
+        if 'kernel' not in state: state['kernel']=self.kernel
+        return DeviceAudio({'out':blocks.convolve(inputs['in'],state['kernel'],block)},{})
+    def __init__(self,mode): self.mode=mode
+    @property
+    def kernel(self):
+        mode=self.mode
         n=np.arange(mode.frames);t=n/RATE
         kernel=np.sin(2*np.pi*mode.frequency_hz.as_dsp_float()*t)*np.exp(-np.log(1000)*t/mode.t60_seconds.as_dsp_float())
         fade=max(2,int(mode.frames*.05));kernel[-fade:]*=np.linspace(1,0,fade)
         at_mode=abs(np.sum(kernel*np.exp(-2j*np.pi*mode.frequency_hz.as_dsp_float()*t)))
-        self.kernel=kernel*(mode.gain.as_dsp_float()/max(at_mode,1e-15))
+        return kernel*(mode.gain.as_dsp_float()/max(at_mode,1e-15))
     def process(self,notes,inputs,frames):
         return DeviceAudio({'out':finite_convolve(inputs['in'],self.kernel,frames)},{})
 
 
-class SilentResonance:
+class SilentResonance(AudioComponent):
+    def process_block(self,notes,inputs,block,state): return DeviceAudio({'out':np.zeros(block.frames)},{})
     def process(self,notes,inputs,frames): return DeviceAudio({'out':np.zeros(frames)},{})
 
 
@@ -435,12 +446,14 @@ class CabinetFactory:
     def create(self,definition: CabinetDefinition): return Cabinet(definition)
 
 
-class AcousticRoom:
+class AcousticRoom(AudioComponent):
+    process_block=blocks.room
+    def input_history(self): return (InputHistory('in',self.definition.tail_frames),)
     def __init__(self,definition): self.definition=definition
     def process(self,notes,inputs,frames):
         output=np.zeros(frames)
         for reflection in self.definition.reflections:
-            count=min(len(inputs['in']),frames-reflection.delay_frames)
+            count=max(0,min(len(inputs['in']),frames-reflection.delay_frames))
             output[reflection.delay_frames:reflection.delay_frames+count]+=inputs['in'][:count]*reflection.gain.as_dsp_float()
         return DeviceAudio({'out':output},{})
 
@@ -450,12 +463,15 @@ class RoomFactory:
     def create(self,definition: RoomDefinition): return AcousticRoom(definition)
 
 
-class Mixer:
+class Mixer(AudioComponent):
+    def process_block(self,notes,inputs,block,state): return DeviceAudio({'out':blocks.current(inputs)*self.definition.gain.as_dsp_float()},{})
     def __init__(self,definition): self.definition=definition
     def process(self,notes,inputs,frames): return DeviceAudio({'out':inputs['in']*self.definition.gain.as_dsp_float()},{})
 
 
-class MixerChannelAudio:
+class MixerChannelAudio(AudioComponent):
+    process_block=blocks.mixer_channel
+    def input_history(self): return (InputHistory('in',127 if any(getattr(self.definition,n).as_dsp_float()!=0 for n in ('low','mid','high')) else 0),)
     def __init__(self,definition): self.definition=definition
     def process(self,notes,inputs,frames):
         d=self.definition;source=inputs['in']*10**(d.input_db.as_dsp_float()/20)

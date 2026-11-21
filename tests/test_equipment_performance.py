@@ -363,11 +363,11 @@ class EquipmentPerformanceTests(unittest.TestCase):
             def create(self,definition):
                 device=super().create(definition)
                 generator=device.children['strings'].children['string-1'].children['generator']
-                process=generator.process;value=self.value
+                process=generator.process_block;value=self.value
                 def invalid(*args):
                     result=process(*args)
                     return replace(result,outputs={'out':np.full(len(result.outputs['out']),value)})
-                generator.process=invalid
+                generator.process_block=invalid
                 return device
         class InvalidConfig(EquipmentStudioConfig):
             def get_guitar_factory_class(self): return InvalidGuitarFactory

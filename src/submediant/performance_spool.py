@@ -1,16 +1,14 @@
-"""Leaf-wise execution preserving batch DSP, with globally bounded captures.
-
-Leaf workspaces still depend on the validated song duration. Only retained
-observations and routing buffers are spooled; this is not block DSP.
-"""
+"""Offline node-major block DSP with checked, individually scoped histories."""
 from dataclasses import dataclass
 from hashlib import sha256
 from pathlib import Path
 from types import MappingProxyType
 import shutil
 import wave
+from contextlib import closing
 import numpy as np
 from .component_model import RATE,SignalRef,PortKind,Direction,require
+from .audio_component import AudioComponent,BlockOptions
 from .equipment_dsp import EquipmentFactories,CompositeAudioComponent,CompositeExecutionPlan
 from .signal_spool import SpoolOptions,SignalStoreBuilder,SignalStore
 
@@ -51,7 +49,7 @@ class SpooledPerformanceResult:
 
 
 class _Execution:
-    def __init__(self,writer,options): self.writer,self.options,self.serial=writer,options,0
+    def __init__(self,writer,options,blocks): self.writer,self.options,self.blocks,self.serial=writer,options,blocks,0
 
     def mix(self,sources,frames,key=None):
         if key is None: key=RouteBuffer(self.serial);self.serial+=1
@@ -70,13 +68,19 @@ class _Execution:
         self.writer.add_windows(key,windows(),frames)
         return key
 
-    def materialize(self,key,frames):
-        require(frames<=self.options.max_leaf_frames,'Leaf workspace frame limit exceeded')
-        reader=self.writer[key];require(len(reader)==frames,'Leaf input length mismatch')
-        result=np.empty(frames,dtype=np.float64)
-        for start in range(0,frames,self.options.read_samples):
-            stop=min(frames,start+self.options.read_samples);result[start:stop]=reader.read_slice(start,stop)
-        return result
+    def validate(self,device,definition,notes):
+        if isinstance(device,CompositeAudioComponent):
+            plan=device.spool_plan(notes)
+            require(isinstance(plan,CompositeExecutionPlan) and plan.component.id==definition.id and plan.component.ports==definition.ports,'Invalid composite spool plan')
+            require(plan.component.connections==definition.connections and tuple((path,c.ports,c.connections) for path,c in plan.component.walk())==tuple((path,c.ports,c.connections) for path,c in definition.walk()),'Runtime composite changed declared routing or observations')
+            require(plan.order==device.order and all(n in notes for n in plan.notes),'Invalid composite spool notes or order')
+            for name,child in plan.children:
+                self.validate(child,next(c for c in plan.component.children if c.id==name),plan.notes)
+        else:
+            require(isinstance(device,AudioComponent),'Component needs an explicit block implementation')
+            device.validate_blocks()
+            require(self.options.cache_samples>len([p for p in definition.ports if p.kind is PortKind.AUDIO and p.direction is Direction.OUTPUT]),'Cache too small for output staging')
+            require({d.port for d in device.input_history()}<={p.id for p in definition.ports if p.kind is PortKind.AUDIO and p.direction is Direction.INPUT},'History declared for missing input')
 
     def run(self,device,definition,path,notes,inputs,frames):
         expected={p.id for p in definition.ports if p.kind is PortKind.AUDIO and p.direction is Direction.OUTPUT}
@@ -109,31 +113,28 @@ class _Execution:
                     sources.setdefault(connection.target.port,[]).append((self.writer[source(connection.source)],None))
             require(set(sources)==expected,'Composite output port contract mismatch')
             return {port:self.mix(values,frames,SignalRef(path,port)) for port,values in sources.items()}
-        require(frames<=self.options.max_leaf_frames,'Leaf workspace frame limit exceeded')
-        arrays={port:self.materialize(key,frames) for port,key in inputs.items()}
-        result=device.process(notes,MappingProxyType(arrays),frames)
-        require(set(result.outputs)==expected,'Equipment output port contract mismatch')
-        outputs={}
-        for port,values in result.outputs.items():
-            require(isinstance(values,np.ndarray) and values.ndim==1 and len(values)==frames,'Invalid equipment waveform')
-            ref=SignalRef(path,port);self.writer.add(ref,values);outputs[port]=ref
-        for ref,values in result.internal.items():
-            require(ref.path[0]==definition.id,'Unexpected internal signal root')
-            require(isinstance(values,np.ndarray) and values.ndim==1 and len(values)==frames,'Invalid internal waveform')
-            self.writer.add(SignalRef((*path[:-1],*ref.path),ref.port),values)
-        return outputs
+        readers=MappingProxyType({port:self.writer[key] for port,key in inputs.items()})
+        refs=tuple(SignalRef(path,port) for port in sorted(expected))
+        def windows():
+            with closing(device.audio_blocks(notes,readers,frames,self.blocks)) as stream:
+                for result in stream:
+                    require(set(result.outputs)==expected and not result.internal,'Equipment block output contract mismatch')
+                    yield {SignalRef(path,port):values for port,values in result.outputs.items()}
+        self.writer.add_blocks(refs,windows(),frames)
+        return {port:SignalRef(path,port) for port in expected}
+
 
 
 class SpoolingExecutor:
-    def __init__(self,factories: EquipmentFactories,options: SpoolOptions): self.factories,self.options=factories,options
+    def __init__(self,factories: EquipmentFactories,options: SpoolOptions,blocks: BlockOptions): self.factories,self.options,self.blocks=factories,options,blocks
 
     def render(self,plan,render_id,expected=None):
-        require(all(p.output_frames<=self.options.max_leaf_frames for p in plan.devices),'Leaf workspace frame limit exceeded')
         with SignalStoreBuilder(self.options) as writer:
-            execution=_Execution(writer,self.options);completed=[]
-            for planned in plan.devices:
+            execution=_Execution(writer,self.options,self.blocks);completed=[]
+            devices=tuple(self.factories.factory_for(p.definition).create(p.definition) for p in plan.devices)
+            for planned,device in zip(plan.devices,devices): execution.validate(device,planned.definition.component,planned.notes)
+            for planned,device in zip(plan.devices,devices):
                 definition=planned.definition
-                device=self.factories.factory_for(definition).create(definition)
                 sources={}
                 for link in planned.inputs:
                     source=writer[completed[link.source_index][link.source_port]]

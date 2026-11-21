@@ -19,6 +19,7 @@ from .equipment_skin_config import EquipmentSkinConfig
 from .tabletop_board import TabletopBoardFactory
 from .performance_spool import SpoolingExecutor
 from .signal_spool import SpoolOptions
+from .audio_component import BlockOptions
 from .parameter_bindings import ParameterResolver
 from .percussion_factory import PercussionKitFactory
 
@@ -79,6 +80,7 @@ class EquipmentStudioConfig(EquipmentSkinConfig):
     def get_spooling_executor_class(self): return SpoolingExecutor
     def get_parameter_resolver_class(self): return ParameterResolver
     def get_spool_options(self): return SpoolOptions()
+    def get_block_options(self): return BlockOptions()
     def get_video_class(self): return PerformanceVideo
     def get_board_factory_class(self): return PerformanceBoardFactory
     def get_tabletop_board_factory_class(self): return TabletopBoardFactory
@@ -88,6 +90,7 @@ class EquipmentStudioConfig(EquipmentSkinConfig):
     def configure(self):
         super().configure()
         self.register_instance(SpoolOptions,self.get_spool_options())
+        self.register_instance(BlockOptions,self.get_block_options())
         self.register_instance(MusicalSong,self.song)
         self.register_instance(EquipmentStudioDefinition,self.studio)
         self.register_instance(PerformanceBinding,self.binding)
