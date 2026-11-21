@@ -1,0 +1,298 @@
+{
+  "bright-metal": {
+    "peak": 0.11736744137394842,
+    "attack_to_later_body_db": 4.896247563800994,
+    "loudest_20ms_start_ms": 1.5,
+    "energy_share_first_30ms_pct": 23.078296198072675,
+    "e90_ms": 381.4166666666667,
+    "centroid_hz": 4195.304959868997,
+    "dominant_peaks": [
+      {
+        "window_ms": [
+          0,
+          75
+        ],
+        "strongest": 2746.7,
+        "prominence_db": 8.49,
+        "narrow_46hz_energy_pct": 2.25,
+        "next_peaks": [
+          5093.3,
+          5186.7,
+          2906.7,
+          3413.3
+        ],
+        "sub1200_energy_pct": 0.0
+      },
+      {
+        "window_ms": [
+          85,
+          285
+        ],
+        "strongest": 3330.0,
+        "prominence_db": 22.88,
+        "narrow_46hz_energy_pct": 2.74,
+        "next_peaks": [
+          5190.0,
+          3610.0,
+          4570.0,
+          4545.0
+        ],
+        "sub1200_energy_pct": 0.0
+      },
+      {
+        "window_ms": [
+          300,
+          560
+        ],
+        "strongest": 1719.2,
+        "prominence_db": 40.06,
+        "narrow_46hz_energy_pct": 3.53,
+        "next_peaks": [
+          2853.8,
+          4569.2,
+          2126.9,
+          5192.3
+        ],
+        "sub1200_energy_pct": 0.0
+      },
+      {
+        "window_ms": [
+          600,
+          1150
+        ],
+        "strongest": 1720.0,
+        "prominence_db": 54.47,
+        "narrow_46hz_energy_pct": 6.59,
+        "next_peaks": [
+          2125.5,
+          2169.1,
+          2220.0,
+          2856.4
+        ],
+        "sub1200_energy_pct": 0.0
+      }
+    ]
+  },
+  "shorter-metal": {
+    "peak": 0.12069349747315904,
+    "attack_to_later_body_db": 6.253799484609097,
+    "loudest_20ms_start_ms": 1.375,
+    "energy_share_first_30ms_pct": 30.43434274136899,
+    "e90_ms": 274.9166666666667,
+    "centroid_hz": 4241.03992071731,
+    "dominant_peaks": [
+      {
+        "window_ms": [
+          0,
+          75
+        ],
+        "strongest": 2746.7,
+        "prominence_db": 8.36,
+        "narrow_46hz_energy_pct": 2.3,
+        "next_peaks": [
+          5186.7,
+          5093.3,
+          2906.7,
+          4573.3
+        ],
+        "sub1200_energy_pct": 0.0
+      },
+      {
+        "window_ms": [
+          85,
+          285
+        ],
+        "strongest": 5190.0,
+        "prominence_db": 29.29,
+        "narrow_46hz_energy_pct": 3.11,
+        "next_peaks": [
+          3330.0,
+          3610.0,
+          1720.0,
+          4570.0
+        ],
+        "sub1200_energy_pct": 0.0
+      },
+      {
+        "window_ms": [
+          300,
+          560
+        ],
+        "strongest": 1719.2,
+        "prominence_db": 42.66,
+        "narrow_46hz_energy_pct": 4.64,
+        "next_peaks": [
+          2126.9,
+          2853.8,
+          4569.2,
+          5192.3
+        ],
+        "sub1200_energy_pct": 0.0
+      },
+      {
+        "window_ms": [
+          600,
+          1150
+        ],
+        "strongest": 2125.5,
+        "prominence_db": 60.18,
+        "narrow_46hz_energy_pct": 8.79,
+        "next_peaks": [
+          1720.0,
+          2169.1,
+          2220.0,
+          2343.6
+        ],
+        "sub1200_energy_pct": 0.0
+      }
+    ]
+  },
+  "prior diffuse A/B crash": {
+    "peak": 0.1205306425690651,
+    "attack_to_later_body_db": -0.3195581930284651,
+    "loudest_20ms_start_ms": 89.08333333333333,
+    "energy_share_first_30ms_pct": 1.4841449745911146,
+    "e90_ms": 1122.7916666666667,
+    "centroid_hz": 2719.085114506799,
+    "dominant_peaks": [
+      {
+        "window_ms": [
+          0,
+          75
+        ],
+        "strongest": 2466.7,
+        "prominence_db": 6.44,
+        "narrow_46hz_energy_pct": 3.49,
+        "next_peaks": [
+          2520.0,
+          3226.7,
+          2386.7,
+          4360.0
+        ],
+        "sub1200_energy_pct": 10.29
+      },
+      {
+        "window_ms": [
+          85,
+          285
+        ],
+        "strongest": 1055.0,
+        "prominence_db": 11.13,
+        "narrow_46hz_energy_pct": 1.95,
+        "next_peaks": [
+          1230.0,
+          4295.0,
+          3710.0,
+          1530.0
+        ],
+        "sub1200_energy_pct": 14.16
+      },
+      {
+        "window_ms": [
+          300,
+          560
+        ],
+        "strongest": 2150.0,
+        "prominence_db": 11.26,
+        "narrow_46hz_energy_pct": 2.19,
+        "next_peaks": [
+          3130.8,
+          2800.0,
+          3192.3,
+          934.6
+        ],
+        "sub1200_energy_pct": 16.76
+      },
+      {
+        "window_ms": [
+          600,
+          1150
+        ],
+        "strongest": 1330.9,
+        "prominence_db": 10.67,
+        "narrow_46hz_energy_pct": 1.68,
+        "next_peaks": [
+          885.5,
+          2167.3,
+          954.5,
+          474.5
+        ],
+        "sub1200_energy_pct": 22.13
+      }
+    ]
+  },
+  "Virtuosity held-out reference": {
+    "peak": 0.197837558994581,
+    "attack_to_later_body_db": -1.9306373034403426,
+    "loudest_20ms_start_ms": 209.25,
+    "energy_share_first_30ms_pct": 2.532332561966184,
+    "e90_ms": 920.7916666666666,
+    "centroid_hz": 3580.1601988309567,
+    "dominant_peaks": [
+      {
+        "window_ms": [
+          0,
+          75
+        ],
+        "strongest": 413.3,
+        "prominence_db": 17.83,
+        "narrow_46hz_energy_pct": 18.43,
+        "next_peaks": [
+          3026.7,
+          733.3,
+          600.0,
+          3080.0
+        ],
+        "sub1200_energy_pct": 41.14
+      },
+      {
+        "window_ms": [
+          85,
+          285
+        ],
+        "strongest": 3145.0,
+        "prominence_db": 14.38,
+        "narrow_46hz_energy_pct": 5.11,
+        "next_peaks": [
+          3025.0,
+          5055.0,
+          5230.0,
+          3070.0
+        ],
+        "sub1200_energy_pct": 7.14
+      },
+      {
+        "window_ms": [
+          300,
+          560
+        ],
+        "strongest": 3238.5,
+        "prominence_db": 18.73,
+        "narrow_46hz_energy_pct": 7.68,
+        "next_peaks": [
+          3126.9,
+          3069.2,
+          434.6,
+          3226.9
+        ],
+        "sub1200_energy_pct": 7.01
+      },
+      {
+        "window_ms": [
+          600,
+          1150
+        ],
+        "strongest": 3767.3,
+        "prominence_db": 25.57,
+        "narrow_46hz_energy_pct": 3.6,
+        "next_peaks": [
+          3236.4,
+          3241.8,
+          3129.1,
+          3074.5
+        ],
+        "sub1200_energy_pct": 11.13
+      }
+    ]
+  }
+}

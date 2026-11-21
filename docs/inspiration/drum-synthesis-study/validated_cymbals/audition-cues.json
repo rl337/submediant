@@ -1,0 +1,74 @@
+[
+  {
+    "seconds": 0.0,
+    "kind": "crash",
+    "policy": "fixed",
+    "strength": "soft"
+  },
+  {
+    "seconds": 2.1,
+    "kind": "crash",
+    "policy": "fixed",
+    "strength": "medium"
+  },
+  {
+    "seconds": 4.2,
+    "kind": "crash",
+    "policy": "fixed",
+    "strength": "hard"
+  },
+  {
+    "seconds": 6.8,
+    "kind": "crash",
+    "policy": "combined",
+    "strength": "soft"
+  },
+  {
+    "seconds": 8.9,
+    "kind": "crash",
+    "policy": "combined",
+    "strength": "medium"
+  },
+  {
+    "seconds": 11.0,
+    "kind": "crash",
+    "policy": "combined",
+    "strength": "hard"
+  },
+  {
+    "seconds": 13.8,
+    "kind": "ride",
+    "policy": "fixed",
+    "strength": "soft"
+  },
+  {
+    "seconds": 15.9,
+    "kind": "ride",
+    "policy": "fixed",
+    "strength": "medium"
+  },
+  {
+    "seconds": 18.0,
+    "kind": "ride",
+    "policy": "fixed",
+    "strength": "hard"
+  },
+  {
+    "seconds": 20.6,
+    "kind": "ride",
+    "policy": "combined",
+    "strength": "soft"
+  },
+  {
+    "seconds": 22.7,
+    "kind": "ride",
+    "policy": "combined",
+    "strength": "medium"
+  },
+  {
+    "seconds": 24.8,
+    "kind": "ride",
+    "policy": "combined",
+    "strength": "hard"
+  }
+]

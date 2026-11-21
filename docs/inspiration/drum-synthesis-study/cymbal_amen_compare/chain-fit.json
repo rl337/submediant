@@ -1,0 +1,18 @@
+{
+  "highpass_hz": 176.22533131531972,
+  "presence_peak_hz": 758.4658115942287,
+  "presence_gain_db": 4.129554103344217,
+  "high_rolloff_hz": 6000.0,
+  "per_band_error_rms_db": {
+    "fit": [
+      8.86580811790457,
+      4.068081777828362
+    ],
+    "held": [
+      9.032326688977264,
+      4.159196913542067
+    ]
+  },
+  "second_start": 8.035916666666667,
+  "bases": "both exact same Rock render, filtered vs dry, matching mid-band RMS"
+}

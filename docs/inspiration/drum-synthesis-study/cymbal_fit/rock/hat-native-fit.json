@@ -1,0 +1,391 @@
+{
+  "commit": "122cdc86719d0b819dd15e66b72bfa13ee4409f2",
+  "sample_rate": 24000,
+  "zone": "bow",
+  "native_parameters": {
+    "tuning": 331.0,
+    "decay": 3.0,
+    "closed_decay": 0.82,
+    "bottom_ratio": 1.02,
+    "bell": 0.275,
+    "wash": 0.411,
+    "zone_decay_ratio": 0.8
+  },
+  "native_defaults": {
+    "tuning": 900.0,
+    "decay": 0.9,
+    "bell": 0.52,
+    "wash": 0.32,
+    "closed_decay": 0.08,
+    "bottom_ratio": 1.04
+  },
+  "valid_evaluations": 964,
+  "render_seeds": [
+    338,
+    723
+  ],
+  "voices": {
+    "hhc": {
+      "baseline": {
+        "e50_ms": 4.46,
+        "e90_ms": 11.92,
+        "e99_ms": 21.38,
+        "centroid_hz": 2521.2,
+        "bass_pct": 0.02
+      },
+      "fitted": {
+        "e50_ms": 26.08,
+        "e90_ms": 91.29,
+        "e99_ms": 192.92,
+        "centroid_hz": 3286.31,
+        "bass_pct": 0.1
+      },
+      "comparisons": [
+        {
+          "file": "../cymbal_refs/raw_wav/hhc_vl2_rr1.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 17.08,
+            "e90_ms": 69.33,
+            "e99_ms": 188.21,
+            "centroid_hz": 2587.09,
+            "bass_pct": 4.25
+          },
+          "baseline": {
+            "weighted_distance": 11.38740880425631,
+            "spectrum_db_mae": 4.3463959440367805,
+            "envelope_db_mae": 18.37798159300223,
+            "evolving_spectrum_db_mae": 12.891447512100077
+          },
+          "fitted": {
+            "weighted_distance": 3.1398989983776193,
+            "spectrum_db_mae": 2.1735777103948,
+            "envelope_db_mae": 4.298914803788296,
+            "evolving_spectrum_db_mae": 2.967043672861255
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hhc_vl2_rr2.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 15.71,
+            "e90_ms": 66.04,
+            "e99_ms": 177.21,
+            "centroid_hz": 2449.1,
+            "bass_pct": 3.84
+          },
+          "baseline": {
+            "weighted_distance": 11.224617557441576,
+            "spectrum_db_mae": 4.566825131633215,
+            "envelope_db_mae": 17.735185810447234,
+            "evolving_spectrum_db_mae": 12.835901970928376
+          },
+          "fitted": {
+            "weighted_distance": 3.0469542602873756,
+            "spectrum_db_mae": 2.2592396689468526,
+            "envelope_db_mae": 3.9895112557243673,
+            "evolving_spectrum_db_mae": 2.91029661077219
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hhc_vl2_rr3.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 17.08,
+            "e90_ms": 69.21,
+            "e99_ms": 186.12,
+            "centroid_hz": 2720.66,
+            "bass_pct": 3.05
+          },
+          "baseline": {
+            "weighted_distance": 11.43550153269975,
+            "spectrum_db_mae": 4.358160710169583,
+            "envelope_db_mae": 18.251700240348246,
+            "evolving_spectrum_db_mae": 13.347139715480962
+          },
+          "fitted": {
+            "weighted_distance": 3.110572157407203,
+            "spectrum_db_mae": 2.0386584155775442,
+            "envelope_db_mae": 4.244674401944934,
+            "evolving_spectrum_db_mae": 3.2067967506277983
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hhc_vl3_rr1.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 17.92,
+            "e90_ms": 65.21,
+            "e99_ms": 164.12,
+            "centroid_hz": 2642.19,
+            "bass_pct": 1.3
+          },
+          "baseline": {
+            "weighted_distance": 11.366210102061116,
+            "spectrum_db_mae": 4.962892373801012,
+            "envelope_db_mae": 17.57079511455743,
+            "evolving_spectrum_db_mae": 13.024465807664336
+          },
+          "fitted": {
+            "weighted_distance": 3.154047151780921,
+            "spectrum_db_mae": 2.4039812930505207,
+            "envelope_db_mae": 4.199564133917587,
+            "evolving_spectrum_db_mae": 2.7427031890550984
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hhc_vl3_rr2.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 16.46,
+            "e90_ms": 66.96,
+            "e99_ms": 178.12,
+            "centroid_hz": 2683.93,
+            "bass_pct": 1.81
+          },
+          "baseline": {
+            "weighted_distance": 11.094213912306593,
+            "spectrum_db_mae": 4.483090710490822,
+            "envelope_db_mae": 17.432282914455804,
+            "evolving_spectrum_db_mae": 12.935241532036216
+          },
+          "fitted": {
+            "weighted_distance": 3.0451908898872846,
+            "spectrum_db_mae": 2.1805229085227658,
+            "envelope_db_mae": 4.142621613124167,
+            "evolving_spectrum_db_mae": 2.775875276602698
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hhc_vl3_rr3.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 18.62,
+            "e90_ms": 68.96,
+            "e99_ms": 172.17,
+            "centroid_hz": 2688.63,
+            "bass_pct": 1.43
+          },
+          "baseline": {
+            "weighted_distance": 11.532915453083099,
+            "spectrum_db_mae": 4.787368622509297,
+            "envelope_db_mae": 17.9811810487599,
+            "evolving_spectrum_db_mae": 13.446859165502154
+          },
+          "fitted": {
+            "weighted_distance": 3.373914761075117,
+            "spectrum_db_mae": 2.5473025076094995,
+            "envelope_db_mae": 4.285089246001417,
+            "evolving_spectrum_db_mae": 3.3785689719929417
+          }
+        },
+        {
+          "file": "../cymbal_refs/salamander/hihatClosed_OH_F_1.wav",
+          "split": "independent-heldout",
+          "target": {
+            "e50_ms": 20.33,
+            "e90_ms": 50.83,
+            "e99_ms": 89.38,
+            "centroid_hz": 7213.2,
+            "bass_pct": 0.16
+          },
+          "baseline": {
+            "weighted_distance": 10.776733662210376,
+            "spectrum_db_mae": 7.121626700015113,
+            "envelope_db_mae": 14.634522503341628,
+            "evolving_spectrum_db_mae": 11.122659484671047
+          },
+          "fitted": {
+            "weighted_distance": 6.194570273528733,
+            "spectrum_db_mae": 5.718614972758763,
+            "envelope_db_mae": 7.1257202511984055,
+            "evolving_spectrum_db_mae": 5.424891447573295
+          }
+        }
+      ],
+      "target_pair_distance_mean": 0.7279677604234592,
+      "duration": 1.3
+    },
+    "hho": {
+      "baseline": {
+        "e50_ms": 30.42,
+        "e90_ms": 103.0,
+        "e99_ms": 213.62,
+        "centroid_hz": 2805.25,
+        "bass_pct": 0.0
+      },
+      "fitted": {
+        "e50_ms": 80.96,
+        "e90_ms": 314.0,
+        "e99_ms": 693.25,
+        "centroid_hz": 3934.53,
+        "bass_pct": 0.04
+      },
+      "comparisons": [
+        {
+          "file": "../cymbal_refs/raw_wav/hho_vl2_rr1.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 155.04,
+            "e90_ms": 789.17,
+            "e99_ms": 2022.12,
+            "centroid_hz": 2514.71,
+            "bass_pct": 0.62
+          },
+          "baseline": {
+            "weighted_distance": 10.225286795921026,
+            "spectrum_db_mae": 4.065454534484987,
+            "envelope_db_mae": 17.15929320854225,
+            "evolving_spectrum_db_mae": 9.98632236095639
+          },
+          "fitted": {
+            "weighted_distance": 7.349634508125385,
+            "spectrum_db_mae": 5.0966355160076535,
+            "envelope_db_mae": 8.707123288499805,
+            "evolving_spectrum_db_mae": 9.501703708861221
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hho_vl2_rr2.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 152.46,
+            "e90_ms": 782.46,
+            "e99_ms": 1999.58,
+            "centroid_hz": 2541.08,
+            "bass_pct": 0.56
+          },
+          "baseline": {
+            "weighted_distance": 9.886886156307508,
+            "spectrum_db_mae": 3.854234615979667,
+            "envelope_db_mae": 16.541493912241627,
+            "evolving_spectrum_db_mae": 9.911699654721144
+          },
+          "fitted": {
+            "weighted_distance": 7.062221271364351,
+            "spectrum_db_mae": 4.869733113832613,
+            "envelope_db_mae": 8.25714441504581,
+            "evolving_spectrum_db_mae": 9.396092429186226
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hho_vl2_rr3.wav",
+          "split": "fit",
+          "target": {
+            "e50_ms": 145.96,
+            "e90_ms": 759.0,
+            "e99_ms": 2084.17,
+            "centroid_hz": 2519.68,
+            "bass_pct": 0.57
+          },
+          "baseline": {
+            "weighted_distance": 10.005438820977062,
+            "spectrum_db_mae": 3.7338776828042217,
+            "envelope_db_mae": 17.034235393731798,
+            "evolving_spectrum_db_mae": 9.821003722906024
+          },
+          "fitted": {
+            "weighted_distance": 7.240727828637539,
+            "spectrum_db_mae": 4.967829176811129,
+            "envelope_db_mae": 8.591321425035705,
+            "evolving_spectrum_db_mae": 9.44768716431648
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hho_vl3_rr1.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 172.42,
+            "e90_ms": 790.29,
+            "e99_ms": 1860.17,
+            "centroid_hz": 2409.42,
+            "bass_pct": 0.22
+          },
+          "baseline": {
+            "weighted_distance": 9.974999310859573,
+            "spectrum_db_mae": 3.4832419800088013,
+            "envelope_db_mae": 17.40995635967071,
+            "evolving_spectrum_db_mae": 9.481271312905037
+          },
+          "fitted": {
+            "weighted_distance": 7.552624528749909,
+            "spectrum_db_mae": 5.460464079122401,
+            "envelope_db_mae": 8.941849461184518,
+            "evolving_spectrum_db_mae": 9.30663410134192
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hho_vl3_rr2.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 188.83,
+            "e90_ms": 837.5,
+            "e99_ms": 2118.67,
+            "centroid_hz": 2317.38,
+            "bass_pct": 0.12
+          },
+          "baseline": {
+            "weighted_distance": 10.341591642154993,
+            "spectrum_db_mae": 3.85094130663977,
+            "envelope_db_mae": 17.77112546977594,
+            "evolving_spectrum_db_mae": 9.855843074257168
+          },
+          "fitted": {
+            "weighted_distance": 7.848144444136788,
+            "spectrum_db_mae": 5.532414500659101,
+            "envelope_db_mae": 9.5009656215212,
+            "evolving_spectrum_db_mae": 9.570817088409552
+          }
+        },
+        {
+          "file": "../cymbal_refs/raw_wav/hho_vl3_rr3.wav",
+          "split": "same-kit-heldout",
+          "target": {
+            "e50_ms": 155.58,
+            "e90_ms": 753.0,
+            "e99_ms": 1923.25,
+            "centroid_hz": 2558.64,
+            "bass_pct": 0.37
+          },
+          "baseline": {
+            "weighted_distance": 9.708678474410714,
+            "spectrum_db_mae": 3.3113408141220804,
+            "envelope_db_mae": 16.96022406044498,
+            "evolving_spectrum_db_mae": 9.365150947551744
+          },
+          "fitted": {
+            "weighted_distance": 7.151320537379216,
+            "spectrum_db_mae": 4.8359915857235745,
+            "envelope_db_mae": 8.643510861186222,
+            "evolving_spectrum_db_mae": 9.178349720622752
+          }
+        },
+        {
+          "file": "../cymbal_refs/salamander/hihatOpen_OH_F_1.wav",
+          "split": "independent-heldout",
+          "target": {
+            "e50_ms": 274.67,
+            "e90_ms": 1593.38,
+            "e99_ms": 2868.92,
+            "centroid_hz": 3337.77,
+            "bass_pct": 0.26
+          },
+          "baseline": {
+            "weighted_distance": 11.293301883100568,
+            "spectrum_db_mae": 4.780645680770562,
+            "envelope_db_mae": 19.032826195926027,
+            "evolving_spectrum_db_mae": 10.264783713625208
+          },
+          "fitted": {
+            "weighted_distance": 8.106542005285625,
+            "spectrum_db_mae": 4.809595120919672,
+            "envelope_db_mae": 11.031812727313058,
+            "evolving_spectrum_db_mae": 9.472116090602
+          }
+        }
+      ],
+      "target_pair_distance_mean": 0.7562528419545876,
+      "duration": 3.2
+    }
+  }
+}

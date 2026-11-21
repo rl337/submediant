@@ -1,0 +1,130 @@
+{
+  "accent": {
+    "voice": "snare",
+    "evaluations": 560,
+    "reference_counts": {
+      "fit": 4,
+      "held": 3
+    },
+    "params": [
+      1.280205,
+      1.738138,
+      0.633382,
+      0.72727,
+      0.629988,
+      1.337359,
+      1.066871
+    ],
+    "parameter_names": [
+      "fundamental",
+      "lower_heads",
+      "head_stack",
+      "low_wire",
+      "middle_wire",
+      "high_wire",
+      "decay_stretch"
+    ],
+    "scores": {
+      "approved": {
+        "fit": {
+          "score": 3.2111970565837327,
+          "frequency_db_mae": 4.047762525239365,
+          "envelope_db_mae": 1.786774772116034
+        },
+        "held": {
+          "score": 3.748302863267685,
+          "frequency_db_mae": 4.923198647908633,
+          "envelope_db_mae": 1.7478046353655308
+        }
+      },
+      "manual": {
+        "fit": {
+          "score": 3.0554060100383,
+          "frequency_db_mae": 3.816460557114369,
+          "envelope_db_mae": 1.7595563758276949
+        },
+        "held": {
+          "score": 3.4952502347809156,
+          "frequency_db_mae": 4.430575523653841,
+          "envelope_db_mae": 1.9026693375108
+        }
+      },
+      "optimized": {
+        "fit": {
+          "score": 2.0332453693569414,
+          "frequency_db_mae": 2.3500889946262347,
+          "envelope_db_mae": 1.4937548722767937
+        },
+        "held": {
+          "score": 2.453901099044319,
+          "frequency_db_mae": 2.827834129311897,
+          "envelope_db_mae": 1.8172043177779034
+        }
+      }
+    }
+  },
+  "ghost": {
+    "voice": "ghost",
+    "evaluations": 560,
+    "reference_counts": {
+      "fit": 6,
+      "held": 6
+    },
+    "params": [
+      0.888136,
+      1.720982,
+      0.610686,
+      0.72167,
+      1.042431,
+      1.347897,
+      1.03909
+    ],
+    "parameter_names": [
+      "fundamental",
+      "lower_heads",
+      "head_stack",
+      "low_wire",
+      "middle_wire",
+      "high_wire",
+      "decay_stretch"
+    ],
+    "scores": {
+      "approved": {
+        "fit": {
+          "score": 3.7306696107363355,
+          "frequency_db_mae": 5.188617419216357,
+          "envelope_db_mae": 1.2482179368379223
+        },
+        "held": {
+          "score": 4.571774410662867,
+          "frequency_db_mae": 5.718031977980212,
+          "envelope_db_mae": 2.6200385527981993
+        }
+      },
+      "manual": {
+        "fit": {
+          "score": 3.8058826201028815,
+          "frequency_db_mae": 5.305739988896499,
+          "envelope_db_mae": 1.2520714245894204
+        },
+        "held": {
+          "score": 4.655587670958589,
+          "frequency_db_mae": 5.847998033191012,
+          "envelope_db_mae": 2.62526732445473
+        }
+      },
+      "optimized": {
+        "fit": {
+          "score": 3.0201272279160474,
+          "frequency_db_mae": 4.0884119548562765,
+          "envelope_db_mae": 1.2011559360989006
+        },
+        "held": {
+          "score": 3.598259589279694,
+          "frequency_db_mae": 4.27216226591678,
+          "envelope_db_mae": 2.450803680411142
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,6 @@
+# Downloaded sources and generated research audio
+*.wav
+*.mp3
+*.flac
+*.ogg
+*.flac.part
