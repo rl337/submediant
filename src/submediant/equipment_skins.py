@@ -3,6 +3,7 @@ from abc import ABC,abstractmethod
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .performance_layout import Rect
+from .component_model import DisplayOrientation
 from dataclasses import dataclass
 from hashlib import sha256
 import math
@@ -94,6 +95,8 @@ class EquipmentSkin(ABC):
         return labels,values
 
     def hardware_minimum_size(self,element):
+        if element.kind is DisplayKind.LED_STRIP and element.orientation is DisplayOrientation.VERTICAL:
+            return 48,188
         width=156;labels,values=self.hardware_text(element,width)
         if element.kind is DisplayKind.LED_STRIP: return width,len(labels)*10+22
         if element.signal is not None: return width,len(labels)*10+62
@@ -112,6 +115,13 @@ class EquipmentSkin(ABC):
         lines=len(self.hardware_text(e,b.width)[0]);top=b.y+lines*10+4
         rms,peak=rms_peak(values);level=float(np.clip((20*np.log10(max(rms,1e-6))+60)/60,0,1))
         if e.kind is DisplayKind.LED_STRIP:
+            if e.orientation is DisplayOrientation.VERTICAL:
+                count=18;bottom=b.bottom-4;cell=(bottom-top-2*(count-1))/count
+                d.rounded_rectangle((b.x-2,top-2,b.right+2,b.bottom),radius=3,fill='#11150f',outline='#766a50')
+                for i in range(count):
+                    color=('#55dc70' if i<12 else '#f5c94b' if i<16 else '#f45d42') if i<round(level*count) else '#263023'
+                    y=bottom-(i+1)*cell-i*2;d.rectangle((b.x,y,b.right,y+cell),fill=color)
+                return
             count=18;gap=2;cell=(b.width-gap*(count-1))/count
             d.rounded_rectangle((b.x-2,top-2,b.right+2,top+13),radius=3,fill='#11150f',outline='#766a50')
             for i in range(count):
@@ -573,11 +583,11 @@ class MixerSkin(AmpSkin):
 
 class DrumMachineSkin(AmpSkin):
     def hardware_minimum_size(self,e):
-        if e.kind is DisplayKind.LED_STRIP: return 156,76
+        if e.kind is DisplayKind.LED_STRIP and e.orientation is DisplayOrientation.HORIZONTAL: return 156,76
         return super().hardware_minimum_size(e)
 
     def hardware_signal(self,image,theme,p,values,index):
-        if p.element.kind is not DisplayKind.LED_STRIP: return super().hardware_signal(image,theme,p,values,index)
+        if p.element.kind is not DisplayKind.LED_STRIP or p.element.orientation is DisplayOrientation.VERTICAL: return super().hardware_signal(image,theme,p,values,index)
         from PIL import ImageDraw
         b=p.box;d=ImageDraw.Draw(image);top=b.y+22;rms,peak=rms_peak(values)
         level=float(np.clip((20*np.log10(max(rms,1e-6))+60)/60,0,1))

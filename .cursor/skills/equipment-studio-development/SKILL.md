@@ -363,3 +363,28 @@ body departure/arrival so it cannot reverse immediately after the arc. Rotate
 from the actual jack normal, keep vertical-jack lateral behavior deterministic,
 and test endpoint tangents, protected shape, dash subdivision invariance and
 clearance of the whole assembly.
+
+For layout-only containers (EQP-22), use typed RowContainer (vertical rows),
+ColumnContainer (horizontal columns), DisplayItem and ChildPanelItem declarations
+on ComponentDefinition.arrangement. Put child references in one child-only
+ChildPanels region; surround it with parent controls through nested containers.
+Preserve exact references through parameter projection and explicit visibility;
+never turn containers into DSP nodes, paths, ports, compact ancestors or skins.
+Use the common measured plan in compound and tabletop layouts, preserve natural
+sizes and reject overflow rather than wrapping/shrinking. Protect arranged
+subtrees from ancestor text collapse; retain hidden-detail summaries exactly once
+below arranged content, measured through the skin and outside the enclosure.
+Include orientations explicitly in diagram identity while excluding them from
+audio identity. Measure and paint vertical LEDs through the
+selected skin. Run test_panel_arrangement.py, verify unchanged WAV/observations,
+then inspect a real guitar/xylophone frame and run the full suite. See
+[the arrangement guide](../../../docs/architecture/panel-arrangements.md).
+
+For string-family arrangements, reuse the shared guitar/bass declaration for
+four/six strings and one/two pickup columns. Arrange bowed strips from the actual
+pre-body string-bank outputs; keep level/color and body-gain/bite controls grouped
+and all four aggregate diagnostics distinct below. Apply ownership/power projection
+first and retain its surviving aliases; preserve full-detail child enclosures and
+family skins. Run test_string_panel_arrangement.py in both layout styles, compare
+all signal arrays and audio identity, and verify the accepted trio WAV pin. Inspect
+actual bowed, wood and white-resin proof frames under ignored build paths.

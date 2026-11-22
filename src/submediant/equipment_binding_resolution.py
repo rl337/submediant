@@ -83,7 +83,11 @@ def project_component(component,projection):
         # Collapse only fully empty implementation groups after parameter ownership
         # and explicit parent signal selection have removed their content.
         collapse=bool(children) and (projection.suppress_internal_signals or projection.root_displays is not None) and all(empty(ch) for ch in children)
-        return replace(c,panel=panel,children=children,exposed_interface_only=collapse)
+        arrangement=c.arrangement
+        if arrangement is not None:
+            from .panel_arrangement import project_arrangement
+            arrangement=project_arrangement(arrangement,tuple(e.id for e in c.panel.elements) if c.panel else (),tuple(e.id for e in elements))
+        return replace(c,panel=panel,children=children,exposed_interface_only=collapse,arrangement=arrangement)
     return visit(component)
 
 

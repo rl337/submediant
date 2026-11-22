@@ -48,6 +48,7 @@ class TabletopBoard:
             for g in (g for g in result.layout.groups if g.path[0]==key):
                 if len(g.path)>1: r.hardware_group(layer,t,g)
                 r.compartment(layer,t,g)
+                if g.summary:r.paint_flow(layer,t,g.summary.flow,{})
                 for index,line in enumerate(title_lines(g.title,g.box.width)):
                     r.text(layer,t,(g.box.x+12,g.box.y+7+index*12),line,10,True)
                 if len(g.path)==1:

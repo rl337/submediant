@@ -1,11 +1,12 @@
 """Component contracts shared by equipment, panel composition and observation."""
-from dataclasses import dataclass, fields, is_dataclass
+from dataclasses import dataclass, field, fields, is_dataclass
 from enum import Enum
 from hashlib import sha256
 import json
 import math
 import re
 from types import MappingProxyType
+from .panel_arrangement import PanelContainer
 from .ranged_values import RangedNumber,IntegerRange,FixedRange
 
 RATE=24000
@@ -107,6 +108,11 @@ class DisplayKind(Enum):
     SETTING='setting'
 
 
+class DisplayOrientation(Enum):
+    HORIZONTAL='horizontal'
+    VERTICAL='vertical'
+
+
 class NumericControlKind(Enum):
     READOUT='readout'
     KNOB='knob'
@@ -166,9 +172,11 @@ class DisplayElement:
     signal: SignalRef | None=None
     value: str | None=None
     numeric: NumericDisplay | None=None
+    orientation: DisplayOrientation=field(default=DisplayOrientation.HORIZONTAL,metadata={"identity":False})
 
     def __post_init__(self):
         identifier(self.id);text(self.label)
+        require(isinstance(self.orientation,DisplayOrientation) and (self.orientation is DisplayOrientation.HORIZONTAL or self.kind is DisplayKind.LED_STRIP),'Invalid display orientation')
         require(isinstance(self.kind,DisplayKind),'Expected typed display kind')
         if self.kind is DisplayKind.SETTING:
             require(self.signal is None and isinstance(self.value,str) and len(self.value)<=160,'Invalid setting display')
@@ -233,6 +241,7 @@ class ComponentDefinition:
     child_columns: int=3
     descendant_visibility: DescendantVisibility=DescendantVisibility()
     exposed_interface_only: bool=False
+    arrangement: PanelContainer | None=field(default=None,metadata={"identity":False})
 
     def __post_init__(self):
         identifier(self.id);text(self.label)
@@ -244,6 +253,9 @@ class ComponentDefinition:
         require(type(self.exposed_interface_only) is bool,'Invalid exposed-interface presentation')
         require(type(self.generator) is bool,'Invalid generator declaration')
         require(self.panel is None or isinstance(self.panel,ComponentPanel),'Expected typed component panel')
+        if self.arrangement is not None:
+            from .panel_arrangement import validate_arrangement
+            validate_arrangement(self.arrangement,(e.id for e in self.panel.elements) if self.panel else (), (c.id for c in self.children))
         require(len({p.id for p in self.ports})==len(self.ports),'Duplicate component port')
         require(len({c.id for c in self.children})==len(self.children),'Duplicate child component')
         require(len(self.children)<=32 and len(self.connections)<=128,'Component composition limit exceeded')

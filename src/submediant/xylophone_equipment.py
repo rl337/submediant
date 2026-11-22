@@ -4,7 +4,7 @@ from dataclasses import dataclass,field,replace
 from typing import ClassVar
 from .equipment_model import EquipmentDefinition,panel,wire
 from .component_model import (ComponentDefinition,ComponentPanel,DisplayElement,DisplayKind,SignalRef,
-                              InstrumentFamily,musical_in,audio_out,require,Presentation)
+                              DisplayOrientation,InstrumentFamily,musical_in,audio_out,require,Presentation)
 from .ranged_values import FixedRange,RangedNumber
 from .parameter_bindings import ParameterNode,ParameterSlot,ParameterAddress
 from .skin_model import NAVY
@@ -75,7 +75,10 @@ class XylophoneDefinition(MalletInstrumentDefinition):
         labels=('C','C#','D','D#','E','F','F#','G','G#','A','A#','B')
         root=panel(path,self.label,settings=(('mallet',self.mallet),('profile',self.profile.id)),signals=('out',))
         root=ComponentPanel(root.title,(*root.elements,*(DisplayElement(f'bar-{p}',f'{labels[p%12]}{p//12-1}',
-            DisplayKind.LED_STRIP,signal=SignalRef((*path,'bars'),f'bar-{p}')) for p in self.pitches)))
-        return self.project_component(ComponentDefinition(self.id,self.label,(musical_in(),audio_out()),(bank,),
+            DisplayKind.LED_STRIP,signal=SignalRef((*path,'bars'),f'bar-{p}'),orientation=DisplayOrientation.VERTICAL) for p in self.pitches)))
+        component=self.project_component(ComponentDefinition(self.id,self.label,(musical_in(),audio_out()),(bank,),
             (wire(None,'notes','bars','notes'),wire('bars','out',None,'out')),root,
             children_presentation=Presentation.COMPACT,exposed_interface_only=not self.show_components))
+        from .panel_arrangement import with_readout_bank,ColumnContainer
+        ids=tuple(e.id for e in component.panel.elements if e.id in {f'bar-{p}' for p in self.pitches})
+        return with_readout_bank(component,ids,ColumnContainer)

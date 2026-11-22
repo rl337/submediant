@@ -8,8 +8,9 @@ from .component_model import Presentation,Direction,PortKind,child_presentation,
 from .panel_visibility import VisibilityPlan
 from .rig_geometry import ModulePose,rotate_point,center_of
 from .performance_layout import (Rect,DisplayId,DisplayPlacement,ComponentGroup,PanelLayout,PartBox,
-    DiagramEndpoint,DiagramConnection,ConnectionEnd,connection_contracts,port_point,route,crosses_interior,rows_for)
+    place_arranged_panel,translate_group_summary,DiagramEndpoint,DiagramConnection,ConnectionEnd,connection_contracts,port_point,route,crosses_interior,rows_for)
 from .equipment_parameters import ROUTE_GAIN
+from .panel_arrangement import component_arrangement
 
 
 def title_lines(title,width):
@@ -27,7 +28,7 @@ def _pack(items,width,gap=8,priority=lambda element:0):
         for y in ys:
             for x in xs:
                 candidate=Rect(x,y,w,h)
-                if candidate.right<=width and all(not candidate.overlaps(Rect(max(0,r.x-gap),max(0,r.y-gap),r.width+gap,r.height+gap)) for _,r in placed):
+                if candidate.right<=width and all(not candidate.overlaps(Rect(max(0,r.x-gap),max(0,r.y-gap),r.right+gap-max(0,r.x-gap),r.bottom+gap-max(0,r.y-gap))) for _,r in placed):
                     choice=candidate;break
             if choice: break
         require(choice is not None,'Unable to pack measured hardware widgets')
@@ -35,7 +36,7 @@ def _pack(items,width,gap=8,priority=lambda element:0):
     return placed,max((r.bottom for _,r in placed),default=0)
 
 
-def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None):
+def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None,video=False):
     roots=[d.component for d in studio.devices];visibility=VisibilityPlan.derive(tuple(roots))
     count=sum(len(c.panel.elements) for root in roots for _,c in root.walk() if c.panel)
     require(0<count<=4096,'Declared panel metadata limit exceeded')
@@ -44,15 +45,33 @@ def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None):
     placements=[];groups=[];local={}
     external=[c for c in connection_contracts(studio) if not c[0]]
     def width(c,path,root=False):
+        if c.arrangement is not None:
+            plan=component_arrangement(c,bound[path[0]].renderer,visibility.children(c,path),
+                lambda child:(width(child,(*path,child.id)),1),Presentation.STANDARD,hardware=True)
+            return max(128,40+(plan.width if plan else 0))
         elements=c.panel.elements if c.panel else ()
         cols=min(4,ceil(sqrt(len(elements)))) if root and elements else 1
         if not elements and not visibility.children(c,path): return 128
         own=max(96,max((bound[path[0]].renderer.hardware_minimum_size(e)[0] for e in elements),default=156))*cols+8*max(0,cols-1)+32
         rows=rows_for(c,visibility,path)
         return max(own,max((sum(width(ch,(*path,ch.id)) for ch in row)+32*(len(row)-1)+32 for row in rows),default=own))
+    measured={}
     def place(c,path,x,y,w,mode=Presentation.STANDARD):
         renderer=bound[path[0]].renderer;title=c.panel.title if c.panel else c.label
         header=max(28,8+12*len(title_lines(title,w)))
+        if c.arrangement is not None:
+            children=visibility.children(c,path);cp=child_presentation(c,mode)
+            def child_size(child):
+                child_path=(*path,child.id);cw=width(child,child_path)
+                key=(child_path,cw,cp)
+                if key not in measured:
+                    p0,g0=len(placements),len(groups)
+                    ch=place(child,child_path,0,0,cw,cp)
+                    del placements[p0:];del groups[g0:]
+                    measured[key]=(cw,ch)
+                return measured[key]
+            plan=component_arrangement(c,renderer,children,child_size,mode,hardware=True)
+            return place_arranged_panel(c,path,x,y,w,header,mode,plan,place,placements,groups,hardware=True,summary=visibility.summary(path),metrics=renderer.flow_metrics(exact=video))
         elements=c.panel.elements if c.panel else ()
         cells,h=_pack([(e,*renderer.hardware_minimum_size(e)) for e in elements],w-32,priority=renderer.hardware_priority)
         for e,r in cells:
@@ -99,7 +118,7 @@ def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None):
         for i in range(p0,p1):
             p=placements[i];placements[i]=replace(p,box=replace(p.box,x=p.box.x+px,y=p.box.y+py))
         for i in range(g0,g1):
-            g=groups[i];groups[i]=replace(g,box=replace(g.box,x=g.box.x+px,y=g.box.y+py),child_top=g.child_top+py,child_bottom=g.child_bottom+py,
+            g=groups[i];groups[i]=replace(g,summary=translate_group_summary(g.summary,px,py),box=replace(g.box,x=g.box.x+px,y=g.box.y+py),child_top=g.child_top+py,child_bottom=g.child_bottom+py,
                 enclosure=replace(g.enclosure,x=g.enclosure.x+px,y=g.enclosure.y+py) if g.enclosure else None,
                 dividers=tuple(((a[0]+px,a[1]+py),(b[0]+px,b[1]+py)) for a,b in g.dividers))
     canvas_width=ceil(max(p.bounds[0]+p.bounds[2] for p in poses))+492;canvas_height=max(650+28*len(external),origin_y+packed_height+28);canvas_width+=canvas_width%2;canvas_height+=canvas_height%2
@@ -258,7 +277,7 @@ def with_bindings(layout,song,binding):
     delta=max(0,rows-1)*100
     if delta:
         poses=tuple(replace(p,box=(p.box[0],p.box[1]+delta,p.box[2],p.box[3])) for p in layout.poses)
-        groups=tuple(replace(g,box=replace(g.box,y=g.box.y+delta),child_top=g.child_top+delta,child_bottom=g.child_bottom+delta,
+        groups=tuple(replace(g,summary=translate_group_summary(g.summary,0,delta),box=replace(g.box,y=g.box.y+delta),child_top=g.child_top+delta,child_bottom=g.child_bottom+delta,
             enclosure=replace(g.enclosure,y=g.enclosure.y+delta) if g.enclosure else None,
             dividers=tuple(((a[0],a[1]+delta),(b[0],b[1]+delta)) for a,b in g.dividers)) for g in layout.groups)
         placements=tuple(replace(p,box=replace(p.box,y=p.box.y+delta)) for p in layout.placements)

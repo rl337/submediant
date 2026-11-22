@@ -120,7 +120,7 @@ class TextMetrics:
 
 def text_level(component,mode,visibility=None,path=None):
     visibility=visibility or VisibilityPlan();path=path or (component.id,)
-    if mode is Presentation.STANDARD: return None
+    if mode is Presentation.STANDARD or component.arrangement is not None: return None
     children=visibility.children(component,path)
     if not children: return 0 if mode is Presentation.TINY or visibility.summary(path) else None
     levels=[text_level(child,child_mode(component,mode),visibility,(*path,child.id)) for child in children]

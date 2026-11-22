@@ -7,7 +7,7 @@ import textwrap
 import numpy as np
 
 from .signal_spool import validate_signal
-from .component_model import RATE,DisplayKind,Presentation,require,identity
+from .component_model import RATE,DisplayKind,Presentation,require
 from .performance_execution import PerformanceResult
 from .studio_video import VideoEncoder
 from .equipment_skins import EquipmentSkinFactory
@@ -51,6 +51,7 @@ class PerformanceBoard:
                     for port in group.ports: r.port(self.base,t,port_point(group,port.id),port.kind)
                 continue
             r.compartment(self.base,t,group)
+            if group.summary:r.paint_flow(self.base,t,group.summary.flow,{})
             for i,line in enumerate(group_title_lines(group.title,group.box.width)):
                 r.text(self.base,t,(group.box.x+16,group.box.y+9+i*14),line,12,True)
             for port in group.ports: r.port(self.base,t,port_point(group,port.id),port.kind)
@@ -138,7 +139,7 @@ class PerformanceVideo:
             count=(result.frames*options.fps+RATE-1)//RATE
             command=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{board.base.width}x{board.base.height}',
                 '-r',str(options.fps),'-i','pipe:0','-i',str(wav),'-map','0:v:0','-map','1:a:0','-c:v','libx264','-threads','4',
-                '-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','alac','-metadata',f'title={title}','-metadata','comment=submediant.diagram-v2:'+identity(result.layout),'-movflags','+faststart',str(movie)]
+                '-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','alac','-metadata',f'title={title}','-metadata','comment=submediant.diagram-v3:'+result.layout.diagram_identity,'-movflags','+faststart',str(movie)]
             with errors.open('wb') as log:
                 proc=self.encoder.start(command,stdin=subprocess.PIPE,stderr=log)
                 try:

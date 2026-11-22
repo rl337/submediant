@@ -724,3 +724,49 @@ corrupt allocations and lengths, permitted overlapping cables with distinct colo
 curved component avoidance, multi-turn coils, impossible inventories, deterministic
 enumeration, injected policy, compact scenes and unchanged audio.
 Video identity MUST distinguish the resulting geometry without changing WAV pins.
+
+### EQP-22: Layout-only rows and columns
+
+Components MAY declare a typed, nested `arrangement` independent of the audio
+component tree. `RowContainer` MUST stack rows top-to-bottom; `ColumnContainer`
+MUST place columns left-to-right. The existing `ChildLayout.COLUMN` convention
+MUST retain its meaning for declarations without an arrangement.
+
+`DisplayItem` and `ChildPanelItem` MUST reference every owning display and direct
+child exactly once. Unknown, duplicated, missing, untyped and excessive-depth
+references MUST fail before DSP. All direct child references MUST belong to one
+child-only `ChildPanels` region, rendered with the existing rounded enclosure
+and straight sibling dividers. Parent controls MAY surround that region through
+nested containers, and MUST remain outside its enclosure. Containers MUST NOT
+create component paths, ports, signals, parameter ownership, compact declarations,
+skins, DSP nodes or connections.
+
+Both compound and tabletop layouts MUST use selected-skin measurements, preserve
+natural sizes and declared order, and reject canvas overflow without silently
+wrapping or shrinking. Empty regions resulting from authorized visibility
+projection MUST consume no space. Parameter projection MUST transform references
+alongside explicitly removed or surfaced fields, retaining exact effective
+coverage; it MUST NOT conceal an authored invalid reference. Text aggregation
+MUST preserve any retained explicit arrangement below it. Layout-only changes
+MUST preserve audio and observations; resulting diagram geometry MUST participate
+in video identity, including orientation even when geometry is unchanged. Existing
+hidden-detail summaries MUST remain visible exactly once beneath arranged content,
+measured by the selected skin and outside the child enclosure. Vertical LED displays MUST be measured and painted by the
+selected skin, observing the same signal as horizontal displays.
+
+The compact string-family interface MUST preserve declared string order and
+pickup count. Bowed per-string strips MUST observe the existing bank outputs
+before the common body response with fixed meter scaling. Output, pitched, bite
+and body diagnostics MUST remain distinct unless explicitly excluded by the
+owner's power projection. Full child-panel declarations and inherited family
+skins MUST remain intact. Parent projection MUST precede arrangement so hidden
+power displays are not reintroduced.
+
+Acceptance: `tests/test_string_panel_arrangement.py` covers four/six-string
+families, bowed full/hidden views, power projection, and exact signal/audio
+identity preservation. The accepted trio WAV remains pinned separately.
+`tests/test_panel_arrangement.py` covers both layout paths, nested
+geometry, surrounding controls, child enclosures, bounded validation, projection,
+compact inheritance, real string/bar outputs and exact WAV/observation parity.
+See [panel arrangements](../architecture/panel-arrangements.md) and the
+[equipment development skill](../../.cursor/skills/equipment-studio-development/SKILL.md).

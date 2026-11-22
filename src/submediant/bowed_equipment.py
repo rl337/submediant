@@ -121,9 +121,17 @@ class BowedInstrumentDefinition(EquipmentDefinition,ABC):
         output=ComponentDefinition('output','Instrument output',(audio_in(),audio_out()))
         root=panel(path,self.label,signals=('out','pitched','bite','body'))
         root=replace(root,elements=tuple(replace(e,id=e.id+'-signal') for e in root.elements))
-        return self.project_component(ComponentDefinition(self.id,self.label,(performance_in(),audio_out(),audio_out('pitched'),audio_out('bite'),audio_out('body')),(bank,body,output),
+        names=('C','C#','D','D#','E','F','F#','G','G#','A','A#','B')
+        strips=tuple(DisplayElement(f'string_{i+1}',f'String {i+1} / {names[s.open_pitch.as_int()%12]}{s.open_pitch.as_int()//12-1}',
+            DisplayKind.LED_STRIP,signal=SignalRef((*path,'strings'),s.id)) for i,s in enumerate(self.strings))
+        root=replace(root,elements=(*root.elements,*strips))
+        component=self.project_component(ComponentDefinition(self.id,self.label,(performance_in(),audio_out(),audio_out('pitched'),audio_out('bite'),audio_out('body')),(bank,body,output),
             (wire(None,'notes','strings','notes'),wire('strings','pitched','body','in'),wire('strings','pitched','output','in'),wire('strings','bite','output','in'),wire('body','out','output','in'),wire('output','out',None,'out'),
              wire('strings','pitched',None,'pitched'),wire('strings','bite',None,'bite'),wire('body','out',None,'body')),root,children_presentation=Presentation.COMPACT))
+        from .panel_arrangement import with_readout_bank,RowContainer
+        ids=tuple(e.id for e in component.panel.elements if e.id in {strip.id for strip in strips})
+        return with_readout_bank(component,ids,RowContainer,beside=True,
+            control_groups=(('level','color'),('body_gain','bite')),output_columns=2)
 
 
 @dataclass(frozen=True)

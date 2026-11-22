@@ -7,10 +7,11 @@ from .tabletop_cable_lengths import CablePolicy
 from .skin_model import ATOMCORE
 from .equipment_parameters import ROUTE_GAIN
 from .ranged_values import RangedNumber
-from .text_flow import TextFlowBlock,text_level,flow_tokens,wrap_tokens
-from .panel_visibility import VisibilityPlan
+from .text_flow import TextFlowBlock,FlowToken,TextRole,text_level,flow_tokens,wrap_tokens
+from .panel_visibility import VisibilityPlan,HiddenSummary
+from .panel_arrangement import component_arrangement,DisplayItem,ChildPanelItem
 from .rig_geometry import ModulePose
-from .component_model import (DisplayElement,Presentation,ChildLayout,Port,PortKind,Direction,child_presentation,require,integer,identifier,typed_tuple,number,text)
+from .component_model import (DisplayElement,Presentation,ChildLayout,Port,PortKind,Direction,child_presentation,require,integer,identifier,typed_tuple,number,text,identity)
 
 
 @dataclass(frozen=True)
@@ -56,6 +57,20 @@ class DisplayPlacement:
 
 
 @dataclass(frozen=True)
+class GroupSummary:
+    record: HiddenSummary
+    flow: TextFlowBlock
+    def __post_init__(self):
+        require(isinstance(self.record,HiddenSummary) and isinstance(self.flow,TextFlowBlock),'Expected typed group summary')
+        require(self.flow.path==self.record.path,'Hidden summary changed owner')
+        require(self.flow.tokens==summary_tokens(self.record),'Hidden summary changed wording or counts')
+
+
+def summary_tokens(summary):
+    return tuple(FlowToken(summary.path,word,TextRole.SUMMARY,summary=summary) for word in summary.label.split())
+
+
+@dataclass(frozen=True)
 class ComponentGroup:
     path: tuple[str,...]
     title: str
@@ -69,7 +84,10 @@ class ComponentGroup:
     dividers: tuple[tuple[tuple[int,int],tuple[int,int]],...]=()
     text_flow: tuple[str,...] | None=None
     hardware: bool=False
+    summary: GroupSummary | None=None
     def __post_init__(self):
+        require(self.summary is None or isinstance(self.summary,GroupSummary),"Expected typed group summary")
+        require(self.summary is None or self.text_flow is None,'Hidden summary cannot be duplicated in text flow')
         object.__setattr__(self,'path',tuple(identifier(p) for p in self.path))
         typed_tuple(self,'ports',Port)
         require(isinstance(self.box,Rect),'Expected component group rectangle')
@@ -251,6 +269,11 @@ class PanelLayout:
         for g in self.groups:
             require(canvas.contains(g.box),'Component group outside canvas')
             require(isinstance(g.presentation,Presentation),'Expected typed group presentation')
+            if g.summary:
+                flow=g.summary.flow;area=Rect(flow.x,flow.y,flow.width,flow.height)
+                require(g.summary.record.path==g.path and g.box.contains(area),'Hidden summary escaped its owner')
+                require(all(not area.overlaps(p.box) for p in self.placements if p.id.path==g.path),'Hidden summary overlaps a control')
+                require(g.enclosure is None or not area.overlaps(g.enclosure),'Hidden summary overlaps child enclosure')
             children=[other for other in self.groups if other.path[:-1]==g.path]
             require(g.text_flow or bool(children)==(g.enclosure is not None),'Compound panel needs exactly one child enclosure')
             if g.enclosure:
@@ -269,6 +292,11 @@ class PanelLayout:
                 require(c.scope in groups,'Connection refers to hidden or missing scope')
                 parent=groups[c.scope].box
                 require(all(parent.x<=x<=parent.right and parent.y<=y<=parent.bottom for x,y in c.points),'Internal connection escaped its compound panel')
+
+    @property
+    def diagram_identity(self):
+        # Orientation is presentation-only in DisplayElement's audio identity.
+        return identity((self,tuple((p.id,p.element.orientation) for p in self.placements)))
 
     @property
     def hardware(self): return bool(self.poses)
@@ -344,11 +372,14 @@ class PanelLayout:
                         require(placement.text_flow==flow.path and placement.fragments==flow.regions(path,element),'Text flow omitted or replaced a display fragment')
         for parent in {root.path[:-1] for root in projection.hidden if not root.interface_only}:
             summary=projection.summary(parent)
-            require(any(w.token.summary==summary for f in self.text_flows for w in f.words),'Hidden details require a visible summary')
+            flow_count=sum(any(w.token.summary==summary for w in f.words) for f in self.text_flows)
+            group_count=int(groups[parent].summary is not None and groups[parent].summary.record==summary)
+            require(flow_count+group_count==1,'Hidden details require exactly one visible summary')
         require(all(g.text_flow is None or g.text_flow in blocks for g in self.groups),'Unknown group text block')
         require(all(p.text_flow is None or p.text_flow in blocks for p in self.placements),'Unknown display text block')
         for path,group in groups.items():
             component=definitions[path];title=component.panel.title if component.panel else component.label
+            require(group.summary is None or group.summary.record==projection.summary(path),'Layout invented a hidden summary')
             require(group.title==title and group.ports==component.ports,'Layout changed declared component title or ports')
             for port in (() if group.text_flow and group.text_flow!=path else group.ports):
                 x,y=port_point(group,port.id)
@@ -420,6 +451,11 @@ def rows_for(component,visibility=None,path=None):
 
 def component_width(component,bound,presentation=Presentation.STANDARD,visibility=None,path=None):
     path=path or (component.id,)
+    if component.arrangement is not None:
+        children=visibility.children(component,path) if visibility else component.children
+        cp=child_presentation(component,presentation)
+        plan=component_arrangement(component,bound.renderer,children,lambda c:(component_width(c,bound,cp,visibility,(*path,c.id)),1),presentation)
+        return max(280,40+(plan.width if plan else 0))
     if text_level(component,presentation,visibility,path) is not None: return 1000
     sizes=[bound.renderer.measure(e,presentation) for e in component.panel.elements] if component.panel else []
     own=max(280,max((w+40 for w,h in sizes),default=0))
@@ -494,7 +530,7 @@ class PerformanceLayout:
     def build(self,studio,*,default_skin=None,video=False):
         if getattr(getattr(studio,'layout_style',None),'value',None)=='tabletop':
             from .tabletop_layout import build_tabletop
-            return build_tabletop(studio,self.skins,default_skin=default_skin,cable_policy=self.cable_policy)
+            return build_tabletop(studio,self.skins,default_skin=default_skin,cable_policy=self.cable_policy,video=video)
         components=[d.component for d in studio.devices]
         visibility=VisibilityPlan.derive(tuple(components))
         count=sum(len(c.panel.elements) for root in components for _,c in root.walk() if c.panel)
@@ -503,6 +539,7 @@ class PerformanceLayout:
         fallback=default_skin or getattr(studio,'skin',ATOMCORE)
         bound={d.component.id:self.skins.bind(d.resolved_skin(fallback) if hasattr(d,'resolved_skin') else getattr(d,'skin',None) or fallback) for d in studio.devices}
         content_width=max(600,max(component_width(c,bound[c.id],visibility=visibility) for c in components));placements=[];groups=[];flows=[]
+        measured={}
         def place(component,path,x,y,width,presentation=Presentation.STANDARD):
             title=component.panel.title if component.panel else component.label
             if text_level(component,presentation,visibility,path) is not None:
@@ -526,6 +563,20 @@ class PerformanceLayout:
                 text_group(component,path,presentation)
                 return boundary_height
             header=max(40,18+14*len(group_title_lines(title,width)))
+            if component.arrangement is not None:
+                renderer=bound[path[0]].renderer;cp=child_presentation(component,presentation)
+                children=visibility.children(component,path)
+                def child_size(c):
+                    child_path=(*path,c.id);w=component_width(c,bound[path[0]],cp,visibility,child_path)
+                    key=(child_path,w,cp)
+                    if key not in measured:
+                        p0,g0,f0=len(placements),len(groups),len(flows)
+                        h=place(c,child_path,0,0,w,cp)
+                        del placements[p0:];del groups[g0:];del flows[f0:]
+                        measured[key]=(w,h)
+                    return measured[key]
+                plan=component_arrangement(component,renderer,children,child_size,presentation)
+                return place_arranged_panel(component,path,x,y,width,header,presentation,plan,place,placements,groups,summary=visibility.summary(path),metrics=renderer.flow_metrics(exact=video))
             own=[];cursor=y+header
             if component.panel:
                 elements=component.panel.elements;renderer=bound[path[0]].renderer
@@ -585,3 +636,40 @@ class PerformanceLayout:
         musical=sum(any(p.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) and p.direction is Direction.INPUT for p in c.ports) for c in components)
         height=max(720,y,730+52*(external+musical));height+=height%2
         return PanelLayout(width,height,tuple(placements),tuple(groups),tuple(connections),text_flows=tuple(flows),visibility=visibility)
+
+
+def place_arranged_panel(component,path,x,y,width,header,mode,plan,place,placements,groups,*,hardware=False,summary=None,metrics=None):
+    """Emit exactly the measured leaves; layout containers own no semantic IDs."""
+    title=component.panel.title if component.panel else component.label
+    inset=20;top=y+header+16
+    if plan:
+        require(plan.width+2*inset<=width,'Arranged contents exceed measured panel width')
+        elements={e.id:e for e in component.panel.elements} if component.panel else {}
+        children={c.id:c for c in component.children}
+        for item,dx,dy,w,h in plan.leaves:
+            if isinstance(item,DisplayItem):
+                placements.append(DisplayPlacement(DisplayId(path,item.element),title,elements[item.element],Rect(x+inset+dx,top+dy,w,h),mode,hardware=hardware))
+            else:
+                actual=place(children[item.child],(*path,item.child),x+inset+dx,top+dy,w,child_presentation(component,mode))
+                require(actual==h,'Child panel measurement changed during placement')
+    enclosure=Rect(x+inset+plan.enclosure[0],top+plan.enclosure[1],plan.enclosure[2],plan.enclosure[3]) if plan and plan.enclosure else None
+    dividers=tuple(((x+inset+a[0],top+a[1]),(x+inset+b[0],top+b[1])) for a,b in plan.dividers) if plan else ()
+    port_height=(64 if hardware else 38)+(24 if hardware else 18)*max(sum(p.direction is direction for p in component.ports) for direction in Direction)
+    content_height=plan.height if plan else 0
+    summary_placement=None
+    if summary:
+        tokens=summary_tokens(summary);sy=top+content_height+12
+        words,sh=wrap_tokens(tokens,width-40,metrics,x=x+20,y=sy)
+        flow=TextFlowBlock(path,tokens,words,metrics.font,x+20,sy,width-40,sh)
+        summary_placement=GroupSummary(summary,flow);content_height+=12+sh
+    height=max(82,header+16+content_height+20,port_height)
+    groups.append(ComponentGroup(path,title,Rect(x,y,width,height),component.ports,enclosure.y if enclosure else top,
+        enclosure.bottom if enclosure else top,header,mode,enclosure,dividers,hardware=hardware,summary=summary_placement))
+    return height
+
+
+def translate_group_summary(summary,dx,dy):
+    if summary is None:return None
+    flow=summary.flow
+    return replace(summary,flow=replace(flow,x=flow.x+dx,y=flow.y+dy,
+        words=tuple(replace(word,x=word.x+dx,y=word.y+dy) for word in flow.words)))

@@ -168,8 +168,14 @@ class StringedInstrumentDefinition(EquipmentDefinition,ABC):
         if self.pickup_count==2:
             connections+=(wire('strings','out','bridge','in'),wire('neck','out','sum','in'),wire('bridge','out','sum','in'),wire('sum','out',None,'out'))
         else: connections+=(wire('neck','out',None,'out'),)
-        return self.project_component(ComponentDefinition(self.id,self.label,(musical_in(),audio_out()),children,connections,
+        component=self.project_component(ComponentDefinition(self.id,self.label,(musical_in(),audio_out()),children,connections,
             root_panel,children_presentation=Presentation.COMPACT,exposed_interface_only=not self.show_components))
+        if self.string_leds:
+            from .panel_arrangement import with_readout_bank,RowContainer
+            ids=tuple(e.id for e in component.panel.elements if e.id in {f'string_{i+1}' for i in range(len(self.strings))})
+            component=with_readout_bank(component,ids,RowContainer,beside=True,
+                control_groups=(('neck_volume','neck_tone'),('bridge_volume','bridge_tone')))
+        return component
 
 
 class ElectricGuitarDefinition(StringedInstrumentDefinition):
