@@ -1,0 +1,25 @@
+{
+  "version": "marimba-validation-v1",
+  "status": "Registered after prior exploration; conditional acoustic cross-pitch diagnostic, not independent validation",
+  "sources": {
+    "Marimba.yarn.mf.C3B3.aif": "9c721a1cfea0dd3db82cca962efe050bbfa1b0bc217032db4922ea9a155dde5e",
+    "Marimba.yarn.mf.C4B4.aif": "2e3be30d4a08948347ed4b0b563240306d61292e0cbfa86085852405f08eda94"
+  },
+  "training": [48, 50, 52, 54, 56, 58, 60, 62, 64, 66, 68, 70],
+  "prediction": [49, 51, 53, 55, 57, 59, 61, 63, 65, 67, 69, 71],
+  "geometry": "Fixed shared q=0.25 shape from archived marimba-geometry-v2; this geometry already used some prediction pitches",
+  "fundamentals": "Measured anchors for acoustic diagnostics; explicit equal temperament for both performance banks",
+  "objective": "Existing MarimbaFeatures: equal quarters temporal(8), absolute(11), relative(11), RMS/6; log-share floor1e-6; training residual divided by sqrt(12)",
+  "candidates": ["constant", "register"],
+  "primary": "register",
+  "law": "Shared gains2/3, contact and level. Constant has three shared T60s. Register has three low/high endpoint pairs, log-interpolated with u=(pitch-48)/23. Same bounds; no extrapolation outside48..71.",
+  "initialAcoustics": {"gains": [1, 0.1, 0.03], "t60_seconds": [1.5, 0.6, 0.3], "contact_tau_seconds": 0.0001, "level": 0.15},
+  "secondStart": {"gains": [1, 0.3, 0.1], "t60_seconds": [2, 1, 0.5], "contact_tau_seconds": 0.0005, "level": 0.1},
+  "bounds": {"gains": [0.001, 1], "t60_seconds": [0.06, 3], "contact_tau_seconds": [0.00001, 0.001], "level": [0.005, 0.3]},
+  "maxNfevPerStart": 40,
+  "actualTrainingRenderBudget": 32000,
+  "selection": "Converged training improvements only; authored prior fallback for constant, embedded fitted constant fallback for register. No selection or retuning from prediction results.",
+  "fourthMode": {"families": [0.25, 0.5, 0.7], "searchCents": 50, "minimumSearchHz": 2, "ambiguityDb": 6, "policy": "Use unchanged archived persistent-peak inventory; nearest candidate inside search window, reject unresolved neighbors/competing peaks. Report shared matches across families. No geometry reselection; absence not falsification without observability."},
+  "musicalProbe": "BWV846 opening16bars harmonic adaptation,4authoredendingbars; common84bpm, authored velocities,0.55master; no normalization; separate repeated-strike/roll/rest diagnostics",
+  "limitations": ["All recordings previously examined", "Geometry and material not identified", "Per-register law not a measured physical damping law", "Measured pitch anchors remove pitch prediction", "Missing fourth modes may reflect excitation or detection", "Only two seconds observed; longer tails unvalidated", "Linear velocity only", "Iowa source redistribution terms unresolved; local data only"]
+}

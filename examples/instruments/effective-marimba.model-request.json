@@ -1,0 +1,24 @@
+{
+  "format": "submediant.bar-model-request",
+  "version": 1,
+  "modelId": "effective-marimba-prior",
+  "physicalModel": {
+    "family": "undercut-elastic-bar",
+    "boundary": "free-free",
+    "shape": {"depth_fraction": 0.584616, "span_fraction": 0.638024, "flat_fraction": 0.25},
+    "shapeEvidence": {
+      "unit": "fraction",
+      "classification": "inferred-effective",
+      "source": "Rounded shared shape from exploratory marimba geometry study; nonunique and not a measured instrument."
+    },
+    "scalePolicy": "declared-fundamental",
+    "unknownDimensions": {"length": null, "width": null, "outerThickness": null, "density": null, "elasticModulus": null}
+  },
+  "notes": [
+    {"pitch": 48, "fundamentalHz": 130.812783, "frequencyEvidence": "Authored equal-temperament C3 anchor, not a measured fundamental.", "reference": null},
+    {"pitch": 55, "fundamentalHz": 195.997718, "frequencyEvidence": "Authored equal-temperament G3 anchor, not a measured fundamental.", "reference": null}
+  ],
+  "initialAcoustics": {"gains": [1, 0.1, 0.03], "t60_seconds": [1.5, 0.6, 0.3], "contact_tau_seconds": 0.0001, "level": 0.15},
+  "initialEvidence": "Authored demonstration coefficients, not fitted parameters or measured damping.",
+  "maxEvaluations": 40
+}

@@ -7,7 +7,7 @@ import tempfile
 import zipfile
 
 
-def child(root):
+def child(root,first='equipment'):
     root=root.resolve()
     import importlib.abc
     class NoResearch(importlib.abc.MetaPathFinder):
@@ -15,10 +15,13 @@ def child(root):
             if fullname=='PIL' or fullname.startswith('PIL.') or fullname in (
                 'submediant.reference_audio','submediant.mallet_response_graph',
                 'submediant.mallet_transfer_study','submediant.fitted_mallet_bridge',
-                'submediant.xylophone_fitting'):
+                'submediant.xylophone_fitting','submediant.bar_geometry','submediant.bar_auto_modeler',
+                'submediant.marimba_reference','submediant.register_bar_model'):
                 raise AssertionError('Audio runtime imported optional research/video: '+fullname)
     sys.meta_path.insert(0,NoResearch())
     sys.path.insert(0,str(root))
+    import importlib
+    importlib.import_module('submediant.sonic_model' if first=='sonic' else 'submediant.equipment_studio')
     import submediant
     assert Path(submediant.__file__).resolve().is_relative_to(root)
     from submediant import EquipmentStudio,EquipmentStudioDefinition
@@ -40,7 +43,15 @@ def child(root):
             assert result.frames>song.duration_frames
             hashes.append(result.wav_sha256)
     assert hashes[0]!=hashes[1]
-    print('Installed wheel: both mallets render; 38 recipes present; research/Pillow imports forbidden.')
+    from submediant.marimba_profile import load_marimba_profile
+    assert len(load_marimba_profile().pins)==24
+    definition=EquipmentStudioDefinition.from_dict(dict(format='submediant.equipment-studio',version=1,
+        id='marimba-wheel',devices=[dict(id='xylo',label='Marimba',kind='marimba'),
+        dict(id='mix',label='Master',kind='mixer',gain=1)],
+        connections=[dict(source=['xylo','out'],target=['mix','in'],gain=1)],master=['mix','out']))
+    with EquipmentStudio(definition).session(song,binding).export(root/'marimba.wav') as result:
+        assert result.frames>song.duration_frames and result.wav_sha256 not in hashes
+    print('Installed wheel: both xylophone mallets and marimba render; 38 recipes and 24 responses present; research/Pillow imports forbidden.')
 
 
 def check(wheel):
@@ -48,12 +59,15 @@ def check(wheel):
     with tempfile.TemporaryDirectory(prefix='submediant-wheel-') as directory:
         root=Path(directory)
         with zipfile.ZipFile(wheel) as archive:archive.extractall(root)
-        subprocess.run([sys.executable,'-I',str(Path(__file__).resolve()),'child',str(root)],
-                       cwd=root,check=True)
+        for first in ('equipment','sonic'):
+            subprocess.run([sys.executable,'-I',str(Path(__file__).resolve()),'child',str(root),'--first',first],
+                           cwd=root,check=True)
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('action',choices=('check','child'));parser.add_argument('path',type=Path)
+    parser.add_argument('--first',choices=('equipment','sonic'),default='equipment')
     args=parser.parse_args()
-    (check if args.action=='check' else child)(args.path)
+    if args.action=='check':check(args.path)
+    else:child(args.path,args.first)

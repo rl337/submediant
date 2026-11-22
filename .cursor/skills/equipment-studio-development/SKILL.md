@@ -5,6 +5,44 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
+For the experimental JSON auto-modeler follow
+[AMO-01–04](../../../docs/requirements/auto-modeler.md) and
+[the tool guide](../../../docs/guides/auto-modeler.md). Keep physical requests,
+offline calibration and runtime response artifacts separate. Read geometry from
+the request; reject unsupported physics, dimensions and pitches. Require explicit
+priors, hashed bounded clips and provenance. Count actual residual renders, support
+cancellation and retain the exact prior when fitting cannot improve it. Archive
+code/environment and bind report/model identities without a circular digest.
+Verify fresh-process playback with no reference/solver access or optimization
+execution. Report existing transitive SciPy dependencies honestly; do not refactor
+shared runtime imports merely to strengthen a research portability claim.
+
+For cross-pitch diagnostics, register the split and law before fitting, retain
+measured-frequency conditioning and earlier geometry/data exposure, and count
+actual renders rather than optimizer iterations. Verify constant-law embedding
+and bounded interpolation. Do not choose geometry from an unfitted-mode search;
+retain shared matches, ambiguity and unobserved peaks. Use explicit MusicalSong
+notes for sonic-model auditions, preflight all work before DSP, preserve repeated
+rings and full tails, and compare identical scores/gain without normalization.
+Keep source-measure mapping and newly authored cadences/rolls separate.
+
+For struck-bar family transfer, follow [BAR-01–05](../../../docs/requirements/struck-bar-transfer.md).
+Keep concrete modal responses separate from candidate ratio priors; use fitted
+participation amplitudes when geometry is unknown. Preserve historical renderers
+and test compatibility across their branches, mallets, pruning and tails. Freeze
+source/code/protocol/environment and all candidates before exclusive holdout access.
+Include late decay, relative coverage, absolute level and bound contacts; never
+change the selected candidate after test results. Keep coupling and licensing gaps
+explicit and treat new VM/native promotion as separately validated work.
+
+For effective geometry inversion, freeze peak assignments before expanding shape
+families and archive prior code/results. Separate normalized shape from arbitrary
+length/thickness/material scale. Preserve missing modes, all searched families,
+optimizer bounds, multi-start minima, mesh checks and sensitivity. Test free rigid
+motion, analytic beam roots and finer-mesh inverse recovery. Label representative
+selection as a preference and recordings already examined as in-sample; do not
+claim unique dimensions or complete acoustic fidelity from a modal-ratio fit.
+
 For native xylophone integration, follow [XYL-01–04](../../../docs/requirements/xylophone-equipment.md)
 and [the rendering guide](../../../docs/architecture/xylophone-equipment.md).
 Keep packaged recipes independent of research imports, verify every prepared PCM
@@ -388,3 +426,17 @@ first and retain its surviving aliases; preserve full-detail child enclosures an
 family skins. Run test_string_panel_arrangement.py in both layout styles, compare
 all signal arrays and audio identity, and verify the accepted trio WAV pin. Inspect
 actual bowed, wood and white-resin proof frames under ignored build paths.
+
+For native effective marimba (BAR-06), package the frozen 24-pitch response and
+canonical float64LE pins without reference audio. Keep profile loading lazy and
+offline fitting/FEM imports outside runtime. Inject the response renderer,
+kernel provider, bounded preparation options and factory; identity includes the
+resolved backend. Preflight before any DSP, retain immutable per-execution kernels,
+and test failure/cancellation cleanup. Reuse NAVY and the xylophone's shared
+vertical readout bank after projection, observing actual per-bar outputs.
+Preserve chronological strike accumulation and post-sum gain to retain the
+accepted Bach PCM. Check all pins, odd-block/spool signal parity, expression once,
+skin/visibility invariance, installed-wheel isolation and legacy xylophone pins.
+Render and inspect the ordinary serialized marimba and mixed mallet videos;
+verify full ALAC audio and frame counts. Keep numerical environment qualification,
+unresolved dataset licensing and unknown physical measurements explicit.

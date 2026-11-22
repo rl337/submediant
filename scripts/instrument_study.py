@@ -58,9 +58,24 @@ def main():
     bridge=commands.add_parser('bridge');bridge.add_argument('action',choices=('compare','check'))
     equipment=commands.add_parser('equipment');equipment.add_argument('action',choices=('package','score','render','check','video'))
     equipment.add_argument('--ffmpeg',type=Path)
+    native=commands.add_parser('marimba-equipment');native.add_argument('action',choices=('package','prepare','check','video','duet-video'))
+    native.add_argument('--ffmpeg',type=Path)
+    marimba=commands.add_parser('marimba');marimba.add_argument('action',choices=('fetch','develop','fit','evaluate','audition'))
+    geometry=commands.add_parser('marimba-geometry');geometry.add_argument('action',choices=('inspect','fit','audition'))
+    auto=commands.add_parser('auto-modeler');auto.add_argument('arguments',nargs=argparse.REMAINDER)
+    validation=commands.add_parser('marimba-validation');validation.add_argument('action',choices=('fetch-score','fit','evaluate','resonances','arrange','render'))
     args=parser.parse_args()
-    numerical=args.command in ('fit','evaluate','check','probe','vm','log-cabin','bridge','equipment')
+    numerical=args.command in ('fit','evaluate','check','probe','vm','log-cabin','bridge','equipment','marimba','marimba-geometry','auto-modeler','marimba-validation','marimba-equipment')
     bootstrap(numerical)
+    if args.command=='marimba-equipment':
+        from scripts.marimba_equipment_study import run
+        run(args.action,ffmpeg=args.ffmpeg);return
+    if args.command=='marimba-validation':
+        from scripts.marimba_validation_study import main as validation_main
+        validation_main([args.action]);return
+    if args.command=='auto-modeler':
+        from scripts.auto_modeler import main as auto_main
+        auto_main(args.arguments);return
     if args.command in ('fit','evaluate'):
         from scripts.mallet_transfer_experiment import main as experiment
         forwarded=[args.command]
@@ -89,6 +104,12 @@ def main():
         run(args.action)
     elif args.command=='bridge':
         from scripts.fitted_bridge_study import run
+        run(args.action)
+    elif args.command=='marimba-geometry':
+        from scripts.marimba_geometry_study import run
+        run(args.action)
+    elif args.command=='marimba':
+        from scripts.marimba_study import run
         run(args.action)
     elif args.command=='equipment':
         if args.action=='package':

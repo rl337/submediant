@@ -553,6 +553,10 @@ def _decode_device(data):
     skin=resolve_skin(data['skin']) if 'skin' in data else None
     kind=data['kind'];base=(data['id'],data['label'],data.get('modelVersion','1'))
     common={'id','label','kind','modelVersion','skin'}
+    if kind=='marimba':
+        from .marimba_equipment import MarimbaDefinition
+        require(set(data)<=common|{'level','showComponents'},'Unknown marimba setting')
+        return MarimbaDefinition(*base,skin=skin,level=data.get('level',.8),show_components=data.get('showComponents',True))
     if kind=='xylophone':
         from .xylophone_equipment import XylophoneDefinition
         require(set(data)<=common|{'level','mallet','showComponents'},'Unknown xylophone setting')
@@ -684,7 +688,8 @@ class EquipmentStudioDefinition:
         require(0<len(self.devices)<=24 and len({d.id for d in self.devices})==len(self.devices),'Duplicate or invalid equipment inventory')
         from .bowed_equipment import BowedInstrumentDefinition
         from .xylophone_equipment import XylophoneDefinition
-        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition)) for d in self.devices),'Unknown equipment definition')
+        from .marimba_equipment import MarimbaDefinition
+        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition)) for d in self.devices),'Unknown equipment definition')
         require(len(self.connections)<=128 and len({(c.source,c.target) for c in self.connections})==len(self.connections),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:

@@ -84,7 +84,7 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
             require(all(isinstance(i,str) and i.strip() for i in interpretation_identity),'Interpretation algorithms need explicit identities')
         else: resolved=part.events or part.notes
         if isinstance(device,MalletInstrumentDefinition):
-            require(not part.events,'Xylophone requires pitched note events')
+            require(not part.events,'Mallet instruments require pitched note events')
             device.validate_events(resolved)
         elif isinstance(device,StringedInstrumentDefinition):
             for n in part.notes:

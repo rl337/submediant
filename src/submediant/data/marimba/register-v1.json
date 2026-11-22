@@ -1,0 +1,766 @@
+{
+  "format": "submediant.pinned-marimba-profile",
+  "version": 1,
+  "id": "effective-marimba-register-v1",
+  "model": {
+    "format": "submediant.sonic-model",
+    "identity": "5723447a9ec4cd073a5d44affc4b57ba6fe2d5126f81e5fc8f3678d323396bca",
+    "modelId": "marimba-register-law",
+    "notes": [
+      {
+        "pitch": 48,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 130.8127826502993,
+              "t60_seconds": 2.461704925130671
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 524.7502757481763,
+              "t60_seconds": 2.999798926075447
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 1315.9838089375394,
+              "t60_seconds": 2.999391604660028
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 49,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 138.59131548843604,
+              "t60_seconds": 2.4666580679119106
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 555.9535509100564,
+              "t60_seconds": 2.5306960564708185
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 1394.2362783436972,
+              "t60_seconds": 2.5302809174541814
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 50,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 146.8323839587038,
+              "t60_seconds": 2.4716211768036946
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 589.0122693672063,
+              "t60_seconds": 2.1349506043779
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 1477.141881722001,
+              "t60_seconds": 2.134540055151771
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 51,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 155.56349186104046,
+              "t60_seconds": 2.476594271858616
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 624.0367615193711,
+              "t60_seconds": 1.8010910759034173
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 1564.9773088169036,
+              "t60_seconds": 1.8006938342765375
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 52,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 164.81377845643496,
+              "t60_seconds": 2.481577373169617
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 661.1439183532665,
+              "t60_seconds": 1.5194398676236223
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 1658.035702201239,
+              "t60_seconds": 1.5190618123917046
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 53,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 174.61411571650194,
+              "t60_seconds": 2.4865705008700663
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 700.457581555381,
+              "t60_seconds": 1.2818327413931923
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 1756.6276356123117,
+              "t60_seconds": 1.2814775871067892
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 54,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 184.9972113558172,
+              "t60_seconds": 2.4915736751338433
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 742.1089568220923,
+              "t60_seconds": 1.08138216715174
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 1861.082150462872,
+              "t60_seconds": 1.081051997266314
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 55,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 195.99771799087463,
+              "t60_seconds": 2.4965869161754197
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 786.2370517464826,
+              "t60_seconds": 0.9122776737336384
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 1971.7478539862461,
+              "t60_seconds": 0.9119733599336821
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 56,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 207.65234878997256,
+              "t60_seconds": 2.5016102442499393
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 832.9891397432579,
+              "t60_seconds": 0.7696174204397411
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 2088.994082680568,
+              "t60_seconds": 0.7693389506997448
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 57,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 220.0,
+              "t60_seconds": 2.5066436796533007
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 882.5212515600793,
+              "t60_seconds": 0.6492661071274453
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 2213.2121349350123,
+              "t60_seconds": 0.6490128407992373
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 58,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 233.08188075904496,
+              "t60_seconds": 2.51168724272224
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 934.9986960156798,
+              "t60_seconds": 0.5477351040515245
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 2344.8165769517905,
+              "t60_seconds": 0.5475059687790169
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 59,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 246.94165062806206,
+              "t60_seconds": 2.5167409538344114
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 990.5966117026782,
+              "t60_seconds": 0.4620813267732209
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 2484.246626322314,
+              "t60_seconds": 0.4618749691909055
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 60,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 261.6255653005986,
+              "t60_seconds": 2.521804833408473
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1049.5005514963525,
+              "t60_seconds": 0.38982192481936473
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 2631.9676178750788,
+              "t60_seconds": 0.38963682467396654
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 61,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 277.1826309768721,
+              "t60_seconds": 2.5268789019041638
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1111.9071018201128,
+              "t60_seconds": 0.3288623111672581
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 2788.4725566873944,
+              "t60_seconds": 0.32869686661729713
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 62,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 293.6647679174076,
+              "t60_seconds": 2.5319631798223905
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1178.0245387344125,
+              "t60_seconds": 0.2774354463422884
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 2954.283763444002,
+              "t60_seconds": 0.27728803665935425
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 63,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 311.1269837220809,
+              "t60_seconds": 2.537057687705311
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1248.0735230387422,
+              "t60_seconds": 0.23405061715326192
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 3129.954617633807,
+              "t60_seconds": 0.23391964780705107
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 64,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 329.6275569128699,
+              "t60_seconds": 2.542162446136413
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1322.287836706533,
+              "t60_seconds": 0.19745022531200954
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 3316.071404402478,
+              "t60_seconds": 0.19733415941559668
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 65,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 349.2282314330039,
+              "t60_seconds": 2.5472774757406005
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1400.915163110762,
+              "t60_seconds": 0.16657333336674768
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 3513.2552712246234,
+              "t60_seconds": 0.16647071264565375
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 66,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 369.9944227116344,
+              "t60_seconds": 2.552402797184278
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1484.2179136441846,
+              "t60_seconds": 0.1405249112532768
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 3722.164300925744,
+              "t60_seconds": 0.1404343690459985
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 67,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 391.99543598174927,
+              "t60_seconds": 2.5575384311754306
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1572.4741034929652,
+              "t60_seconds": 0.11854989201220721
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 3943.4957079724923,
+              "t60_seconds": 0.11847016028174984
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 68,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 415.3046975799451,
+              "t60_seconds": 2.5626843984637104
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1665.9782794865157,
+              "t60_seconds": 0.10001128462394437
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 4177.988165361136,
+              "t60_seconds": 0.09994119653563106
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 69,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 440.0,
+              "t60_seconds": 2.5678407198405186
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1765.0425031201587,
+              "t60_seconds": 0.08437170951705014
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 4426.424269870025,
+              "t60_seconds": 0.08431019879790203
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 70,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 466.1637615180899,
+              "t60_seconds": 2.5730074161390917
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1869.9973920313596,
+              "t60_seconds": 0.0711778215188047
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 4689.633153903581,
+              "t60_seconds": 0.07112391954210329
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      },
+      {
+        "pitch": 71,
+        "response": {
+          "contact_tau_seconds": 6.882914479373013e-05,
+          "evidence": "Geometry constrains modal frequencies. Contact, amplitudes and damping are effective acoustic coefficients; no material or coupling identification.",
+          "level": 1.0,
+          "modes": [
+            {
+              "amplitude": 0.12769584984594326,
+              "frequency_hz": 493.8833012561241,
+              "t60_seconds": 2.5781845082345827
+            },
+            {
+              "amplitude": 0.007615387136863616,
+              "frequency_hz": 1981.1932234053563,
+              "t60_seconds": 0.060047168715231566
+            },
+            {
+              "amplitude": 0.004112002592550807,
+              "frequency_hz": 4968.493252644628,
+              "t60_seconds": 0.06000000003745055
+            }
+          ],
+          "version": "effective-struck-bar-v1"
+        }
+      }
+    ],
+    "qualification": "Explicit equal-temperament C3\u2013B4 bank from an exploratory shared acoustic law. Geometry and recordings previously examined; no independent validation or measured dimensions. Velocity is linear amplitude only.",
+    "renderer": "submediant.effective-struck-bar-graph-v1",
+    "requestSha256": "e85472d941c862eb6d2bbfea87dd5873c480a6703b9bd98bd2371079fb5f798a",
+    "sampleRate": 24000,
+    "version": 1
+  },
+  "pins": [
+    {
+      "pitch": 48,
+      "frames": 72015,
+      "float64le_sha256": "a6774df4d1018eacc016a6048e36909a2d83e701c378a2f5b3e3a27812a76ed6"
+    },
+    {
+      "pitch": 49,
+      "frames": 60756,
+      "float64le_sha256": "bb9bea2e19cda776abf4f827f7219d1544832f3350dd9bfdf151f3f1d6b03285"
+    },
+    {
+      "pitch": 50,
+      "frames": 59338,
+      "float64le_sha256": "d07482a6e55db216dabd048bc9229bbe1a9dd4709d3123d82990492a437fc56c"
+    },
+    {
+      "pitch": 51,
+      "frames": 59458,
+      "float64le_sha256": "0095388ece26f533f965a678497f3ebbb552533c539867f29949d891f26b77db"
+    },
+    {
+      "pitch": 52,
+      "frames": 59577,
+      "float64le_sha256": "30d43c9d26faf7e42342bd62c154a9e1bb3253f9544331347d531ef63559813d"
+    },
+    {
+      "pitch": 53,
+      "frames": 59697,
+      "float64le_sha256": "c6ec73880b55eb7482453541089d68fb36165ca9243b949f70602cba2a51a05d"
+    },
+    {
+      "pitch": 54,
+      "frames": 59817,
+      "float64le_sha256": "4987d4fc7e890b52e70eaffb49678c495456a00b5f51c32ff7ac08b2cde07d57"
+    },
+    {
+      "pitch": 55,
+      "frames": 59938,
+      "float64le_sha256": "fda6b940f9fd45e60e91bf7816f1c86c81ae969614cf32bb2c4a3d03d66ffca9"
+    },
+    {
+      "pitch": 56,
+      "frames": 60058,
+      "float64le_sha256": "ba290b432a24b13238c90852573f255a0eb6553cb8a878628b06e22601a0dea5"
+    },
+    {
+      "pitch": 57,
+      "frames": 60179,
+      "float64le_sha256": "9adb9a3d33a43bce2eaf9690de01d61bb0a97ed7296cc3d88fb072bcbefccecb"
+    },
+    {
+      "pitch": 58,
+      "frames": 60300,
+      "float64le_sha256": "d4b270b97a959b1272d63becbfba3d487d71bcea4ae17b0dc97771f6a509fb9c"
+    },
+    {
+      "pitch": 59,
+      "frames": 60421,
+      "float64le_sha256": "bd7c7d980f2ecbb282d7e9d922a9cfe4f51ba1c9cec632c96d48285f5d8d2360"
+    },
+    {
+      "pitch": 60,
+      "frames": 60543,
+      "float64le_sha256": "fadeab2a36e535724f243b84722d2bb55c270e810487851afee2d9fd866d9bd9"
+    },
+    {
+      "pitch": 61,
+      "frames": 60665,
+      "float64le_sha256": "1257a8b770b6d4629a5aa21ebb6a24029f31a3c8aa0d92a95f6b5e7738ec99a2"
+    },
+    {
+      "pitch": 62,
+      "frames": 60787,
+      "float64le_sha256": "6d965b6fa2d987e72a56adde4bed8f2fb0120aea573480d98f1205ae92860ebc"
+    },
+    {
+      "pitch": 63,
+      "frames": 60909,
+      "float64le_sha256": "1b1f4efa12ebbf5ce53ffcfe8698d5fc205881602e16a1ee80d2e3f25a33b228"
+    },
+    {
+      "pitch": 64,
+      "frames": 61031,
+      "float64le_sha256": "85ef519dac12eb2075f027f861d442df457acacd88638ce73adf731f14943189"
+    },
+    {
+      "pitch": 65,
+      "frames": 61154,
+      "float64le_sha256": "848e36c9f2baaca66c8536fd8ed6dae7d9efe801f56d9c40ff50a7cab9f61211"
+    },
+    {
+      "pitch": 66,
+      "frames": 61277,
+      "float64le_sha256": "a47d97f95953ad68ab86409329a0be66ebc54350fcf6add40fce2e11e66529f0"
+    },
+    {
+      "pitch": 67,
+      "frames": 61400,
+      "float64le_sha256": "66a9cb736ba501da2ef5f9c8fba9eaaf4fed4034c76abe7fe8dfe8417d4035f4"
+    },
+    {
+      "pitch": 68,
+      "frames": 61524,
+      "float64le_sha256": "edd071bef6cb339c5d057f69f101cb45ca30377caea8eefe715c7f027dcf30e0"
+    },
+    {
+      "pitch": 69,
+      "frames": 61648,
+      "float64le_sha256": "26f5ad486f6e029ab986ba4333f6759fa8bc9e065279537a635f3f589f1e7c65"
+    },
+    {
+      "pitch": 70,
+      "frames": 61772,
+      "float64le_sha256": "a690a584d3dc17a4dde43c6fe1703b911d18d0218f63956378f18b60ce977f2d"
+    },
+    {
+      "pitch": 71,
+      "frames": 61896,
+      "float64le_sha256": "743e25754d7c189049ef140d514a5ed7fb12a0a2ae851aba5d26677c64a6b013"
+    }
+  ],
+  "numpyVersion": "2.5.5",
+  "scipyVersion": "1.18.1",
+  "qualification": "Effective fitted yarn-mallet response, not recovered physical dimensions. Reference dataset redistribution licensing and physical measurements remain unresolved. No reference recordings are packaged. Float64 pins qualify this numerical environment, not cross-platform bit identity."
+}

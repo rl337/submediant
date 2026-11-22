@@ -20,4 +20,4 @@ submediant = "submediant.cli:main"
 where = ["src"]
 
 [tool.setuptools.package-data]
-submediant = ["data/percussion/*.json", "data/bowed/*.json", "data/xylophone/*.json"]
+submediant = ["data/percussion/*.json", "data/bowed/*.json", "data/xylophone/*.json", "data/marimba/*.json"]

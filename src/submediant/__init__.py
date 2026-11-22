@@ -54,6 +54,8 @@ __all__+=('PerformanceMode','PerformanceOptions')
 
 from .xylophone_equipment import MalletInstrumentDefinition,XylophoneDefinition
 __all__+=('MalletInstrumentDefinition','XylophoneDefinition')
+from .marimba_equipment import MarimbaDefinition
+__all__+=('MarimbaDefinition',)
 
 from .panel_arrangement import RowContainer,ColumnContainer,DisplayItem,ChildPanelItem,ChildPanels
 from .component_model import DisplayOrientation
