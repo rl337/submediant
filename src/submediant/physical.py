@@ -49,7 +49,7 @@ def _straight(out,b,spacing=4):
                for i in range(1,n+1))
 
 
-def _route(a,b,via=(),coil=False,*,start_direction=None,end_direction=None,corner_radius=58.):
+def _route(a,b,via=(),coil=False,*,start_direction=None,end_direction=None,corner_radius=58.,lead_distance=None):
     """Tangent-aligned cubic Béziers joined by straight cable; no hard vertices.
 
     End directions are vectors in order of travel.  Optional slack is a real
@@ -65,7 +65,7 @@ def _route(a,b,via=(),coil=False,*,start_direction=None,end_direction=None,corne
         return [a]+_bezier(a,_vadd(a,tin,reach),_vadd(b,tout,-reach),b,
                            max(34,math.ceil(math.dist(a,b)/2)))
     points=[a,*via,b]
-    lead=min(29.,max(14.,math.dist(a,b)*.14))
+    lead=min(29.,max(14.,math.dist(a,b)*.14)) if lead_distance is None else lead_distance
     if start_direction:
         points.insert(1,_vadd(a,start_direction,lead))
     if end_direction:

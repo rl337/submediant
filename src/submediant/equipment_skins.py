@@ -132,10 +132,11 @@ class EquipmentSkin(ABC):
         from .physical import _cable
         d=ImageDraw.Draw(image);color=self.connection_color(theme,connection,index)
         if connection.kind is PortKind.AUDIO:
-            _cable(d,connection.physical_path,True,color,0,0)
+            _cable(d,connection.physical_path,True,color,0,0,jacket=connection.cable_color)
         else:
-            for i in range(0,len(connection.physical_path)-1,5):
-                d.line(connection.physical_path[i:i+3],fill='#71bfff',width=3)
+            from .patch_cable_geometry import dashed_runs
+            for points in dashed_runs(connection.physical_path):
+                d.line(points,fill=connection.cable_color or '#71bfff',width=3)
 
     def hardware_plug(self,image,theme,port,kind):
         from PIL import ImageDraw
@@ -303,6 +304,7 @@ class EquipmentSkin(ABC):
         for i,line in enumerate(textwrap.wrap(label,width=40)): self.text(image,theme,(x+28,y-2+i*12),line,10,color=color)
 
     def connection_color(self,theme,c,index):
+        if c.cable_color is not None:return c.cable_color
         return '#71bfff' if c.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) else theme.full_song.source_colors[index%len(theme.full_song.source_colors)]
 
     def flow_marker(self,image,theme,point,direction,color):

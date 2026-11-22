@@ -190,3 +190,26 @@ neutralization, zero/partial/full local weights and ramp boundaries, shared cloc
 block partitioning, real CLI behavior, identity and unsupported families. A mode
 comparison SHOULD use original unmarked material so local directions do not hide
 the differences between baseline modes.
+
+## BOW-08: Continuous slurred vibration
+
+An explicitly selected continuous bowed source MUST retain one carrier phase,
+actual frequency and effective harmonic drive per physical string across linked
+arco notes, including bow-direction changes. It MUST morph from the currently
+active coefficients when a second transition interrupts the first. Real rests,
+pizzicato and independent physical strings MUST retain their articulation and
+ownership; continuity MUST NOT mean a constant-volume performance.
+
+A studio MAY select bounded entry portamento for linked slurs. This policy MUST
+compose with the incoming authored bend/vibrato trajectory, anchoring its first
+frequency to the previous actual frequency and resolving toward the authored
+trajectory. This explicitly selected source policy is distinct from automatic
+editorial pitch, whose existing authored-control precedence remains unchanged.
+Transitions MUST use absolute frames, bounded state and instantaneous Nyquist
+protection without repeatedly masking stored coefficients. Algorithm/options
+identity MUST reach render pins. Existing default source and frozen baselines
+MUST remain available. Acceptance covers wide intervals, bow reversals, rapid
+interrupted transitions, authored pitch, low-register harmonic capacity, real
+rests, independent strings and exact processing-partition agreement.
+
+See the equipment-development skill and `tests/test_bowed_continuity.py`.

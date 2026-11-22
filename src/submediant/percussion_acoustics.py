@@ -1,5 +1,10 @@
 """Per-hit procedural preparation ownership and bounded acoustic playback."""
+from __future__ import annotations
 from dataclasses import dataclass
+from typing import TYPE_CHECKING
+if TYPE_CHECKING:
+    from .percussion_profiles import AcousticProfile
+    from .percussion_legacy import CymbalVoiceSpan
 from hashlib import sha256
 from pathlib import Path
 import tempfile
@@ -54,6 +59,13 @@ class PreparationStore:
         self.closed=True;self.hits.clear();self.temp.cleanup()
 
 
+@dataclass(frozen=True)
+class AcousticHitPlan:
+    event: DrumStrike
+    profile: AcousticProfile
+    span: CymbalVoiceSpan|None
+
+
 class AcousticExcitation(AudioComponent):
     def __init__(self,piece,seed,compiler): self.piece,self.seed,self.compiler=piece,seed,compiler
     def validate_blocks(self):
@@ -61,7 +73,16 @@ class AcousticExcitation(AudioComponent):
     def block_state(self,events,frames):
         strikes=[e.id for e in events if isinstance(e,DrumStrike) and e.piece==self.piece.id]
         require(len(set(strikes))==len(strikes),'Duplicate acoustic strike identity')
-        return {'preparation':PreparationStore(self.compiler)}
+        # audio_blocks supplies one fixed complete event sequence for this state.
+        # Resolve against full control context, but preserve matching hit order.
+        from .percussion_models import CymbalDefinition,selected_profile,cymbal_voice_span
+        p=self.piece;planned=[]
+        for event in events:
+            if not isinstance(event,DrumStrike) or event.piece!=p.id:continue
+            natural=selected_profile(p,event,events) if isinstance(p,CymbalDefinition) else p.profile
+            span=cymbal_voice_span(p,event,events) if isinstance(p,CymbalDefinition) else None
+            planned.append(AcousticHitPlan(event,natural,span))
+        return {'preparation':PreparationStore(self.compiler),'hits':tuple(planned)}
     def release_block_state(self,state):
         state['preparation'].close();state.clear()
     def process(self,events,inputs,frames):
@@ -78,12 +99,9 @@ class AcousticExcitation(AudioComponent):
         from .percussion_models import part_names
         return part_names(self.piece)
     def process_block(self,events,inputs,block,state):
-        from .percussion_models import CymbalDefinition,selected_profile,cymbal_voice_span
         p=self.piece;outputs={part:np.zeros(block.frames) for part in self.parts}
-        for event in events:
-            if not isinstance(event,DrumStrike) or event.piece!=p.id: continue
-            natural=selected_profile(p,event,events) if isinstance(p,CymbalDefinition) else p.profile
-            span=cymbal_voice_span(p,event,events) if isinstance(p,CymbalDefinition) else None
+        for planned in state['hits']:
+            event,natural,span=planned.event,planned.profile,planned.span
             length=span.frames if span is not None else natural.frames
             left=max(block.start,event.frame);right=min(block.end,event.frame+length)
             if right<=left or event.velocity==0 or p.level.as_dsp_float()==0: continue

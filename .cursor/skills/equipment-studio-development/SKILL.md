@@ -5,7 +5,7 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
-Read [EQP-01 through EQP-20](../../../docs/requirements/equipment-performance.md)
+Read [EQP-01 through EQP-21](../../../docs/requirements/equipment-performance.md)
 and the relevant model/lifecycle section of [the design](../../../docs/architecture/equipment-studios.md).
 
 - Keep musical data, part-to-device bindings, configured equipment definitions
@@ -135,8 +135,12 @@ Use rtol=0 and atol<=2e-12 only for demonstrated floating-operation differences;
 retain exact PCM/WAV checks. Run `python scripts/check_audio_blocks.py` and
 `python scripts/check_performance_spool.py`, then full video verification.
 Measure process peaks independently of the encoder, separating cache capacity,
-block scratch, active kernel/state and event metadata. The current logical song
-limit remains 90 seconds; this no longer licenses whole-duration DSP arrays.
+block scratch, active kernel/state and event metadata. The logical song
+limit is 240 authored seconds plus at most four seconds of processing tail, with
+8192 total note/strike/control events and 4096 per part. These are admission
+bounds, not allocation sizes. Test late absolute frames, exact tail boundaries,
+total/per-part event counts and fixed scratch; normal exports still use the
+unchanged shared spool cache and bounded current blocks.
 
 For string families (EQP-15), keep StringVoicing/GuitarStringDefinition as the
 single synthesis owner. Derive tuning/count-dependent graphs and bindings from
@@ -279,3 +283,46 @@ offline candidate path. Reload and verify serialized variants through normal
 playback/full video. Test zero/fractional gains, corrupt originals, candidate
 independence, alias protection and Config overrides. Describe onset loudness
 adaptation accurately; retained placement envelopes are not continuous controls.
+
+For dense full-length percussion, resolve immutable hit/profile/control spans once
+per component-owned render state, preserving original hit order and complete
+hat/choke context. Cache metadata, not natural-hit arrays; waveform preparation
+stays lazy and bounded. Avoid eager `setdefault` expressions that recompute whole
+histories on every block. Freeze pre-change float64 oracles and exercise several
+blocks, inactive windows, controls, empty caches and fresh states before optimizing.
+
+For opt-in continuous bowed sources (BOW-08), use ContinuousBowedConfig and typed
+owning options. Carry one physical-string phase, actual frequency and effective
+pre-mask harmonic coefficients through linked arco handoffs, including interrupted
+morphs and bow reversals. Compose bounded log-frequency entry glide with authored
+pitch only under the explicitly selected slur policy. Keep real rests, pizzicato,
+independent crossing strings and default source pins. Test low-register 65-partial
+capacity, wide-interval cancellation, reversal dynamics, rapid glides, exact block
+partitions and actual Config-selected export; do not claim physical energy conservation.
+
+For physical patch cables (EQP-21), allocate typed PatchSocket records per
+connection/end; preserve logical endpoints, unused ports and 24px socket spacing.
+Route wires independently with loose Bézier curves and permit cable overlaps.
+Use deterministic scene-distinct jacket colors with hash-collision handling.
+Keep module/outer padding near one-third of the dedicated-lane layout while
+preserving widget minima and the cover/legend. Use Config-owned CablePolicy for
+stock lengths and one illustrative scale. Fit tangent-aligned nested oval coils on free feeder sections, preferring the
+original 24px radius and varying turn radii so length remains visible. Use modest
+two-cubic feeder drape with endpoint tangents preserved, falling back toward zero
+only where clearance requires it. Fix the insertion point and feeder geometry
+before solving radius from the same unit polygon that is scaled for painting. Validate the actual painted path, including
+jacket/shadow clearance, against every rotated component footprint: no hiding
+wires underneath panels. Keep narrow terminal corridors only. Do not add a
+permanent slack strip, inter-cable avoidance, disconnected coils or per-wire
+scales. Verify overlap acceptance, distinct jacks/colors, length, smooth coils,
+rotated obstacles, compact scenes, bounded failures, policy injection and unchanged
+WAV; version diagram metadata separately.
+
+Separate semantic musical/performance links from audio cables. Use orthogonal
+schematic routes, no coils/stock lengths, and distance-based dashes with a solid
+terminal tail. Audio jacks get fixed outward strain relief, a 90-degree turn following the adjoining span and tangent continuation; reverse the destination terminal. Protect these
+pieces from drape/coil fitting and include their lengths in the total. Constrain
+body departure/arrival so it cannot reverse immediately after the arc. Rotate
+from the actual jack normal, keep vertical-jack lateral behavior deterministic,
+and test endpoint tangents, protected shape, dash subdivision invariance and
+clearance of the whole assembly.

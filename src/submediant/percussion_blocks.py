@@ -49,7 +49,9 @@ def cymbal(self,events,inputs,block,state):
     from .percussion_models import cymbal_voice_span
     p=self.piece;out=np.zeros(block.frames);local=tuple(e for e in events if e.piece==p.id)
     ratios=(.68,1,1.31,1.53,1.87,2.13,2.42,2.73,3.05,3.44,3.81,4.21,4.67,5.14,5.63,6.17,6.8,7.51)
-    spans=state.setdefault('spans',{e.id:cymbal_voice_span(p,e,local) for e in local if hasattr(e,'zone')})
+    if 'spans' not in state:
+        state['spans']={e.id:cymbal_voice_span(p,e,local) for e in local if hasattr(e,'zone')}
+    spans=state['spans']
     for e,left,right,end,offsets in active(local,p.id,block,lambda e:spans[e.id].frames):
         profile=next(v for v in p.excitations if v.zone is e.zone);span=spans[e.id]
         if e.id not in state:

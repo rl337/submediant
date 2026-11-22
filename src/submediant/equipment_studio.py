@@ -67,6 +67,9 @@ class EquipmentSession:
         return result
 
 
+from .tabletop_cable_lengths import CablePolicy
+
+
 class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
     def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding):
         self.song,self.studio,self.binding=song,studio,binding
@@ -100,6 +103,7 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
     def get_room_factory_class(self): return RoomFactory
     def get_mixer_factory_class(self): return MixerFactory
     def get_layout_class(self): return PerformanceLayout
+    def get_cable_policy(self): return CablePolicy()
     def get_renderer_class(self): return PerformanceRenderer
     def get_spooling_executor_class(self): return SpoolingExecutor
     def get_parameter_resolver_class(self): return ParameterResolver
@@ -128,6 +132,7 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
         self.register_instance(BowedInterpretationOptions,self._bowed_options_override)
         self.register_instance(SpoolOptions,self.get_spool_options())
         self.register_instance(BlockOptions,self.get_block_options())
+        self.register_instance(CablePolicy,self.get_cable_policy())
         self.register_instance(MusicalSong,self.song)
         self.register_instance(EquipmentStudioDefinition,self.studio)
         self.register_instance(PerformanceBinding,self.binding)

@@ -7,7 +7,7 @@ import textwrap
 import numpy as np
 
 from .signal_spool import validate_signal
-from .component_model import RATE,DisplayKind,Presentation,require
+from .component_model import RATE,DisplayKind,Presentation,require,identity
 from .performance_execution import PerformanceResult
 from .studio_video import VideoEncoder
 from .equipment_skins import EquipmentSkinFactory
@@ -138,7 +138,7 @@ class PerformanceVideo:
             count=(result.frames*options.fps+RATE-1)//RATE
             command=['ffmpeg','-nostdin','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{board.base.width}x{board.base.height}',
                 '-r',str(options.fps),'-i','pipe:0','-i',str(wav),'-map','0:v:0','-map','1:a:0','-c:v','libx264','-threads','4',
-                '-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','alac','-metadata',f'title={title}','-movflags','+faststart',str(movie)]
+                '-preset','veryfast','-crf','19','-pix_fmt','yuv420p','-c:a','alac','-metadata',f'title={title}','-metadata','comment=submediant.diagram-v2:'+identity(result.layout),'-movflags','+faststart',str(movie)]
             with errors.open('wb') as log:
                 proc=self.encoder.start(command,stdin=subprocess.PIPE,stderr=log)
                 try:

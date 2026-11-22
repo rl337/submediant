@@ -1,0 +1,101 @@
+{
+  "samplePositions": [
+    0,
+    30,
+    100,
+    500,
+    899,
+    900,
+    1000,
+    1450,
+    1600,
+    2500,
+    3599
+  ],
+  "qualification": "Original float64 hashes frozen before memoization; PCM hashes and selected floating samples are derived only after verifying those exact original hashes. Portable assertions allow numerical-library low-bit variation.",
+  "paths": {
+    "acoustic": {
+      "rawSha256": {
+        "contact": "d835665d841fc41f52cf0d334ccb5ac5c3126776dd645305c9b2eca8d7dfbf1e",
+        "resonance": "597af498db4447d18867b7518612783f0c3337e5cf5e4c63f6bfceea91e7653b",
+        "wash": "3574f458c783be3405579faffee3872f739f1d1de97243094674131fb853c017"
+      },
+      "pcmSha256": {
+        "contact": "f185c5f160fefccfd635bd9704cccc1919326232b642bc6e86c3edf504f312cc",
+        "resonance": "2fdb22457f76f52953eed18015ed7794a2648f4dfd7ee077289bf111ed9dfe53",
+        "wash": "d90df8c8d56cdc32c71aec8b2e2c31c938b9beae1e99b7361e576d1066b281ba"
+      },
+      "samples": {
+        "contact": [
+          0.0,
+          -0.0024876503017060847,
+          0.0021212695453361194,
+          0.0006635065610173498,
+          0.00012722864317968883,
+          0.00017700838900431138,
+          -0.00026871855805974515,
+          -0.00017403587659704263,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "resonance": [
+          0.0,
+          0.0,
+          0.0019347781931418203,
+          0.0003244448094396178,
+          0.0034495897839585707,
+          0.0038046323777324777,
+          -0.00018455825948750413,
+          0.00017355579646917294,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "wash": [
+          0.0,
+          0.0,
+          0.019256592007179753,
+          0.009150389061472388,
+          0.002417113583049879,
+          -0.008173641427695989,
+          -0.0043777903939705405,
+          0.009513969839515636,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    "legacy": {
+      "rawSha256": {
+        "out": "fe8110550408cd564a17fd03fdccf3c47cde7cf0ef7ca8e1d9c3d16c9f7e0d5e"
+      },
+      "pcmSha256": {
+        "out": "e70e9a62248e59dd84e21a462e0949cb533ebf9b27ffb3d61c1788756211efa1"
+      },
+      "samples": {
+        "out": [
+          0.0,
+          0.0,
+          -0.016100599142730748,
+          -0.009680301065310872,
+          0.00022865779033713352,
+          -0.016749602375040928,
+          -0.0044541785504793275,
+          0.0006730508070740817,
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  "rawHashEnvironment": {
+    "system": "Darwin",
+    "release": "27.2.0",
+    "machine": "arm64",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

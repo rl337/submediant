@@ -135,6 +135,22 @@ class BowedSource(AudioComponent):
         return DeviceAudio({'out':output},{})
 
 
+def bowed_frequencies(s,string):
+    n=s.note;t=s.t;frames=s.frames;depth=s.depth;cents=np.zeros(len(t));bends=n.string_event.bends
+    if bends:cents+=100*np.interp(frames-n.start_frame,[p.offset_frames for p in bends],[p.semitones for p in bends])
+    vib=n.string_event.vibrato
+    if vib:depth[:]=vib.depth_cents;start=vib.start_fraction;rate=vib.rate_hz
+    else:start=.55;rate=5.1
+    if n.pitch==string.open_pitch.as_int() or bends and vib is None:depth[:]=0
+    vibrato_t=t;vibrato_duration=s.duration
+    if vib is None and n.mode_contour is not None:
+        vibrato_t=(frames-n.mode_contour.start)/RATE;vibrato_duration=(n.mode_contour.stop-n.mode_contour.start)/RATE
+    entrance=np.clip((vibrato_t/vibrato_duration-start)/.15,0,1);cents+=depth*entrance*np.sin(2*np.pi*rate*vibrato_t)
+    f0=440*2**((n.pitch-69)/12);frequencies=f0*2**(cents/1200)
+    authored_frequency=frequencies if vib or bends else np.full(len(t),f0)
+    return frequencies,authored_frequency
+
+
 class HarmonicStringSource(BowedSource):
     def block_state(self,notes,frames):return HarmonicState(self.selected(notes))
     def weights(self,n):
@@ -149,18 +165,8 @@ class HarmonicStringSource(BowedSource):
     def process_block(self,notes,inputs,block,state):
         d=self.definition;pitched=np.zeros(block.frames)
         for s in excitation_spans(d,state.notes,block):
-            n=s.note;t=s.t;frames=s.frames;depth=s.depth;cents=np.zeros(len(t));bends=n.string_event.bends
-            if bends:cents+=100*np.interp(frames-n.start_frame,[p.offset_frames for p in bends],[p.semitones for p in bends])
-            vib=n.string_event.vibrato
-            if vib:depth[:]=vib.depth_cents;start=vib.start_fraction;rate=vib.rate_hz
-            else:start=.55;rate=5.1
-            if n.pitch==self.string.open_pitch.as_int() or bends and vib is None:depth[:]=0
-            vibrato_t=t;vibrato_duration=s.duration
-            if vib is None and n.mode_contour is not None:
-                vibrato_t=(frames-n.mode_contour.start)/RATE;vibrato_duration=(n.mode_contour.stop-n.mode_contour.start)/RATE
-            entrance=np.clip((vibrato_t/vibrato_duration-start)/.15,0,1);cents+=depth*entrance*np.sin(2*np.pi*rate*vibrato_t)
-            f0=440*2**((n.pitch-69)/12);frequencies=f0*2**(cents/1200)
-            authored_frequency=frequencies if vib or bends else np.full(len(t),f0)
+            n=s.note;t=s.t;frames=s.frames
+            frequencies,authored_frequency=bowed_frequencies(s,self.string)
             if state.previous!=n.id:
                 previous=state.last;state.transition=previous if previous and n.incoming_transition and n.incoming_transition.outgoing==previous.note.id else None
                 state.old_phase=state.phase;state.previous=n.id

@@ -112,3 +112,27 @@ All media, proofs, verification reports and caches remain ignored build outputs.
 For the subsequent amplitude-contour feature and original-study verification, see
 [bow amplitude and sustained-note shaping](bowed-amplitude.md). It supersedes the
 initial flat arco sustain while retaining an exact flat reproduction setting.
+
+### Opt-in continuous carrier and portamento
+
+`submediant.bowed_continuity.ContinuousBowedConfig` selects a constructor-injected
+`ContinuousHarmonicSourceFactory`. Pass this Config type as the second argument
+to `EquipmentStudio(definition, ContinuousBowedConfig)`. Subclass
+`get_continuous_bowed_options()` to return immutable `ContinuousBowedOptions`.
+Default studios retain the accepted source and waveform pins.
+
+Each physical string keeps a single phase accumulator, last actual frequency and
+65 effective harmonic coefficients. Linked arco handoffs smoothly morph drive
+coefficients over 480 frames (20 ms), including across bow reversals. Linked
+slurs additionally glide in log frequency for at most 1200 frames (50 ms), capped
+at 45% of the incoming note. The glide is a decaying correction to the incoming
+explicit bend/vibrato trajectory; it begins at the previous actual frequency,
+even during an interrupted glide. Détaché keeps its pitch articulation. Real
+rests and independent crossing strings retain their existing behavior.
+
+This replaces interference between two overlapping fixed-pitch carriers on the
+same string; it does not conserve measured physical energy. Authored dynamics
+still develop, and contact/body/room sources retain their separate state. Raw
+coefficients are retained before the instantaneous Nyquist mask, preventing
+repeated attenuation at subsequent handoffs. Tests compare isolated fundamental
+amplitude, exact partitions and a real Config-selected normal spooled export.

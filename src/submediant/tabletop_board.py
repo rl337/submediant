@@ -8,7 +8,7 @@ from .panel_visibility import VisibilityPlan
 from .equipment_skins import EquipmentSkinFactory
 from .rig_geometry import CaseLayers
 from .tabletop_layout import title_lines,validate_poses,validate_cable
-from .performance_layout import port_point
+from .performance_layout import port_point,ConnectionEnd
 
 
 class TabletopBoard:
@@ -40,7 +40,7 @@ class TabletopBoard:
             if c.scope: continue
             validate_cable(result.layout,c)
             bound=self.connection_skin(c);bound.renderer.hardware_cable(self.base,bound.definition,c,index)
-            self.plugs.extend((bound,result.layout.endpoint_port(endpoint),c.kind) for endpoint in (c.source,c.target))
+            self.plugs.extend((bound,result.layout.connection_port(c,end),c.kind) for end in ConnectionEnd)
         self.templates={}
         for key in self.boxes:
             layer,_=layers.begin(key);bound=self.skin_for((key,));r,t=bound.renderer,bound.definition
@@ -50,7 +50,13 @@ class TabletopBoard:
                 r.compartment(layer,t,g)
                 for index,line in enumerate(title_lines(g.title,g.box.width)):
                     r.text(layer,t,(g.box.x+12,g.box.y+7+index*12),line,10,True)
-                for port in g.ports: r.port(layer,t,port_point(g,port.id),port.kind)
+                if len(g.path)==1:
+                    for socket in result.layout.patch_sockets:
+                        if not socket.endpoint.is_part and socket.endpoint.path==g.path:
+                            port=next(p for p in g.ports if p.id==socket.endpoint.port)
+                            r.port(layer,t,socket.point,port.kind)
+                else:
+                    for port in g.ports:r.port(layer,t,port_point(g,port.id),port.kind)
             for index,c in enumerate(result.layout.connections):
                 if c.scope and c.scope[0]==key:
                     r.connection(layer,t,c,index)
@@ -61,10 +67,11 @@ class TabletopBoard:
             layers.end(key)
         legend_x=result.layout.width-390;y=590
         renderer.text(self.base,theme,(legend_x,y),'PATCH ROUTING',12,True)
+        renderer.text(self.base,theme,(legend_x,y-22),f'Cable scale: {result.layout.cable_policy.pixels_per_metre:g} px/m (illustrative)',9)
         for index,c in enumerate(c for c in result.layout.connections if not c.scope):
             bound=self.connection_skin(c)
-            label='.'.join((*c.source.path,c.source.port))+' -> '+'.'.join((*c.target.path,c.target.port))+f' x{c.gain.text}'
-            renderer.legend(self.base,theme,(legend_x,y+28+index*52),label,bound.renderer.connection_color(bound.definition,c,index))
+            label='.'.join((*c.source.path,c.source.port))+' -> '+'.'.join((*c.target.path,c.target.port))+f' x{c.gain.text}'+(f' / {c.cable_metres:g} m' if c.cable_metres else '')
+            renderer.legend(self.base,theme,(legend_x,y+28+index*28),label,bound.renderer.connection_color(bound.definition,c,index))
 
     def skin_for(self,path): return self.device_skins[path[0]]
     def connection_skin(self,c): return self.skin_for(c.scope or (c.target.path if c.source.is_part else c.source.path))

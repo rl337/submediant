@@ -9,7 +9,7 @@ from types import MappingProxyType
 from .ranged_values import RangedNumber,IntegerRange,FixedRange
 
 RATE=24000
-MAX_FRAMES=RATE*90
+MAX_FRAMES=RATE*240  # Authored score duration; processing may add at most four seconds.
 
 
 def require(condition,message):

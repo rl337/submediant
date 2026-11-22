@@ -35,18 +35,18 @@ class SessionEnsembleTests(unittest.TestCase):
         sparse=[c for c in rhythm if start<=c['startFrame']<end]
         self.assertEqual(len(sparse),8);self.assertLessEqual(max(c['velocity'] for c in sparse),.3)
 
-    def test_ninety_second_bound_and_default_block_capacity(self):
+    def test_four_minute_bound_and_default_block_capacity(self):
         from submediant.component_model import RATE,MAX_FRAMES
         from submediant.performance_model import Note
         from submediant.signal_spool import SpoolOptions
         song=MusicalSong.load(ROOT/'examples/performance/session-ensemble.song.json')
-        self.assertEqual(MAX_FRAMES,90*RATE)
-        self.assertEqual(replace(song,duration_frames=90*RATE).duration_frames,90*RATE)
-        with self.assertRaises(ValueError): replace(song,duration_frames=90*RATE+1)
-        last=Note('last',90*RATE-1,1,60,.5,'string-6')
+        self.assertEqual(MAX_FRAMES,240*RATE)
+        self.assertEqual(replace(song,duration_frames=240*RATE).duration_frames,240*RATE)
+        with self.assertRaises(ValueError): replace(song,duration_frames=240*RATE+1)
+        last=Note('last',240*RATE-1,1,60,.5,'string-6')
         with self.assertRaises(ValueError): replace(last,duration_frames=2)
-        strike=DrumStrike('last-hit',90*RATE-1,'kick',.5)
-        with self.assertRaises(ValueError): replace(strike,frame=90*RATE)
+        strike=DrumStrike('last-hit',240*RATE-1,'kick',.5)
+        with self.assertRaises(ValueError): replace(strike,frame=240*RATE)
         from submediant.audio_component import BlockOptions
         self.assertLessEqual(BlockOptions().frames,SpoolOptions().cache_samples)
 

@@ -103,7 +103,8 @@ labels or legend entries, including dry/room fan-out. Layout MUST expand the
 compound panels to retain every declaration. Limits are
 256 visible displays, 4096 declared display records and 4096 parameter records, 4096 observed
 signals, 3840 pixels per canvas dimension, 24 devices, 128 external routes,
-16 parts, 4096 notes, 60 authored seconds plus at most 4 seconds of tail, and
+16 parts, 8192 total notes/strike/control events (4096 per part), 240 authored
+seconds plus at most 4 seconds of tail, and
 disk-backed observations as specified in EQP-14. Oversized model, display,
 route and duration inputs MUST fail before DSP. The batch reference renderer
 MAY retain its separate 90-million-sample allocation guard.
@@ -678,3 +679,48 @@ total-process memory ceiling.
 
 Workflow: [equipment studio development](../../.cursor/skills/equipment-studio-development/SKILL.md).
 Design and commands: [equipment studios](../architecture/equipment-studios.md).
+
+### EQP-21: Separate patch terminals and standard-length cables
+
+Each exposed tabletop connection MUST have its own visible terminal at both ends,
+including fan-in to a shared logical input and fan-out from a shared output.
+These terminals MUST preserve the underlying logical endpoints and DSP routes.
+Allocation MUST be deterministic and reserve room for unused visible ports.
+Sockets, plugs and cable endpoints MUST share the module pose transform.
+
+Cable-to-cable overlaps, crossings and shared runs MAY occur. Each wire MUST
+have a deterministic, distinguishable jacket color within its scene; overlaps
+MUST NOT create logical junctions. Cables MUST NOT pass over or underneath any
+component footprint, including source and target components except their narrow
+connector corridors. Validate actual curved centerlines with clearance for jacket,
+outline and shadow, not just route waypoints. Existing internal flow diagrams
+retain their scoped connection contract.
+
+A constructor-injected cable policy MUST provide a positive ordered nominal
+length inventory, one illustrative scene scale and a length tolerance. Audio leads MUST have fixed quarter-circle terminal bends aligned with the jack
+normal, followed by a tangent continuation into the routed body. The destination
+terminal MUST be constructed outward and reversed. Drape and slack fitting MUST
+preserve these terminal shapes. Musical/performance links MUST instead use
+orthogonal schematic paths without coils or physical length metadata. Their
+dash phase MUST use accumulated distance across corners and reach the plug. Each
+physical audio cable MUST match an inventory length measured on the actual painted
+centerline between its plug tips. Excess MUST be part of that continuous path,
+using curved coils in available space. Long spans SHOULD have modest smooth
+curvature and continuous entry/exit tangents; tight clearances MAY retain flat
+feeders. Coils SHOULD allow mildly oval shapes rather than rigid perfect circles.
+Successive turns SHOULD differ in radius
+so stored slack is visible. Decorative disconnected coils and per-cable scale
+changes MUST NOT substitute for actual slack geometry. Length labels MUST disclose
+the illustrative scale; the scene is not a measured physical installation.
+
+Tabletop module and outer padding SHOULD use approximately one-third of the
+former dedicated-lane layout. Widget minima, socket spacing, component clearance,
+readable legends and the reserved cover area MUST remain intact. Coils MUST NOT
+require a permanent bottom slack strip or force all cables into neat parallel runs.
+An infeasible bounded route/coil search MUST fail explicitly before DSP.
+
+Acceptance covers shared-port fan-in/fan-out, rotated sockets, unused ports,
+corrupt allocations and lengths, permitted overlapping cables with distinct colors,
+curved component avoidance, multi-turn coils, impossible inventories, deterministic
+enumeration, injected policy, compact scenes and unchanged audio.
+Video identity MUST distinguish the resulting geometry without changing WAV pins.

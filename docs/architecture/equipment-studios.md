@@ -449,7 +449,10 @@ a compatible `spool_plan`. All effective instances are checked before DSP starts
 The cache ceiling is not a process-RSS ceiling: block scratch, active impulse
 kernels, event/extent metadata, Python and optional video/encoder memory remain
 separate. Modal kernels are constructed only for the currently executing leaf
-and released with its state. The score still has a 90-second validation bound.
+and released with its state. The score has a 240-second validation bound, with at most four further seconds
+of processing tail. Metadata permits 8192 total note/strike/control events while
+retaining 4096 per part. These admission bounds do not size sample allocations;
+the shared spool cache and block scratch remain independently bounded.
 The independent `session.render()` whole-array path retains its explicit
 allocation guard and serves as the frozen oracle.
 
@@ -740,3 +743,86 @@ findings and resolution. Generated verification/media remains under build.
 The accepted-hi-hat ensemble rerender preserves the other seven drum stems
 exactly and the same runtime; all 272 regression tests pass. Verification and
 playback outputs are in `build/dot-kit/accepted-jazz-hat/`.
+
+For long dense scores, acoustic percussion resolves immutable matching-hit,
+profile and choke/hat spans once per component state. Playback still prepares
+bounded waveform data only when a planned hit intersects the current block.
+The legacy cymbal span cache likewise uses an explicit presence check rather
+than an eagerly evaluated `setdefault` default. Event order and full control
+context remain unchanged. Frozen pre-optimization float64 fixtures cover open/
+closed hats, later chokes, simultaneous/unrelated events and odd block sizes;
+planning-call tests ensure later blocks do not re-resolve whole event histories.
+
+### Distinct tabletop patch cables
+
+`PatchSocket` is presentation metadata keyed by logical connection identity and
+`ConnectionEnd`; it does not create audio ports. `PanelLayout.connection_port()`
+resolves these allocated terminals through the module pose, while `endpoint_port()`
+retains canonical logical-port geometry. Shared sums occur inside the illustrated
+device rather than at a shared external jack. Unconnected visible ports retain
+reserved sockets. Skins paint the same allocated socket and plug geometry.
+
+`EquipmentStudioConfig.get_cable_policy()` supplies immutable `CablePolicy` to
+`PerformanceLayout`. The illustrative inventory starts at 1/2/3/5/10 m, then uses
+5m increments; one metre is 100 scene pixels. This is not a physical equipment
+scale. Wires route independently around component footprints. Bézier corners use
+the original loose curvature, with tighter candidates only where clearance needs
+it. Cable crossings and overlaps are allowed; deterministic semantic-ID colors
+with collision handling make wires traceable. Source and target sockets remain
+separate even when they map to the same logical input or output.
+
+Excess stock length forms tangent-aligned oval coils on free feeder portions.
+The preferred radius is 24px; subsequent turns grow by 22% rather than tracing the
+same circle invisibly. The fitter constructs a fixed unit-oval polygon, measures the fixed feeders,
+then solves radius linearly and verifies the final painted centerline within 0.3px. Bounded alternatives vary turns, side, position, curvature and route. Each
+candidate is checked against all rotated component footprints with 12px clearance
+for jacket, outline and shadow. Incident panels allow only narrow plug corridors.
+No cable is merely hidden beneath a panel. There is no permanent slack strip.
+
+Module gaps are 75px and the left margin is 86px, approximately one-third of the
+former 224/256px lane layout. Header/cover space, controls and 24px socket spacing
+are preserved; the right margin and routing legend are tighter too. Measured
+rotated module bounds use the same bottom-left packing service as hardware
+widgets, so small modules fill space beneath shorter neighbors instead of
+forcing a new shelf row. Musical-card routing envelopes retain curve clearance.
+Fitted paths are resampled by subdividing each original segment to at most 4px;
+every original vertex is preserved so dashed musical wires remain continuous
+without changing curve shape or length. Immutable
+geometry has a four-entry cache keyed by layout, policy and algorithm version.
+Video metadata identifies the actual geometry; audio identities/pins remain unchanged.
+
+Long feeder spans have up to 6px of gentle drape, using two cubic Béziers with
+matching midpoint derivatives and endpoint tangents. Canonical bend direction is
+unchanged by reversing traversal. Each coil insertion is an explicit split whose
+feeders meet with the original segment tangent, including off-center placement.
+The default oval aspect is 0.9 with small bounded variation between turns. The
+solver reuses the exact same unit polygon for scaling and length measurement.
+If a shaped feeder is obstructed, the fitter tries the other bend direction,
+half drape and zero drape at the same stock length before trying a longer cable.
+All reshaped and subdivided geometry is checked again; legacy physical primitives
+and accepted audio remain unchanged.
+
+Coil radius bounds apply separately: the minimum limits the innermost major
+radius, while the maximum limits the outermost major radius. Oval aspect controls
+the minor axis. The finite catalogue search includes feeder drape in every length
+calculation, rather than using a circle-only early cutoff.
+
+### Hanging terminal bends and schematic music links
+
+`patch_cable_geometry.terminal_turn` constructs each audio terminal from its
+jack outward: an axial strain-relief lead, a true quarter circle and a protected
+tangent continuation. Default radius is 14px with smaller 10/8px candidates;
+continuation is 8px. CablePolicy owns both values. Destination geometry is reversed
+when assembled. Terminals prefer the adjoining span when the other endpoint lies clearly above
+the default perpendicular; same-height horizontal jacks default downward and
+vertical normals default laterally right. Alternative orientations are tried on
+clearance failure. This is endpoint-aware routing, not a gravity simulation.
+Body routing reserves 16px of nonreversing approach, and uses a short
+4px Bézier guide after the protected continuation.
+
+The fitter receives immutable source/destination terminal paths, subtracts their
+measured lengths when solving the body budget, and validates the final combined
+path. It cannot reshape those terminal pieces. Schematic musical/performance
+connections bypass this physical fitter: they remain orthogonal, have no coil
+or nominal length, and use accumulated-distance dashes with a final solid tail.
+The legend omits physical length labels for those schematic links.

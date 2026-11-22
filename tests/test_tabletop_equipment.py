@@ -7,7 +7,7 @@ from submediant.component_model import DisplayKind,SignalRef
 from submediant.equipment_model import GuitarDefinition,EquipmentLayoutStyle
 from submediant.equipment_studio import EquipmentStudio
 from submediant.performance_model import Note,MusicalSong
-from submediant.performance_layout import port_point,Rect
+from submediant.performance_layout import port_point,Rect,ConnectionEnd
 from submediant.tabletop_layout import validate_cable,validate_poses
 from submediant.rig_geometry import CaseLayers,ModulePose
 from submediant.equipment_dsp import FretPressureEnvelope,StringGenerators,frequency
@@ -30,7 +30,7 @@ class TabletopEquipmentTests(unittest.TestCase):
             if not c.scope:
                 validate_cable(layout,c)
                 self.assertGreater(len(c.physical_path),len(c.points))
-                self.assertEqual(c.points[0],layout.endpoint_port(c.source)[0])
+                self.assertEqual(c.points[0],layout.connection_port(c,ConnectionEnd.SOURCE)[0])
         self.assertFalse(any(p.id.path[0]=='guitar' and len(p.id.path)>1 for p in layout.placements))
         self.assertTrue(all(root.interface_only for root in layout.visibility.hidden if root.controller==('guitar',)))
         strip_refs={p.element.signal for p in layout.placements if p.element.kind is DisplayKind.LED_STRIP}

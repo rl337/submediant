@@ -1,7 +1,9 @@
 """Compound component panels and exact, scoped signal-flow connections."""
 from dataclasses import dataclass,replace
 import textwrap
+from enum import Enum
 from .equipment_skins import EquipmentSkinFactory
+from .tabletop_cable_lengths import CablePolicy
 from .skin_model import ATOMCORE
 from .equipment_parameters import ROUTE_GAIN
 from .ranged_values import RangedNumber
@@ -95,6 +97,10 @@ class DiagramConnection:
     points: tuple[tuple[float,float],...]
     text_flow: tuple[str,...] | None=None
     physical_path: tuple[tuple[float,float],...]=()
+    cable_metres: float | None=None
+    coil_turns: int=0
+    cable_color: str | None=None
+    terminal_paths: tuple=()
     def __post_init__(self):
         require(isinstance(self.scope,(tuple,list)) and len(self.scope)<=8,'Invalid connection scope')
         object.__setattr__(self,'scope',tuple(identifier(p) for p in self.scope))
@@ -106,12 +112,44 @@ class DiagramConnection:
             require(isinstance(point,(tuple,list)) and len(point)==2,'Invalid connection point')
             points.append(tuple(number(v,0,3840,'connection coordinate') for v in point))
         object.__setattr__(self,'points',tuple(points))
+        if self.cable_metres is not None:number(self.cable_metres,.1,1000,'cable metres')
+        integer(self.coil_turns,0,16,'coil turns')
+        require(isinstance(self.terminal_paths,tuple) and len(self.terminal_paths) in (0,2),'Invalid fixed cable terminals')
+        for terminal in self.terminal_paths:
+            require(isinstance(terminal,tuple) and 2<=len(terminal)<=256,'Invalid fixed terminal geometry')
+            for point in terminal:
+                require(isinstance(point,tuple) and len(point)==2,'Invalid terminal point')
+                for v in point:number(v,0,3840,'terminal coordinate')
+        if self.cable_color is not None:
+            import re
+            require(isinstance(self.cable_color,str) and re.fullmatch(r'#[0-9a-fA-F]{6}',self.cable_color),'Invalid cable jacket color')
         require(isinstance(self.physical_path,tuple) and len(self.physical_path)<=20000,'Invalid physical cable')
         for point in self.physical_path:
             require(isinstance(point,tuple) and len(point)==2,'Invalid cable point')
             for value in point: number(value,0,3840,'physical cable coordinate')
     @property
     def id(self): return self.scope,self.source,self.target,self.kind
+
+
+class ConnectionEnd(Enum):
+    SOURCE='source'
+    TARGET='target'
+
+
+@dataclass(frozen=True)
+class PatchSocket:
+    """A visible terminal; logical DSP endpoints and connection IDs stay intact."""
+    connection_id: tuple | None
+    end: ConnectionEnd
+    endpoint: DiagramEndpoint
+    point: tuple[float,float]
+    side: str
+    def __post_init__(self):
+        require(self.connection_id is None or isinstance(self.connection_id,tuple) and len(self.connection_id)==4,'Invalid patch connection identity')
+        require(isinstance(self.end,ConnectionEnd) and isinstance(self.endpoint,DiagramEndpoint),'Invalid patch terminal')
+        require(isinstance(self.point,(tuple,list)) and self.side in ('left','right') and len(self.point)==2,'Invalid patch socket geometry')
+        object.__setattr__(self,'point',tuple(self.point))
+        for v in self.point:number(v,0,3840,'patch socket coordinate')
 
 
 @dataclass(frozen=True)
@@ -175,16 +213,19 @@ class PanelLayout:
     text_flows: tuple[TextFlowBlock,...]=()
     visibility: VisibilityPlan=VisibilityPlan()
     poses: tuple[ModulePose,...]=()
+    patch_sockets: tuple[PatchSocket,...]=()
+    cable_policy: CablePolicy=CablePolicy()
     def __post_init__(self):
         integer(self.width,2,3840,'canvas width');integer(self.height,2,3840,'canvas height')
         require(self.width%2==self.height%2==0,'Video canvas must have even dimensions')
         typed_tuple(self,'placements',DisplayPlacement);typed_tuple(self,'groups',ComponentGroup)
         typed_tuple(self,'connections',DiagramConnection);typed_tuple(self,'parts',PartBox)
-        typed_tuple(self,'text_flows',TextFlowBlock);typed_tuple(self,'poses',ModulePose)
+        typed_tuple(self,'text_flows',TextFlowBlock);typed_tuple(self,'poses',ModulePose);typed_tuple(self,'patch_sockets',PatchSocket)
         require(len({p.key for p in self.poses})==len(self.poses),'Duplicate module pose')
         require(all(p.hardware==bool(self.poses) for p in self.placements) and all(g.hardware==bool(self.poses) for g in self.groups),'Hardware mode differs from layout')
         require(len({f.path for f in self.text_flows})==len(self.text_flows),'Duplicate text flow block')
         require(isinstance(self.visibility,VisibilityPlan),'Expected typed visibility plan')
+        require(isinstance(self.cable_policy,CablePolicy),'Expected typed cable policy')
         require(0<len(self.placements)<=256,'Panel display limit exceeded')
         require(len(self.placements)+len(self.visibility.field_keys)<=4096,'Declared panel metadata limit exceeded')
         require(len(set(self.element_ids))==len(self.placements),'Duplicate display placement')
@@ -244,6 +285,17 @@ class PanelLayout:
             return pose.port(local)
         return local
 
+    def connection_port(self,connection,end):
+        require(isinstance(end,ConnectionEnd),'Expected typed connection end')
+        endpoint=connection.source if end is ConnectionEnd.SOURCE else connection.target
+        if not self.hardware or connection.scope:return self.endpoint_port(endpoint)
+        sockets=[s for s in self.patch_sockets if s.connection_id==connection.id and s.end is end]
+        require(len(sockets)==1 and sockets[0].endpoint==endpoint,'Missing or ambiguous patch socket')
+        socket=sockets[0];local=(socket.point,socket.side)
+        if endpoint.is_part:return local
+        pose=next(p for p in self.poses if p.key==endpoint.path[0])
+        return pose.port(local)
+
     @property
     def element_ids(self): return tuple(p.id for p in self.placements)
     def validate_coverage(self,declarations):
@@ -253,7 +305,8 @@ class PanelLayout:
         require(self.hardware==(getattr(getattr(studio,'layout_style',None),'value','compound')=='tabletop'),'Layout style differs from studio')
         if self.hardware:
             from .tabletop_layout import validate_poses
-            validate_poses(self)
+            from .tabletop_cable_separation import validate_patch_geometry
+            validate_poses(self);validate_patch_geometry(self)
         projection=VisibilityPlan.derive(tuple(d.component for d in studio.devices))
         require(self.visibility==projection,'Layout changed the declared visibility projection')
         suppressed=set()
@@ -375,7 +428,7 @@ def component_width(component,bound,presentation=Presentation.STANDARD,visibilit
     return max(own,max((sum(component_width(c,bound,cp,visibility,(*path,c.id)) for c in row)+48*(len(row)-1)+40 for row in rows_for(component,visibility,path)),default=0))
 
 
-def route(a,b,parent,children,own):
+def route(a,b,parent,children,own,*,start_direction=None,end_direction=None):
     """Shortest orthogonal path through free gutters, never through a control."""
     import heapq
     obstacles=[g.box for g in children]+[p.box for p in own]
@@ -383,6 +436,30 @@ def route(a,b,parent,children,own):
     left,top,right,bottom=parent.x+8,parent.y+8,parent.right-8,parent.bottom-8
     xs=sorted({a[0],b[0],left,right,*[v for o in obstacles for v in (o.x-10,o.x,o.right,o.right+10) if left<=v<=right]})
     ys=sorted({a[1],b[1],top,bottom,*[v for o in obstacles for v in (o.y-10,o.y,o.bottom,o.bottom+10) if top<=v<=bottom]})
+    def ray(direction,point,reverse=False):
+        if direction is None:return None
+        axis=0 if abs(direction[0])>=abs(direction[1]) else 1
+        sign=(1 if direction[axis]>0 else -1)*(-1 if reverse else 1)
+        return axis,sign,point
+    departure=ray(start_direction,a);arrival=ray(end_direction,b,True)
+    for constraint in (departure,arrival):
+        if constraint:
+            axis,sign,point=constraint
+            values=xs if axis==0 else ys
+            extra=point[axis]+sign*16
+            if (left if axis==0 else top)<=extra<=(right if axis==0 else bottom):values.append(extra);values[:]=sorted(set(values))
+    def terminal_edge(point,other):
+        if departure:
+            axis,sign,origin=departure;cross=1-axis
+            distance=(point[axis]-origin[axis])*sign
+            if abs(point[cross]-origin[cross])<1e-7 and 0<=distance<16-1e-7:
+                if abs(other[cross]-point[cross])>1e-7 or (other[axis]-point[axis])*sign<=0:return False
+        if arrival:
+            axis,sign,origin=arrival;cross=1-axis
+            distance=(other[axis]-origin[axis])*sign
+            if abs(other[cross]-origin[cross])<1e-7 and 0<=distance<16-1e-7:
+                if abs(other[cross]-point[cross])>1e-7 or (other[axis]-point[axis])*sign>=0:return False
+        return True
     start=(xs.index(a[0]),ys.index(a[1]));end=(xs.index(b[0]),ys.index(b[1]))
     queue=[(0,0,start)];cost={start:0};previous={}
     while queue:
@@ -393,7 +470,7 @@ def route(a,b,parent,children,own):
         for nx,ny in ((ix-1,iy),(ix+1,iy),(ix,iy-1),(ix,iy+1)):
             if not (0<=nx<len(xs) and 0<=ny<len(ys)): continue
             other=(xs[nx],ys[ny])
-            if any(crosses_interior(point,other,o) for o in obstacles): continue
+            if not terminal_edge(point,other) or any(crosses_interior(point,other,o) for o in obstacles): continue
             value=distance+abs(other[0]-point[0])+abs(other[1]-point[1]);nextkey=(nx,ny)
             if value<cost.get(nextkey,float('inf')):
                 cost[nextkey]=value;previous[nextkey]=key
@@ -412,12 +489,12 @@ def route(a,b,parent,children,own):
 
 
 class PerformanceLayout:
-    def __init__(self,skins: EquipmentSkinFactory): self.skins=skins
+    def __init__(self,skins: EquipmentSkinFactory,cable_policy: CablePolicy=CablePolicy()): self.skins,self.cable_policy=skins,cable_policy
 
     def build(self,studio,*,default_skin=None,video=False):
         if getattr(getattr(studio,'layout_style',None),'value',None)=='tabletop':
             from .tabletop_layout import build_tabletop
-            return build_tabletop(studio,self.skins,default_skin=default_skin)
+            return build_tabletop(studio,self.skins,default_skin=default_skin,cable_policy=self.cable_policy)
         components=[d.component for d in studio.devices]
         visibility=VisibilityPlan.derive(tuple(components))
         count=sum(len(c.panel.elements) for root in components for _,c in root.walk() if c.panel)

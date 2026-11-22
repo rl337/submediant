@@ -136,7 +136,7 @@ class MusicalSong:
         require(type(self.sample_rate) is int and self.sample_rate==RATE,'Musical profile requires mono 24 kHz')
         typed_tuple(self,'parts',MusicalPart)
         require(0<len(self.parts)<=16 and len({p.id for p in self.parts})==len(self.parts),'Duplicate or invalid musical parts')
-        require(sum(len(p.notes)+len(p.events) for p in self.parts)<=4096,'Too many song notes')
+        require(sum(len(p.notes)+len(p.events) for p in self.parts)<=8192,'Too many song notes')
         require(all(n.end_frame<=self.duration_frames for p in self.parts for n in p.notes),'Note outside authored song duration')
         require(all(e.frame<self.duration_frames for p in self.parts for e in p.events),'Percussion event outside song duration')
         typed_tuple(self,'phrases',PhraseDirection)
