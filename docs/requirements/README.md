@@ -8,8 +8,12 @@ Durable product and technical constraints for agents and humans.
 |------|-------|
 | [`equipment-performance.md`](./equipment-performance.md) | Note-driven instruments, equipment routing, acoustic spaces and complete panels |
 | [`performance-interpretation.md`](./performance-interpretation.md) | Instrument-relative Awkward/GOAT, mode ownership and explicit graph variants |
+| [`spectral-analysis.md`](./spectral-analysis.md) | Eleven-band spectral-energy shares and analysis reproducibility |
 | [`studio-execution.md`](./studio-execution.md) | Typed data, reusable studios, capability checks and pyiv session lifetimes |
 | [`wiggle-interop.md`](./wiggle-interop.md) | Initial Python audio and video interoperability scope |
+| [`wiggle-modal-extension.md`](./wiggle-modal-extension.md) | Opt-in deterministic modal recipe engine and physical coefficient lowering |
+| [`mallet-performance.md`](./mallet-performance.md) | Shared passage tags, strike-time interpretation and bounded mallet recipe compilation |
+| [`fitted-mallet-bridge.md`](./fitted-mallet-bridge.md) | Frozen effective profiles, explicit approximation and numerical VM transfer |
 | [`requirements-style.md`](./requirements-style.md) | How to write normative requirements |
 | [`validation-and-ci.md`](./validation-and-ci.md) | `run_checks`, PR CI, `build/` |
 | [`local-env.md`](./local-env.md) | `.env/` secrets and local data |

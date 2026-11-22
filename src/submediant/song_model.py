@@ -62,6 +62,39 @@ class NoiseNode(Node):
 
 
 @dataclass(frozen=True)
+class ImpulseNode(Node):
+    duration_ms: int
+    amplitude_milli: int
+    op: ClassVar[str] = 'impulse'
+
+
+@dataclass(frozen=True)
+class ModalMode:
+    a1_q30: int
+    a2_q30: int
+    b1_q30: int
+
+    def __post_init__(self):
+        q = 1 << 30
+        integer(self.a1_q30, -2*q, 2*q, 'modal a1Q30')
+        integer(self.a2_q30, 0, q-1, 'modal a2Q30')
+        integer(self.b1_q30, -2*q, 2*q, 'modal b1Q30')
+        require(abs(self.a1_q30) < q+self.a2_q30, 'Modal poles must be strictly stable')
+
+
+@dataclass(frozen=True)
+class ModalNode(Node):
+    modes: tuple[ModalMode, ...]
+    tail_ms: int
+    op: ClassVar[str] = 'modal'
+
+    def __post_init__(self):
+        object.__setattr__(self, 'modes', tuple(self.modes))
+        require(all(isinstance(m, ModalMode) for m in self.modes), 'Expected typed modal modes')
+        super().__post_init__()
+
+
+@dataclass(frozen=True)
 class InputNode(Node):
     name: str
     max_duration_ms: int
@@ -151,6 +184,9 @@ def decode_node(record):
     if op in {'sine','square','triangle','sawtooth'}:
         return OscillatorNode(id_,inputs,op,p['durationMs'],p['amplitudeMilli'],p['frequencyMilliHz'],p['phase'])
     if op == 'noise': return NoiseNode(id_,inputs,p['durationMs'],p['amplitudeMilli'],p['seed'])
+    if op == 'impulse': return ImpulseNode(id_,inputs,p['durationMs'],p['amplitudeMilli'])
+    if op == 'modal':
+        return ModalNode(id_,inputs,tuple(ModalMode(m['a1Q30'],m['a2Q30'],m['b1Q30']) for m in p['modes']),p['tailMs'])
     if op == 'input': return InputNode(id_,inputs,p['name'],p['maxDurationMs'])
     if op == 'gain': return GainNode(id_,inputs,p['gainMilli'])
     if op == 'mix': return MixNode(id_,inputs,p['weights'])
@@ -171,6 +207,9 @@ def encode_node(node: Node):
     if isinstance(node,OscillatorNode):
         params=dict(durationMs=node.duration_ms,amplitudeMilli=node.amplitude_milli,frequencyMilliHz=node.frequency_millihz,phase=node.phase)
     elif isinstance(node,NoiseNode): params=dict(durationMs=node.duration_ms,amplitudeMilli=node.amplitude_milli,seed=node.seed)
+    elif isinstance(node,ImpulseNode): params=dict(durationMs=node.duration_ms,amplitudeMilli=node.amplitude_milli)
+    elif isinstance(node,ModalNode):
+        params=dict(modes=[dict(a1Q30=m.a1_q30,a2Q30=m.a2_q30,b1Q30=m.b1_q30) for m in node.modes],tailMs=node.tail_ms)
     elif isinstance(node,InputNode): params=dict(name=node.name,maxDurationMs=node.max_duration_ms)
     elif isinstance(node,GainNode): params=dict(gainMilli=node.gain_milli)
     elif isinstance(node,MixNode): params=dict(weights=dict(node.weights))

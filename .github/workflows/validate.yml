@@ -10,5 +10,5 @@ jobs:
         with:
           python-version: '3.11'
       - run: sudo apt-get update && sudo apt-get install -y ffmpeg
-      - run: python -m pip install '.[video]'
+      - run: python -m pip install '.[video,research]'
       - run: python -m unittest discover -s tests -v

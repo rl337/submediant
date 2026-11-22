@@ -6,7 +6,20 @@ import re
 import numpy as np
 
 RATE = 24000
-ENGINES = {'wiggle-vm-v1', 'wiggle-vm-v2', 'wiggle-vm-v3'}
+LEGACY_ENGINES = frozenset({'wiggle-vm-v1', 'wiggle-vm-v2', 'wiggle-vm-v3'})
+MODAL_ENGINE = 'submediant-wiggle-modal-v1'
+ENGINES = LEGACY_ENGINES | {MODAL_ENGINE}
+
+
+def accepts_engine(parent, child):
+    """Explicit reusable-filter compatibility; extensions are not version ranks."""
+    supported = {
+        'wiggle-vm-v1': {'wiggle-vm-v1'},
+        'wiggle-vm-v2': {'wiggle-vm-v1', 'wiggle-vm-v2'},
+        'wiggle-vm-v3': LEGACY_ENGINES,
+        MODAL_ENGINE: LEGACY_ENGINES | {MODAL_ENGINE},
+    }
+    return child in supported.get(parent, ())
 
 
 def require(condition, message):

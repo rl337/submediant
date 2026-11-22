@@ -5,6 +5,9 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
+For the opt-in offline mallet-to-recipe adapter, also read
+[MAL-01 through MAL-05](../../../docs/requirements/mallet-performance.md).
+
 Read [EQP-01 through EQP-21](../../../docs/requirements/equipment-performance.md)
 and the relevant model/lifecycle section of [the design](../../../docs/architecture/equipment-studios.md).
 
@@ -38,6 +41,27 @@ Cabinet modal gains normalize each response independently, preserving dry gain;
 T60 determines finite tails. Test frequency/gain/decay, not just nonzero output.
 Preserve excitation age and amplitude through slides when adding pluck or
 harmonic damping. Use fixed-reference level histories to show note decay.
+
+For mallet arrangements, reuse the shared passage types rather than copying an
+instrument family's interpretation into another. Keep explicit score notes and
+source measures separate from resolved immutable strike controls. Use injected
+MalletPerformer/owning options; compile only numeric strengths and upper-mode
+balance to the VM. Preserve source pitch, onset, duration, rests and strike count.
+Do not add ornaments from labels, bend wooden-bar pitch, or recolor existing
+rings when a new phrase begins. Check half-open frame scopes, part targets,
+zero intensity, quantized-zero ramps, collapsed spans and same-part overlaps.
+Non-expressive preserves authored velocities; global modes supply baselines and
+local profiles blend from them. Test ID independence and at most two attack
+events per frame separately from natural ringing and physical playability.
+
+Preflight aggregate asset/frame/work/placement limits before DSP, not just
+per-recipe bounds or per-bundle counts. Test 96→97 assets through ordinary
+Studio replay, excessive overlapping headroom, actual Config substitution and
+late-direction causality. Preserve integer coefficient pins, mode-specific
+identities and one comparison master gain; do not auto-normalize comparisons.
+Use `python3 scripts/instrument_study.py log-cabin check` for the full source and
+WAV pins. Describe the historical theme, modern edition and authored coda
+accurately; preserve the frozen fitting archive and unresolved measurement terms.
 
 For skins, resolve device override > family choice > render fallback > studio default, then
 inherit through that device's internal tree. Use typed render-family bindings
@@ -235,6 +259,8 @@ Parseval, stereo phase, gain/gate invariance and read partitions. Keep analysis
 constructor-injected, independent of synthesis profiles and generic across input
 recordings. Mark quiet percentages undefined and disclose temporal smoothing,
 endpoint supports, bandwidth and register/arrangement confounding.
+For offline array analysis, report float encoding/digest separately from WAV
+bytes and verify equivalence on exactly decoded PCM.
 
 
 For composed bowed excitation (BOW-06), use real harmonic/contact/mix children and

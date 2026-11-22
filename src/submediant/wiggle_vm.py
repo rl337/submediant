@@ -1,4 +1,4 @@
-"""Integer PCM renderer for portable Wiggle VM v1, v2 and v3 signal recipes.
+"""Integer PCM renderer for Wiggle v1–v3 and an opt-in Submediant modal engine.
 
 Graph limits, oscillator tables and integer arithmetic mirror the reference
 Wiggle JS runtime. Soundscape lineage and manifest identity are separate.
@@ -11,11 +11,12 @@ import numpy as np
 
 from .song_model import (Recipe, RecipePlan, PlannedNode, FilterAsset, decode_node, encode_node,
     OscillatorNode, NoiseNode, InputNode, GainNode, MixNode, MultiplyNode,
-    EnvelopeNode, LowpassNode, DelayNode, TransportNode, TuneNode, SplitNode, FilterNode)
+    EnvelopeNode, LowpassNode, DelayNode, TransportNode, TuneNode, SplitNode, FilterNode,
+    ImpulseNode, ModalNode, ModalMode)
+from .wire_format import ENGINES, MODAL_ENGINE, accepts_engine
 
 SAMPLE_RATE = 24_000
 MAX_SAMPLES = 240_000
-ENGINES = {f"wiggle-vm-v{i}": i for i in (1, 2, 3)}
 GENERATORS = {"noise", "sine", "square", "sawtooth", "triangle"}
 NAME = re.compile(r"[A-Za-z][A-Za-z0-9_-]{0,47}\Z")
 SHA256 = re.compile(r"[0-9a-f]{64}\Z")
@@ -110,6 +111,22 @@ def _normalize_node(raw):
     elif op in fixed:
         specs, expected = fixed[op]
         normalized = _params(params, inputs, specs, expected)
+    elif op == 'impulse':
+        normalized = _params(params, inputs, {
+            'durationMs': (1, 1, 10000), 'amplitudeMilli': (1000, 0, 1000)}, [])
+    elif op == 'modal':
+        _record(params, 'modal parameters', {'modes', 'tailMs'})
+        _ports(inputs, ['in'])
+        modes = params.get('modes')
+        if not isinstance(modes, list) or not 1 <= len(modes) <= 32:
+            raise ValueError('modal requires one to 32 modes')
+        normalized_modes = []
+        for mode in modes:
+            _record(mode, 'modal mode', {'a1Q30', 'a2Q30', 'b1Q30'})
+            checked = ModalMode(mode.get('a1Q30'), mode.get('a2Q30'), mode.get('b1Q30'))
+            normalized_modes.append(dict(a1Q30=checked.a1_q30, a2Q30=checked.a2_q30, b1Q30=checked.b1_q30))
+        normalized = dict(modes=normalized_modes,
+                          tailMs=_integer(_default(params, 'tailMs', 1000), 0, 2000, 'tailMs'))
     elif op == "input":
         _record(params, "external input", {"name", "maxDurationMs"})
         _ports(inputs, [])
@@ -167,7 +184,9 @@ def _graph(raw):
     split_uses = {n["id"]: 0 for n in nodes if n["op"] == "split3"}
     for n in nodes:
         op, p = n["op"], n["params"]
-        if (op == "transport" and ENGINES[engine] < 2) or (op in {"split3", "tune"} and ENGINES[engine] < 3):
+        if op in {'modal', 'impulse'} and engine != MODAL_ENGINE:
+            raise ValueError('operation requires the Submediant modal engine')
+        if (op == "transport" and engine == 'wiggle-vm-v1') or (op in {"split3", "tune"} and engine in {'wiggle-vm-v1', 'wiggle-vm-v2'}):
             raise ValueError("operation requires a newer engine")
         if op == "input":
             if kind != "filter" or p["name"] in external:
@@ -250,7 +269,7 @@ def _plan(raw, library, input_lengths, budget, depth=1, refs=frozenset()):
     lengths,planned={},[]
     for node in _recipe_order(recipe):
         sizes={k:lengths[v] for k,v in node.inputs.items()};nested=None
-        if isinstance(node,(OscillatorNode,NoiseNode)):
+        if isinstance(node,(OscillatorNode,NoiseNode,ImpulseNode)):
             length=node.duration_ms*24
         elif isinstance(node,InputNode):
             length=_integer(input_lengths.get(node.name,ports[node.name]),1,ports[node.name],'input sample count')
@@ -258,7 +277,7 @@ def _plan(raw, library, input_lengths, budget, depth=1, refs=frozenset()):
             key=node.recipe_hash
             if key in refs or key not in library: raise ValueError('cyclic or missing reusable filter')
             inner=_recipe(library[key]);inner_ports=_recipe_ports(inner)
-            if inner.kind!='filter' or ENGINES[inner.engine]>ENGINES[recipe.engine]:
+            if inner.kind!='filter' or not accepts_engine(recipe.engine,inner.engine):
                 raise ValueError('invalid reusable filter definition or engine')
             _ports(sizes,inner_ports)
             nested=_plan(inner,library,sizes,budget,depth+1,refs|{key});length=nested.frames
@@ -269,10 +288,12 @@ def _plan(raw, library, input_lengths, budget, depth=1, refs=frozenset()):
                 if sizes['in']<required: raise ValueError(f'tune needs at least {required} input samples')
         elif isinstance(node,DelayNode): length=sizes['in']+node.delay_ms*24
         elif isinstance(node,LowpassNode): length=sizes['in']+node.tail_ms*24
+        elif isinstance(node,ModalNode): length=sizes['in']+node.tail_ms*24
         else: length=max(sizes.values())
         _integer(length,1,MAX_SAMPLES,'rendered sample count')
         budget[0]+=1
         budget[1]+=length+(sizes['in'] if isinstance(node,(TransportNode,TuneNode)) else 0)
+        if isinstance(node,ModalNode): budget[1] += length*len(node.modes)
         if budget[0]>128 or budget[1]>16_000_000: raise ValueError('expanded VM graph exceeds its resource budget')
         lengths[node.id]=length;planned.append(PlannedNode(node,length,nested))
     return RecipePlan(recipe,tuple(planned),ports,lengths[recipe.output])
@@ -378,6 +399,12 @@ def _execute(plan: RecipePlan, external, observe=None, scope=()):
         a = sources.get("in")
         if isinstance(node,(OscillatorNode,NoiseNode)):
             out = _oscillator(node,length)
+        elif isinstance(node,ImpulseNode):
+            out = np.zeros(length,dtype=np.int32)
+            out[0] = 32767*node.amplitude_milli//1000
+        elif isinstance(node,ModalNode):
+            from .modal_synthesis import render_modal
+            out = render_modal(a,length,node.modes)
         elif isinstance(node,InputNode):
             out = external[node.name]
         elif isinstance(node,FilterNode):
@@ -422,7 +449,7 @@ def _execute(plan: RecipePlan, external, observe=None, scope=()):
 
 
 def render_recipe(recipe, library=(), inputs=None, *, _observe=None):
-    """Render a portable recipe to signed int32 mono PCM at 24 kHz.
+    """Render a supported versioned recipe to signed int32 mono PCM at 24 kHz.
 
     Filter ports accept 1-D integer samples or {sampleRate: 24000, samples: …}.
     The int32 storage type does not change the VM's int16 signal bounds.

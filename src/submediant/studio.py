@@ -18,11 +18,12 @@ from .studio_instruments import (RecipeRenderer, GraphInstrument, PcmInstrument,
 from .sequence_execution import SequenceMixer, SequenceRenderer
 from .studio_video import (VideoRenderer, PillowVideoRenderer, SongBoardFactory,
                            VideoEncoder, VideoOptions)
-from .wire_format import RATE, ENGINES, require
+from .wire_format import RATE, ENGINES, LEGACY_ENGINES, require
 
 SEMANTIC_PROFILE='submediant.wiggle-sequence-v1'
 OPERATIONS=frozenset({'sine','square','triangle','sawtooth','noise','input','gain','mix',
     'multiply','envelope','lowpass','delay','transport','tune','split3','filter'})
+MODAL_OPERATIONS = OPERATIONS | {'impulse', 'modal'}
 
 
 class IncompatibleSongError(ValueError):
@@ -44,7 +45,7 @@ class StudioDefinition:
     id: str = 'wiggle'
     semantic_profile: str = SEMANTIC_PROFILE
     audio: AudioContract = field(default_factory=AudioContract)
-    engines: frozenset[str] = frozenset(ENGINES)
+    engines: frozenset[str] = LEGACY_ENGINES
     operations: frozenset[str] = OPERATIONS
     instrument_kinds: frozenset[str] = frozenset({'graph','pcm','composite'})
     buses: frozenset[str] = frozenset({'music','drums'})
@@ -64,6 +65,10 @@ class StudioDefinition:
         return cls()
 
     @classmethod
+    def modal(cls):
+        return cls(id='submediant-modal', engines=ENGINES, operations=MODAL_OPERATIONS)
+
+    @classmethod
     def load(cls,path):
         return replace(cls.from_dict(json.loads(Path(path).read_text(encoding='utf-8'))),source_path=Path(path).resolve())
 
@@ -77,14 +82,14 @@ class StudioDefinition:
         require(isinstance(audio,dict) and set(audio)<= {'sampleRate','channels','sampleBits'},'Invalid studio audio contract')
         values=tuple(audio.get(k,v) for k,v in (('sampleRate',RATE),('channels',1),('sampleBits',16)))
         require(all(type(v) is int and v>0 for v in values),'Invalid studio audio contract')
-        def choices(key,allowed):
-            value=data.get(key,sorted(allowed))
+        def choices(key,allowed,default=None):
+            value=data.get(key,sorted(allowed if default is None else default))
             require(isinstance(value,list) and all(isinstance(x,str) and x in allowed for x in value)
                     and len(value)==len(set(value)),f'Invalid studio {key}')
             return frozenset(value)
         profile=data.get('semanticProfile',SEMANTIC_PROFILE)
         require(isinstance(profile,str),'Invalid studio semantic profile')
-        return cls(id_,profile,AudioContract(*values),choices('engines',ENGINES),choices('operations',OPERATIONS),
+        return cls(id_,profile,AudioContract(*values),choices('engines',ENGINES,LEGACY_ENGINES),choices('operations',MODAL_OPERATIONS,OPERATIONS),
                    choices('instruments',{'graph','pcm','composite'}),choices('buses',{'music','drums'}),
                    default_skin=resolve_skin(data.get('skin','atomcore')))
 

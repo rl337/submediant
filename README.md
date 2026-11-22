@@ -27,6 +27,13 @@ Opt in to a complete movie with `audio ... --video song.mp4`; its lossless audio
 
 A [reusable studio](docs/architecture/studio-execution.md) supplies injectable instruments and effects for compatible song or album data. Studio descriptors select capabilities; song files do not import Python code.
 
+The opt-in [modal recipe extension](docs/architecture/wiggle-modal-extension.md)
+adds deterministic impulse-driven resonators through `studios/modal.studio.json`.
+Generate an authored audition with `python3 scripts/instrument_study.py vm demo`.
+For a short musical arrangement with Awkward/GOAT sections, render
+[Log Cabin Blues](examples/performance/log-cabin-blues/README.md) with
+`python3 scripts/instrument_study.py log-cabin render`.
+
 A [musical equipment studio](docs/architecture/equipment-studios.md) performs note
 data with configured instruments, amp/cabinet chains, room acoustics and skins.
 Try the clean electric solo (bends, hand/string squeaks and quiet finger-lift
@@ -37,6 +44,11 @@ python -m submediant audio examples/performance/slide-study.song.json build/solo
 ```
 
 ## Verify
+
+An opt-in [physical instrument compiler study](docs/architecture/physical-instrument-compiler-study.md)
+provides an experimental xylophone IDL, offline fitting and a reproducible
+procedural audition. Reference AIFF analysis uses the optional `research` extra;
+it does not require FFmpeg or change existing instruments.
 
 ```sh
 python -m unittest discover -s tests -v

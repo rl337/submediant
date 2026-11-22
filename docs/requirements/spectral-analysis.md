@@ -28,6 +28,16 @@ recorded with source digest and implementation identity. Full mean power-spectru
 shares SHOULD remain available for diagnostics. Eleven bands MUST NOT be claimed
 to identify instrument timbre independently of register, arrangement or recording.
 
+Offline fitting MAY analyze already decoded normalized floating mono/stereo
+arrays with the same protocol. This path MUST require an explicit 24 kHz sample
+rate and preserve the WAV path's window centers, padding, demeaning, channel-power
+averaging and normalization. Float-source digests MUST declare encoding, shape,
+channel order and byte order separately from WAV-file digests. Validation and
+hashing MUST use bounded tiles; invalid or oversized arrays MUST fail before
+feature-record allocation. A change to an optimization objective MUST carry an
+explicit version and temporal/spectral weighting; old scores MUST NOT be treated
+as directly comparable to a different band/window protocol.
+
 ## SPC-03: Ownership and bounds
 
 Analysis options MUST be validated immutable data owned by a constructor-injected

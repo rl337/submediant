@@ -21,6 +21,11 @@ For note-driven instruments, concrete equipment and acoustic spaces, see
 [the equipment profile](equipment-studios.md). It uses the same normal `audio`
 command with a separate versioned song/studio/binding format.
 
+For opt-in impulse-driven modal recipe graphs, select
+[`studios/modal.studio.json`](../../studios/modal.studio.json) and see the
+[modal extension guide](wiggle-modal-extension.md). The default Wiggle studio
+retains its original engine and operation capabilities.
+
 ## Model and service boundaries
 
 - `SongData` contains immutable asset bundles, placed events, gain variants,

@@ -1,0 +1,8 @@
+{
+  "format": "submediant.studio",
+  "version": 1,
+  "id": "submediant-modal",
+  "semanticProfile": "submediant.wiggle-sequence-v1",
+  "engines": ["wiggle-vm-v1", "wiggle-vm-v2", "wiggle-vm-v3", "submediant-wiggle-modal-v1"],
+  "operations": ["sine", "square", "triangle", "sawtooth", "noise", "input", "gain", "mix", "multiply", "envelope", "lowpass", "delay", "transport", "tune", "split3", "filter", "impulse", "modal"]
+}
