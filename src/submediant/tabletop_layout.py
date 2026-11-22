@@ -8,7 +8,7 @@ from .component_model import Presentation,Direction,PortKind,child_presentation,
 from .panel_visibility import VisibilityPlan
 from .rig_geometry import ModulePose,rotate_point,center_of
 from .performance_layout import (Rect,DisplayId,DisplayPlacement,ComponentGroup,PanelLayout,PartBox,
-    DiagramEndpoint,DiagramConnection,connection_contracts,port_point,route,crosses_interior)
+    DiagramEndpoint,DiagramConnection,connection_contracts,port_point,route,crosses_interior,rows_for)
 from .equipment_parameters import ROUTE_GAIN
 
 
@@ -47,8 +47,8 @@ def build_tabletop(studio,skins,*,default_skin=None):
         cols=min(4,ceil(sqrt(len(elements)))) if root and elements else 1
         if not elements and not visibility.children(c,path): return 128
         own=max(96,max((bound[path[0]].renderer.hardware_minimum_size(e)[0] for e in elements),default=156))*cols+8*max(0,cols-1)+32
-        children=visibility.children(c,path)
-        return max(own,sum(width(ch,(*path,ch.id)) for ch in children)+32*max(0,len(children)-1)+32 if children else own)
+        rows=rows_for(c,visibility,path)
+        return max(own,max((sum(width(ch,(*path,ch.id)) for ch in row)+32*(len(row)-1)+32 for row in rows),default=own))
     def place(c,path,x,y,w,mode=Presentation.STANDARD):
         renderer=bound[path[0]].renderer;title=c.panel.title if c.panel else c.label
         header=max(28,8+12*len(title_lines(title,w)))
@@ -58,14 +58,19 @@ def build_tabletop(studio,skins,*,default_skin=None):
             placements.append(DisplayPlacement(DisplayId(path,e.id),title,e,Rect(x+16+r.x,y+header+r.y,r.width,r.height),mode,hardware=True))
         children=visibility.children(c,path);top=y+header+h+32;bottom=top;dividers=[]
         if children:
-            cx=x+16
-            for index,child in enumerate(children):
-                if index: dividers.append(cx-16)
-                cw=width(child,(*path,child.id));ch=place(child,(*path,child.id),cx,top,cw,child_presentation(c,mode))
-                cx+=cw+32;bottom=max(bottom,top+ch)
+            for row_index,row in enumerate(rows_for(c,visibility,path)):
+                row_top=top if row_index==0 else bottom+32
+                if row_index:dividers.append(((x+16,row_top-16),(x+w-16,row_top-16)))
+                cx=x+16;row_bottom=row_top;vertical=[]
+                for index,child in enumerate(row):
+                    if index:vertical.append(cx-16)
+                    cw=width(child,(*path,child.id));ch=place(child,(*path,child.id),cx,row_top,cw,child_presentation(c,mode))
+                    cx+=cw+32;row_bottom=max(row_bottom,row_top+ch)
+                dividers.extend(((dx,row_top),(dx,row_bottom)) for dx in vertical)
+                bottom=row_bottom
         height=max(72,(bottom-y+32) if children else header+h+16,64+18*max(sum(p.direction is direction for p in c.ports) for direction in Direction))
         enclosure=Rect(x+8,top-10,w-16,bottom-top+20) if children else None
-        groups.append(ComponentGroup(path,title,Rect(x,y,w,height),c.ports,top,bottom,header,mode,enclosure,tuple(((dx,top),(dx,bottom)) for dx in dividers),hardware=True))
+        groups.append(ComponentGroup(path,title,Rect(x,y,w,height),c.ports,top,bottom,header,mode,enclosure,tuple(dividers),hardware=True))
         return height
     # Measure in local coordinates first; world positions come only from poses.
     for root in roots:

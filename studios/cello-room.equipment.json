@@ -1,0 +1,78 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "cello-room",
+  "skin": "atomcore",
+  "layoutStyle": "tabletop",
+  "devices": [
+    {
+      "id": "cello",
+      "label": "Solo cello / empirical study",
+      "kind": "cello",
+      "level": 0.8,
+      "bodyGain": 0.5,
+      "bite": 0.03,
+      "color": 7
+    },
+    {
+      "id": "room",
+      "label": "Small recital room",
+      "kind": "room",
+      "reflections": [
+        {
+          "delayFrames": 1700,
+          "gain": 0.1
+        },
+        {
+          "delayFrames": 3100,
+          "gain": 0.06
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "label": "Cello master",
+      "kind": "mixer",
+      "gain": 1
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "cello",
+        "out"
+      ],
+      "target": [
+        "master",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "cello",
+        "out"
+      ],
+      "target": [
+        "room",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "room",
+        "out"
+      ],
+      "target": [
+        "master",
+        "in"
+      ],
+      "gain": 1
+    }
+  ],
+  "master": [
+    "master",
+    "out"
+  ]
+}

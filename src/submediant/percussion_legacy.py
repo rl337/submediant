@@ -265,7 +265,7 @@ class RockDrumKitDefinition(PercussionKitDefinition):
             if isinstance(e,HatPosition): require(isinstance(p,HiHatDefinition),'Hat position requires a hi-hat')
             elif isinstance(e,Choke): require(isinstance(p,CymbalDefinition),'Choke requires a cymbal')
             elif isinstance(p,CymbalDefinition): require(isinstance(e,CymbalStrike),'Cymbal strike requires a zone')
-            else: require(type(e) is DrumStrike,'Drum cannot accept a cymbal strike')
+            else: require(isinstance(e,DrumStrike) and not isinstance(e,CymbalStrike),'Drum cannot accept a cymbal strike')
         for p in self.pieces:
             active=[]
             for e in (e for e in sorted(events,key=event_order) if e.piece==p.id and isinstance(e,DrumStrike)):

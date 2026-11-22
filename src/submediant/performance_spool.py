@@ -69,6 +69,10 @@ class _Execution:
         return key
 
     def validate(self,device,definition,notes):
+        if any(p.kind is PortKind.PERFORMANCE for p in definition.ports):
+            from .performance_model import ResolvedPerformanceEvent
+            require(all(isinstance(n,ResolvedPerformanceEvent) for n in notes),'Performance input requires resolved events')
+        device.validate_events(notes)
         if isinstance(device,CompositeAudioComponent):
             plan=device.spool_plan(notes)
             require(isinstance(plan,CompositeExecutionPlan) and plan.component.id==definition.id and plan.component.ports==definition.ports,'Invalid composite spool plan')
@@ -101,7 +105,7 @@ class _Execution:
                 for connection in definition.connections:
                     if connection.target.child!=name: continue
                     port=child.port(connection.target.port)
-                    if port.kind is PortKind.MUSICAL:
+                    if port.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE):
                         require(connection.source.child is None,'Unsupported internal musical source');child_notes=plan.notes
                     else: sources.setdefault(port.id,[]).append((self.writer[source(connection.source)],None))
                 routed={port:self.mix(values,frames) for port,values in sources.items()}

@@ -11,6 +11,9 @@ import numpy as np
 from .component_model import (RATE,MAX_FRAMES,Presentation,DisplayKind,PortKind,Direction,SignalRef,require,identity)
 from .equipment_model import EquipmentDefinition,EquipmentStudioDefinition,StringedInstrumentDefinition,DrumKitDefinition,PercussionKitDefinition
 from .performance_model import MusicalSong,PerformanceBinding,Note
+from .bowed_performance import PerformanceInterpreter,BowedNote
+from .phrase_directions import InterpretationTrace
+from .bowed_equipment import BowedInstrumentDefinition
 from .performance_layout import PerformanceLayout,DisplayId,PanelLayout,minimum_display_height
 from .equipment_dsp import EquipmentFactories
 from .performance_spool import SpoolingExecutor
@@ -50,21 +53,35 @@ class PerformancePlan:
     layout: PanelLayout
     configuration_id: str
     effective_studio: EquipmentStudioDefinition
+    interpretation_trace: tuple[InterpretationTrace,...]=()
+    interpretation_identity: tuple[str,...]=()
 
 
-def compile_performance(song,studio,binding,layout_service,*,default_skin=None,video=False,parameters=None):
+def configuration_identity(song,studio,binding):
+    base=identity((song,studio,binding))
+    return identity((base,song.tempo_bpm,song.phrases)) if song.phrases or song.tempo_bpm is not None else base
+
+
+def compile_performance(song,studio,binding,layout_service,*,default_skin=None,video=False,parameters=None,interpreter=None):
     require(isinstance(song,MusicalSong) and isinstance(studio,EquipmentStudioDefinition) and isinstance(binding,PerformanceBinding),'Expected typed song, equipment studio and bindings')
     from dataclasses import replace
     parameters=parameters or ParameterResolver()
-    configuration_id=identity((song,studio,binding))
+    configuration_id=configuration_identity(song,studio,binding)
     studio=replace(studio,devices=tuple(resolve_equipment(d,parameters) for d in studio.devices))
     parts={p.id:p for p in song.parts};devices={d.id:d for d in studio.devices}
     require({a.part for a in binding.assignments}==set(parts),'Bindings must assign every song part exactly once')
-    assigned={}
+    assigned={};trace=[];interpretation_identity=()
     for a in binding.assignments:
         require(a.device in devices,'Binding references missing device')
         device=devices[a.device];part=parts[a.part]
         require(device.family is part.family,'Instrument family does not match musical part')
+        needs_interpretation=isinstance(device,BowedInstrumentDefinition) or bool(song.phrases) or bool(interpreter and interpreter.options.mode.value!='normal') or any(isinstance(n,BowedNote) for n in part.notes)
+        if needs_interpretation:
+            require(interpreter is not None,'This score requires an injected performance interpreter')
+            resolved,entries=interpreter.resolve(song,device,part);trace.extend(entries)
+            interpretation_identity=interpreter.interpretation_identity
+            require(all(isinstance(i,str) and i.strip() for i in interpretation_identity),'Interpretation algorithms need explicit identities')
+        else: resolved=part.events or part.notes
         if isinstance(device,StringedInstrumentDefinition):
             for n in part.notes:
                 require(n.voice in {s.id for s in device.strings},f'Instrument provides string-1 through string-{device.string_count}')
@@ -72,11 +89,11 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
                 require(n.pitch>=next(s.open_pitch.as_int() for s in device.strings if s.id==n.voice),'Note below configured open string')
         elif isinstance(device,PercussionKitDefinition):
             require(not part.notes,'This percussion kit requires strike/control events')
-            device.validate_events(part.events)
+            device.validate_events(resolved)
         elif isinstance(device,DrumKitDefinition):
             require(not part.events,'Legacy Pocket playback requires duration-preserving note events')
             require(all(n.pitch in {v.note.as_int() for v in device.voices} and not n.bends and not n.slide_from for n in part.notes),'Unsupported drum-kit note or articulation')
-        assigned[a.device]=part.events if isinstance(device,PercussionKitDefinition) else part.notes
+        assigned[a.device]=resolved
     require({d.id for d in studio.devices if d.family is not None}==set(assigned),'Every instrument must have a part binding')
     planned=[];indices={};display_ids=[];signal_refs=[]
     for id_ in studio.topological_order():
@@ -119,12 +136,12 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
             device=devices[flow.path[0]]
             layout_service.skins.bind(device.resolved_skin(default_skin or studio.skin)).renderer.validate_flow(flow)
     return PerformancePlan(tuple(planned),indices[studio.master.device],studio.master.port,output_frames,
-                           tuple(display_ids),tuple(signal_refs),layout,configuration_id,studio)
+                           tuple(display_ids),tuple(signal_refs),layout,configuration_id,studio,tuple(trace),interpretation_identity)
 
 
 class PerformancePlanner:
-    def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding,layout: PerformanceLayout,parameters: ParameterResolver):
-        self.plan=compile_performance(song,studio,binding,layout,parameters=parameters)
+    def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding,layout: PerformanceLayout,parameters: ParameterResolver,interpreter: PerformanceInterpreter):
+        self.plan=compile_performance(song,studio,binding,layout,parameters=parameters,interpreter=interpreter)
 
 
 @dataclass(frozen=True)
@@ -162,8 +179,9 @@ class PerformanceRenderer:
     def __init__(self,factories: EquipmentFactories,spooler: SpoolingExecutor,parameters: ParameterResolver): self.factories,self.spooler,self.parameters=factories,spooler,parameters
 
     def render(self,song,studio,binding,plan,*,expected=None,spool=False):
-        require(plan.configuration_id==identity((song,studio,binding)),'Compiled plan belongs to a different configuration')
+        require(plan.configuration_id==configuration_identity(song,studio,binding),'Compiled plan belongs to a different configuration')
         implementations=self.factories.implementation_ids(tuple(p.definition for p in plan.devices))
+        if plan.interpretation_identity: implementations+=(("interpretation",plan.interpretation_identity,song.tempo_bpm,song.phrases),)
         require(isinstance(self.parameters.implementation_id,str) and self.parameters.implementation_id.strip(),'Parameter resolver needs an implementation identity')
         require(isinstance(self.implementation_id,str) and self.implementation_id.strip(),'Renderer needs an implementation identity')
         render_id=identity(('submediant.equipment-performance-v1',self.implementation_id,self.parameters.implementation_id,song,studio,binding,implementations,('effective-plan',plan.devices,plan.master_index,plan.master_port,plan.output_frames,plan.signals),('numpy',np.__version__),('mono',RATE,16)))

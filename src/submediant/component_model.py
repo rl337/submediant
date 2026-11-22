@@ -65,6 +65,7 @@ class InstrumentFamily(Enum):
 
 class PortKind(Enum):
     MUSICAL='musical'
+    PERFORMANCE='performance'
     AUDIO='audio'
 
 
@@ -296,10 +297,13 @@ class ComponentDefinition:
         for child in self.children: yield from child.walk(path)
 
     def validate_instrument(self):
-        require(any(p.kind is PortKind.MUSICAL and p.direction is Direction.INPUT for p in self.ports) and self.contains_generator,
+        require(any(p.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) and p.direction is Direction.INPUT for p in self.ports) and self.contains_generator,
                 'An instrument requires musical input and a waveform generator')
 
 
 def audio_in(id_='in'): return Port(id_,PortKind.AUDIO,Direction.INPUT,True)
 def audio_out(id_='out'): return Port(id_,PortKind.AUDIO,Direction.OUTPUT)
 def musical_in(): return Port('notes',PortKind.MUSICAL,Direction.INPUT)
+
+
+def performance_in(): return Port('notes',PortKind.PERFORMANCE,Direction.INPUT)

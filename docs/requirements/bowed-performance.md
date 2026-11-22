@@ -1,0 +1,192 @@
+# Bowed instruments and passage interpretation
+
+This initial capability is opt-in cello synthesis and a constant-tempo authored
+study. The bowed-family research is evidence, not an engine specification.
+
+## BOW-01: Independent equipment and empirical profiles
+
+Bowed equipment MUST compose independently of the guitar-specific base. Cello
+MUST declare four physical strings with separate identities and tuning. Logical
+part voices, physical strings, note events and stroke groups MUST remain distinct.
+Unsupported playing assignments MUST fail before DSP; the initial renderer
+supports at most two adjacent simultaneously bowed strings sharing a stroke.
+This is a renderer capability, not a universal rule about cello technique.
+
+Profiles MUST be immutable validated data with source pins and stated scope.
+Fitted spectral corrections MUST NOT be described as a nonlinear friction or
+structural model. Cello body settings MUST NOT silently become violin/viola
+presets. Arco and pizzicato MUST excite the same configured cello family.
+
+## BOW-02: Interpretation before synthesis
+
+Songs MAY declare typed half-open beat-scoped phrase directions, target parts,
+intensity and ramps. Beat-scoped phrases MUST specify constant tempoBpm; absolute
+positions round once to the nearest frame with half upward. Invalid targets,
+empty/out-of-score spans, excess ramps and same-part overlap MUST fail.
+
+Awkward-v1 and GOAT-v1 are versioned editorial profiles. Ordinary playing remains
+expressive. Interpretation MUST be a constructor-injected service and produce a
+separate immutable performance plan and trace. The source score MUST remain
+unchanged. DSP MUST receive resolved techniques/numeric contours, not editorial
+label branches. Instrument families without an interpretation MUST retain the
+annotation and explicitly report it as uninterpreted, preserving their audio.
+
+Contours MUST apply inside held notes without retriggering, stop at their scoped
+boundaries and preserve authored timing, pitch and true rests. Explicit bends
+MUST suppress conflicting derived pitch modulation while allowing color/pressure
+interpretation. Explicit vibrato MUST replace derived vibrato. Open strings MUST
+NOT acquire finger vibrato. Already resolved notes MUST NOT be reinterpreted.
+
+All normal audio/video compilation MUST use the injected interpreter. Lower-level
+compilation without it MUST reject bowed/directed input. An unresolved bowed
+score MUST fail in the waveform component rather than render a second behavior.
+Interpretation algorithms and effective controls MUST participate in render pins;
+inactive interpretation MUST preserve existing guitar identities and waveforms.
+
+## BOW-03: Continuity and state
+
+Same-string slurs MUST carry phase and excitation continuity through changing
+pitches without inventing a sustained glissando. Crossings MUST preserve separate
+string states and provide a finite energy handoff. On-string reversals MUST NOT
+require silence. Off-string strokes MAY deliberately attenuate between notes.
+Stroke direction, physical occupancy and shared groups MUST be validated.
+
+Pitched sound, bow bite, body-only response and final instrument output MUST be
+separately observed from the WAV-producing execution. This research profile's
+passive body MUST receive only the pitched feed through its declared 1 kHz low
+pass. It MUST produce silence from a cleared silent input and decay after drive
+stops. Its state MUST persist through notes, rests and render blocks; room remains
+separate. Tail cutoff MUST be bounded and checked for negligible final energy.
+
+Source generation and control evaluation MUST use bounded current spans. RNG,
+phase and filter state MUST persist without whole-note arrays or growing history.
+Partition tests MUST cover tiny/odd/default blocks and exact quantized PCM. Full
+exports MUST verify ALAC sample equality, frame timing and audible AAC playback.
+Existing guitar, Pocket and imported single/album pins MUST remain unchanged.
+
+## BOW-04: Study and evidence
+
+The original approximately one-minute cello study MUST exercise exposed Awkward
+and committed GOAT passages, connected scales/arpeggios, string crossings,
+detached/bouncing strokes, register shifts, adjacent double stops, pizzicato and
+selected late vibrato. Explicit source music/techniques MUST remain song data.
+
+Reference comparison MUST distinguish performed music from isolated calibration,
+preserve source/license/digest provenance, freeze fitting controls before held-out
+scoring, and report negative or inconclusive results. A recording of one cello
+in one room MUST NOT establish universal physical parameters or interpretation
+of emotional directions. Downloaded audio, renders and caches stay in build/.
+
+Workflow: [equipment studio development](../../.cursor/skills/equipment-studio-development/SKILL.md).
+
+## BOW-05: Shaped bow amplitude
+
+Relative bow amplitude MUST be typed immutable ranged data, distinct from velocity,
+editorial pressure/color and passive resonance. Shapes MUST declare 2–16 strictly
+ordered relative-time knots spanning 0–1, with amplitude levels in 0–1. The source
+MUST evaluate resolved absolute stroke clocks in bounded processing spans.
+
+Explicit shared strokes MUST share one contour across note changes, crossings
+and double stops. A single explicit override governs that stroke; identical
+explicit overrides are allowed and conflicting ones MUST fail. Stroke IDs are
+scoped to a performed part/instrument. Stroke validation MUST reject discontinuous
+intervals, mixed pluck/bow membership and incompatible directions. A reversal MAY
+start a new contour while its waveform handoff stays continuous.
+
+The multiplier MUST affect pitched excitation and bow bite together. It MUST NOT
+attenuate already stored body/room energy or replace the fitted pizzicato decay.
+A flat shape MUST remain available and reproduce the previous waveform exactly.
+The shaped fallback is an authored performance choice, not a measured force law;
+explicit musical shapes MAY swell late, settle, taper or sustain differently.
+Tests MUST cover short/long strokes, scoped overrides, block invariance, outgoing
+handoffs, zero strength and meaningful isolated sustained-note amplitude change.
+
+This amplitude implementation's examples, presets and verification MUST use
+original music, synthetic probes and independently authored control curves.
+External listening references MAY be briefly acknowledged in documentation;
+the repository MUST NOT elaborate this reference into a transcription, derived
+performance dataset, reconstruction tool, or recording-dependent benchmark.
+Flat and shaped controls MUST be compared at unchanged render gain. Analysis
+normalization MUST NOT be applied to delivered PCM.
+
+
+## BOW-06: Composed sources and resolved control plans
+
+Each physical bowed string MUST execute real harmonic, contact-noise and mix
+children declared in the same graph that drives observations and panels. Harmonic
+phase and contact RNG/filter state MUST be independently owned typed runtime
+objects. Passive body state MUST persist independently of note/stroke lifetimes.
+The shared lifecycle MUST dispose typed state on completion, cancellation and
+failure, preserving the original render exception if disposal also fails.
+
+Resolved performance inputs MUST be distinct from authored music and audio.
+Bowed schemas MUST validate typed shared stroke gestures, per-string pitch/bend/
+vibrato events and transition schedules before DSP. Shared gestures MUST retain
+one clock across notes, crossings and double stops; pitch MUST remain string-local.
+Stable IDs and value consistency MUST govern references after copying. Invalid
+links, orphan crossing flags, conflicts, overlapping physical occupancy and
+rest-spanning gestures MUST fail. Event tuple order MUST NOT change sound.
+
+Songs MAY author bow `colorCurve` and `contactCurve`, with 2–16 strictly ordered
+relative-time knots spanning 0–1. Positions use three decimal places. Color uses
+the existing bounded [-12,12] color-control convention at one decimal place;
+contact is a dimensionless [0,2] multiplier at two decimal places. Curves MUST be
+immutable typed values, evaluated in bounded current blocks. Explicit shared-stroke
+overrides MUST agree and take precedence over injected performer defaults.
+
+Effective color MUST add instrument, note, stroke-curve and active editorial
+terms and saturate to [-12,12] at harmonic evaluation. Its existing transfer law
+is amplitude gain `10**(color*log2(harmonic)/80)`; these authored control units MUST
+NOT be represented as measured bow force or a physical dB-per-octave law. Contact
+MUST multiply the existing bite drive exactly once, independently of pitched
+excitation. Outgoing authored curve values MUST be frozen for handoff while
+editorial scope remains evaluated at the current absolute frame.
+
+Default color/contact curves MUST be neutral (0 and 1). Extraction MUST preserve
+the original short float64 oracle, full original composition WAV and existing
+stems before introducing intentional voicing changes. New source/body factories
+MUST be constructor injected through Config and their implementation identities
+MUST affect render identity. Tests MUST cover actual factory substitution, curve
+independence, shared clocks, transitions, copying, invalid inputs, block partitioning,
+cleanup and tails. Complete audio/video checks MUST use real newly declared signals.
+Tabletop layout MUST honor declared child rows without hiding components or
+expanding canvas limits to accommodate an unbounded single row.
+
+
+## BOW-07: Automatic performance modes
+
+The performance configuration MUST provide `non-expressive`, `normal`, `awkward`
+and `goat` modes, distinct from versioned authored phrase directions. Global mode
+ownership and native non-bowed interpretations follow
+[PFI-01–05](performance-interpretation.md); the optional bowed alias is compatibility input. Normal MUST
+remain the default and preserve existing WAV behavior. Mode selection MUST be a
+typed injected option, supported by equipment sessions and audio/full-video CLI
+execution, without changing song data or replacing studio calibration.
+
+Non-expressive MUST disable added automatic expression, including phrase-profile
+interpretation and injected expressive fallback curves. It MUST use flat fallback
+amplitude, zero fallback color, unit fallback contact and no derived vibrato.
+It MUST preserve explicit authored velocity, pressure, tone, bends, vibrato,
+amplitude/color/contact curves, stroke/articulation and timing. Physical attacks,
+releases, handoffs, deterministic contact noise, body and room responses MUST
+remain active. Source annotations MUST remain intact and suppressed interpretation
+MUST be traced. This mode means automatic expression off, not authored expression
+removed or constant-volume audio.
+
+Awkward and GOAT MUST provide baseline numeric voicing on resolved stroke clocks
+(or note clocks for events without a bow gesture), not an entire-composition clock.
+Local phrase profiles MUST blend from that baseline using their ramped intensity,
+without double-applying expression or introducing zero-weight boundary jumps.
+Zero-intensity phrases MUST retain baseline behavior. Explicit note pitch controls
+MUST retain their existing precedence. DSP MUST consume numeric plans and MUST NOT
+branch on performance-mode names.
+
+The selected mode/options and interpretation version MUST affect active render
+identity and traces. Unsupported instruments MUST retain their audio and report
+uninterpreted nonnormal modes. A mode flag on the imported Wiggle profile MUST
+fail clearly. Audio-only and video plans MUST resolve the same controls and WAV.
+Tests MUST cover authored-control preservation, Normal pins, non-expressive
+neutralization, zero/partial/full local weights and ramp boundaries, shared clocks,
+block partitioning, real CLI behavior, identity and unsupported families. A mode
+comparison SHOULD use original unmarked material so local directions do not hide
+the differences between baseline modes.

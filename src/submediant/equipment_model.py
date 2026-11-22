@@ -543,10 +543,14 @@ def decode_device(data):
 
 def _decode_device(data):
     record(data,('id','label','kind'),('skin','modelVersion','pressureCents','pressureSettleMs','pressureLiftMs','showComponents','stringLeds','stringDetail','neckVolume','neckTone','bridgeVolume','bridgeTone','level','pluckStrength','pluckDecaySeconds','harmonicDecaySeconds','decaySeconds','brightness','releaseFrames','slideLevel','liftLevel','liftFrames',
-        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces'))
+        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color'))
     skin=resolve_skin(data['skin']) if 'skin' in data else None
     kind=data['kind'];base=(data['id'],data['label'],data.get('modelVersion','1'))
     common={'id','label','kind','modelVersion','skin'}
+    if kind=='cello':
+        from .bowed_equipment import CelloDefinition
+        require(set(data)<=common|{'level','bodyGain','bite','color','seed'},'Unknown cello setting')
+        return CelloDefinition(*base,skin=skin,level=data.get('level',.6),body_gain=data.get('bodyGain',.5),bite=data.get('bite',.03),color=data.get('color',0),seed=data.get('seed',337))
     if kind in ('cedar-bass','solid-wood-bass','simple-electric-guitar','cedar-electric-guitar'):
         if kind=='cedar-bass': model=FourStringCedarBassDefinition
         elif kind=='solid-wood-bass': model=FourStringSolidWoodBassDefinition
@@ -667,7 +671,8 @@ class EquipmentStudioDefinition:
         identifier(self.id);typed_tuple(self,'devices',EquipmentDefinition);typed_tuple(self,'connections',Connection)
         require(isinstance(self.skin,SkinDefinition) and isinstance(self.master,Endpoint),'Expected typed studio presentation/master')
         require(0<len(self.devices)<=24 and len({d.id for d in self.devices})==len(self.devices),'Duplicate or invalid equipment inventory')
-        require(all(isinstance(d,DEVICE_TYPES) for d in self.devices),'Unknown equipment definition')
+        from .bowed_equipment import BowedInstrumentDefinition
+        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition)) for d in self.devices),'Unknown equipment definition')
         require(len(self.connections)<=128 and len({(c.source,c.target) for c in self.connections})==len(self.connections),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:

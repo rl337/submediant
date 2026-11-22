@@ -1,0 +1,63 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Four performance modes - original study",
+  "sampleRate": 24000,
+  "durationFrames": 158400,
+  "parts": [
+    {
+      "id": "cello",
+      "family": "string",
+      "notes": [
+        {
+          "id": "held",
+          "startFrame": 6000,
+          "durationFrames": 36000,
+          "pitch": 54,
+          "velocity": 0.6,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3"
+          }
+        },
+        {
+          "id": "joined-a",
+          "startFrame": 50400,
+          "durationFrames": 16800,
+          "pitch": 52,
+          "velocity": 0.6,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "stroke": "joined",
+            "style": "slur"
+          }
+        },
+        {
+          "id": "joined-b",
+          "startFrame": 67200,
+          "durationFrames": 33600,
+          "pitch": 55,
+          "velocity": 0.6,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "stroke": "joined",
+            "style": "slur"
+          }
+        },
+        {
+          "id": "closing",
+          "startFrame": 111600,
+          "durationFrames": 38400,
+          "pitch": 57,
+          "velocity": 0.6,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3"
+          }
+        }
+      ]
+    }
+  ]
+}

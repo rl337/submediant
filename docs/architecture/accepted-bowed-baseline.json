@@ -1,0 +1,200 @@
+{
+  "status": "accepted-musical-baseline",
+  "acceptedDate": "2026-11-21",
+  "title": "Thread of Dusk",
+  "baseCommit": "97056d4cba5af7e2eade259b1d99f3a6f0524d28",
+  "uncommittedImplementation": true,
+  "researchCommit": "eb16c7e061943068775a5942e4defe1ffa2e06f0",
+  "verification": {
+    "seconds": 66.78791666666666,
+    "samples": 1602910,
+    "wavSha256": "30be84787dd344a6757e6fdda36d85593e6eb833f9eabf706a2d2af0996cf330",
+    "signalCount": 116,
+    "canvas": [
+      1960,
+      1230
+    ],
+    "violinPeak": 0.2156786895909096,
+    "violaPeak": 0.17939852726199104,
+    "celloPeak": 0.6047659213935699,
+    "masterPeak": 0.6058281489289705,
+    "decodedAudioSampleExact": true,
+    "videoFrames": 802,
+    "aacPeak": 0.42701256275177,
+    "tailPeakPcm": 0,
+    "hierarchyTestsPassed": 12
+  },
+  "controls": {
+    "string": "string-3",
+    "vibrato": {
+      "depthCents": 0,
+      "rateHz": 5.1,
+      "startFraction": 0.55
+    },
+    "colorCurve": {
+      "points": [
+        {
+          "at": 0,
+          "level": 0
+        },
+        {
+          "at": 0.2,
+          "level": -2
+        },
+        {
+          "at": 0.7,
+          "level": -8
+        },
+        {
+          "at": 1,
+          "level": -5
+        }
+      ]
+    },
+    "contactCurve": {
+      "points": [
+        {
+          "at": 0,
+          "level": 0.2
+        },
+        {
+          "at": 0.1,
+          "level": 1.2
+        },
+        {
+          "at": 0.65,
+          "level": 0.4
+        },
+        {
+          "at": 1,
+          "level": 0.15
+        }
+      ]
+    }
+  },
+  "instruments": {
+    "violin": {
+      "tuning": [
+        55,
+        62,
+        69,
+        76
+      ],
+      "level": 0.65,
+      "bodyGain": 0,
+      "bite": 0.03,
+      "color": 7
+    },
+    "viola": {
+      "tuning": [
+        48,
+        55,
+        62,
+        69
+      ],
+      "level": 0.65,
+      "bodyGain": 0,
+      "bite": 0.03,
+      "color": 7
+    },
+    "cello": {
+      "tuning": [
+        36,
+        43,
+        50,
+        57
+      ],
+      "level": 0.8,
+      "bodyGain": 0.5,
+      "bite": 0.03,
+      "color": 7
+    }
+  },
+  "profileExtraction": {
+    "fold": "69: held-out A4",
+    "coefficientCount": 57,
+    "familyOrder": [
+      "violin",
+      "viola",
+      "cello"
+    ],
+    "pooledSlice": [
+      0,
+      13
+    ],
+    "violinSlice": [
+      13,
+      26
+    ],
+    "violaSlice": [
+      26,
+      39
+    ],
+    "excitationSlice": [
+      52,
+      57
+    ]
+  },
+  "conversionCounts": {
+    "explicitStrings": 135,
+    "inferredStrings": 139,
+    "pizzicato": 104,
+    "pitchBounce": 42
+  },
+  "approximations": [
+    "Research slurs are split at written gaps to respect the current no-rest shared-stroke contract; note timings and gaps are preserved.",
+    "Research late-note pitch bounce is sampled into 19 authored bend knots using its original onset and sin-squared/smoothstep shape; zero-rate vibrato uses zero-depth supported 1Hz rate.",
+    "Research run_bow micro-pressure, shortening, join widths, phase offsets, per-bank color and per-note gesture/taper are replaced by current engine physical transitions, amplitude model and experimental color/contact curves.",
+    "Violin/viola use research held-out A4 spectral and excitation coefficients with dedicated modal body bypassed (exact zero); fitted pizz attack clamped to supported 1ms minimum. Cello studio settings unchanged.",
+    "Static violin/viola output level .65, cello .8, existing room/master retained; no per-note normalization."
+  ],
+  "inputHashes": {
+    "build/string-trio/render_trio.py": "cedfbf119407bc935eafa5b877beac1360f20231bafea9c8acc635daa60fb427",
+    "build/string-trio/research/examples/cello-body-study/fixture/bowed_pilot.py": "283c0b480c751aeb19385b542469e0f134f2034eccebcc34ad0cc9ae67384015",
+    "build/string-trio/research/examples/cello-body-study/fixture/harmonic-fit.json": "4c0ee6c7bc690e1ebce5e4bdcb052498a43ba52cec752d9ed9a45e4a5214dd81",
+    "build/string-trio/research/examples/cello-body-study/fixture/pizz_profiles.json": "d7199fedb4ca70a4bbdb9664537953213741fb9adccc0d4f94db8c5d29659fd1",
+    "build/string-trio/research-score.json": "6aa1e2112604ca5e1d053f3b0e09158030478b92adcd5771a2cb6e60a16ba1fa",
+    "build/string-trio/trio.song.json": "1dc1b22bf65cb4d3c0f610efbb3ba2e21ada4d81570d7b8c842c04a05f02b997",
+    "pyproject.toml": "57886a106e57b51ba8da9d596f2be0bc77895c412f695f9e667ec1fd935d720f",
+    "src/submediant/bowed_amplitude.py": "7af01130c66375c4ba3d25e630d778a9676ad31c6992cc73f8c8cb9cffb925b8",
+    "src/submediant/bowed_controls.py": "ac8357b180913ced8f11bde7843cb4a4d581444a4348edf85ced822f30fde16a",
+    "src/submediant/bowed_dsp.py": "e4ce7714aa79b0155b7b3af3823e05738765430aa194954b076179300c3f8a07",
+    "src/submediant/bowed_equipment.py": "56d3c723f1ef516450e2ec51e99b31b1d669e74d8d93424fd65f7fafd725b814",
+    "src/submediant/bowed_performance.py": "7c59e4c87127b2dbecb7330bae2290dc78049c77696d64466ac5e3d5811934bb",
+    "src/submediant/bowed_plan.py": "b8d368c5f944db6587e5587b6d6deed3d8a2ee685fda0578ca221a2a0a84f486",
+    "src/submediant/data/bowed/cello-v1.json": "bf3e1c40196b71081921081f31938f22a3c3a4371421cd4515196c8de7de9885"
+  },
+  "localSnapshot": {
+    "archive": "build/accepted-baselines/thread-of-dusk-v1/inputs.tar.gz",
+    "sha256": "b457c546dec314c3c17842a5c1f2a345975bd55b24400b439735bf5e4ba7e3e8",
+    "inputFileCount": 108,
+    "losslessWav": "build/accepted-baselines/thread-of-dusk-v1/trio.wav"
+  },
+  "dependencies": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "Pillow": "13.0.0",
+    "pyiv": "1.1.1"
+  },
+  "physicalResearchSnapshot": {
+    "observedDate": "2026-11-21",
+    "branch": "codex/submediant-agent",
+    "baseCommit": "97056d4cba5af7e2eade259b1d99f3a6f0524d28",
+    "uncommitted": true,
+    "sourceHashes": {
+      "src/submediant/instrument_description.py": "45dc0fb784406871a401d2ffa9124c6d3a1f1f6334e357123167958a048f1d8f",
+      "src/submediant/xylophone_compiler.py": "fdfe2c50acb20cf9ead23696e93c138fa9c696e4a8ad59afc73255eca7e32304",
+      "src/submediant/mallet_response_graph.py": "4a1a6814675bc92a457968c58a15e6933f4147ec3b7988f05bbe016ebe0ad5f5",
+      "docs/inspiration/learning-physics-guided-instrument-graphs.md": "c533e3206983ea3e6900d650e8200fb1afec98dbede7b8bfb925b58c06a3a0e1"
+    }
+  },
+  "portableReproduction": {
+    "command": "python scripts/check_string_trio.py --video",
+    "inputs": {
+      "scripts/check_string_trio.py": "e8ccb0f13074a01aee26c551ac45c868d4808e26f06dd2d831e2a9a07de22f03",
+      "examples/performance/string-trio/thread-of-dusk.song.json": "1dc1b22bf65cb4d3c0f610efbb3ba2e21ada4d81570d7b8c842c04a05f02b997",
+      "examples/performance/string-trio/upper-string-profiles.json": "f6a68257378b88b4c0494bec5b5a2e30ce3e87627aa8dcd90081d615f99cf8b0"
+    },
+    "requiresIgnoredInputs": false
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "description": "Original short slur, crossing, rest and pizzicato before hierarchy extraction; float64 per-string output hashes, default control curves.",
+  "frames": 11000,
+  "hashes": {
+    "string-1": {
+      "out": "acb4512a4aaee329f0ab2b04bc52e029f1b3547a2dbd3875d05b5443a2d75a63",
+      "pitched": "acb4512a4aaee329f0ab2b04bc52e029f1b3547a2dbd3875d05b5443a2d75a63",
+      "bite": "acb4512a4aaee329f0ab2b04bc52e029f1b3547a2dbd3875d05b5443a2d75a63"
+    },
+    "string-2": {
+      "out": "41b56065fe29b38689ae560878a367a9fdb3afe9d16be832222fc98007ff9822",
+      "pitched": "e27e5ae919d55dfece88f261ba3cd3cc74e0520f7a02023c6506d37055d79032",
+      "bite": "1b7a18303c6389bd434f18a1d0ff2f5ca70696894c276beda6c691c93a553fae"
+    },
+    "string-3": {
+      "out": "522a158c1af123a52c1d81ce60aae4c24272a90fd34f7bec5954f153cce243b5",
+      "pitched": "a1ea168f17a65b909c68428a95ab693e5ef96fe41835c71b7b3c46158cb5fa80",
+      "bite": "e52d320cb1d4168893771e4fbefce421ac8706671bd27b91617984a8d49561eb"
+    },
+    "string-4": {
+      "out": "acb4512a4aaee329f0ab2b04bc52e029f1b3547a2dbd3875d05b5443a2d75a63",
+      "pitched": "acb4512a4aaee329f0ab2b04bc52e029f1b3547a2dbd3875d05b5443a2d75a63",
+      "bite": "acb4512a4aaee329f0ab2b04bc52e029f1b3547a2dbd3875d05b5443a2d75a63"
+    }
+  }
+}

@@ -29,6 +29,7 @@ def main(argv=None, *, studio=None):
     parser = argparse.ArgumentParser(prog="submediant", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     audio = sub.add_parser("audio", help="Verify and render a track WAV")
+    audio.add_argument("--performance-mode",choices=("non-expressive","normal","awkward","goat"),help="Default instrument-relative expression mode; local phrase directions override it, except non-expressive disables automatic expression")
     audio.add_argument("--fps",type=int,default=24,help="Full-song video frame rate")
     audio.add_argument("--video", type=Path, help="Also render a full-song MP4 with lossless audio")
     audio.add_argument("--skin", type=lambda value: "atomcore" if value == "vacuum-tube-core" else value,
@@ -76,6 +77,7 @@ def main(argv=None, *, studio=None):
         document=json.loads(args.sequence.read_text(encoding='utf-8'))
         if isinstance(document,dict) and document.get('format')=='submediant.performance':
             return _equipment_audio(args,document,studio)
+        if getattr(args,'performance_mode',None) is not None:raise ValueError('--performance-mode requires a note-driven musical song')
         if args.binding is not None: raise ValueError('--binding requires a note-driven musical song')
         selected=studio or (Studio(StudioDefinition.load(args.studio)) if args.studio else None)
         song=SongData.from_json(args.sequence.read_bytes())
@@ -129,11 +131,18 @@ def _equipment_audio(args,document,studio):
         studio=EquipmentStudio(EquipmentStudioDefinition.load(args.studio))
     if not isinstance(studio,EquipmentStudio): raise ValueError('A musical song requires an EquipmentStudio')
     song=MusicalSong.from_dict(document);binding=PerformanceBinding.load(args.binding)
-    result=studio.session(song,binding).export(args.output,args.video,
+    from .phrase_directions import PerformanceMode
+    mode=PerformanceMode(args.performance_mode) if args.performance_mode is not None else None
+    session=studio.session(song,binding) if mode is None else studio.session(song,binding,performance_mode=mode)
+    result=session.export(args.output,args.video,
         options=VideoOptions(skin=args.skin,fps=args.fps,sequence_path=args.sequence,config_path=args.video_config),
         inputs=(args.sequence,args.studio,args.binding))
     try:
         print(f'{args.output}  sha256={result.wav_sha256}  render={result.render_id}  samples={result.frames}')
+        if mode is not None:
+            print('Performance mode: '+mode.value)
+            for entry in result.plan.interpretation_trace:
+                if entry.phrase=='performance-mode' and entry.status=='uninterpreted':print(entry.part+': '+entry.detail)
     finally: result.close()
     if args.video is not None: print(args.video)
     return 0

@@ -33,3 +33,21 @@ __all__+=('DrumStrike','CymbalStrike','HatPosition','HatState','Choke','StrikeZo
     'RockDrumKitDefinition','PocketDrumKitDefinition','DrumDefinition','SnareDefinition','CymbalDefinition','HiHatDefinition',
     'GuitarAmplifierDefinition','BassAmplifierDefinition','ChannelMixerDefinition','MixerChannel',
     'ParameterBinding','ParameterTarget','ParameterExposure','ParameterResolver','StrummedChord','StrumDirection','StringPitch')
+
+from .bowed_equipment import BowedInstrumentDefinition,CelloDefinition,BowedStringSetup
+from .bowed_performance import BowedNote,BowTechnique
+from .phrase_directions import PhraseDirection,DirectionProfile,BeatClock
+__all__+=('BowedInstrumentDefinition','CelloDefinition','BowedStringSetup','BowedNote','BowTechnique',
+    'PhraseDirection','DirectionProfile','BeatClock')
+
+from .bowed_amplitude import AmplitudePoint,BowAmplitudeShape,ResolvedBowAmplitude
+__all__+=('AmplitudePoint','BowAmplitudeShape','ResolvedBowAmplitude')
+
+from .bowed_controls import ColorPoint,ContactPoint,SpectralColorCurve,ContactDriveCurve
+from .bowed_plan import StrokeGesture,StringEvent,TransitionSchedule,TransitionKind
+from .bowed_performance import BowedPerformancePlan
+__all__+=('ColorPoint','ContactPoint','SpectralColorCurve','ContactDriveCurve',
+    'StrokeGesture','StringEvent','TransitionSchedule','TransitionKind','BowedPerformancePlan')
+
+from .phrase_directions import PerformanceMode,PerformanceOptions
+__all__+=('PerformanceMode','PerformanceOptions')

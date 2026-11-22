@@ -164,7 +164,7 @@ def flow_tokens(component,path,mode,visibility=None):
                 def endpoint(e): return (e.child+'.' if e.child else 'self.')+e.port
                 # An explicit endpoint arrow is a connection; | is only grouping.
                 source=c if link.source.child is None else next(ch for ch in c.children if ch.id==link.source.child)
-                arrow=' ~> ' if source.port(link.source.port).kind is PortKind.MUSICAL else ' -> '
+                arrow=' ~> ' if source.port(link.source.port).kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) else ' -> '
                 words(endpoint(link.source)+arrow+endpoint(link.target)+(';' if index<len(links)-1 else ''),owner,TextRole.LINK,connection=link)
     visit(component,path,mode)
     return tuple(result)

@@ -23,12 +23,16 @@ from .audio_component import BlockOptions
 from .parameter_bindings import ParameterResolver
 from .percussion_factory import PercussionKitFactory
 from .percussion_config import PercussionConfig
+from .bowed_dsp import BowedInstrumentFactory,HarmonicSourceFactory,ContactNoiseFactory,BowedBodyFactory
+from .phrase_directions import PerformanceMode,PerformanceOptions
+from .family_expression import AttackPerformer,ExpressionEvaluator,FamilyExpressionOptions
+from .bowed_performance import PerformanceInterpreter,BowedPerformer,BowedInterpretationOptions
 
 
 class EquipmentSession:
     def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding,
-                 planner: PerformancePlanner,renderer: PerformanceRenderer,video: PerformanceVideo,layout: PerformanceLayout):
-        self.layout=layout
+                 planner: PerformancePlanner,renderer: PerformanceRenderer,video: PerformanceVideo,layout: PerformanceLayout,interpreter: PerformanceInterpreter):
+        self.layout=layout;self.interpreter=interpreter
         self.song,self.studio,self.binding,self.plan,self.renderer,self.video=song,studio,binding,planner.plan,renderer,video
 
     def render(self,*,expected=None):
@@ -48,7 +52,7 @@ class EquipmentSession:
         check_output_paths([self.studio.source_path,self.binding.source_path,self.song.source_path,options.sequence_path,options.cover,*inputs],
                            [audio]+([video] if video is not None else []))
         if video is not None: self.video.encoder.preflight()
-        plan=compile_performance(self.song,self.studio,self.binding,self.layout,default_skin=options.skin,video=True,parameters=self.renderer.parameters) if video is not None else self.plan
+        plan=compile_performance(self.song,self.studio,self.binding,self.layout,default_skin=options.skin,video=True,parameters=self.renderer.parameters,interpreter=self.interpreter) if video is not None else self.plan
         result=self.renderer.render(self.song,self.studio,self.binding,plan,expected=expected,spool=True)
         try:
             if video is not None:
@@ -66,8 +70,27 @@ class EquipmentSession:
 class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
     def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding):
         self.song,self.studio,self.binding=song,studio,binding
+        self._bowed_options_override=None
         super().__init__()
 
+    def set_performance_mode(self,mode: PerformanceMode):
+        require(isinstance(mode,PerformanceMode),'Expected typed performance mode')
+        self._bowed_options_override=replace(self._bowed_options_override or self.get_bowed_interpretation_options(),performance_mode=mode)
+        # Config configures eagerly; replace its typed binding before injection.
+        self.register_instance(BowedInterpretationOptions,self._bowed_options_override)
+        self.register_instance(PerformanceOptions,PerformanceOptions(mode))
+
+    def get_performance_options(self):return PerformanceOptions(self._bowed_options_override.performance_mode or PerformanceMode.NORMAL)
+    def get_family_expression_options(self):return FamilyExpressionOptions()
+    def get_expression_evaluator_class(self):return ExpressionEvaluator
+    def get_attack_performer_class(self):return AttackPerformer
+    def get_bowed_interpretation_options(self): return BowedInterpretationOptions()
+    def get_bowed_factory_class(self): return BowedInstrumentFactory
+    def get_bowed_harmonic_factory_class(self): return HarmonicSourceFactory
+    def get_bowed_contact_factory_class(self): return ContactNoiseFactory
+    def get_bowed_body_factory_class(self): return BowedBodyFactory
+    def get_bowed_performer_class(self): return BowedPerformer
+    def get_performance_interpreter_class(self): return PerformanceInterpreter
     def get_guitar_factory_class(self): return GuitarFactory
     def get_guitar_string_factory_class(self): return GuitarStringFactory
     def get_percussion_factory_class(self): return PercussionKitFactory
@@ -90,12 +113,25 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
 
     def configure(self):
         super().configure()
+        for contract,implementation in ((HarmonicSourceFactory,self.get_bowed_harmonic_factory_class()),(ContactNoiseFactory,self.get_bowed_contact_factory_class()),(BowedBodyFactory,self.get_bowed_body_factory_class())):
+            self.register(contract,implementation,singleton=True)
+        self._bowed_options_override=self._bowed_options_override or self.get_bowed_interpretation_options()
+        options=self.get_performance_options()
+        require(isinstance(options,PerformanceOptions),'Expected typed global performance options')
+        alias=self._bowed_options_override.performance_mode
+        require(alias is None or alias is options.mode,'Conflicting performance modes in neutral and bowed options')
+        self._bowed_options_override=replace(self._bowed_options_override,performance_mode=options.mode)
+        self.register_instance(PerformanceOptions,options)
+        self.register_instance(FamilyExpressionOptions,self.get_family_expression_options())
+        self.register(ExpressionEvaluator,self.get_expression_evaluator_class(),singleton=True)
+        self.register(AttackPerformer,self.get_attack_performer_class(),singleton=True)
+        self.register_instance(BowedInterpretationOptions,self._bowed_options_override)
         self.register_instance(SpoolOptions,self.get_spool_options())
         self.register_instance(BlockOptions,self.get_block_options())
         self.register_instance(MusicalSong,self.song)
         self.register_instance(EquipmentStudioDefinition,self.studio)
         self.register_instance(PerformanceBinding,self.binding)
-        for contract,implementation in ((ParameterResolver,self.get_parameter_resolver_class()),(GuitarStringFactory,self.get_guitar_string_factory_class()),(GuitarFactory,self.get_guitar_factory_class()),(DrumKitFactory,self.get_drum_kit_factory_class()),
+        for contract,implementation in ((BowedInstrumentFactory,self.get_bowed_factory_class()),(BowedPerformer,self.get_bowed_performer_class()),(PerformanceInterpreter,self.get_performance_interpreter_class()),(ParameterResolver,self.get_parameter_resolver_class()),(GuitarStringFactory,self.get_guitar_string_factory_class()),(GuitarFactory,self.get_guitar_factory_class()),(DrumKitFactory,self.get_drum_kit_factory_class()),
             (AmplifierFactory,self.get_amp_factory_class()),(CabinetFactory,self.get_cabinet_factory_class()),(RoomFactory,self.get_room_factory_class()),
             (MixerFactory,self.get_mixer_factory_class()),(SpoolingExecutor,self.get_spooling_executor_class()),(PerformanceLayout,self.get_layout_class()),(PerformanceRenderer,self.get_renderer_class()),
             (TabletopBoardFactory,self.get_tabletop_board_factory_class()),(PerformancePlanner,PerformancePlanner),(EquipmentFactories,EquipmentFactories),(PerformanceVideo,self.get_video_class()),(PerformanceBoardFactory,self.get_board_factory_class()),
@@ -109,8 +145,10 @@ class EquipmentStudio:
         require(isinstance(config_type,type) and issubclass(config_type,EquipmentStudioConfig),'Expected equipment Config class')
         self.definition,self.config_type=definition,config_type
 
-    def session(self,song: MusicalSong,binding: PerformanceBinding):
-        config=self.config_type(song,self.definition,binding);injector=get_injector(config)
+    def session(self,song: MusicalSong,binding: PerformanceBinding,*,performance_mode: PerformanceMode|None=None):
+        config=self.config_type(song,self.definition,binding)
+        if performance_mode is not None:config.set_performance_mode(performance_mode)
+        injector=get_injector(config)
         try:
             return injector.inject(EquipmentSession)
         except CreationError as exc:

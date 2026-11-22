@@ -59,12 +59,18 @@ class CompositeAudioComponent(AudioComponent):
             for deps in pending.values(): deps.difference_update(ready)
         self.order=tuple(order)
 
+    def validate_events(self,notes):
+        if any(p.kind is PortKind.PERFORMANCE for p in self.component.ports):
+            from .performance_model import ResolvedPerformanceEvent
+            require(isinstance(notes,tuple) and all(isinstance(n,ResolvedPerformanceEvent) for n in notes),'Performance input requires resolved events')
+
     def spool_plan(self,notes):
         require(getattr(self.process,'__func__',None) is CompositeAudioComponent.process,
                 'Custom composite processing needs an explicit spool_plan')
         return CompositeExecutionPlan(self.component,tuple(self.children.items()),self.order,notes)
 
     def process(self,notes,inputs,frames):
+        self.validate_events(notes)
         completed={};signals={}
         def audio_source(endpoint):
             return inputs[endpoint.port] if endpoint.child is None else completed[endpoint.child].outputs[endpoint.port]
@@ -74,7 +80,7 @@ class CompositeAudioComponent(AudioComponent):
             for connection in self.component.connections:
                 if connection.target.child!=id_: continue
                 target=child.port(connection.target.port)
-                if target.kind is PortKind.MUSICAL:
+                if target.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE):
                     require(connection.source.child is None,'This profile exposes musical events from the containing instrument')
                     child_notes=notes
                 else:
@@ -492,14 +498,19 @@ class MixerFactory:
         return Mixer(definition)
 
 
+from .bowed_dsp import BowedInstrumentFactory
+from .bowed_equipment import BowedInstrumentDefinition
+
+
 class EquipmentFactories:
     """Resolved typed factory collaborators, not a runtime service locator."""
     def __init__(self,guitar: GuitarFactory,kit: DrumKitFactory,amp: AmplifierFactory,
-                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory):
+                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory):
         self.guitar,self.kit,self.amp,self.cabinet,self.room,self.mixer=guitar,kit,amp,cabinet,room,mixer
-        self.percussion=percussion
+        self.percussion=percussion;self.bowed=bowed
 
     def factory_for(self,definition):
+        if isinstance(definition,BowedInstrumentDefinition): return self.bowed
         if isinstance(definition,StringedInstrumentDefinition): return self.guitar
         if isinstance(definition,PercussionKitDefinition): return self.percussion
         if isinstance(definition,DrumKitDefinition): return self.kit

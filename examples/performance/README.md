@@ -79,3 +79,36 @@ explicit ghost/accent comping. Its reusable `studios/chicago-jazz.equipment.json
 contains the bounded attack-fit controls; musical timing remains in song data.
 Run it with `chicago-jazz.binding.json`. See
 [the provenance, fitting procedure and held-out results](../../docs/architecture/jazz-percussion-fitting.md).
+
+`grain-and-ember.song.json` is an original 60-second solo cello étude with
+Awkward/GOAT passage data, slurs/crossings, double stops, pizzicato and bouncing
+strokes. Use `studios/cello-room.equipment.json` and `grain-and-ember.binding.json`.
+[Design, reference comparison and verification commands](../../docs/architecture/bowed-performance.md).
+
+The original étude and synthetic held-note probes also exercise
+[bow amplitude shaping](../../docs/architecture/bowed-amplitude.md), with no
+dependency on an external performance.
+
+
+`bow-color-and-contact.song.json` is an original eight-second cello component
+study: neutral tone, a darkening/contact-shaped note, and an unequal-duration
+shared-stroke double stop with two independent pitches. Use `cello-room` and the
+`grain-and-ember.binding.json` binding. See
+[the composed model](../../docs/architecture/expressive-instrument-components.md).
+
+
+`performance-modes.song.json` is original unmarked material for comparing
+non-expressive, normal, awkward and GOAT at identical notes, timing and velocity.
+Use `--performance-mode` with `cello-room` and `grain-and-ember.binding.json`.
+[Mode semantics and verification](../../docs/architecture/performance-modes.md).
+
+The **Thread of Dusk** violin/viola/cello audition is the
+[accepted bowed-string baseline](../../docs/architecture/accepted-bowed-baseline.md).
+That page records the render-only upper-string definitions, exact controls,
+verification and frozen local recipe; it does not imply normal serialized
+violin/viola equipment registration.
+
+The accepted trio can now be reproduced from checked-in
+[`string-trio/`](string-trio/README.md) data with
+`python scripts/check_string_trio.py --video`; the helper checks the frozen WAV
+hash without requiring any ignored research inputs.

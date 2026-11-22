@@ -505,6 +505,6 @@ class PerformanceLayout:
                 points=route(a,b,parent.box,children,own)
             connections.append(DiagramConnection(scope,source,target,kind,gain,points))
         width=max(1680,180+content_width+24+external*14+420);width+=width%2
-        musical=sum(any(p.kind is PortKind.MUSICAL and p.direction is Direction.INPUT for p in c.ports) for c in components)
+        musical=sum(any(p.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) and p.direction is Direction.INPUT for p in c.ports) for c in components)
         height=max(720,y,730+52*(external+musical));height+=height%2
         return PanelLayout(width,height,tuple(placements),tuple(groups),tuple(connections),text_flows=tuple(flows),visibility=visibility)

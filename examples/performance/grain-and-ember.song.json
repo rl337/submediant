@@ -1,0 +1,1984 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Grain and Ember / solo cello etude",
+  "sampleRate": 24000,
+  "durationFrames": 1440000,
+  "tempoBpm": 120,
+  "parts": [
+    {
+      "id": "cello",
+      "family": "string",
+      "notes": [
+        {
+          "id": "cello-1",
+          "startFrame": 0,
+          "durationFrames": 60000,
+          "pitch": 50,
+          "velocity": 0.48,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-2",
+          "startFrame": 72000,
+          "durationFrames": 36000,
+          "pitch": 53,
+          "velocity": 0.48,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-3",
+          "startFrame": 108000,
+          "durationFrames": 60000,
+          "pitch": 57,
+          "velocity": 0.48,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-4",
+          "startFrame": 192000,
+          "durationFrames": 12000,
+          "pitch": 50,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "arpeggio-0"
+          }
+        },
+        {
+          "id": "cello-5",
+          "startFrame": 204000,
+          "durationFrames": 12000,
+          "pitch": 53,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "arpeggio-0"
+          }
+        },
+        {
+          "id": "cello-6",
+          "startFrame": 216000,
+          "durationFrames": 12000,
+          "pitch": 57,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "arpeggio-0"
+          }
+        },
+        {
+          "id": "cello-7",
+          "startFrame": 228000,
+          "durationFrames": 12000,
+          "pitch": 62,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "arpeggio-0"
+          }
+        },
+        {
+          "id": "cello-8",
+          "startFrame": 240000,
+          "durationFrames": 12000,
+          "pitch": 60,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "arpeggio-1"
+          }
+        },
+        {
+          "id": "cello-9",
+          "startFrame": 252000,
+          "durationFrames": 12000,
+          "pitch": 57,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "arpeggio-1"
+          }
+        },
+        {
+          "id": "cello-10",
+          "startFrame": 264000,
+          "durationFrames": 12000,
+          "pitch": 55,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "arpeggio-1"
+          }
+        },
+        {
+          "id": "cello-11",
+          "startFrame": 276000,
+          "durationFrames": 12000,
+          "pitch": 53,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "arpeggio-1"
+          }
+        },
+        {
+          "id": "cello-12",
+          "startFrame": 288000,
+          "durationFrames": 12000,
+          "pitch": 50,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "arpeggio-2"
+          }
+        },
+        {
+          "id": "cello-13",
+          "startFrame": 300000,
+          "durationFrames": 12000,
+          "pitch": 52,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "arpeggio-2"
+          }
+        },
+        {
+          "id": "cello-14",
+          "startFrame": 312000,
+          "durationFrames": 12000,
+          "pitch": 55,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "arpeggio-2"
+          }
+        },
+        {
+          "id": "cello-15",
+          "startFrame": 324000,
+          "durationFrames": 12000,
+          "pitch": 59,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "arpeggio-2"
+          }
+        },
+        {
+          "id": "cello-16",
+          "startFrame": 336000,
+          "durationFrames": 12000,
+          "pitch": 62,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "arpeggio-3"
+          }
+        },
+        {
+          "id": "cello-17",
+          "startFrame": 348000,
+          "durationFrames": 12000,
+          "pitch": 59,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "arpeggio-3"
+          }
+        },
+        {
+          "id": "cello-18",
+          "startFrame": 360000,
+          "durationFrames": 12000,
+          "pitch": 55,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "arpeggio-3"
+          }
+        },
+        {
+          "id": "cello-19",
+          "startFrame": 372000,
+          "durationFrames": 12000,
+          "pitch": 52,
+          "velocity": 0.55,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "arpeggio-3"
+          }
+        },
+        {
+          "id": "cello-20",
+          "startFrame": 384000,
+          "durationFrames": 6000,
+          "pitch": 50,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-0"
+          }
+        },
+        {
+          "id": "cello-21",
+          "startFrame": 390000,
+          "durationFrames": 6000,
+          "pitch": 52,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-0"
+          }
+        },
+        {
+          "id": "cello-22",
+          "startFrame": 396000,
+          "durationFrames": 6000,
+          "pitch": 53,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-0"
+          }
+        },
+        {
+          "id": "cello-23",
+          "startFrame": 402000,
+          "durationFrames": 6000,
+          "pitch": 55,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-0"
+          }
+        },
+        {
+          "id": "cello-24",
+          "startFrame": 408000,
+          "durationFrames": 6000,
+          "pitch": 57,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-1"
+          }
+        },
+        {
+          "id": "cello-25",
+          "startFrame": 414000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-1"
+          }
+        },
+        {
+          "id": "cello-26",
+          "startFrame": 420000,
+          "durationFrames": 6000,
+          "pitch": 62,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-1"
+          }
+        },
+        {
+          "id": "cello-27",
+          "startFrame": 426000,
+          "durationFrames": 6000,
+          "pitch": 65,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-1"
+          }
+        },
+        {
+          "id": "cello-28",
+          "startFrame": 432000,
+          "durationFrames": 6000,
+          "pitch": 64,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-2"
+          }
+        },
+        {
+          "id": "cello-29",
+          "startFrame": 438000,
+          "durationFrames": 6000,
+          "pitch": 62,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-2"
+          }
+        },
+        {
+          "id": "cello-30",
+          "startFrame": 444000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-2"
+          }
+        },
+        {
+          "id": "cello-31",
+          "startFrame": 450000,
+          "durationFrames": 6000,
+          "pitch": 57,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-2"
+          }
+        },
+        {
+          "id": "cello-32",
+          "startFrame": 456000,
+          "durationFrames": 6000,
+          "pitch": 55,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-3"
+          }
+        },
+        {
+          "id": "cello-33",
+          "startFrame": 462000,
+          "durationFrames": 6000,
+          "pitch": 53,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-3"
+          }
+        },
+        {
+          "id": "cello-34",
+          "startFrame": 468000,
+          "durationFrames": 6000,
+          "pitch": 52,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-3"
+          }
+        },
+        {
+          "id": "cello-35",
+          "startFrame": 474000,
+          "durationFrames": 6000,
+          "pitch": 49,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-3"
+          }
+        },
+        {
+          "id": "cello-36",
+          "startFrame": 480000,
+          "durationFrames": 6000,
+          "pitch": 50,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-4"
+          }
+        },
+        {
+          "id": "cello-37",
+          "startFrame": 486000,
+          "durationFrames": 6000,
+          "pitch": 52,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-4"
+          }
+        },
+        {
+          "id": "cello-38",
+          "startFrame": 492000,
+          "durationFrames": 6000,
+          "pitch": 53,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-4"
+          }
+        },
+        {
+          "id": "cello-39",
+          "startFrame": 498000,
+          "durationFrames": 6000,
+          "pitch": 55,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-4"
+          }
+        },
+        {
+          "id": "cello-40",
+          "startFrame": 504000,
+          "durationFrames": 6000,
+          "pitch": 57,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-5"
+          }
+        },
+        {
+          "id": "cello-41",
+          "startFrame": 510000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-5"
+          }
+        },
+        {
+          "id": "cello-42",
+          "startFrame": 516000,
+          "durationFrames": 6000,
+          "pitch": 62,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-5"
+          }
+        },
+        {
+          "id": "cello-43",
+          "startFrame": 522000,
+          "durationFrames": 6000,
+          "pitch": 65,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-5"
+          }
+        },
+        {
+          "id": "cello-44",
+          "startFrame": 528000,
+          "durationFrames": 6000,
+          "pitch": 64,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-6"
+          }
+        },
+        {
+          "id": "cello-45",
+          "startFrame": 534000,
+          "durationFrames": 6000,
+          "pitch": 62,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-6"
+          }
+        },
+        {
+          "id": "cello-46",
+          "startFrame": 540000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-6"
+          }
+        },
+        {
+          "id": "cello-47",
+          "startFrame": 546000,
+          "durationFrames": 6000,
+          "pitch": 57,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "run-6"
+          }
+        },
+        {
+          "id": "cello-48",
+          "startFrame": 552000,
+          "durationFrames": 6000,
+          "pitch": 55,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-7"
+          }
+        },
+        {
+          "id": "cello-49",
+          "startFrame": 558000,
+          "durationFrames": 6000,
+          "pitch": 53,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-7"
+          }
+        },
+        {
+          "id": "cello-50",
+          "startFrame": 564000,
+          "durationFrames": 6000,
+          "pitch": 52,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-7"
+          }
+        },
+        {
+          "id": "cello-51",
+          "startFrame": 570000,
+          "durationFrames": 6000,
+          "pitch": 49,
+          "velocity": 0.56,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "run-7"
+          }
+        },
+        {
+          "id": "cello-52",
+          "startFrame": 576000,
+          "durationFrames": 7200,
+          "pitch": 38,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-1",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-53",
+          "startFrame": 588000,
+          "durationFrames": 7200,
+          "pitch": 45,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-54",
+          "startFrame": 600000,
+          "durationFrames": 7200,
+          "pitch": 50,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-55",
+          "startFrame": 612000,
+          "durationFrames": 7200,
+          "pitch": 53,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-56",
+          "startFrame": 624000,
+          "durationFrames": 7200,
+          "pitch": 57,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-57",
+          "startFrame": 636000,
+          "durationFrames": 7200,
+          "pitch": 53,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-58",
+          "startFrame": 648000,
+          "durationFrames": 7200,
+          "pitch": 50,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-59",
+          "startFrame": 660000,
+          "durationFrames": 7200,
+          "pitch": 45,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-60",
+          "startFrame": 672000,
+          "durationFrames": 7200,
+          "pitch": 43,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-61",
+          "startFrame": 684000,
+          "durationFrames": 7200,
+          "pitch": 50,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-62",
+          "startFrame": 696000,
+          "durationFrames": 7200,
+          "pitch": 55,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-63",
+          "startFrame": 708000,
+          "durationFrames": 7200,
+          "pitch": 58,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-64",
+          "startFrame": 720000,
+          "durationFrames": 7200,
+          "pitch": 62,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-65",
+          "startFrame": 732000,
+          "durationFrames": 7200,
+          "pitch": 58,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-66",
+          "startFrame": 744000,
+          "durationFrames": 7200,
+          "pitch": 55,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-67",
+          "startFrame": 756000,
+          "durationFrames": 7200,
+          "pitch": 50,
+          "velocity": 0.63,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "pizzicato"
+          }
+        },
+        {
+          "id": "cello-69",
+          "startFrame": 768000,
+          "durationFrames": 17280,
+          "pitch": 57,
+          "velocity": 0.5,
+          "voice": "counter",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "double-0"
+          }
+        },
+        {
+          "id": "cello-68",
+          "startFrame": 768000,
+          "durationFrames": 17280,
+          "pitch": 50,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "double-0"
+          }
+        },
+        {
+          "id": "cello-71",
+          "startFrame": 792000,
+          "durationFrames": 17280,
+          "pitch": 60,
+          "velocity": 0.5,
+          "voice": "counter",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "double-1"
+          }
+        },
+        {
+          "id": "cello-70",
+          "startFrame": 792000,
+          "durationFrames": 17280,
+          "pitch": 53,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "double-1"
+          }
+        },
+        {
+          "id": "cello-73",
+          "startFrame": 816000,
+          "durationFrames": 17280,
+          "pitch": 62,
+          "velocity": 0.5,
+          "voice": "counter",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "double-2"
+          }
+        },
+        {
+          "id": "cello-72",
+          "startFrame": 816000,
+          "durationFrames": 17280,
+          "pitch": 55,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "double-2"
+          }
+        },
+        {
+          "id": "cello-75",
+          "startFrame": 840000,
+          "durationFrames": 17280,
+          "pitch": 64,
+          "velocity": 0.5,
+          "voice": "counter",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "double-3"
+          }
+        },
+        {
+          "id": "cello-74",
+          "startFrame": 840000,
+          "durationFrames": 17280,
+          "pitch": 57,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "double-3"
+          }
+        },
+        {
+          "id": "cello-77",
+          "startFrame": 864000,
+          "durationFrames": 17280,
+          "pitch": 59,
+          "velocity": 0.5,
+          "voice": "counter",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "double-4"
+          }
+        },
+        {
+          "id": "cello-76",
+          "startFrame": 864000,
+          "durationFrames": 17280,
+          "pitch": 52,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "double-4"
+          }
+        },
+        {
+          "id": "cello-79",
+          "startFrame": 888000,
+          "durationFrames": 17280,
+          "pitch": 57,
+          "velocity": 0.5,
+          "voice": "counter",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "double-5"
+          }
+        },
+        {
+          "id": "cello-78",
+          "startFrame": 888000,
+          "durationFrames": 17280,
+          "pitch": 50,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "double-5"
+          }
+        },
+        {
+          "id": "cello-81",
+          "startFrame": 912000,
+          "durationFrames": 17280,
+          "pitch": 55,
+          "velocity": 0.5,
+          "voice": "counter",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "double-6"
+          }
+        },
+        {
+          "id": "cello-80",
+          "startFrame": 912000,
+          "durationFrames": 17280,
+          "pitch": 48,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "double-6"
+          }
+        },
+        {
+          "id": "cello-83",
+          "startFrame": 936000,
+          "durationFrames": 17280,
+          "pitch": 56,
+          "velocity": 0.5,
+          "voice": "counter",
+          "bow": {
+            "string": "string-3",
+            "style": "detache",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "double-7"
+          }
+        },
+        {
+          "id": "cello-82",
+          "startFrame": 936000,
+          "durationFrames": 17280,
+          "pitch": 49,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "detache",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "double-7"
+          }
+        },
+        {
+          "id": "cello-84",
+          "startFrame": 960000,
+          "durationFrames": 5520,
+          "pitch": 50,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-85",
+          "startFrame": 966000,
+          "durationFrames": 5520,
+          "pitch": 57,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-86",
+          "startFrame": 972000,
+          "durationFrames": 5520,
+          "pitch": 53,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-87",
+          "startFrame": 978000,
+          "durationFrames": 5520,
+          "pitch": 60,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-88",
+          "startFrame": 984000,
+          "durationFrames": 5520,
+          "pitch": 55,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-89",
+          "startFrame": 990000,
+          "durationFrames": 5520,
+          "pitch": 62,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-90",
+          "startFrame": 996000,
+          "durationFrames": 5520,
+          "pitch": 57,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-91",
+          "startFrame": 1002000,
+          "durationFrames": 5520,
+          "pitch": 65,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-92",
+          "startFrame": 1008000,
+          "durationFrames": 5520,
+          "pitch": 50,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-93",
+          "startFrame": 1014000,
+          "durationFrames": 5520,
+          "pitch": 57,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-94",
+          "startFrame": 1020000,
+          "durationFrames": 5520,
+          "pitch": 53,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-95",
+          "startFrame": 1026000,
+          "durationFrames": 5520,
+          "pitch": 60,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-96",
+          "startFrame": 1032000,
+          "durationFrames": 5520,
+          "pitch": 55,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-97",
+          "startFrame": 1038000,
+          "durationFrames": 5520,
+          "pitch": 62,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-98",
+          "startFrame": 1044000,
+          "durationFrames": 5520,
+          "pitch": 57,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-99",
+          "startFrame": 1050000,
+          "durationFrames": 5520,
+          "pitch": 65,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-100",
+          "startFrame": 1056000,
+          "durationFrames": 5520,
+          "pitch": 50,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-101",
+          "startFrame": 1062000,
+          "durationFrames": 5520,
+          "pitch": 57,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-102",
+          "startFrame": 1068000,
+          "durationFrames": 5520,
+          "pitch": 53,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-103",
+          "startFrame": 1074000,
+          "durationFrames": 5520,
+          "pitch": 60,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-104",
+          "startFrame": 1080000,
+          "durationFrames": 5520,
+          "pitch": 55,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-105",
+          "startFrame": 1086000,
+          "durationFrames": 5520,
+          "pitch": 62,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-106",
+          "startFrame": 1092000,
+          "durationFrames": 5520,
+          "pitch": 57,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-107",
+          "startFrame": 1098000,
+          "durationFrames": 5520,
+          "pitch": 65,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-108",
+          "startFrame": 1104000,
+          "durationFrames": 5520,
+          "pitch": 50,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-109",
+          "startFrame": 1110000,
+          "durationFrames": 5520,
+          "pitch": 57,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-110",
+          "startFrame": 1116000,
+          "durationFrames": 5520,
+          "pitch": 53,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-111",
+          "startFrame": 1122000,
+          "durationFrames": 5520,
+          "pitch": 60,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-112",
+          "startFrame": 1128000,
+          "durationFrames": 5520,
+          "pitch": 55,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-113",
+          "startFrame": 1134000,
+          "durationFrames": 5520,
+          "pitch": 62,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-114",
+          "startFrame": 1140000,
+          "durationFrames": 5520,
+          "pitch": 57,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-115",
+          "startFrame": 1146000,
+          "durationFrames": 5520,
+          "pitch": 65,
+          "velocity": 0.51,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "sautille",
+            "direction": "up",
+            "excitation": "arco"
+          }
+        },
+        {
+          "id": "cello-116",
+          "startFrame": 1152000,
+          "durationFrames": 79200,
+          "pitch": 69,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco",
+            "vibrato": {
+              "depthCents": 9,
+              "rateHz": 5.1,
+              "startFraction": 0.6
+            }
+          }
+        },
+        {
+          "id": "cello-117",
+          "startFrame": 1248000,
+          "durationFrames": 60000,
+          "pitch": 65,
+          "velocity": 0.5,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco"
+          },
+          "bends": [
+            {
+              "offsetFrames": 0,
+              "semitones": -0.3
+            },
+            {
+              "offsetFrames": 3600,
+              "semitones": 0
+            }
+          ]
+        },
+        {
+          "id": "cello-118",
+          "startFrame": 1320000,
+          "durationFrames": 6000,
+          "pitch": 69,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "final-0"
+          }
+        },
+        {
+          "id": "cello-119",
+          "startFrame": 1326000,
+          "durationFrames": 6000,
+          "pitch": 67,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "final-0"
+          }
+        },
+        {
+          "id": "cello-120",
+          "startFrame": 1332000,
+          "durationFrames": 6000,
+          "pitch": 65,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "final-0"
+          }
+        },
+        {
+          "id": "cello-121",
+          "startFrame": 1338000,
+          "durationFrames": 6000,
+          "pitch": 64,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "final-0"
+          }
+        },
+        {
+          "id": "cello-122",
+          "startFrame": 1344000,
+          "durationFrames": 6000,
+          "pitch": 62,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "final-1"
+          }
+        },
+        {
+          "id": "cello-123",
+          "startFrame": 1350000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "final-1"
+          }
+        },
+        {
+          "id": "cello-124",
+          "startFrame": 1356000,
+          "durationFrames": 6000,
+          "pitch": 57,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-4",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "final-1"
+          }
+        },
+        {
+          "id": "cello-125",
+          "startFrame": 1362000,
+          "durationFrames": 6000,
+          "pitch": 55,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "up",
+            "excitation": "arco",
+            "stroke": "final-1"
+          }
+        },
+        {
+          "id": "cello-126",
+          "startFrame": 1368000,
+          "durationFrames": 6000,
+          "pitch": 53,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "final-2"
+          }
+        },
+        {
+          "id": "cello-127",
+          "startFrame": 1374000,
+          "durationFrames": 6000,
+          "pitch": 52,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "final-2"
+          }
+        },
+        {
+          "id": "cello-128",
+          "startFrame": 1380000,
+          "durationFrames": 6000,
+          "pitch": 50,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "final-2"
+          }
+        },
+        {
+          "id": "cello-129",
+          "startFrame": 1386000,
+          "durationFrames": 6000,
+          "pitch": 49,
+          "velocity": 0.65,
+          "voice": "melody",
+          "bow": {
+            "string": "string-2",
+            "style": "slur",
+            "direction": "down",
+            "excitation": "arco",
+            "stroke": "final-2"
+          }
+        },
+        {
+          "id": "cello-130",
+          "startFrame": 1392000,
+          "durationFrames": 32400,
+          "pitch": 38,
+          "velocity": 0.58,
+          "voice": "melody",
+          "bow": {
+            "string": "string-1",
+            "style": "detache",
+            "direction": "down",
+            "excitation": "arco"
+          }
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "exposed-opening",
+      "profile": "awkward-v1",
+      "startBeat": 0,
+      "endBeat": 16,
+      "parts": [
+        "cello"
+      ],
+      "intensity": 0.8,
+      "rampBeats": 0.5
+    },
+    {
+      "id": "committed-run",
+      "profile": "goat-v1",
+      "startBeat": 32,
+      "endBeat": 48,
+      "parts": [
+        "cello"
+      ],
+      "intensity": 0.75,
+      "rampBeats": 0.5
+    },
+    {
+      "id": "bow-bounce",
+      "profile": "goat-v1",
+      "startBeat": 80,
+      "endBeat": 96,
+      "parts": [
+        "cello"
+      ],
+      "intensity": 0.6,
+      "rampBeats": 0.25
+    },
+    {
+      "id": "exposed-return",
+      "profile": "awkward-v1",
+      "startBeat": 96,
+      "endBeat": 110,
+      "parts": [
+        "cello"
+      ],
+      "intensity": 0.85,
+      "rampBeats": 0.5
+    },
+    {
+      "id": "final-charge",
+      "profile": "goat-v1",
+      "startBeat": 110,
+      "endBeat": 120,
+      "parts": [
+        "cello"
+      ],
+      "intensity": 0.75,
+      "rampBeats": 0.5
+    }
+  ]
+}

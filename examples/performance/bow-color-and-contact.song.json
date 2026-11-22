@@ -1,0 +1,157 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Bow color and contact - original component study",
+  "sampleRate": 24000,
+  "durationFrames": 192000,
+  "parts": [
+    {
+      "id": "cello",
+      "family": "string",
+      "notes": [
+        {
+          "id": "neutral",
+          "startFrame": 7200,
+          "durationFrames": 48000,
+          "pitch": 54,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "vibrato": {
+              "depthCents": 0,
+              "rateHz": 5.1,
+              "startFraction": 0.55
+            }
+          }
+        },
+        {
+          "id": "darken",
+          "startFrame": 64800,
+          "durationFrames": 48000,
+          "pitch": 54,
+          "velocity": 0.62,
+          "voice": "melody",
+          "bow": {
+            "string": "string-3",
+            "vibrato": {
+              "depthCents": 0,
+              "rateHz": 5.1,
+              "startFraction": 0.55
+            },
+            "colorCurve": {
+              "points": [
+                {
+                  "at": 0,
+                  "level": 0
+                },
+                {
+                  "at": 0.2,
+                  "level": -2
+                },
+                {
+                  "at": 0.7,
+                  "level": -8
+                },
+                {
+                  "at": 1,
+                  "level": -5
+                }
+              ]
+            },
+            "contactCurve": {
+              "points": [
+                {
+                  "at": 0,
+                  "level": 0.2
+                },
+                {
+                  "at": 0.1,
+                  "level": 1.2
+                },
+                {
+                  "at": 0.65,
+                  "level": 0.4
+                },
+                {
+                  "at": 1,
+                  "level": 0.15
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "double-low",
+          "startFrame": 124800,
+          "durationFrames": 48000,
+          "pitch": 52,
+          "velocity": 0.62,
+          "voice": "lower",
+          "bow": {
+            "string": "string-2",
+            "vibrato": {
+              "depthCents": 0,
+              "rateHz": 5.1,
+              "startFraction": 0.55
+            },
+            "stroke": "shared-final",
+            "colorCurve": {
+              "points": [
+                {
+                  "at": 0,
+                  "level": -8
+                },
+                {
+                  "at": 0.5,
+                  "level": -2
+                },
+                {
+                  "at": 1,
+                  "level": -6
+                }
+              ]
+            },
+            "contactCurve": {
+              "points": [
+                {
+                  "at": 0,
+                  "level": 0.3
+                },
+                {
+                  "at": 0.3,
+                  "level": 1
+                },
+                {
+                  "at": 0.8,
+                  "level": 0.5
+                },
+                {
+                  "at": 1,
+                  "level": 0.2
+                }
+              ]
+            }
+          }
+        },
+        {
+          "id": "double-high",
+          "startFrame": 124800,
+          "durationFrames": 52800,
+          "pitch": 57,
+          "velocity": 0.62,
+          "voice": "upper",
+          "bow": {
+            "string": "string-3",
+            "vibrato": {
+              "depthCents": 0,
+              "rateHz": 5.1,
+              "startFraction": 0.55
+            },
+            "stroke": "shared-final"
+          }
+        }
+      ]
+    }
+  ]
+}

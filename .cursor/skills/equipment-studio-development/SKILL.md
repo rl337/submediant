@@ -199,3 +199,83 @@ features and bounded control optimization from runtime DSP. Freeze and quantize
 controls before scoring a separate held-out arrangement with new seeds. Report
 bleed, codec, boundary-saturated parameters and attack-only limitations; do not
 claim isolated live-kit or long-tail validation from mixed programmed previews.
+
+For bowed equipment and passage directions, read
+[BOW-01 through BOW-04](../../../docs/requirements/bowed-performance.md) and
+[the cello design](../../../docs/architecture/bowed-performance.md). Keep cello
+beside the guitar family; resolve typed editorial spans once through injected
+performers, retain source notes and trace unsupported families. Test held-note
+ramps, explicit bend/vibrato precedence, physical occupancy, shared strokes,
+phase/RNG continuity, cross-string handoffs, passive body/noise isolation and
+exact PCM across processing partitions. Keep body/room state separate and check
+rest energy and finite cutoff. Do not promote mechanical hypotheses or copy
+cello profiles onto other bowed instruments without evidence. Run the full
+study and decoded-video checks, plus frozen guitar/Pocket/imported audio pins.
+
+For sustained-note fill (BOW-05), compile typed relative amplitude knots into
+one absolute clock per explicit bow stroke. Do not restart a shared slur/crossing
+at each pitch. Resolve explicit-shape precedence and reject conflicting shapes,
+rest-spanning groups or mixed pluck/bow membership. Shape pitched/bite drive
+together; preserve passive rings and pizzicato. Compare flat and shaped renders
+at the same gain, and retain exact flat waveform evidence. Use the original
+étude and synthetic probes for this amplitude feature. Keep its listening
+reference as a brief acknowledgment, not a transcription, derived performance
+dataset, reconstruction tool or recording-dependent benchmark.
+
+For frequency-balance diagnostics, follow
+[SPC-01–04](../../../docs/requirements/spectral-analysis.md). Use eleven-band
+shares of windowed spectral energy, common 24 kHz inputs, channel-power averaging
+and a conserving partition. Gate quiet windows for display only; aggregate all
+band powers before normalizing composition totals. Test equal-RMS timbre changes,
+Parseval, stereo phase, gain/gate invariance and read partitions. Keep analysis
+constructor-injected, independent of synthesis profiles and generic across input
+recordings. Mark quiet percentages undefined and disclose temporal smoothing,
+endpoint supports, bandwidth and register/arrangement confounding.
+
+
+For composed bowed excitation (BOW-06), use real harmonic/contact/mix children and
+an explicit resolved-performance input. Compile typed shared gestures separately
+from string-local pitch events and transition schedules. Check value-based IDs,
+override conflicts, dangling links/crossings, occupancy and tuple-order invariance.
+Evaluate parameter-specific color/contact curves only for the current block,
+saturate effective legacy color once, and apply contact once to noise only.
+Preserve outgoing authored endpoint controls and current editorial scope. Use
+neutral curves for extraction pins, typed phase/RNG/body state with single-owner
+cleanup, and Config-selected source/body factories whose identities reach pins.
+Run the short float64 oracle, whole original minute/stem hashes and a serialized
+curved-control video. Honor child GRID/COLUMN declarations in tabletop packing;
+verify complete panels, routed edges and real signal observations after extraction.
+
+
+For performance modes (BOW-07), select the typed PerformanceMode through owning
+BowedInterpretationOptions, EquipmentStudio.session or --performance-mode. Preserve
+studio calibration when replacing the eagerly configured pyiv options binding
+before injection. Normal retains prior PCM; non-expressive disables automatic
+fallback/phrase expression while retaining all explicit note controls and physical
+response. Compile Awkward/GOAT baselines on gesture clocks; blend local phrase
+targets with ramped intensity and leave zero-strength phrases unchanged. Trace
+suppressed/uninterpreted cases and include mode in identity. Test partial weights,
+continuity, shared clocks, authored bends/vibrato/curves, unsupported audio and
+CLI restrictions. Run `scripts/check_performance_modes.py --video` on the original
+unmarked study to verify distinct modes, default-Normal equality, audio/video WAV
+parity, full frame clocks, decoded ALAC and AAC playback.
+
+For instrument-relative directions (PFI-01–05), read
+[the contract](../../../docs/requirements/performance-interpretation.md) and
+[the adapter design](../../../docs/architecture/instrument-relative-directions.md).
+Resolve neutral PerformanceOptions once in Config, reject conflicting explicit bowed
+aliases and preserve other calibration on session override. Use injected native
+attack performers: guitar/bass velocity, percussion strike velocity, unchanged
+hat/choke/articulation/zone data. Keep bowed interpretation unchanged. Count one
+accent per simultaneous onset; resolve deterministic phrase progress/patterns,
+half-open ramps and zero intensity before DSP. Never add pitch or timing jitter
+by guessing instrumental intent. Reject already resolved attacks and preflight
+the resolved kit events, permitting proper DrumStrike subclasses but not cymbals
+on drums. Verify neutral/no-direction hashes and explicit musical controls.
+For baked chip graphs use the explicit typed timeline authoring adapter, complete
+source mappings and frame scopes. Verify the exact source and original WAV pin,
+retain assets/timing/room/gain modes, and compute fresh pins only through the named
+offline candidate path. Reload and verify serialized variants through normal
+playback/full video. Test zero/fractional gains, corrupt originals, candidate
+independence, alias protection and Config overrides. Describe onset loudness
+adaptation accurately; retained placement envelopes are not continuous controls.

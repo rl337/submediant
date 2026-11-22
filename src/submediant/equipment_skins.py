@@ -140,7 +140,7 @@ class EquipmentSkin(ABC):
     def hardware_plug(self,image,theme,port,kind):
         from PIL import ImageDraw
         from .physical import _plug
-        _plug(ImageDraw.Draw(image),port,True,'#71bfff' if kind is PortKind.MUSICAL else theme.full_song.source_colors[0],False)
+        _plug(ImageDraw.Draw(image),port,True,'#71bfff' if kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) else theme.full_song.source_colors[0],False)
 
     def flow_metrics(self,*,exact=False):
         from .text_flow import FlowFont,TextMetrics
@@ -237,7 +237,7 @@ class EquipmentSkin(ABC):
 
     def port(self,image,theme,point,kind):
         from PIL import ImageDraw
-        x,y=point;color='#71bfff' if kind is PortKind.MUSICAL else theme.full_song.source_colors[0]
+        x,y=point;color='#71bfff' if kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) else theme.full_song.source_colors[0]
         d=ImageDraw.Draw(image);d.ellipse((x-5,y-5,x+5,y+5),fill='#131512',outline='#c9c5aa',width=2)
         d.ellipse((x-2,y-2,x+2,y+2),fill=color)
 
@@ -303,7 +303,7 @@ class EquipmentSkin(ABC):
         for i,line in enumerate(textwrap.wrap(label,width=40)): self.text(image,theme,(x+28,y-2+i*12),line,10,color=color)
 
     def connection_color(self,theme,c,index):
-        return '#71bfff' if c.kind is PortKind.MUSICAL else theme.full_song.source_colors[index%len(theme.full_song.source_colors)]
+        return '#71bfff' if c.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) else theme.full_song.source_colors[index%len(theme.full_song.source_colors)]
 
     def flow_marker(self,image,theme,point,direction,color):
         from PIL import ImageDraw
@@ -314,7 +314,7 @@ class EquipmentSkin(ABC):
         from PIL import ImageDraw
         draw=ImageDraw.Draw(image);color=self.connection_color(theme,c,index);points=c.points
         for a,b in zip(points,points[1:]):
-            if c.kind is PortKind.MUSICAL:
+            if c.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE):
                 dx,dy=b[0]-a[0],b[1]-a[1];length=max(abs(dx),abs(dy))
                 for step in range(0,length,10):
                     end=min(length,step+6)

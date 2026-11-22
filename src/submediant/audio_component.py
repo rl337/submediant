@@ -2,6 +2,8 @@
 from dataclasses import dataclass
 from types import MappingProxyType
 from typing import Mapping
+import sys
+from abc import ABC,abstractmethod
 import numpy as np
 from .component_model import require,integer,MAX_FRAMES,RATE
 
@@ -81,6 +83,12 @@ class HistoryWindow:
     def current(self): return self.read(self.block.start,self.block.end)
 
 
+class ComponentState(ABC):
+    """One execution owns disposal; initialization must clean up its own failures."""
+    @abstractmethod
+    def close(self): ...
+
+
 class AudioComponent:
     """Common contract inherited by every built-in waveform component.
 
@@ -93,9 +101,14 @@ class AudioComponent:
         if 'process_block' in cls.__dict__ and callable(getattr(cls,'process',None)):
             cls._compatible_process=cls.process
     def process(self,notes,inputs,frames): raise NotImplementedError
+    def validate_events(self,notes): pass
     def input_history(self): return ()
     def block_state(self,notes,frames): return {}
-    def release_block_state(self,state): state.clear()
+    def release_block_state(self,state):
+        if isinstance(state,ComponentState):state.close()
+        else:
+            require(isinstance(state,dict),'Expected typed component state or legacy dictionary')
+            state.clear()
     def process_block(self,notes,inputs,block,state):
         raise ValueError('Component needs an explicit block implementation')
     def validate_blocks(self):
@@ -105,7 +118,7 @@ class AudioComponent:
         require(isinstance(declarations,tuple) and all(isinstance(d,InputHistory) for d in declarations)
                 and len({d.port for d in declarations})==len(declarations),'Invalid input history declarations')
     def audio_blocks(self,notes,inputs,frames,options):
-        self.validate_blocks();state=self.block_state(notes,frames)
+        self.validate_blocks();self.validate_events(notes);state=self.block_state(notes,frames)
         leases={}
         try:
             declarations={d.port:d.frames for d in self.input_history()}
@@ -120,4 +133,8 @@ class AudioComponent:
                 yield result
         finally:
             for lease in leases.values(): lease.close()
-            self.release_block_state(state)
+            active_error=sys.exc_info()[1]
+            try:self.release_block_state(state)
+            except BaseException as cleanup:
+                if active_error is None:raise
+                if hasattr(active_error,'add_note'):active_error.add_note('Component state cleanup also failed: '+str(cleanup))

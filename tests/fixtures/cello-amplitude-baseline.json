@@ -1,0 +1,16 @@
+{
+  "wavSha256": "739a4562336fc6dfe8cea14b7e5de48f4cb0c4931d8ef7440feaf0df7cc96304",
+  "samples": 1487260,
+  "algorithm": "submediant.empirical-cello-v1 before amplitude contours",
+  "sources": {
+    "examples/performance/grain-and-ember.song.json": "bedb124c16fbbcc4de712fb9662268831da1c85b27ec180efcf88335cf20f9aa",
+    "studios/cello-room.equipment.json": "52e457a302f244bab223d5536d25c9f81d104285a3ce0945044539fde0d11f1d",
+    "examples/performance/grain-and-ember.binding.json": "4b7168b3d00775232a2ee33ad72052218daa47d717cddc6c8d91087f6bb5d128"
+  },
+  "environment": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "platform": "macOS arm64"
+  },
+  "scope": "Captured before amplitude implementation; explicit flat shape must reproduce its entire WAV exactly."
+}
