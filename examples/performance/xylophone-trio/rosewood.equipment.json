@@ -1,0 +1,92 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "xylophone-trio-rosewood",
+  "layoutStyle": "compound",
+  "devices": [
+    {
+      "id": "xylo",
+      "label": "XYLOPHONE / ROSEWOOD",
+      "kind": "xylophone",
+      "level": 1,
+      "mallet": "rosewood",
+      "showComponents": false
+    },
+    {
+      "id": "bass",
+      "label": "Solid wood bass",
+      "kind": "solid-wood-bass",
+      "showComponents": false,
+      "stringLeds": true
+    },
+    {
+      "id": "kit",
+      "label": "Pocket drums",
+      "kind": "pocket-drum-kit",
+      "level": 0.18
+    },
+    {
+      "id": "console",
+      "label": "Trio console",
+      "kind": "channel-mixer",
+      "gain": 0.65,
+      "channels": [
+        {
+          "id": "mallets",
+          "label": "Xylophone",
+          "inputDb": 12,
+          "gain": 1
+        },
+        {
+          "id": "bass",
+          "label": "Bass",
+          "gain": 0.55
+        },
+        {
+          "id": "drums",
+          "label": "Drums",
+          "gain": 0.75
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "xylo",
+        "out"
+      ],
+      "target": [
+        "console",
+        "mallets"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "bass",
+        "out"
+      ],
+      "target": [
+        "console",
+        "bass"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "kit",
+        "out"
+      ],
+      "target": [
+        "console",
+        "drums"
+      ],
+      "gain": 1
+    }
+  ],
+  "master": [
+    "console",
+    "out"
+  ]
+}

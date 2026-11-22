@@ -51,3 +51,6 @@ __all__+=('ColorPoint','ContactPoint','SpectralColorCurve','ContactDriveCurve',
 
 from .phrase_directions import PerformanceMode,PerformanceOptions
 __all__+=('PerformanceMode','PerformanceOptions')
+
+from .xylophone_equipment import MalletInstrumentDefinition,XylophoneDefinition
+__all__+=('MalletInstrumentDefinition','XylophoneDefinition')

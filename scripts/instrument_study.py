@@ -56,8 +56,10 @@ def main():
     vm=commands.add_parser('vm');vm.add_argument('action',choices=('demo','benchmark','legacy-check'))
     cabin=commands.add_parser('log-cabin');cabin.add_argument('action',choices=('fetch-source','inspect-source','render','check'))
     bridge=commands.add_parser('bridge');bridge.add_argument('action',choices=('compare','check'))
+    equipment=commands.add_parser('equipment');equipment.add_argument('action',choices=('package','score','render','check','video'))
+    equipment.add_argument('--ffmpeg',type=Path)
     args=parser.parse_args()
-    numerical=args.command in ('fit','evaluate','check','probe','vm','log-cabin','bridge')
+    numerical=args.command in ('fit','evaluate','check','probe','vm','log-cabin','bridge','equipment')
     bootstrap(numerical)
     if args.command in ('fit','evaluate'):
         from scripts.mallet_transfer_experiment import main as experiment
@@ -88,6 +90,16 @@ def main():
     elif args.command=='bridge':
         from scripts.fitted_bridge_study import run
         run(args.action)
+    elif args.command=='equipment':
+        if args.action=='package':
+            from scripts.package_xylophone_profile import package
+            package()
+        elif args.action=='score':
+            from scripts.author_xylophone_trio import author
+            author()
+        else:
+            from scripts.xylophone_equipment_study import run
+            run(args.action,ffmpeg=args.ffmpeg)
     else:
         if args.kind=='identifiability':
             from scripts.probe_bar_identifiability import run_probe

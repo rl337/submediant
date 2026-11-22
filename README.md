@@ -45,6 +45,10 @@ python -m submediant audio examples/performance/slide-study.song.json build/solo
 
 ## Verify
 
+The [native fitted xylophone](docs/architecture/xylophone-equipment.md) performs
+alongside bass and drums with live per-bar meters and normal audio/video export.
+Run `python3 scripts/instrument_study.py equipment video` for both mallet demos.
+
 An opt-in [physical instrument compiler study](docs/architecture/physical-instrument-compiler-study.md)
 provides an experimental xylophone IDL, offline fitting and a reproducible
 procedural audition. Reference AIFF analysis uses the optional `research` extra;

@@ -121,6 +121,11 @@ DRUM_MACHINE = SkinDefinition('drum-machine','DRUM MACHINE','PADS / PERFORMANCE'
     AMP.excerpt,AMP.full_song,SkinStyle.DRUM_MACHINE)
 BASS = SkinDefinition('bass','RESIN BODY','REFRIGERATOR WHITE / GLOSS',MaterialStyle.WHITE_RESIN,
     ExcerptPalette('#bdc5c4','#e8ede8','#9aafa6','#182723','#405951',GUITAR.excerpt.source_colors),GUITAR.full_song,SkinStyle.BASS)
+NAVY = SkinDefinition('navy','NAVY INSTRUMENT','SILVER TRIM / BLACK CONTROLS',MaterialStyle.MATTE_BLACK,
+    ExcerptPalette('#161c36','#30395f','#b8becb','#eef0e8','#c3c9d8',
+                   ('#dce2ec','#aebedc','#e4d7b5','#a9d2d5')),
+    FullSongPalette('#eef0e8','#c3c9d8','#dce2ec','#aebedc','#e4d7b5','#dce2ec',
+                    ('#dce2ec','#aebedc','#e4d7b5','#a9d2d5','#c6c3df')),SkinStyle.AMP)
 
 
 def resolve_skin(value: SkinDefinition | str) -> SkinDefinition:
@@ -135,6 +140,7 @@ def resolve_skin(value: SkinDefinition | str) -> SkinDefinition:
         if value=='mixer': return MIXER
         if value=='drum-machine': return DRUM_MACHINE
         if value=='bass': return BASS
+        if value=='navy': return NAVY
     raise ValueError(f'Unknown skin: {value!r}')
 
 

@@ -543,10 +543,15 @@ def decode_device(data):
 
 def _decode_device(data):
     record(data,('id','label','kind'),('skin','modelVersion','pressureCents','pressureSettleMs','pressureLiftMs','showComponents','stringLeds','stringDetail','neckVolume','neckTone','bridgeVolume','bridgeTone','level','pluckStrength','pluckDecaySeconds','harmonicDecaySeconds','decaySeconds','brightness','releaseFrames','slideLevel','liftLevel','liftFrames',
-        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color'))
+        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color','mallet'))
     skin=resolve_skin(data['skin']) if 'skin' in data else None
     kind=data['kind'];base=(data['id'],data['label'],data.get('modelVersion','1'))
     common={'id','label','kind','modelVersion','skin'}
+    if kind=='xylophone':
+        from .xylophone_equipment import XylophoneDefinition
+        require(set(data)<=common|{'level','mallet','showComponents'},'Unknown xylophone setting')
+        return XylophoneDefinition(*base,skin=skin,level=data.get('level',.8),mallet=data.get('mallet','hardrubber'),
+                                  show_components=data.get('showComponents',True))
     if kind=='cello':
         from .bowed_equipment import CelloDefinition
         require(set(data)<=common|{'level','bodyGain','bite','color','seed'},'Unknown cello setting')
@@ -672,7 +677,8 @@ class EquipmentStudioDefinition:
         require(isinstance(self.skin,SkinDefinition) and isinstance(self.master,Endpoint),'Expected typed studio presentation/master')
         require(0<len(self.devices)<=24 and len({d.id for d in self.devices})==len(self.devices),'Duplicate or invalid equipment inventory')
         from .bowed_equipment import BowedInstrumentDefinition
-        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition)) for d in self.devices),'Unknown equipment definition')
+        from .xylophone_equipment import XylophoneDefinition
+        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition)) for d in self.devices),'Unknown equipment definition')
         require(len(self.connections)<=128 and len({(c.source,c.target) for c in self.connections})==len(self.connections),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:

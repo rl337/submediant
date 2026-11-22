@@ -1,0 +1,6644 @@
+{
+  "format": "submediant.pinned-xylophone-profile",
+  "version": 1,
+  "id": "effective-tilt-v2",
+  "candidate": "empirical-tilt",
+  "freezeSha256": "d351030e0334ad869b45a0f832fee48bcc16e32a5d318d134bcd02191fd3b919",
+  "bridgeReportSha256": "bbeeea0cb0dc4eab1331d6cb3970566654cb88ff055fc45afc1bc76e1512a643",
+  "compiler": "submediant.fitted-mallet-existing-ops-approximation-v2",
+  "parameters": {
+    "kind": "empirical-tilt",
+    "gains": [
+      1.0,
+      0.9999999980142044,
+      0.9999902488255163,
+      0.06138913759111761
+    ],
+    "t60_seconds": [
+      0.7926725400603367,
+      0.060000000000785876,
+      1.1999999945375233,
+      0.576682691297137
+    ],
+    "level": 0.07578339038294535,
+    "relative_level_db": 4.1921319099095165,
+    "parameter": 5.41801968878095,
+    "tuning_cents": 9.351867105592614
+  },
+  "parameterIdentity": "e0e2a509d9cffff36c2763bf94c31fb3399c1b9e60e8e296d39b607276ff7fd1",
+  "hits": [
+    {
+      "pitch": 65,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2137640772,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 6354500
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2068962226,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 27250452
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1887483611,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 1831343
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1462532876,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 6851978
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "1d9fba22ae7a57e0f8a59b2fddb41d427994551224eba6139a0dfb5313145a99",
+      "wavSha256": "f387ab801f73cfd48a4b4683f3b82fee7a4c04a6d6a824e377cdcdeb8b049860"
+    },
+    {
+      "pitch": 65,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2137640772,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 4014552
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2068962226,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 42876467
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1887483611,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 5280803
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1462532876,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 31058814
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "dafd7644c803a46dda828d5b2ef7d4fc343fa25f110212a47bc01c46d6b63a38",
+      "wavSha256": "df3f0e7ad7a1ac7b493c65cc3883e63b78d348dbd26bf275330655081f42373d"
+    },
+    {
+      "pitch": 66,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2136531744,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 6731197
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2060655098,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 28832866
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1856442283,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 1930319
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1384111271,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 7155152
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "976e5f143cd28b77b0767212254a55f5414eed13bd82f4a5ccefea29f30bd5b9",
+      "wavSha256": "a878bedb2625d9600a21a2c4722560feef8c4de2d32ee1440a63f00ea2c95c11"
+    },
+    {
+      "pitch": 66,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2136531744,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 4479433
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2060655098,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 47786825
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1856442283,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 5863197
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1384111271,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 34163539
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "f3bfb84a5e125056f36ae6548956b60444a62d320771165edd689bcfa3e84e93",
+      "wavSha256": "9ec2abb10260049bae2ae7aa0183988093c56880c9d7afa4906afe3f8ad676f8"
+    },
+    {
+      "pitch": 67,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2135287130,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 7130073
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2051343683,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 30502226
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1821788817,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2033342
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1297431271,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 7457731
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "82bf455e1687038c3e079387fb720c6d32fe7d164341e50796aaa8891003d052",
+      "wavSha256": "986d40e764edf7cb4b58a4faa97a150cd0ae21b462c2ea0a88f22b0ac7b99e0c"
+    },
+    {
+      "pitch": 67,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2135287130,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 4998041
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2051343683,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 53250904
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1821788817,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 6505651
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1297431271,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 37508167
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "0cabdb5bcd756f6c3fe1ee7b56e6fe354aad008013f0145e0c553678ac0b98b6",
+      "wavSha256": "a0a8d3d8cba9836e4ee37411b6f29277782ecc2466618d3228ae4337da9bdee9"
+    },
+    {
+      "pitch": 68,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2133890386,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 7552407
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2040908364,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 32262363
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1783129236,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2140316
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1201815123,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 7756519
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "d14d884afac95f2af46b20d0a7b19664006dd934154d2a0efd4f82c7ac51106e",
+      "wavSha256": "2e75d4886bf6ae55e795056bea8c999d8f84f5541877da48f7bc1440123d3d29"
+    },
+    {
+      "pitch": 68,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2133890386,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 5576559
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2040908364,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 59328956
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1783129236,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 7213289
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1201815123,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 41092354
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "4a728672b69b77d6b9ca031276750ec49732ce59e91c4b37c8b8ce9691fd7569",
+      "wavSha256": "5665d20147e7c33b22c0c37232221f1a76a8b62860902a87dab8706646d7cd5d"
+    },
+    {
+      "pitch": 69,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2132322956,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 7999543
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2029215745,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 34117085
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1740033550,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2251082
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1096582286,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 8047642
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "6063ccd2aab656b55e79212181eb59f6dcf667f2911b7c8c49070d9bfe92cd21",
+      "wavSha256": "1b10266fe10128056e07ba2533c3b9893c44172d396e2e600c3c8780235d3942"
+    },
+    {
+      "pitch": 69,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2132322956,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 6221874
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2029215745,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 66087228
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1740033550,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 7991381
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1096582286,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 44909468
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "18e0e499e1f0b4144d5dcf9a86eedc458a08ebe1cc3c4a55de205ae784990b4a",
+      "wavSha256": "10624c3b621a3f1367deffcfce886973e66496a4ee3a21ff4c7468a03bbdbd26"
+    },
+    {
+      "pitch": 70,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2130564030,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 8472899
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2016117190,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 36070133
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1692034394,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2365402
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 981067337,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 8326463
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "c8ed6ce5f75a3130131d0ce56bb3c27e88f762a45b59d0990e606c785816398b",
+      "wavSha256": "a739060003b5ad85c23187172b633b72ccfbaccc8a46ee1f2b5880562c9a7d9c"
+    },
+    {
+      "pitch": 70,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2130564030,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 6941656
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2016117190,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 73598410
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1692034394,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 8845258
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 981067337,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 48944612
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "2e823bd3c0b2d20048964d005c1efd02f8510907bf68e2d06871496d05dcd5f4",
+      "wavSha256": "41174bce944c21aa2979fc7c2054f375ec0468d8c8a200100e965deb30a549d6"
+    },
+    {
+      "pitch": 71,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2128590277,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 8973962
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2001447230,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 38125118
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1638626227,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2482942
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 854643794,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 8587474
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "3123a960d51dad77c88ea0a7d68b76e579224a9c905f01e58149367d9a9c53fa",
+      "wavSha256": "6d29e018ceac5efd83e8d484dbf38e0a585549efc9ea3e5197ad6a973800cd9e"
+    },
+    {
+      "pitch": 71,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2128590277,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 7744447
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2001447230,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 81942077
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1638626227,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 9780190
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 854643794,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 53172231
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "af6ae18af02e2def3449beee0e2cf16e18eb591614c6ce4fa0238a9f3015e63d",
+      "wavSha256": "98b1ac08eb92047cbbaa7a40a405bb71fe81ca7cee56127c0309d818c960046e"
+    },
+    {
+      "pitch": 72,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2126375537,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 9504299
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1985021863,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 40285457
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1579265338,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2603257
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 716755161,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 8824201
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "896af6a34bade5380df0e993f06454482a17602e85523332abebf7b9f1fed841",
+      "wavSha256": "3390fd2a2d17aaeefb2fa78b09d0bc101dc3f2ccea7ebdd93629b72b26b49836"
+    },
+    {
+      "pitch": 72,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2126375537,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 8639753
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1985021863,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 91205105
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1579265338,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 10801222
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 716755161,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 57553255
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "0ce513c0a82e6fa0623fb6797aaa534c29dd15a53ccdef1a2de851a546187a30",
+      "wavSha256": "02abdd979e9b035b28bbd42442ea268396f2572dedff51dc170baf4446c30de2"
+    },
+    {
+      "pitch": 73,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2123890487,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 10065551
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1966636721,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 42554281
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1513370965,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2725768
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 566954636,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 9029097
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "84551f10c80d7eec36963378250b21c8c3f3e4dad9d22bae5c72f00bfb49dc26",
+      "wavSha256": "d7f628d125383d5c0fbf67fcb06bb7198d581aa969b96f030bf7838972832b12"
+    },
+    {
+      "pitch": 73,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2123890487,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 9638155
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1966636721,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 101482041
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1513370965,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 11912960
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 566954636,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 62031732
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "e859c4474e04537be6b2c14e00ffd42cadd87def33e127b933ddd70786d0042f",
+      "wavSha256": "123b443a5414771824b0328d2e8a33b2ead037640bd40a42600a5c4c721ef792"
+    },
+    {
+      "pitch": 74,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2121102260,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 10659440
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1946065129,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 44934331
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1440327893,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2849734
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 404955103,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 9193459
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "12b3840796052bfd539495935d026e6466d5cf21a9b8881d27a90b598acb5cdc",
+      "wavSha256": "f88ffee9f97b2dadc9fbc0e6e9ffe746c17b2904b02e5842643c4d0c8aee6642"
+    },
+    {
+      "pitch": 74,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2121102260,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 10751419
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1946065129,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 112875400
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1440327893,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 13119288
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 404955103,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 66530936
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "e88d418e72dc19f29dc6fa67a1f0beb4561e22193613da8ed9a4edc3cd4a3b02",
+      "wavSha256": "ebf94b076239989fa2a2cc6ee6692fa830087fc5f0678033f6d5e806f3202e07"
+    },
+    {
+      "pitch": 75,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2117974026,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 11287766
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1923056070,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 47427836
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1359491018,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 2974232
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 230691066,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 9307354
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "da390f6610697c79fa92e5031f9280024ccb66153c3db89e219c1208bf5456ea",
+      "wavSha256": "3d52aa515dcdabf20bc5d52be05d8d0445274364b0d8cfbc96e2f0ce86c373e0"
+    },
+    {
+      "pitch": 75,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2117974026,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 11992632
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1923056070,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 125495863
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1359491018,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 14423010
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 230691066,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 70948955
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "b3c5e1e35c1e2699e55a871fca61f43890881570f50b52f1be64740eb4b06551",
+      "wavSha256": "2e4d861c78136a10f27d8623787b00dc15a6d4c1d3cd95ad0c76212c2be8f5fe"
+    },
+    {
+      "pitch": 76,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2114464522,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 11952413
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1897332070,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 50036354
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1270192447,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 3098121
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 44394156,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 9359579
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "03af3801bca608b418fa4a9d98b0d873b6f81e5f15121ab99e394c589aa389ae",
+      "wavSha256": "e796c23bce4149fbdeb3dddec0241d009756d7071bbe9fced6ef30b914e8c1e6"
+    },
+    {
+      "pitch": 76,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2114464522,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 13376336
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1897332070,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 139462307
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1270192447,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 15825395
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 44394156,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 75153833
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "c3f9f5a5fe8b72421ea5d675bfb9ae2e92b32b4c52c0892f1659cbeeb8f06857",
+      "wavSha256": "1ff3b235af4aaeba36eee08f60f4f7dbde1b7bde3209e5ea1b37cfd322ba8ffc"
+    },
+    {
+      "pitch": 77,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2110527531,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 12655343
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1868587044,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 52760601
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1171751850,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 3220010
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -153316359,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 9337669
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "5a7dc2e56b035e69a890fffa0ba987930e291cd7a458d3d08f706f6aa41be4d7",
+      "wavSha256": "e8d3d79fc77dc60e4d4552ba82bcd3c2eb94778668594227010eddc906228159"
+    },
+    {
+      "pitch": 77,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2110527531,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 14918687
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1868587044,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 154901636
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1171751850,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 17325607
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -153316359,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 78978409
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "aec2199f2b2fa4f45f9c35d08a3e9bceb2784286cd205547ee33f926bf65099a",
+      "wavSha256": "8113f829d8c7ca5389f924f3e8cde47770d85f0bef0c786ee038f8bf2ce81416"
+    },
+    {
+      "pitch": 78,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2106111295,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 13398601
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1836484148,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 55600230
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1063490899,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 3338220
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -361327117,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 9227982
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "fc1d5aace1cad6cc3107a0c8edd73e471a633321e0c74d33a5af2745c579a19f",
+      "wavSha256": "c98c043ebcf512806874577cc290828554cda68f3dbbf1e667cdbeb1946dfadc"
+    },
+    {
+      "pitch": 78,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2106111295,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 16637620
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1836484148,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 171948319
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1063490899,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 18920004
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -361327117,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 82215128
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "f1421f3b1b012df8cd96b7cf1921b877cfa1879500ec4a4632d7801c42eebec3",
+      "wavSha256": "98a7daef4c5dea03058a0cef65a2fc4e3fb3ec20e00112615a2b1fb8e69c6b4a"
+    },
+    {
+      "pitch": 79,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2101157875,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 14184306
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1800653709,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 58553577
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 944752830,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 3450744
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -577908181,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 9015877
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "12a32cc7471dd523b9e75d8944b9977aa6ec360248d8d4128407d14d08847443",
+      "wavSha256": "0acdb1724a15c6c1c9907380a4bf05d9e010c85f89995db16dbf37ad9615590a"
+    },
+    {
+      "pitch": 79,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2101157875,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 18553033
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1800653709,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 190743551
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 944752830,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 20601275
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -577908181,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 84611242
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "434aeed8287e981fde1f57c620f111eb567fcb8abd4af42a0f1e986c477c0d0c",
+      "wavSha256": "7d68d1ae21a763b020564b5983e5de171efc29f7e6ddf8c6f7ba79e7f2f5bb8b"
+    },
+    {
+      "pitch": 80,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2095602430,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 15014653
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1760691310,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 61617369
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 814928275,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 3555208
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -800575870,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 8686031
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "13fe38c813389d24fee7057ac0d12d1c7627fbad9fd737aa5328c18a34ef433f",
+      "wavSha256": "df9829b7a3b3b46ba2cb31a71033f698caa61e16a58aefa972f066351dff2c6b"
+    },
+    {
+      "pitch": 80,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2095602430,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 20686985
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1760691310,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 211433920
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 814928275,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 22357408
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -800575870,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 85865075
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "47b038e8bd68a1e8eca0341062a7e2db726f2613eda769133be137d5537d3896",
+      "wavSha256": "d9d841b48ee24ef7a172f69018216e7506cc71e9028b219fbeed1cb76f098adc"
+    },
+    {
+      "pitch": 81,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2089372420,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 15891906
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1716156163,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 64786365
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 673488746,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 3648827
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -1025944409,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 8222933
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "1ab00a9d6b874eed625d4da3cdb57974e244a633bc9cafe0353d8d17c4937851",
+      "wavSha256": "890ce980a2bb0c6c1801d6c5ffecb0b702e85497447c526d73a1675df8d23afb"
+    },
+    {
+      "pitch": 81,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2089372420,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 23063913
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1716156163,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 234169434
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 673488746,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 24170451
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -1025944409,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 85624295
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "377f64a2d239963c77fa673f70bbdf0319455e50df37972d7269fdcefbf6ad3d",
+      "wavSha256": "ba18762b6d0d50035985e6ba325a1c3da34879bcf1d7c03b8c4105f3a73a4c89"
+    },
+    {
+      "pitch": 82,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2082386733,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 16818390
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1666569927,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 68052953
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 520029248,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 3728365
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -1249573032,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 7611605
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "ebeaf2313e5f891e9a3d592283516f2f75f8a1ba87b8d21a97a0886f826252ea",
+      "wavSha256": "d8944f2f0918bb06afc89687331178ab0981e82957d7c0d84d3ba5308a639c47"
+    },
+    {
+      "pitch": 82,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2082386733,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 25710854
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1666569927,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 259100739
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 520029248,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 26015068
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -1249573032,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 83487524
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "c9b4efd15c97e60ca8480d2cb4eed85745bc789b55edd4c224b9c5002b1cefc0",
+      "wavSha256": "5202d41b3c4d59d0bc8e00509a754d44a4173dca36a98a67c4515193797fdf23"
+    },
+    {
+      "pitch": 83,
+      "mallet": "hardrubber",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2074554709,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 17796481
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1611416153,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 71406674
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 354321676,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 3790101
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -1465819580,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 6838605
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "65faec83e13b76591b24a717b4e3066a49406cfcc369a8748fe90847da385d91",
+      "wavSha256": "0576105af3886347d7a07da7df3e7bdfbaf74209271f67c2d40e65d0b2c3a76b"
+    },
+    {
+      "pitch": 83,
+      "mallet": "rosewood",
+      "recipe": {
+        "version": 1,
+        "engine": "submediant-wiggle-modal-v1",
+        "kind": "sound",
+        "nodes": [
+          {
+            "id": "contact",
+            "op": "lowpass",
+            "params": {
+              "alphaMilli": 341,
+              "tailMs": 2
+            },
+            "inputs": {
+              "in": "strike"
+            }
+          },
+          {
+            "id": "mode-0",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 2074554709,
+                  "a2Q30": 1072962346,
+                  "b1Q30": 28657698
+                }
+              ],
+              "tailMs": 793
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-1",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 1611416153,
+                  "a2Q30": 1063489492,
+                  "b1Q30": 286375303
+                }
+              ],
+              "tailMs": 61
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-2",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": 354321676,
+                  "a2Q30": 1073226868,
+                  "b1Q30": 27856880
+                }
+              ],
+              "tailMs": 1200
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "mode-3",
+            "op": "modal",
+            "params": {
+              "modes": [
+                {
+                  "a1Q30": -1465819580,
+                  "a2Q30": 1072670547,
+                  "b1Q30": 79011062
+                }
+              ],
+              "tailMs": 577
+            },
+            "inputs": {
+              "in": "contact"
+            }
+          },
+          {
+            "id": "restore-level",
+            "op": "gain",
+            "params": {
+              "gainMilli": 250
+            },
+            "inputs": {
+              "in": "sum"
+            }
+          },
+          {
+            "id": "strike",
+            "op": "impulse",
+            "params": {
+              "durationMs": 1,
+              "amplitudeMilli": 1000
+            },
+            "inputs": {}
+          },
+          {
+            "id": "sum",
+            "op": "mix",
+            "params": {
+              "weights": {
+                "m0": 1000,
+                "m1": 1000,
+                "m2": 1000,
+                "m3": 1000
+              }
+            },
+            "inputs": {
+              "m0": "taper-0",
+              "m1": "taper-1",
+              "m2": "taper-2",
+              "m3": "taper-3"
+            }
+          },
+          {
+            "id": "taper-0",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 40
+            },
+            "inputs": {
+              "in": "mode-0"
+            }
+          },
+          {
+            "id": "taper-1",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 3
+            },
+            "inputs": {
+              "in": "mode-1"
+            }
+          },
+          {
+            "id": "taper-2",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 60
+            },
+            "inputs": {
+              "in": "mode-2"
+            }
+          },
+          {
+            "id": "taper-3",
+            "op": "envelope",
+            "params": {
+              "attackMs": 0,
+              "releaseMs": 29
+            },
+            "inputs": {
+              "in": "mode-3"
+            }
+          }
+        ],
+        "output": "restore-level"
+      },
+      "recipeSha256": "43ab4f626107afab8ca2527a3aeb55064b4580d652a7370b8211f2ddf1928a2a",
+      "wavSha256": "dc65d082d44c4e08bb16e72d5b7c4da036cfe457506e2dea8e0f45115878e342"
+    }
+  ],
+  "qualification": "Synthetic effective-profile recipes, not recorded samples. Unknown geometry, strike force, capture and dataset licensing qualifications remain open. Unit response only; native velocity is authored linear scaling."
+}

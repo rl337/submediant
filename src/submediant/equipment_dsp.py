@@ -502,14 +502,20 @@ from .bowed_dsp import BowedInstrumentFactory
 from .bowed_equipment import BowedInstrumentDefinition
 
 
+from .xylophone_dsp import XylophoneFactory
+from .xylophone_equipment import XylophoneDefinition
+
+
 class EquipmentFactories:
     """Resolved typed factory collaborators, not a runtime service locator."""
     def __init__(self,guitar: GuitarFactory,kit: DrumKitFactory,amp: AmplifierFactory,
-                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory):
+                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory,xylophone: XylophoneFactory):
         self.guitar,self.kit,self.amp,self.cabinet,self.room,self.mixer=guitar,kit,amp,cabinet,room,mixer
         self.percussion=percussion;self.bowed=bowed
+        self.xylophone=xylophone
 
     def factory_for(self,definition):
+        if isinstance(definition,XylophoneDefinition): return self.xylophone
         if isinstance(definition,BowedInstrumentDefinition): return self.bowed
         if isinstance(definition,StringedInstrumentDefinition): return self.guitar
         if isinstance(definition,PercussionKitDefinition): return self.percussion
@@ -530,5 +536,9 @@ class EquipmentFactories:
                 require(isinstance(child,str) and child.strip(),'String factory needs a stable implementation identity')
                 values.append((d.id,name,child))
             elif isinstance(d,PercussionKitDefinition): values.append((d.id,*self.percussion.implementation_identity()))
+            elif isinstance(d,XylophoneDefinition):
+                ids=self.xylophone.implementation_identity()
+                require(all(isinstance(i,str) and i.strip() for i in ids),'Xylophone algorithms require identities')
+                values.append((d.id,*ids))
             else: values.append((d.id,name))
         return tuple(values)

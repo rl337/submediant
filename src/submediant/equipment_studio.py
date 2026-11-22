@@ -9,6 +9,8 @@ from pyiv.errors import CreationError
 from .component_model import require
 from .performance_model import MusicalSong,PerformanceBinding
 from .equipment_model import EquipmentStudioDefinition
+from .xylophone_dsp import XylophoneFactory,XylophoneKernelProvider,XylophonePreparationOptions
+from .studio_instruments import RecipeRenderer
 from .equipment_dsp import (GuitarStringFactory,GuitarFactory,DrumKitFactory,AmplifierFactory,CabinetFactory,RoomFactory,MixerFactory,EquipmentFactories)
 from .performance_layout import PerformanceLayout
 from .performance_execution import PerformanceRenderer,PerformancePlanner,compile_performance
@@ -98,6 +100,10 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
     def get_guitar_string_factory_class(self): return GuitarStringFactory
     def get_percussion_factory_class(self): return PercussionKitFactory
     def get_drum_kit_factory_class(self): return DrumKitFactory
+    def get_xylophone_factory_class(self): return XylophoneFactory
+    def get_xylophone_kernel_provider_class(self): return XylophoneKernelProvider
+    def get_xylophone_recipe_renderer_class(self): return RecipeRenderer
+    def get_xylophone_preparation_options(self): return XylophonePreparationOptions()
     def get_amp_factory_class(self): return AmplifierFactory
     def get_cabinet_factory_class(self): return CabinetFactory
     def get_room_factory_class(self): return RoomFactory
@@ -117,6 +123,10 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
 
     def configure(self):
         super().configure()
+        self.register_instance(XylophonePreparationOptions,self.get_xylophone_preparation_options())
+        self.register(RecipeRenderer,self.get_xylophone_recipe_renderer_class(),singleton=True)
+        self.register(XylophoneKernelProvider,self.get_xylophone_kernel_provider_class(),singleton=True)
+        self.register(XylophoneFactory,self.get_xylophone_factory_class(),singleton=True)
         for contract,implementation in ((HarmonicSourceFactory,self.get_bowed_harmonic_factory_class()),(ContactNoiseFactory,self.get_bowed_contact_factory_class()),(BowedBodyFactory,self.get_bowed_body_factory_class())):
             self.register(contract,implementation,singleton=True)
         self._bowed_options_override=self._bowed_options_override or self.get_bowed_interpretation_options()

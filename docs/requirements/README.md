@@ -14,6 +14,7 @@ Durable product and technical constraints for agents and humans.
 | [`wiggle-modal-extension.md`](./wiggle-modal-extension.md) | Opt-in deterministic modal recipe engine and physical coefficient lowering |
 | [`mallet-performance.md`](./mallet-performance.md) | Shared passage tags, strike-time interpretation and bounded mallet recipe compilation |
 | [`fitted-mallet-bridge.md`](./fitted-mallet-bridge.md) | Frozen effective profiles, explicit approximation and numerical VM transfer |
+| [`xylophone-equipment.md`](./xylophone-equipment.md) | Native fitted xylophone, bounded preparation, mixed performance and video |
 | [`requirements-style.md`](./requirements-style.md) | How to write normative requirements |
 | [`validation-and-ci.md`](./validation-and-ci.md) | `run_checks`, PR CI, `build/` |
 | [`local-env.md`](./local-env.md) | `.env/` secrets and local data |

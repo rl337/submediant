@@ -5,6 +5,17 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
+For native xylophone integration, follow [XYL-01–04](../../../docs/requirements/xylophone-equipment.md)
+and [the rendering guide](../../../docs/architecture/xylophone-equipment.md).
+Keep packaged recipes independent of research imports, verify every prepared PCM
+pin and preflight aggregate sample/work budgets. Prepare only used pitches per
+render; release kernels on failure/cancellation. Test all 38 unit strikes, real
+factory substitution, phrase velocity exactly once, natural tails, simultaneous
+attack/ring limits, forced spool eviction and fixed-order block equality. Verify
+skin/interface projection preserves all signals and WAV. Run the mixed native
+ensemble CLI/video proof and isolated wheel smoke test; retain licensing and
+physical-measurement gaps. Never regenerate fitting evidence to bless integration.
+
 For the opt-in offline mallet-to-recipe adapter, also read
 [MAL-01 through MAL-05](../../../docs/requirements/mallet-performance.md).
 

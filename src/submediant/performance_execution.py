@@ -14,6 +14,7 @@ from .performance_model import MusicalSong,PerformanceBinding,Note
 from .bowed_performance import PerformanceInterpreter,BowedNote
 from .phrase_directions import InterpretationTrace
 from .bowed_equipment import BowedInstrumentDefinition
+from .xylophone_equipment import MalletInstrumentDefinition
 from .performance_layout import PerformanceLayout,DisplayId,PanelLayout,minimum_display_height
 from .equipment_dsp import EquipmentFactories
 from .performance_spool import SpoolingExecutor
@@ -82,7 +83,10 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
             interpretation_identity=interpreter.interpretation_identity
             require(all(isinstance(i,str) and i.strip() for i in interpretation_identity),'Interpretation algorithms need explicit identities')
         else: resolved=part.events or part.notes
-        if isinstance(device,StringedInstrumentDefinition):
+        if isinstance(device,MalletInstrumentDefinition):
+            require(not part.events,'Xylophone requires pitched note events')
+            device.validate_events(resolved)
+        elif isinstance(device,StringedInstrumentDefinition):
             for n in part.notes:
                 require(n.voice in {s.id for s in device.strings},f'Instrument provides string-1 through string-{device.string_count}')
                 require(440*2**((n.pitch+max((0,*[b.semitones for b in n.bends]))-69)/12)<RATE/2,'Guitar fundamental exceeds Nyquist')
