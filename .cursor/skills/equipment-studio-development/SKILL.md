@@ -5,6 +5,14 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
+For marimba follow BAR-06 in [struck-bar requirements](../../../docs/requirements/struck-bar-transfer.md)
+and [current marimba](../../../docs/guides/current-marimba.md). Ship one current
+profile for JSON and Python, without a runtime version selector or packaged
+legacy profiles. Keep superseded evidence in research archives and Git history.
+Verify all current pins, block/spool determinism and a clean wheel containing
+only the current profile. Never regenerate an obsolete profile during packaging.
+Keep accepted metric tradeoffs and unknown measurements/licensing explicit.
+
 For the experimental JSON auto-modeler follow
 [AMO-01–04](../../../docs/requirements/auto-modeler.md) and
 [the tool guide](../../../docs/guides/auto-modeler.md). Keep physical requests,

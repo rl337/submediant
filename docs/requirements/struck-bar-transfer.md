@@ -89,9 +89,9 @@ before DSP. Cost proxies MUST NOT be described as allocator or RSS ceilings.
 It MUST reject unsupported gestures and limit simultaneous attacks to two
 distinct bars and natural overlapping rings to 32. Note-off MUST NOT truncate rings.
 
-The calibrated Bach performance MUST retain its prior PCM, allowing only explicit
-trailing silence from the native equipment lifetime. Block partitioning MUST
-preserve every observed signal. Reference-data licensing and missing physical
+The current calibrated Bach performance MUST be deterministic. Historical
+experiment PCM remains research evidence rather than a supported playback mode.
+Block partitioning MUST preserve every observed signal. Reference-data licensing and missing physical
 measurements MUST remain explicit; the native model is an effective response,
 not a recovery of measured dimensions or a coupled bar/resonator simulation.
 
@@ -100,3 +100,18 @@ probe, legacy `equipment check`, and `marimba-equipment check/video/duet-video`.
 Video verification MUST compare complete lossless audio with the WAV and inspect
 rendered panels. Existing xylophone recipes, audio pins and behavior MUST remain
 unchanged.
+
+Marimba MUST ship one current sonic profile, without a runtime profile-version
+selector or archived profiles in package data. JSON and Python construction MUST
+resolve to the same current profile. Updating that profile deliberately changes
+historical unversioned descriptions' sound; old results belong in experiment
+archives and Git history, not permanent runtime compatibility branches. The
+accepted correction changes only effective decay coefficients; frequencies,
+mode strengths, contact and renderer remain unchanged. Profile identifiers and
+hashes retain provenance without exposing multiple selectable instruments.
+
+Decay revisions MUST retain frozen failed experiments and a numerical promotion
+policy, distinguish development checks from fresh holdouts, and compare identical
+score/gain with full natural tails. Report improvements and accepted regressions
+separately; an improved decay score alone does not establish acoustic fidelity.
+See [the current marimba](../guides/current-marimba.md).

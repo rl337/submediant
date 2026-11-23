@@ -1,16 +1,11 @@
-"""Package the frozen response and render its ordinary native equipment panel."""
-from hashlib import sha256
+"""Verify the current packaged response and render its native equipment panel."""
 import json
 from pathlib import Path
-import wave
-import numpy as np
-from submediant.component_model import require
 
 ROOT=Path(__file__).resolve().parents[1]
 STUDY=ROOT/'build/marimba-validation-v1'
 SOURCE=ROOT/'examples/performance/bach-marimba'
 OUTPUT=ROOT/'build/marimba-equipment'
-MODEL_ID='5723447a9ec4cd073a5d44affc4b57ba6fe2d5126f81e5fc8f3678d323396bca'
 
 
 def write(path,data):
@@ -19,20 +14,12 @@ def write(path,data):
 
 
 def package():
-    import scipy
-    from submediant.sonic_model import SonicModel
-    from submediant.marimba_dsp import MarimbaResponseRenderer
-    model=SonicModel.parse((STUDY/'register-model.json').read_text())
-    require(model.identity==MODEL_ID,'Frozen marimba model changed')
-    renderer=MarimbaResponseRenderer();pins=[]
-    for note in model.notes:
-        values=renderer.render(note.response)
-        pins.append(dict(pitch=note.pitch,frames=len(values),float64le_sha256=sha256(values.astype('<f8').tobytes()).hexdigest()))
-    destination=ROOT/'src/submediant/data/marimba/register-v1.json'
-    write(destination,dict(format='submediant.pinned-marimba-profile',version=1,id='effective-marimba-register-v1',
-        model=json.loads(model.to_json()),pins=pins,numpyVersion=np.__version__,scipyVersion=scipy.__version__,
-        qualification='Effective fitted yarn-mallet response, not recovered physical dimensions. Reference dataset redistribution licensing and physical measurements remain unresolved. No reference recordings are packaged. Float64 pins qualify this numerical environment, not cross-platform bit identity.'))
-    print(destination)
+    from submediant.marimba_equipment import MarimbaDefinition
+    from submediant.marimba_dsp import MarimbaKernelProvider,MarimbaPreparationOptions,MarimbaResponseRenderer
+    definition=MarimbaDefinition('marimba','Marimba')
+    provider=MarimbaKernelProvider(MarimbaResponseRenderer(),MarimbaPreparationOptions())
+    for pin in definition.profile.pins:provider.prepare(definition,(pin,))
+    print(json.dumps(dict(profile=definition.profile.id,verifiedPins=len(definition.profile.pins))))
 
 
 def prepare():
@@ -79,13 +66,6 @@ def render(video=False,duet=False):
     with EquipmentStudio(studio).session(song,binding).export(wav,movie if video else None,options=VideoOptions(fps=12)) as result:
         record=dict(wavSha256=result.wav_sha256,renderId=result.render_id,frames=result.frames,
                     layout=[result.layout.width,result.layout.height],signals=len(result.signals))
-    prior=STUDY/'register-bach-arrangement.wav'
-    if prior.exists() and not duet:
-        require(sha256(prior.read_bytes()).hexdigest()=='1db66ba9eb6f2086545a24db19a31ec4b1787e19bdaaf9fd95352a3b59ec7153','Prior performance changed')
-        with wave.open(str(prior),'rb') as stream:expected=stream.readframes(stream.getnframes())
-        with wave.open(str(wav),'rb') as stream:actual=stream.readframes(stream.getnframes())
-        require(actual[:len(expected)]==expected and not any(actual[len(expected):]),'Native Bach differs from frozen performance PCM')
-        record['priorPerformancePcmExact']=True
     if video:record.update(verify_video(wav,movie,record['frames']))
     write(OUTPUT/f"{stem}-{'video-verification' if video else 'verification'}.json",record)
     print(json.dumps(record),flush=True)

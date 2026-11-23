@@ -41,9 +41,10 @@ class NativeMarimbaProfile:
 
 def load_marimba_profile():
     from .sonic_model import SonicModel
-    data=json.loads(files('submediant').joinpath('data/marimba/register-v1.json').read_text())
+    data=json.loads(files('submediant').joinpath('data/marimba/register-v2.json').read_text())
     record(data,('format','version','id','model','pins','numpyVersion','scipyVersion','qualification'))
     require(data['format']=='submediant.pinned-marimba-profile' and type(data['version']) is int and data['version']==1,'Unsupported marimba profile')
+    require(data['id']=='effective-marimba-register-v2','Unexpected marimba profile')
     require(isinstance(data['pins'],list) and len(data['pins'])==24,'Invalid marimba pin inventory')
     pins=[]
     for pin in data['pins']:

@@ -45,6 +45,8 @@ def child(root,first='equipment'):
     assert hashes[0]!=hashes[1]
     from submediant.marimba_profile import load_marimba_profile
     assert len(load_marimba_profile().pins)==24
+    assert load_marimba_profile().id=='effective-marimba-register-v2'
+    assert [p.name for p in (root/'submediant/data/marimba').glob('*.json')]==['register-v2.json']
     definition=EquipmentStudioDefinition.from_dict(dict(format='submediant.equipment-studio',version=1,
         id='marimba-wheel',devices=[dict(id='xylo',label='Marimba',kind='marimba'),
         dict(id='mix',label='Master',kind='mixer',gain=1)],
