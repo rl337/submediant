@@ -90,11 +90,13 @@ class AttackPerformer:
     @property
     def interpretation_identity(self):return (self.implementation_id,self.evaluator.implementation_id,identity(self.evaluator.options))
     def family_for(self,definition):
-        from .equipment_model import BassDefinition,StringedInstrumentDefinition,DrumKitDefinition,PercussionKitDefinition
+        from .equipment_model import BassDefinition,PluckedInstrumentDefinition,StringedInstrumentDefinition,DrumKitDefinition,PercussionKitDefinition
         from .xylophone_equipment import MalletInstrumentDefinition
+        from .ukulele_equipment import UkuleleDefinition
+        if isinstance(definition,UkuleleDefinition):return ExpressionFamily.PLUCKED
         if isinstance(definition,MalletInstrumentDefinition):return ExpressionFamily.PERCUSSION
         if isinstance(definition,BassDefinition):return ExpressionFamily.BASS
-        if isinstance(definition,StringedInstrumentDefinition):return ExpressionFamily.PLUCKED
+        if isinstance(definition,PluckedInstrumentDefinition):return ExpressionFamily.PLUCKED
         if isinstance(definition,(DrumKitDefinition,PercussionKitDefinition)):return ExpressionFamily.PERCUSSION
         return None
     def resolve_events(self,events,family,spans,mode):

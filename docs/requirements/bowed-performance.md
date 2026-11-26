@@ -213,3 +213,170 @@ interrupted transitions, authored pitch, low-register harmonic capacity, real
 rests, independent strings and exact processing-partition agreement.
 
 See the equipment-development skill and `tests/test_bowed_continuity.py`.
+
+## BOW-09: Opt-in physics-guided family candidates
+
+Playable physics-guided violin, viola and cello candidates MUST preserve resolved
+musical performance and use constructor-injected graph components. Shared source
+algorithms MUST retain distinct family coefficients. Scratch tonal/body priors
+MUST be independent of fitted empirical family profiles; reused contact and
+performance primitives and unidentified coefficients MUST be explicit.
+Prescribed periodic excitation MUST NOT be described as a solved friction model
+or recovered physical dimensions. Resonance MUST execute in a separately observed
+persistent body stage with a declared dry/body mixture and bounded tails.
+
+Scratch and extended comparisons MUST retain original and fitted snapshots,
+freeze all candidates before scoring, preserve reference exposure and qualification
+failures, and report sparse-register extrapolation. Musical auditions MUST preserve
+authored score and numeric controls, disclose any gain adjustments, and verify
+original baseline replay. Candidate production MUST NOT automatically replace
+installed instruments. See [the guide](../guides/playable-bowed-physics.md) and
+`tests/test_bowed_physics.py` for acceptance.
+
+## BOW-10: Explicit geometry hypotheses
+
+Offline geometry adapters MUST use strict versioned descriptions with units,
+source evidence, nominal estimates and bounded authored ranges. Comparable
+specimens and manufacturer reference dimensions MUST NOT be presented as measured
+properties of a recording's instrument. Reference geometry assigned to an existing
+sonic model MUST be identified as an authored calibration convention.
+
+A compiler MUST declare its equation, approximations, active and inactive fields,
+resolved model identity and baseline identity. Unsupported physical mechanisms
+MUST NOT silently affect audio. The body-similarity adapter MUST alter only body
+frequency scale, preserve source/contact/decay/gain parameters, embed reference
+geometry exactly and reject runtime-bound violations without clamping. Unchanged
+modal decay MUST NOT be described as preserved modal Q.
+
+Experiments MUST preserve baseline, nominal and selected snapshots; preflight
+candidates before audio access; select only on registered training IDs; verify
+baseline per-recording replay; freeze all selections before scoring; and preserve
+historical exposure. Unidentified specimens MUST remain distinct from named
+instrument hypotheses. Completing a geometry trial MUST NOT promote its model or
+turn a selected dimension into a measurement.
+
+Acceptance: `tests/test_bowed_geometry.py`, the `bowed-geometry` commands and
+[the geometry guide](../guides/bowed-geometry-hypotheses.md). Workflow:
+[equipment studio development](../../.cursor/skills/equipment-studio-development/SKILL.md).
+
+## BOW-11: Geometry-first reduced-order trials
+
+A geometry-first candidate MUST compile its declared physical description before
+sample fitting and MUST NOT borrow fitted family spectra or body modes. Its
+plate/cavity approximation, material assumptions, mode inventory and coupling
+weights MUST be explicit. A correction fitted to effective stiffness MUST NOT be
+reported as a recovered material measurement. Air and structural modes MUST remain
+separately derived; omitted coupling, arching and back/soundpost physics MUST be
+reported.
+
+Physical units, stiffness positivity and contact occupancy across the supported
+register MUST be validated. Nominal stopped-string geometry MAY affect excitation,
+but MUST NOT be described as a continuous solution during prescribed pitch curves.
+Pizzicato position MUST be independent of the fitted bow position. Complete strict
+runtime snapshots MUST replay without physical compilation, source files or corpus
+access. New factory dispatch MUST preserve older model PCM exactly.
+
+Controlled comparisons MUST register identical training IDs, qualification,
+objective and per-arm evaluation caps. Incremental initialization and subsequent
+geometry selection MUST both count toward its budget. Historical models trained
+with other data or budgets MUST be labeled separately. All family/arm selections
+MUST freeze before validation, and previously examined validation MUST remain
+retrospective. Budget equality MUST NOT be used to claim convergence or isolate
+initialization when the source/body laws also differ.
+
+Acceptance: `tests/test_geometry_first_bowed.py`, `bowed-end-to-end` commands and
+[the end-to-end guide](../guides/bowed-end-to-end-comparison.md). Follow the
+[equipment development workflow](../../.cursor/skills/equipment-studio-development/SKILL.md).
+
+## BOW-12: Model-owned effective pressure response
+
+An experimental bowed model MAY own an explicit pressure-response description
+mapping normalized performance pressure to attack timing, sustain response,
+harmonic color and contact strength. These coefficients MUST be validated immutable
+model data and included in portable snapshots and identities. They MUST NOT be
+presented as recovered force units or a solved friction law. Runtime evaluation
+MUST be constructor-injected and shared by tonal and contact sources.
+
+The existing pressure envelope MUST be applied exactly once; additional exponents
+MUST be labeled as deltas. Neutral response MUST preserve old audio exactly,
+including linked notes, pizzicato and tails. The reference-pressure setting SHOULD
+embed existing audio exactly when the reference attack time is unchanged. Existing
+nonparticipating models and their implementation identities MUST remain unchanged.
+Unsupported factories MUST NOT silently discard a declared response extension.
+
+Attack, sustain, color and contact response MUST affect excitation before passive
+resonance, independently of final output gain. Contact-only changes MUST leave
+pitched excitation unchanged. Shared amplitude MUST still apply exactly once to
+both sources. Pressure bounds and resulting response extrema MUST be checked before
+DSP; existing harmonic-color saturation remains authoritative.
+
+Handoffs MUST state which values are frozen and which remain live. This effective
+response freezes the outgoing pressure-shaped attack/base and evaluates outgoing
+sustain/contact pressure factors once at the current time. Harmonic interpolation
+MUST use already shaped coefficients without applying the response twice. Processing
+partition, independent instances, native-studio export and serialized replay MUST
+remain deterministic.
+
+Acceptance: `tests/test_bowed_pressure.py`, the standalone runtime probe and
+`instrument_study.py bowed-pressure run/audit/summary`. See the
+[pressure-response guide](../guides/bowed-pressure-response.md) and the
+[equipment workflow](../../.cursor/skills/equipment-studio-development/SKILL.md).
+
+## BOW-13: Independent contact-texture hypotheses
+
+Contact studies with unknown bow diversity MUST fit independently per recording and
+mechanism before deriving shared model parents. Fully resolved portable snapshots
+MUST retain every selected arm; poor results MUST NOT be hidden or promoted.
+Frozen tonal/body seeds MUST be distinguished from complete from-scratch models.
+Target-derived expression MUST be identical across arms and labeled conditional
+reconstruction. Original and retagged incumbents MUST remain separate.
+
+The protocol MUST freeze note-group splits, complete-window support, objective
+version, parameter bounds, budgets and random seeds before fitting. All selections
+MUST freeze before validation audio is scored. Available notes and unique duration
+MUST accompany overlapping snippet counts. Harmonic and low-bite power guards MUST
+be explicit, with units; unqualified selections MUST fail rather than completing
+through a numeric penalty. Component losses and every evaluation seed MUST remain
+visible, including a seed unused in fitting. Validation MUST NOT reselect models.
+
+Production contact state and cached fitting bases MUST agree. Combine complex
+spectra before powers. Linked attack continuation, pressure-free outgoing bases,
+single live pressure application, finite RNG edge cases, native block partitioning,
+and fresh-process serialized playback MUST be verified. Shared timbre diagnostics
+MUST remain separate from any newly versioned fitting objective. Unknown physical
+force, bow, rosin, geometry and corpus provenance MUST remain explicit.
+
+Acceptance: `tests/test_bowed_texture.py`, `tests/test_bowed_texture_fit.py`,
+`tests/runtime_bowed_texture_probe.py` and the `bowed-texture` lifecycle commands.
+See [independent texture studies](../guides/independent-bowed-texture.md) and the
+[equipment workflow](../../.cursor/skills/equipment-studio-development/SKILL.md).
+
+An explicitly opted-in pulse-copy hypothesis MAY additionally interpret the
+contact curve above neutral as a pitched-drive pulse gate. Ordinary BOW-06 contact
+semantics MUST remain unchanged. The model MUST declare the cloned signal,
+placement, rate and amplitude fraction. It MUST preserve the original drive and
+add the modulated copy before passive body resonance; existing body memory MUST
+NOT be amplitude-modulated. Zero clone strength and neutral contact MUST reproduce
+the old signal exactly. Shared gesture clocks MUST survive slurs and crossings;
+original contact-noise output and pizzicato MUST remain unchanged. Authored rate
+comparisons MUST retain a steady-copy control with matching cycle mean and common
+listening gain. Such a listening trial MUST NOT be described as recovered friction
+or an optimized independent fit. Acceptance: `tests/test_bowed_pulse.py` and
+`tests/runtime_bowed_pulse_probe.py`.
+
+Pulse mix searches MUST freeze gain/rate/curve candidates, zero baseline, ordering,
+tie policy and guards before fitting. Affine caches MUST use raw native waveforms
+and complex spectra before power, with intermediate-gain and selected native
+replay checks. Boundary minima MUST NOT be labeled established optima. The selected
+steady control MUST share its gate and cycle mean. Harmonic-error regressions MUST
+remain visible even when combined error and guards pass.
+
+A missing-resonance diagnostic MUST distinguish harmonic-number balance from
+absolute-frequency balance and use available per-waveform pitch trajectories.
+Overlapping masks MUST merge for total coverage; unresolved individual harmonic
+attribution MUST be explicit. First16, higher-harmonic and off-harmonic energy MUST
+remain distinct. Overlapping windows MUST NOT inflate independent support counts.
+Actual model stems MAY be exported, but their correlated RMS values MUST NOT be
+interpreted as additive acoustic-energy fractions or as measured source/body
+components of the recording. Acceptance: `tests/test_bowed_voicing.py` and the
+registered `bowed-pulse-grid` native/cache verification.

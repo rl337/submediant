@@ -1,0 +1,41 @@
+---
+name: luthier-modeling
+description: Run Submediant physical-model fitting, reference-conditioned comparisons, spectral diagnosis or accepted-instrument revalidation through Luthier. Use for modeling studies, not ordinary score rendering.
+---
+
+# Luthier
+
+Read `docs/requirements/luthier.md`, `spectral-analysis.md` and the relevant
+instrument-family requirements before designing a study. Use the repository's
+`scripts/instrument_study.py luthier` entrypoint; run subcommand help before use.
+
+- Register corpus/source hashes, licenses, roles, objective version, render budget
+  and stop conditions. Keep unknown dimensions as hypotheses.
+- For supported target-conditioned generations, extract and freeze observed
+  timing, pitch and amplitude controls before fitting. Apply identical controls
+  to every candidate; report coverage/fallbacks and retain flat counterfactuals.
+  Do not infer pressure from loudness as ground truth or flatten percussion decay.
+- Use `matched register/controls/fit/analyze/report/audit` for the existing bowed
+  workflow. Use `compare` for explicitly prepared equal-support clips; its
+  preparation declaration alone does not establish verified matching.
+- Lead with reference-percentile reporting. Share reference-only edges across
+  candidates and across a complete dynamic triplet. Retain full-spectrum error,
+  excess energy and fine/harmonic diagnostics. Use `--legacy-absolute` only for
+  the historical comparator. Do not change historical optimizer objectives.
+- Freeze winners before nontraining evaluation. Preserve every failure and
+  candidate-selection rule; examined data is development, not fresh validation.
+- For the bounded bowed experiments (LUT-05), use `experiments register` then
+  `experiments run`. Keep the exact incumbent bundle feasible, distinguish local
+  from broad source corrections, and retain constant-proxy/non-bite texture
+  controls. Read `docs/guides/luthier-bowed-experiments.md` before extending a grid.
+- For body excitation (LUT-06), use `body-feed register/run/audit` and read
+  `docs/guides/luthier-body-feed.md`. Freeze training-only body-energy scalars,
+  preserve source/modes/T60, retain raw and muted controls, and verify cached
+  mixes against native renders. Do not infer decay from cropped sustain clips.
+- Audit artifact hashes and native deterministic replay. Revalidate accepted
+  native definitions without retuning or promotion; historical backfill commands
+  do not establish current-native acceptance.
+- Report licensing, geometry, recording-chain and unsupported-adapter gaps.
+  Put generated artifacts under a new build/ path. No automatic promotion.
+
+See `docs/guides/luthier.md` for implemented commands and pending experiments.

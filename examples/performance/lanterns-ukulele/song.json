@@ -1,0 +1,1530 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Lanterns by the Shore - ukulele study",
+  "sampleRate": 24000,
+  "tempoBpm": 96,
+  "durationFrames": 960000,
+  "parts": [
+    {
+      "id": "uke",
+      "family": "string",
+      "notes": [
+        {
+          "id": "n0",
+          "startFrame": 0,
+          "durationFrames": 18750,
+          "pitch": 60,
+          "velocity": 0.58,
+          "voice": "string-2"
+        },
+        {
+          "id": "n1",
+          "startFrame": 7500,
+          "durationFrames": 18750,
+          "pitch": 64,
+          "velocity": 0.48,
+          "voice": "string-3"
+        },
+        {
+          "id": "n2",
+          "startFrame": 15000,
+          "durationFrames": 18750,
+          "pitch": 67,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "n3",
+          "startFrame": 22500,
+          "durationFrames": 18750,
+          "pitch": 72,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "n4",
+          "startFrame": 30000,
+          "durationFrames": 18750,
+          "pitch": 60,
+          "velocity": 0.58,
+          "voice": "string-2"
+        },
+        {
+          "id": "n5",
+          "startFrame": 37500,
+          "durationFrames": 18750,
+          "pitch": 64,
+          "velocity": 0.48,
+          "voice": "string-3"
+        },
+        {
+          "id": "n6",
+          "startFrame": 45000,
+          "durationFrames": 15000,
+          "pitch": 67,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "n7",
+          "startFrame": 52500,
+          "durationFrames": 7500,
+          "pitch": 72,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "n8",
+          "startFrame": 60000,
+          "durationFrames": 18750,
+          "pitch": 60,
+          "velocity": 0.58,
+          "voice": "string-2"
+        },
+        {
+          "id": "n9",
+          "startFrame": 67500,
+          "durationFrames": 18750,
+          "pitch": 64,
+          "velocity": 0.48,
+          "voice": "string-3"
+        },
+        {
+          "id": "n10",
+          "startFrame": 75000,
+          "durationFrames": 18750,
+          "pitch": 69,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "n11",
+          "startFrame": 82500,
+          "durationFrames": 18750,
+          "pitch": 69,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "n12",
+          "startFrame": 90000,
+          "durationFrames": 18750,
+          "pitch": 60,
+          "velocity": 0.58,
+          "voice": "string-2"
+        },
+        {
+          "id": "n13",
+          "startFrame": 97500,
+          "durationFrames": 18750,
+          "pitch": 64,
+          "velocity": 0.48,
+          "voice": "string-3"
+        },
+        {
+          "id": "n14",
+          "startFrame": 105000,
+          "durationFrames": 15000,
+          "pitch": 69,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "n15",
+          "startFrame": 112500,
+          "durationFrames": 7500,
+          "pitch": 69,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "n16",
+          "startFrame": 120000,
+          "durationFrames": 18750,
+          "pitch": 60,
+          "velocity": 0.58,
+          "voice": "string-2"
+        },
+        {
+          "id": "n17",
+          "startFrame": 127500,
+          "durationFrames": 18750,
+          "pitch": 65,
+          "velocity": 0.48,
+          "voice": "string-3"
+        },
+        {
+          "id": "n18",
+          "startFrame": 135000,
+          "durationFrames": 18750,
+          "pitch": 69,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "n19",
+          "startFrame": 142500,
+          "durationFrames": 18750,
+          "pitch": 69,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "n20",
+          "startFrame": 150000,
+          "durationFrames": 18750,
+          "pitch": 60,
+          "velocity": 0.58,
+          "voice": "string-2"
+        },
+        {
+          "id": "n21",
+          "startFrame": 157500,
+          "durationFrames": 18750,
+          "pitch": 65,
+          "velocity": 0.48,
+          "voice": "string-3"
+        },
+        {
+          "id": "n22",
+          "startFrame": 165000,
+          "durationFrames": 15000,
+          "pitch": 69,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "n23",
+          "startFrame": 172500,
+          "durationFrames": 7500,
+          "pitch": 69,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "n24",
+          "startFrame": 180000,
+          "durationFrames": 18750,
+          "pitch": 62,
+          "velocity": 0.58,
+          "voice": "string-2"
+        },
+        {
+          "id": "n25",
+          "startFrame": 187500,
+          "durationFrames": 18750,
+          "pitch": 65,
+          "velocity": 0.48,
+          "voice": "string-3"
+        },
+        {
+          "id": "n26",
+          "startFrame": 195000,
+          "durationFrames": 18750,
+          "pitch": 67,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "n27",
+          "startFrame": 202500,
+          "durationFrames": 18750,
+          "pitch": 71,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "n28",
+          "startFrame": 210000,
+          "durationFrames": 18750,
+          "pitch": 62,
+          "velocity": 0.58,
+          "voice": "string-2"
+        },
+        {
+          "id": "n29",
+          "startFrame": 217500,
+          "durationFrames": 18750,
+          "pitch": 65,
+          "velocity": 0.48,
+          "voice": "string-3"
+        },
+        {
+          "id": "n30",
+          "startFrame": 225000,
+          "durationFrames": 15000,
+          "pitch": 67,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "n31",
+          "startFrame": 232500,
+          "durationFrames": 7500,
+          "pitch": 71,
+          "velocity": 0.48,
+          "voice": "string-4"
+        },
+        {
+          "id": "n32",
+          "startFrame": 480000,
+          "durationFrames": 24750,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "string-2"
+        },
+        {
+          "id": "n33",
+          "startFrame": 510000,
+          "durationFrames": 24750,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "string-2"
+        },
+        {
+          "id": "n34",
+          "startFrame": 480000,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n35",
+          "startFrame": 487500,
+          "durationFrames": 6750,
+          "pitch": 76,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n36",
+          "startFrame": 495000,
+          "durationFrames": 6750,
+          "pitch": 79,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n37",
+          "startFrame": 502500,
+          "durationFrames": 6750,
+          "pitch": 76,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n38",
+          "startFrame": 510000,
+          "durationFrames": 6750,
+          "pitch": 74,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n39",
+          "startFrame": 517500,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n40",
+          "startFrame": 525000,
+          "durationFrames": 6750,
+          "pitch": 71,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n41",
+          "startFrame": 532500,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n42",
+          "startFrame": 540000,
+          "durationFrames": 24750,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "string-2"
+        },
+        {
+          "id": "n43",
+          "startFrame": 570000,
+          "durationFrames": 24750,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "string-2"
+        },
+        {
+          "id": "n44",
+          "startFrame": 540000,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n45",
+          "startFrame": 547500,
+          "durationFrames": 6750,
+          "pitch": 76,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n46",
+          "startFrame": 555000,
+          "durationFrames": 6750,
+          "pitch": 81,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n47",
+          "startFrame": 562500,
+          "durationFrames": 6750,
+          "pitch": 79,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n48",
+          "startFrame": 570000,
+          "durationFrames": 6750,
+          "pitch": 76,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n49",
+          "startFrame": 577500,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n50",
+          "startFrame": 585000,
+          "durationFrames": 6750,
+          "pitch": 71,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n51",
+          "startFrame": 592500,
+          "durationFrames": 6750,
+          "pitch": 69,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n52",
+          "startFrame": 600000,
+          "durationFrames": 24750,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "string-2"
+        },
+        {
+          "id": "n53",
+          "startFrame": 630000,
+          "durationFrames": 24750,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "string-2"
+        },
+        {
+          "id": "n54",
+          "startFrame": 600000,
+          "durationFrames": 6750,
+          "pitch": 69,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n55",
+          "startFrame": 607500,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n56",
+          "startFrame": 615000,
+          "durationFrames": 6750,
+          "pitch": 77,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n57",
+          "startFrame": 622500,
+          "durationFrames": 6750,
+          "pitch": 76,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n58",
+          "startFrame": 630000,
+          "durationFrames": 6750,
+          "pitch": 74,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n59",
+          "startFrame": 637500,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n60",
+          "startFrame": 645000,
+          "durationFrames": 6750,
+          "pitch": 69,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n61",
+          "startFrame": 652500,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n62",
+          "startFrame": 660000,
+          "durationFrames": 24750,
+          "pitch": 62,
+          "velocity": 0.42,
+          "voice": "string-2"
+        },
+        {
+          "id": "n63",
+          "startFrame": 690000,
+          "durationFrames": 24750,
+          "pitch": 62,
+          "velocity": 0.42,
+          "voice": "string-2"
+        },
+        {
+          "id": "n64",
+          "startFrame": 660000,
+          "durationFrames": 6750,
+          "pitch": 71,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n65",
+          "startFrame": 667500,
+          "durationFrames": 6750,
+          "pitch": 74,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n66",
+          "startFrame": 675000,
+          "durationFrames": 6750,
+          "pitch": 79,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n67",
+          "startFrame": 682500,
+          "durationFrames": 6750,
+          "pitch": 77,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n68",
+          "startFrame": 690000,
+          "durationFrames": 6750,
+          "pitch": 76,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n69",
+          "startFrame": 697500,
+          "durationFrames": 6750,
+          "pitch": 74,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n70",
+          "startFrame": 705000,
+          "durationFrames": 6750,
+          "pitch": 71,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n71",
+          "startFrame": 712500,
+          "durationFrames": 6750,
+          "pitch": 72,
+          "velocity": 0.6,
+          "voice": "string-4"
+        },
+        {
+          "id": "n72",
+          "startFrame": 720000,
+          "durationFrames": 13500,
+          "pitch": 72,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n73",
+          "startFrame": 735000,
+          "durationFrames": 13500,
+          "pitch": 79,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n74",
+          "startFrame": 750000,
+          "durationFrames": 13500,
+          "pitch": 74,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n75",
+          "startFrame": 765000,
+          "durationFrames": 13500,
+          "pitch": 71,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n76",
+          "startFrame": 780000,
+          "durationFrames": 13500,
+          "pitch": 72,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n77",
+          "startFrame": 795000,
+          "durationFrames": 13500,
+          "pitch": 81,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n78",
+          "startFrame": 810000,
+          "durationFrames": 13500,
+          "pitch": 76,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n79",
+          "startFrame": 825000,
+          "durationFrames": 13500,
+          "pitch": 71,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n80",
+          "startFrame": 840000,
+          "durationFrames": 13500,
+          "pitch": 69,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n81",
+          "startFrame": 855000,
+          "durationFrames": 13500,
+          "pitch": 77,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n82",
+          "startFrame": 870000,
+          "durationFrames": 13500,
+          "pitch": 74,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n83",
+          "startFrame": 885000,
+          "durationFrames": 13500,
+          "pitch": 69,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n84",
+          "startFrame": 900000,
+          "durationFrames": 13500,
+          "pitch": 72,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n85",
+          "startFrame": 915000,
+          "durationFrames": 13500,
+          "pitch": 76,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n86",
+          "startFrame": 930000,
+          "durationFrames": 13500,
+          "pitch": 79,
+          "velocity": 0.7,
+          "voice": "string-4"
+        },
+        {
+          "id": "n87",
+          "startFrame": 945000,
+          "durationFrames": 13500,
+          "pitch": 72,
+          "velocity": 0.7,
+          "voice": "string-4"
+        }
+      ],
+      "strums": [
+        {
+          "id": "s0",
+          "startFrame": 240000,
+          "durationFrames": 18000,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s1",
+          "startFrame": 262500,
+          "durationFrames": 6000,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "startFrame": 270000,
+          "durationFrames": 6000,
+          "velocity": 0.48,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "startFrame": 277500,
+          "durationFrames": 10500,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s4",
+          "startFrame": 292500,
+          "durationFrames": 6750,
+          "velocity": 0.48,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s5",
+          "startFrame": 300000,
+          "durationFrames": 18000,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 69
+            }
+          ]
+        },
+        {
+          "id": "s6",
+          "startFrame": 322500,
+          "durationFrames": 6000,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 69
+            }
+          ]
+        },
+        {
+          "id": "s7",
+          "startFrame": 330000,
+          "durationFrames": 6000,
+          "velocity": 0.48,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 69
+            }
+          ]
+        },
+        {
+          "id": "s8",
+          "startFrame": 337500,
+          "durationFrames": 10500,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 69
+            }
+          ]
+        },
+        {
+          "id": "s9",
+          "startFrame": 352500,
+          "durationFrames": 6750,
+          "velocity": 0.48,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 69
+            }
+          ]
+        },
+        {
+          "id": "s10",
+          "startFrame": 360000,
+          "durationFrames": 18000,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 66
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s11",
+          "startFrame": 382500,
+          "durationFrames": 6000,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 66
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s12",
+          "startFrame": 390000,
+          "durationFrames": 6000,
+          "velocity": 0.48,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 66
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s13",
+          "startFrame": 397500,
+          "durationFrames": 10500,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 66
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s14",
+          "startFrame": 412500,
+          "durationFrames": 6750,
+          "velocity": 0.48,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 66
+            },
+            {
+              "voice": "string-4",
+              "pitch": 72
+            }
+          ]
+        },
+        {
+          "id": "s15",
+          "startFrame": 420000,
+          "durationFrames": 18000,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 71
+            }
+          ]
+        },
+        {
+          "id": "s16",
+          "startFrame": 442500,
+          "durationFrames": 6000,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 71
+            }
+          ]
+        },
+        {
+          "id": "s17",
+          "startFrame": 450000,
+          "durationFrames": 6000,
+          "velocity": 0.48,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 71
+            }
+          ]
+        },
+        {
+          "id": "s18",
+          "startFrame": 457500,
+          "durationFrames": 10500,
+          "velocity": 0.68,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 71
+            }
+          ]
+        },
+        {
+          "id": "s19",
+          "startFrame": 472500,
+          "durationFrames": 6750,
+          "velocity": 0.48,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            },
+            {
+              "voice": "string-4",
+              "pitch": 71
+            }
+          ]
+        },
+        {
+          "id": "s20",
+          "startFrame": 720000,
+          "durationFrames": 18000,
+          "velocity": 0.55,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "s21",
+          "startFrame": 742500,
+          "durationFrames": 9000,
+          "velocity": 0.55,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "s22",
+          "startFrame": 757500,
+          "durationFrames": 19500,
+          "velocity": 0.55,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "s23",
+          "startFrame": 780000,
+          "durationFrames": 18000,
+          "velocity": 0.55,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            }
+          ]
+        },
+        {
+          "id": "s24",
+          "startFrame": 802500,
+          "durationFrames": 9000,
+          "velocity": 0.55,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            }
+          ]
+        },
+        {
+          "id": "s25",
+          "startFrame": 817500,
+          "durationFrames": 19500,
+          "velocity": 0.55,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 69
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            }
+          ]
+        },
+        {
+          "id": "s26",
+          "startFrame": 840000,
+          "durationFrames": 18000,
+          "velocity": 0.55,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            }
+          ]
+        },
+        {
+          "id": "s27",
+          "startFrame": 862500,
+          "durationFrames": 9000,
+          "velocity": 0.55,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            }
+          ]
+        },
+        {
+          "id": "s28",
+          "startFrame": 877500,
+          "durationFrames": 19500,
+          "velocity": 0.55,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 62
+            },
+            {
+              "voice": "string-3",
+              "pitch": 65
+            }
+          ]
+        },
+        {
+          "id": "s29",
+          "startFrame": 900000,
+          "durationFrames": 18000,
+          "velocity": 0.55,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "s30",
+          "startFrame": 922500,
+          "durationFrames": 9000,
+          "velocity": 0.55,
+          "direction": "up",
+          "spreadFrames": 480,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "s31",
+          "startFrame": 937500,
+          "durationFrames": 19500,
+          "velocity": 0.55,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 67
+            },
+            {
+              "voice": "string-2",
+              "pitch": 60
+            },
+            {
+              "voice": "string-3",
+              "pitch": 64
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "id": "tentative-verse",
+      "profile": "awkward-v1",
+      "startBeat": 24,
+      "endBeat": 28,
+      "parts": [
+        "uke"
+      ],
+      "intensity": 0.85,
+      "rampBeats": 0.5
+    },
+    {
+      "id": "confident-reprise",
+      "profile": "goat-v1",
+      "startBeat": 48,
+      "endBeat": 64,
+      "parts": [
+        "uke"
+      ],
+      "intensity": 0.85,
+      "rampBeats": 1
+    }
+  ]
+}

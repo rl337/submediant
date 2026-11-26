@@ -30,6 +30,8 @@ This repository is **Submediant**, a Python composition and rendering project de
 |-------|----------|
 | `bootstrap-new-project` | Starting a new repo from this template |
 | `di-config-ownership` | Studio service options and pyiv Config hooks |
+| `luthier-modeling` | Physical modeling, performance-matched studies, percentile diagnostics and revalidation |
+| `physics-parent-extraction` | Parameterized physics reuse with exact leaf/render parity; no implicit tying of coefficients |
 | `equipment-studio-development` | Note-driven equipment, composite instruments, bindings and complete panels |
 | `studio-development` | Typed song/album models, reusable studios, compatibility and performance isolation |
 | `project-docs` | Writing or syncing `docs/` + README |

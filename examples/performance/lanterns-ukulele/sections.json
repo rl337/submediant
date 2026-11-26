@@ -1,0 +1,46 @@
+{
+  "authorship": "Original study authored for Submediant; no borrowed melody or recording.",
+  "style": "Relaxed Hawaiian-inspired major-key vamp; not a traditional or culturally authenticated arrangement.",
+  "sections": [
+    {
+      "name": "Fingerpicked opening",
+      "startBeat": 0,
+      "endBeat": 16
+    },
+    {
+      "name": "Up/down strummed verse",
+      "startBeat": 16,
+      "endBeat": 32
+    },
+    {
+      "name": "Fretted solo with bass notes",
+      "startBeat": 32,
+      "endBeat": 48
+    },
+    {
+      "name": "Melody and three-string strum reprise",
+      "startBeat": 48,
+      "endBeat": 64
+    }
+  ],
+  "chords": [
+    "C",
+    "Am",
+    "F",
+    "G7",
+    "C",
+    "F",
+    "D7",
+    "G7",
+    "C",
+    "Am",
+    "F",
+    "G7",
+    "C",
+    "F",
+    "G7",
+    "C"
+  ],
+  "tuningOrder": "Physical string order: G4 C4 E4 A4",
+  "playability": "No conflicting simultaneous frets on one string; full hand/finger reach is not mechanically validated."
+}

@@ -1,0 +1,31 @@
+{
+  "format": "submediant.violin-dimension-references",
+  "version": 1,
+  "retrieved": "2026-11-25",
+  "units": "mm",
+  "purpose": "Empirical dimensional context and search bounds; no acoustic quality labels or claim these instruments lie on the fitted solution surface.",
+  "missing": "Null means unreported. Edge thickness is not central plate thickness. Over-arch length is not a flat projected length. Bout widths are not an equivalent rectangular width.",
+  "qualityPolicy": "Price is contextual metadata, never an acoustic fitting target or weight. Prices are uncollected; recorded-performance quality is unknown for these measurements.",
+  "sources": {
+    "met": "https://libmma.contentdm.oclc.org/digital/api/collection/p16028coll12/id/14132/download",
+    "betts": "https://www.roger-hargrave.de/PDF/Artikel/Strad/Artikel_1989_05_Stradivari_Antonio_Betts_PDF.pdf",
+    "kreisler": "https://roger-hargrave.de/PDF/Artikel/Strad/Artikel_1988_05_Del_Gesu_Guarneri_Kreisler_PDF.pdf"
+  },
+  "records": [
+    {"id":"met-34.86.2a","maker":"Antonio Stradivari","year":"1694","source":"met","page":1,"evidence":"museum catalogue","bodyLength":362,"lengthConvention":"body; measurement path unspecified","upperBout":null,"middleBout":null,"lowerBout":203,"ribHeightRange":[28,30],"topThickness":null,"backThickness":null,"archHeight":null,"price":null,"notes":"Catalogue calls width 203 mm; lower bout identified by the same museum's Francesca catalogue. No paired recording in this study."},
+    {"id":"met-1999.26","maker":"Andrea Amati","year":"ca.1562–65","source":"met","page":1,"evidence":"museum catalogue","bodyLength":352.6,"lengthConvention":"body; measurement path unspecified","upperBout":161.2,"middleBout":107.5,"lowerBout":201.5,"ribHeightRange":null,"topThickness":null,"backThickness":null,"archHeight":null,"price":null,"notes":"Use explicit centimetre measurement; the source's parenthesized inch conversion for body length is inconsistent."},
+    {"id":"met-1974.229","maker":"Nicolo Amati","year":"1669","source":"met","page":1,"evidence":"museum catalogue","bodyLength":350,"lengthConvention":"belly; measurement path unspecified","upperBout":161,"middleBout":110,"lowerBout":201,"ribHeightRange":null,"topThickness":null,"backThickness":null,"archHeight":null,"price":null},
+    {"id":"met-1990.7","maker":"Unknown, England","year":"ca.1625–40","source":"met","page":2,"evidence":"museum catalogue","bodyLength":342,"lengthConvention":"body; measurement path unspecified","upperBout":null,"middleBout":null,"lowerBout":189,"ribHeightRange":null,"topThickness":null,"backThickness":null,"archHeight":null,"price":null},
+    {"id":"met-1992.333","maker":"Joachim Tielke","year":"ca.1700","source":"met","page":2,"evidence":"museum catalogue","bodyLength":356,"lengthConvention":"body; measurement path unspecified","upperBout":163,"middleBout":115,"lowerBout":202,"ribHeightRange":null,"topThickness":null,"backThickness":null,"archHeight":null,"price":null},
+    {"id":"betts-1704","maker":"Antonio Stradivari","year":"1704","source":"betts","page":4,"evidence":"maker's published examination","bodyLength":356,"lengthConvention":"back over arch","bellyLengthOverArch":354,"upperBout":168.5,"middleBout":112,"lowerBout":208,"ribHeightRange":[29.5,32],"topThickness":null,"backThickness":null,"archHeight":null,"price":null,"notes":"Back bout widths. Published edge-thickness values deliberately excluded from uniform plate-thickness fields."},
+    {"id":"kreisler-1733","maker":"Giuseppe Guarneri del Gesu","year":"1733","source":"kreisler","page":4,"evidence":"maker's published examination","bodyLength":358,"lengthConvention":"back over arch","bellyLengthOverArch":357,"upperBout":171,"middleBout":115.5,"lowerBout":210.5,"ribHeightRange":[29,31.25],"topThickness":null,"backThickness":null,"archHeight":null,"price":null,"notes":"Back bout widths. No measured uniform thickness or acoustic quality inferred."}
+  ],
+  "searchBounds": {
+    "bodyLengthM": [0.34,0.355,0.37],
+    "equivalentRectangleWidthM": [0.14,0.16,0.18],
+    "ribDepthM": [0.028,0.03,0.032],
+    "topUniformThicknessM": [0.0022,0.0028,0.0034],
+    "backUniformThicknessM": [0.0028,0.0035,0.0042],
+    "rationale": "Body length brackets the seven published objects with padding for conventions. Rib depth brackets the reported rib heights. Equivalent width and uniform thickness are authored effective-model hypotheses, not direct measurements from this catalogue. Missing geometry remains missing. No museum object is fully reconstructed."
+  }
+}

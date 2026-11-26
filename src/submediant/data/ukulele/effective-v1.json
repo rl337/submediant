@@ -1,0 +1,17 @@
+{
+  "format": "submediant.effective-ukulele", "version": 1,
+  "dimensions": {"length_m": null, "tension_n": null, "linear_density_kg_m": null},
+  "profile": {
+    "tuning": [67,60,64,69], "frets": 12, "modes": 24,
+    "pluck_fraction": 0.2, "contact_width": 0.035,
+    "fundamental_t60_seconds": 1.8, "damping_slope": 0.025, "force_scale": 0.014,
+    "release_frames": 360, "body_frames": 4096, "body_dry": 0.65,
+    "body_modes": [
+      {"frequency_hz":280,"t60_seconds":0.09,"weight":0.12},
+      {"frequency_hz":620,"t60_seconds":0.065,"weight":0.1},
+      {"frequency_hz":1250,"t60_seconds":0.04,"weight":0.08},
+      {"frequency_hz":2450,"t60_seconds":0.025,"weight":0.05}
+    ],
+    "qualification": "Authored effective ukulele hypothesis, not fitted to recordings. Signed triangular-displacement coefficients drive the x=0 endpoint derivative with fixed unknown-force scaling; frequencies are equal-tempered damped anchors and pluck position is relative to each speaking length. Spatial smoothing and damping are effective priors. Body is a one-way L1-bounded authored filter without bridge feedback, sympathetic coupling or measured radiation. Physical dimensions remain unknown; reference data and licensing are deferred."
+  }
+}

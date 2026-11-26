@@ -442,6 +442,14 @@ batch/spool peak memory in separate processes and compare full-minute hashes.
 
 ### EQP-15: String-owned synthesis and instrument families
 
+The following recipe-specific ownership/topology rules apply to the legacy generic
+guitar, simple electric and bass implementations. Current physical Cedar follows
+PMO-09 in [physical-modeler.md](physical-modeler.md): it shares the semantic
+plucked-instrument role, owns the packaged effective model, and exposes actual
+string drive plus level instead of obsolete recipe controls. Its native default
+level MUST be 0.5; exact accepted audition replay MUST explicitly use level 1.
+
+
 A string MUST have one immutable validated definition owning its open pitch
 and synthesis voicing: envelopes, partial levels, pressure, slide and lift
 response. Instrument tuning MUST derive from those strings, not an independent

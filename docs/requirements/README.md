@@ -8,7 +8,8 @@ Durable product and technical constraints for agents and humans.
 |------|-------|
 | [`equipment-performance.md`](./equipment-performance.md) | Note-driven instruments, equipment routing, acoustic spaces and complete panels |
 | [`performance-interpretation.md`](./performance-interpretation.md) | Instrument-relative Awkward/GOAT, mode ownership and explicit graph variants |
-| [`spectral-analysis.md`](./spectral-analysis.md) | Eleven-band spectral-energy shares and analysis reproducibility |
+| [`luthier.md`](./luthier.md) | Unified modeling, performance preparation, metric migration and revalidation |
+| [`spectral-analysis.md`](./spectral-analysis.md) | Reference-percentile energy shares, legacy bands, attack/decay and reproducibility |
 | [`studio-execution.md`](./studio-execution.md) | Typed data, reusable studios, capability checks and pyiv session lifetimes |
 | [`wiggle-interop.md`](./wiggle-interop.md) | Initial Python audio and video interoperability scope |
 | [`wiggle-modal-extension.md`](./wiggle-modal-extension.md) | Opt-in deterministic modal recipe engine and physical coefficient lowering |
@@ -16,7 +17,10 @@ Durable product and technical constraints for agents and humans.
 | [`fitted-mallet-bridge.md`](./fitted-mallet-bridge.md) | Frozen effective profiles, explicit approximation and numerical VM transfer |
 | [`xylophone-equipment.md`](./xylophone-equipment.md) | Native fitted xylophone, bounded preparation, mixed performance and video |
 | [`struck-bar-transfer.md`](./struck-bar-transfer.md) | Shared effective bar graphs and prospective marimba transfer experiments |
+| [`physical-modeler.md`](./physical-modeler.md) | Unified candidates, optional corpora, snapshot overrides and auditable modeling |
 | [`auto-modeler.md`](./auto-modeler.md) | JSON physical hypotheses, bounded calibration and portable sonic models |
+| [`plucked-string-probe.md`](./plucked-string-probe.md) | Experimental ukulele string initial conditions and bounded graph auditions |
+| [`ukulele-equipment.md`](./ukulele-equipment.md) | Native fretted ukulele, strums, release tails and authored body response |
 | [`requirements-style.md`](./requirements-style.md) | How to write normative requirements |
 | [`validation-and-ci.md`](./validation-and-ci.md) | `run_checks`, PR CI, `build/` |
 | [`local-env.md`](./local-env.md) | `.env/` secrets and local data |

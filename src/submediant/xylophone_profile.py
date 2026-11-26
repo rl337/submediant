@@ -51,8 +51,9 @@ class PinnedMalletProfile:
         return next(h for h in self.hits if h.pitch==pitch and h.mallet==mallet)
 
 
-def load_xylophone_profile():
-    data=json.loads(files('submediant').joinpath('data/xylophone/effective-tilt-v2.json').read_text())
+def parse_xylophone_profile(raw):
+    from .instrument_description import parse_json
+    data=parse_json(raw)
     record(data,('format','version','id','candidate','freezeSha256','bridgeReportSha256','compiler',
                  'parameters','parameterIdentity','hits','qualification'))
     require(data['format']=='submediant.pinned-xylophone-profile' and type(data['version']) is int and data['version']==1,'Unsupported pinned profile')
@@ -64,6 +65,10 @@ def load_xylophone_profile():
         budget=[0,0];plan=_plan(recipe,{}, {},budget)
         hits.append(PinnedBarResponse(h['pitch'],h['mallet'],recipe,h['recipeSha256'],h['wavSha256'],plan.frames,budget[1]))
     return PinnedMalletProfile(data['id'],data['candidate'],data['freezeSha256'],data['parameterIdentity'],data['compiler'],tuple(hits))
+
+
+def load_xylophone_profile():
+    return parse_xylophone_profile(files('submediant').joinpath('data/xylophone/effective-tilt-v2.json').read_text())
 
 
 DEFAULT_XYLOPHONE_PROFILE=load_xylophone_profile()

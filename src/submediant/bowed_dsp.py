@@ -126,6 +126,7 @@ def excitation_spans(definition,notes,block):
 
 class BowedSource(AudioComponent):
     def __init__(self,definition,string):self.definition,self.string=definition,string
+    def excitation_spans(self,notes,block):return excitation_spans(self.definition,notes,block)
     def validate_events(self,notes):BowedPerformancePlan.from_notes(notes).validate_for(self.definition)
     def selected(self,notes):return tuple(sorted((n for n in notes if n.string_event.string==self.string.id),key=lambda n:(n.start_frame,n.id)))
     def process(self,notes,inputs,frames):
@@ -164,7 +165,7 @@ class HarmonicStringSource(BowedSource):
         return h,w
     def process_block(self,notes,inputs,block,state):
         d=self.definition;pitched=np.zeros(block.frames)
-        for s in excitation_spans(d,state.notes,block):
+        for s in self.excitation_spans(state.notes,block):
             n=s.note;t=s.t;frames=s.frames
             frequencies,authored_frequency=bowed_frequencies(s,self.string)
             if state.previous!=n.id:
@@ -204,13 +205,17 @@ class HarmonicStringSource(BowedSource):
 
 
 class BowContactNoise(BowedSource):
+    def outgoing_envelope(self,note,frames):
+        pressure,color,rough,depth=editorial_controls(note,frames,self.definition)
+        age=(frames-note.start_frame)/RATE
+        return (np.clip(pressure,.05,1)/.6)**.55*(1+rough*np.sin(2*np.pi*37*age))
     def block_state(self,notes,frames):
         seed=int.from_bytes(sha256(f'{self.definition.seed}:{self.string.id}'.encode()).digest()[:8],'little')
         return ContactState(self.selected(notes),np.random.default_rng(seed),np.zeros((2,2)))
     def process_block(self,notes,inputs,block,state):
         d=self.definition;bite=np.zeros(block.frames);raw=state.rng.standard_normal(block.frames)
         sos=signal.butter(2,[650,7300],btype='bandpass',fs=RATE,output='sos');noise,state.noise_zi=signal.sosfilt(sos,raw,zi=state.noise_zi)
-        for s in excitation_spans(d,state.notes,block):
+        for s in self.excitation_spans(state.notes,block):
             n=s.note;t=s.t;arco=n.bow.excitation is Excitation.ARCO
             if state.previous!=n.id:
                 previous=state.last;state.transition=previous if previous and n.incoming_transition and n.incoming_transition.outgoing==previous.note.id else None;state.previous=n.id
@@ -220,8 +225,7 @@ class BowContactNoise(BowedSource):
             contact=n.gesture.contact.values(s.frames) if n.gesture else np.ones(len(t));gain*=contact
             transition=state.transition
             if transition and arco and s.frames[0]<n.incoming_transition.stop:
-                old=transition.note;old_pressure,old_color,old_rough,old_depth=editorial_controls(old,s.frames,d)
-                old_age=(s.frames-old.start_frame)/RATE;old_envelope=(np.clip(old_pressure,.05,1)/.6)**.55*(1+old_rough*np.sin(2*np.pi*37*old_age))
+                old=transition.note;old_envelope=self.outgoing_envelope(old,s.frames)
                 seconds=(n.incoming_transition.stop-n.incoming_transition.start)/RATE;angle=np.pi/2*np.clip(t/seconds,0,1)**2
                 arriving=np.where(s.frames<n.incoming_transition.stop,np.sin(angle),1);departing=np.where(s.frames<n.incoming_transition.stop,np.cos(angle),0)
                 gain=gain*arriving+transition.gain*old_envelope*departing

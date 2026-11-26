@@ -1,0 +1,79 @@
+{
+  "format": "submediant.physical-modeling-request",
+  "version": 1,
+  "id": "experimental-bar",
+  "description": "Standalone bar hypothesis for audition",
+  "hypothesis": {
+    "family": "undercut-elastic-bar",
+    "request": {
+      "format": "submediant.bar-model-request",
+      "initialAcoustics": {
+        "contact_tau_seconds": 0.0001,
+        "gains": [
+          1,
+          0.02,
+          0.01
+        ],
+        "level": 0.1,
+        "t60_seconds": [
+          1.2,
+          0.4,
+          0.2
+        ]
+      },
+      "initialEvidence": "Illustrative effective acoustic prior",
+      "maxEvaluations": 40,
+      "modelId": "experimental-bar",
+      "notes": [
+        {
+          "frequencyEvidence": "Authored equal-tempered anchor",
+          "fundamentalHz": 130.8127826502993,
+          "pitch": 48,
+          "reference": null
+        },
+        {
+          "frequencyEvidence": "Authored equal-tempered anchor",
+          "fundamentalHz": 195.99771799087463,
+          "pitch": 55,
+          "reference": null
+        },
+        {
+          "frequencyEvidence": "Authored equal-tempered anchor",
+          "fundamentalHz": 261.6255653005986,
+          "pitch": 60,
+          "reference": null
+        }
+      ],
+      "physicalModel": {
+        "boundary": "free-free",
+        "family": "undercut-elastic-bar",
+        "scalePolicy": "declared-fundamental",
+        "shape": {
+          "depth_fraction": 0.58,
+          "flat_fraction": 0.25,
+          "span_fraction": 0.64
+        },
+        "shapeEvidence": {
+          "classification": "authored-prior",
+          "source": "Illustrative normalized undercut, not a measured specimen",
+          "unit": "fraction"
+        },
+        "unknownDimensions": {
+          "density": null,
+          "elasticModulus": null,
+          "length": null,
+          "outerThickness": null,
+          "width": null
+        }
+      },
+      "version": 1
+    }
+  },
+  "physical_evidence": "Unknown physical dimensions. Normalized bar geometry is illustrative; string coefficients are the current effective ukulele starting point.",
+  "calibration": {
+    "method": "none",
+    "observation": "identity",
+    "max_evaluations": 40
+  },
+  "derivation": null
+}

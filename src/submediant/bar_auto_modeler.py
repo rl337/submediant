@@ -9,6 +9,7 @@ from .sonic_model import SonicModel,SonicNote,evidence,hash_value,digest
 from .bar_geometry import UndercutShape,FreeBarSolver
 from .struck_bar_response import EffectiveMode,StruckBarResponse,StruckBarRenderer
 from .marimba_transfer import MarimbaFeatures,MarimbaStudyConfig
+from .instrument_timbre import InstrumentTimbreAnalyzer
 
 PARAMETERS=('gain2','gain3','t60_1','t60_2','t60_3','log10_contact_tau','level')
 LOWER=np.array([.001,.001,.06,.06,.06,-5,.005])
@@ -86,8 +87,9 @@ class AutoModelerOptions:
 
 class BarAutoModeler:
     implementation_id='submediant.bar-auto-modeler-v1'
-    def __init__(self,solver: FreeBarSolver,renderer: StruckBarRenderer,features: MarimbaFeatures,options: AutoModelerOptions):
+    def __init__(self,solver: FreeBarSolver,renderer: StruckBarRenderer,features: MarimbaFeatures,options: AutoModelerOptions,timbre: InstrumentTimbreAnalyzer):
         self.solver,self.renderer,self.features,self.options=solver,renderer,features,options
+        self.timbre=timbre
     def compile(self,request):
         require(isinstance(request,ModelRequest),'Expected validated model request');d=request.data
         shape=UndercutShape(**d['physicalModel']['shape'])
@@ -109,7 +111,9 @@ class BarAutoModeler:
         return dict(loss=float(residual@residual),absolute_l1_pp=float(100*np.abs(predicted['absolute']-reference['absolute']).sum()),
             relative_l1_pp=float(100*np.abs(predicted['relative']-reference['relative']).sum()),
             rms_error_db=float(predicted['rms_db']-reference['rms_db']),late_error_db=(predicted['late_db']-reference['late_db']).tolist(),
-            reference=portable(reference),predicted=portable(predicted),peak=float(abs(rendered).max()),frames=len(rendered))
+            reference=portable(reference),predicted=portable(predicted),peak=float(abs(rendered).max()),frames=len(rendered),
+            timbre=self.timbre.compare_render(samples,rendered,sample_rate=24000,fundamental_hz=f0,
+                partial_ratios=tuple(m.frequency_hz/f0 for m in response.modes),anchor_source='declared reference f0; candidate modal ratios, not measured mode identities'))
     def fit(self,request,references,cancel=lambda:False):
         prior,geometry=self.compile(request);d=request.data
         require(set(references)=={n.pitch for n in prior.notes},'Reference coverage must exactly match request')

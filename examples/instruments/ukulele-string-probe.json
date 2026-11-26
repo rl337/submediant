@@ -1,0 +1,18 @@
+{
+  "format": "submediant.ukulele-string-probe",
+  "version": 1,
+  "id": "reentrant-ukulele-string-probe-v1",
+  "strings": [
+    {"id": "string-1", "pitch": 67, "length_m": null, "tension_n": null, "linear_density_kg_m": null},
+    {"id": "string-2", "pitch": 60, "length_m": null, "tension_n": null, "linear_density_kg_m": null},
+    {"id": "string-3", "pitch": 64, "length_m": null, "tension_n": null, "linear_density_kg_m": null},
+    {"id": "string-4", "pitch": 69, "length_m": null, "tension_n": null, "linear_density_kg_m": null}
+  ],
+  "pluck_fraction": 0.2,
+  "observation_fraction": 0.37,
+  "mode_count": 31,
+  "fundamental_t60_seconds": 2.0,
+  "damping_slope": 0.04,
+  "output_scale": 0.08,
+  "qualification": "Authored ideal fixed-end string hypothesis, not calibrated to a recording. Equal-tempered damped-frequency anchors; unknown length, tension and linear density. Normalized triangular initial displacement, zero initial velocity, and effective modal damping. Output observes displacement at a normalized string position, not radiated sound or bridge force. No body, coupling, frets, stiffness or velocity-dependent timbre. No reference samples acquired; dataset licensing and measured physical dimensions remain unresolved."
+}

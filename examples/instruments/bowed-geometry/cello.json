@@ -1,0 +1,29 @@
+{
+  "format": "submediant.bowed-geometry",
+  "version": 1,
+  "family": "cello",
+  "specimen": "Charles Quenoil (1923), Iowa recording; exact dimensions unknown",
+  "specimen_source": "https://theremin.music.uiowa.edu/MIScello2012.html",
+  "body_length": {
+    "nominal_mm": 760.0,
+    "minimum_mm": 750.0,
+    "maximum_mm": 770.0,
+    "evidence_class": "comparable-specimen",
+    "sources": [
+      "https://www.tajan.com/auction-lot/quenoil-charles-mirecourt-1878-1952-un-violonce_6F90579B96"
+    ],
+    "rationale": "Different Quenoil cello1925, documented back length760mm; interval is authored, not a tolerance."
+  },
+  "speaking_length": {
+    "nominal_mm": 690.0,
+    "minimum_mm": 690.0,
+    "maximum_mm": 710.0,
+    "evidence_class": "manufacturer-reference",
+    "sources": [
+      "https://www.pirastro.com/public_pirastro/pages/en/Vibrating-String-Length-00001"
+    ],
+    "rationale": "Pirastro4/4 design length; string brand and setup of the recorded specimen are unknown. Range authored. Inactive in current compiler."
+  },
+  "reference_body_length_mm": 760.0,
+  "notes": "Iowa-informed hypothesis only; TinySOL instrument identities unknown. Reference geometry is an authored anchor, not inferred from fitted coefficients. Wood species, plate thickness, arching, string gauge/tension and bow geometry remain unmodeled; no current-series construction specs assigned to historical specimens."
+}

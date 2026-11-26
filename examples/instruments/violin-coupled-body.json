@@ -1,0 +1,41 @@
+{
+  "format": "submediant.coupled-body-geometry",
+  "version": 1,
+  "length_m": 0.355,
+  "equivalent_width_m": 0.155,
+  "rib_depth_m": 0.03,
+  "top": {
+    "thickness_m": 0.0028,
+    "density_kg_m3": 440.0,
+    "longitudinal_pa": 11000000000.0,
+    "transverse_pa": 800000000.0,
+    "shear_pa": 650000000.0,
+    "poisson_lt": 0.3,
+    "arch_height_m": 0.015,
+    "arch_restraint": 0.03
+  },
+  "back": {
+    "thickness_m": 0.0035,
+    "density_kg_m3": 650.0,
+    "longitudinal_pa": 12000000000.0,
+    "transverse_pa": 1500000000.0,
+    "shear_pa": 900000000.0,
+    "poisson_lt": 0.3,
+    "arch_height_m": 0.015,
+    "arch_restraint": 0.03
+  },
+  "openings": {
+    "count": 2,
+    "length_m": 0.07,
+    "width_m": 0.006,
+    "wall_m": 0.0028
+  },
+  "bridge_height_m": 0.032,
+  "bridge_foot_spacing_m": 0.032,
+  "bridge_length_fraction": 0.56,
+  "post_length_offset_m": 0.008,
+  "post_width_offset_m": 0.016,
+  "post_stiffness_n_m": 60000.0,
+  "damping_ratio": 0.025,
+  "air_coupled": true
+}

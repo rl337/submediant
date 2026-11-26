@@ -48,7 +48,7 @@ class ContinuousHarmonicSource(HarmonicStringSource):
     def block_state(self,notes,frames):return ContinuousHarmonicState(self.selected(notes))
     def process_block(self,notes,inputs,block,state):
         out=np.zeros(block.frames);options=self.options
-        for span in excitation_spans(self.definition,state.notes,block):
+        for span in self.excitation_spans(state.notes,block):
             note=span.note;frames=span.frames;arco=note.bow.excitation is Excitation.ARCO
             target,_=bowed_frequencies(span,self.string)
             fresh=state.previous is None or state.previous.id!=note.id

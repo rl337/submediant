@@ -17,10 +17,10 @@ from .equipment_studio import EquipmentStudio, EquipmentStudioConfig
 from .ranged_values import RangedInteger, RangedFixedFloat, IntegerRange, FixedRange
 
 from .guitar_strings import StringVoicing,GuitarStringDefinition,GuitarString
-from .equipment_model import (StringedInstrumentDefinition,ElectricGuitarDefinition,BassDefinition,
+from .equipment_model import (PluckedInstrumentDefinition,StringedInstrumentDefinition,ElectricGuitarDefinition,BassDefinition,
     CedarBassDefinition,SolidWoodBassDefinition,FourStringCedarBassDefinition,
     FourStringSolidWoodBassDefinition,SixStringSimpleElectricDefinition,SixStringCedarElectricDefinition)
-__all__+=('StringVoicing','GuitarStringDefinition','GuitarString','StringedInstrumentDefinition',
+__all__+=('StringVoicing','GuitarStringDefinition','GuitarString','PluckedInstrumentDefinition','StringedInstrumentDefinition',
     'ElectricGuitarDefinition','BassDefinition','CedarBassDefinition','SolidWoodBassDefinition',
     'FourStringCedarBassDefinition','FourStringSolidWoodBassDefinition','SixStringSimpleElectricDefinition','SixStringCedarElectricDefinition')
 
@@ -56,6 +56,8 @@ from .xylophone_equipment import MalletInstrumentDefinition,XylophoneDefinition
 __all__+=('MalletInstrumentDefinition','XylophoneDefinition')
 from .marimba_equipment import MarimbaDefinition
 __all__+=('MarimbaDefinition',)
+from .ukulele_equipment import UkuleleDefinition
+__all__+=('UkuleleDefinition',)
 
 from .panel_arrangement import RowContainer,ColumnContainer,DisplayItem,ChildPanelItem,ChildPanels
 from .component_model import DisplayOrientation

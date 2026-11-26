@@ -1,0 +1,18 @@
+{
+  "format": "submediant.violin-dimension-reference-errata",
+  "version": 1,
+  "catalogue": "violin-dimension-references.json",
+  "catalogueVersion": 1,
+  "corrections": [
+    {
+      "record": "kreisler-1733",
+      "field": "page",
+      "original": 4,
+      "corrected": 5,
+      "printedPage": 43,
+      "source": "https://roger-hargrave.de/PDF/Artikel/Strad/Artikel_1988_05_Del_Gesu_Guarneri_Kreisler_PDF.pdf",
+      "verified": "2026-11-25",
+      "scope": "Source locator only. Measurement values and search bounds unchanged. Original catalogue retained byte-for-byte because registered experiments pin its hash."
+    }
+  ]
+}

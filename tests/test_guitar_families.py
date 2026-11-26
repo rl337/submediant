@@ -16,7 +16,7 @@ from submediant.equipment_studio import EquipmentStudio,EquipmentStudioConfig
 from submediant.performance_model import MusicalSong,MusicalPart,Note,PerformanceBinding,PartAssignment
 from submediant.signal_spool import SpoolOptions
 
-MODELS=(FourStringCedarBassDefinition,FourStringSolidWoodBassDefinition,SixStringSimpleElectricDefinition,SixStringCedarElectricDefinition)
+MODELS=(FourStringCedarBassDefinition,FourStringSolidWoodBassDefinition,SixStringSimpleElectricDefinition)
 
 
 def session_for(definition,notes=None,config=EquipmentStudioConfig):

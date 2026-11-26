@@ -73,8 +73,14 @@ class EquipmentDefinition:
     def tail_frames(self): return 0
 
 
+class PluckedInstrumentDefinition(EquipmentDefinition,ABC):
+    """Semantic role shared by recipe and physical plucked instruments."""
+    @property
+    def family(self):return InstrumentFamily.STRING
+
+
 @dataclass(frozen=True)
-class StringedInstrumentDefinition(EquipmentDefinition,ABC):
+class StringedInstrumentDefinition(PluckedInstrumentDefinition):
     strings: tuple[GuitarStringDefinition,...]=field(kw_only=True)
     neck_volume: RangedNumber=10
     neck_tone: RangedNumber=10
@@ -231,12 +237,37 @@ class SixStringSimpleElectricDefinition(ElectricGuitarDefinition):
 
 
 @dataclass(frozen=True)
-class SixStringCedarElectricDefinition(ElectricGuitarDefinition):
+class SixStringCedarElectricDefinition(PluckedInstrumentDefinition):
+    """Accepted physical Cedar; recipe voicing controls are intentionally absent."""
     FAMILY_SKIN: ClassVar[SkinDefinition]=GUITAR
-    voicing_template: ClassVar[StringVoicing]=RICH_CEDAR_VOICING
-    string_count: ClassVar[int]=6
-    strings: tuple[GuitarStringDefinition,...]=field(default_factory=lambda:voiced_strings((40,45,50,55,59,64),RICH_CEDAR_VOICING),kw_only=True)
     KIND: ClassVar[str]='cedar-electric-guitar'
+    level: RangedNumber=.5
+    show_components: bool=False
+    string_count: ClassVar[int]=6
+    @property
+    def tuning(self):return (40,45,50,55,59,64)
+    def __post_init__(self):
+        from .ranged_values import FixedRange
+        super().__post_init__()
+        object.__setattr__(self,'level',FixedRange(0,1,3,3).from_dsp(self.level))
+        require(type(self.show_components) is bool,'Invalid Cedar visibility')
+    @property
+    def tail_frames(self):return 2400+57600+127
+    @property
+    def parameter_node(self):
+        from .parameter_bindings import ParameterNode,ParameterSlot
+        return ParameterNode(self.id,(ParameterSlot('level','LEVEL',self.level),),bindings=self.parameter_bindings)
+    def with_parameter_values(self,values):
+        from dataclasses import replace
+        from .parameter_bindings import ParameterAddress
+        return replace(self,level=values[ParameterAddress((self.id,),'level')])
+    def validate_events(self,notes):
+        from .cedar_native import validate_notes
+        validate_notes(notes)
+    @property
+    def component(self):
+        from .cedar_native import cedar_component
+        return cedar_component(self)
 
 
 @dataclass(frozen=True,init=False)
@@ -514,7 +545,7 @@ class Connection:
         object.__setattr__(self,'gain',ep.ROUTE_GAIN.from_dsp(self.gain))
 
 
-DEVICE_TYPES=(StringedInstrumentDefinition,PercussionKitDefinition,DrumKitDefinition,AmplifierDefinition,CabinetDefinition,RoomDefinition,MixerDefinition)
+DEVICE_TYPES=(PluckedInstrumentDefinition,PercussionKitDefinition,DrumKitDefinition,AmplifierDefinition,CabinetDefinition,RoomDefinition,MixerDefinition)
 
 
 def decode_device(data):
@@ -549,10 +580,17 @@ def decode_device(data):
 
 def _decode_device(data):
     record(data,('id','label','kind'),('skin','modelVersion','pressureCents','pressureSettleMs','pressureLiftMs','showComponents','stringLeds','stringDetail','neckVolume','neckTone','bridgeVolume','bridgeTone','level','pluckStrength','pluckDecaySeconds','harmonicDecaySeconds','decaySeconds','brightness','releaseFrames','slideLevel','liftLevel','liftFrames',
-        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color','mallet'))
+        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color','mallet','body'))
     skin=resolve_skin(data['skin']) if 'skin' in data else None
     kind=data['kind'];base=(data['id'],data['label'],data.get('modelVersion','1'))
     common={'id','label','kind','modelVersion','skin'}
+    if kind=='cedar-electric-guitar':
+        require(set(data)<=common|{'level','showComponents'},'Cedar now uses the physical profile; obsolete recipe/pickup controls require explicit migration')
+        return SixStringCedarElectricDefinition(*base,skin=skin,level=data.get('level',.5),show_components=data.get('showComponents',False))
+    if kind=='ukulele':
+        from .ukulele_equipment import UkuleleDefinition
+        require(set(data)<=common|{'level','body','showComponents'},'Unknown ukulele setting')
+        return UkuleleDefinition(*base,skin=skin,level=data.get('level',.8),body=data.get('body','warm'),show_components=data.get('showComponents',False))
     if kind=='marimba':
         from .marimba_equipment import MarimbaDefinition
         require(set(data)<=common|{'level','showComponents'},'Unknown marimba setting')
@@ -566,11 +604,10 @@ def _decode_device(data):
         from .bowed_equipment import CelloDefinition
         require(set(data)<=common|{'level','bodyGain','bite','color','seed'},'Unknown cello setting')
         return CelloDefinition(*base,skin=skin,level=data.get('level',.6),body_gain=data.get('bodyGain',.5),bite=data.get('bite',.03),color=data.get('color',0),seed=data.get('seed',337))
-    if kind in ('cedar-bass','solid-wood-bass','simple-electric-guitar','cedar-electric-guitar'):
+    if kind in ('cedar-bass','solid-wood-bass','simple-electric-guitar'):
         if kind=='cedar-bass': model=FourStringCedarBassDefinition
         elif kind=='solid-wood-bass': model=FourStringSolidWoodBassDefinition
-        elif kind=='simple-electric-guitar': model=SixStringSimpleElectricDefinition
-        else: model=SixStringCedarElectricDefinition
+        else: model=SixStringSimpleElectricDefinition
         allowed={'strings','neckVolume','neckTone','bridgeVolume','bridgeTone','showComponents','stringLeds','stringDetail'}
         require(set(data)<=common|allowed,'Unknown stringed-instrument setting')
         names={'neckVolume':'neck_volume','neckTone':'neck_tone','bridgeVolume':'bridge_volume','bridgeTone':'bridge_tone','showComponents':'show_components','stringLeds':'string_leds'}
@@ -689,7 +726,8 @@ class EquipmentStudioDefinition:
         from .bowed_equipment import BowedInstrumentDefinition
         from .xylophone_equipment import XylophoneDefinition
         from .marimba_equipment import MarimbaDefinition
-        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition)) for d in self.devices),'Unknown equipment definition')
+        from .ukulele_equipment import UkuleleDefinition
+        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition)) for d in self.devices),'Unknown equipment definition')
         require(len(self.connections)<=128 and len({(c.source,c.target) for c in self.connections})==len(self.connections),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:

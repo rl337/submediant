@@ -9,12 +9,13 @@ import wave
 import numpy as np
 
 from .component_model import (RATE,MAX_FRAMES,Presentation,DisplayKind,PortKind,Direction,SignalRef,require,identity)
-from .equipment_model import EquipmentDefinition,EquipmentStudioDefinition,StringedInstrumentDefinition,DrumKitDefinition,PercussionKitDefinition
+from .equipment_model import EquipmentDefinition,EquipmentStudioDefinition,SixStringCedarElectricDefinition,StringedInstrumentDefinition,DrumKitDefinition,PercussionKitDefinition
 from .performance_model import MusicalSong,PerformanceBinding,Note
 from .bowed_performance import PerformanceInterpreter,BowedNote
 from .phrase_directions import InterpretationTrace
 from .bowed_equipment import BowedInstrumentDefinition
 from .xylophone_equipment import MalletInstrumentDefinition
+from .ukulele_equipment import UkuleleDefinition
 from .performance_layout import PerformanceLayout,DisplayId,PanelLayout,minimum_display_height
 from .equipment_dsp import EquipmentFactories
 from .performance_spool import SpoolingExecutor
@@ -83,7 +84,10 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
             interpretation_identity=interpreter.interpretation_identity
             require(all(isinstance(i,str) and i.strip() for i in interpretation_identity),'Interpretation algorithms need explicit identities')
         else: resolved=part.events or part.notes
-        if isinstance(device,MalletInstrumentDefinition):
+        if isinstance(device,(UkuleleDefinition,SixStringCedarElectricDefinition)):
+            require(not part.events,'Ukulele requires pitched notes and strums')
+            device.validate_events(resolved)
+        elif isinstance(device,MalletInstrumentDefinition):
             require(not part.events,'Mallet instruments require pitched note events')
             device.validate_events(resolved)
         elif isinstance(device,StringedInstrumentDefinition):

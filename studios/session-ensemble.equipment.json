@@ -82,78 +82,10 @@
     },
     {
       "id": "lead",
-      "label": "Lead / cedar hollow-body",
+      "label": "Lead / physical Cedar",
       "kind": "cedar-electric-guitar",
-      "strings": [
-        {
-          "id": "string-1",
-          "openPitch": 40,
-          "voicing": {
-            "level": 0.2,
-            "decay_seconds": 1.2,
-            "pluck_strength": 0.2,
-            "pluck_decay_seconds": 0.07,
-            "harmonic_decay_seconds": 0.5
-          }
-        },
-        {
-          "id": "string-2",
-          "openPitch": 45,
-          "voicing": {
-            "level": 0.2,
-            "decay_seconds": 1.2,
-            "pluck_strength": 0.2,
-            "pluck_decay_seconds": 0.07,
-            "harmonic_decay_seconds": 0.5
-          }
-        },
-        {
-          "id": "string-3",
-          "openPitch": 50,
-          "voicing": {
-            "level": 0.2,
-            "decay_seconds": 1.2,
-            "pluck_strength": 0.2,
-            "pluck_decay_seconds": 0.07,
-            "harmonic_decay_seconds": 0.5
-          }
-        },
-        {
-          "id": "string-4",
-          "openPitch": 55,
-          "voicing": {
-            "level": 0.2,
-            "decay_seconds": 1.2,
-            "pluck_strength": 0.2,
-            "pluck_decay_seconds": 0.07,
-            "harmonic_decay_seconds": 0.5
-          }
-        },
-        {
-          "id": "string-5",
-          "openPitch": 59,
-          "voicing": {
-            "level": 0.2,
-            "decay_seconds": 1.2,
-            "pluck_strength": 0.2,
-            "pluck_decay_seconds": 0.07,
-            "harmonic_decay_seconds": 0.5
-          }
-        },
-        {
-          "id": "string-6",
-          "openPitch": 64,
-          "voicing": {
-            "level": 0.2,
-            "decay_seconds": 1.2,
-            "pluck_strength": 0.2,
-            "pluck_decay_seconds": 0.07,
-            "harmonic_decay_seconds": 0.5
-          }
-        }
-      ],
       "showComponents": false,
-      "stringLeds": true
+      "level": 0.5
     },
     {
       "id": "bass",

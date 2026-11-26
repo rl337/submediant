@@ -1,4 +1,9 @@
 """Composition root for musical studios made from configured equipment."""
+from .cedar_native import PhysicalCedarFactory,CedarExecutionOptions
+from .equipment_dsp import CedarFactory
+from .guitar_candidate import GuitarPhysicsCompiler,GuitarCandidateOptions
+from .string_handling import StringHandlingRenderer
+from .sympathetic_resonance import SympatheticResonance,ResonanceOptions
 from dataclasses import replace
 from pathlib import Path
 import tempfile
@@ -11,6 +16,7 @@ from .performance_model import MusicalSong,PerformanceBinding
 from .equipment_model import EquipmentStudioDefinition
 from .xylophone_dsp import XylophoneFactory,XylophoneKernelProvider,XylophonePreparationOptions
 from .marimba_dsp import MarimbaFactory,MarimbaKernelProvider,MarimbaPreparationOptions,MarimbaResponseRenderer
+from .ukulele_dsp import UkuleleFactory,UkuleleStringCompiler,UkuleleBodyFactory,UkuleleOptions
 from .studio_instruments import RecipeRenderer
 from .equipment_dsp import (GuitarStringFactory,GuitarFactory,DrumKitFactory,AmplifierFactory,CabinetFactory,RoomFactory,MixerFactory,EquipmentFactories)
 from .performance_layout import PerformanceLayout
@@ -109,6 +115,17 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
     def get_marimba_kernel_provider_class(self): return MarimbaKernelProvider
     def get_marimba_response_renderer_class(self): return MarimbaResponseRenderer
     def get_marimba_preparation_options(self): return MarimbaPreparationOptions()
+    def get_cedar_execution_options(self):return CedarExecutionOptions()
+    def get_cedar_factory_class(self):return PhysicalCedarFactory
+    def get_cedar_compiler_class(self):return GuitarPhysicsCompiler
+    def get_cedar_handling_class(self):return StringHandlingRenderer
+    def get_cedar_resonance_class(self):return SympatheticResonance
+    def get_cedar_options(self):return GuitarCandidateOptions()
+    def get_cedar_resonance_options(self):return ResonanceOptions()
+    def get_ukulele_factory_class(self):return UkuleleFactory
+    def get_ukulele_string_compiler_class(self):return UkuleleStringCompiler
+    def get_ukulele_body_factory_class(self):return UkuleleBodyFactory
+    def get_ukulele_options(self):return UkuleleOptions()
     def get_amp_factory_class(self): return AmplifierFactory
     def get_cabinet_factory_class(self): return CabinetFactory
     def get_room_factory_class(self): return RoomFactory
@@ -128,6 +145,17 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
 
     def configure(self):
         super().configure()
+        self.register_instance(CedarExecutionOptions,self.get_cedar_execution_options())
+        self.register_instance(GuitarCandidateOptions,self.get_cedar_options())
+        self.register_instance(ResonanceOptions,self.get_cedar_resonance_options())
+        self.register(GuitarPhysicsCompiler,self.get_cedar_compiler_class(),singleton=True)
+        self.register(StringHandlingRenderer,self.get_cedar_handling_class(),singleton=True)
+        self.register(SympatheticResonance,self.get_cedar_resonance_class(),singleton=True)
+        self.register(CedarFactory,self.get_cedar_factory_class(),singleton=True)
+        self.register_instance(UkuleleOptions,self.get_ukulele_options())
+        self.register(UkuleleStringCompiler,self.get_ukulele_string_compiler_class(),singleton=True)
+        self.register(UkuleleBodyFactory,self.get_ukulele_body_factory_class(),singleton=True)
+        self.register(UkuleleFactory,self.get_ukulele_factory_class(),singleton=True)
         self.register_instance(MarimbaPreparationOptions,self.get_marimba_preparation_options())
         self.register(MarimbaResponseRenderer,self.get_marimba_response_renderer_class(),singleton=True)
         self.register(MarimbaKernelProvider,self.get_marimba_kernel_provider_class(),singleton=True)

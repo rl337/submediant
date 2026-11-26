@@ -1,0 +1,29 @@
+{
+  "format": "submediant.bowed-geometry",
+  "version": 1,
+  "family": "violin",
+  "specimen": "Nicolai Tambovsky (1998), Iowa recording; exact dimensions unknown",
+  "specimen_source": "https://theremin.music.uiowa.edu/MISviolin2012.html",
+  "body_length": {
+    "nominal_mm": 358.0,
+    "minimum_mm": 354.0,
+    "maximum_mm": 360.0,
+    "evidence_class": "comparable-specimen",
+    "sources": [
+      "https://tarisio.com/cozio-archive/property/?ID=68463"
+    ],
+    "rationale": "Different Tambovsky violin, circa1995, recorded back length358mm; interval is authored, not a tolerance."
+  },
+  "speaking_length": {
+    "nominal_mm": 325.0,
+    "minimum_mm": 325.0,
+    "maximum_mm": 328.0,
+    "evidence_class": "manufacturer-reference",
+    "sources": [
+      "https://www.pirastro.com/public_pirastro/pages/en/Vibrating-String-Length-00001"
+    ],
+    "rationale": "Pirastro4/4 design length; string brand and setup of the recorded specimen are unknown. Range authored. Inactive in current compiler."
+  },
+  "reference_body_length_mm": 356.0,
+  "notes": "Iowa-informed hypothesis only; TinySOL instrument identities unknown. Reference geometry is an authored anchor, not inferred from fitted coefficients. Wood species, plate thickness, arching, string gauge/tension and bow geometry remain unmodeled; no current-series construction specs assigned to historical specimens."
+}

@@ -5,13 +5,68 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
-For marimba follow BAR-06 in [struck-bar requirements](../../../docs/requirements/struck-bar-transfer.md)
-and [current marimba](../../../docs/guides/current-marimba.md). Ship one current
-profile for JSON and Python, without a runtime version selector or packaged
-legacy profiles. Keep superseded evidence in research archives and Git history.
-Verify all current pins, block/spool determinism and a clean wheel containing
-only the current profile. Never regenerate an obsolete profile during packaging.
-Keep accepted metric tradeoffs and unknown measurements/licensing explicit.
+For unified modeling follow [PMO-01–05](../../../docs/requirements/physical-modeler.md)
+and [the modeler guide](../../../docs/guides/physical-modeler.md). Use explicit
+family hypotheses and supported named fitting methods. Seed/derive immutable
+resolved snapshots; never mutate the parent instrument or infer geometry from
+compiled audio parameters. Keep corpora separate, roles/exposure explicit and
+reserved files unopened. Report starting/overridden/fitted comparisons, actual
+call budgets, unavailable diagnostics and unknown measurements/licensing. Validate
+fresh standalone components, sparse-pitch rejection, independent playback and
+native-conversion capabilities. Use exclusive experiment directories and audit
+completion hashes. Building a candidate does not accept, place, promote or commit
+it. Extend via typed Config hooks; migrate specialized methods with parity tests.
+
+For marimba sonic-profile revisions follow BAR-06 in
+[struck-bar requirements](../../../docs/requirements/struck-bar-transfer.md).
+Ship one current profile for both JSON and Python construction, with no runtime
+version selector. Preserve superseded models in research archives and Git history,
+not package data. Update current examples without adding compatibility branches.
+Register fitting masks, parameter eligibility and numerical promotion guards;
+preserve failed candidates and label all previously examined data as development.
+Verify every new pin, block/spool equality, installed-wheel playback of the sole
+current profile, and same-gain full-tail auditions. Record accepted metric
+tradeoffs and leave xylophone findings explicit rather than changing its profile
+as a side effect of marimba work.
+
+For every subsequent instrument-model comparison, follow
+[SPC-05](../../../docs/requirements/spectral-analysis.md) and
+[the shared diagnostic guide](../../../docs/guides/instrument-timbre-diagnostics.md).
+Use the Config-injected InstrumentTimbreAnalyzer in report construction, outside
+optimizer residuals. Supply the same onset convention, frequency anchor and
+observation support to both clips. Declare harmonic or inharmonic ratios; omit
+them for broadband-only diagnostics rather than guessing. Review attack brightness,
+band trajectories, decay slopes and unavailable reasons alongside eleven-band
+shares. Keep weak/unresolved bands and repeat-attack limitations explicit; do not
+infer a unique physical cause or perceptual loudness equality. Preserve frozen
+reports and add a separately identified sidecar for previously opened data.
+New model families must wire this reporting service into their evaluation path,
+and prove its use with synthetic signals and Config substitution tests.
+
+For native ukulele follow [UKU-01–05](../../../docs/requirements/ukulele-equipment.md)
+and [the staged plan](../../../docs/guides/ukulele-implementation-plan.md). Keep
+the guitar hierarchy unchanged. Derive endpoint drive without the displacement
+observation factor; keep physical dimensions unknown. Reuse explicit up/down
+strums in physical string order, validate frets and unsupported gestures, and
+apply expression once. Count every release tail, preflight work/headroom, and
+never silently steal old rings. Preserve absolute-age arithmetic and fixed order
+across blocks; maintain the separate bounded body filter through note-offs.
+Test analytic force coefficients, dense retriggers, causal prefixes, all string
+signals, body tails, independent instances, actual injected identities and skin
+invariance. Inspect the original fingerpicking/strum/solo video, full ALAC/CLI
+parity, neutral/body comparisons and wheel isolation. Keep synthetic diagnostics
+separate from licensed-reference fitting and listening acceptance.
+
+For the first ukulele string probe follow
+[PLK-01–03](../../../docs/requirements/plucked-string-probe.md) and
+[the guide](../../../docs/guides/ukulele-string-probe.md). Keep it separate from
+native guitar/mallet definitions. Validate triangular displacement and release
+from rest, preserve signed coefficients and fixed gain, and distinguish observed
+displacement from bridge force/radiation. Preflight the whole modal inventory and
+audition before DSP. Use Config-injected compiler/renderer/options, strict portable
+models, real override identity tests and reload parity. Report pruning, taper,
+relative-band coverage and unknown measurements/licensing. Do not claim a native
+or calibrated ukulele from the open-string experiment.
 
 For the experimental JSON auto-modeler follow
 [AMO-01–04](../../../docs/requirements/auto-modeler.md) and
@@ -448,3 +503,277 @@ skin/visibility invariance, installed-wheel isolation and legacy xylophone pins.
 Render and inspect the ordinary serialized marimba and mixed mallet videos;
 verify full ALAC audio and frame counts. Keep numerical environment qualification,
 unresolved dataset licensing and unknown physical measurements explicit.
+
+For ukulele recording calibration (UKU-06), snapshot the native prior and original
+demo, pin reference bytes/license/processing, and register splits and the complete
+protocol before decoding. Prove calibration/native parity and string-assignment
+invariance. Keep recording filters in analysis only; predeclare unknown-phase
+sensitivity. Use absolute/relative eleven-band shares and early temporal evidence,
+fixed body-weight total and fixed output force scale. Bound decode before allocation
+and count actual Jacobian renders. Select converged development candidates only,
+then exclusively open test data without retuning. Preserve failed slots and the
+exact prior fallback. Render the same musical score at common gain, label optional
+level matching, and keep fitted output opt-in with unknown physical dimensions.
+Use `ukulele-fit fetch/register/fit/evaluate/audition`; see
+[calibration guide](../../../docs/guides/ukulele-recording-calibration.md).
+
+For PMO-06 two-path guitar experiments, preserve exact native Cedar graph parity
+and use grid-aware fitting for quantized controls. Keep independent normalized
+string/velocity-pickup hypotheses explicit about per-note aperture/position and
+unknown body geometry. Register pitch-group splits before decoding, freeze both
+models and training-only listening gains before evaluation, and preserve all
+priors/results. Run guitar candidate math/block/native-prefix tests and fresh-process
+playback probes. Use `cedar-study` subcommands and keep candidates unparented;
+search completion is not convergence, and same-specimen holdouts are not new
+instrument validation. See the physical-modeler requirements and guide.
+
+For PMO-07 handling observations, declare outer surface separately from core/gauge
+and effective roughness. Keep contact, open-note rattle and recent same-string
+fretted movement distinct. Measure recency from previous note-off and schedule
+inferred movement at the incoming onset. Use explicit seed plus musical coordinates,
+never incidental note IDs or global RNG state. Preflight combined work/headroom and
+all tails; verify tiny/odd blocks, rename/insertion/prefix invariance, zero levels,
+strict optional profiles and actual injected-backend identity. Preserve dry pins.
+Audition dry, combined and isolated handling at the same frozen gain; distinguish
+this authored pickup-domain approximation from solved friction or recorded evidence.
+
+For PMO-08 sympathy experiments, use explicit sparse ResonanceProfile routes and
+separate typed availability controls; bind the latter into the render identity.
+Validate string fretting against availability, including mute-fade completion;
+never infer reopening from note-off or exclude plucked open receivers. Use the
+actual guitar pre-electrical, uke endpoint or bar output stage and apply downstream
+filtering once. Count all source/receiver/filter tails and history/work/headroom.
+Test finite convolution, each mode's quiescent reset, re-excitation, tiny blocks,
+control boundaries and untouched native pins. Keep weak observation coupling
+separate from future energy-conserving/backreacting physics. Use shared timbre
+and coherent-output diagnostics, and label native xylophone source probes as such.
+
+
+For PMO-09 native Cedar, use the packaged accepted profile and semantic plucked
+role. Reject obsolete recipe controls, retain archival playback through explicit
+generic voicings, and apply training gain once. Verify accepted PCM with
+`instrument_study.py cedar-release audition`, native phase/short-chain/availability
+and spool tests, loud-score rejection and full non-Cedar regression. Preserve the
+ordinary branch exactly; integrate expressive discrete phase from bounded pitch
+segments, retaining slide excitation and terminal release. Record anticipatory
+availability controls and keep actual string drive displays. For the next guitar,
+use `solid-guitar register/prepare/fit`; register before decoding, distinguish
+flatwound source metadata from roundwound priors, and leave evaluation unopened
+until both starts and training-only gains are frozen.
+
+
+For PMO-10 physics-first migration, run `physics-hierarchy audit` before proposing
+parents. Distinguish native acceptance, historical selection, authored priors and
+calibrated candidates; never select a profile merely by filename recency. Use
+`extract-magnetic` and `resolve` for pinned structural templates, retaining original
+artifact hashes and proving exact profile reconstruction. Keep model family,
+template lineage and equipment placement separate. Do not unify parameters with
+different units or observations, or mistake fixed study settings for learned
+constants. Preserve accepted PCM/backend pins and standalone playback. Introduce
+shared numeric constraints only as a new registered experiment with independent
+fits, held-out evidence and explicit regressions. See the physics hierarchy design.
+
+### Physics template workflow (PMO-11)
+
+Use `instrument_study.py modeler from-template`, `audit-template`, and
+`build-template` for verifiable parent-to-candidate lineage. Ordinary build
+provenance text is not an audited parent chain. Keep magnetic and endpoint/body
+contracts distinct. Use `physics-hierarchy reconcile-ukulele` to preserve the
+historical prior/experimental-fit decision. `extract-bars` snapshots atomic native
+profiles; `audition-bar` verifies unit pins with their native renderer. Marimba can
+feed the float modeler; integer xylophone request conversion must explicitly fail.
+Never infer dimensions or promote fits from template membership. Record evaluation
+regressions by register and preserve frozen training-only gains and unopened groups.
+
+For PMO-12 pooled numerical experiments, use `shared-guitar register/fit/score` in
+an exclusive build directory. Register full starts and exact grouped splits;
+retain retrospective exposure and equal pitch/specimen weighting. Freeze both
+constrained and independent arms before scoring. Check the nesting replay and
+report optimizer gaps, start variation, per-pitch regressions and actual costs.
+Do not promote the pooled slope or open reserved audio from this development run.
+
+For parameterized physics reuse, follow [physics-parent-extraction](../physics-parent-extraction/SKILL.md).
+
+For PMO-14 coordinated trials, follow the multi-family-physics-trials guide and
+`physics-batch register/run`. Freeze the complete adapter implementation before
+registration; keep failures immutable. Report scratch prior/fit and native prior/
+extended fit separately. Use family-specific supports and actual native baseline
+parity. Do not count short cello sustains as attack/release validation, isolated
+hat states as choking validation, or bass sample labels as measured wood geometry.
+
+For BOW-09 playable family trials, use `bowed-physics register/fit` and the
+playable-bowed-physics guide. Keep physical source parameters separate from the
+persistent passive body; preserve complete extended snapshots and independent
+scratch coefficients. Reuse continuous gesture execution and disclose retained
+contact laws, normalized excitation, imposed pluck-position coupling and unknown
+physics. Freeze all paths before evaluation; preserve unqualified references in
+separate frozen-model reporting recovery without refitting. Georgia auditions
+must replay the original pin, preserve resolved controls and gains, and preflight
+full-duration work/tails. Verify all fitted parameters reach DSP, held color
+curves and slurs partition exactly, and every serialized model plays without
+corpus access. Do not promote from a sparse retrospective fit.
+
+For BOW-10 maker-informed geometry, use `bowed-geometry register/fit/evaluate/summary`
+and [the geometry guide](../../../docs/guides/bowed-geometry-hypotheses.md).
+Separate documented specimen identity, comparable dimensions and authored ranges.
+Use typed injected compilers; mark unsupported fields inactive. The first adapter
+changes body frequency scale only via an explicitly approximate uniform-similarity
+law; preserve source/contact/decay/gain fields and exact reference embedding.
+Preflight every candidate, reject invalid scales without clamping, pin parent
+completion relationships and all inputs, replay per-recording training baselines,
+and keep baseline/nominal/selected snapshots. Freeze all families and paths before
+retrospective scoring; never attribute Iowa maker evidence to TinySOL specimens.
+Report zero-body-gain insensitivity, boundary selections, inactive string length
+and nonunique dimensions. Verify serialized playback and exact block/export parity
+without promoting a candidate.
+
+For BOW-11 geometry-first trials, use `bowed-end-to-end register/fit/evaluate/summary/audition`
+and [the end-to-end guide](../../../docs/guides/bowed-end-to-end-comparison.md).
+Compile independent plate and cavity modes from strict SI-converted descriptions;
+record authored material/shape/decay/coupling assumptions separately from sourced
+length estimates. Validate reciprocal orthotropic stiffness, contact occupancy,
+fixed mode inventory and a separate pluck prior. Keep prescribed pitch contours
+and note-level geometry distinct. Verify analytic scaling, old-model dispatch
+parity, complete standalone snapshots and slur/crossing/bend/pizzicato exports.
+Register common training data and objective-call caps; count incremental stages
+and cache hits honestly. Freeze all nine selections before retrospective scoring,
+keep historical fits outside budget-matched claims, replay their per-recording
+losses, and report source-specific and per-dynamic regressions. Preserve reserved
+samples and existing native instruments.
+
+For source/body ablations under BOW-11, use `bowed-ablation` and
+[the factorial guide](../../../docs/guides/bowed-source-body-ablation.md).
+Separate fixed donor swaps from freshly fitted combinations. Transfer only body
+modes/scale/gain; verify common non-body profile fields and source ownership.
+Keep factor-specific priors/bounds, training IDs/weights and budgets fixed across
+counterpart cells. Require exact endpoint parameters/PCM and historical loss
+replay, freeze every cell before scoring, and report both directional simple
+effects and interaction on common recording groups. Describe approach packages,
+co-adaptation, retrospective exposure and recording dependence; do not interpret
+loss interaction as measured physical coupling or promote a winner automatically.
+
+For finer bowed contact laws, use `bowed-contact` and
+[the contact guide](../../../docs/guides/bowed-contact-laws.md). Use common priors,
+bounds and a fixed body; separate position and footprint scaling, preflight every
+mixed-law corner/register, and verify common pizzicato PCM exactly. Preserve
+prior/refit contrasts separately. Audit all corpus metadata fields, missingness,
+units, session attribution and already-opened file annotations; classify physical,
+performance, observation and provenance evidence. Never treat microphone distance
+as bow position, dynamics as calibrated force, or instance IDs as independent
+specimens without evidence. Keep unknown/private fields explicit and reserved
+audio unopened. Report conditional errors by recorded factors before choosing
+future model extensions.
+
+For latent bow-position calibration use `bowed-position` and
+[the profiling guide](../../../docs/guides/bowed-position-profiling.md). Reprofile
+positions for each shared training candidate; do not freeze initial estimates as
+measurements. Bound candidate grids and actual renders, include the default first,
+and retain full loss curves/boundary/ambiguity reports. Freeze all shared models
+before validation adaptation. Report fixed, same-clip conditional and early-half
+calibrated/late-half scores separately; disclose full-clip F0/onset conditioning.
+Do not assign bow positions to pizzicato, call profile minima physical measurements,
+or accept a model merely because same-clip adaptation lowers its loss. Keep latent
+recording controls out of the portable model's unchanged default performance.
+
+For short recorded bowed-performance comparisons use the
+[URMP phrase guide](../../../docs/guides/urmp-bowed-phrases.md) and `instrument_study.py
+urmp-phrases`. Freeze annotation-only excerpt selection before candidate listening;
+keep reference-conditioned pitch/timing identical across candidates. Log inferred
+fingering and all overlap compatibility adjustments; preserve original annotations.
+Keep unknown gestures/specimens/recording chain explicit. Retain raw diagnostics,
+one-gain-per-clip listening normalization, full-prefix tails, exact compiled-studio
+block replay and completion hashes. A three-phrase pilot is not corpus-wide model
+acceptance and does not authorize training on the reference phrases.
+
+For all subsequent instrument-model reports follow SPC-06 and the
+[energy/expression guide](../../../docs/guides/performance-energy-expression.md).
+Use the Config-injected shared energy analyzer; keep compact summaries by default
+and dense trajectories explicit. Provide note spans when known, distinguish missing
+from empty annotations, and keep rest/overlap/silence/support qualifications visible.
+Energy residuals are diagnostic, not optimizer coordinates or inferred player intent.
+When mapping reference expression onto playback, freeze the same controls for every
+candidate, retain raw/control/compression evidence and listening gains, and label
+same-reference errors as reconstruction. Preserve historical reports and unchanged
+flat audio; verify real compiled-studio block parity.
+
+For reference-conditioned bowed texture analysis follow SPC-07 and the
+[bow-bite guide](../../../docs/guides/bow-bite-analysis.md). Use BowBiteConfig and its
+injected analyzer; retain continuous absolute/relative brightness, off-harmonic
+share and normalized flux. Treat tags as modest navigation aids, with contributing
+terms, baseline support and spectral resolution. Check gain/AM/vibrato controls,
+full-window overlap and pitch/bandwidth availability. Preserve per-note absolute
+texture and source-time tags in a new pinned sidecar. Compare conditions using
+eligible duration and retain subtle/middle/strong/untagged listening examples.
+Probe pressure, contact, tone and position independently; do not call the current
+pressure multiplier a friction solver or identify physical force from noise.
+
+For model-owned bowed pressure follow BOW-12 and the
+[pressure guide](../../../docs/guides/bowed-pressure-response.md). Keep normalized
+performance pressure separate from immutable model response coefficients and final
+gain. Use the shared injected evaluator; label exponent deltas and authored laws.
+Prove old/neutral/reference-pressure parity, contact-only tonal invariance and
+single amplitude application. Check response extrema at the full clipped pressure
+range, not just audition values. Verify frozen outgoing attack versus live outgoing
+sustain/contact response, interrupted handoffs, tiny-block studio replay and fresh
+JSON playback. Report raw levels, matching gains, actual response values and color
+saturation. Compare individual response terms before a combined hypothesis; do not
+promote or call it calibrated friction based on an authored pressure sweep.
+
+For independent bowed contact fitting follow BOW-13 and the
+[independent texture guide](../../../docs/guides/independent-bowed-texture.md).
+Keep per-recording/per-mechanism snapshots independent before parent extraction.
+Freeze target-derived gestures and tonal/body seeds, retaining both incumbents.
+Register grouped full-support windows, bounds, budgets and training/evaluation
+seeds. Reject unqualified selected arms explicitly; retain failure evidence.
+Combine native waveform/complex bases before power and verify full-graph parity,
+linked attacks, pressure-free handoffs, zero RNG draws and fresh JSON playback.
+Report every arm, component loss, seed, guard unit and unique support duration.
+Do not identify a bow, infer force, or promote common coefficients from a lower
+conditional error on one recording per instrument.
+
+For the BOW-13 additive pulse-copy audition, use `instrument_study.py bowed-pulse
+audition/audit` and the bowed-pulse-copy guide. Preserve original pitched drive,
+add the attenuated tremolo clone before body resonance, and leave contact noise
+unchanged. Check exact neutral/pizzicato parity, shared slur/crossing clocks,
+cycle mean/sidebands, native block replay and standalone snapshots. Retain a
+mean-equivalent steady clone and common-gain audio. Label authored rates and
+finite-gate alias limitations; do not promote from audition scores.
+
+For pulse gain/rate/curve searches, register the complete grid and zero baseline,
+retain independent family selections, count unique cases, and freeze all selections
+before retrospective scoring. Prove native affine-cache waveform/objective parity
+at intermediate gains; deliver fresh native audio. Compare the selected periodic
+copy with its matching steady-mean control, report component regressions and
+boundary minima, and do not infer a common bow law from shared search boundaries.
+For perceived missing resonance, compare note-balanced harmonic and absolute-band
+shares using each waveform's pitch trajectory. Merge masks for total coverage,
+mark unresolved individual harmonics, retain higher harmonics separately, and
+report unique support and actual body/drive stems without interpreting correlated
+RMS as energy fractions. See the bowed-pulse-copy guide.
+
+For SPC-08 paired frequency ablation use `instrument_study.py frequency-residual
+run/audit` and the frequency-residual guide. Pin the existing comparison, apply
+identical masks with fixed gains/support, and retain reference-energy fraction,
+discrepancy fraction and retained-signal error separately. Keep full-phrase and
+note-contained weights distinct; verify complementary masks and STFT reconstruction.
+Report low-energy ratios as unavailable while preserving excess energy. Deliver
+both missing/excess magnitude-difference auditions with their own source phases,
+common listening gain and explicitly labeled boosts. Do not claim waveform
+subtraction isolates model error, that inverse-STFT residuals reconstruct the
+recording, or that moving-sweep audio supplies fixed-cutoff statistics.
+
+
+For SPC-09 paired static reports use the injected ReferenceBandAnalyzer. Fit the
+reference once, preserve full DC–Nyquist coverage and freeze edges for candidates.
+Publish resolved counts and actual achieved quantiles; never split a bin to fake
+resolution. Preserve absolute historical objectives. For diagnostic removal use
+`instrument_study.py reference-bands run/audit`, rank framewise error rather than
+static share equality, retain full-domain evidence and use one declared removal
+order across models. Include weak-tail excess relative to full reference energy.
+Keep schema-origin and snippet observations separate and reject protocol mismatch.
+See the reference-energy-bands guide; do not infer physical causes from these scores.
+
+For physical-model fitting, performance-conditioned comparisons and spectral
+revalidation, follow `../luthier-modeling/SKILL.md` and LUT-01–04. New paired
+reports lead with SPC-09 percentile bands; fixed eleven-band objectives below
+remain historical reproduction contracts, not the default new reporting view.

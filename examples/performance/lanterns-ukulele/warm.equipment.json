@@ -1,0 +1,39 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "lanterns-warm",
+  "layoutStyle": "compound",
+  "devices": [
+    {
+      "id": "uke",
+      "label": "UKULELE / HIGH G",
+      "kind": "ukulele",
+      "level": 1,
+      "body": "warm",
+      "showComponents": false
+    },
+    {
+      "id": "mix",
+      "label": "Master",
+      "kind": "mixer",
+      "gain": 1
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "uke",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "in"
+      ],
+      "gain": 1
+    }
+  ],
+  "master": [
+    "mix",
+    "out"
+  ]
+}

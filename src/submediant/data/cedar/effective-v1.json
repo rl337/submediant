@@ -1,0 +1,333 @@
+{
+  "format": "submediant.accepted-cedar",
+  "version": 1,
+  "source_candidate": "8aaf67fcecf4c3d0effaedd7d0f9adb2669061087662dc2a82df72cba7fa0c90",
+  "model": {
+    "damping_slope": 0.0208,
+    "electrical_tau_seconds": 1.49e-05,
+    "fundamental_t60_seconds": 3.697,
+    "handling": {
+      "contact_level": 0.05,
+      "movement_level": 0.32,
+      "open_rattle_level": 0.12,
+      "policy": "recent-fretted-change-at-onset-v1",
+      "qualification": "Authored surface/gauge and pickup-domain contact priors, not measured friction, airborne sound, sympathetic coupling or fitted recording noise.",
+      "recent_gap_frames": 18000,
+      "seed": 337,
+      "strings": [
+        {
+          "diameter_mm": 1.1684,
+          "outer_surface": "roundwound",
+          "roughness": 1.0
+        },
+        {
+          "diameter_mm": 0.9144,
+          "outer_surface": "roundwound",
+          "roughness": 0.9
+        },
+        {
+          "diameter_mm": 0.6604,
+          "outer_surface": "roundwound",
+          "roughness": 0.8
+        },
+        {
+          "diameter_mm": 0.4318,
+          "outer_surface": "plain-metal",
+          "roughness": 0.12
+        },
+        {
+          "diameter_mm": 0.3302,
+          "outer_surface": "plain-metal",
+          "roughness": 0.1
+        },
+        {
+          "diameter_mm": 0.254,
+          "outer_surface": "plain-metal",
+          "roughness": 0.08
+        }
+      ]
+    },
+    "mode_count": 48,
+    "output_scale": 0.025,
+    "pickup_fraction": 0.2997,
+    "pickup_width": 0.01486,
+    "pluck_fraction": 0.064,
+    "qualification": "Authored normalized pluck and finite-aperture magnetic velocity observation. Positions are fractions of EACH speaking length, not fixed hardware coordinates. Dimensions, string assignment, bridge/body coupling and electrical construction unknown.",
+    "release_frames": 2400
+  },
+  "resonance": {
+    "method": "finite-observation-weak-coupling-v1",
+    "mute_frames": 240,
+    "qualification": "Authored weak observation coupling, not measured bridge impedance. Explicit availability required; no backreaction, stiffness, or dimensional inference.",
+    "receivers": [
+      {
+        "gain": 0.05,
+        "initially_open": false,
+        "modes": [
+          {
+            "frequency_hz": 82.4068892282175,
+            "t60_seconds": 2.4,
+            "weight": 0.65
+          },
+          {
+            "frequency_hz": 164.813778456435,
+            "t60_seconds": 1.7647058823529413,
+            "weight": 0.25
+          },
+          {
+            "frequency_hz": 247.22066768465248,
+            "t60_seconds": 1.2244897959183674,
+            "weight": 0.1
+          }
+        ],
+        "routes": [
+          {
+            "source": "string-2",
+            "weight": 0.2
+          },
+          {
+            "source": "string-3",
+            "weight": 0.2
+          },
+          {
+            "source": "string-4",
+            "weight": 0.2
+          },
+          {
+            "source": "string-5",
+            "weight": 0.2
+          },
+          {
+            "source": "string-6",
+            "weight": 0.2
+          }
+        ],
+        "voice": "string-1"
+      },
+      {
+        "gain": 0.05,
+        "initially_open": false,
+        "modes": [
+          {
+            "frequency_hz": 110.0,
+            "t60_seconds": 2.4,
+            "weight": 0.65
+          },
+          {
+            "frequency_hz": 220.0,
+            "t60_seconds": 1.7647058823529413,
+            "weight": 0.25
+          },
+          {
+            "frequency_hz": 330.0,
+            "t60_seconds": 1.2244897959183674,
+            "weight": 0.1
+          }
+        ],
+        "routes": [
+          {
+            "source": "string-1",
+            "weight": 0.2
+          },
+          {
+            "source": "string-3",
+            "weight": 0.2
+          },
+          {
+            "source": "string-4",
+            "weight": 0.2
+          },
+          {
+            "source": "string-5",
+            "weight": 0.2
+          },
+          {
+            "source": "string-6",
+            "weight": 0.2
+          }
+        ],
+        "voice": "string-2"
+      },
+      {
+        "gain": 0.05,
+        "initially_open": false,
+        "modes": [
+          {
+            "frequency_hz": 146.8323839587038,
+            "t60_seconds": 2.4,
+            "weight": 0.65
+          },
+          {
+            "frequency_hz": 293.6647679174076,
+            "t60_seconds": 1.7647058823529413,
+            "weight": 0.25
+          },
+          {
+            "frequency_hz": 440.4971518761114,
+            "t60_seconds": 1.2244897959183674,
+            "weight": 0.1
+          }
+        ],
+        "routes": [
+          {
+            "source": "string-1",
+            "weight": 0.2
+          },
+          {
+            "source": "string-2",
+            "weight": 0.2
+          },
+          {
+            "source": "string-4",
+            "weight": 0.2
+          },
+          {
+            "source": "string-5",
+            "weight": 0.2
+          },
+          {
+            "source": "string-6",
+            "weight": 0.2
+          }
+        ],
+        "voice": "string-3"
+      },
+      {
+        "gain": 0.05,
+        "initially_open": false,
+        "modes": [
+          {
+            "frequency_hz": 195.99771799087463,
+            "t60_seconds": 2.4,
+            "weight": 0.65
+          },
+          {
+            "frequency_hz": 391.99543598174927,
+            "t60_seconds": 1.7647058823529413,
+            "weight": 0.25
+          },
+          {
+            "frequency_hz": 587.9931539726239,
+            "t60_seconds": 1.2244897959183674,
+            "weight": 0.1
+          }
+        ],
+        "routes": [
+          {
+            "source": "string-1",
+            "weight": 0.2
+          },
+          {
+            "source": "string-2",
+            "weight": 0.2
+          },
+          {
+            "source": "string-3",
+            "weight": 0.2
+          },
+          {
+            "source": "string-5",
+            "weight": 0.2
+          },
+          {
+            "source": "string-6",
+            "weight": 0.2
+          }
+        ],
+        "voice": "string-4"
+      },
+      {
+        "gain": 0.05,
+        "initially_open": false,
+        "modes": [
+          {
+            "frequency_hz": 246.94165062806206,
+            "t60_seconds": 2.4,
+            "weight": 0.65
+          },
+          {
+            "frequency_hz": 493.8833012561241,
+            "t60_seconds": 1.7647058823529413,
+            "weight": 0.25
+          },
+          {
+            "frequency_hz": 740.8249518841862,
+            "t60_seconds": 1.2244897959183674,
+            "weight": 0.1
+          }
+        ],
+        "routes": [
+          {
+            "source": "string-1",
+            "weight": 0.2
+          },
+          {
+            "source": "string-2",
+            "weight": 0.2
+          },
+          {
+            "source": "string-3",
+            "weight": 0.2
+          },
+          {
+            "source": "string-4",
+            "weight": 0.2
+          },
+          {
+            "source": "string-6",
+            "weight": 0.2
+          }
+        ],
+        "voice": "string-5"
+      },
+      {
+        "gain": 0.05,
+        "initially_open": false,
+        "modes": [
+          {
+            "frequency_hz": 329.6275569128699,
+            "t60_seconds": 2.4,
+            "weight": 0.65
+          },
+          {
+            "frequency_hz": 659.2551138257398,
+            "t60_seconds": 1.7647058823529413,
+            "weight": 0.25
+          },
+          {
+            "frequency_hz": 988.8826707386097,
+            "t60_seconds": 1.2244897959183674,
+            "weight": 0.1
+          }
+        ],
+        "routes": [
+          {
+            "source": "string-1",
+            "weight": 0.2
+          },
+          {
+            "source": "string-2",
+            "weight": 0.2
+          },
+          {
+            "source": "string-3",
+            "weight": 0.2
+          },
+          {
+            "source": "string-4",
+            "weight": 0.2
+          },
+          {
+            "source": "string-5",
+            "weight": 0.2
+          }
+        ],
+        "voice": "string-6"
+      }
+    ],
+    "stage": "guitar-pre-electrical"
+  },
+  "output_gain": 5.660118155050434,
+  "availability_policy": "open-attack-until-prefret-mute-v1",
+  "qualification": "User-accepted effective semi-hollow model. Tonal fit uses CC0 Shiny Guitar pickup samples; handling and coupling are authored priors. Dimensions and bridge impedance remain unknown."
+}

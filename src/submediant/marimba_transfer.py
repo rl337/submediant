@@ -8,6 +8,7 @@ from .component_model import RATE,integer,number,require,identity
 from .spectral_energy import BandAnalysisConfig,BandAnalysisOptions,BandEnergyAnalyzer,partition
 from .struck_bar_response import EffectiveMode,StruckBarResponse,StruckBarRenderer
 from .xylophone_compiler import BEAM_ROOTS
+from .instrument_timbre import InstrumentTimbreAnalyzer,TimbreAnalysisConfig
 
 RELATIVE_CENTERS=(.5,.75,1.,1.5,2.,3.,4.,6.,8.,10.,12.)
 TRAIN=(60,62,64,65,67,69)
@@ -85,8 +86,9 @@ class MarimbaFitOptions:
 
 
 class MarimbaStudy:
-    def __init__(self,renderer: StruckBarRenderer,features: MarimbaFeatures,options: MarimbaFitOptions):
+    def __init__(self,renderer: StruckBarRenderer,features: MarimbaFeatures,options: MarimbaFitOptions,timbre: InstrumentTimbreAnalyzer):
         self.renderer,self.features,self.options=renderer,features,options
+        self.timbre=timbre
     def reference(self,hits):return {h.pitch:self.features.measure(h.samples,h.measured_f0) for h in hits}
     def metrics(self,profile,hits):
         rows=[]
@@ -102,7 +104,10 @@ class MarimbaStudy:
                 late_error_db=(predicted['late_db']-reference['late_db']).tolist(),
                 reference={k:v.tolist() if isinstance(v,np.ndarray) else v for k,v in reference.items() if k!='vector'},
                 predicted={k:v.tolist() if isinstance(v,np.ndarray) else v for k,v in predicted.items() if k!='vector'},
-                rendered_frames=len(rendered.samples),peak=float(np.max(np.abs(rendered.samples)))))
+                rendered_frames=len(rendered.samples),peak=float(np.max(np.abs(rendered.samples))),
+                timbre=self.timbre.compare_render(h.samples,rendered.samples,sample_rate=RATE,
+                    fundamental_hz=h.measured_f0,partial_ratios=profile.ratios,
+                    anchor_source='measured reference f0; candidate prior ratios, not measured mode identities')))
         return dict(mean_loss=float(np.mean([r['loss'] for r in rows])),rows=rows)
     def fit(self,hits):
         require({h.pitch for h in hits}==set(TRAIN+VALIDATION) and len(hits)==12,'Expected complete development octave')
@@ -135,7 +140,7 @@ class MarimbaStudy:
         return dict(candidates=candidates,selected=selected,training_tuning_cents=tuning)
 
 
-class MarimbaStudyConfig(BandAnalysisConfig):
+class MarimbaStudyConfig(TimbreAnalysisConfig):
     def get_struck_bar_renderer_class(self):return StruckBarRenderer
     def get_marimba_features_class(self):return MarimbaFeatures
     def get_marimba_study_class(self):return MarimbaStudy

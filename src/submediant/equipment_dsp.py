@@ -506,18 +506,29 @@ from .xylophone_dsp import XylophoneFactory
 from .xylophone_equipment import XylophoneDefinition
 from .marimba_equipment import MarimbaDefinition
 from .marimba_dsp import MarimbaFactory
+from .ukulele_equipment import UkuleleDefinition
+from .ukulele_dsp import UkuleleFactory
+
+
+class CedarFactory:
+    """Injection boundary for the accepted physical six-string implementation."""
 
 
 class EquipmentFactories:
     """Resolved typed factory collaborators, not a runtime service locator."""
     def __init__(self,guitar: GuitarFactory,kit: DrumKitFactory,amp: AmplifierFactory,
-                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory,xylophone: XylophoneFactory,marimba: MarimbaFactory):
+                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory,xylophone: XylophoneFactory,marimba: MarimbaFactory,ukulele: UkuleleFactory,cedar: CedarFactory):
         self.guitar,self.kit,self.amp,self.cabinet,self.room,self.mixer=guitar,kit,amp,cabinet,room,mixer
         self.percussion=percussion;self.bowed=bowed
         self.xylophone=xylophone
         self.marimba=marimba
+        self.ukulele=ukulele
+        self.cedar=cedar
 
     def factory_for(self,definition):
+        from .equipment_model import SixStringCedarElectricDefinition
+        if isinstance(definition,SixStringCedarElectricDefinition):return self.cedar
+        if isinstance(definition,UkuleleDefinition):return self.ukulele
         if isinstance(definition,MarimbaDefinition): return self.marimba
         if isinstance(definition,XylophoneDefinition): return self.xylophone
         if isinstance(definition,BowedInstrumentDefinition): return self.bowed
@@ -535,12 +546,14 @@ class EquipmentFactories:
         for d in definitions:
             name=self.factory_for(d).implementation_id
             require(isinstance(name,str) and name.strip(),'Factory needs a stable implementation identity')
-            if isinstance(d,StringedInstrumentDefinition):
+            if self.factory_for(d) is self.cedar:
+                values.append((d.id,*self.cedar.implementation_identity()))
+            elif isinstance(d,StringedInstrumentDefinition):
                 child=self.guitar.strings.implementation_id
                 require(isinstance(child,str) and child.strip(),'String factory needs a stable implementation identity')
                 values.append((d.id,name,child))
             elif isinstance(d,PercussionKitDefinition): values.append((d.id,*self.percussion.implementation_identity()))
-            elif isinstance(d,(XylophoneDefinition,MarimbaDefinition)):
+            elif isinstance(d,(XylophoneDefinition,MarimbaDefinition,UkuleleDefinition)):
                 ids=self.factory_for(d).implementation_identity()
                 require(all(isinstance(i,str) and i.strip() for i in ids),'Mallet algorithms require identities')
                 values.append((d.id,*ids))

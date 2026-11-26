@@ -14,6 +14,8 @@ from scipy.signal import find_peaks
 from pyiv import Config
 from .component_model import RATE,integer,number,require
 from .spectral_energy import BandAnalysisConfig,BandAnalysisOptions,BandEnergyAnalyzer
+from .instrument_timbre import InstrumentTimbreAnalyzer,TimbreAnalysisConfig
+from .mallet_response_graph import RATIOS
 from .reference_audio import read_reference_audio
 from .mallet_response_graph import MODEL_KINDS,ResponseParameters,MalletResponseRenderer
 from .instrument_description import canonical_json
@@ -107,15 +109,17 @@ class TransferMeasurement:
     coverage: tuple[float,float,float]
     rms_db: float
     early_late_db: float
+    timbre: dict | None=None
 
 
 class TransferFeatures:
     implementation_id='submediant.mallet-contrast-features-v1'
-    def __init__(self,analyzer: BandEnergyAnalyzer,options: TransferOptions):
+    def __init__(self,analyzer: BandEnergyAnalyzer,options: TransferOptions,timbre: InstrumentTimbreAnalyzer):
         self.analyzer,self.options=analyzer,options;self.relative_weights={}
+        self.timbre=timbre
         self.scale=np.sqrt(np.r_[np.full(6,.25/6),np.full(11,.25/11),np.full(11,.25/11),.25])
 
-    def measure(self,samples,reference_f0):
+    def measure(self,samples,reference_f0,*,diagnostics=False):
         window=np.zeros(12000);window[:min(len(samples),12000)]=samples[:12000]
         energy=float(np.dot(window,window));require(energy>1e-20,'Silent candidate response')
         analysis=self.analyzer.analyze_samples(window,sample_rate=RATE)
@@ -145,7 +149,9 @@ class TransferFeatures:
         early=float(np.mean(window[240:1920]**2));late=float(np.mean(window[3840:12000]**2))
         early_late=float(10*np.log10(max(late,1e-20)/max(early,1e-20)))
         vector=np.r_[np.log10(np.maximum(np.r_[temporal,absolute,relative],1e-6)),rms_db/6]
-        return TransferMeasurement(vector,absolute,relative,coverage,rms_db,early_late)
+        diagnostic=self.timbre.analyze(window,sample_rate=RATE,fundamental_hz=reference_f0,
+            partial_ratios=RATIOS[:4],anchor_source='measured reference f0; uniform beam prior ratios').report() if diagnostics else None
+        return TransferMeasurement(vector,absolute,relative,coverage,rms_db,early_late,diagnostic)
 
     def loss(self,residual):return float(np.sum((residual*self.scale)**2))
 
@@ -162,15 +168,15 @@ class MalletTransferStudy:
             require(all((pitch,m) in lookup for m in ('hardrubber','rosewood')),f'Missing reference pair {pitch}')
             anchors[pitch]=lookup[pitch,'hardrubber'].measured_f0
             for mallet in ('hardrubber','rosewood'):
-                references[pitch,mallet]=self.features.measure(lookup[pitch,mallet].samples,anchors[pitch])
+                references[pitch,mallet]=self.features.measure(lookup[pitch,mallet].samples,anchors[pitch],diagnostics=True)
         return references,anchors
 
-    def predictions(self,parameters,pitches,anchors):
-        return {(p,m):self.features.measure(self.renderer.render(parameters,p,m).samples,anchors[p])
+    def predictions(self,parameters,pitches,anchors,*,diagnostics=False):
+        return {(p,m):self.features.measure(self.renderer.render(parameters,p,m).samples,anchors[p],diagnostics=diagnostics)
                 for p in pitches for m in ('hardrubber','rosewood')}
 
     def metrics(self,parameters,references,anchors,pitches):
-        start=perf_counter();predicted=self.predictions(parameters,pitches,anchors);rows=[]
+        start=perf_counter();predicted=self.predictions(parameters,pitches,anchors,diagnostics=True);rows=[]
         for p in pitches:
             a,b=(predicted[p,m] for m in ('hardrubber','rosewood'))
             ra,rb=(references[p,m] for m in ('hardrubber','rosewood'))
@@ -188,7 +194,8 @@ class MalletTransferStudy:
                 predicted_absolute_shares=[a.absolute_share.tolist(),b.absolute_share.tolist()],
                 reference_relative_shares=[ra.relative_share.tolist(),rb.relative_share.tolist()],
                 predicted_relative_shares=[a.relative_share.tolist(),b.relative_share.tolist()],
-                reference_relative_coverage=[ra.coverage,rb.coverage],predicted_relative_coverage=[a.coverage,b.coverage]))
+                reference_relative_coverage=[ra.coverage,rb.coverage],predicted_relative_coverage=[a.coverage,b.coverage],
+                timbre=dict(reference=[ra.timbre,rb.timbre],predicted=[a.timbre,b.timbre],order=['hardrubber','rosewood'])))
         return dict(rows=rows,mean_contrast_loss=float(np.mean([r['contrast_loss'] for r in rows])),
                     median_contrast_loss=float(np.median([r['contrast_loss'] for r in rows])),
                     mean_rendition_loss=float(np.mean([r['rendition_loss'] for r in rows])),
@@ -246,7 +253,7 @@ class MalletTransferStudy:
                     training_tuning_cents=tuning,all_candidates_frozen=True)
 
 
-class MalletTransferConfig(BandAnalysisConfig):
+class MalletTransferConfig(TimbreAnalysisConfig):
     def get_transfer_options(self):return TransferOptions()
     def get_response_renderer_class(self):return MalletResponseRenderer
     def configure(self):

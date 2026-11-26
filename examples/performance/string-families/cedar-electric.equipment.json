@@ -7,10 +7,9 @@
   "devices": [
     {
       "id": "instrument",
-      "label": "Cedar hollow-body electric",
+      "label": "Cedar semi-hollow physical guitar",
       "kind": "cedar-electric-guitar",
-      "showComponents": false,
-      "stringLeds": true
+      "showComponents": false
     },
     {
       "id": "master",

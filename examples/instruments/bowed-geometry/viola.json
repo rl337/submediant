@@ -1,0 +1,29 @@
+{
+  "format": "submediant.bowed-geometry",
+  "version": 1,
+  "family": "viola",
+  "specimen": "Anton Krutz (2001), Iowa recording; exact dimensions unknown",
+  "specimen_source": "https://theremin.music.uiowa.edu/MISviola2012.html",
+  "body_length": {
+    "nominal_mm": 406.4,
+    "minimum_mm": 393.7,
+    "maximum_mm": 419.1,
+    "evidence_class": "comparable-specimen",
+    "sources": [
+      "https://www.youtube.com/watch?v=Z2kDRiPwmj4"
+    ],
+    "rationale": "K.C.Strings documents a different2002 AntonKrutz16inch viola. Nominal16in; authored15.5\u201316.5in range, not proof of the2001 size."
+  },
+  "speaking_length": {
+    "nominal_mm": 370.0,
+    "minimum_mm": 360.0,
+    "maximum_mm": 380.0,
+    "evidence_class": "manufacturer-reference",
+    "sources": [
+      "https://www.pirastro.com/public_pirastro/pages/en/Vibrating-String-Length-00001"
+    ],
+    "rationale": "Pirastro4/4 design length; string brand and setup of the recorded specimen are unknown. Range authored. Inactive in current compiler."
+  },
+  "reference_body_length_mm": 406.4,
+  "notes": "Iowa-informed hypothesis only; TinySOL instrument identities unknown. Reference geometry is an authored anchor, not inferred from fitted coefficients. Wood species, plate thickness, arching, string gauge/tension and bow geometry remain unmodeled; no current-series construction specs assigned to historical specimens."
+}

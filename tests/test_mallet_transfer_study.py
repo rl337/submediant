@@ -15,12 +15,17 @@ from submediant.spectral_energy import BandAnalysisOptions,BandEnergyAnalyzer
 class MalletTransferStudyTests(unittest.TestCase):
     def setUp(self):
         self.options=TransferOptions();self.analyzer=BandEnergyAnalyzer(BandAnalysisOptions())
-        self.features=TransferFeatures(self.analyzer,self.options);self.renderer=MalletResponseRenderer()
+        from submediant.instrument_timbre import InstrumentTimbreAnalyzer,TimbreOptions,TimbreAnalysisConfig
+        self.features=TransferFeatures(self.analyzer,self.options,get_injector(TimbreAnalysisConfig()).inject(InstrumentTimbreAnalyzer));self.renderer=MalletResponseRenderer()
         self.study=MalletTransferStudy(self.options,self.features,self.renderer)
 
     def test_level_scaling_is_separate_from_conserved_shares(self):
         t=np.arange(12000)/24000;x=.2*np.sin(2*np.pi*523.25*t)
         a=self.features.measure(x,523.25);b=self.features.measure(x*.5,523.25)
+        diagnostic=self.features.measure(x,523.25,diagnostics=True)
+        np.testing.assert_array_equal(a.vector,diagnostic.vector)
+        self.assertIsNone(a.timbre)
+        self.assertIsNotNone(diagnostic.timbre)
         np.testing.assert_allclose(a.vector[:-1],b.vector[:-1],atol=1e-12,rtol=0)
         self.assertAlmostEqual(b.rms_db-a.rms_db,20*np.log10(.5))
         self.assertAlmostEqual(sum(a.coverage),1)
@@ -40,6 +45,10 @@ class MalletTransferStudyTests(unittest.TestCase):
         self.assertAlmostEqual(true['mean_contrast_loss'],0,places=12)
         self.assertGreater(wrong['mean_contrast_loss'],.001)
         self.assertEqual(len(true['rows'][0]['relative_contrast_residual_pp']),11)
+        self.assertEqual(true['rows'][0]['timbre']['reference'][0]['implementationId'],
+            'submediant.onset-partial-band-diagnostics-v3')
+        self.assertIn('energyContext',true['rows'][0]['timbre']['reference'][0])
+        self.assertIsNone(self.study.predictions(params,(72,),anchors)[72,'hardrubber'].timbre)
 
     def test_freeze_rejects_code_data_protocol_and_parameter_changes(self):
         candidates={}
