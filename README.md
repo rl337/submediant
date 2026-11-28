@@ -66,3 +66,12 @@ python -m unittest discover -s tests -v
 ```
 
 The [sequence format](docs/architecture/sequence-format.md) specifies PCM and timing semantics. [Interoperability requirements](docs/requirements/wiggle-interop.md) define the scope; [AGENTS.md](AGENTS.md) describes the inherited project workflow.
+
+## API documentation
+
+[Published Python API documentation](https://rl337.github.io/submediant/) is built with Sphinx and deployed by GitHub Actions after pushes to `main`. To build locally with Python 3.12:
+
+```sh
+python -m pip install '.[docs]'
+python -m sphinx -W --keep-going -b html docs/sphinx build/docs/html
+```
