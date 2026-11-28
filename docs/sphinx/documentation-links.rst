@@ -1,0 +1,55 @@
+.. _stable-documentation-links:
+
+Links for articles and integrations
+===================================
+
+Use ``https://rl337.org/submediant/`` as the canonical documentation base.
+These addresses show the latest documentation. They are stable citation
+targets, not version-pinned snapshots of behavior or dependency versions.
+For reproducible claims, also record the package version or Git commit used.
+
+Getting started and command-line examples
+-----------------------------------------
+
+* `Installation and runtime <https://rl337.org/submediant/runtime-setup.html>`_
+* `Audio and full-song video <https://rl337.org/submediant/cli.html#cli-audio>`_
+* `Imported video excerpts <https://rl337.org/submediant/cli.html#cli-video>`_
+* `Album verification and export <https://rl337.org/submediant/cli.html#cli-album>`_
+
+Python examples
+---------------
+
+* `Compose notes into PCM <https://rl337.org/submediant/python-api.html#pcm-from-notes>`_
+* `Render graph PCM <https://rl337.org/submediant/python-api.html#pcm-from-recipe>`_
+* `Decode verified playback <https://rl337.org/submediant/python-api.html#verified-sequence>`_
+* `Result lifetime and verification <https://rl337.org/submediant/python-api.html#result-lifetime>`_
+* `Extend studio implementations <https://rl337.org/submediant/python-api.html#extending-studios>`_
+
+API reference
+-------------
+
+Public objects retain ``api.html#submediant.Name`` targets, including these
+common integration entry points:
+
+* `EquipmentStudio <https://rl337.org/submediant/api.html#submediant.EquipmentStudio>`_
+* `MusicalSong <https://rl337.org/submediant/api.html#submediant.MusicalSong>`_
+* `Note <https://rl337.org/submediant/api.html#submediant.Note>`_
+* `Studio <https://rl337.org/submediant/api.html#submediant.Studio>`_
+* `replay <https://rl337.org/submediant/api.html#submediant.replay>`_
+* `render_recipe <https://rl337.org/submediant/api.html#submediant.render_recipe>`_
+
+Method links append the method name, for example
+`Studio.session <https://rl337.org/submediant/api.html#submediant.Studio.session>`_.
+Use the permalink beside a documented object for its precise target, including
+supporting interfaces whose full module path differs from a root export.
+
+Maintaining published links
+---------------------------
+
+Page paths and the documented fragments above are preserved when prose or
+navigation changes. Existing API class/member targets are also retained. A
+future reorganization must leave a compatibility page and matching anchor at
+the old location. Canonical metadata alone is not a redirect, and an HTTP
+redirect cannot translate a fragment that was never sent to the server.
+Theme-generated navigation, search results, and private repository URLs are
+outside this documentation URL contract.

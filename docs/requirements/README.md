@@ -22,6 +22,7 @@ Durable product and technical constraints for agents and humans.
 | [`plucked-string-probe.md`](./plucked-string-probe.md) | Experimental ukulele string initial conditions and bounded graph auditions |
 | [`ukulele-equipment.md`](./ukulele-equipment.md) | Native fretted ukulele, strums, release tails and authored body response |
 | [`requirements-style.md`](./requirements-style.md) | How to write normative requirements |
+| [`documentation-urls.md`](./documentation-urls.md) | Canonical documentation URLs and preserved citation/API anchors |
 | [`validation-and-ci.md`](./validation-and-ci.md) | `run_checks`, PR CI, `build/` |
 | [`local-env.md`](./local-env.md) | `.env/` secrets and local data |
 | [`engineering-practice.md`](./engineering-practice.md) | Work → Right → Practice (`ub-mode`) |

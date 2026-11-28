@@ -48,6 +48,7 @@ class PercussionPiece(ABC):
 
 @dataclass(frozen=True)
 class DrumDefinition(PercussionPiece,ABC):
+    """A calibrated non-cymbal percussion piece with pitch, damping, and noise controls."""
     body: Membrane=Membrane()
     def __post_init__(self):
         super().__post_init__();require(isinstance(self.body,Membrane),'Expected membrane model')
@@ -76,6 +77,7 @@ class KickDefinition(DrumDefinition):
 
 @dataclass(frozen=True)
 class SnareDefinition(DrumDefinition,ABC):
+    """Calibrated snare piece with the wire topology required by its profile."""
     wires: SnareWires=SnareWires()
     def __post_init__(self):
         super().__post_init__();require(isinstance(self.wires,SnareWires),'Expected snare wires')
@@ -102,6 +104,7 @@ EXCITATIONS=(CymbalExcitation(StrikeZone.BELL,1,.08,.55),CymbalExcitation(Strike
 
 @dataclass(frozen=True)
 class CymbalDefinition(PercussionPiece,ABC):
+    """Calibrated cymbal with zone-specific voicing and frame-based choke release."""
     tuning: RangedNumber=450
     decay: RangedNumber=2
     excitations: tuple[CymbalExcitation,...]=EXCITATIONS
@@ -127,6 +130,7 @@ class RideDefinition(CymbalDefinition):
 
 @dataclass(frozen=True)
 class HiHatDefinition(CymbalDefinition,ABC):
+    """Cymbal assembly with persistent open/closed control and calibrated hi-hat profile."""
     closed_decay: RangedNumber=.08
     bottom_ratio: RangedNumber=1.04
     def __post_init__(self):
@@ -200,6 +204,7 @@ def piece_component(p,path):
 
 @dataclass(frozen=True)
 class RockDrumKitDefinition(PercussionKitDefinition):
+    """Configured acoustic percussion kit with versioned synthesis profiles and typed pieces."""
     piece_definitions: tuple[PercussionPiece,...]=field(default_factory=rock_pieces)
     level: RangedNumber=.4
     show_components: bool=False

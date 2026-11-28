@@ -14,6 +14,11 @@ LEVEL=FixedRange(0,1,3,3)
 
 @dataclass(frozen=True)
 class UkuleleDefinition(EquipmentDefinition):
+    """Native fitted four-string ukulele with configured body response and level.
+
+    Use string-family Notes/StrummedChord on ``string-1`` through ``string-4``
+    voices. Tuning, playable pitches, bends, damping, and release validation are
+    owned by the configured profile; notes do not select a synthesis backend."""
     KIND: ClassVar[str]='ukulele'
     FAMILY_SKIN: ClassVar=GUITAR
     level: RangedNumber=.8

@@ -11,6 +11,15 @@ from .sequence_execution import SequenceRenderer
 
 @dataclass(frozen=True)
 class VideoOptions:
+    """Per-export visualization options, independent of the audio sample clock.
+
+    ``fps`` is an integer in [1, 120], default 24. ``skin`` accepts a typed
+    SkinDefinition or a supported built-in name; None uses the studio default.
+    ``sequence_path``, ``config_path``, and ``cover`` retain input origins for
+    alias protection and adjacent-artwork discovery. ``title`` overrides the
+    displayed title. Equipment export rejects config_path because its panels
+    come from the equipment model. Constructing options requires no video tools.
+    """
     skin: SkinDefinition | str | None = None
     fps: int = 24
     sequence_path: Path | None = None

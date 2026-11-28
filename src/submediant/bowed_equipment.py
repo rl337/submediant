@@ -17,6 +17,7 @@ MIDI=IntegerRange(0,127,3)
 
 @dataclass(frozen=True)
 class BowedStringSetup:
+    """Bowed string ID and open MIDI pitch, validated through its exact integer range."""
     id: str
     open_pitch: RangedInteger
     def __post_init__(self):
@@ -75,6 +76,7 @@ CELLO_PROFILE=cello_profile()
 
 @dataclass(frozen=True)
 class BowedInstrumentDefinition(EquipmentDefinition,ABC):
+    """Abstract bowed-string inventory, synthesis profile, level, body, and contact controls."""
     strings: tuple[BowedStringSetup,...]=field(kw_only=True)
     profile: BowedSynthesisProfile=field(kw_only=True)
     level: RangedNumber=.6
@@ -136,6 +138,7 @@ class BowedInstrumentDefinition(EquipmentDefinition,ABC):
 
 @dataclass(frozen=True)
 class CelloDefinition(BowedInstrumentDefinition):
+    """Concrete four-string cello using its configured synthesis profile and open-string setup."""
     string_count: ClassVar[int]=4
     KIND: ClassVar[str]='cello'
     strings: tuple[BowedStringSetup,...]=field(default_factory=lambda:tuple(BowedStringSetup(f'string-{i+1}',p) for i,p in enumerate((36,43,50,57))),kw_only=True)

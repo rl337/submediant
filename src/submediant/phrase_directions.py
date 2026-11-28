@@ -8,6 +8,10 @@ from .ranged_values import FixedRange,RangedNumber
 INTENSITY=FixedRange(0,1,3,3)
 
 class PerformanceMode(Enum):
+    """Global interpretation choice: NON_EXPRESSIVE, NORMAL, AWKWARD, or GOAT.
+
+    Modes use each instrument family's supported expression. NON_EXPRESSIVE disables
+    automatic interpretation; it does not erase explicitly authored controls."""
     NON_EXPRESSIVE='non-expressive'
     NORMAL='normal'
     AWKWARD='awkward'
@@ -16,17 +20,20 @@ class PerformanceMode(Enum):
 
 @dataclass(frozen=True)
 class PerformanceOptions:
+    """Immutable global PerformanceMode supplied through equipment configuration."""
     mode: PerformanceMode=PerformanceMode.NORMAL
     def __post_init__(self):require(isinstance(self.mode,PerformanceMode),'Expected typed performance mode')
 
 
 class DirectionProfile(Enum):
+    """Versioned phrase-expression profile: AWKWARD or GOAT; interpreted per instrument family."""
     AWKWARD='awkward-v1'
     GOAT='goat-v1'
 
 
 @dataclass(frozen=True)
 class BeatClock:
+    """Constant tempo in BPM (20–300); ``frame(beat)`` rounds absolute beats onto the 24 kHz clock."""
     bpm: float
     def __post_init__(self): number(self.bpm,20,300,'tempo BPM')
     def frame(self,beat):
@@ -36,6 +43,11 @@ class BeatClock:
 
 @dataclass(frozen=True)
 class PhraseDirection:
+    """Apply a versioned expression profile to named parts over a beat interval.
+
+    ``intensity`` is in [0, 1]; ``ramp_beats`` smooths both boundaries. The owning
+    MusicalSong must supply tempo_bpm, contain the referenced parts, and reject
+    overlapping directions on a part. Explicit directions refine global modes."""
     id: str
     profile: DirectionProfile
     start_beat: float

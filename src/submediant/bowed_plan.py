@@ -9,6 +9,7 @@ from .bowed_controls import ResolvedControlCurve,SpectralColorCurve,ContactDrive
 
 @dataclass(frozen=True)
 class StrokeGesture:
+    """One shared bow stroke with absolute frame bounds, direction, and synchronized resolved controls."""
     id: str
     start: int
     stop: int
@@ -35,6 +36,7 @@ class Vibrato:
 
 @dataclass(frozen=True)
 class StringEvent:
+    """Resolved MIDI pitch and articulation on one string over absolute 24 kHz frame bounds."""
     id: str
     string: str
     start: int
@@ -53,12 +55,14 @@ class StringEvent:
 
 
 class TransitionKind(Enum):
+    """Distinguish SAME_STRING pitch handoffs from CROSS_STRING bow handoffs."""
     SAME_STRING='same-string'
     CROSS_STRING='cross-string'
 
 
 @dataclass(frozen=True)
 class TransitionSchedule:
+    """Resolved outgoing/incoming event handoff over at most 216 frames (9 ms at 24 kHz)."""
     outgoing: str
     incoming: str
     start: int

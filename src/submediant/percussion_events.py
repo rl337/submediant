@@ -9,16 +9,19 @@ class DrumArticulation(Enum):
     GHOST='ghost'
 
 class StrikeZone(Enum):
+    """Cymbal impact location: BELL, BOW, or EDGE."""
     BELL='bell'
     BOW='bow'
     EDGE='edge'
 
 class HatState(Enum):
+    """Persistent hi-hat position selected by HatPosition: OPEN or CLOSED."""
     OPEN='open'
     CLOSED='closed'
 
 @dataclass(frozen=True)
 class DrumStrike:
+    """Trigger a kit piece at an absolute 24 kHz frame with velocity in [0, 1]."""
     id: str
     frame: int
     piece: str
@@ -29,12 +32,14 @@ class DrumStrike:
 
 @dataclass(frozen=True)
 class CymbalStrike(DrumStrike):
+    """A DrumStrike with an explicit bell, bow, or edge StrikeZone."""
     zone: StrikeZone=StrikeZone.BOW
     def __post_init__(self):
         super().__post_init__();require(isinstance(self.zone,StrikeZone),'Invalid cymbal strike zone')
 
 @dataclass(frozen=True)
 class HatPosition:
+    """Set a named hi-hat piece OPEN or CLOSED at an absolute 24 kHz frame."""
     id: str
     frame: int
     piece: str
@@ -44,6 +49,7 @@ class HatPosition:
 
 @dataclass(frozen=True)
 class Choke:
+    """Damp a named percussion piece at an absolute 24 kHz frame."""
     id: str
     frame: int
     piece: str

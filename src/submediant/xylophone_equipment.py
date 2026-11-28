@@ -16,6 +16,7 @@ LEVEL=FixedRange(0,1,3,3)
 
 @dataclass(frozen=True)
 class MalletInstrumentDefinition(EquipmentDefinition,ABC):
+    """Abstract pitched-percussion contract exposing supported MIDI pitches and event validation."""
     @property
     def family(self):return InstrumentFamily.PERCUSSION
     @property
@@ -27,6 +28,12 @@ class MalletInstrumentDefinition(EquipmentDefinition,ABC):
 
 @dataclass(frozen=True)
 class XylophoneDefinition(MalletInstrumentDefinition):
+    """Native fitted xylophone for MIDI pitches 65–83 inclusive.
+
+    Select ``hardrubber`` or ``rosewood`` mallets. Use pitched percussion Notes
+    with voice ``bar-{pitch}``; bends/slides are unsupported. At most two attacks
+    can be simultaneous. Each bar rings for its prepared response length rather
+    than stopping at the note gate. Level uses an exact ranged control."""
     KIND: ClassVar[str]='xylophone'
     FAMILY_SKIN: ClassVar=NAVY
     level: RangedNumber=.8

@@ -9,6 +9,7 @@ FRACTION=FixedRange(0,1,3,3)
 
 @dataclass(frozen=True)
 class AmplitudePoint:
+    """A bow envelope knot: relative stroke position ``at`` and gain ``level``, both in [0, 1]."""
     at: RangedNumber
     level: RangedNumber
     def __post_init__(self):
@@ -18,6 +19,7 @@ class AmplitudePoint:
 
 @dataclass(frozen=True)
 class BowAmplitudeShape:
+    """Immutable piecewise-linear bow-gain shape with 2–16 ordered knots spanning positions 0–1."""
     points: tuple[AmplitudePoint,...]
     def __post_init__(self):
         require(isinstance(self.points,(tuple,list)) and 2<=len(self.points)<=16 and all(isinstance(p,AmplitudePoint) for p in self.points),'Expected 2–16 typed amplitude points')
@@ -41,6 +43,7 @@ class BowAmplitudeShape:
 
 @dataclass(frozen=True)
 class ResolvedBowAmplitude:
+    """A BowAmplitudeShape bound to absolute 24 kHz ``start``/``stop`` frame coordinates."""
     start: int
     stop: int
     shape: BowAmplitudeShape

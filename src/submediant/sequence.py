@@ -26,14 +26,45 @@ class Bundle:
 
 
 def render_asset(root_id,assets):
+    """Render an asset dependency tree to a one-dimensional int32 sample array.
+
+    Args:
+        root_id: ID of a sound asset in the supplied bundle.
+        assets: Serialized asset records, including dependencies and their pins.
+
+    Returns:
+        numpy.ndarray: Mono 24 kHz samples in signed 16-bit signal range,
+        stored as int32. Convert to ``<i2`` before writing 16-bit raw bytes.
+
+    This renders one asset, without song placements, room processing, or the
+    song's approved WAV verification. Asset and dependency validation still
+    applies. Invalid or missing definitions raise ValueError or KeyError.
+    """
     return Bundle(assets).render(root_id)
 
 
 def replay(s,*,trace: RenderTrace | None=None,signals=None,studio=None):
-    """Decode old JSON or perform typed SongData in a reusable studio.
+    """Replay an authored Wiggle sequence and return a complete verified WAV.
 
-    Studio implementations may be overridden, but approved PCM hashes are
-    always verified. Each call creates an independent performance session.
+    Args:
+        s: Validated SongData or a decoded version-1 sequence dictionary.
+            Decode JSON text with SongData.from_json first.
+        trace: Optional RenderTrace capturing a bounded frame interval.
+        signals: Optional placement/bus observer implementing the renderer's
+            observation protocol; normally omitted by application callers.
+        studio: Optional reusable Studio; the default uses the Wiggle profile.
+
+    Returns:
+        bytes: WAV container with mono 24,000 Hz signed 16-bit little-endian
+        samples. Use Python's wave module to obtain raw PCM frames.
+
+    Raises:
+        ValueError: Invalid/incompatible data, clipping, or approved WAV hash
+            mismatch. Missing required wire fields may raise KeyError.
+
+    Every call creates an independent session. Custom implementations never
+    bypass the imported song's approved WAV hash. To compose a new note-driven
+    score, use MusicalSong and EquipmentStudio instead of changing this import.
     """
     from .studio import Studio
     song=SongData.from_dict(s)

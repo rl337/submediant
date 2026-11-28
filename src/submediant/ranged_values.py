@@ -67,6 +67,11 @@ class RangedNumber(ABC):
 
 @dataclass(frozen=True)
 class IntegerRange:
+    """Exact integer parameter specification with inclusive bounds.
+
+    ``bind`` accepts displayed integers; ``from_dsp`` converts DSP-unit inputs by
+    ``base_scale``. ``digits`` limits readout capacity to 1–3 digits. Invalid bounds,
+    precision, or out-of-range values raise ValueError rather than silently clamp."""
     minimum: int
     maximum: int
     digits: int=3
@@ -92,6 +97,12 @@ class IntegerRange:
 
 @dataclass(frozen=True,init=False)
 class FixedRange:
+    """Exact fixed-point parameter specification with inclusive bounds.
+
+    Use ``bind`` for display-unit values and ``from_dsp`` for values scaled by
+    ``base_scale``. ``decimal_places`` is 1–3; excess precision is rejected.
+    ``quantized`` explicitly rounds a display value with half-even rounding for
+    readouts. Decimal/string inputs preserve intended decimal values."""
     minimum_ticks: int
     maximum_ticks: int
     decimal_places: int
@@ -133,6 +144,7 @@ class FixedRange:
 
 @dataclass(frozen=True,init=False)
 class RangedInteger(RangedNumber):
+    """Immutable integer value and range; ``as_int`` applies the declared base_scale."""
     value: int
     spec: IntegerRange
     def __init__(self,value,minimum,maximum,digits=3,unit='',base_scale=1):
@@ -151,6 +163,10 @@ class RangedInteger(RangedNumber):
 
 @dataclass(frozen=True,init=False)
 class RangedFixedFloat(RangedNumber):
+    """Immutable fixed-point value stored as integer ticks and a FixedRange.
+
+    Despite its name, stored identity is exact. Use ``display_value`` for Decimal
+    units and ``as_dsp_float()`` at the floating-point DSP boundary."""
     ticks: int
     spec: FixedRange
     def __init__(self,value,minimum,maximum,decimal_places,digits=3,unit='',base_scale=1):

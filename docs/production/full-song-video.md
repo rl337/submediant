@@ -27,6 +27,11 @@ excerpt flags belong to `video`. On `audio`, `--skin` requires `--video`.
 
 ## Fresh-checkout setup
 
+The current setup runs Python and FFmpeg locally, in the same host environment.
+The repository does not provide a Dockerfile, Compose service, or container
+launcher. The video extra installs Pillow; FFmpeg is a separate executable that
+must be available as `ffmpeg` on PATH to the Python process.
+
 Use Python 3.10 or newer in a virtual environment. On macOS, install Python and
 FFmpeg with Homebrew; on Debian/Ubuntu Linux, install the distribution packages:
 
@@ -42,6 +47,7 @@ sudo apt-get install python3 python3-venv ffmpeg fonts-dejavu-core
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -e '.[video]'
+python -c "import shutil; print(shutil.which('ffmpeg'))"
 ffmpeg -hide_banner -encoders
 ```
 
@@ -52,6 +58,11 @@ more consistent; install the same fonts on macOS if matching Linux reference
 frames matters. Pillow otherwise uses its fallback font. Audio parity is
 checked against the sequence's pinned hash. MP4 byte parity across systems is
 not guaranteed: fonts, Pillow, and FFmpeg versions affect video output.
+
+If the Python check prints `None`, FFmpeg is not available to the renderer.
+An FFmpeg binary bundled by `imageio-ffmpeg` is not automatically discovered;
+expose it as `ffmpeg` on PATH or install FFmpeg separately. The historical
+macOS validation below used that bundled binary, rather than a Docker container.
 
 The two complete singles can be rendered from the root with:
 

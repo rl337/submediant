@@ -14,6 +14,11 @@ from .performance_model import Note
 
 @dataclass(frozen=True)
 class MarimbaDefinition(MalletInstrumentDefinition):
+    """Native effective marimba for MIDI pitches 48–71 inclusive.
+
+    Use pitched percussion Notes on ``bar-{pitch}`` voices, without bends or slides.
+    At most two attacks can be simultaneous; natural response tails extend the
+    score. The configured profile supplies prepared bar responses."""
     KIND: ClassVar[str]='marimba'
     FAMILY_SKIN: ClassVar=NAVY
     level: RangedNumber=.8

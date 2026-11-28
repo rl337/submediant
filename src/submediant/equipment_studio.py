@@ -39,17 +39,57 @@ from .bowed_performance import PerformanceInterpreter,BowedPerformer,BowedInterp
 
 
 class EquipmentSession:
+    """A planned musical song bound to equipment and injected services.
+
+    Returned by EquipmentStudio.session, not re-exported at the package root.
+    ``render`` computes an in-memory PerformanceResult with PCM and observations;
+    ``export`` uses disk-backed storage to write WAV and optional MP4. Both are
+    synchronous. Prefer a context manager around returned results so temporary
+    storage is released after access."""
     def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding,
                  planner: PerformancePlanner,renderer: PerformanceRenderer,video: PerformanceVideo,layout: PerformanceLayout,interpreter: PerformanceInterpreter):
         self.layout=layout;self.interpreter=interpreter
         self.song,self.studio,self.binding,self.plan,self.renderer,self.video=song,studio,binding,planner.plan,renderer,video
 
     def render(self,*,expected=None):
+        """Synthesize an in-memory PerformanceResult with PCM and observations.
+
+        ``expected`` optionally supplies ``(render_id, wav_sha256)``; both must
+        match. The read-only ``pcm`` array has dtype ``<i2`` at 24 kHz. Output
+        includes tails, so use result.frames rather than the score duration.
+        Large observation sets raise ValueError; use export for disk-backed
+        output. A returned result supports the context-manager protocol.
+        """
         return self.renderer.render(self.song,self.studio,self.binding,self.plan,expected=expected)
 
-    def render_audio(self,*,expected=None): return self.render(expected=expected).wav
+    def render_audio(self,*,expected=None):
+        """Return complete WAV bytes through the same batch path as render().
+
+        This convenience method retains no observations for the caller. Its
+        return value is a WAV container, not a bare PCM array or byte stream.
+        """
+        return self.render(expected=expected).wav
 
     def export(self,audio,video=None,*,options=None,inputs=(),expected=None):
+        """Stage and publish WAV and optional MP4, returning an open spooled result.
+
+        Args:
+            audio: Destination WAV path; parent directories are created.
+            video: Optional MP4 path; requires Pillow and FFmpeg.
+            options: Optional VideoOptions from submediant.studio_video.
+            inputs: Additional paths protected against output aliases.
+            expected: Optional ``(render_id, wav_sha256)`` verification pair.
+
+        Returns:
+            SpooledPerformanceResult: Disk-backed observations and temporary
+            WAV access. Use a context manager or close() even for audio-only
+            export. Its pcm is a PCMReader, not an ndarray. Published output
+            files remain after the result closes.
+
+        Failures before publication preserve existing destinations and clean
+        staging storage. Each file replacement is atomic, not a two-file
+        transaction. Equipment layout comes from the model, not video-config.
+        """
         options=options or VideoOptions()
         require(isinstance(options,VideoOptions),'Expected typed video options')
         options=replace(options,sequence_path=options.sequence_path or self.song.source_path)
@@ -80,6 +120,14 @@ from .tabletop_cable_lengths import CablePolicy
 
 
 class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
+    """Typed dependency-injection hooks for equipment performance services.
+
+    Applications normally pass this class or a subclass to EquipmentStudio rather
+    than instantiate it. The studio creates a fresh instance per session. Override
+    ``get_*_class`` and owning option hooks to change implementations; when adding
+    bindings in ``configure``, call ``super().configure()``. Keep song notes and
+    routing in typed data, not in per-song configuration subclasses. Custom DSP
+    providers must report meaningful implementation identities for render pins."""
     def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding):
         self.song,self.studio,self.binding=song,studio,binding
         self._bowed_options_override=None
@@ -192,12 +240,31 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
 
 
 class EquipmentStudio:
+    """Reusable composition root for note-driven PCM synthesis.
+
+    Args:
+        definition: Immutable equipment inventory and routing.
+        config_type: EquipmentStudioConfig subclass, passed as a class rather than
+            a configured instance. Override its typed hooks for trusted extensions.
+
+    Call ``session(song, binding)`` for every performance. Each call creates fresh
+    configuration/injection state and validates the score against the equipment.
+    Execution is synchronous and offline; this facade is not a realtime playback
+    stream or a thread-safety guarantee. Audio-only use requires no video tools."""
     def __init__(self,definition: EquipmentStudioDefinition,config_type: type[EquipmentStudioConfig]=EquipmentStudioConfig):
         require(isinstance(definition,EquipmentStudioDefinition),'Expected typed equipment studio')
         require(isinstance(config_type,type) and issubclass(config_type,EquipmentStudioConfig),'Expected equipment Config class')
         self.definition,self.config_type=definition,config_type
 
     def session(self,song: MusicalSong,binding: PerformanceBinding,*,performance_mode: PerformanceMode|None=None):
+        """Validate and plan a score, returning a fresh EquipmentSession.
+
+        ``binding`` explicitly selects devices for musical parts. Optional
+        ``performance_mode`` overrides this session's global interpretation;
+        later sessions return to configured defaults. Planning raises
+        ValueError for invalid bindings, unsupported notes, or routing. No
+        PCM is synthesized until render/export is called.
+        """
         config=self.config_type(song,self.definition,binding)
         if performance_mode is not None:config.set_performance_mode(performance_mode)
         injector=get_injector(config)

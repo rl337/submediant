@@ -35,6 +35,7 @@ class AmplifierFamilyDefinition(AmplifierDefinition):
 
 @dataclass(frozen=True)
 class GuitarAmplifierDefinition(AmplifierFamilyDefinition):
+    """Guitar amp family with gain/drive controls and fixed 70 Hz / 4.8 kHz cuts."""
     low_cut_hz: RangedNumber=70
     high_cut_hz: RangedNumber=4800
     KIND: ClassVar[str]='guitar-amp'
@@ -45,6 +46,7 @@ class GuitarAmplifierDefinition(AmplifierFamilyDefinition):
 
 @dataclass(frozen=True)
 class BassAmplifierDefinition(AmplifierFamilyDefinition):
+    """Bass amp family with gain/drive controls and fixed 30 Hz / 3.2 kHz cuts."""
     low_cut_hz: RangedNumber=30
     high_cut_hz: RangedNumber=3200
     gain: RangedNumber=1.1
@@ -56,6 +58,7 @@ class BassAmplifierDefinition(AmplifierFamilyDefinition):
 
 @dataclass(frozen=True)
 class MixerChannel:
+    """One mixer strip: input level in dB, gain/trim, and low/mid/high EQ controls."""
     id: str
     label: str
     gain: RangedNumber=1
@@ -75,6 +78,7 @@ class MixerChannel:
 
 @dataclass(frozen=True)
 class ChannelMixerDefinition(MixerDefinition):
+    """Typed channel-strip mixer exposing named input ports and a summed ``out`` port."""
     channels: tuple[MixerChannel,...]=field(default_factory=lambda:(MixerChannel('channel-1','Channel 1'),MixerChannel('channel-2','Channel 2')))
     FAMILY_SKIN: ClassVar[SkinDefinition]=MIXER
     KIND: ClassVar[str]='channel-mixer'

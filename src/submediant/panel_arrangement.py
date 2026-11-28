@@ -15,6 +15,7 @@ class ArrangementNode:pass
 
 @dataclass(frozen=True)
 class DisplayItem(ArrangementNode):
+    """Place one existing display element ID in a recursive equipment-panel arrangement."""
     element: str
     def __post_init__(self):
         from .component_model import identifier
@@ -23,6 +24,7 @@ class DisplayItem(ArrangementNode):
 
 @dataclass(frozen=True)
 class ChildPanelItem(ArrangementNode):
+    """Place one direct child component panel by ID without flattening its descendants."""
     child: str
     def __post_init__(self):
         from .component_model import identifier

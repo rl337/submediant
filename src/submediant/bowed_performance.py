@@ -29,6 +29,12 @@ class BowDirection(Enum):
 
 @dataclass(frozen=True)
 class BowTechnique:
+    """Authored bow selection and articulation for a BowedNote.
+
+    Optional string/stroke IDs coordinate assignment and shared gestures.
+    Excitation, style, and direction use enums from ``submediant.bowed_performance``.
+    Pressure/color are ranged controls; amplitude, color, and contact curves shape
+    one stroke. The performance interpreter resolves these before DSP execution."""
     string: str|None=None
     stroke: str|None=None
     excitation: Excitation=Excitation.ARCO
@@ -65,6 +71,7 @@ class BowTechnique:
 
 @dataclass(frozen=True)
 class BowedNote(Note):
+    """A pitched Note with keyword-only BowTechnique; requires a compatible bowed instrument."""
     bow: BowTechnique=field(default_factory=BowTechnique,kw_only=True)
     def __post_init__(self):
         super().__post_init__();require(isinstance(self.bow,BowTechnique),'Expected typed bow technique')
@@ -279,6 +286,7 @@ class PerformanceInterpreter:
 
 @dataclass(frozen=True)
 class BowedPerformancePlan:
+    """Resolved bowed notes, shared stroke gestures, and coordinated transition schedules."""
     notes: tuple[PerformedBowedNote,...]
     gestures: tuple[StrokeGesture,...]
     transitions: tuple[TransitionSchedule,...]

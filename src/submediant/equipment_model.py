@@ -81,6 +81,11 @@ class PluckedInstrumentDefinition(EquipmentDefinition,ABC):
 
 @dataclass(frozen=True)
 class StringedInstrumentDefinition(PluckedInstrumentDefinition):
+    """Abstract recipe-string instrument with explicit strings and pickups.
+
+    Subclasses fix the string count and voicing family. ``strings`` owns tuning
+    and per-string controls; volume/tone and visibility settings belong to this
+    instrument. Use a concrete six-string guitar or four-string bass to render."""
     strings: tuple[GuitarStringDefinition,...]=field(kw_only=True)
     neck_volume: RangedNumber=10
     neck_tone: RangedNumber=10
@@ -185,11 +190,13 @@ class StringedInstrumentDefinition(PluckedInstrumentDefinition):
 
 
 class ElectricGuitarDefinition(StringedInstrumentDefinition):
+    """Abstract electric recipe-guitar family; choose a concrete string-count subclass."""
     FAMILY_SKIN: ClassVar[SkinDefinition]=GUITAR
     """Abstract musical role; concrete models declare count and complete strings."""
 
 
 class BassDefinition(StringedInstrumentDefinition):
+    """Abstract recipe-bass family with bass presentation and pickup configuration."""
     FAMILY_SKIN: ClassVar[SkinDefinition]=BASS
     pickup_count: ClassVar[int]=1
 
@@ -201,6 +208,7 @@ SIMPLE_BODY_VOICING=StringVoicing(brightness=.08,octave_up_level=.1,sub_octave_l
 
 
 class CedarBassDefinition(BassDefinition):
+    """Abstract recipe-bass voicing family; distinct from physical Cedar electric synthesis."""
     FAMILY_SKIN: ClassVar[SkinDefinition]=GUITAR
     """Abstract authored hollow-body cedar bass family."""
     voicing_template: ClassVar[StringVoicing]=RICH_CEDAR_VOICING
@@ -213,6 +221,7 @@ class SolidWoodBassDefinition(BassDefinition):
 
 @dataclass(frozen=True)
 class FourStringCedarBassDefinition(CedarBassDefinition):
+    """Concrete four-string recipe bass using the Cedar bass voicing and standard tuning."""
     string_count: ClassVar[int]=4
     strings: tuple[GuitarStringDefinition,...]=field(default_factory=lambda:voiced_strings((28,33,38,43),RICH_CEDAR_VOICING),kw_only=True)
     KIND: ClassVar[str]='cedar-bass'
@@ -220,6 +229,7 @@ class FourStringCedarBassDefinition(CedarBassDefinition):
 
 @dataclass(frozen=True)
 class FourStringSolidWoodBassDefinition(SolidWoodBassDefinition):
+    """Concrete four-string bass with the darker authored solid-wood recipe voicing."""
     string_count: ClassVar[int]=4
     strings: tuple[GuitarStringDefinition,...]=field(default_factory=lambda:voiced_strings((28,33,38,43),SIMPLE_BODY_VOICING),kw_only=True)
     neck_tone: RangedNumber=4
@@ -228,6 +238,7 @@ class FourStringSolidWoodBassDefinition(SolidWoodBassDefinition):
 
 @dataclass(frozen=True)
 class SixStringSimpleElectricDefinition(ElectricGuitarDefinition):
+    """Concrete six-string recipe electric guitar with standard MIDI tuning."""
     FAMILY_SKIN: ClassVar[SkinDefinition]=BASS
     voicing_template: ClassVar[StringVoicing]=SIMPLE_BODY_VOICING
     string_count: ClassVar[int]=6
@@ -523,6 +534,7 @@ class MixerDefinition(EquipmentDefinition):
 
 @dataclass(frozen=True)
 class Endpoint:
+    """A typed exposed equipment audio-port reference: device ID plus port ID."""
     device: str
     port: str
 
@@ -536,6 +548,7 @@ class Endpoint:
 
 @dataclass(frozen=True)
 class Connection:
+    """Directed audio connection between exposed Endpoint objects with an exact ranged gain."""
     source: Endpoint
     target: Endpoint
     gain: RangedNumber=1
@@ -708,6 +721,22 @@ class EquipmentLayoutStyle(Enum):
 
 @dataclass(frozen=True)
 class EquipmentStudioDefinition:
+    """Immutable equipment inventory, audio routing, and master output.
+
+    Args:
+        id: Studio identifier independent of the score title.
+        devices: Unique configured instrument/effect definitions (at most 24).
+        connections: Typed Connection edges between exposed audio ports.
+        master: Endpoint naming the output device/port to quantize as final PCM.
+        skin: Default typed presentation, independent of audio execution.
+        source_path: Optional descriptor origin protected during export.
+        layout_style: Compound or tabletop presentation layout.
+        tabletop_width: Optional validated tabletop content width in pixels.
+
+    Endpoint and Connection live in ``submediant.equipment_model``. Construction
+    rejects cycles, unknown ports, disconnected devices, and missing required
+    inputs. ``load`` reads a version-1 ``submediant.equipment-studio`` descriptor;
+    JSON selects supported data definitions, never arbitrary Python classes."""
     id: str
     devices: tuple[EquipmentDefinition,...]
     connections: tuple[Connection,...]
@@ -771,11 +800,13 @@ class EquipmentStudioDefinition:
 
     @classmethod
     def load(cls,path):
+        """Read equipment-studio JSON with exact Decimal settings and retain its origin."""
         from dataclasses import replace
         return replace(cls.from_dict(json.loads(Path(path).read_text(),parse_float=Decimal)),source_path=Path(path))
 
     @classmethod
     def from_dict(cls,data):
+        """Validate a version-1 equipment descriptor and construct immutable device routing."""
         record(data,('format','version','id','devices','connections','master'),('skin','layoutStyle','layoutWidth'))
         require(data['format']=='submediant.equipment-studio' and type(data['version']) is int and data['version']==1,'Unsupported equipment studio format')
         require(isinstance(data['devices'],list) and 0<len(data['devices'])<=24 and isinstance(data['connections'],list) and len(data['connections'])<=128,'Expected bounded equipment and connections')

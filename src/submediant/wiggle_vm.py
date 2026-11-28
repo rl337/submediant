@@ -449,10 +449,29 @@ def _execute(plan: RecipePlan, external, observe=None, scope=()):
 
 
 def render_recipe(recipe, library=(), inputs=None, *, _observe=None):
-    """Render a supported versioned recipe to signed int32 mono PCM at 24 kHz.
+    """Render a versioned graph to a one-dimensional int32 mono sample array.
 
-    Filter ports accept 1-D integer samples or {sampleRate: 24000, samples: …}.
-    The int32 storage type does not change the VM's int16 signal bounds.
+    Args:
+        recipe: Serialized sound/filter recipe or a typed Recipe. Declares its
+            engine, nodes, and output; duration is determined by that graph.
+        library: Dependency entries used by reusable filter references.
+        inputs: Mapping of every named filter input to one-dimensional integer
+            samples, or a record with ``sampleRate: 24000`` and ``samples``.
+            Each input contains 1–240,000 samples in [-32768, 32767].
+        _observe: Internal observation hook; applications normally omit it.
+
+    Returns:
+        numpy.ndarray: Signed int32 storage, shape ``(frames,)``, at 24,000 Hz.
+        Signal values retain the VM's signed 16-bit range. For 16-bit bytes use
+        ``pcm.astype('<i2').tobytes()``; the returned array is not a WAV file.
+
+    Raises:
+        ValueError: Unsupported engine/graph, exceeded limits, invalid input
+            samples, or missing/mismatched filter ports.
+
+    This is graph synthesis, not a note-to-instrument performance or a complete
+    sequence replay. Engine acceptance is bounded by the supported fixtures;
+    it does not establish complete interoperability with every upstream graph.
     """
     external = {}
     for port, samples in _record({} if inputs is None else inputs, "external inputs").items():

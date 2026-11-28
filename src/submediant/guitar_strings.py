@@ -9,6 +9,12 @@ from . import equipment_parameters as ep
 
 @dataclass(frozen=True)
 class StringVoicing:
+    """Exact recipe-string synthesis and handling controls.
+
+    Decay controls use seconds, pressure settling/lift controls milliseconds,
+    bend depth cents, and release/lift lengths frames at 24 kHz. Each field is
+    bound to its owning range; ``seed`` selects deterministic excitation. These
+    controls belong to recipe-string models, not physical Cedar's fitted body."""
     level: RangedNumber=.16
     decay_seconds: RangedNumber=2.5
     pluck_strength: RangedNumber=0
@@ -52,6 +58,7 @@ class StringVoicing:
 
 @dataclass(frozen=True)
 class GuitarStringDefinition:
+    """One numbered string with open MIDI pitch and immutable StringVoicing."""
     id: str
     open_pitch: RangedInteger
     voicing: StringVoicing

@@ -11,10 +11,12 @@ Start with `python3 scripts/instrument_study.py luthier --help`.
 
 ## Run
 
-Python 3.10+ and NumPy for audio. Install the optional video extra and make FFmpeg available on PATH to render MP4.
+Python 3.10+; installation includes NumPy, SciPy, and pyiv for audio. The current setup uses a local Python virtual environment; the repository does not provide a Dockerfile or Compose service. Install the optional video extra and FFmpeg separately to render MP4. See the [runtime setup guide](https://rl337.org/submediant/runtime-setup.html).
 
 ```sh
-python -m pip install .
+python3 -m venv .venv
+. .venv/bin/activate
+python -m pip install -e .
 submediant audio sequence.json track.wav
 submediant audio sequence.json track.wav --studio studios/wiggle.studio.json
 submediant album album.json
@@ -69,9 +71,9 @@ The [sequence format](docs/architecture/sequence-format.md) specifies PCM and ti
 
 ## API documentation
 
-[Published Python API documentation](https://rl337.github.io/submediant/) is built with Sphinx and deployed by GitHub Actions after pushes to `main`. To build locally with Python 3.12:
+[Generate PCM from Python](https://rl337.org/submediant/python-api.html), browse the [public API reference](https://rl337.org/submediant/api.html), or see the [CLI commands and examples](https://rl337.org/submediant/cli.html). [Stable citation links](https://rl337.org/submediant/documentation-links.html) are available for blog posts. Sphinx documentation is deployed by GitHub Actions after pushes to `main`. To build and verify locally with Python 3.12:
 
 ```sh
-python -m pip install '.[docs]'
-python -m sphinx -W --keep-going -b html docs/sphinx build/docs/html
+python -m pip install -e '.[docs]'
+python scripts/check_documentation.py
 ```

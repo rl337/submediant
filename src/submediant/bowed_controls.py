@@ -12,6 +12,7 @@ CONTACT=FixedRange(0,2,2,3)
 
 @dataclass(frozen=True)
 class ColorPoint:
+    """Spectral-color knot at relative position [0, 1], with a color control level in [-12, 12]."""
     at: RangedNumber
     level: RangedNumber
     def __post_init__(self):
@@ -20,6 +21,7 @@ class ColorPoint:
 
 @dataclass(frozen=True)
 class ContactPoint:
+    """Contact-drive knot at relative position [0, 1], with a drive multiplier in [0, 2]."""
     at: RangedNumber
     level: RangedNumber
     def __post_init__(self):
@@ -45,12 +47,14 @@ class ControlCurve:
 
 @dataclass(frozen=True)
 class SpectralColorCurve(ControlCurve):
+    """Piecewise-linear color controls with 2–16 typed knots spanning relative positions 0–1."""
     points: tuple[ColorPoint,...]
     point_type=ColorPoint
 
 
 @dataclass(frozen=True)
 class ContactDriveCurve(ControlCurve):
+    """Piecewise-linear contact-drive controls with 2–16 typed knots spanning positions 0–1."""
     points: tuple[ContactPoint,...]
     point_type=ContactPoint
 

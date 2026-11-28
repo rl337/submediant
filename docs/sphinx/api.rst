@@ -1,11 +1,505 @@
-Python API
-==========
+.. _python-api-reference:
 
-The package's explicitly exported Python interface is documented below from its
-source docstrings. Experimental implementation modules are available in the
-source repository.
+Python API reference
+====================
 
-.. automodule:: submediant
+Start with :doc:`python-api` for complete programs that generate PCM, or use
+this grouped reference for importable classes, field meanings, and methods.
+The names below are re-exported by ``submediant``. Supporting types and returned
+interfaces appear at the end with their actual module import paths.
+
+This page retains the published ``api.html#submediant.Name`` addresses,
+including existing member anchors. See :doc:`documentation-links` for citation
+URLs. Stable addresses point to the latest documentation; they do not freeze
+API behavior across future versions.
+
+.. py:module:: submediant
+
+.. _execution-api:
+
+Execution and verified imports
+------------------------------
+
+Start with EquipmentStudio for new musical scores, Studio for imported
+performances, and the graph helpers for individual recipes or assets. These
+are synchronous offline APIs; return formats are documented per entry point.
+
+.. autoclass:: submediant.EquipmentStudio
    :members:
    :undoc-members:
-   :imported-members:
+
+.. autoclass:: submediant.EquipmentStudioConfig
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.Studio
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StudioConfig
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StudioDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StudioSession
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.SongData
+   :members:
+   :undoc-members:
+
+.. autofunction:: submediant.replay
+
+.. autofunction:: submediant.render_recipe
+
+.. autofunction:: submediant.render_asset
+
+.. autoclass:: submediant.RenderTrace
+   :members:
+   :undoc-members:
+
+.. _musical-data-api:
+
+Musical data and bindings
+-------------------------
+
+Immutable score data selects notes and controls. Bindings connect parts to
+configured instruments without embedding executable Python in the score.
+
+.. autoclass:: submediant.MusicalSong
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MusicalPart
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.Note
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BendPoint
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.PerformanceBinding
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.PartAssignment
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StrummedChord
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StringPitch
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StrumDirection
+   :members:
+   :undoc-members:
+
+.. _instrument-api:
+
+Instrument definitions
+----------------------
+
+Definitions describe equipment; session services perform the synthesis.
+Abstract families are extension contracts, while concrete definitions can be
+placed in EquipmentStudioDefinition.devices. MIDI ranges and voice naming are
+instrument-specific. Natural tails can extend the rendered frame count.
+
+.. autoclass:: submediant.EquipmentStudioDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StringVoicing
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.GuitarStringDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.GuitarString
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.PluckedInstrumentDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StringedInstrumentDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ElectricGuitarDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BassDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.CedarBassDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.SolidWoodBassDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.FourStringCedarBassDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.FourStringSolidWoodBassDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.SixStringSimpleElectricDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.SixStringCedarElectricDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BowedInstrumentDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.CelloDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BowedStringSetup
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MalletInstrumentDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.XylophoneDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MarimbaDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.UkuleleDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.RockDrumKitDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.PocketDrumKitDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.DrumDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.SnareDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.CymbalDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.HiHatDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.GuitarAmplifierDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BassAmplifierDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ChannelMixerDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MixerChannel
+   :members:
+   :undoc-members:
+
+.. _percussion-api:
+
+Percussion events
+-----------------
+
+Percussion uses sample-clock strikes and persistent controls. Pitched mallet
+instruments instead consume Notes in a percussion-family MusicalPart.
+
+.. autoclass:: submediant.DrumStrike
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.CymbalStrike
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.HatPosition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.HatState
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.Choke
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StrikeZone
+   :members:
+   :undoc-members:
+
+.. _expression-api:
+
+Expression and bowing
+---------------------
+
+Score directions use beats at the song tempo; resolved controls use sample
+frames or relative stroke positions. Parameter levels retain their owning
+units; a color curve is not interchangeable with a contact or amplitude curve.
+
+.. autoclass:: submediant.BowedNote
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BowTechnique
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.PerformanceMode
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.PerformanceOptions
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.PhraseDirection
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.DirectionProfile
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BeatClock
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.AmplitudePoint
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BowAmplitudeShape
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ResolvedBowAmplitude
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ColorPoint
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ContactPoint
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.SpectralColorCurve
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ContactDriveCurve
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StrokeGesture
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StringEvent
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.TransitionSchedule
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.TransitionKind
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.BowedPerformancePlan
+   :members:
+   :undoc-members:
+
+.. _parameters-api:
+
+Parameters and exact numeric values
+-----------------------------------
+
+Bound values separate exact display/identity units from floating-point DSP
+conversion. Parent-owned bindings are resolved before panels and audio are
+constructed; they are not a global string-key registry.
+
+.. autoclass:: submediant.RangedInteger
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.RangedFixedFloat
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.IntegerRange
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.FixedRange
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ParameterBinding
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ParameterTarget
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ParameterExposure
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ParameterResolver
+   :members:
+   :undoc-members:
+
+.. _presentation-api:
+
+Skins and recursive presentation
+--------------------------------
+
+Presentation data is independent of PCM. Colors use #RRGGBB; material and
+renderer families select implemented painters. Recursive panel arrangements
+preserve child boundaries instead of flattening an instrument's contents.
+
+.. autoclass:: submediant.SkinDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MaterialStyle
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.SkinStyle
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ExcerptPalette
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.FullSongPalette
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.RowContainer
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ColumnContainer
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.DisplayItem
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ChildPanelItem
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.ChildPanels
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.DisplayOrientation
+   :members:
+   :undoc-members:
+
+.. _returned-interfaces:
+
+Returned interfaces and supporting types
+----------------------------------------
+
+These types have their own module import paths. They are documented here
+because public operations return or require them; they are not additional
+package-root exports.
+
+.. autoclass:: submediant.equipment_studio.EquipmentSession
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.performance_execution.PerformanceResult
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.performance_spool.SpooledPerformanceResult
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.performance_spool.PCMReader
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.component_model.InstrumentFamily
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.component_model.SignalRef
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.equipment_model.Endpoint
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.equipment_model.Connection
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.studio.AudioContract
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.studio.IncompatibleSongError
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.studio_video.VideoOptions
+   :members:
+   :undoc-members:

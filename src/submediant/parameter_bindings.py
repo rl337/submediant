@@ -28,6 +28,7 @@ class ParameterSlot:
 
 @dataclass(frozen=True)
 class ParameterTarget:
+    """Address a parameter published by one direct child of the owning component."""
     child: str
     parameter: str
     def __post_init__(self): identifier(self.child);identifier(self.parameter)
@@ -35,6 +36,7 @@ class ParameterTarget:
 
 @dataclass(frozen=True)
 class ParameterExposure:
+    """Public control ID and display label for a parent-owned bound parameter."""
     id: str
     label: str
     def __post_init__(self): identifier(self.id);text(self.label)
@@ -51,6 +53,7 @@ class ForwardedParameter:
 
 @dataclass(frozen=True)
 class ParameterBinding:
+    """Bind an exact ranged value to a direct-child target, optionally exposing a control."""
     target: ParameterTarget
     value: RangedNumber
     exposure: ParameterExposure|None=None
@@ -128,6 +131,11 @@ class ResolvedParameters:
 
 
 class ParameterResolver:
+    """Resolve a ParameterNode tree into effective values, controls, and provenance.
+
+    ``resolve(root)`` validates direct-child ownership, compatible fan-out specs,
+    and consistent defaults before DSP or panels are built. This is a typed Config
+    extension service, not a global parameter registry."""
     implementation_id='submediant.parameter-owner-resolution-v1'
     def resolve(self,root: ParameterNode):
         require(isinstance(root,ParameterNode),'Expected a parameter tree')

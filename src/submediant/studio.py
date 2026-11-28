@@ -32,6 +32,7 @@ class IncompatibleSongError(ValueError):
 
 @dataclass(frozen=True)
 class AudioContract:
+    """Positive sample-rate, channel-count, and bit-depth capability declaration."""
     sample_rate: int = RATE
     channels: int = 1
     sample_bits: int = 16
@@ -42,6 +43,15 @@ class AudioContract:
 
 @dataclass(frozen=True)
 class StudioDefinition:
+    """Immutable capability contract for imported sequence execution.
+
+    The default ``wiggle()`` profile supports the imported mono, 24 kHz, signed
+    16-bit sequence format. ``modal()`` additionally enables Submediant's opt-in
+    modal engine. ``engines``, ``operations``, ``instrument_kinds``, and ``buses``
+    restrict execution capabilities; ``check(song)`` rejects incompatible data
+    before synthesis. These declarations do not bypass approved WAV verification.
+    ``load`` reads version-1 studio JSON and records its source for path protection.
+    ``default_skin`` controls optional visualization, not the song's DSP."""
     id: str = 'wiggle'
     semantic_profile: str = SEMANTIC_PROFILE
     audio: AudioContract = field(default_factory=AudioContract)
@@ -62,18 +72,22 @@ class StudioDefinition:
 
     @classmethod
     def wiggle(cls):
+        """Construct the default imported-sequence capability profile."""
         return cls()
 
     @classmethod
     def modal(cls):
+        """Construct the opt-in Submediant modal profile alongside legacy engines."""
         return cls(id='submediant-modal', engines=ENGINES, operations=MODAL_OPERATIONS)
 
     @classmethod
     def load(cls,path):
+        """Read version-1 studio JSON and retain its resolved file path."""
         return replace(cls.from_dict(json.loads(Path(path).read_text(encoding='utf-8'))),source_path=Path(path).resolve())
 
     @classmethod
     def from_dict(cls,data):
+        """Validate a decoded studio descriptor without importing executable classes."""
         require(isinstance(data,dict) and data.get('format')=='submediant.studio' and
                 type(data.get('version')) is int and data['version']==1,'Unsupported studio descriptor')
         require(set(data)<= {'format','version','id','semanticProfile','audio','engines','operations','instruments','buses','skin'},'Unknown studio descriptor field')
@@ -94,6 +108,7 @@ class StudioDefinition:
                    default_skin=resolve_skin(data.get('skin','atomcore')))
 
     def check(self,song: SongData):
+        """Raise IncompatibleSongError if validated song capabilities do not match."""
         problems=[]
         if self.semantic_profile!=SEMANTIC_PROFILE: problems.append('unsupported semantic profile')
         if self.audio!=AudioContract(song.sample_rate,1,16): problems.append('audio format requires mono 24 kHz signed 16-bit PCM')
@@ -117,14 +132,33 @@ class StudioDefinition:
 
 
 class StudioSession:
-    """A bound song and injected services; no mutable definition or shared cache."""
+    """A validated imported song bound to isolated rendering services.
+
+    Obtain sessions from ``Studio.session`` rather than constructing service
+    objects manually. Rendering resets per-execution buffers and observations.
+    Definitions and Config classes can be reused, while services belong to this
+    session. ``render_audio`` returns WAV bytes, not a raw PCM array."""
     def __init__(self,song: SongData,renderer: SequenceRenderer,video: VideoRenderer,definition: StudioDefinition):
         self.song,self.renderer,self.video,self.definition=song,renderer,video,definition
 
     def render_audio(self,*,trace=None,signals=None):
+        """Return verified mono 24 kHz signed 16-bit WAV bytes.
+
+        Optional ``trace`` captures a bounded RenderTrace interval; ``signals``
+        is a placement/bus observer. Each render resets observations. Clipping
+        or a mismatch with the song's approved WAV hash raises ValueError.
+        Decode the WAV with ``wave`` rather than assuming a fixed header size.
+        """
         return self.renderer.render(self.song,trace=trace,signals=signals)
 
     def render_video(self,audio,video,options: VideoOptions | None=None):
+        """Export WAV and full-song MP4 from one verified audio execution.
+
+        ``audio`` and ``video`` are destination paths; options use VideoOptions
+        from ``submediant.studio_video``. Requires Pillow and FFmpeg. Inputs
+        and outputs are checked for aliases, then files are staged before
+        publication. Each replacement is atomic; the pair is not a transaction.
+        """
         from .output_paths import check_output_paths
         options=options or VideoOptions()
         require(isinstance(options,VideoOptions),'Expected typed video options')
@@ -180,13 +214,27 @@ class StudioConfig(InstrumentConfig):
 
 
 class Studio:
-    """Reusable execution environment: one definition, many independent songs."""
+    """Reusable execution environment for already authored Wiggle sequences.
+
+    Args:
+        definition: Capability contract; omitted selects StudioDefinition.wiggle().
+        config_type: Trusted StudioConfig subclass used to create fresh per-session
+            services. Pass the class, not an existing Config instance.
+
+    Use ``session(SongData)`` to validate compatibility and bind an independent
+    performance. ``session.render_audio()`` returns verified WAV bytes. Use an
+    EquipmentStudio for newly authored note-driven performances."""
     def __init__(self,definition: StudioDefinition | None=None,config_type: type[StudioConfig]=StudioConfig):
         self.definition=definition or StudioDefinition.wiggle()
         require(isinstance(config_type,type) and issubclass(config_type,StudioConfig),'Expected a StudioConfig class')
         self.config_type=config_type
 
     def session(self,song: SongData):
+        """Validate SongData compatibility and construct an isolated StudioSession.
+
+        Raises IncompatibleSongError (a ValueError) when capabilities do not
+        match. No audio is rendered until a session render method is called.
+        """
         require(isinstance(song,SongData),'Studio.session requires validated SongData')
         self.definition.check(song)
         config=self.config_type(song,self.definition)

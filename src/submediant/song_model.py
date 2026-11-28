@@ -543,6 +543,17 @@ class RoomRouting:
 
 @dataclass(frozen=True)
 class SongData:
+    """Validated, immutable import of an authored Wiggle sequence.
+
+    Prefer ``from_json`` for JSON text/bytes or ``from_dict`` for a decoded record.
+    The imported bundles, events, room recipe, gains, and frame counts must agree
+    with the preserved ``provenance``; replacing executable fields while retaining
+    old pins is rejected. ``expected_wav_sha256`` is enforced during normal replay.
+    ``frames`` is the processing timeline and ``output_frames`` is its exported
+    prefix; both use the 24,000 Hz clock. ``to_wire`` returns a detached record.
+
+    This type imports an existing performance. To compose notes in Python, use
+    MusicalSong and EquipmentStudio instead of modifying a pinned import."""
     frames: int
     output_frames: int
     bundles: Mapping[str, AssetBundle]
@@ -601,12 +612,14 @@ class SongData:
 
     @classmethod
     def from_json(cls,data):
+        """Decode UTF-8 JSON bytes or text, validate the import, and preserve its provenance."""
         song=cls.from_dict(json.loads(data))
         object.__setattr__(song,'provenance',bytes(data) if not isinstance(data,str) else data.encode('utf-8'))
         return song
 
     @classmethod
     def from_dict(cls,s):
+        """Validate a decoded sequence record; an existing SongData passes through unchanged."""
         if isinstance(s,cls): return s
         require(isinstance(s,dict) and s.get('format')=='submediant.wiggle-sequence' and type(s.get('version')) is int and s['version']==1 and type(s.get('sampleRate')) is int and s['sampleRate']==RATE,'Unsupported sequence version')
         frames=integer(s['frames'],1,240*RATE,'frame count')

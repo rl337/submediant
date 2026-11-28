@@ -19,6 +19,10 @@ class RouteBuffer:
 
 
 class PCMReader:
+    """Open-result view of disk-backed mono signed 16-bit little-endian PCM.
+
+    ``len(reader)`` returns frames; ``tobytes()`` reads all raw samples into memory
+    without a WAV header. Access after the owning result closes is rejected."""
     def __init__(self,store,path,frames): self.store,self.path,self.frames=store,path,frames
     def __len__(self): self.store._storage.check();return self.frames
     def tobytes(self):
@@ -28,6 +32,14 @@ class PCMReader:
 
 @dataclass(frozen=True)
 class SpooledPerformanceResult:
+    """Disk-backed result returned by EquipmentSession.export.
+
+    Use as a context manager or call ``close()``. Signal readers and the temporary
+    ``wav_path`` are valid only while the result is open. ``wav`` reads the whole
+    WAV into memory; ``pcm`` is a PCMReader, not a NumPy array. Use
+    ``pcm.tobytes()`` for signed 16-bit little-endian frames, or ``copy_wav`` to
+    retain the WAV without materializing it. Copy retained data before closing.
+    The export destination is independent of this temporary storage."""
     signals: SignalStore
     wav_path: Path
     frames: int

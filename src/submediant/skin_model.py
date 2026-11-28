@@ -14,6 +14,7 @@ def _color(value):
 
 
 class MaterialStyle(Enum):
+    """Surface-material family used by typed skins; independent of audio processing."""
     ANALOG = 'analog'
     DIGITAL = 'digital'
     GLOSS_WOOD = 'gloss-wood'
@@ -22,6 +23,7 @@ class MaterialStyle(Enum):
 
 
 class SkinStyle(Enum):
+    """Select an implemented drawing family; palette changes alone do not add arbitrary geometry."""
     ATOMCORE='atomcore'
     LED_CITY='led-city'
     GUITAR='guitar'
@@ -34,6 +36,7 @@ class SkinStyle(Enum):
 
 @dataclass(frozen=True)
 class ExcerptPalette:
+    """Immutable ``#RRGGBB`` excerpt colors with exactly four source signal colors."""
     background: str
     panel: str
     edge: str
@@ -48,6 +51,7 @@ class ExcerptPalette:
 
 @dataclass(frozen=True)
 class FullSongPalette:
+    """Immutable ``#RRGGBB`` bus/text colors and a nonempty source palette for full-song video."""
     ink: str
     faint: str
     music: str
@@ -73,6 +77,11 @@ def _validate_palette(palette):
 
 @dataclass(frozen=True)
 class SkinDefinition:
+    """Immutable named appearance with typed material, renderer family, and palettes.
+
+    Own custom skins in a studio definition or a per-render option. Identity and
+    colors do not select DSP behavior. Construction validates names/colors without
+    importing Pillow; audio-only use remains independent of video dependencies."""
     id: str
     name: str
     subtitle: str

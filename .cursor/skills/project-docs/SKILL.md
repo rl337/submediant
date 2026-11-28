@@ -52,3 +52,21 @@ After public behavior changes: update `docs/reference/` (or requirements) first,
 - Use real module/CLI paths.
 - No secrets in examples; point at `.env/` + tracked examples instead.
 - Prefer relative links inside `docs/`.
+
+## Published documentation links
+
+Follow [DOC-01 through DOC-03](../../../docs/requirements/documentation-urls.md)
+when changing the Sphinx site or preparing blog citation links.
+
+- Preserve published page paths and API object/member anchors on `api.html`.
+  Use explicit labels for new citation sections and list their canonical URLs
+  in `docs/sphinx/documentation-links.rst`. Addresses show latest documentation,
+  not frozen historical behavior.
+- Retain old entries in `tests/fixtures/documentation-urls.json`; add new
+  published pages and explicit targets. If material moves, leave compatibility
+  pages and anchor aliases at the original locations.
+- Use `literalinclude` for executable Python examples so displayed and checked
+  programs agree. Document PCM formats, WAV containers, and result lifetimes.
+- Run `python scripts/check_documentation.py` with the docs extra installed
+  before publication. It checks retained targets, root exports, CLI help, and
+  the exact PCM examples as well as the warnings-as-errors Sphinx build.

@@ -16,6 +16,12 @@ class ResolvedPerformanceEvent:
 
 @dataclass(frozen=True)
 class BendPoint:
+    """A pitch offset at a frame relative to the start of one note.
+
+    ``offset_frames`` must be nonnegative and inside the note gate; ``semitones``
+    is a signed displacement in [-12, 12], not an absolute MIDI pitch. Note bend
+    points must be strictly ordered. Instrument-specific validation decides which
+    articulations are supported."""
     offset_frames: int
     semitones: float
 
@@ -26,6 +32,23 @@ class BendPoint:
 
 @dataclass(frozen=True)
 class Note:
+    """An immutable pitched event on the 24,000 Hz score clock.
+
+    Args:
+        id: Unique event identifier within its part.
+        start_frame: Absolute, zero-based attack frame.
+        duration_frames: Positive gate length; natural instrument decay can outlast it.
+        pitch: MIDI note number in [0, 127].
+        velocity: Dimensionless attack strength in [0, 1].
+        voice: Instrument-specific lane, such as ``string-1`` or ``bar-65``.
+            Notes on the same lane must not overlap within a part.
+        slide_from: Previous same-voice note ID for a contiguous string slide.
+        bends: Ordered pitch offsets relative to this note's attack.
+        finger_lift: Whether to include the instrument's finger-lift articulation.
+
+    Construction validates general bounds; studio planning also validates the
+    instrument's pitch range, voice names, and supported articulations. A Note
+    alone contains no instrument implementation and produces no audio."""
     id: str
     start_frame: int
     duration_frames: int
@@ -52,12 +75,14 @@ class Note:
 
 
 class StrumDirection(Enum):
+    """Order in which numbered strings attack: DOWN ascending, UP descending."""
     DOWN='down'
     UP='up'
 
 
 @dataclass(frozen=True)
 class StringPitch:
+    """One MIDI pitch on a numbered ``string-1`` through ``string-12`` voice."""
     voice: str
     pitch: int
     def __post_init__(self):
@@ -67,6 +92,12 @@ class StringPitch:
 
 @dataclass(frozen=True)
 class StrummedChord:
+    """A chord expanded into individual string Note events.
+
+    The first attack occurs at ``start_frame`` and the last at
+    ``start_frame + spread_frames``. Each generated note ends at the chord's
+    common gate end. ``direction`` controls numeric string order; ``strings``
+    requires 2–12 unique StringPitch voices. Call ``expand()`` to obtain notes."""
     id: str
     start_frame: int
     duration_frames: int
@@ -95,6 +126,14 @@ class StrummedChord:
 
 @dataclass(frozen=True)
 class MusicalPart:
+    """An immutable collection of events for one instrument family.
+
+    ``id`` is the key used by PerformanceBinding. ``family`` is an
+    InstrumentFamily from ``submediant.component_model``. ``notes`` contains
+    pitched Note/BowedNote events, sorted by attack, voice, and ID. ``events``
+    contains drum/cymbal/control events and requires a separate PERCUSSION part
+    with no pitched notes. IDs are unique within each event collection. Overlap
+    is allowed across different voices, but not within one pitched voice."""
     id: str
     family: InstrumentFamily
     notes: tuple[Note,...]
@@ -122,6 +161,22 @@ class MusicalPart:
 
 @dataclass(frozen=True)
 class MusicalSong:
+    """An authored score independent of equipment and routing.
+
+    Args:
+        title: Nonempty display title.
+        duration_frames: Authored score length at 24,000 frames per second.
+            All gates and attacks must fit; rendered instrument/effect tails may
+            extend the output beyond this length.
+        parts: One to sixteen uniquely named MusicalPart objects.
+        sample_rate: Must be 24,000; the current output profile is mono.
+        source_path: Optional origin used to protect input files during export.
+        tempo_bpm: Optional constant tempo, required for beat-scoped phrases.
+        phrases: Nonoverlapping directions for the selected parts.
+
+    Construct this type directly to compose a new performance. Use ``load`` or
+    ``from_dict`` for a ``submediant.performance`` version-1 document. This is
+    separate from SongData, which imports an already authored Wiggle sequence."""
     title: str
     duration_frames: int
     parts: tuple[MusicalPart,...]
@@ -155,10 +210,13 @@ class MusicalSong:
 
 
     @classmethod
-    def load(cls,path): return replace(cls.from_dict(json.loads(Path(path).read_text())),source_path=Path(path))
+    def load(cls,path):
+        """Load a version-1 musical score JSON file and retain its source path."""
+        return replace(cls.from_dict(json.loads(Path(path).read_text())),source_path=Path(path))
 
     @classmethod
     def from_dict(cls,data):
+        """Validate score JSON, expanding strums and decoding typed notes and directions."""
         record(data,('format','version','title','sampleRate','durationFrames','parts'),('tempoBpm','phrases'))
         require(data['format']=='submediant.performance' and type(data['version']) is int and data['version']==1,'Unsupported musical song format')
         require(isinstance(data['parts'],list) and 0<len(data['parts'])<=16,'Expected 1-16 musical parts')
@@ -189,6 +247,10 @@ class MusicalSong:
 
 @dataclass(frozen=True)
 class PartAssignment:
+    """Bind a musical part ID to one equipment device ID.
+
+    Both names refer to existing objects when a session is planned. Bindings are
+    explicit: part names never select instrument implementations implicitly."""
     part: str
     device: str
 
@@ -197,6 +259,13 @@ class PartAssignment:
 
 @dataclass(frozen=True)
 class PerformanceBinding:
+    """Immutable, one-to-one assignments from score parts to devices.
+
+    ``assignments`` contains PartAssignment objects. A part can occur only once,
+    and multiple parts cannot share one instrument. Session planning checks that
+    all score parts are assigned and that their families match the selected
+    devices. ``source_path`` records an optional binding file for export protection.
+    Use ``load`` or ``from_dict`` for version-1 ``submediant.binding`` JSON."""
     assignments: tuple[PartAssignment,...]
     source_path: Path | None=field(default=None,compare=False)
 
@@ -208,10 +277,13 @@ class PerformanceBinding:
         object.__setattr__(self,'assignments',tuple(sorted(self.assignments,key=lambda a:a.part)))
 
     @classmethod
-    def load(cls,path): return replace(cls.from_dict(json.loads(Path(path).read_text())),source_path=Path(path))
+    def load(cls,path):
+        """Read version-1 binding JSON and retain its origin for export protection."""
+        return replace(cls.from_dict(json.loads(Path(path).read_text())),source_path=Path(path))
 
     @classmethod
     def from_dict(cls,data):
+        """Validate version-1 part-to-device assignment JSON and freeze the assignments."""
         record(data,('format','version','assignments'))
         require(data['format']=='submediant.binding' and type(data['version']) is int and data['version']==1,'Unsupported binding format')
         require(isinstance(data['assignments'],list),'Expected assignment list')

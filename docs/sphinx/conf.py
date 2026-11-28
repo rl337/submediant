@@ -12,3 +12,5 @@ html_theme_options = {"logo_name": False}
 html_title = "Submediant documentation"
 autodoc_typehints = "description"
 autodoc_member_order = "bysource"
+
+html_baseurl = "https://rl337.org/submediant/"

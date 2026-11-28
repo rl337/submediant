@@ -1,4 +1,13 @@
-"""Wiggle graph and sequence interoperability for Python."""
+"""Offline audio synthesis and verified Wiggle performance playback.
+
+Compose notes with MusicalSong, bind them to EquipmentStudio instruments, and
+call ``studio.session(song, binding).render()`` for mono 24 kHz signed 16-bit
+PCM. Replay an imported SongData through Studio for verified WAV bytes, or use
+render_recipe/render_asset for graph-level integer sample arrays. No audio-only
+entry point requires Pillow or FFmpeg. See the Python integration guide at
+https://rl337.org/submediant/python-api.html for executable examples and the
+distinction between sample arrays, raw PCM bytes, and WAV containers.
+"""
 from .sequence import replay, render_asset
 from .trace import RenderTrace
 from .wiggle_vm import render_recipe

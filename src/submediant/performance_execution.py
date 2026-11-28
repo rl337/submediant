@@ -154,6 +154,21 @@ class PerformancePlanner:
 
 @dataclass(frozen=True)
 class PerformanceResult:
+    """In-memory equipment-render output and measured signal observations.
+
+    ``wav`` is a complete mono, 24 kHz, signed 16-bit WAV file as bytes.
+    ``pcm`` is a read-only one-dimensional NumPy array with dtype ``<i2`` and
+    shape ``(frames,)``. Values are signed integer samples, not floats.
+    ``signals`` maps SignalRef to measured, pre-quantization float64 device
+    signals, separate from final integer PCM. ``render_id`` identifies the
+    effective score, equipment, implementations, interpretation, audio format,
+    and NumPy version. ``wav_sha256`` hashes the whole WAV container. ``plan``
+    is the effective execution plan including output tails and presentation.
+
+    ``frames`` includes ringing/effect tails. This batch result retains all
+    observations in memory and has an observation-size limit. Its ``close`` is a
+    no-op, but the context-manager convention also works with the disk-backed
+    result returned by EquipmentSession.export."""
     wav: bytes
     pcm: np.ndarray
     signals: Mapping[SignalRef,np.ndarray]

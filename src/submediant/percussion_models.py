@@ -54,6 +54,7 @@ class AcousticPiece(PercussionPiece,ABC):
 
 @dataclass(frozen=True)
 class DrumDefinition(AcousticPiece,ABC):
+    """A calibrated non-cymbal percussion piece with pitch, damping, and noise controls."""
     def __post_init__(self):
         super().__post_init__();require(isinstance(self.profile,(MembraneBandProfile,KickProfile,SnareProfile)),'Drum/model mismatch')
         require(self.controls.brightness.as_dsp_float()==0,'Drum brightness is part of its calibrated profile')
@@ -88,6 +89,7 @@ class KickDefinition(DrumDefinition):
 
 @dataclass(frozen=True)
 class SnareDefinition(DrumDefinition,ABC):
+    """Calibrated snare piece with the wire topology required by its profile."""
     profile: AcousticProfile=field(default=ROCK_PROFILES.snare,kw_only=True)
     def __post_init__(self):
         super().__post_init__();require(isinstance(self.profile,SnareProfile),'Expected accent/ghost snare profile')
@@ -113,6 +115,7 @@ class ZoneVoicing:
 
 @dataclass(frozen=True)
 class CymbalDefinition(AcousticPiece,ABC):
+    """Calibrated cymbal with zone-specific voicing and frame-based choke release."""
     profile: AcousticProfile=field(default=ROCK_PROFILES.crash,kw_only=True)
     zones: tuple[ZoneVoicing,...]=(ZoneVoicing(StrikeZone.BELL,.9,1.35,.25),ZoneVoicing(StrikeZone.BOW,1,1,1),ZoneVoicing(StrikeZone.EDGE,1,.8,1.25))
     choke_frames: int=120
@@ -148,6 +151,7 @@ class HiHatAssembly:
 
 @dataclass(frozen=True)
 class HiHatDefinition(CymbalDefinition,ABC):
+    """Cymbal assembly with persistent open/closed control and calibrated hi-hat profile."""
     profile: AcousticProfile=field(default=ROCK_PROFILES.hat,kw_only=True)
     assembly: HiHatAssembly=HiHatAssembly()
     def __post_init__(self):
@@ -213,6 +217,7 @@ def piece_component(piece,path):
 
 @dataclass(frozen=True)
 class RockDrumKitDefinition(legacy.RockDrumKitDefinition):
+    """Configured acoustic percussion kit with versioned synthesis profiles and typed pieces."""
     model_version: str='2'
     MODEL_VERSIONS: ClassVar[tuple[str,...]]=('2',)
     piece_definitions: tuple[PercussionPiece,...]=field(default_factory=rock_pieces)

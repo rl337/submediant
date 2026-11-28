@@ -22,8 +22,19 @@ class NodeTrace:
 class RenderTrace:
     """Capture a frame interval, optionally focused on one (bundle, asset_id).
 
+    Args:
+        start_frame: Inclusive sample offset on the 24 kHz output clock.
+        stop_frame: Exclusive sample offset, or None for the full output end.
+        focus: Optional ``(bundle, asset_id)`` limiting node observations.
+        sample_budget: Maximum total copied samples across nodes and buses.
+
     Node samples are before outer trim/gain (but captured only when routed
-    into that occurrence). Signal busses show the actual timeline mixer.
+    into that occurrence). The populated ``signals`` dictionary contains
+    read-only int32 music, drums, room, and output bus slices. ``nodes`` and
+    ``events`` describe observed placements. This captures observations only;
+    replay still renders and verifies the complete performance. Reusing a
+    trace clears its prior observations. Invalid bounds or an exceeded budget
+    raise ValueError.
     """
     start_frame: int = 0
     stop_frame: int | None = None

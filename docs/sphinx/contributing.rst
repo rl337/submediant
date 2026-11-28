@@ -1,13 +1,27 @@
 Building the documentation
 ==========================
 
-Use Python 3.12 for the documentation toolchain. From the repository root, install the documentation dependencies and build::
+Use Python 3.12 for the documentation toolchain. From the repository root,
+create an isolated documentation environment and build::
 
-   python -m pip install '.[docs]'
-   python -m sphinx -W --keep-going -b html docs/sphinx build/docs/html
+   python3.12 -m venv build/docs-venv
+   . build/docs-venv/bin/activate
+   python -m pip install -e '.[docs]'
+   python scripts/check_documentation.py
 
 Open ``build/docs/html/index.html`` in a browser. Generated HTML stays under the
 ignored ``build/`` directory.
+
+This command builds Sphinx with warnings treated as errors, checks the retained
+page/fragment inventory, verifies root-export coverage and CLI help coverage,
+and runs the exact Python examples included in the integration guide. It
+requires no FFmpeg. For a faster prose-only preview, run::
+
+   python -m sphinx -W --keep-going -b html docs/sphinx build/docs/html
+
+Published addresses follow :doc:`documentation-links`. Keep old entries in
+``tests/fixtures/documentation-urls.json`` and add newly published page/anchor
+targets; do not remove entries to make a broken-link check pass.
 
 API documentation follows the package's explicit exports and their docstrings.
 Add or improve docstrings alongside code changes. This site uses a dedicated

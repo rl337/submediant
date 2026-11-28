@@ -60,6 +60,7 @@ def identity(value):
 
 
 class InstrumentFamily(Enum):
+    """Semantic musical input family used to validate a score part against its instrument."""
     STRING='string'
     PERCUSSION='percussion'
 
@@ -92,6 +93,12 @@ class Port:
 
 @dataclass(frozen=True)
 class SignalRef:
+    """Identify one observed port by its root-to-child component path.
+
+    ``path`` is an immutable tuple of 1–8 component IDs; ``port`` is the exposed
+    signal name at that component. Equipment results use these objects as
+    signal-map keys, independently of presentation labels.
+    """
     path: tuple[str,...]
     port: str
 
@@ -109,6 +116,7 @@ class DisplayKind(Enum):
 
 
 class DisplayOrientation(Enum):
+    """Horizontal or vertical direction of a component display readout."""
     HORIZONTAL='horizontal'
     VERTICAL='vertical'
 
