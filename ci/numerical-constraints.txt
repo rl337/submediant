@@ -1,0 +1,4 @@
+# Qualified macOS ARM64 numerical stack for the strict float64 response pins.
+# Do not update these independently of native-model qualification.
+numpy==2.5.5
+scipy==1.18.1

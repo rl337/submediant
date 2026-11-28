@@ -78,8 +78,42 @@ launcher. The documented runtime uses a local Python virtual environment.
 The inherited Docker workflow guidance and ``.dockerignore`` do not supply a
 container runtime for Submediant.
 
-The Python conformance workflow runs on a GitHub-hosted Ubuntu runner. It
-installs FFmpeg with ``apt-get``, installs ``.[video,research]``, and runs the
-unit tests. The documentation workflow uses Python 3.12 and ``.[docs]`` to
+The full Python conformance workflow runs on a GitHub-hosted macOS ARM64 runner
+with the qualified numerical environment described below. The documentation
+workflow remains on Ubuntu and uses Python 3.12 and ``.[docs]`` to
 build Sphinx HTML and render the component gallery with Pillow. It does not
 need FFmpeg or the video extra.
+
+.. _qualified-conformance:
+
+Qualified numerical conformance
+-------------------------------
+
+The complete test suite includes exact little-endian float64 response hashes.
+The current qualified environment is macOS ARM64, Python 3.13.18,
+NumPy 2.5.5, and SciPy 1.18.1. The workflow records and checks that environment
+before running every test; ``ci/numerical-constraints.txt`` pins the numerical
+dependencies. FFmpeg is available through Homebrew on the runner.
+
+For the same local conformance environment, select Python 3.13.18 on macOS
+ARM64, make FFmpeg available, then run from the repository root::
+
+   python3.13 -m venv build/conformance-venv
+   . build/conformance-venv/bin/activate
+   python -m pip install -c ci/numerical-constraints.txt '.[video,research]'
+   python -m unittest discover -s tests -v
+
+These float64 hashes qualify an environment; they do not promise byte-identical
+intermediate floating-point values across operating systems or architectures.
+Matching only NumPy and SciPy versions is insufficient. Native marimba kernel
+preparation enforces the accepted response hashes during rendering too: an
+unqualified environment can fail with a response-pin mismatch, including on
+Linux. This is a runtime support boundary, not just a test-suite restriction.
+
+The broader Python installation requirement remains 3.10+ for the package's
+other supported APIs. The Ubuntu documentation job independently checks the
+public integer-PCM playback example, the programmatic xylophone example, and
+the component renderer; it does not qualify native marimba on Linux. Do not
+replace accepted pins or disable their assertions to accommodate another
+environment. Portability of the native float64 profiles requires its own
+validation effort.

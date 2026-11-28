@@ -671,7 +671,9 @@
     "submediant.studio_video.VideoOptions.title"
   ],
   "contributing.html": [],
-  "runtime-setup.html": [],
+  "runtime-setup.html": [
+    "qualified-conformance"
+  ],
   "cli.html": [
     "command-line",
     "cli-audio",
