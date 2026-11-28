@@ -12,11 +12,13 @@ create an isolated documentation environment and build::
 Open ``build/docs/html/index.html`` in a browser. Generated HTML stays under the
 ignored ``build/`` directory.
 
-This command builds Sphinx with warnings treated as errors, checks the retained
+This command generates the rendered component PNG gallery with Pillow, builds
+Sphinx with warnings treated as errors, checks the retained
 page/fragment inventory, verifies root-export coverage and CLI help coverage,
 and runs the exact Python examples included in the integration guide. It
 requires no FFmpeg. For a faster prose-only preview, run::
 
+   python docs/sphinx/examples/render_components.py
    python -m sphinx -W --keep-going -b html docs/sphinx build/docs/html
 
 Published addresses follow :doc:`documentation-links`. Keep old entries in

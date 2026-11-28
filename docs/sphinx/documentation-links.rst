@@ -28,6 +28,12 @@ Python examples
 API reference
 -------------
 
+* `Component skins and rendered widgets <https://rl337.org/submediant/component-rendering.html>`_
+* `Skin gallery <https://rl337.org/submediant/component-rendering.html#component-skin-gallery>`_
+* `Knob example <https://rl337.org/submediant/component-rendering.html#widget-knob>`_
+* `Slider and fader examples <https://rl337.org/submediant/component-rendering.html#widget-slider>`_
+* `Buttons, switches, and the legacy selector <https://rl337.org/submediant/component-rendering.html#buttons-and-switches>`_
+
 Public objects retain ``api.html#submediant.Name`` targets, including these
 common integration entry points:
 

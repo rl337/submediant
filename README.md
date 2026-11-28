@@ -71,7 +71,7 @@ The [sequence format](docs/architecture/sequence-format.md) specifies PCM and ti
 
 ## API documentation
 
-[Generate PCM from Python](https://rl337.org/submediant/python-api.html), browse the [public API reference](https://rl337.org/submediant/api.html), or see the [CLI commands and examples](https://rl337.org/submediant/cli.html). [Stable citation links](https://rl337.org/submediant/documentation-links.html) are available for blog posts. Sphinx documentation is deployed by GitHub Actions after pushes to `main`. To build and verify locally with Python 3.12:
+[Generate PCM from Python](https://rl337.org/submediant/python-api.html), browse the [public API reference](https://rl337.org/submediant/api.html), explore the [component rendering and widget gallery](https://rl337.org/submediant/component-rendering.html), or see the [CLI commands and examples](https://rl337.org/submediant/cli.html). [Stable citation links](https://rl337.org/submediant/documentation-links.html) are available for blog posts. Sphinx documentation is deployed by GitHub Actions after pushes to `main`. To build and verify locally with Python 3.12:
 
 ```sh
 python -m pip install -e '.[docs]'

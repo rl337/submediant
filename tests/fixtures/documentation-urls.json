@@ -689,5 +689,33 @@
   ],
   "documentation-links.html": [
     "stable-documentation-links"
+  ],
+  "component-rendering.html": [
+    "component-rendering",
+    "component-declarations",
+    "component-skin-gallery",
+    "skin-atomcore",
+    "skin-led-city",
+    "skin-guitar",
+    "skin-diagnostic",
+    "skin-amp",
+    "skin-mixer",
+    "skin-drum-machine",
+    "skin-bass",
+    "skin-navy",
+    "component-widgets",
+    "widget-knob",
+    "widget-slider",
+    "widget-readout",
+    "widget-status",
+    "widget-waveform",
+    "widget-meter",
+    "widget-led-strip",
+    "widget-vertical-led",
+    "widget-drum-pad",
+    "widget-range-examples",
+    "buttons-and-switches",
+    "component-presentation",
+    "component-painting"
   ]
 }

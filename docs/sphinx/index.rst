@@ -37,6 +37,7 @@ distinction between local execution and CI.
    runtime-setup
    cli
    python-api
+   component-rendering
    api
    documentation-links
    contributing

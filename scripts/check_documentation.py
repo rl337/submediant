@@ -115,9 +115,18 @@ def main():
     # Remove stale pages/source assets so this directory is the exact artifact.
     if HTML.exists():
         shutil.rmtree(HTML)
+    gallery = runpy.run_path(str(ROOT / 'docs/sphinx/examples/render_components.py'))
+    manifest = gallery['main'](ROOT / 'build/docs/components')
     subprocess.run([sys.executable, '-m', 'sphinx', '-E', '-a', '-W', '--keep-going',
                     '-b', 'html', 'docs/sphinx', str(HTML)], check=True, cwd=ROOT)
     check_urls()
+    from PIL import Image
+    for entry in manifest:
+        path = HTML / '_images' / entry['file']
+        assert path.is_file(), f'Gallery image was not published: {path}'
+        with Image.open(path) as image:
+            assert image.size == tuple(entry['size']) and min(image.size) > 0, path
+    print(f'Checked {len(manifest)} published component images')
     check_cli()
     check_examples()
     print(f'Documentation checks passed in {perf_counter() - started:.1f}s')

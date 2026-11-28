@@ -81,4 +81,5 @@ container runtime for Submediant.
 The Python conformance workflow runs on a GitHub-hosted Ubuntu runner. It
 installs FFmpeg with ``apt-get``, installs ``.[video,research]``, and runs the
 unit tests. The documentation workflow uses Python 3.12 and ``.[docs]`` to
-build Sphinx HTML; it does not need FFmpeg or the video extra.
+build Sphinx HTML and render the component gallery with Pillow. It does not
+need FFmpeg or the video extra.
