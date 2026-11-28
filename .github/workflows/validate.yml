@@ -7,14 +7,16 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
         with:
+          version: '0.13.9'
           python-version: '3.13.18'
+      - run: uv venv --python 3.13.18 build/conformance-venv
       - run: command -v ffmpeg || brew install ffmpeg
-      - run: python -m pip install -c ci/numerical-constraints.txt '.[video,research]'
+      - run: uv pip install --python build/conformance-venv/bin/python -c ci/numerical-constraints.txt '.[video,research]'
       - name: Verify qualified numerical environment
         run: |
-          python - <<'PY'
+          build/conformance-venv/bin/python - <<'PY'
           import platform
           import sys
           import numpy
@@ -28,4 +30,4 @@ jobs:
           assert sys.version_info[:3] == (3, 13, 18)
           assert (numpy.__version__, scipy.__version__) == (profile.numpy_version, profile.scipy_version)
           PY
-      - run: python -m unittest discover -s tests -v
+      - run: build/conformance-venv/bin/python -m unittest discover -s tests -v

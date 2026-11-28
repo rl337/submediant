@@ -94,13 +94,15 @@ The current qualified environment is macOS ARM64, Python 3.13.18,
 NumPy 2.5.5, and SciPy 1.18.1. The workflow records and checks that environment
 before running every test; ``ci/numerical-constraints.txt`` pins the numerical
 dependencies. FFmpeg is available through Homebrew on the runner.
+The job uses uv 0.13.9 to provision Python 3.13.18; GitHub's setup-python
+distribution does not provide that patch version for the selected ARM64 runner.
 
 For the same local conformance environment, select Python 3.13.18 on macOS
-ARM64, make FFmpeg available, then run from the repository root::
+ARM64, make FFmpeg available, then run from the repository root. With uv, use::
 
-   python3.13 -m venv build/conformance-venv
+   uv venv --python 3.13.18 build/conformance-venv
+   uv pip install --python build/conformance-venv/bin/python -c ci/numerical-constraints.txt '.[video,research]'
    . build/conformance-venv/bin/activate
-   python -m pip install -c ci/numerical-constraints.txt '.[video,research]'
    python -m unittest discover -s tests -v
 
 These float64 hashes qualify an environment; they do not promise byte-identical
