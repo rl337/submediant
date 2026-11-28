@@ -98,8 +98,10 @@ class SympatheticResonanceTests(unittest.TestCase):
             native=service.factory.create_audio_component(dry).process(notes,{},frames).outputs['out']
             np.testing.assert_allclose(whole['dry'],native,atol=2e-15,rtol=2e-12)
             self.assertGreater(np.linalg.norm(whole['sympathetic']),0)
-            blocks=np.concatenate([b.outputs['out'] for b in component.audio_blocks(notes,{},frames,BlockOptions(513))])
-            np.testing.assert_array_equal(whole['out'],blocks)
+            blocks=list(component.audio_blocks(notes,{},frames,BlockOptions(513)))
+            for port,values in whole.items():
+                with self.subTest(stage=p.stage,port=port):
+                    np.testing.assert_array_equal(values,np.concatenate([b.outputs[port] for b in blocks]))
         model=GuitarPhysicsModel();base=ModelingRequest('g','G',model,'Authored','none','identity',40)
         candidate,_=service.run(base.derive({'resonance':profile().payload()}))
         with tempfile.TemporaryDirectory() as directory:

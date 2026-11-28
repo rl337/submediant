@@ -30,4 +30,6 @@ jobs:
           assert sys.version_info[:3] == (3, 13, 18)
           assert (numpy.__version__, scipy.__version__) == (profile.numpy_version, profile.scipy_version)
           PY
+      - name: Check block partition conformance
+        run: PYTHONPATH=tests build/conformance-venv/bin/python -m unittest test_sympathetic_resonance.SympatheticResonanceTests.test_cross_family_stages_and_fresh_playback -v
       - run: build/conformance-venv/bin/python -m unittest discover -s tests -v
