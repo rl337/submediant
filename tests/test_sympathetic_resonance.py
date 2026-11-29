@@ -8,11 +8,23 @@ from submediant.guitar_candidate import GuitarPhysicsModel
 from submediant.instrument_candidate import CandidateConfig,CandidateFactory,InstrumentCandidate
 from submediant.physical_modeler import ModelingRequest,PhysicalModelerConfig,PhysicalModeler
 from submediant.performance_model import Note
-from submediant.audio_component import BlockOptions
+from submediant.audio_component import AudioBlock,BlockOptions
 
 
 def profile(stage='guitar-pre-electrical',gain=.2,opened=True):
     return ResonanceProfile((ResonanceReceiver('string-2',(ResonanceMode(220,.02,1),),(ResonanceRoute('string-1',1),),gain,opened),),stage,'Synthetic test hypothesis',24)
+
+
+def partitioned(component,notes,frames,pattern):
+    state=component.block_state(notes,frames);parts={};cursor=0;index=0
+    try:
+        while cursor<frames:
+            count=min(pattern[index%len(pattern)],frames-cursor)
+            result=component.process_block(notes,{},AudioBlock(cursor,count,frames),state)
+            for port,values in result.outputs.items():parts.setdefault(port,[]).append(values)
+            cursor+=count;index+=1
+        return {port:np.concatenate(values) for port,values in parts.items()}
+    finally:component.release_block_state(state)
 
 
 class SympatheticResonanceTests(unittest.TestCase):
@@ -98,10 +110,13 @@ class SympatheticResonanceTests(unittest.TestCase):
             native=service.factory.create_audio_component(dry).process(notes,{},frames).outputs['out']
             np.testing.assert_allclose(whole['dry'],native,atol=2e-15,rtol=2e-12)
             self.assertGreater(np.linalg.norm(whole['sympathetic']),0)
-            blocks=list(component.audio_blocks(notes,{},frames,BlockOptions(513)))
-            for port,values in whole.items():
-                with self.subTest(stage=p.stage,port=port):
-                    np.testing.assert_array_equal(values,np.concatenate([b.outputs[port] for b in blocks]))
+            for pattern in ((513,),(2047,),(2048,),(2049,),(1,127,2047,3,513,2049,17)):
+                blocks=partitioned(component,notes,frames,pattern)
+                for port,values in whole.items():
+                    with self.subTest(stage=p.stage,port=port,partition=pattern):
+                        np.testing.assert_array_equal(values,blocks[port])
+            fresh=service.factory.create_audio_component(candidate).process(notes,{},frames).outputs
+            for port in whole:np.testing.assert_array_equal(whole[port],fresh[port])
         model=GuitarPhysicsModel();base=ModelingRequest('g','G',model,'Authored','none','identity',40)
         candidate,_=service.run(base.derive({'resonance':profile().payload()}))
         with tempfile.TemporaryDirectory() as directory:
@@ -112,6 +127,53 @@ class SympatheticResonanceTests(unittest.TestCase):
         class Config(CandidateConfig):
             def get_sympathetic_resonance_class(self):return Alternate
         with self.assertRaises(ValueError):get_injector(Config()).inject(CandidateFactory).create_audio_component(candidate)
+
+    def test_prepared_tiles_are_bounded_owned_and_released(self):
+        service=get_injector(PhysicalModelerConfig()).inject(PhysicalModeler)
+        candidate,_=service.run(ModelingRequest('g','G',GuitarPhysicsModel(),'Authored','none','identity',40).derive({'resonance':profile().payload()}))
+        component=service.factory.create_audio_component(candidate);notes=(Note('n',0,1000,40,.4,'string-1'),)
+        state=component.block_state(notes,5000)
+        try:
+            for invalid in (AudioBlock(1,1,5000),AudioBlock(0,1,5001)):
+                with self.assertRaisesRegex(ValueError,'Nonsequential'):component.process_block(notes,{},invalid,state)
+            first=component.process_block(notes,{},AudioBlock(0,1,5000),state)
+            tile=state['tile']
+            self.assertLessEqual(max(len(v) for v in tile.outputs.values()),2048)
+            for port,values in first.outputs.items():self.assertFalse(np.shares_memory(values,tile.outputs[port]))
+            second=component.process_block(notes,{},AudioBlock(1,1,5000),state)
+            self.assertIs(state['tile'],tile)
+            self.assertEqual(state['engine']['cursor'],2048)
+            with self.assertRaisesRegex(ValueError,'Nonsequential'):component.process_block(notes,{},AudioBlock(0,1,5000),state)
+            self.assertEqual(len(second.outputs['out']),1)
+        finally:component.release_block_state(state)
+        self.assertEqual(state,{})
+
+    def test_receiver_step_limit_preserves_canonical_windows(self):
+        from submediant.ukulele_profile import load_ukulele_profile
+        class RecordingEngine(SympatheticResonance):
+            def __init__(self,options: ResonanceOptions):
+                super().__init__(options);self.counts=[]
+            def advance(self,state,drives,first):
+                self.counts.append(len(next(iter(drives.values()))))
+                return super().advance(state,drives,first)
+        class Config(PhysicalModelerConfig):
+            def get_sympathetic_resonance_class(self):return RecordingEngine
+            def get_resonance_options(self):return ResonanceOptions(max_block_frames=127)
+        request=ModelingRequest('u','U',load_ukulele_profile(),'Authored','none','identity',40).derive({'resonance':profile(stage='ukulele-endpoint').payload()})
+        normal=get_injector(PhysicalModelerConfig()).inject(PhysicalModeler)
+        candidate,_=normal.run(request);notes=(Note('n',0,1000,67,.3,'string-1'),)
+        expected=normal.factory.create_audio_component(candidate).process(notes,{},10000).outputs
+        limited=get_injector(Config()).inject(PhysicalModeler)
+        candidate,_=limited.run(request);component=limited.factory.create_audio_component(candidate)
+        for pattern in ((17,),(2049,),(1,127,2047,3,513)):
+            limited.factory.resonance.counts.clear()
+            actual=partitioned(component,notes,10000,pattern)
+            for port in expected:
+                with self.subTest(port=port,partition=pattern):np.testing.assert_array_equal(expected[port],actual[port])
+            counts=limited.factory.resonance.counts
+            self.assertEqual(sum(counts),10000)
+            self.assertLessEqual(max(counts),127)
+            self.assertLess(counts[-1],127)
 
     def test_modeler_rejects_wrong_stage_and_unsupported_fit(self):
         service=get_injector(PhysicalModelerConfig()).inject(PhysicalModeler)

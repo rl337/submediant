@@ -61,7 +61,12 @@ class ResonanceDrive:
 
 
 class ResonantInstrument(AudioComponent):
-    implementation_id='submediant.observation-resonant-instrument-v1'
+    """Prepared offline timeline with canonical, bounded evaluation windows.
+
+    Notes and availability controls are fixed before playback. Caller block
+    sizes partition delivery, not source/FIR arithmetic or receiver advancement.
+    """
+    implementation_id='submediant.observation-resonant-instrument-v2'
     def __init__(self,dry,drive,profile,controls,engine):
         self.dry,self.drive,self.profile,self.controls,self.engine=dry,drive,profile,tuple(controls),engine
     def block_state(self,notes,frames):
@@ -73,9 +78,31 @@ class ResonantInstrument(AudioComponent):
             wet_bound=sum(r.gain*sum(a.weight*bounds[a.source] for a in r.routes) for r in self.profile.receivers)
             require((dry_bound+wet_bound)*sum(abs(kernel))<.98,'Combined dry/sympathetic headroom exceeded')
             state['dry']=self.dry.block_state(notes,frames);state['engine']=self.engine.state(self.profile,self.controls,frames)
-            state['history']=np.zeros(len(kernel)-1);return state
+            state['history']=np.zeros(len(kernel)-1)
+            state.update(cursor=0,frames=frames,notes=tuple(notes),tile=None,quantum=2048)
+            return state
         except BaseException:self.release_block_state(state);raise
     def process_block(self,notes,inputs,block,state):
+        require(not inputs,'Resonant instrument has no external audio inputs')
+        require(block.start==state['cursor'] and block.total==state['frames'],'Nonsequential resonant blocks')
+        outputs={};cursor=block.start
+        while cursor<block.end:
+            tile=state['tile']
+            if tile is None or cursor==state['tile_block'].end:
+                # Always anchor at the previous canonical boundary, including
+                # a partial final tile. Long FIR dot reductions can otherwise
+                # round differently for different caller window lengths.
+                window=AudioBlock(cursor,min(state['quantum'],state['frames']-cursor),state['frames'])
+                tile=self._process_window(state['notes'],{},window,state)
+                state['tile'],state['tile_block']=tile,window
+            window=state['tile_block'];stop=min(block.end,window.end)
+            for port,values in tile.outputs.items():
+                if port not in outputs:outputs[port]=np.zeros(block.frames)
+                outputs[port][cursor-block.start:stop-block.start]=values[cursor-window.start:stop-window.start]
+            cursor=stop
+        state['cursor']=block.end
+        return DeviceAudio(outputs,{})
+    def _process_window(self,notes,inputs,block,state):
         require(not inputs,'Resonant instrument has no external audio inputs')
         if self.drive.stage=='guitar-pre-electrical':
             start=max(0,block.start-127);source=self.drive.bank.source_window(state['source'],start,block.end)
@@ -88,7 +115,18 @@ class ResonantInstrument(AudioComponent):
             dry=np.convolve(source,kernel)[block.start-start:block.end-start]
         else:dry=self.dry.process_block(notes,{},block,state['dry']).outputs['out']
         drives=self.drive.window(state['source'],block.start,block.end)
-        receivers=self.engine.advance(state['engine'],drives,block.start);wet=sum(receivers.values(),np.zeros(block.frames))
+        limit=self.engine.options.max_block_frames
+        if block.frames<=limit:receivers=self.engine.advance(state['engine'],drives,block.start)
+        else:
+            # Receiver step limits do not change the canonical source/FIR
+            # windows or their lookback budget. Controls remain sample-scoped.
+            pieces={}
+            for first in range(block.start,block.end,limit):
+                last=min(block.end,first+limit)
+                part=self.engine.advance(state['engine'],{v:s[first-block.start:last-block.start] for v,s in drives.items()},first)
+                for voice,values in part.items():pieces.setdefault(voice,[]).append(values)
+            receivers={v:np.concatenate(parts) for v,parts in pieces.items()}
+        wet=sum(receivers.values(),np.zeros(block.frames))
         kernel=self.drive.kernel;history=state['history'];joined=np.r_[history,wet]
         if len(joined)<len(kernel):joined=np.pad(joined,(0,len(kernel)-len(joined)))
         observed=np.convolve(joined,kernel)[len(history):len(history)+block.frames]

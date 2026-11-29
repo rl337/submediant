@@ -119,3 +119,12 @@ the component renderer; it does not qualify native marimba on Linux. Do not
 replace accepted pins or disable their assertions to accommodate another
 environment. Portability of the native float64 profiles requires its own
 validation effort.
+
+Sympathetic-resonance adapters evaluate source and body filtering on a canonical
+2,048-frame timeline, then deliver the requested block sizes from that bounded
+window. Smaller receiver-step limits are applied inside those windows. This
+preserves exact samples across caller block partitions without relaxing the
+float64 comparisons. The adapter implementation identity is version 2; saved
+resonant candidates declaring the old runtime identity must be re-created from
+their model definitions before playback. The default 2,048-frame output is
+preserved, and the accepted instrument response pins are unchanged.

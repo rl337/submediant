@@ -221,5 +221,5 @@ class PhysicalCedarFactory(CedarFactory):
         self.compiler,self.options,self.handling,self.engine,self.execution=compiler,options,handling,engine,execution
     def implementation_identity(self):
         pin=sha256(files('submediant').joinpath('data/cedar/effective-v1.json').read_bytes()).hexdigest()
-        return (self.implementation_id,ExpressiveCedarBank.implementation_id,self.compiler.implementation_id,self.handling.implementation_id,self.engine.implementation_id,'open-attack-until-prefret-mute-v1',pin)
+        return (self.implementation_id,ExpressiveCedarBank.implementation_id,self.compiler.implementation_id,self.handling.implementation_id,self.engine.implementation_id,ResonantInstrument.implementation_id,'open-attack-until-prefret-mute-v1',pin)
     def create(self,definition):return NativeCedar(definition,self.compiler,self.options,self.handling,self.engine,self.execution)
