@@ -145,10 +145,12 @@ class EquipmentSkin(ABC):
             _cable(d,connection.physical_path,True,color,0,0,jacket=connection.cable_color)
         else:
             from .patch_cable_geometry import dashed_runs
-            for points in dashed_runs(connection.physical_path):
-                d.line(points,fill=connection.cable_color or '#71bfff',width=3)
+            acoustic=connection.kind is PortKind.ACOUSTIC
+            for points in dashed_runs(connection.physical_path,dash=2 if acoustic else 10,gap=6 if acoustic else 7,terminal=0 if acoustic else 8):
+                d.line(points,fill=connection.cable_color or '#71bfff',width=2 if acoustic else 3)
 
     def hardware_plug(self,image,theme,port,kind):
+        if kind is PortKind.ACOUSTIC:return
         from PIL import ImageDraw
         from .physical import _plug
         _plug(ImageDraw.Draw(image),port,True,'#71bfff' if kind in (PortKind.MUSICAL,PortKind.PERFORMANCE) else theme.full_song.source_colors[0],False)
@@ -326,7 +328,10 @@ class EquipmentSkin(ABC):
         from PIL import ImageDraw
         draw=ImageDraw.Draw(image);color=self.connection_color(theme,c,index);points=c.points
         for a,b in zip(points,points[1:]):
-            if c.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE):
+            if c.kind is PortKind.ACOUSTIC:
+                from .patch_cable_geometry import dashed_runs
+                for run in dashed_runs((a,b),dash=2,gap=6,terminal=0):draw.line(run,fill=color,width=2)
+            elif c.kind in (PortKind.MUSICAL,PortKind.PERFORMANCE):
                 dx,dy=b[0]-a[0],b[1]-a[1];length=max(abs(dx),abs(dy))
                 for step in range(0,length,10):
                     end=min(length,step+6)

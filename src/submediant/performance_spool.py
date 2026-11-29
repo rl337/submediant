@@ -19,7 +19,7 @@ class RouteBuffer:
 
 
 class PCMReader:
-    """Open-result view of disk-backed mono signed 16-bit little-endian PCM.
+    """Open-result view of disk-backed interleaved signed 16-bit little-endian PCM.
 
     ``len(reader)`` returns frames; ``tobytes()`` reads all raw samples into memory
     without a WAV header. Access after the owning result closes is rejected."""
@@ -159,10 +159,13 @@ class SpoolingExecutor:
                 completed.append(execution.run(device,definition.component,(definition.id,),planned.notes,inputs,planned.output_frames))
                 for key in inputs.values(): writer.discard(key)
             require(set(writer._signals)==set(plan.signals),'Equipment did not observe every declared signal')
-            master=writer[completed[plan.master_index][plan.master_port]];path=writer.directory/'master.wav'
+            masters=tuple(writer[completed[plan.master_index][port]] for port in plan.master_ports);path=writer.directory/'master.wav'
             with wave.open(str(path),'wb') as output:
-                output.setnchannels(1);output.setsampwidth(2);output.setframerate(RATE);output.setnframes(plan.output_frames)
-                for values in master.iter_chunks():
+                output.setnchannels(len(masters));output.setsampwidth(2);output.setframerate(RATE);output.setnframes(plan.output_frames)
+                for start in range(0,plan.output_frames,self.options.read_samples):
+                    stop=min(plan.output_frames,start+self.options.read_samples)
+                    chunks=tuple(master.read_slice(start,stop) for master in masters)
+                    values=chunks[0] if len(chunks)==1 else np.column_stack(chunks)
                     require(np.max(np.abs(values),initial=0)<=1,'Equipment master exceeds signed 16-bit range')
                     output.writeframesraw(np.rint(values*32767).astype('<i2').tobytes())
             digest=sha256()

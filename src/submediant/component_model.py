@@ -69,6 +69,7 @@ class PortKind(Enum):
     MUSICAL='musical'
     PERFORMANCE='performance'
     AUDIO='audio'
+    ACOUSTIC='acoustic'
 
 
 class Direction(Enum):

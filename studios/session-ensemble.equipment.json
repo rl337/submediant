@@ -1,7 +1,7 @@
 {
   "format": "submediant.equipment-studio",
-  "version": 1,
-  "id": "session-ensemble",
+  "version": 2,
+  "id": "session-ensemble-recording",
   "skin": "atomcore",
   "layoutStyle": "tabletop",
   "devices": [
@@ -166,76 +166,230 @@
       "gain": 1.1
     },
     {
+      "id": "rhythm-mic",
+      "label": "Rhythm speaker microphone",
+      "kind": "microphone",
+      "room": "live-room",
+      "pattern": "cardioid",
+      "sensitivity": 1,
+      "lowCutHz": 80,
+      "highCutHz": 9000,
+      "arrivals": [
+        {
+          "id": "rhythm-amp",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 0.25,
+          "angleDegrees": 0
+        },
+        {
+          "id": "lead-amp",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 4,
+          "angleDegrees": 100
+        },
+        {
+          "id": "bass-amp",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 2.8,
+          "angleDegrees": 80
+        },
+        {
+          "id": "drums",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 3,
+          "angleDegrees": 140
+        }
+      ]
+    },
+    {
+      "id": "lead-mic",
+      "label": "Lead speaker microphone",
+      "kind": "microphone",
+      "room": "live-room",
+      "pattern": "supercardioid",
+      "sensitivity": 1,
+      "lowCutHz": 80,
+      "highCutHz": 10000,
+      "arrivals": [
+        {
+          "id": "rhythm-amp",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 4,
+          "angleDegrees": 100
+        },
+        {
+          "id": "lead-amp",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 0.3,
+          "angleDegrees": 0
+        },
+        {
+          "id": "bass-amp",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 2.5,
+          "angleDegrees": 80
+        },
+        {
+          "id": "drums",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 3,
+          "angleDegrees": 140
+        }
+      ]
+    },
+    {
+      "id": "bass-mic",
+      "label": "Bass speaker microphone",
+      "kind": "microphone",
+      "room": "live-room",
+      "pattern": "cardioid",
+      "sensitivity": 1,
+      "lowCutHz": 30,
+      "highCutHz": 7000,
+      "arrivals": [
+        {
+          "id": "rhythm-amp",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 3,
+          "angleDegrees": 100
+        },
+        {
+          "id": "lead-amp",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 3,
+          "angleDegrees": 100
+        },
+        {
+          "id": "bass-amp",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 0.25,
+          "angleDegrees": 0
+        },
+        {
+          "id": "drums",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 3.5,
+          "angleDegrees": 160
+        }
+      ]
+    },
+    {
+      "id": "drums-mic",
+      "label": "One microphone / whole drum kit",
+      "kind": "microphone",
+      "room": "live-room",
+      "pattern": "cardioid",
+      "sensitivity": 1,
+      "lowCutHz": 40,
+      "highCutHz": 11000,
+      "arrivals": [
+        {
+          "id": "rhythm-amp",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 3.2,
+          "angleDegrees": -110
+        },
+        {
+          "id": "lead-amp",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 3.2,
+          "angleDegrees": 110
+        },
+        {
+          "id": "bass-amp",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 4,
+          "angleDegrees": 180
+        },
+        {
+          "id": "drums",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 1.2,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
       "id": "mix",
-      "label": "Session console",
-      "kind": "channel-mixer",
-      "gain": 0.9,
+      "label": "Stereo recording console",
+      "kind": "stereo-mixer",
+      "gain": 0.7,
       "channels": [
         {
           "id": "rhythm",
-          "label": "Rhythm",
-          "gain": 0.8,
-          "inputDb": 0
+          "label": "Rhythm mic",
+          "gain": 0.25,
+          "left": 1,
+          "right": 0.35
         },
         {
           "id": "lead",
-          "label": "Lead",
-          "gain": 0.52,
-          "inputDb": 0
+          "label": "Lead mic",
+          "gain": 0.22,
+          "left": 0.45,
+          "right": 1
         },
         {
           "id": "bass",
-          "label": "Bass",
-          "gain": 0.95,
-          "inputDb": 0
+          "label": "Bass mic",
+          "gain": 0.3,
+          "left": 0.7,
+          "right": 0.7
         },
         {
-          "id": "kick",
-          "label": "Kick",
+          "id": "drums",
+          "label": "One kit mic",
           "gain": 1.3,
-          "inputDb": 6
-        },
-        {
-          "id": "snare",
-          "label": "Snare",
-          "gain": 1.25,
-          "inputDb": 6
-        },
-        {
-          "id": "high-tom",
-          "label": "High tom",
-          "gain": 1.25,
-          "inputDb": 6
-        },
-        {
-          "id": "low-tom",
-          "label": "Low tom",
-          "gain": 1.25,
-          "inputDb": 6
-        },
-        {
-          "id": "floor-tom",
-          "label": "Floor tom",
-          "gain": 1.3,
-          "inputDb": 6
-        },
-        {
-          "id": "hi-hat",
-          "label": "Hi-hat",
-          "gain": 1,
-          "inputDb": 0
-        },
-        {
-          "id": "crash",
-          "label": "Crash",
-          "gain": 1,
-          "inputDb": 0
-        },
-        {
-          "id": "ride",
-          "label": "Ride",
-          "gain": 1,
-          "inputDb": 0
+          "left": 0.8,
+          "right": 0.8
         }
       ],
       "parameterBindings": [
@@ -256,8 +410,8 @@
         },
         {
           "child": "rhythm",
-          "parameter": "trim",
-          "value": 1
+          "parameter": "input_db",
+          "value": 0
         },
         {
           "child": "lead",
@@ -276,8 +430,8 @@
         },
         {
           "child": "lead",
-          "parameter": "trim",
-          "value": 1
+          "parameter": "input_db",
+          "value": 0
         },
         {
           "child": "bass",
@@ -296,196 +450,50 @@
         },
         {
           "child": "bass",
-          "parameter": "trim",
-          "value": 1
+          "parameter": "input_db",
+          "value": 0
         },
         {
-          "child": "kick",
+          "child": "drums",
           "parameter": "low",
           "value": 0
         },
         {
-          "child": "kick",
+          "child": "drums",
           "parameter": "mid",
           "value": 0
         },
         {
-          "child": "kick",
+          "child": "drums",
           "parameter": "high",
           "value": 0
         },
         {
-          "child": "kick",
+          "child": "drums",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "rhythm",
           "parameter": "trim",
           "value": 1
         },
         {
-          "child": "snare",
-          "parameter": "low",
-          "value": 0
-        },
-        {
-          "child": "snare",
-          "parameter": "mid",
-          "value": 0
-        },
-        {
-          "child": "snare",
-          "parameter": "high",
-          "value": 0
-        },
-        {
-          "child": "snare",
+          "child": "lead",
           "parameter": "trim",
           "value": 1
         },
         {
-          "child": "high-tom",
-          "parameter": "low",
-          "value": 0
-        },
-        {
-          "child": "high-tom",
-          "parameter": "mid",
-          "value": 0
-        },
-        {
-          "child": "high-tom",
-          "parameter": "high",
-          "value": 0
-        },
-        {
-          "child": "high-tom",
+          "child": "bass",
           "parameter": "trim",
           "value": 1
         },
         {
-          "child": "low-tom",
-          "parameter": "low",
-          "value": 0
-        },
-        {
-          "child": "low-tom",
-          "parameter": "mid",
-          "value": 0
-        },
-        {
-          "child": "low-tom",
-          "parameter": "high",
-          "value": 0
-        },
-        {
-          "child": "low-tom",
-          "parameter": "trim",
-          "value": 1
-        },
-        {
-          "child": "floor-tom",
-          "parameter": "low",
-          "value": 0
-        },
-        {
-          "child": "floor-tom",
-          "parameter": "mid",
-          "value": 0
-        },
-        {
-          "child": "floor-tom",
-          "parameter": "high",
-          "value": 0
-        },
-        {
-          "child": "floor-tom",
-          "parameter": "trim",
-          "value": 1
-        },
-        {
-          "child": "hi-hat",
-          "parameter": "low",
-          "value": 0
-        },
-        {
-          "child": "hi-hat",
-          "parameter": "mid",
-          "value": 0
-        },
-        {
-          "child": "hi-hat",
-          "parameter": "high",
-          "value": 0
-        },
-        {
-          "child": "hi-hat",
-          "parameter": "trim",
-          "value": 1
-        },
-        {
-          "child": "crash",
-          "parameter": "low",
-          "value": 0
-        },
-        {
-          "child": "crash",
-          "parameter": "mid",
-          "value": 0
-        },
-        {
-          "child": "crash",
-          "parameter": "high",
-          "value": 0
-        },
-        {
-          "child": "crash",
-          "parameter": "trim",
-          "value": 1
-        },
-        {
-          "child": "ride",
-          "parameter": "low",
-          "value": 0
-        },
-        {
-          "child": "ride",
-          "parameter": "mid",
-          "value": 0
-        },
-        {
-          "child": "ride",
-          "parameter": "high",
-          "value": 0
-        },
-        {
-          "child": "ride",
+          "child": "drums",
           "parameter": "trim",
           "value": 1
         }
       ]
-    },
-    {
-      "id": "room",
-      "label": "Studio reflections",
-      "kind": "room",
-      "reflections": [
-        {
-          "delayFrames": 700,
-          "gain": 0.13
-        },
-        {
-          "delayFrames": 1600,
-          "gain": 0.08
-        },
-        {
-          "delayFrames": 2900,
-          "gain": 0.03
-        }
-      ]
-    },
-    {
-      "id": "master",
-      "label": "Master output",
-      "kind": "mixer",
-      "gain": 1.2,
-      "skin": "amp"
     }
   ],
   "connections": [
@@ -497,19 +505,7 @@
       "target": [
         "rhythm-amp",
         "in"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "rhythm-amp",
-        "out"
-      ],
-      "target": [
-        "mix",
-        "rhythm"
-      ],
-      "gain": 1
+      ]
     },
     {
       "source": [
@@ -519,19 +515,7 @@
       "target": [
         "lead-amp",
         "in"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "lead-amp",
-        "out"
-      ],
-      "target": [
-        "mix",
-        "lead"
-      ],
-      "gain": 1
+      ]
     },
     {
       "source": [
@@ -541,145 +525,86 @@
       "target": [
         "bass-amp",
         "in"
+      ]
+    },
+    {
+      "source": [
+        "rhythm-mic",
+        "out"
       ],
-      "gain": 1
+      "target": [
+        "mix",
+        "rhythm"
+      ]
+    },
+    {
+      "source": [
+        "lead-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "lead"
+      ]
+    },
+    {
+      "source": [
+        "bass-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "bass"
+      ]
+    },
+    {
+      "source": [
+        "drums-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "drums"
+      ]
+    }
+  ],
+  "master": [
+    "mix",
+    "left"
+  ],
+  "layoutWidth": 3300,
+  "emitters": [
+    {
+      "source": [
+        "rhythm-amp",
+        "out"
+      ],
+      "room": "live-room"
+    },
+    {
+      "source": [
+        "lead-amp",
+        "out"
+      ],
+      "room": "live-room"
     },
     {
       "source": [
         "bass-amp",
         "out"
       ],
-      "target": [
-        "mix",
-        "bass"
-      ],
-      "gain": 1
+      "room": "live-room"
     },
     {
       "source": [
-        "mix",
+        "drums",
         "out"
       ],
-      "target": [
-        "room",
-        "in"
-      ],
-      "gain": 0.12
-    },
-    {
-      "source": [
-        "mix",
-        "out"
-      ],
-      "target": [
-        "master",
-        "in"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "room",
-        "out"
-      ],
-      "target": [
-        "master",
-        "in"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "drums",
-        "kick"
-      ],
-      "target": [
-        "mix",
-        "kick"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "drums",
-        "snare"
-      ],
-      "target": [
-        "mix",
-        "snare"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "drums",
-        "high-tom"
-      ],
-      "target": [
-        "mix",
-        "high-tom"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "drums",
-        "low-tom"
-      ],
-      "target": [
-        "mix",
-        "low-tom"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "drums",
-        "floor-tom"
-      ],
-      "target": [
-        "mix",
-        "floor-tom"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "drums",
-        "hi-hat"
-      ],
-      "target": [
-        "mix",
-        "hi-hat"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "drums",
-        "crash"
-      ],
-      "target": [
-        "mix",
-        "crash"
-      ],
-      "gain": 1
-    },
-    {
-      "source": [
-        "drums",
-        "ride"
-      ],
-      "target": [
-        "mix",
-        "ride"
-      ],
-      "gain": 1
+      "room": "live-room"
     }
   ],
-  "master": [
-    "master",
-    "out"
-  ],
-  "layoutWidth": 2460
+  "masterRight": [
+    "mix",
+    "right"
+  ]
 }

@@ -179,8 +179,10 @@ class PartBox:
 
 def connection_contracts(studio,binding=None):
     records=[]
-    for c in getattr(studio,'connections',()):
-        records.append(((),DiagramEndpoint((c.source.device,),c.source.port),DiagramEndpoint((c.target.device,),c.target.port),PortKind.AUDIO,c.gain))
+    from .recording_model import AcousticConnection
+    for c in getattr(studio,'routing',getattr(studio,'connections',())):
+        kind=PortKind.ACOUSTIC if isinstance(c,AcousticConnection) else PortKind.AUDIO
+        records.append(((),DiagramEndpoint((c.source.device,),c.source.port),DiagramEndpoint((c.target.device,),c.target.port),kind,c.gain))
     for device in studio.devices:
         for path,component in device.component.walk():
             for c in component.connections:

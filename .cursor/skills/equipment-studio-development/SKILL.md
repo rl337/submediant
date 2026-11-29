@@ -5,6 +5,20 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
+For microphone capture/stereo boards, read [REC-01–07](../../../docs/requirements/recording-capture.md)
+and [the recording guide](../../../docs/architecture/recording-studios.md). Use the
+opt-in version-2 RecordingStudioDefinition and one authored distance/angle per
+room emitter/microphone. Validate the complete derived routing before DSP; preserve
+signed polar rear lobes, inverse-distance amplitude, fractional travel delay and
+full finite filter tails. Route mono captures through independent real L/R console
+buses, with actual paired meters. Draw acoustic paths dotted with capture labels,
+without physical cable metadata. Test awkward block sizes, stereo interleaving,
+room isolation, Config substitution and failed publication. Preserve mono pins and
+the historical per-drum console fixture; the current rock example uses one whole-kit
+microphone. Verify full stereo ALAC equality and the AAC derivative. Do not claim
+48 kHz, durable captures, room reflections/treatment or the static room illustration
+from this increment. Temporary readers still expire on result close.
+
 For unified modeling follow [PMO-01–05](../../../docs/requirements/physical-modeler.md)
 and [the modeler guide](../../../docs/guides/physical-modeler.md). Use explicit
 family hypotheses and supported named fitting methods. Seed/derive immutable

@@ -69,6 +69,9 @@ class PerformanceBoard:
             bound=self.connection_skin(c);color=bound.renderer.connection_color(bound.definition,c,result.layout.connections.index(c))
             y=legend_y+26+i*52
             label='.'.join((*c.source.path,c.source.port))+' -> '+'.'.join((*c.target.path,c.target.port))+f' x{c.gain.text}'
+            from .recording_model import acoustic_label
+            caption=acoustic_label(studio,c)
+            if caption:label+=' / '+caption
             renderer.legend(self.base,theme,(legend_x,y),label,color)
         for p in result.layout.placements:
             bound=self.skin_for(p.id.path)

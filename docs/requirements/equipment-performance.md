@@ -595,10 +595,13 @@ fill, plus an eight-bar lead rest with a melodic bass feature and restrained
 rhythm accompaniment. The lead MUST return after the feature. Strum expansion MUST validate direction, spread, strings, pitches, bounds
 and same-string overlap. It MUST occur at the musical-data boundary, not through
 song-specific DSP. Instruments MUST join after the count-in. The reusable studio
-MUST route guitar/bass through their own amp families into separate mixer
-channels, with a separately observed room return and master. Every drum/cymbal
-MUST have its own console channel in the ensemble; aggregate and individual dry
-outputs MUST NOT be accidentally mixed together in this arrangement.
+MUST route guitar/bass through their own amp families. The historical mono fixture
+(`studios/session-ensemble-mono.equipment.json`) MUST retain separate console
+channels for every drum/cymbal and its observed room return/master; aggregate and
+individual dry outputs MUST NOT be accidentally mixed in that arrangement.
+The current microphone/stereo recording example MUST instead follow
+[REC-01 through REC-07](recording-capture.md), using one aggregate kit emitter,
+one dedicated kit microphone and four microphone console strips.
 
 Normal audio/video execution MUST use spooled storage and one execution per
 export. Acceptance MUST verify finite unclipped WAV, all distinct stems, intro

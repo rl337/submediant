@@ -514,18 +514,27 @@ class CedarFactory:
     """Injection boundary for the accepted physical six-string implementation."""
 
 
+from .microphone_dsp import MicrophoneFactory
+from .stereo_console_dsp import StereoMixerFactory
+
+
 class EquipmentFactories:
     """Resolved typed factory collaborators, not a runtime service locator."""
     def __init__(self,guitar: GuitarFactory,kit: DrumKitFactory,amp: AmplifierFactory,
-                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory,xylophone: XylophoneFactory,marimba: MarimbaFactory,ukulele: UkuleleFactory,cedar: CedarFactory):
+                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory,xylophone: XylophoneFactory,marimba: MarimbaFactory,ukulele: UkuleleFactory,cedar: CedarFactory,microphone: MicrophoneFactory,stereo_mixer: StereoMixerFactory):
         self.guitar,self.kit,self.amp,self.cabinet,self.room,self.mixer=guitar,kit,amp,cabinet,room,mixer
         self.percussion=percussion;self.bowed=bowed
         self.xylophone=xylophone
         self.marimba=marimba
         self.ukulele=ukulele
         self.cedar=cedar
+        self.microphone,self.stereo_mixer=microphone,stereo_mixer
 
     def factory_for(self,definition):
+        from .microphone_model import MicrophoneDefinition
+        from .stereo_console import StereoMixerDefinition
+        if isinstance(definition,MicrophoneDefinition):return self.microphone
+        if isinstance(definition,StereoMixerDefinition):return self.stereo_mixer
         from .equipment_model import SixStringCedarElectricDefinition
         if isinstance(definition,SixStringCedarElectricDefinition):return self.cedar
         if isinstance(definition,UkuleleDefinition):return self.ukulele

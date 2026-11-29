@@ -592,6 +592,9 @@ def decode_device(data):
 
 
 def _decode_device(data):
+    if isinstance(data,dict) and data.get('kind') in ('microphone','stereo-mixer'):
+        from .recording_decode import decode_recording_device
+        return decode_recording_device(data)
     record(data,('id','label','kind'),('skin','modelVersion','pressureCents','pressureSettleMs','pressureLiftMs','showComponents','stringLeds','stringDetail','neckVolume','neckTone','bridgeVolume','bridgeTone','level','pluckStrength','pluckDecaySeconds','harmonicDecaySeconds','decaySeconds','brightness','releaseFrames','slideLevel','liftLevel','liftFrames',
         'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color','mallet','body'))
     skin=resolve_skin(data['skin']) if 'skin' in data else None
@@ -756,8 +759,12 @@ class EquipmentStudioDefinition:
         from .xylophone_equipment import XylophoneDefinition
         from .marimba_equipment import MarimbaDefinition
         from .ukulele_equipment import UkuleleDefinition
-        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition)) for d in self.devices),'Unknown equipment definition')
-        require(len(self.connections)<=128 and len({(c.source,c.target) for c in self.connections})==len(self.connections),'Duplicate or too many connections')
+        from .microphone_model import MicrophoneDefinition
+        if any(isinstance(d,MicrophoneDefinition) for d in self.devices):
+            from .recording_model import RecordingStudioDefinition
+            require(isinstance(self,RecordingStudioDefinition),'Microphones require a recording studio with acoustic room membership')
+        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,MicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
+        require(len(self.routing)<=128 and len({(c.source,c.target) for c in self.routing})==len(self.routing),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:
             if d.family is not None: components[d.id].validate_instrument()
@@ -768,7 +775,7 @@ class EquipmentStudioDefinition:
             return p
         endpoint(self.master,Direction.OUTPUT)
         incoming={}
-        for c in self.connections:
+        for c in self.routing:
             endpoint(c.source,Direction.OUTPUT);p=endpoint(c.target,Direction.INPUT)
             incoming[c.target]=incoming.get(c.target,0)+1
             require(incoming[c.target]<=1 or p.summing,'Input does not allow summing')
@@ -779,16 +786,22 @@ class EquipmentStudioDefinition:
         self.topological_order()
         ancestors={self.master.device}
         while True:
-            expanded=ancestors|{c.source.device for c in self.connections if c.target.device in ancestors}
+            expanded=ancestors|{c.source.device for c in self.routing if c.target.device in ancestors}
             if expanded==ancestors: break
             ancestors=expanded
         require(ancestors==set(components),'Disconnected equipment cannot reach master')
         for d in self.devices:
-            require(d.family is not None or any(c.target.device==d.id for c in self.connections),'Disconnected audio input')
+            require(d.family is not None or any(c.target.device==d.id for c in self.routing),'Disconnected audio input')
         if self.source_path is not None: object.__setattr__(self,'source_path',Path(self.source_path).resolve())
 
+    @property
+    def routing(self):return self.connections
+
+    @property
+    def master_ports(self):return (self.master.port,)
+
     def topological_order(self):
-        pending={d.id:{c.source.device for c in self.connections if c.target.device==d.id} for d in self.devices}
+        pending={d.id:{c.source.device for c in self.routing if c.target.device==d.id} for d in self.devices}
         result=[]
         while pending:
             ready=sorted(k for k,v in pending.items() if not v)
@@ -807,6 +820,9 @@ class EquipmentStudioDefinition:
     @classmethod
     def from_dict(cls,data):
         """Validate a version-1 equipment descriptor and construct immutable device routing."""
+        if isinstance(data,dict) and type(data.get('version')) is int and data.get('version')==2:
+            from .recording_model import RecordingStudioDefinition
+            return RecordingStudioDefinition.from_dict(data)
         record(data,('format','version','id','devices','connections','master'),('skin','layoutStyle','layoutWidth'))
         require(data['format']=='submediant.equipment-studio' and type(data['version']) is int and data['version']==1,'Unsupported equipment studio format')
         require(isinstance(data['devices'],list) and 0<len(data['devices'])<=24 and isinstance(data['connections'],list) and len(data['connections'])<=128,'Expected bounded equipment and connections')

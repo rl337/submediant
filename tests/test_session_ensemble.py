@@ -9,6 +9,24 @@ from submediant.percussion_events import DrumStrike,HatPosition,HatState,CymbalS
 from submediant.tabletop_layout import validate_cable
 ROOT=Path(__file__).resolve().parents[1]
 class SessionEnsembleTests(unittest.TestCase):
+    def test_recording_uses_one_kit_microphone_and_four_stereo_strips(self):
+        from submediant.recording_model import RecordingStudioDefinition
+        from submediant.microphone_model import MicrophoneDefinition
+        from submediant.stereo_console import StereoMixerDefinition
+        from submediant.component_model import PortKind
+        d=EquipmentStudioDefinition.load(ROOT/'studios/session-ensemble.equipment.json')
+        self.assertIsInstance(d,RecordingStudioDefinition)
+        microphones=[v for v in d.devices if isinstance(v,MicrophoneDefinition)]
+        self.assertEqual({v.id for v in microphones},{'rhythm-mic','lead-mic','bass-mic','drums-mic'})
+        self.assertTrue(all(len(v.arrivals)==4 for v in microphones))
+        self.assertEqual([e.source.port for e in d.emitters if e.source.device=='drums'],['out'])
+        console=next(v for v in d.devices if isinstance(v,StereoMixerDefinition))
+        self.assertEqual({c.id for c in console.channels},{'rhythm','lead','bass','drums'})
+        self.assertEqual({c.source.device for c in d.connections if c.target.device=='mix'},{v.id for v in microphones})
+        session=EquipmentStudio(d).session(MusicalSong.load(ROOT/'examples/performance/session-ensemble.song.json'),PerformanceBinding.load(ROOT/'examples/performance/session-ensemble.binding.json'))
+        self.assertEqual(session.plan.master_ports,('left','right'))
+        self.assertEqual(sum(c.kind is PortKind.ACOUSTIC for c in session.plan.layout.connections),16)
+
     def test_extended_form_strums_and_articulated_kit(self):
         source=ROOT/'examples/performance/session-ensemble.song.json';data=json.loads(source.read_text());song=MusicalSong.load(source)
         self.assertEqual(song.duration_frames,80*24000)
@@ -51,7 +69,7 @@ class SessionEnsembleTests(unittest.TestCase):
         self.assertLessEqual(BlockOptions().frames,SpoolOptions().cache_samples)
 
     def test_tall_mixer_and_multiple_music_cards_have_clear_cables(self):
-        definition=EquipmentStudioDefinition.load(ROOT/'studios/session-ensemble.equipment.json')
+        definition=EquipmentStudioDefinition.load(ROOT/'studios/session-ensemble-mono.equipment.json')
         # Restore every channel's EQ controls to reproduce the original tall
         # AABB escape failure, independent of this song's compact console view.
         definition=replace(definition,devices=tuple(replace(d,parameter_bindings=()) if d.id=='mix' else d for d in definition.devices))

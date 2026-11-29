@@ -668,7 +668,14 @@
     "submediant.studio_video.VideoOptions.fps",
     "submediant.studio_video.VideoOptions.sequence_path",
     "submediant.studio_video.VideoOptions.skin",
-    "submediant.studio_video.VideoOptions.title"
+    "submediant.studio_video.VideoOptions.title",
+    "submediant.RecordingStudioDefinition",
+    "submediant.AcousticEmitter",
+    "submediant.MicrophoneDefinition",
+    "submediant.MicrophoneArrival",
+    "submediant.MicrophonePattern",
+    "submediant.StereoMixerDefinition",
+    "submediant.StereoMixerChannel"
   ],
   "contributing.html": [],
   "runtime-setup.html": [

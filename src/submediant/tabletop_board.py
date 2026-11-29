@@ -30,7 +30,8 @@ class TabletopBoard:
         self.base=Image.new('RGB',(result.layout.width,result.layout.height))
         renderer,theme=self.studio_skin.renderer,self.studio_skin.definition
         renderer.background(self.base,theme);renderer.text(self.base,theme,(20,15),title,18,True)
-        renderer.text(self.base,theme,(20,44),'SUBMEDIANT / '+studio.id+' / audio patch / blue: musical events',11)
+        caption=' / dotted: acoustic paths' if len(getattr(studio,'master_ports',()))>1 else ''
+        renderer.text(self.base,theme,(20,44),'SUBMEDIANT / '+studio.id+' / audio patch / blue: musical events'+caption,11)
         renderer.cover(self.base,theme,cover,title)
         layers=self.layers(self.base)
         for key in self.boxes: self.skin_for((key,)).renderer.hardware_shadow(layers,key)
@@ -72,7 +73,11 @@ class TabletopBoard:
         for index,c in enumerate(c for c in result.layout.connections if not c.scope):
             bound=self.connection_skin(c)
             label='.'.join((*c.source.path,c.source.port))+' -> '+'.'.join((*c.target.path,c.target.port))+f' x{c.gain.text}'+(f' / {c.cable_metres:g} m' if c.cable_metres else '')
-            renderer.legend(self.base,theme,(legend_x,y+28+index*28),label,bound.renderer.connection_color(bound.definition,c,index))
+            from .recording_model import acoustic_label
+            caption=acoustic_label(studio,c)
+            if caption:label+=' / '+caption
+            spacing=48 if len(getattr(studio,'master_ports',()))>1 else 28
+            renderer.legend(self.base,theme,(legend_x,y+28+index*spacing),label,bound.renderer.connection_color(bound.definition,c,index))
 
     def skin_for(self,path): return self.device_skins[path[0]]
     def connection_skin(self,c): return self.skin_for(c.scope or (c.target.path if c.source.is_part else c.source.path))

@@ -169,7 +169,7 @@ class MusicalSong:
             All gates and attacks must fit; rendered instrument/effect tails may
             extend the output beyond this length.
         parts: One to sixteen uniquely named MusicalPart objects.
-        sample_rate: Must be 24,000; the current output profile is mono.
+        sample_rate: Must be 24,000; the selected studio owns mono/stereo output.
         source_path: Optional origin used to protect input files during export.
         tempo_bpm: Optional constant tempo, required for beat-scoped phrases.
         phrases: Nonoverlapping directions for the selected parts.

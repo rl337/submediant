@@ -121,7 +121,8 @@ def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None,video=Fals
             g=groups[i];groups[i]=replace(g,summary=translate_group_summary(g.summary,px,py),box=replace(g.box,x=g.box.x+px,y=g.box.y+py),child_top=g.child_top+py,child_bottom=g.child_bottom+py,
                 enclosure=replace(g.enclosure,x=g.enclosure.x+px,y=g.enclosure.y+py) if g.enclosure else None,
                 dividers=tuple(((a[0]+px,a[1]+py),(b[0]+px,b[1]+py)) for a,b in g.dividers))
-    canvas_width=ceil(max(p.bounds[0]+p.bounds[2] for p in poses))+492;canvas_height=max(650+28*len(external),origin_y+packed_height+28);canvas_width+=canvas_width%2;canvas_height+=canvas_height%2
+    legend_spacing=48 if len(getattr(studio,'master_ports',()))>1 else 28
+    canvas_width=ceil(max(p.bounds[0]+p.bounds[2] for p in poses))+492;canvas_height=max(650+legend_spacing*len(external),origin_y+packed_height+28);canvas_width+=canvas_width%2;canvas_height+=canvas_height%2
     groups.sort(key=lambda g:(len(g.path),g.path));lookup={g.path:g for g in groups}
     layout=PanelLayout(canvas_width,canvas_height,tuple(placements),tuple(groups),visibility=visibility,poses=tuple(poses))
     from .tabletop_cable_separation import allocate_sockets

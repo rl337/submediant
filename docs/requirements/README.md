@@ -7,6 +7,7 @@ Durable product and technical constraints for agents and humans.
 | File | Topic |
 |------|-------|
 | [`equipment-performance.md`](./equipment-performance.md) | Note-driven instruments, equipment routing, acoustic spaces and complete panels |
+| [`recording-capture.md`](./recording-capture.md) | Direct microphone arrivals, signed polar patterns, stereo consoles and acoustic diagrams |
 | [`performance-interpretation.md`](./performance-interpretation.md) | Instrument-relative Awkward/GOAT, mode ownership and explicit graph variants |
 | [`luthier.md`](./luthier.md) | Unified modeling, performance preparation, metric migration and revalidation |
 | [`spectral-analysis.md`](./spectral-analysis.md) | Reference-percentile energy shares, legacy bands, attack/decay and reproducibility |

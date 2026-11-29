@@ -1,0 +1,685 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "session-ensemble",
+  "skin": "atomcore",
+  "layoutStyle": "tabletop",
+  "devices": [
+    {
+      "id": "rhythm",
+      "label": "Rhythm / simple six-string",
+      "kind": "simple-electric-guitar",
+      "strings": [
+        {
+          "id": "string-1",
+          "openPitch": 40,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-2",
+          "openPitch": 45,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-3",
+          "openPitch": 50,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-4",
+          "openPitch": 55,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-5",
+          "openPitch": 59,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-6",
+          "openPitch": 64,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        }
+      ],
+      "showComponents": false,
+      "stringLeds": true
+    },
+    {
+      "id": "lead",
+      "label": "Lead / physical Cedar",
+      "kind": "cedar-electric-guitar",
+      "showComponents": false,
+      "level": 0.5
+    },
+    {
+      "id": "bass",
+      "label": "Four-string / white resin",
+      "kind": "solid-wood-bass",
+      "strings": [
+        {
+          "id": "string-1",
+          "openPitch": 28,
+          "voicing": {
+            "level": 0.25,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-2",
+          "openPitch": 33,
+          "voicing": {
+            "level": 0.25,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-3",
+          "openPitch": 38,
+          "voicing": {
+            "level": 0.25,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-4",
+          "openPitch": 43,
+          "voicing": {
+            "level": 0.25,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        }
+      ],
+      "showComponents": false,
+      "stringLeds": true
+    },
+    {
+      "id": "drums",
+      "label": "Rock session kit",
+      "kind": "rock-drum-kit",
+      "level": 0.4,
+      "modelVersion": "2"
+    },
+    {
+      "id": "rhythm-amp",
+      "label": "Rhythm amplifier",
+      "kind": "guitar-amp",
+      "gain": 1
+    },
+    {
+      "id": "lead-amp",
+      "label": "Lead amplifier",
+      "kind": "guitar-amp",
+      "gain": 0.95
+    },
+    {
+      "id": "bass-amp",
+      "label": "Bass amplifier",
+      "kind": "bass-amp",
+      "gain": 1.1
+    },
+    {
+      "id": "mix",
+      "label": "Session console",
+      "kind": "channel-mixer",
+      "gain": 0.9,
+      "channels": [
+        {
+          "id": "rhythm",
+          "label": "Rhythm",
+          "gain": 0.8,
+          "inputDb": 0
+        },
+        {
+          "id": "lead",
+          "label": "Lead",
+          "gain": 0.52,
+          "inputDb": 0
+        },
+        {
+          "id": "bass",
+          "label": "Bass",
+          "gain": 0.95,
+          "inputDb": 0
+        },
+        {
+          "id": "kick",
+          "label": "Kick",
+          "gain": 1.3,
+          "inputDb": 6
+        },
+        {
+          "id": "snare",
+          "label": "Snare",
+          "gain": 1.25,
+          "inputDb": 6
+        },
+        {
+          "id": "high-tom",
+          "label": "High tom",
+          "gain": 1.25,
+          "inputDb": 6
+        },
+        {
+          "id": "low-tom",
+          "label": "Low tom",
+          "gain": 1.25,
+          "inputDb": 6
+        },
+        {
+          "id": "floor-tom",
+          "label": "Floor tom",
+          "gain": 1.3,
+          "inputDb": 6
+        },
+        {
+          "id": "hi-hat",
+          "label": "Hi-hat",
+          "gain": 1,
+          "inputDb": 0
+        },
+        {
+          "id": "crash",
+          "label": "Crash",
+          "gain": 1,
+          "inputDb": 0
+        },
+        {
+          "id": "ride",
+          "label": "Ride",
+          "gain": 1,
+          "inputDb": 0
+        }
+      ],
+      "parameterBindings": [
+        {
+          "child": "rhythm",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "rhythm",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "rhythm",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "rhythm",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "lead",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "lead",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "lead",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "lead",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "bass",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "kick",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "kick",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "kick",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "kick",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "snare",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "snare",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "snare",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "snare",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "high-tom",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "high-tom",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "high-tom",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "high-tom",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "low-tom",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "low-tom",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "low-tom",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "low-tom",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "floor-tom",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "floor-tom",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "floor-tom",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "floor-tom",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "hi-hat",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "hi-hat",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "hi-hat",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "hi-hat",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "crash",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "crash",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "crash",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "crash",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "ride",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "ride",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "ride",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "ride",
+          "parameter": "trim",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "room",
+      "label": "Studio reflections",
+      "kind": "room",
+      "reflections": [
+        {
+          "delayFrames": 700,
+          "gain": 0.13
+        },
+        {
+          "delayFrames": 1600,
+          "gain": 0.08
+        },
+        {
+          "delayFrames": 2900,
+          "gain": 0.03
+        }
+      ]
+    },
+    {
+      "id": "master",
+      "label": "Master output",
+      "kind": "mixer",
+      "gain": 1.2,
+      "skin": "amp"
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "rhythm",
+        "out"
+      ],
+      "target": [
+        "rhythm-amp",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "rhythm-amp",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "rhythm"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "lead",
+        "out"
+      ],
+      "target": [
+        "lead-amp",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "lead-amp",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "lead"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "bass",
+        "out"
+      ],
+      "target": [
+        "bass-amp",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "bass-amp",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "bass"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "mix",
+        "out"
+      ],
+      "target": [
+        "room",
+        "in"
+      ],
+      "gain": 0.12
+    },
+    {
+      "source": [
+        "mix",
+        "out"
+      ],
+      "target": [
+        "master",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "room",
+        "out"
+      ],
+      "target": [
+        "master",
+        "in"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "kick"
+      ],
+      "target": [
+        "mix",
+        "kick"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "snare"
+      ],
+      "target": [
+        "mix",
+        "snare"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "high-tom"
+      ],
+      "target": [
+        "mix",
+        "high-tom"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "low-tom"
+      ],
+      "target": [
+        "mix",
+        "low-tom"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "floor-tom"
+      ],
+      "target": [
+        "mix",
+        "floor-tom"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "hi-hat"
+      ],
+      "target": [
+        "mix",
+        "hi-hat"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "crash"
+      ],
+      "target": [
+        "mix",
+        "crash"
+      ],
+      "gain": 1
+    },
+    {
+      "source": [
+        "drums",
+        "ride"
+      ],
+      "target": [
+        "mix",
+        "ride"
+      ],
+      "gain": 1
+    }
+  ],
+  "master": [
+    "master",
+    "out"
+  ],
+  "layoutWidth": 2460
+}

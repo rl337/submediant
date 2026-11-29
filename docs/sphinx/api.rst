@@ -240,6 +240,42 @@ instrument-specific. Natural tails can extend the rendered frame count.
    :members:
    :undoc-members:
 
+Microphone recording and stereo consoles
+----------------------------------------
+
+The opt-in recording profile keeps mono microphone observations and exports
+left/right stereo PCM at the existing 24 kHz clock. Distances and angles are
+authored direct paths; room reflections and durable recording publication are
+not included. See the repository recording-studio guide for the full example.
+
+.. autoclass:: submediant.RecordingStudioDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.AcousticEmitter
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MicrophoneDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MicrophoneArrival
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MicrophonePattern
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StereoMixerDefinition
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StereoMixerChannel
+   :members:
+   :undoc-members:
+
 .. _percussion-api:
 
 Percussion events

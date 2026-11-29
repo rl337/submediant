@@ -685,6 +685,12 @@ original 60/180/6000 Hz tuning, durations, noise/RNG and exact WAV.
 
 ### After the Count-in
 
+The current arrangement now uses microphones and a stereo console; see
+[recording studios](recording-studios.md). The per-drum mono routing and numerical
+evidence described below are retained in `studios/session-ensemble-mono.equipment.json`.
+The numerical report below describes an older snapshot; the recording guide also
+records a separate exact comparison with the current pre-change HEAD baseline.
+
 The checked-in `examples/performance/session-ensemble.song.json` is 32 bars at
 96 BPM: one-bar drum-fill intro, 22 bars of guitar/bass harmony and rock time,
 an eight-bar bass feature from 32.5–52.5 seconds with the lead resting and
@@ -696,8 +702,8 @@ pitches, velocity and spread; the boundary expands those into validated note
 onsets. There is no random/song-name behavior in DSP.
 
 ```sh
-python -m submediant audio examples/performance/session-ensemble.song.json build/session-ensemble/session.wav --studio studios/session-ensemble.equipment.json --binding examples/performance/session-ensemble.binding.json --video build/session-ensemble/session.mp4 --fps 12
-python scripts/check_session_ensemble.py --reuse
+python -m submediant audio examples/performance/session-ensemble.song.json build/session-ensemble-mono/session.wav --studio studios/session-ensemble-mono.equipment.json --binding examples/performance/session-ensemble.binding.json --video build/session-ensemble-mono/session.mp4 --fps 12
+python scripts/check_session_ensemble_mono.py --reuse
 ```
 
 The authored music is 80 seconds; declared finite tails produce 2,014,100 mono
