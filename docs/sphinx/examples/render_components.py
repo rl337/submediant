@@ -12,7 +12,7 @@ from pyiv import get_injector
 
 from submediant import FixedRange, RangedInteger
 from submediant.component_model import (
-    ComponentDefinition, ComponentPanel, DisplayElement, DisplayKind,
+    ComponentDefinition, ComponentPanel, DisplayElement, DisplayKind, StereoLevelDisplay,
     DisplayOrientation, NumericControlKind, NumericDisplay, Presentation, SignalRef,
     audio_out,
 )
@@ -50,6 +50,7 @@ def make_elements():
         DisplayElement('led', 'LED STRIP', DisplayKind.LED_STRIP, signal=signal),
         DisplayElement('vertical-led', 'OUT', DisplayKind.LED_STRIP,
                        signal=signal, orientation=DisplayOrientation.VERTICAL),
+        StereoLevelDisplay('stereo-level', 'L/R', signal=signal,right_signal=SignalRef(('demo',),'right')),
     )
 
 # end-declarations
@@ -77,7 +78,7 @@ def paint_panel(factory, theme, elements, *, hardware=True,
                 presentation=Presentation.STANDARD, columns=4):
     renderer = factory.bind(theme).renderer
     component = ComponentDefinition(
-        'demo', 'Component demonstration', (audio_out(),), generator=True,
+        'demo', 'Component demonstration', (audio_out(),audio_out('right')), generator=True,
         panel=ComponentPanel('Component demonstration', tuple(elements)),
     )
     # Measure first. The small gallery uses four shelf-packed columns; production
@@ -106,7 +107,9 @@ def paint_panel(factory, theme, elements, *, hardware=True,
         assert box.contains(placement.box)
         assert all(not placement.box.overlaps(other.box) for other in placements)
         placements.append(placement)
-        if presentation is not Presentation.STANDARD:
+        if isinstance(element,StereoLevelDisplay):
+            renderer.stereo_levels(image,theme,placement,values,values*.3)
+        elif presentation is not Presentation.STANDARD:
             renderer.compact(image, theme, placement, values)
         elif hardware:
             renderer.hardware_element(image, theme, placement)

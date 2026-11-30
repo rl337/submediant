@@ -514,14 +514,15 @@ class CedarFactory:
     """Injection boundary for the accepted physical six-string implementation."""
 
 
-from .microphone_dsp import MicrophoneFactory
+from .microphone_dsp import MicrophoneFactory,BandlimitedMicrophoneFactory
 from .stereo_console_dsp import StereoMixerFactory
+from .room_capture_dsp import RoomMicrophoneFactory,BandlimitedRoomMicrophoneFactory
 
 
 class EquipmentFactories:
     """Resolved typed factory collaborators, not a runtime service locator."""
     def __init__(self,guitar: GuitarFactory,kit: DrumKitFactory,amp: AmplifierFactory,
-                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory,xylophone: XylophoneFactory,marimba: MarimbaFactory,ukulele: UkuleleFactory,cedar: CedarFactory,microphone: MicrophoneFactory,stereo_mixer: StereoMixerFactory):
+                 cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory,xylophone: XylophoneFactory,marimba: MarimbaFactory,ukulele: UkuleleFactory,cedar: CedarFactory,microphone: MicrophoneFactory,stereo_mixer: StereoMixerFactory,room_microphone: RoomMicrophoneFactory,bandlimited_microphone: BandlimitedMicrophoneFactory,bandlimited_room_microphone: BandlimitedRoomMicrophoneFactory):
         self.guitar,self.kit,self.amp,self.cabinet,self.room,self.mixer=guitar,kit,amp,cabinet,room,mixer
         self.percussion=percussion;self.bowed=bowed
         self.xylophone=xylophone
@@ -529,11 +530,15 @@ class EquipmentFactories:
         self.ukulele=ukulele
         self.cedar=cedar
         self.microphone,self.stereo_mixer=microphone,stereo_mixer
+        self.room_microphone=room_microphone
+        self.bandlimited_microphone,self.bandlimited_room_microphone=bandlimited_microphone,bandlimited_room_microphone
 
     def factory_for(self,definition):
         from .microphone_model import MicrophoneDefinition
+        from .room_capture_model import RoomMicrophoneDefinition
         from .stereo_console import StereoMixerDefinition
-        if isinstance(definition,MicrophoneDefinition):return self.microphone
+        if isinstance(definition,RoomMicrophoneDefinition):return self.bandlimited_room_microphone if definition.model_version=='2' else self.room_microphone
+        if isinstance(definition,MicrophoneDefinition):return self.bandlimited_microphone if definition.model_version=='2' else self.microphone
         if isinstance(definition,StereoMixerDefinition):return self.stereo_mixer
         from .equipment_model import SixStringCedarElectricDefinition
         if isinstance(definition,SixStringCedarElectricDefinition):return self.cedar

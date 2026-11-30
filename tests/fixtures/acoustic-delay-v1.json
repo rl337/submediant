@@ -1,0 +1,25 @@
+{
+  "sourceCommit": "8103272",
+  "cases": [
+    {
+      "id": "bypassed",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "definitionId": "14786af6b074dcecbf2a01566c1e27e315a34096d84fbfb329b616c60b419ca9",
+      "componentId": "85b25d8b5e35d1ad78a6f2b2d084a92d1f57c896c819950db199c2776165f797",
+      "tailFrames": 140,
+      "floatSha256": "fc63b26bcd0ebda0c9137f7a73b5577f2f3a98c7042ce43e7deb0850bc02ed06",
+      "implementation": "submediant.authored-direct-microphone-v1"
+    },
+    {
+      "id": "filtered",
+      "lowCutHz": 40,
+      "highCutHz": 11000,
+      "definitionId": "8117a268badd361303f3fc8c4e91914595f5f97d09dcd4cbbdce2990449265f2",
+      "componentId": "609271ffd5b19f29080276734bb19836db5f4964c3de11c90fd1f5bf3ee67430",
+      "tailFrames": 650,
+      "floatSha256": "4877f97775fee08e6fb7aebc5a16959f61a04a597c3ac615bfe143da519a4d8b",
+      "implementation": "submediant.authored-direct-microphone-v1"
+    }
+  ]
+}

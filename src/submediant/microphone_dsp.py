@@ -56,3 +56,12 @@ class MicrophoneFactory:
         children={a.id:AcousticArrivalAudio(a,definition.pattern) for a in definition.arrivals}
         children.update(sum=SumAudio(),capsule=MicrophoneResponseAudio(definition))
         return CompositeAudioComponent(definition.component,children)
+
+
+class BandlimitedMicrophoneFactory:
+    implementation_id='submediant.bandlimited-direct-microphone-v2'
+    def create(self,definition):
+        from .fractional_delay import BandlimitedArrivalAudio
+        children={a.id:BandlimitedArrivalAudio((a,),definition.pattern) for a in definition.arrivals}
+        children.update(sum=SumAudio(),capsule=MicrophoneResponseAudio(definition))
+        return CompositeAudioComponent(definition.component,children)

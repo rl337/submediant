@@ -1,10 +1,10 @@
 """Typed, space-wrapped equipment text. Soft wrapping never changes grouping."""
-from dataclasses import dataclass
+from dataclasses import dataclass,field
 from enum import Enum
 import math
 from functools import lru_cache
 from pathlib import Path
-from .component_model import (DisplayElement,InternalConnection,Presentation,PortKind,require,integer,identifier,text,typed_tuple,child_presentation as child_mode)
+from .component_model import (DisplayElement,StereoLevelDisplay,SignalRef,InternalConnection,Presentation,PortKind,require,integer,identifier,text,typed_tuple,child_presentation as child_mode)
 from .panel_visibility import VisibilityPlan,HiddenSummary
 
 
@@ -27,6 +27,7 @@ class FlowToken:
     connection: InternalConnection | None=None
     breaks: int=0
     summary: HiddenSummary | None=None
+    signal_ref: SignalRef | None=field(default=None,kw_only=True)
     def __post_init__(self):
         require(isinstance(self.path,tuple) and 0<len(self.path)<=8,'Invalid text token owner')
         for part in self.path: identifier(part)
@@ -37,6 +38,10 @@ class FlowToken:
         require(self.connection is None or isinstance(self.connection,InternalConnection),'Expected typed text link')
         require(self.summary is None or isinstance(self.summary,HiddenSummary),'Expected typed hidden summary')
         require(self.role is not TextRole.VALUE or self.element is not None,'Value token needs a typed field')
+        require(self.signal_ref is None or self.role is TextRole.VALUE and self.element is not None and self.signal_ref in self.element.signal_refs,'Invalid text observation reference')
+
+    @property
+    def observation_ref(self):return self.signal_ref or (self.element.signal if self.element else None)
 
     @property
     def bold(self): return self.role in (TextRole.TITLE,TextRole.LABEL)
@@ -135,14 +140,18 @@ def value_text(element):
 def flow_tokens(component,path,mode,visibility=None):
     """Keep every title, setting and scoped connection in the visible document."""
     result=[];visibility=visibility or VisibilityPlan()
-    def words(value,owner,role,element=None,connection=None):
-        result.extend(FlowToken(owner,word,role,element,connection) for word in value.split())
+    def words(value,owner,role,element=None,connection=None,signal_ref=None):
+        result.extend(FlowToken(owner,word,role,element,connection,signal_ref=signal_ref) for word in value.split())
     def visit(c,owner,presentation):
         words(c.panel.title if c.panel else c.label,owner,TextRole.TITLE)
         if c.panel:
             for element in c.panel.elements:
                 words(element.label+':',owner,TextRole.LABEL,element)
-                words(value_text(element),owner,TextRole.VALUE,element)
+                if isinstance(element,StereoLevelDisplay):
+                    for channel,ref in zip(('L:','R:'),element.signal_refs):
+                        words(channel,owner,TextRole.LABEL,element)
+                        words('.000',owner,TextRole.VALUE,element,signal_ref=ref)
+                else:words(value_text(element),owner,TextRole.VALUE,element)
                 unit=element.numeric.unit if element.numeric else 'RMS %' if element.signal else ''
                 words(unit,owner,TextRole.UNIT,element)
         cp=child_mode(c,presentation)

@@ -539,3 +539,44 @@ package-root exports.
 .. autoclass:: submediant.studio_video.VideoOptions
    :members:
    :undoc-members:
+
+.. _mastering-api:
+
+Post-mix mastering
+------------------
+
+Compression presets document common input:output slopes. They normalize to the
+existing numeric recipe representation; custom finite ratios from 1 to 20 remain
+supported. Limiting uses its own peak-ceiling stage.
+
+.. autoclass:: submediant.CompressionRatio
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.TonalEQ
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.LinkedCompressor
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.PeakLimiter
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.MasteringSettings
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.StereoLevelDisplay
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.LayoutTension
+   :members:
+   :undoc-members:
+
+.. autoclass:: submediant.TensionKind
+   :members:
+   :undoc-members:

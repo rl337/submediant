@@ -1,0 +1,31 @@
+# Retain a recording and reproduce its mixes
+
+Story ID: `production_saved_recording`
+
+Persona: recordist.
+
+I can close a recording session and keep its microphone tracks, original inputs
+and provenance. I can see what every artifact represents without interpreting its
+filename. I can delete generated results and rebuild them from the retained recipe,
+with changed inputs or software reported explicitly.
+
+Implementation: production package models, immutable input snapshots, manifest,
+locked staged publication, verification and inventory-based cleanup.
+Validation: capture lifetime, delete/rebuild hashes, corruption, path/symlink,
+concurrent mutation, failure preservation and interrupted-build recovery tests.
+
+Story ID: `production_saved_mix_revision`
+
+Persona: mix engineer.
+
+I can save a second mix of the same recording, change its balance and placement,
+and reproduce either revision without performing or recording again. Each mix
+identifies its speaker channels and measurements, while retaining the original
+floating-point audio.
+
+Implementation: named-layout buses, saved strip/send settings, existing mono strip
+DSP, injected master-input meter and labeled listening derivatives.
+Validation: zero synthesis/capture on remix, existing stereo-console parity,
+explicit six-channel routing, immutable revision IDs and meter reference checks.
+
+See [PRD-01–05](../production-packages.md).

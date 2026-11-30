@@ -35,3 +35,7 @@ Durable product and technical constraints for agents and humans.
 - Link architecture notes in `../architecture/` when a requirement implies structure.
 - Follow `.cursor/skills/write-requirements/SKILL.md`.
 
+
+- [Durable production packages](production-packages.md): capture retention, saved mix revisions, named buses and master-input measurements.
+
+- [Post-mix mastering station](mastering-station.md): EQ, linked dynamics, qualified peak safety, delivery and listening comparisons.

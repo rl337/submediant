@@ -459,3 +459,21 @@ Respect the selected renderer's measurements before audio execution. Reject
 insufficient space instead of squeezing controls, truncating numeric values,
 or overlaying signal regions. Changing only presentation must preserve PCM;
 widget images and video are observations of the performance, not its controls.
+
+.. _widget-stereo-level:
+
+Split stereo levels
+-------------------
+
+``StereoLevelDisplay`` observes distinct left and right signal references in one
+mono-width vertical meter. Both channels use the same fixed dBFS scale and time
+window. This specimen uses the declared synthetic sine on left and a separately
+attenuated 0.3-times signal on right. Compound compact/tiny text preserves both
+values; tabletop hardware retains the measured 48-pixel footprint.
+
+.. image:: ../../build/docs/components/widget-stereo-level.png
+   :alt: Two independently measured L/R strips in one mono meter width
+
+Mixer-style sliders retain their existing three-digit numeric values, signs and
+decimal points. The narrower skin measures these complete values and wraps labels
+instead of rounding settings or removing units.

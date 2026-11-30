@@ -2,14 +2,14 @@
 from dataclasses import dataclass, replace
 from typing import ClassVar
 from .component_model import (ComponentDefinition, ComponentPanel, DisplayElement, DisplayKind,
-    DisplayOrientation, SignalRef, audio_in, audio_out, typed_tuple, require, ChildLayout)
+    DisplayOrientation, StereoLevelDisplay, SignalRef, audio_in, audio_out, typed_tuple, require, ChildLayout)
 from .equipment_model import MixerDefinition, panel, wire
 from .session_equipment import MixerChannel
 from .equipment_parameters import MIX_GAIN
 from .ranged_values import RangedNumber
 from .parameter_bindings import ParameterNode, ParameterSlot, ParameterAddress, replace_bindings
 from .component_model import NumericControlKind
-from .panel_arrangement import RowContainer, ColumnContainer, DisplayItem
+from .panel_arrangement import RowContainer, ColumnContainer, DisplayItem,ChildPanels,ChildPanelItem
 from .skin_model import MIXER
 
 
@@ -60,7 +60,7 @@ class StereoMixerDefinition(MixerDefinition):
     def component(self):
         path=(self.id,)
         def meters(owner):
-            return tuple(DisplayElement(p+'-meter',p.upper(),DisplayKind.LED_STRIP,signal=SignalRef(owner,p),orientation=DisplayOrientation.VERTICAL) for p in ('left','right'))
+            return (StereoLevelDisplay('stereo-level','L/R',signal=SignalRef(owner,'left'),right_signal=SignalRef(owner,'right')),)
         channels=tuple(ComponentDefinition(c.id,c.label,(audio_in(),audio_out(),audio_out('left'),audio_out('right')),
             panel=ComponentPanel(c.label,meters((*path,c.id)))) for c in self.channels)
         buses=tuple(ComponentDefinition(p+'-bus',p.title()+' master bus',(audio_in(),audio_out())) for p in ('left','right'))
@@ -72,7 +72,13 @@ class StereoMixerDefinition(MixerDefinition):
         for child in component.children:
             if child.id not in {c.id for c in self.channels}:arranged.append(child);continue
             controls=tuple(DisplayItem(e.id) for e in child.panel.elements if e.signal is None)
-            rows=(ColumnContainer((DisplayItem('left-meter'),DisplayItem('right-meter'))),)
-            rows+=tuple(ColumnContainer(controls[i:i+2]) for i in range(0,len(controls),2))
-            arranged.append(replace(child,arrangement=RowContainer(rows)))
-        return replace(component,children=tuple(arranged))
+            meters=tuple(DisplayItem(e.id) for e in child.panel.elements if e.signal_refs)
+            arrangement=ColumnContainer((*meters,*controls)) if meters or controls else None
+            arranged.append(replace(child,arrangement=arrangement))
+        master_meters=tuple(DisplayItem(e.id) for e in component.panel.elements if e.signal)
+        master_controls=tuple(DisplayItem(e.id) for e in component.panel.elements if e.signal is None)
+        controls=tuple(ColumnContainer(items) for items in (master_meters,master_controls) if items)
+        strips=tuple(ChildPanelItem(c.id) for c in self.channels)
+        bus_bank=RowContainer(tuple(ChildPanelItem(c.id) for c in buses))
+        return replace(component,children=tuple(arranged),arrangement=ColumnContainer((
+            ChildPanels(ColumnContainer((*strips,bus_bank))),*controls)))

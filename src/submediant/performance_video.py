@@ -7,7 +7,7 @@ import textwrap
 import numpy as np
 
 from .signal_spool import validate_signal
-from .component_model import RATE,DisplayKind,Presentation,require
+from .component_model import RATE,DisplayKind,Presentation,require,StereoLevelDisplay
 from .performance_execution import PerformanceResult
 from .studio_video import VideoEncoder
 from .equipment_skins import EquipmentSkinFactory
@@ -28,10 +28,11 @@ class PerformanceBoard:
             width,height=(0,0) if placement.text_flow else bound.renderer.measure(placement.element,placement.presentation)
             require(placement.box.width>=width and placement.box.height>=height,'Selected skin cannot fit the compiled panel layout')
             if placement.element.signal is not None:
-                require(placement.element.signal in result.signals,'Missing actual skin signal')
-                values=result.signals[placement.element.signal]
-                validate_signal(values)
-                if placement.presentation is not Presentation.STANDARD or placement.element.kind is DisplayKind.LED_STRIP: continue
+                for ref in placement.element.signal_refs:
+                    require(ref in result.signals,'Missing actual skin signal')
+                    validate_signal(result.signals[ref])
+                require(len({len(result.signals[ref]) for ref in placement.element.signal_refs})==1,'Stereo observations have different extents')
+                if placement.presentation is not Presentation.STANDARD or placement.element.kind in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL): continue
                 regions=bound.renderer.signal_regions(placement)
                 regions.validate(placement.box);bound.renderer.validate_reading(regions.reading)
         for flow in result.layout.text_flows:
@@ -106,11 +107,13 @@ class PerformanceBoard:
             end=min(len(self.levels[p.element.signal]),right//240)
             history=self.levels[p.element.signal][max(0,end-200):end]
             bound=self.skin_for(p.id.path)
-            if p.presentation is not Presentation.STANDARD: bound.renderer.compact(image,bound.definition,p,values)
+            if isinstance(p.element,StereoLevelDisplay):
+                bound.renderer.stereo_levels(image,bound.definition,p,*(self.result.signals[ref][left:right] for ref in p.element.signal_refs))
+            elif p.presentation is not Presentation.STANDARD: bound.renderer.compact(image,bound.definition,p,values)
             else: bound.renderer.signal(image,bound.definition,p,values,history,i)
         from .equipment_skins import compact_rms_text,rms_peak
         for flow in self.result.layout.text_flows:
-            refs={w.token.element.signal for w in flow.words if w.token.element is not None and w.token.element.signal is not None}
+            refs={w.token.observation_ref for w in flow.words if w.token.observation_ref is not None}
             readings={ref:compact_rms_text(rms_peak(self.result.signals[ref][left:right])[0]) for ref in refs}
             bound=self.skin_for(flow.path);bound.renderer.paint_flow(image,bound.definition,flow,readings)
         self.studio_skin.renderer.text(image,self.studio_skin.definition,(self.result.layout.width-380,600),

@@ -18,6 +18,7 @@ from .skin_model import SkinDefinition,ATOMCORE,GUITAR,BASS,AMP,MIXER,DRUM_MACHI
 from . import guitar_parameters as gp
 from . import equipment_parameters as ep
 from .ranged_values import RangedNumber,RangedInteger
+from .layout_tension import LayoutTension,validate_tensions,decode_layout_tensions
 
 
 def panel(path,label,settings=(),signals=('out',)):
@@ -48,7 +49,7 @@ class EquipmentDefinition:
         from .parameter_bindings import ParameterBinding
         if self.power_displays is not None:
             typed_tuple(self,'power_displays',DisplayElement)
-            require(all(e.signal is not None and e.signal.path[0]==self.id for e in self.power_displays),'Parent power displays must reference its own component tree')
+            require(all(e.signal_refs and all(ref.path[0]==self.id for ref in e.signal_refs) for e in self.power_displays),'Parent power displays must reference its own component tree')
         typed_tuple(self,'parameter_bindings',ParameterBinding)
         require(self.parameter_projection is None or isinstance(self.parameter_projection,ParameterProjection),'Invalid parameter projection')
         identifier(self.id);text(self.label)
@@ -572,8 +573,14 @@ def decode_device(data):
         require(isinstance(data['powerDisplays'],list) and len(data['powerDisplays'])<=128,'Invalid power display requests')
         displays=[]
         for raw in data['powerDisplays']:
-            record(raw,('id','label','path','port','kind'))
-            displays.append(DisplayElement(raw['id'],raw['label'],DisplayKind(raw['kind']),signal=SignalRef(tuple(raw['path']),raw['port'])))
+            record(raw,('id','label','path','port','kind'),('rightPath','rightPort'))
+            if raw['kind']=='stereo-level':
+                from .component_model import StereoLevelDisplay
+                require('rightPath' in raw and 'rightPort' in raw,'Stereo display needs rightPath/rightPort')
+                displays.append(StereoLevelDisplay(raw['id'],raw['label'],signal=SignalRef(tuple(raw['path']),raw['port']),right_signal=SignalRef(tuple(raw['rightPath']),raw['rightPort'])))
+            else:
+                require('rightPath' not in raw and 'rightPort' not in raw,'Mono display cannot declare a right signal')
+                displays.append(DisplayElement(raw['id'],raw['label'],DisplayKind(raw['kind']),signal=SignalRef(tuple(raw['path']),raw['port'])))
         device=replace(device,power_displays=tuple(displays))
     if not authored: return device
     node=device.parameter_node;require(node is not None,'Device does not publish parameters')
@@ -592,7 +599,7 @@ def decode_device(data):
 
 
 def _decode_device(data):
-    if isinstance(data,dict) and data.get('kind') in ('microphone','stereo-mixer'):
+    if isinstance(data,dict) and data.get('kind') in ('microphone','room-microphone','stereo-mixer'):
         from .recording_decode import decode_recording_device
         return decode_recording_device(data)
     record(data,('id','label','kind'),('skin','modelVersion','pressureCents','pressureSettleMs','pressureLiftMs','showComponents','stringLeds','stringDetail','neckVolume','neckTone','bridgeVolume','bridgeTone','level','pluckStrength','pluckDecaySeconds','harmonicDecaySeconds','decaySeconds','brightness','releaseFrames','slideLevel','liftLevel','liftFrames',
@@ -735,6 +742,8 @@ class EquipmentStudioDefinition:
         source_path: Optional descriptor origin protected during export.
         layout_style: Compound or tabletop presentation layout.
         tabletop_width: Optional validated tabletop content width in pixels.
+        layout_tensions: Optional tabletop-only root-panel adjacency/proximity
+            preferences. Presentation-only; excluded from audio canonical identity.
 
     Endpoint and Connection live in ``submediant.equipment_model``. Construction
     rejects cycles, unknown ports, disconnected devices, and missing required
@@ -748,11 +757,15 @@ class EquipmentStudioDefinition:
     source_path: Path | None=field(default=None,compare=False)
     layout_style: EquipmentLayoutStyle=EquipmentLayoutStyle.COMPOUND
     tabletop_width: int|None=None
+    layout_tensions: tuple[LayoutTension,...]=field(default=(),kw_only=True,metadata={"identity":False})
 
     def __post_init__(self):
         require(isinstance(self.layout_style,EquipmentLayoutStyle),'Expected typed equipment layout style')
         if self.tabletop_width is not None: integer(self.tabletop_width,1420,3300,'tabletop content width')
         identifier(self.id);typed_tuple(self,'devices',EquipmentDefinition);typed_tuple(self,'connections',Connection)
+        typed_tuple(self,'layout_tensions',LayoutTension)
+        validate_tensions(self.layout_tensions,tuple(d.id for d in self.devices))
+        require(not self.layout_tensions or self.layout_style is EquipmentLayoutStyle.TABLETOP,'Layout tensions require tabletop presentation')
         require(isinstance(self.skin,SkinDefinition) and isinstance(self.master,Endpoint),'Expected typed studio presentation/master')
         require(0<len(self.devices)<=24 and len({d.id for d in self.devices})==len(self.devices),'Duplicate or invalid equipment inventory')
         from .bowed_equipment import BowedInstrumentDefinition
@@ -760,10 +773,11 @@ class EquipmentStudioDefinition:
         from .marimba_equipment import MarimbaDefinition
         from .ukulele_equipment import UkuleleDefinition
         from .microphone_model import MicrophoneDefinition
-        if any(isinstance(d,MicrophoneDefinition) for d in self.devices):
+        from .room_capture_model import RoomMicrophoneDefinition
+        if any(isinstance(d,(MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices):
             from .recording_model import RecordingStudioDefinition
             require(isinstance(self,RecordingStudioDefinition),'Microphones require a recording studio with acoustic room membership')
-        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,MicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
+        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
         require(len(self.routing)<=128 and len({(c.source,c.target) for c in self.routing})==len(self.routing),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:
@@ -820,13 +834,13 @@ class EquipmentStudioDefinition:
     @classmethod
     def from_dict(cls,data):
         """Validate a version-1 equipment descriptor and construct immutable device routing."""
-        if isinstance(data,dict) and type(data.get('version')) is int and data.get('version')==2:
+        if isinstance(data,dict) and type(data.get('version')) is int and data.get('version') in (2,3):
             from .recording_model import RecordingStudioDefinition
             return RecordingStudioDefinition.from_dict(data)
-        record(data,('format','version','id','devices','connections','master'),('skin','layoutStyle','layoutWidth'))
+        record(data,('format','version','id','devices','connections','master'),('skin','layoutStyle','layoutWidth','layoutTensions'))
         require(data['format']=='submediant.equipment-studio' and type(data['version']) is int and data['version']==1,'Unsupported equipment studio format')
         require(isinstance(data['devices'],list) and 0<len(data['devices'])<=24 and isinstance(data['connections'],list) and len(data['connections'])<=128,'Expected bounded equipment and connections')
         routes=[]
         for c in data['connections']:
             record(c,('source','target'),('gain',));routes.append(Connection(Endpoint.decode(c['source']),Endpoint.decode(c['target']),c.get('gain',1)))
-        return cls(data['id'],tuple(decode_device(d) for d in data['devices']),tuple(routes),Endpoint.decode(data['master']),resolve_skin(data.get('skin','atomcore')),layout_style=EquipmentLayoutStyle(data.get('layoutStyle','compound')),tabletop_width=data.get('layoutWidth'))
+        return cls(data['id'],tuple(decode_device(d) for d in data['devices']),tuple(routes),Endpoint.decode(data['master']),resolve_skin(data.get('skin','atomcore')),layout_style=EquipmentLayoutStyle(data.get('layoutStyle','compound')),tabletop_width=data.get('layoutWidth'),layout_tensions=decode_layout_tensions(data.get('layoutTensions',[])))

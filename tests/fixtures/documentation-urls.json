@@ -675,7 +675,25 @@
     "submediant.MicrophoneArrival",
     "submediant.MicrophonePattern",
     "submediant.StereoMixerDefinition",
-    "submediant.StereoMixerChannel"
+    "submediant.StereoMixerChannel",
+    "mastering-api",
+    "submediant.CompressionRatio",
+    "submediant.TonalEQ",
+    "submediant.LinkedCompressor",
+    "submediant.PeakLimiter",
+    "submediant.MasteringSettings",
+    "submediant.CompressionRatio.UNITY",
+    "submediant.CompressionRatio.VERY_GENTLE",
+    "submediant.CompressionRatio.GENTLE",
+    "submediant.CompressionRatio.MODERATE",
+    "submediant.CompressionRatio.FIRM",
+    "submediant.CompressionRatio.STRONG",
+    "submediant.CompressionRatio.HEAVY",
+    "submediant.CompressionRatio.LIMITING",
+    "submediant.StereoLevelDisplay",
+    "submediant.StereoLevelDisplay.signal_refs",
+    "submediant.LayoutTension",
+    "submediant.TensionKind"
   ],
   "contributing.html": [],
   "runtime-setup.html": [
@@ -725,6 +743,7 @@
     "widget-range-examples",
     "buttons-and-switches",
     "component-presentation",
-    "component-painting"
+    "component-painting",
+    "widget-stereo-level"
   ]
 }

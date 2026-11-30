@@ -1,0 +1,138 @@
+{
+  "format": "submediant.room-scene",
+  "version": 1,
+  "id": "abbey-road-studio-two",
+  "sizeM": [
+    11.5824,
+    18.288,
+    7.3152
+  ],
+  "surfaces": [
+    {
+      "label": "Treated left boundary",
+      "absorption": 0.6
+    },
+    {
+      "label": "Treated right boundary",
+      "absorption": 0.6
+    },
+    {
+      "label": "Treated near boundary",
+      "absorption": 0.55
+    },
+    {
+      "label": "Treated far boundary",
+      "absorption": 0.55
+    },
+    {
+      "label": "Wood-like floor",
+      "absorption": 0.12
+    },
+    {
+      "label": "Treated ceiling",
+      "absorption": 0.5
+    }
+  ],
+  "sources": [
+    {
+      "source": [
+        "rhythm-amp",
+        "out"
+      ],
+      "positionM": [
+        1.4,
+        2.8,
+        1.85
+      ]
+    },
+    {
+      "source": [
+        "lead-amp",
+        "out"
+      ],
+      "positionM": [
+        6.1,
+        2.8,
+        1.85
+      ]
+    },
+    {
+      "source": [
+        "bass-amp",
+        "out"
+      ],
+      "positionM": [
+        4.5,
+        2.8,
+        1.85
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "out"
+      ],
+      "positionM": [
+        3.5,
+        1.3,
+        2.1
+      ]
+    }
+  ],
+  "microphones": [
+    {
+      "id": "rhythm-mic",
+      "positionM": [
+        1.4,
+        3.5,
+        1.85
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "lead-mic",
+      "positionM": [
+        6.1,
+        3.5,
+        1.85
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "bass-mic",
+      "positionM": [
+        4.5,
+        3.5,
+        1.85
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "drums-mic",
+      "positionM": [
+        3.5,
+        2.7,
+        2.7
+      ],
+      "forward": [
+        0,
+        -1,
+        -0.4
+      ]
+    }
+  ],
+  "reflectionOrder": 2,
+  "provenance": "Abbey Road Studio Two inspired, authored treated configuration. Approximate envelope follows Joanna Bolme's firsthand Tape Op account: 38 x 60 x 24 ft. Converted digits are not measurement precision. All effective broadband absorption values are authored for early-reflection contrast, not calibrated to the studio or its reported reverberation time. Shared source/microphone coordinates and 1.2 m elevation are an A/B fixture, not a claim about a real Abbey stage. No hinged screens, booths, platform deck or diffuse late reverberation is simulated."
+}

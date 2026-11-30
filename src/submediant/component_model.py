@@ -113,6 +113,7 @@ class DisplayKind(Enum):
     WAVEFORM='waveform'
     METER='meter'
     LED_STRIP='led-strip'
+    STEREO_LEVEL='stereo-level'
     SETTING='setting'
 
 
@@ -185,12 +186,39 @@ class DisplayElement:
 
     def __post_init__(self):
         identifier(self.id);text(self.label)
-        require(isinstance(self.orientation,DisplayOrientation) and (self.orientation is DisplayOrientation.HORIZONTAL or self.kind is DisplayKind.LED_STRIP),'Invalid display orientation')
+        require(isinstance(self.orientation,DisplayOrientation) and (self.orientation is DisplayOrientation.HORIZONTAL or self.kind in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL)),'Invalid display orientation')
         require(isinstance(self.kind,DisplayKind),'Expected typed display kind')
         if self.kind is DisplayKind.SETTING:
             require(self.signal is None and isinstance(self.value,str) and len(self.value)<=160,'Invalid setting display')
         else: require(isinstance(self.signal,SignalRef) and self.value is None,'Display needs an actual signal reference')
         require(self.numeric is None or isinstance(self.numeric,NumericDisplay) and self.kind is DisplayKind.SETTING and self.value==self.numeric.text,'Numeric display disagrees with declared setting')
+        require(self.kind is not DisplayKind.STEREO_LEVEL or isinstance(self,StereoLevelDisplay),'Stereo levels require two typed signal references')
+
+    @property
+    def signal_refs(self):
+        """Actual observation references, in display order (empty for settings)."""
+        return (self.signal,) if self.signal is not None else ()
+
+
+@dataclass(frozen=True)
+class StereoLevelDisplay(DisplayElement):
+    """A mono-width split L/R level meter observing two distinct real signals.
+
+    ``signal`` is left; ``right_signal`` is right. Both share the same fixed
+    dBFS scale and time window. Only vertical orientation is currently supported.
+    Existing single-signal DisplayElement representations remain unchanged.
+    """
+    right_signal: SignalRef=field(kw_only=True)
+    kind: DisplayKind=field(default=DisplayKind.STEREO_LEVEL,init=False)
+    orientation: DisplayOrientation=field(default=DisplayOrientation.VERTICAL,metadata={'identity':False})
+
+    def __post_init__(self):
+        super().__post_init__()
+        require(isinstance(self.right_signal,SignalRef) and self.right_signal!=self.signal,'Stereo levels need distinct typed L/R references')
+        require(self.orientation is DisplayOrientation.VERTICAL,'Stereo level orientation must be vertical')
+
+    @property
+    def signal_refs(self):return (self.signal,self.right_signal)
 
 
 @dataclass(frozen=True)

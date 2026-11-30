@@ -16,8 +16,59 @@ without physical cable metadata. Test awkward block sizes, stereo interleaving,
 room isolation, Config substitution and failed publication. Preserve mono pins and
 the historical per-drum console fixture; the current rock example uses one whole-kit
 microphone. Verify full stereo ALAC equality and the AAC derivative. Do not claim
-48 kHz, durable captures, room reflections/treatment or the static room illustration
-from this increment. Temporary readers still expire on result close.
+48 kHz, durable captures or the static room illustration from the direct-capture
+increment. For geometric capture follow REC-08–10: explicitly compile a complete
+immutable single-room scene into version-3 full-precision paths, keeping version-2
+direct capture intact. Validate exact placements and preflight full tails before
+DSP; apply signed polar response independently to each image path. Use six effective
+broadband absorption values and bounded order0–3 images; distinguish image cells
+even when boundary hit counts coincide. Do not claim fabric/people simulation,
+frequency-dependent treatment, a reflecting stage deck from elevation alone, or
+late diffuse reverb. Compare unchanged source PCM/direct paths, serialize/reload
+capture and verify awkward-block equality, actual Config overrides and failure
+cleanup. Run scripts/check_room_comparison.py; retain common-gain masters and
+labeled listening derivatives with authored preset provenance. Temporary readers still expire on result close.
+
+For bandlimited microphone propagation follow REC-11. Select microphone model 2
+explicitly (studio format version is separate); preserve default/omitted model 1
+and its pins. Use the dedicated bandlimited factory hooks. Qualify 65-tap Kaiser
+sinc gain/phase through 11 kHz at 24 kHz, with a declared 32-sample algorithmic
+latency and conservative 64-sample FIR tail beyond floor(travel). Normalize each
+fractional kernel, never the aggregate room IR. Test signed/near-cancelling paths,
+integer and boundary fractions, independent time-domain samples, guard-band limits
+and awkward block rendering. Reject mixed latency profiles and unaligned DI feeds;
+keep physical delays distinct. Validate and retain new packages' hashed capture-timing
+snapshots; never retrofit old captures or silently rebuild changed-runtime packages.
+Keep old/new renders separate for listening comparisons.
+
+For durable recording packages follow [PRD-01–05](../../../docs/requirements/production-packages.md)
+and [the package guide](../../../docs/architecture/production-packages.md). Keep input
+snapshots/capture recipe separate from published immutable mix revisions. Use explicit
+inventory roles, subjects, parents, ordered layouts, extents and hashes; never infer
+semantics from filenames. Retain float64 captures and route the existing mono strip
+DSP into named buses with bounded non-pickle mapped reads. Prove zero capture on
+remix and console parity. Serialize build/clean/verify, publish immutable outputs and
+switch the manifest last; journal only owned pending files. Reject corrupt inputs,
+path/symlink escapes and changed runtimes; clean only listed artifacts and retain
+expected hashes. Verify delete/rebuild, lock/failure/recovery boundaries, unavailable
+meter values, backend identity and analytic loudness/LFE/intersample fixtures. Label
+listening derivatives and master-input buses; do not claim release mastering or
+Dolby delivery from this foundation.
+
+For post-mix mastering follow [MST-01–06](../../../docs/requirements/mastering-station.md)
+and [the station guide](../../../docs/architecture/mastering-station.md). Import a
+verified retained float mix without capture-runtime dependence; preserve source
+and recipe/provenance in a separate immutable mastering bundle. Reuse the shared
+lock/path/publication/recovery primitives, with the correct manifest decoder.
+Keep EQ optional and dynamics explicitly maximum-channel linked. Verify actual
+sample-aligned gain reduction, attack/release and bypass; retain stage observations.
+Qualify the complete oversampled limiter/SRC/PCM24 chain against backend and
+independent true-peak references. Prioritize ceiling over an authored loudness goal.
+Record scheduling compensation, preserved capture timing and finite tail padding;
+verify impulses and terminal flush. Apply specified seeded TPDF once at final24-bit
+conversion, decode/recheck output, and retain same-clock level-matched comparisons.
+Reject unqualified surround before processing. Keep source bandwidth, initial
+qualification and human listening acceptance explicit; do not claim Dolby delivery.
 
 For unified modeling follow [PMO-01–05](../../../docs/requirements/physical-modeler.md)
 and [the modeler guide](../../../docs/guides/physical-modeler.md). Use explicit
@@ -791,3 +842,55 @@ For physical-model fitting, performance-conditioned comparisons and spectral
 revalidation, follow `../luthier-modeling/SKILL.md` and LUT-01–04. New paired
 reports lead with SPC-09 percentile bands; fixed eleven-band objectives below
 remain historical reproduction contracts, not the default new reporting view.
+
+For the live mastering component view follow MST-07. Normalize documented finite
+CompressionRatio presets into existing numeric settings; infinity directs callers
+to PeakLimiter. Keep the rendering-only projection out of executable equipment.
+Append a reserved six-panel bottom row with actual console L/R cables; preserve
+legacy equipment packing and fail on insufficient canvas. Capture bounded real
+native-clock stereo envelopes during the single mastering execution, keeping
+source observations alive through encoding. Label10ms envelopes,10Hz gain reduction,
+unavailable silence and fixed whole-track statistics. Preserve capture timing,
+compensate processing scheduling and include declared tails. Verify one synthesis,
+one master, original input identity and decoded movie/PCM24 equality with
+scripts/check_mastering_view.py; do not imply historical instrument replay.
+
+For compact recording panels (REC-05), share the microphone presentation helper,
+not an acoustic model. Preserve the complete arrival/sum/capsule component tree
+and use the checked exposed-interface projection; show one actual mono output
+scope plus plain source/distance/incidence/response/latency summaries. Label
+geometric direct-path rounding and reflected counts separately. Keep dotted
+external acoustic paths. Arrange console input strips in authored horizontal
+order with actual paired meters and master controls alongside; preserve complete
+child/bus accounting. Fail explicit overflow rather than shrinking/wrapping.
+Check maximum arrivals/long labels, exact WAV/render-ID/observation parity and
+readable proof frames with test_recording_panel_layout.py and check_mastering_view.py.
+
+For REC-12 use StereoLevelDisplay's two typed signal_refs at every boundary.
+Preserve the existing single-signal canonical shape; don't duplicate mono samples
+or independently normalize stereo bars. Validate both refs and extents before DSP,
+retain subtype/right endpoint through parent selection and JSON, and render both
+in standard/compact/tiny/text paths. Match one mono LED width and fixed scale.
+Mixer three-digit layouts must measure full signed/decimal text and units, wrap
+labels readably and place controls abreast. Test left-only/right-only lighting,
+missing right refs, projections, dual text and numeric containment. Mastering
+panels show their own operation (EQ, actual GR, constant gain, conversion policy);
+only final output carries general stereo levels and fixed track statistics.
+
+For EQP-23 tabletop tensions, use explicit typed root-panel relationships:
+ordered ADJACENT chains and weighted NEAR preferences. Reject invalid endpoints,
+duplicates, hard cycles/branching, weighted-hard links and overflow before DSP;
+allow soft cycles/shared anchors. Score the actual member positions in rotated
+hard groups, not group centers; balance attraction with board height and retain
+normal clearance/real cable checks. Keep the unconstrained packing path exact.
+Preserve relationships through JSON/room compilation, exclude this field only
+from audio canonicalization and record resulting diagram identity in view/movie
+metadata. Source snapshot hashes still change with JSON bytes. Prove determinism,
+empty-layout parity, grouped-anchor geometry, invalid inventories/widths/cables
+and exact audio parity; inspect the real ensemble before delivery.
+
+For compact mastering cards, use two columns for settings/statistics and the
+stage readout. Measure/wrap actual text without clipping or shrinking values;
+retain the output stereo meter footprint. Keep header/cable lanes outside the
+card contents and verify column containment, routed stereo leads and a real
+mastered movie with unchanged decoded PCM.

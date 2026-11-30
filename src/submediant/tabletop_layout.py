@@ -108,7 +108,12 @@ def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None,video=Fals
         geometry[id_]=(angle,left,top,ceil(ew),ceil(eh))
     content_width=max(studio.tabletop_width or 1420,max(v[3]+left_gutter+40 for v in geometry.values()))
     priority={id_:i for i,id_ in enumerate(order)}
-    packed,packed_height=_pack([(id_,v[3],v[4]) for id_,v in geometry.items()],content_width-left_gutter,gap=module_gap,priority=priority.__getitem__)
+    tensions=getattr(studio,'layout_tensions',())
+    if tensions:
+        from .layout_tension import pack_with_tensions
+        packed,packed_height=pack_with_tensions([(id_,v[3],v[4]) for id_,v in geometry.items()],content_width-left_gutter,tensions,gap=module_gap,priority=priority.__getitem__)
+    else:
+        packed,packed_height=_pack([(id_,v[3],v[4]) for id_,v in geometry.items()],content_width-left_gutter,gap=module_gap,priority=priority.__getitem__)
     packed=dict(packed)
     for id_ in order:
         w,h,p0,p1,g0,g1=local[id_];angle,left,top,ew,eh=geometry[id_]

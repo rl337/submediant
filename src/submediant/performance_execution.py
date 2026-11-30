@@ -132,16 +132,19 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
         require((p.panel_title,p.element)==expected_elements[p.id],'Layout changed a declared display')
         device=devices[p.id.path[0]]
         painter=layout_service.skins.bind(device.resolved_skin(default_skin or studio.skin))
-        require(p.element.signal is None or p.element.signal in signal_refs,'Unresolved declared panel signal')
+        require(all(ref in signal_refs for ref in p.element.signal_refs),'Unresolved declared panel signal')
+        if len(p.element.signal_refs)==2:
+            roots={ref.path[0] for ref in p.element.signal_refs}
+            require(len({planned[indices[root]].output_frames for root in roots})==1,'Stereo observations have different extents')
         if p.text_flow:
             require(p.fragments,'Text flow needs visible display fragments')
             continue
         width,height=painter.renderer.measure(p.element,p.presentation,hardware=p.hardware)
         require(p.box.width>=width and p.box.height>=height,'Layout cannot fit a declared display')
-        if p.element.signal is not None and p.presentation is Presentation.STANDARD and not p.hardware and p.element.kind is not DisplayKind.LED_STRIP:
+        if p.element.signal is not None and p.presentation is Presentation.STANDARD and not p.hardware and p.element.kind not in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL):
             regions=painter.renderer.signal_regions(p);regions.validate(p.box)
             painter.renderer.validate_reading(regions.reading)
-        require(p.element.signal is None or p.element.signal in signal_refs,'Unresolved declared panel signal')
+        require(all(ref in signal_refs for ref in p.element.signal_refs),'Unresolved declared panel signal')
     if video:
         for flow in layout.text_flows:
             device=devices[flow.path[0]]

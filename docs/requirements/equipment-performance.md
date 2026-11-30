@@ -781,3 +781,32 @@ geometry, surrounding controls, child enclosures, bounded validation, projection
 compact inheritance, real string/bar outputs and exact WAV/observation parity.
 See [panel arrangements](../architecture/panel-arrangements.md) and the
 [equipment development skill](../../.cursor/skills/equipment-studio-development/SKILL.md).
+
+### EQP-23: Authored tabletop layout tensions
+
+A studio MAY declare immutable typed relationships between its final visible
+root equipment panels. ADJACENT MUST mean an ordered horizontal neighbor pair,
+with the member to the anchor's right and normal layout-owned cable clearance.
+Hard relationships MUST form disjoint directed chains; unknown endpoints, self
+links, duplicate/conflicting directed relationships, hard cycles/branches and
+infeasible widths MUST fail before DSP. NEAR MUST be a bounded weighted soft
+preference, with valid mutual/longer cycles and multiple anchors. Nondefault
+weights on hard relationships MUST be rejected rather than ignored.
+
+Packing MUST use actual rotated footprints and actual endpoint positions within
+hard groups when scoring soft proximity. It MUST remain bounded/deterministic,
+balance compactness against relative attraction, preserve nonoverlap and validate
+real cable routes afterward. Soft preferences MUST NOT claim pixel-distance or
+global-optimality guarantees. Unconstrained layouts MUST use the existing packing
+path unchanged. Relationship fields MUST NOT alter acoustic room positions,
+routing, synthesis scheduling or audio canonical identity. Changed resolved
+geometry MUST change diagram identity; movies/view metadata MUST record that
+identity. Authored source snapshot hashes/provenance MUST retain their normal
+rules even when only presentation JSON changes.
+
+The first implementation supports tabletop root panels. Unsupported presentation
+styles MUST fail explicitly. Relationships MUST survive descriptor decoding and
+room-capture compilation. Validation: `tests/test_layout_tension.py` and the real
+ensemble mastering export, including audio parity and movie decode checks.
+
+Story: [Keep recording equipment together](stories/cluster-recording-equipment.md).

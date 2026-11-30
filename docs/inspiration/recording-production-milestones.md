@@ -125,6 +125,12 @@ sessions. Retain the regression anchors in `tests/test_performance_spool.py`,
 
 ## M2 — Extend room acoustics and recording arrangements
 
+**First slice:** the [geometric capture extension](../architecture/recording-studios.md#compare-geometric-early-reflections)
+adds authored Rickshaw Stop and Abbey Road Studio Two shoebox comparisons with
+order-two broadband early reflections. It preserves the existing whole-kit emitter.
+The complete deliverable and stories below still require per-piece kit emitters,
+positioned frequency-dependent treatment and reusable source-capture workflows.
+
 **Deliverable:** a drum kit with independent acoustic emitters, close microphones
 and overheads, plus a short chamber ensemble recorded with two arrangements.
 Extend M1's direct-path microphones with simple finite reflections and positioned
@@ -164,6 +170,12 @@ tail fixtures; musical kit/ensemble demonstrations with a listening record.
 
 ## M3 — Develop repeatable alternative stereo mixes
 
+**Foundation implemented:** [production packages](../architecture/production-packages.md)
+retain floating-point microphone tracks, immutable mix revisions and explicit
+mono/stereo/5.1-side gain matrices. The unchanged stereo settings reuse existing
+strip DSP. Pan-law conveniences, mono fold-down diagnostics and direct electrical
+input recording remain outstanding; this does not complete M3.
+
 **Deliverable:** two authored stereo mixes of the same recording, extending M1's
 working stereo console with saved engineering settings, a documented pan-law
 convenience and mono fold-down diagnostics. Retain independent L/R gains.
@@ -188,6 +200,15 @@ reload, plus regression anchors `tests/test_session_equipment.py` and
 `tests/test_session_ensemble.py`. Audition the two complete mixes.
 
 ## M4 — Master and release a stereo single
+
+**Metering foundation implemented:** production packages measure unprocessed
+floating-point master-input buses with an injected FFmpeg ebur128 backend and
+native peak/RMS/correlation. Analytic integration checks are not comprehensive
+meter certification. The [mastering station](../architecture/mastering-station.md) now adds optional
+EQ, linked compression, qualified oversampled peak safety and seeded 24-bit
+conversion with rate-converted 48 kHz delivery. Comprehensive meter/processor
+qualification, native 48 kHz synthesis and artistic release acceptance remain
+outstanding.
 
 **Deliverable:** a lossless stereo master, unprocessed comparison, saved mastering
 settings and measurement report. Begin with optional EQ, linked dynamics, verified

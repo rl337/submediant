@@ -3,7 +3,7 @@ from abc import ABC,abstractmethod
 from typing import TYPE_CHECKING
 if TYPE_CHECKING:
     from .performance_layout import Rect
-from .component_model import DisplayOrientation
+from .component_model import DisplayOrientation,StereoLevelDisplay
 from dataclasses import dataclass
 from hashlib import sha256
 import math
@@ -95,7 +95,7 @@ class EquipmentSkin(ABC):
         return labels,values
 
     def hardware_minimum_size(self,element):
-        if element.kind is DisplayKind.LED_STRIP and element.orientation is DisplayOrientation.VERTICAL:
+        if element.kind in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL) and element.orientation is DisplayOrientation.VERTICAL:
             return 48,188
         width=156;labels,values=self.hardware_text(element,width)
         if element.kind is DisplayKind.LED_STRIP: return width,len(labels)*10+22
@@ -103,12 +103,15 @@ class EquipmentSkin(ABC):
         return width,max(32,len(labels)*10+14*len(values)+8)
 
     def hardware_element(self,image,theme,p):
-        b,e=p.box,p.element;labels,values=self.hardware_text(e,b.width)
+        b,e=p.box,p.element
+        if isinstance(e,StereoLevelDisplay):return
+        labels,values=self.hardware_text(e,b.width)
         for i,line in enumerate(labels): self.text(image,theme,(b.x,b.y+10*i),line,9,True)
         if e.signal is None:
             for i,line in enumerate(values): self.text(image,theme,(b.x,b.y+10*len(labels)+4+14*i),line,11)
 
     def hardware_signal(self,image,theme,p,values,index):
+        require(not isinstance(p.element,StereoLevelDisplay),'Use stereo_levels with both L/R windows')
         from PIL import ImageDraw
         from .visual import _scope
         b,e=p.box,p.element;d=ImageDraw.Draw(image)
@@ -175,12 +178,22 @@ class EquipmentSkin(ABC):
         for word in flow.words:
             token=word.token;value=token.text
             if token.role is TextRole.VALUE and token.element.signal is not None:
-                value=readings[token.element.signal]
+                value=readings[token.observation_ref]
             font=flow.font.load(token.bold);ink=font.getbbox(value)
             origin=(word.x+1-min(0,ink[0]),word.y+1-min(0,ink[1]))
             draw.text(origin,value,font=font,fill=theme.excerpt.ink,
                 stroke_width=1 if token.bold and not flow.font.path else 0)
 
+
+    def stereo_levels(self,image,theme,p,left,right):
+        from .stereo_levels import stereo_level_reading,paint_stereo_levels
+        reading=stereo_level_reading(left,right);b=p.box
+        if p.hardware or p.presentation is Presentation.STANDARD:
+            paint_stereo_levels(image,(b.x,b.y,b.width,b.height),reading)
+        else:
+            value=p.element.label+': L '+compact_rms_text(reading.rms[0])+' / R '+compact_rms_text(reading.rms[1])+' RMS %'
+            for i,line in enumerate(textwrap.wrap(value,width=max(1,b.width//12),break_long_words=True)):
+                self.text(image,theme,(b.x,b.y+2+12*i),line,10)
 
     def compact_lines(self,element,presentation,width,reading=None):
         # Conservative 12 px character cells contain both supported 9/10 px
@@ -196,6 +209,9 @@ class EquipmentSkin(ABC):
 
     def measure(self,element,presentation,*,hardware=False):
         if hardware: return self.hardware_minimum_size(element)
+        if isinstance(element,StereoLevelDisplay) and presentation is not Presentation.STANDARD:
+            lines=textwrap.wrap(element.label+': L .000 / R .000 RMS %',width=11,break_long_words=True)
+            return 140,max(28,4+12*len(lines))
         if presentation is Presentation.STANDARD: return self.minimum_size(element)
         lines=self.compact_lines(element,presentation,140)
         line_height=12 if presentation is Presentation.TINY or not (element.numeric or element.signal) else 10
@@ -213,6 +229,7 @@ class EquipmentSkin(ABC):
 
     def compact(self,image,theme,p,values=None):
         b,e=p.box,p.element
+        require(not isinstance(e,StereoLevelDisplay),'Use stereo_levels with both L/R windows')
         unit=e.numeric.unit if e.numeric else 'RMS %' if e.signal else ''
         if e.numeric: reading=e.numeric.value.compact_text
         elif e.signal is not None:
@@ -226,7 +243,7 @@ class EquipmentSkin(ABC):
         if not plain: seven_segment(image,reading,(b.right-60,b.y+2,60,26))
 
     def minimum_size(self,element):
-        if element.kind is DisplayKind.LED_STRIP: return self.hardware_minimum_size(element)
+        if element.kind in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL): return self.hardware_minimum_size(element)
         lines=len(textwrap.wrap(element.label,width=32,break_long_words=True))
         if element.signal is not None: return 220,max(148,lines*12+132)
         if element.numeric:
@@ -256,6 +273,7 @@ class EquipmentSkin(ABC):
 
     def element(self,image,theme,placement):
         b,e=placement.box,placement.element
+        if isinstance(e,StereoLevelDisplay):return
         for i,line in enumerate(textwrap.wrap(e.label,width=32,break_long_words=True)):
             self.text(image,theme,(b.x,b.y+i*12),line,bold=True)
         if e.kind is DisplayKind.SETTING:
@@ -269,7 +287,7 @@ class EquipmentSkin(ABC):
                              Rect(x+5,y+55,w-10,25),Rect(x,y+96,w,16))
 
     def signal(self,image,theme,p,values,history,index):
-        if p.element.kind is DisplayKind.LED_STRIP: return self.hardware_signal(image,theme,p,values,index)
+        if p.element.kind in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL): return self.hardware_signal(image,theme,p,values,index)
         from PIL import ImageDraw
         from .visual import _scope
         d=ImageDraw.Draw(image);color=theme.full_song.source_colors[index%len(theme.full_song.source_colors)]
@@ -369,7 +387,7 @@ class AtomcoreSkin(EquipmentSkin):
             vu=Rect(area.right-75,area.y+8,68,72))
 
     def signal(self,image,theme,p,values,history,index):
-        if p.element.kind is DisplayKind.LED_STRIP: return self.hardware_signal(image,theme,p,values,index)
+        if p.element.kind in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL): return self.hardware_signal(image,theme,p,values,index)
         super().signal(image,theme,p,values,history,index)
         from PIL import ImageDraw
         b=self.signal_regions(p).vu;x,y=b.x,b.y;draw=ImageDraw.Draw(image)
@@ -449,6 +467,7 @@ class GuitarSkin(EquipmentSkin):
     def element(self,image,theme,p):
         from PIL import ImageDraw
         b,e=p.box,p.element;d=ImageDraw.Draw(image)
+        if isinstance(e,StereoLevelDisplay):return
         for i,line in enumerate(textwrap.wrap(e.label,width=max(1,b.width//10))):
             self.text(image,theme,(b.x,b.y+i*12),line,bold=True)
         if e.kind is not DisplayKind.SETTING: return
@@ -525,12 +544,12 @@ class AmpSkin(GuitarSkin):
         d.line((cx,cy,cx+17*math.cos(angle),cy+17*math.sin(angle)),fill='#f4f2de',width=3)
 
     def hardware_minimum_size(self,e):
-        if e.signal and e.kind is not DisplayKind.LED_STRIP:
+        if e.signal and e.kind not in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL):
             return 156,len(self.hardware_text(e,156)[0])*10+126
         return super().hardware_minimum_size(e)
 
     def hardware_signal(self,image,theme,p,values,index):
-        if p.element.kind is DisplayKind.LED_STRIP: return super().hardware_signal(image,theme,p,values,index)
+        if p.element.kind in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL): return super().hardware_signal(image,theme,p,values,index)
         from PIL import ImageDraw
         from .visual import _scope
         b=p.box;d=ImageDraw.Draw(image);top=b.y+len(self.hardware_text(p.element,b.width)[0])*10+4
@@ -549,6 +568,10 @@ class AmpSkin(GuitarSkin):
 
 
 class MixerSkin(AmpSkin):
+    def minimum_size(self,e):
+        if e.numeric:return self.hardware_minimum_size(e)
+        return super().minimum_size(e)
+
     def hardware_priority(self,element):
         if element.numeric and element.numeric.control is NumericControlKind.SLIDER: return 2
         if element.numeric: return 1
@@ -556,22 +579,30 @@ class MixerSkin(AmpSkin):
 
     def hardware_minimum_size(self,e):
         if e.kind is DisplayKind.METER: return 128,186
-        if e.numeric and e.numeric.control is NumericControlKind.SLIDER: return 128,164
+        if e.numeric and e.numeric.control is NumericControlKind.SLIDER:
+            # Three numeric digits plus sign/point; retain the original text.
+            units=sum(.4 if c=='.' else 1.25 for c in e.numeric.text)
+            width=max(76,math.ceil(28+6*units))
+            labels,_=self.hardware_text(e,width)
+            return width,140+max(24,10*len(labels)+4)+(12 if e.numeric.unit else 0)
         return super().hardware_minimum_size(e)
 
     def hardware_element(self,image,theme,p):
         if not p.element.numeric or p.element.numeric.control is not NumericControlKind.SLIDER:
             return super().hardware_element(image,theme,p)
         from PIL import ImageDraw
-        b,e=p.box,p.element;d=ImageDraw.Draw(image);self.text(image,theme,(b.x,b.y),e.label,10,True)
-        top=b.y+24;bottom=b.bottom-38;cx=b.x+44
+        b,e=p.box,p.element;d=ImageDraw.Draw(image)
+        labels,_=self.hardware_text(e,b.width)
+        for i,line in enumerate(labels):self.text(image,theme,(b.x+2,b.y+i*10),line,9,True)
+        top=b.y+max(24,len(labels)*10+4);bottom=b.bottom-38-(12 if e.numeric.unit else 0);cx=b.x+b.width/2
         d.rounded_rectangle((cx-4,top,cx+4,bottom),radius=4,fill='#080a09')
         for i in range(11):
             y=top+(bottom-top)*i/10;d.line((cx-22,y,cx-8,y),fill='#eceee5');d.line((cx+8,y,cx+22,y),fill='#eceee5')
         y=bottom-(bottom-top)*e.numeric.position
         d.rounded_rectangle((cx-28,y-6,cx+28,y+6),radius=3,fill='#c6cbc6',outline='#080a09',width=2)
         d.line((cx-22,y,cx+22,y),fill='#202623',width=2)
-        seven_segment(image,e.numeric.text,(b.x+8,b.bottom-30,b.width-16,24))
+        seven_segment(image,e.numeric.text,(b.x+8,b.bottom-30-(12 if e.numeric.unit else 0),b.width-16,24))
+        if e.numeric.unit:self.text(image,theme,(b.x+8,b.bottom-12),e.numeric.unit,8)
 
     def hardware_signal(self,image,theme,p,values,index):
         if p.element.kind is not DisplayKind.METER: return super().hardware_signal(image,theme,p,values,index)

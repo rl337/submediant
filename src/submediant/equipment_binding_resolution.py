@@ -19,7 +19,7 @@ class ParameterProjection:
         from .component_model import identifier
         identifier(self.root);require(isinstance(self.resolved,ResolvedParameters) and type(self.suppress_internal_signals) is bool,'Invalid parameter projection')
         if self.root_displays is not None:
-            require(isinstance(self.root_displays,tuple) and all(isinstance(e,DisplayElement) and e.signal is not None and e.signal.path[0]==self.root for e in self.root_displays),'Invalid parent power selection')
+            require(isinstance(self.root_displays,tuple) and all(isinstance(e,DisplayElement) and e.signal_refs and all(ref.path[0]==self.root for ref in e.signal_refs) for e in self.root_displays),'Invalid parent power selection')
 
 
 def string_parameter_node(d):

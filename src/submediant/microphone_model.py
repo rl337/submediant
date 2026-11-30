@@ -7,6 +7,7 @@ from dataclasses import dataclass
 from enum import Enum
 import math
 from typing import ClassVar
+from .propagation_profile import propagation_tail,propagation_latency
 from .component_model import (ComponentDefinition, ComponentPanel, DisplayElement,
     DisplayKind, SignalRef, audio_in, audio_out, identifier, integer, require, typed_tuple, RATE, ChildLayout)
 from .equipment_model import EquipmentDefinition, Endpoint, panel, wire
@@ -77,6 +78,7 @@ class MicrophoneDefinition(EquipmentDefinition):
     low_cut_hz: RangedNumber=40
     high_cut_hz: RangedNumber=10000
     filter_frames: int=256
+    MODEL_VERSIONS: ClassVar[tuple[str,...]]=('1','2')
     KIND: ClassVar[str]='microphone'
 
     def __post_init__(self):
@@ -97,7 +99,10 @@ class MicrophoneDefinition(EquipmentDefinition):
         return 1+stages*(self.filter_frames-1)
 
     @property
-    def tail_frames(self):return math.ceil(max(a.delay_frames for a in self.arrivals))+self.response_frames-1
+    def tail_frames(self):return max(propagation_tail(a.delay_frames,self.model_version) for a in self.arrivals)+self.response_frames-1
+
+    @property
+    def processing_latency_frames(self):return propagation_latency(self.model_version)
 
     @property
     def component(self):
@@ -109,5 +114,10 @@ class MicrophoneDefinition(EquipmentDefinition):
                       (('low_cut',self.low_cut_hz),('high_cut',self.high_cut_hz),('sensitivity',self.sensitivity)))))
         routes=tuple(c for a in self.arrivals for c in (wire(None,a.id,a.id,'in'),wire(a.id,'out','sum','in')))
         routes+=(wire('sum','out','capsule','in'),wire('capsule','out',None,'out'))
-        root=panel(path,self.label,(('pattern',self.pattern.value),))
-        return self.project_component(ComponentDefinition(self.id,self.label,(*tuple(audio_in(a.id) for a in self.arrivals),audio_out()),children,routes,root,child_layout=ChildLayout.GRID,child_columns=2))
+        settings=(('pattern',self.pattern.value),('processing_latency',str(self.processing_latency_frames)+' samples'))
+        root=panel(path,self.label,settings)
+        component=self.project_component(ComponentDefinition(self.id,self.label,(*tuple(audio_in(a.id) for a in self.arrivals),audio_out()),children,routes,root,child_layout=ChildLayout.GRID,child_columns=2))
+        from .microphone_panel import compact_microphone_component
+        return compact_microphone_component(component,
+            tuple((a.source.device+'.'+a.source.port,f'{a.distance_m.text} m / {a.angle_degrees.text} deg') for a in self.arrivals),
+            f'Low {self.low_cut_hz.as_int()} Hz / high {self.high_cut_hz.as_dsp_float():g} Hz / sensitivity {self.sensitivity.text}')

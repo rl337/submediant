@@ -23,3 +23,17 @@ destination cases reject without publishing a partial result.
 
 See [recording requirements and acceptance anchors](../recording-capture.md) and
 [recording studio guide](../../architecture/recording-studios.md).
+
+Compact-view acceptance: each microphone has one actual mono output display and
+plain source/distance/incidence summaries, including clearly rounded geometric
+direct-path values and reflected-path counts. The console lays out its input
+channels side by side in authored order, with master controls alongside. Internal
+capture observations stay available and unchanged. Readable controls do not shrink
+to fit an overflowing console. Validation: `test_recording_panel_layout.py` and the
+single-execution mastering preview, including exact audio/observation parity.
+
+Stereo-widget acceptance: paired L/R readings occupy one mono meter width and use
+independent actual signals on one fixed scale. Three-digit mixer values retain
+signs/decimal points, and each strip's sliders fit abreast without clipping labels
+or units. Parent display selection, JSON and compact/text modes retain both signal
+references. Validation: `test_stereo_level_widget.py` and REC-12.

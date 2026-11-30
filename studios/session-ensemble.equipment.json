@@ -167,6 +167,7 @@
     },
     {
       "id": "rhythm-mic",
+      "modelVersion": "2",
       "label": "Rhythm speaker microphone",
       "kind": "microphone",
       "room": "live-room",
@@ -215,6 +216,7 @@
     },
     {
       "id": "lead-mic",
+      "modelVersion": "2",
       "label": "Lead speaker microphone",
       "kind": "microphone",
       "room": "live-room",
@@ -263,6 +265,7 @@
     },
     {
       "id": "bass-mic",
+      "modelVersion": "2",
       "label": "Bass speaker microphone",
       "kind": "microphone",
       "room": "live-room",
@@ -311,6 +314,7 @@
     },
     {
       "id": "drums-mic",
+      "modelVersion": "2",
       "label": "One microphone / whole drum kit",
       "kind": "microphone",
       "room": "live-room",
@@ -606,5 +610,42 @@
   "masterRight": [
     "mix",
     "right"
+  ],
+  "layoutTensions": [
+    {
+      "anchor": "rhythm",
+      "member": "rhythm-amp",
+      "kind": "adjacent"
+    },
+    {
+      "anchor": "lead",
+      "member": "lead-amp",
+      "kind": "adjacent"
+    },
+    {
+      "anchor": "bass",
+      "member": "bass-amp",
+      "kind": "adjacent"
+    },
+    {
+      "anchor": "rhythm-amp",
+      "member": "rhythm-mic",
+      "kind": "near"
+    },
+    {
+      "anchor": "lead-amp",
+      "member": "lead-mic",
+      "kind": "near"
+    },
+    {
+      "anchor": "bass-amp",
+      "member": "bass-mic",
+      "kind": "near"
+    },
+    {
+      "anchor": "drums",
+      "member": "drums-mic",
+      "kind": "near"
+    }
   ]
 }
