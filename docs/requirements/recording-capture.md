@@ -244,3 +244,26 @@ including signs, decimal points and meaningful units. Geometry MUST use the full
 formatted value and wrapped label, without truncating precision or clipping text.
 The console MUST arrange each strip's sliders abreast at their measured readable
 sizes. Readable width and canvas-overflow checks remain authoritative.
+
+
+### REC-13: Static physical room schematic
+
+An optional overhead schematic MUST derive positions, microphone front directions,
+heights and all six effective boundary labels from the authored room scene used
+for the compiled recording. It MUST verify that the supplied scene and compiler
+reproduce that complete recording definition before painting. It MUST execute no
+DSP. Panel layout coordinates MUST NOT determine physical geometry. Vertical
+microphone axes MUST be explicitly marked rather than assigned a false azimuth.
+
+The PNG MUST embed scene, compiled capture, compiler, renderer and view-option
+identities, represented source endpoints/microphone IDs and approximation provenance.
+View options MUST NOT enter audio identity. Output MUST publish atomically and
+reject aliases of supplied protected inputs. Unsupported canvas overflow MUST fail
+rather than clip labels. Generic emission markers MUST NOT imply modeled cabinets,
+stands, stage decks, balconies or positioned treatment absent from the scene.
+
+Acceptance: `tests/test_room_illustration.py` covers both presets, vertical axes,
+metadata, deterministic images, changed-scene rejection, source-free execution,
+protected outputs and unchanged capture identities. The retained-performance proof
+produces both schematics alongside captures. This initial schematic does not fulfill
+the later realistic instrument/prop room illustration.

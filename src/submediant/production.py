@@ -26,14 +26,12 @@ from .master_meter import MasterInputMeter,MeterOptions
 def _capture_inputs(root,recipe):return {s.role:package_path(root,s.path) for s in recipe.inputs}
 
 
-def _default_mix(prepared):
+def console_mix_revision(studio,tracks):
     from .stereo_console import StereoMixerDefinition
     from .session_equipment import MixerChannel
-    studio=prepared.session.plan.effective_studio
     console=next(d for d in studio.devices if d.id==studio.master.device)
     require(isinstance(console,StereoMixerDefinition),'Production requires an explicit stereo console template')
     strips=[]
-    tracks={t.source_device:t.id for t in prepared.tracks}
     for c in console.channels:
         routes=[r for r in studio.connections if r.target.device==console.id and r.target.port==c.id]
         require(len(routes)==1 and routes[0].source.device in tracks and routes[0].source.port=='out' and routes[0].gain.as_dsp_float()==1,
@@ -42,6 +40,9 @@ def _default_mix(prepared):
         strips.append(MixStrip(tracks[routes[0].source.device],settings,(c.left.as_dsp_float(),c.right.as_dsp_float())))
     return MixRevision('console-original',BusLayout.STEREO,tuple(strips),console.gain.as_dsp_float(),(console.left.as_dsp_float(),console.right.as_dsp_float()))
 
+
+def _default_mix(prepared):
+    return console_mix_revision(prepared.session.plan.effective_studio,{t.source_device:t.id for t in prepared.tracks})
 
 def _check_inventory(recipe,manifest):
     allowed={('capture',t.id) for t in recipe.tracks}|{(r,m.id) for r in ('mix','measurement','listening') for m in manifest.mixes}
@@ -79,6 +80,29 @@ def _listening(path,source,frames,layout):
         for start in range(0,frames,4096):stream.write(np.rint(samples[start:start+4096]*gain*32767).astype('<i2').tobytes())
     return gain
 
+
+def validate_capture_timing(root,recipe):
+    from .component_model import record
+    from .propagation_profile import propagation_latency
+    inputs=_capture_inputs(root,recipe)
+    studio=read_json(inputs['studio'])
+    versions={d['id']:d.get('modelVersion','1') for d in studio['devices'] if d.get('kind') in ('microphone','room-microphone')}
+    if 'capture-timing' not in inputs:
+        require(all(v=='1' for v in versions.values()),'Model-2 captures require explicit timing metadata')
+        return
+    timing=read_json(inputs['capture-timing'])
+    record(timing,('format','version','convention','tracks'))
+    require(timing['format']=='submediant.capture-timing' and type(timing['version']) is int and timing['version']==1,'Unsupported capture timing')
+    require(timing['convention']=='Stored frame zero; preserve common algorithmic latency','Unsupported capture timeline')
+    require(isinstance(timing['tracks'],list) and len(timing['tracks'])==len(recipe.tracks),'Incomplete timing tracks')
+    for t in timing['tracks']:record(t,('id','algorithmicLatencyFrames','modelVersion'))
+    require(len({t['id'] for t in timing['tracks']})==len(recipe.tracks) and {t['id'] for t in timing['tracks']}=={t.id for t in recipe.tracks},'Timing track IDs disagree')
+    latencies=set()
+    for t in timing['tracks']:
+        require(t['modelVersion']==versions[t['id']] and type(t['algorithmicLatencyFrames']) is int and
+            t['algorithmicLatencyFrames']==propagation_latency(t['modelVersion']),'Timing model/latency disagrees')
+        latencies.add(t['algorithmicLatencyFrames'])
+    require(len(latencies)==1,'Mixed capture latencies require explicit alignment before mixing')
 
 class ProductionService:
     """Fixed-stage package operations; all collaborators are constructor-injected."""
@@ -126,28 +150,7 @@ class ProductionService:
         self._validate_timing(root,recipe)
         recover(root,manifest)
         return recipe,manifest
-    def _validate_timing(self,root,recipe):
-        from .component_model import record
-        from .propagation_profile import propagation_latency
-        inputs=_capture_inputs(root,recipe)
-        studio=read_json(inputs['studio'])
-        versions={d['id']:d.get('modelVersion','1') for d in studio['devices'] if d.get('kind') in ('microphone','room-microphone')}
-        if 'capture-timing' not in inputs:
-            require(all(v=='1' for v in versions.values()),'Model-2 captures require explicit timing metadata')
-            return
-        timing=read_json(inputs['capture-timing'])
-        record(timing,('format','version','convention','tracks'))
-        require(timing['format']=='submediant.capture-timing' and type(timing['version']) is int and timing['version']==1,'Unsupported capture timing')
-        require(timing['convention']=='Stored frame zero; preserve common algorithmic latency','Unsupported capture timeline')
-        require(isinstance(timing['tracks'],list) and len(timing['tracks'])==len(recipe.tracks),'Incomplete timing tracks')
-        for t in timing['tracks']:record(t,('id','algorithmicLatencyFrames','modelVersion'))
-        require(len({t['id'] for t in timing['tracks']})==len(recipe.tracks) and {t['id'] for t in timing['tracks']}=={t.id for t in recipe.tracks},'Timing track IDs disagree')
-        latencies=set()
-        for t in timing['tracks']:
-            require(t['modelVersion']==versions[t['id']] and type(t['algorithmicLatencyFrames']) is int and
-                t['algorithmicLatencyFrames']==propagation_latency(t['modelVersion']),'Timing model/latency disagrees')
-            latencies.add(t['algorithmicLatencyFrames'])
-        require(len(latencies)==1,'Mixed capture latencies require explicit alignment before mixing')
+    def _validate_timing(self,root,recipe):return validate_capture_timing(root,recipe)
     def verify(self,root):
         with package_lock(root):
             recipe,manifest=self._open(root)

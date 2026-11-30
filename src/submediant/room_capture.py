@@ -168,7 +168,19 @@ class RoomCaptureCompiler:
 class RoomCaptureConfig(Config):
     """Fresh authoring composition root; override get_compiler_class for extensions."""
     def get_compiler_class(self):return RoomCaptureCompiler
+    def get_illustrator_class(self):
+        from .room_illustration import RoomIllustrator
+        return RoomIllustrator
     def configure(self):
+        from .room_illustration import RoomIllustrator
         super().configure();self.register(RoomCaptureCompiler,self.get_compiler_class(),singleton=True)
+        self.register(RoomIllustrator,self.get_illustrator_class(),singleton=True)
     def compile(self,template,scene):
         return get_injector(self).inject(RoomCaptureCompiler).compile(template,scene)
+
+    def illustrate(self,scene,recording,path,*,options=None,protected_inputs=()):
+        """Draw a validated compiled arrangement, without synthesizing audio."""
+        from .room_illustration import RoomIllustrator,RoomIllustrationOptions
+        injector=get_injector(self)
+        return injector.inject(RoomIllustrator).render(scene,recording,injector.inject(RoomCaptureCompiler),path,
+            options or RoomIllustrationOptions(),protected_inputs=protected_inputs)

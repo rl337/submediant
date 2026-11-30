@@ -580,3 +580,47 @@ supported. Limiting uses its own peak-ceiling stage.
 .. autoclass:: submediant.TensionKind
    :members:
    :undoc-members:
+
+.. _retained-performances-api:
+
+Retained performances and recapture
+-----------------------------------
+
+These supporting-module APIs preserve emitted audio separately from recording
+arrangements. Reopened views contain the original full samples; close their
+result to release owned spool storage. Current source/capture execution is
+qualified at 24 kHz. Mastering may convert that clock explicitly.
+
+.. autoclass:: submediant.source_takes.SourceTakePackage
+   :members:
+
+.. autoclass:: submediant.source_takes.SourceTakeConfig
+   :members:
+
+.. autoclass:: submediant.source_takes.TakeRetentionOptions
+   :members:
+
+.. autoclass:: submediant.source_take_model.StemRole
+   :members:
+
+.. autoclass:: submediant.source_take_model.SourceStem
+   :members:
+
+.. autoclass:: submediant.source_take_model.TakeObservation
+   :members:
+
+.. autoclass:: submediant.source_capture.RetainedCapturePackage
+   :members:
+
+.. autoclass:: submediant.source_capture.RetainedCaptureConfig
+   :members:
+
+.. autoclass:: submediant.master_mix_source.MasterMixReader
+   :members:
+
+
+.. autoclass:: submediant.room_illustration.RoomIllustrationOptions
+   :members:
+
+.. autoclass:: submediant.room_illustration.RoomIllustrator
+   :members:

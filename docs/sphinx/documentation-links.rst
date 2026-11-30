@@ -44,6 +44,8 @@ common integration entry points:
 * `replay <https://rl337.org/submediant/api.html#submediant.replay>`_
 * `render_recipe <https://rl337.org/submediant/api.html#submediant.render_recipe>`_
 
+* `Retained performances and recapture <https://rl337.org/submediant/api.html#retained-performances-api>`_
+
 Method links append the method name, for example
 `Studio.session <https://rl337.org/submediant/api.html#submediant.Studio.session>`_.
 Use the permalink beside a documented object for its precise target, including

@@ -1,0 +1,182 @@
+{
+  "format": "submediant.room-scene",
+  "version": 1,
+  "id": "abbey-road-studio-two-drum-close-overhead",
+  "sizeM": [
+    11.5824,
+    18.288,
+    7.3152
+  ],
+  "surfaces": [
+    {
+      "label": "Treated left boundary",
+      "absorption": 0.6
+    },
+    {
+      "label": "Treated right boundary",
+      "absorption": 0.6
+    },
+    {
+      "label": "Treated near boundary",
+      "absorption": 0.55
+    },
+    {
+      "label": "Treated far boundary",
+      "absorption": 0.55
+    },
+    {
+      "label": "Wood-like floor",
+      "absorption": 0.12
+    },
+    {
+      "label": "Treated ceiling",
+      "absorption": 0.5
+    }
+  ],
+  "sources": [
+    {
+      "source": [
+        "drums",
+        "kick"
+      ],
+      "positionM": [
+        6.5,
+        4.8,
+        0.44999999999999996
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "snare"
+      ],
+      "positionM": [
+        6,
+        4.8,
+        0.95
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "high-tom"
+      ],
+      "positionM": [
+        6.4,
+        4.65,
+        1.0000000000000002
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "low-tom"
+      ],
+      "positionM": [
+        6.9,
+        4.65,
+        1.0000000000000002
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "floor-tom"
+      ],
+      "positionM": [
+        7.2,
+        4.5,
+        0.8
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "hi-hat"
+      ],
+      "positionM": [
+        5.6,
+        5,
+        1.1500000000000001
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "crash"
+      ],
+      "positionM": [
+        6,
+        4.25,
+        1.5999999999999999
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "ride"
+      ],
+      "positionM": [
+        7.2,
+        4.35,
+        1.5999999999999999
+      ]
+    }
+  ],
+  "microphones": [
+    {
+      "id": "kick-mic",
+      "positionM": [
+        6.5,
+        5.1,
+        0.44999999999999996
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "snare-mic",
+      "positionM": [
+        6,
+        5,
+        1.05
+      ],
+      "forward": [
+        0,
+        -1,
+        -0.5
+      ]
+    },
+    {
+      "id": "overhead-left",
+      "positionM": [
+        5.7,
+        4.6,
+        2.2
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "overhead-right",
+      "positionM": [
+        7.3,
+        4.6,
+        2.2
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "reflectionOrder": 2,
+  "provenance": "Abbey Road Studio Two inspired, authored treated configuration. Approximate envelope follows Joanna Bolme's firsthand Tape Op account: 38 x 60 x 24 ft. Converted digits are not measurement precision. All effective broadband absorption values are authored for early-reflection contrast, not calibrated to the studio or its reported reverberation time. Shared source/microphone coordinates and 1.2 m elevation are an A/B fixture, not a claim about a real Abbey stage. No hinged screens, booths, platform deck or diffuse late reverberation is simulated. Close/overhead variant: eight kit voices are independent point emitters; these placements and microphone choices are authored, not measured. Aggregate kit out is excluded to avoid double counting."
+}

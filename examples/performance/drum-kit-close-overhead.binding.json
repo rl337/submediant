@@ -1,0 +1,10 @@
+{
+  "format": "submediant.binding",
+  "version": 1,
+  "assignments": [
+    {
+      "part": "drums",
+      "device": "drums"
+    }
+  ]
+}

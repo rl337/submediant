@@ -1,0 +1,350 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Rock kit / close and overhead",
+  "sampleRate": 24000,
+  "durationFrames": 192000,
+  "parts": [
+    {
+      "id": "drums",
+      "family": "percussion",
+      "events": [
+        {
+          "type": "drum",
+          "id": "e0000",
+          "frame": 0,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "hat",
+          "id": "e0008",
+          "frame": 0,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "drum",
+          "id": "e0001",
+          "frame": 7500,
+          "piece": "snare",
+          "velocity": 0.5900000000000001
+        },
+        {
+          "type": "drum",
+          "id": "e0002",
+          "frame": 15000,
+          "piece": "snare",
+          "velocity": 0.63
+        },
+        {
+          "type": "drum",
+          "id": "e0003",
+          "frame": 22500,
+          "piece": "high-tom",
+          "velocity": 0.55
+        },
+        {
+          "type": "drum",
+          "id": "e0004",
+          "frame": 30000,
+          "piece": "snare",
+          "velocity": 0.5900000000000001
+        },
+        {
+          "type": "drum",
+          "id": "e0005",
+          "frame": 37500,
+          "piece": "low-tom",
+          "velocity": 0.63
+        },
+        {
+          "type": "drum",
+          "id": "e0006",
+          "frame": 45000,
+          "piece": "floor-tom",
+          "velocity": 0.55
+        },
+        {
+          "type": "drum",
+          "id": "e0007",
+          "frame": 52500,
+          "piece": "floor-tom",
+          "velocity": 0.5900000000000001
+        },
+        {
+          "type": "hat",
+          "id": "e0009",
+          "frame": 60000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0010",
+          "frame": 60000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0018",
+          "frame": 60000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0025",
+          "frame": 60000,
+          "piece": "crash",
+          "velocity": 0.7,
+          "zone": "edge"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0011",
+          "frame": 67500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0012",
+          "frame": 75000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0022",
+          "frame": 75000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0013",
+          "frame": 82500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0019",
+          "frame": 82500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0014",
+          "frame": 90000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0020",
+          "frame": 90000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0015",
+          "frame": 97500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0024",
+          "frame": 101250,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0016",
+          "frame": 105000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0023",
+          "frame": 105000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "cymbal",
+          "id": "e0017",
+          "frame": 112500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0021",
+          "frame": 112500,
+          "piece": "kick",
+          "velocity": 0.48
+        },
+        {
+          "type": "hat",
+          "id": "e0026",
+          "frame": 120000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0027",
+          "frame": 120000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0035",
+          "frame": 120000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0028",
+          "frame": 127500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0029",
+          "frame": 135000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0039",
+          "frame": 135000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0030",
+          "frame": 142500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0036",
+          "frame": 142500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0031",
+          "frame": 150000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0037",
+          "frame": 150000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0032",
+          "frame": 157500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0033",
+          "frame": 165000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0040",
+          "frame": 165000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "cymbal",
+          "id": "e0034",
+          "frame": 172500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0038",
+          "frame": 172500,
+          "piece": "kick",
+          "velocity": 0.48
+        },
+        {
+          "type": "hat",
+          "id": "e0041",
+          "frame": 180000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0042",
+          "frame": 180000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0050",
+          "frame": 180000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0043",
+          "frame": 187500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        }
+      ]
+    }
+  ]
+}

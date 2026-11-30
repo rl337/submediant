@@ -60,7 +60,7 @@ class SpooledPerformanceResult:
     def __exit__(self,*args): self.close()
 
 
-class _Execution:
+class BlockGraphExecutor:
     def __init__(self,writer,options,blocks): self.writer,self.options,self.blocks,self.serial=writer,options,blocks,0
 
     def mix(self,sources,frames,key=None):
@@ -146,7 +146,7 @@ class SpoolingExecutor:
 
     def render(self,plan,render_id,expected=None):
         with SignalStoreBuilder(self.options) as writer:
-            execution=_Execution(writer,self.options,self.blocks);completed=[]
+            execution=BlockGraphExecutor(writer,self.options,self.blocks);completed=[]
             devices=tuple(self.factories.factory_for(p.definition).create(p.definition) for p in plan.devices)
             for planned,device in zip(plan.devices,devices): execution.validate(device,planned.definition.component,planned.notes)
             for planned,device in zip(plan.devices,devices):

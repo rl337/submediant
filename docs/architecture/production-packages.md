@@ -141,3 +141,6 @@ Use the [mastering station](mastering-station.md) to import a verified retained 
 into a separate immutable mastering revision. It preserves the existing production
 and needs no synthesis or capture execution, even when the historical recording
 runtime is unavailable.
+
+For emitted stems, exact view replay and microphone recapture, see
+[retained performances](retained-performances.md).

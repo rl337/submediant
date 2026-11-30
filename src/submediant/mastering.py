@@ -12,7 +12,7 @@ from .component_model import require,identity
 from .production_model import BusLayout
 from .production_audio import file_hash,runtime_identity,open_audio
 from .production_storage import package_path,package_lock,read_package,read_json,write_json,artifact_status,recover,Publication
-from .production import ProductionPackage
+from .master_mix_source import MasterMixReader
 from .master_meter import MasterInputMeter,MeterOptions
 from .mastering_model import MasteringSettings,MasteringRecipe,MasterSource,MasterArtifact,MasterManifest
 from .mastering_dsp import MasteringEngine,MasteringOptions
@@ -20,41 +20,30 @@ from .mastering_dsp import MasteringEngine,MasteringOptions
 
 class MasteringService:
     """Consume immutable mix PCM; synthesis and capture are outside this service."""
-    def __init__(self,engine: MasteringEngine):self.engine=engine
+    def __init__(self,engine: MasteringEngine,sources: MasterMixReader):self.engine,self.sources=engine,sources
     def initialize(self,root,id,source_package,mix_id,settings):
         root=Path(root).absolute();source_package=Path(source_package)
         require(not root.exists() and not root.is_symlink(),'Mastering destination already exists')
-        # Verification does not require the original capture runtime to be installed.
-        ProductionPackage(source_package).verify()
-        with package_lock(source_package):
-            production,inventory=read_package(source_package)
-            mixed=next((a for a in inventory.artifacts if a.role=='mix' and a.subject==mix_id),None)
-            require(mixed is not None and artifact_status(source_package,mixed)=='valid','Selected mix is missing or corrupt')
-            revision=next((m for m in inventory.mixes if m.id==mix_id),None)
-            require(revision is not None and mixed.channels==revision.layout.channels,'Mix channel layout disagrees')
-            layout=revision.layout;backend=self.engine.preflight(layout)
-            latencies={0}
-            timing=next((s for s in production.inputs if s.role=='capture-timing'),None)
-            if timing:
-                data=read_json(package_path(source_package,timing.path));used={s.capture for s in revision.strips}
-                latencies={t['algorithmicLatencyFrames'] for t in data['tracks'] if t['id'] in used}
-            require(len(latencies)==1,'Unaligned source capture timings')
+        with self.sources.open(source_package,mix_id) as selected:
+            layout=selected.layout;backend=self.engine.preflight(layout)
             root.parent.mkdir(parents=True,exist_ok=True)
             temporary=Path(tempfile.mkdtemp(prefix='.mastering-init-',dir=root.parent))
             try:
                 (temporary/'inputs').mkdir();pcm=temporary/'inputs/mix.npy'
-                shutil.copyfile(package_path(source_package,mixed.path),pcm)
-                require(file_hash(pcm)==mixed.sha256,'Source mix changed while importing')
-                samples=open_audio(pcm,mixed.frames,len(mixed.channels));del samples
+                shutil.copyfile(selected.path,pcm)
+                require(file_hash(pcm)==selected.sha256,'Source mix changed while importing')
+                samples=open_audio(pcm,selected.frames,len(layout.channels));samples._mmap.close()
                 import scipy
                 code=runtime_identity()
                 provenance=dict(format='submediant.master-source-provenance',version=1,
-                    productionRecipe=production.to_dict(),productionManifest=inventory.to_dict(),
+                    sourceFormat=selected.package_format,sourceVersion=selected.version,
+                    settingsParentVerification=selected.settings_parent_verification,settingsParentDigest=selected.settings_parent_digest,
+                    productionRecipe=json.loads(selected.recipe_json),productionManifest=json.loads(selected.manifest_json),
                     scope='Historical provenance snapshots; only the selected float mix is imported, no capture runtime is needed',
                     processingEnvironment=dict(codeRuntimeSha256=code,python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,backend=backend))
                 provenance_path=temporary/'inputs/source-provenance.json';write_json(provenance_path,provenance)
-                source=MasterSource(production.id,production.capture_id,mix_id,mixed.id,'inputs/mix.npy',mixed.sha256,
-                    'inputs/source-provenance.json',file_hash(provenance_path),mixed.frames,mixed.sample_rate,layout,next(iter(latencies)))
+                source=MasterSource(selected.package_id,selected.capture_id,mix_id,selected.artifact_id,'inputs/mix.npy',selected.sha256,
+                    'inputs/source-provenance.json',file_hash(provenance_path),selected.frames,selected.rate,layout,selected.algorithmic_latency_frames)
                 recipe=MasteringRecipe(id,source,settings,code,identity(backend))
                 write_json(temporary/'mastering.json',recipe.to_dict());write_json(temporary/'manifest.json',MasterManifest(recipe.identity).to_dict())
                 os.rename(temporary,root)
@@ -141,12 +130,14 @@ class MasteringService:
 
 
 class MasteringConfig(Config):
+    def get_source_reader_class(self):return MasterMixReader
     def get_engine_class(self):return MasteringEngine
     def get_meter_class(self):return MasterInputMeter
     def get_meter_options(self):return MeterOptions()
     def get_mastering_options(self):return MasteringOptions()
     def configure(self):
         super().configure();self.register_instance(MeterOptions,self.get_meter_options());self.register_instance(MasteringOptions,self.get_mastering_options())
+        self.register(MasterMixReader,self.get_source_reader_class(),singleton=True)
         self.register(MasterInputMeter,self.get_meter_class(),singleton=True)
         self.register(MasteringEngine,self.get_engine_class(),singleton=True);self.register(MasteringService,MasteringService,singleton=True)
 

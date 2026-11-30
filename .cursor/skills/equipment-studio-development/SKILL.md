@@ -55,6 +55,29 @@ meter values, backend identity and analytic loudness/LFE/intersample fixtures. L
 listening derivatives and master-input buses; do not claim release mastering or
 Dolby delivery from this foundation.
 
+For static room schematics follow REC-13. Use physical scene positions and heights,
+explicit vertical axes and all six boundary labels. Validate the complete compiled
+recording against scene/compiler before drawing; embed scene/capture/view identities
+and approximation provenance. Keep Pillow lazy, DSP unexecuted, source paths
+protected and image publication atomic. Use generic markers where physical props
+are unauthored; do not call a schematic a realistic room illustration.
+
+For reusable performances follow [TAKE-01–05](../../../docs/requirements/retained-performances.md)
+and [the retained-performance guide](../../../docs/architecture/retained-performances.md).
+Keep source takes separate from capture/mix packages; bind explicit source roles,
+clocks, extents, hashes and source processing. Retain full visible samples with a
+bounded slice inventory, owned reopened readers and failure cleanup. Never reuse
+old microphone/console observations for changed audio. Recapture only microphone
+block graphs from saved signals; preserve travel delay and align explicit DI only
+for scheduling latency. Preflight retention/spool budgets. Prove fresh-process
+zero-source execution, live parity, source immutability and clean/rebuild with
+scripts/check_retained_performance.py. Import only a verified selected mix for
+mastering; upstream audio and original runtimes may be absent. Reject ambiguity,
+corrupt selected PCM, lineage/timing changes and unsafe paths. Recompute retained-
+capture settings parents; preserve production-v1's opaque settings parent with an
+explicit recorded_only provenance status, without inferring historical IDs. Current source and
+capture execution remains qualified at24k; a48k field does not qualify synthesis.
+
 For post-mix mastering follow [MST-01–06](../../../docs/requirements/mastering-station.md)
 and [the station guide](../../../docs/architecture/mastering-station.md). Import a
 verified retained float mix without capture-runtime dependence; preserve source

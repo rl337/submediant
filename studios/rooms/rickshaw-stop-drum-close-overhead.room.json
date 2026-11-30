@@ -1,0 +1,182 @@
+{
+  "format": "submediant.room-scene",
+  "version": 1,
+  "id": "rickshaw-stop-drum-close-overhead",
+  "sizeM": [
+    7.6,
+    24,
+    6.5
+  ],
+  "surfaces": [
+    {
+      "label": "Curtained left wall",
+      "absorption": 0.2
+    },
+    {
+      "label": "Curtained right wall",
+      "absorption": 0.2
+    },
+    {
+      "label": "Stage-end wall",
+      "absorption": 0.1
+    },
+    {
+      "label": "Entrance-end wall",
+      "absorption": 0.1
+    },
+    {
+      "label": "Hard floor",
+      "absorption": 0.03
+    },
+    {
+      "label": "Unidentified ceiling covering",
+      "absorption": 0.15
+    }
+  ],
+  "sources": [
+    {
+      "source": [
+        "drums",
+        "kick"
+      ],
+      "positionM": [
+        3.5,
+        1.8,
+        1.65
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "snare"
+      ],
+      "positionM": [
+        3,
+        1.8,
+        2.15
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "high-tom"
+      ],
+      "positionM": [
+        3.4,
+        1.65,
+        2.2
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "low-tom"
+      ],
+      "positionM": [
+        3.9,
+        1.65,
+        2.2
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "floor-tom"
+      ],
+      "positionM": [
+        4.2,
+        1.5,
+        2
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "hi-hat"
+      ],
+      "positionM": [
+        2.6,
+        2,
+        2.35
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "crash"
+      ],
+      "positionM": [
+        3,
+        1.25,
+        2.8
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "ride"
+      ],
+      "positionM": [
+        4.2,
+        1.35,
+        2.8
+      ]
+    }
+  ],
+  "microphones": [
+    {
+      "id": "kick-mic",
+      "positionM": [
+        3.5,
+        2.1,
+        1.65
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "snare-mic",
+      "positionM": [
+        3,
+        2,
+        2.25
+      ],
+      "forward": [
+        0,
+        -1,
+        -0.5
+      ]
+    },
+    {
+      "id": "overhead-left",
+      "positionM": [
+        2.7,
+        1.6,
+        3.4
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    },
+    {
+      "id": "overhead-right",
+      "positionM": [
+        4.3,
+        1.6,
+        3.4
+      ],
+      "forward": [
+        0,
+        0,
+        -1
+      ]
+    }
+  ],
+  "reflectionOrder": 2,
+  "provenance": "Rickshaw Stop inspired, sparse-show configuration. Interior 7.6 x 24 x 6.5 m and all effective broadband absorption values are authored, not measured. Parcel bound 8.382 x 36.576 m is not the auditorium. Heavy theatrical drapes are assumed; coefficients combine unknown coverage and mounting. Occupancy is a label for the target, not simulated people. Source heights include an assumed 1.2 m elevation and stage depth is assumed 4.2672 m; no stage deck, balcony, PA or scattering is simulated. Close/overhead variant: eight kit voices are independent point emitters; these placements and microphone choices are authored, not measured. Aggregate kit out is excluded to avoid double counting."
+}

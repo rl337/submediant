@@ -693,7 +693,8 @@
     "submediant.StereoLevelDisplay",
     "submediant.StereoLevelDisplay.signal_refs",
     "submediant.LayoutTension",
-    "submediant.TensionKind"
+    "submediant.TensionKind",
+    "retained-performances-api"
   ],
   "contributing.html": [],
   "runtime-setup.html": [
