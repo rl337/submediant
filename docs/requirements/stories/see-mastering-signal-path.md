@@ -4,6 +4,10 @@ Story ID: `see_mastering_signal_path`
 
 Persona: composer learning to master a stereo performance.
 
+Scope: the existing full-detail technical mastering projection. New selected-stage
+standard presentations are covered by
+[standard recording presentations](standard-recording-presentations.md).
+
 I can choose a documented compression strength and see the console's left and
 right outputs pass through a mastering row below the instruments. I can inspect
 both channels at each stage, see actual dynamics reduction and identify the final

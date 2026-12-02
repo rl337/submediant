@@ -83,3 +83,10 @@ Stories: [reuse a performance](stories/reuse-a-performance.md).
 
 Native48k, new capture-specific observation banks, late reverberation, surround
 mastering and YouTube360 playback qualification remain subsequent increments.
+
+
+The reusable recorded Performance value and multi-room composition contract is
+specified in [PERF-01–08](recorded-performance-composition.md). Source takes remain
+pre-capture emissions; a selected recorded bus remains distinct from editable
+tracks. The new typed resolver/compositor is planned rather than implied by the
+existing take/capture APIs.

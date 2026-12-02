@@ -127,20 +127,29 @@ def summarize(out):
     plot(out,summaries,dynamics)
 
 def plot(out,summaries,dynamics):
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    fig,axes=plt.subplots(3,2,figsize=(15,11),constrained_layout=True)
-    for i,family in enumerate(('violin','viola','cello')):
-        groups=[r for r in summaries if r['family']==family]
-        for r in groups:
-            b=r['bands'];x=[np.sqrt(max(v['lowHz'],40)*v['highHz']) for v in b];y=[v['medianDeltaDb'] if v['recordings']>=10 else np.nan for v in b]
-            axes[i,0].plot(x,y,'o-',label=f"{r['source']} n={r['recordings']}")
-            h=r['harmonics'];axes[i,1].plot(range(1,17),[v['medianDeltaDb'] if v['recordings']>=10 else np.nan for v in h],'o-',label=r['source'])
-        for ax in axes[i]:ax.axhline(0,color='black',lw=.7);ax.grid(alpha=.2);ax.legend();ax.set_ylabel('Model/reference shape (dB)')
-        axes[i,0].set(xscale='log',xlabel='Absolute frequency (Hz)',title=family+' sustained shape, source-separated')
-        axes[i,1].set(xlabel='Harmonic order',title='Common paired pitch masks; ≥10 supported recordings')
-    fig.savefig(out/'persistent-shape.png',dpi=150);plt.close(fig)
+    from unchartable import Chart, Series, Axis, Scale
+    from submediant.report_charts import save_report
+    charts = []
+    for family in ('violin', 'viola', 'cello'):
+        groups = [r for r in summaries if r['family']==family]
+        for field, title, xlabel in (('bands', family+' sustained shape', 'Absolute frequency (Hz)'),
+                                     ('harmonics', family+' paired pitch masks', 'Harmonic order')):
+            if not groups:
+                raise ValueError('No resonance observations for '+family)
+            coordinates = lambda r: (tuple(float(np.sqrt(max(v['lowHz'],40)*v['highHz'])) for v in r[field])
+                                     if field=='bands' else tuple(range(1,len(r[field])+1)))
+            x = coordinates(groups[0])
+            if any(coordinates(r)!=x for r in groups):
+                raise ValueError('Source comparisons require matching frequency coordinates')
+            series = tuple(Series(f"{r['source']} n={r['recordings']}",
+                                  tuple(v['medianDeltaDb'] if v['recordings']>=10 else None for v in r[field]))
+                           for r in groups)
+            charts.append(Chart(tuple(str(v) for v in x), series, kind='line', x_values=x,
+                                x_axis=Axis(Scale('log' if field=='bands' else 'linear')),
+                                title=title, x_label=xlabel, y_label='Model/reference shape (dB)'))
+    save_report(out/'persistent-shape.png', charts, columns=2,
+                title='Sustained shape, source-separated',
+                caption='Only bands with at least 10 supported recordings are plotted; missing values remain gaps.')
 
 def finalize(out):
     p=protocol(out)

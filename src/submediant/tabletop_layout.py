@@ -36,7 +36,8 @@ def _pack(items,width,gap=8,priority=lambda element:0):
     return placed,max((r.bottom for _,r in placed),default=0)
 
 
-def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None,video=False):
+def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None,video=False,packing_order=None,top_padding=180):
+    require(type(top_padding) is int and 80<=top_padding<=180,'Invalid native header clearance')
     roots=[d.component for d in studio.devices];visibility=VisibilityPlan.derive(tuple(roots))
     count=sum(len(c.panel.elements) for root in roots for _,c in root.walk() if c.panel)
     require(0<count<=4096,'Declared panel metadata limit exceeded')
@@ -99,7 +100,7 @@ def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None,video=Fals
     # About one third of the previous patchboard padding. Cable crossings no
     # longer need dedicated lanes; only component footprints are obstacles.
     left_gutter=86;module_gap=75
-    poses=[];origin_y=180
+    poses=[];origin_y=top_padding
     order=studio.topological_order();geometry={}
     for index,id_ in enumerate(order):
         w,h,*_=local[id_];fingerprint=blake2s(id_.encode(),digest_size=1).digest()[0]
@@ -107,7 +108,9 @@ def build_tabletop(studio,skins,*,default_skin=None,cable_policy=None,video=Fals
         left,top,ew,eh=ModulePose(id_,(0,0,w,h),angle).bounds
         geometry[id_]=(angle,left,top,ceil(ew),ceil(eh))
     content_width=max(studio.tabletop_width or 1420,max(v[3]+left_gutter+40 for v in geometry.values()))
-    priority={id_:i for i,id_ in enumerate(order)}
+    if packing_order is not None:
+        require(isinstance(packing_order,tuple) and len(packing_order)==len(order) and set(packing_order)==set(order),'Packing order must name every native module exactly once')
+    priority={id_:i for i,id_ in enumerate(packing_order or order)}
     tensions=getattr(studio,'layout_tensions',())
     if tensions:
         from .layout_tension import pack_with_tensions

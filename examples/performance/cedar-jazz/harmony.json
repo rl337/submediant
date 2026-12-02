@@ -1,0 +1,111 @@
+{
+  "format": "submediant.authored-study-harmony",
+  "version": 1,
+  "title": "Cedar Changes",
+  "tempoBpm": 128,
+  "meter": [
+    4,
+    4
+  ],
+  "swing": "2:1 eighths encoded explicitly",
+  "scoreSeconds": 30,
+  "bars": [
+    {
+      "number": 1,
+      "chord": "Dm9",
+      "startFrame": 0,
+      "stopFrame": 45000
+    },
+    {
+      "number": 2,
+      "chord": "G13",
+      "startFrame": 45000,
+      "stopFrame": 90000
+    },
+    {
+      "number": 3,
+      "chord": "Cmaj9",
+      "startFrame": 90000,
+      "stopFrame": 135000
+    },
+    {
+      "number": 4,
+      "chord": "A7(b9)",
+      "startFrame": 135000,
+      "stopFrame": 180000
+    },
+    {
+      "number": 5,
+      "chord": "Dm9",
+      "startFrame": 180000,
+      "stopFrame": 225000
+    },
+    {
+      "number": 6,
+      "chord": "G13",
+      "startFrame": 225000,
+      "stopFrame": 270000
+    },
+    {
+      "number": 7,
+      "chord": "Cmaj9",
+      "startFrame": 270000,
+      "stopFrame": 315000
+    },
+    {
+      "number": 8,
+      "chord": "C6/9",
+      "startFrame": 315000,
+      "stopFrame": 360000
+    },
+    {
+      "number": 9,
+      "chord": "Dm9",
+      "startFrame": 360000,
+      "stopFrame": 405000
+    },
+    {
+      "number": 10,
+      "chord": "G13",
+      "startFrame": 405000,
+      "stopFrame": 450000
+    },
+    {
+      "number": 11,
+      "chord": "Cmaj9",
+      "startFrame": 450000,
+      "stopFrame": 495000
+    },
+    {
+      "number": 12,
+      "chord": "A7(b9)",
+      "startFrame": 495000,
+      "stopFrame": 540000
+    },
+    {
+      "number": 13,
+      "chord": "Dm9",
+      "startFrame": 540000,
+      "stopFrame": 585000
+    },
+    {
+      "number": 14,
+      "chord": "G13",
+      "startFrame": 585000,
+      "stopFrame": 630000
+    },
+    {
+      "number": 15,
+      "chord": "Cmaj9",
+      "startFrame": 630000,
+      "stopFrame": 675000
+    },
+    {
+      "number": 16,
+      "chord": "C6/9",
+      "startFrame": 675000,
+      "stopFrame": 720000
+    }
+  ],
+  "description": "Original unaccompanied guitar arpeggios over ii\u2013V\u2013I, VI7 turnarounds and a tonic 6/9 cadence. No recording or tune transcription used."
+}

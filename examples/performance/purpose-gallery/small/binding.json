@@ -1,0 +1,18 @@
+{
+  "format": "submediant.binding",
+  "version": 1,
+  "assignments": [
+    {
+      "part": "mallets",
+      "device": "xylo"
+    },
+    {
+      "part": "bass",
+      "device": "bass"
+    },
+    {
+      "part": "drums",
+      "device": "kit"
+    }
+  ]
+}

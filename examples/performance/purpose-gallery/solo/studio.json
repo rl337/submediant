@@ -1,0 +1,110 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 2,
+  "id": "solo-purpose-gallery",
+  "skin": "atomcore",
+  "layoutStyle": "tabletop",
+  "layoutWidth": 1920,
+  "devices": [
+    {
+      "id": "uke",
+      "label": "UKULELE / HIGH G",
+      "kind": "ukulele",
+      "level": 1,
+      "body": "warm",
+      "showComponents": false
+    },
+    {
+      "id": "uke-mic",
+      "label": "uke capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "uke",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "label": "Stereo recording console",
+      "kind": "stereo-mixer",
+      "gain": 0.65,
+      "channels": [
+        {
+          "id": "uke",
+          "label": "uke",
+          "gain": 0.7,
+          "left": 0.71,
+          "right": 0.71
+        }
+      ],
+      "parameterBindings": [
+        {
+          "child": "uke",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "uke",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "uke",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "uke",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "uke",
+          "parameter": "trim",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "uke-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "uke"
+      ]
+    }
+  ],
+  "emitters": [
+    {
+      "source": [
+        "uke",
+        "out"
+      ],
+      "room": "gallery-room"
+    }
+  ],
+  "master": [
+    "mix",
+    "left"
+  ],
+  "masterRight": [
+    "mix",
+    "right"
+  ]
+}

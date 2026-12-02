@@ -76,20 +76,24 @@ def run(parent,out):
         qualification='Previously exposed nontraining pitches; 30–900Hz pitch-balanced harmonic-envelope Hellinger distances, not physical error percentages. Full-range uncalibrated percentile diagnostics remain in parent. Numerical failures are exclusions, not acoustic rejection.')
     save(out/'summary.json',summary)
     save(out/'g3.json',g3report)
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    names=['baseline','excitation-iowa','body-iowa','cross-iowa','excitation-tinysol','body-tinysol','cross-tinysol','excitation-pooled','body-pooled','cross-pooled']
-    fig,ax=plt.subplots(figsize=(14,6));x=np.arange(len(names))
-    for s,source in enumerate(study.SOURCES):ax.bar(x+(s-.5)*.36,[summary['nontraining'][n][source] for n in names],.36,label=source)
-    ax.axhline(benchmark,color='black',linestyle='--',label='Paired real references')
-    ax.set_xticks(x,[n.replace('-', '\n') for n in names]);ax.set_ylabel('Nontraining distance (0–100)');ax.set_title('Separate-source fits and crossed mechanisms · 30–900 Hz');ax.legend();fig.tight_layout();fig.savefig(out/'broad-results.png',dpi=150);plt.close(fig)
+    plot(out, summary, benchmark)
     html='<!doctype html><meta charset="utf-8"><title>Luthier broad mechanism investigation</title><style>body{font:16px system-ui;max-width:1150px;margin:30px auto;padding:20px;line-height:1.5}img{width:100%}td,th{padding:8px;border-bottom:1px solid #ddd;text-align:left}pre{white-space:pre-wrap}</style><h1>Separate-source mechanism investigation</h1>'
     html+=f'<p>257 excitation candidates; {tracks["bodyPasses"]} numerically admitted and {tracks["bodyFailures"]} excluded body configurations; {crossed["combinations"]} crossed combinations. Four informative training pairs, ten previously examined nontraining pairs. No accepted instrument changed.</p><h2>Full-range percentile diagnostics</h2><p>Frozen reference-only partition. Above 900 Hz the body response is unsupported extrapolation. Power ratios are uncalibrated, not loudness matches.</p><pre>'+escape(json.dumps(fullband,indent=2))+'</pre><h2>Checked-band comparison</h2><img src="broad-results.png"><p>'+escape(summary['qualification'])+'</p><h2>Frozen parameter hypotheses</h2><pre>'+escape(json.dumps(selected,indent=2))+'</pre>'
     html+='<h2>Motivating G3 diagnosis</h2><pre>'+escape(json.dumps(g3report,indent=2))+'</pre><h2>Interpretation limits</h2><p>Contact parameters describe prescribed modal excitation, not a measured friction law. The body is a flat rectangular cut plate with one back mode and approximate free-field radiation. Dataset labels mix instrument, performer and recording setup. Local sensitivity covers eight parameters conditional on discrete top geometry, not uniqueness or uncertainty of recovered dimensions.</p><p><a href="summary.json">Exact results and sensitivity</a></p>'
     (out/'report.html').write_text(html)
     save(out/'manifest.json',dict(parentCompleteHash=digest(parent/'complete.json'),scriptHash=digest(Path(__file__)),outputs={f.name:digest(f) for f in out.iterdir() if f.is_file()}))
     print(json.dumps(summary,indent=2))
+
+def plot(out, summary, benchmark):
+    from unchartable import Chart, Series
+    from submediant.report_charts import save_report
+    names = ('baseline','excitation-iowa','body-iowa','cross-iowa','excitation-tinysol','body-tinysol','cross-tinysol','excitation-pooled','body-pooled','cross-pooled')
+    chart = Chart(names, tuple(Series(source, tuple(summary['nontraining'][n][source] for n in names))
+                               for source in study.SOURCES) +
+                  (Series('Paired real references', (benchmark,)*len(names), kind='line', marker_radius=0),),
+                  title='Separate-source fits and crossed mechanisms · 30–900 Hz',
+                  y_label='Nontraining distance (0–100)')
+    save_report(out/'broad-results.png', (chart,), panel_width=2200)
 
 def main(argv=None):
     parser=argparse.ArgumentParser(description=__doc__);sub=parser.add_subparsers(dest='command',required=True)

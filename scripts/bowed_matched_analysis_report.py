@@ -71,16 +71,23 @@ def audition(out,p,selected,data):
     save(folder/'report.json',dict(tracks=reports,interpretation='Same-reference reconstruction and RMSlevelmatching, not equalperceivedloudness or predictedperformance. Reference1s,native1.5s.'))
 
 def plot(out,scores,contrasts):
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    fig,axes=plt.subplots(1,3,figsize=(13,4),constrained_layout=True)
-    for ax,fam in zip(axes,('violin','viola','cello')):
-        values=[next(s['score'] for s in scores if s['family']==fam and s['source']=='tinysol' and s['role']=='nontraining' and not s['processed'] and s['quality']=='all' and s['arm']==arm and s['condition']==condition) for arm,condition in (('old-layer-independent','flat'),('old-layer-independent','matched'),('new-layer-independent','flat'),('new-layer-independent','matched'))]
-        ax.bar(('Old\nflat','Old\nmatched','Refit\nflat','Refit\nmatched'),values,color=('#999999','#4178b5','#bcbcbc','#28865a'));ax.set(title=fam,ylabel='Spectral distance (lower better)');ax.grid(axis='y',alpha=.2)
-        for i,v in enumerate(values):ax.text(i,v+.2,f'{v:.2f}',ha='center',fontsize=9)
-    fig.suptitle('Independent dynamic layers: same nontraining recordings, fixed scoring masks')
-    fig.savefig(out/'performance-factorial.png',dpi=150);plt.close(fig)
+    from unchartable import Chart, Series
+    from submediant.report_charts import save_report
+    charts = []
+    for family in ('violin', 'viola', 'cello'):
+        values = tuple(next(s['score'] for s in scores if s['family']==family
+                            and s['source']=='tinysol' and s['role']=='nontraining'
+                            and not s['processed'] and s['quality']=='all'
+                            and s['arm']==arm and s['condition']==condition)
+                       for arm, condition in (('old-layer-independent','flat'),
+                           ('old-layer-independent','matched'), ('new-layer-independent','flat'),
+                           ('new-layer-independent','matched')))
+        charts.append(Chart(('Old flat', 'Old matched', 'Refit flat', 'Refit matched'),
+                            (Series('Distance', values),), title=family,
+                            y_label='Spectral distance (lower better)'))
+    save_report(out/'performance-factorial.png', charts, columns=3,
+                title='Independent dynamic layers',
+                caption='Same nontraining recordings; fixed scoring masks')
 
 def run(out):
     p=protocol(out);selected=frozen(out);data=control_data(out);rows=collect(out);scores,contrasts=summarize(out,p,rows);plot(out,scores,contrasts);audition(out,p,selected,data)

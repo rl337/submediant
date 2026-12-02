@@ -1,0 +1,66 @@
+{
+  "format": "submediant.room-scene",
+  "version": 1,
+  "id": "padded-booth",
+  "sizeM": [
+    2,
+    2.4,
+    2.4
+  ],
+  "surfaces": [
+    {
+      "label": "Padded left wall",
+      "absorption": 0.7
+    },
+    {
+      "label": "Padded right wall",
+      "absorption": 0.7
+    },
+    {
+      "label": "Padded near wall",
+      "absorption": 0.7
+    },
+    {
+      "label": "Padded far wall",
+      "absorption": 0.7
+    },
+    {
+      "label": "Soft floor",
+      "absorption": 0.4
+    },
+    {
+      "label": "Padded ceiling",
+      "absorption": 0.7
+    }
+  ],
+  "sources": [
+    {
+      "source": [
+        "amp",
+        "out"
+      ],
+      "positionM": [
+        0.7,
+        0.8,
+        0.65
+      ]
+    }
+  ],
+  "microphones": [
+    {
+      "id": "booth-mic",
+      "positionM": [
+        0.7,
+        1.4,
+        0.65
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    }
+  ],
+  "reflectionOrder": 2,
+  "provenance": "Authored padded-booth example: 2 x 2.4 x 2.4 m, effective broadband absorption 0.7 on padded walls/ceiling and 0.4 on the floor. Values and placements are illustrative, not measured. This scene bundles a reusable shoebox geometry with one guitar-amp/microphone arrangement; placements belong to this recording. Current model provides finite early reflections and exact separation by room membership; no wall transmission, isolation rating, frequency-dependent padding, ventilation or calibrated late decay is modeled."
+}

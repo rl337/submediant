@@ -93,8 +93,12 @@ class RoomScene:
     @classmethod
     def load(cls,path):
         """Load a strict, non-executable scene descriptor with metre coordinates."""
+        return cls.from_dict(json.loads(Path(path).read_text()))
+
+    @classmethod
+    def from_dict(cls,d):
+        """Decode descriptive geometry without constructing any capture processor."""
         from .component_model import record
-        d=json.loads(Path(path).read_text())
         record(d,('format','version','id','sizeM','surfaces','sources','microphones','reflectionOrder','provenance'))
         require(d['format']=='submediant.room-scene' and type(d['version']) is int and d['version']==1,'Unsupported room scene')
         def point(v):

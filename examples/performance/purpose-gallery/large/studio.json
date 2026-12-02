@@ -1,0 +1,927 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 2,
+  "id": "large-purpose-gallery",
+  "skin": "atomcore",
+  "layoutStyle": "tabletop",
+  "layoutWidth": 1920,
+  "devices": [
+    {
+      "id": "rhythm",
+      "label": "Rhythm / simple six-string",
+      "kind": "simple-electric-guitar",
+      "strings": [
+        {
+          "id": "string-1",
+          "openPitch": 40,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-2",
+          "openPitch": 45,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-3",
+          "openPitch": 50,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-4",
+          "openPitch": 55,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-5",
+          "openPitch": 59,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-6",
+          "openPitch": 64,
+          "voicing": {
+            "level": 0.12,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        }
+      ],
+      "showComponents": false,
+      "stringLeds": true
+    },
+    {
+      "id": "lead",
+      "label": "Lead / physical Cedar",
+      "kind": "cedar-electric-guitar",
+      "showComponents": false,
+      "level": 0.5
+    },
+    {
+      "id": "bass",
+      "label": "Four-string / white resin",
+      "kind": "solid-wood-bass",
+      "strings": [
+        {
+          "id": "string-1",
+          "openPitch": 28,
+          "voicing": {
+            "level": 0.25,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-2",
+          "openPitch": 33,
+          "voicing": {
+            "level": 0.25,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-3",
+          "openPitch": 38,
+          "voicing": {
+            "level": 0.25,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        },
+        {
+          "id": "string-4",
+          "openPitch": 43,
+          "voicing": {
+            "level": 0.25,
+            "decay_seconds": 1.2,
+            "pluck_strength": 0.2,
+            "pluck_decay_seconds": 0.07,
+            "harmonic_decay_seconds": 0.5
+          }
+        }
+      ],
+      "showComponents": false,
+      "stringLeds": true
+    },
+    {
+      "id": "drums",
+      "label": "Rock session kit",
+      "kind": "rock-drum-kit",
+      "level": 0.4,
+      "modelVersion": "2"
+    },
+    {
+      "id": "rhythm-amp",
+      "label": "Rhythm amplifier",
+      "kind": "guitar-amp",
+      "gain": 1
+    },
+    {
+      "id": "lead-amp",
+      "label": "Lead amplifier",
+      "kind": "guitar-amp",
+      "gain": 0.95
+    },
+    {
+      "id": "bass-amp",
+      "label": "Bass amplifier",
+      "kind": "bass-amp",
+      "gain": 1.1
+    },
+    {
+      "id": "uke",
+      "label": "UKULELE / HIGH G",
+      "kind": "ukulele",
+      "level": 1,
+      "body": "warm",
+      "showComponents": false
+    },
+    {
+      "id": "marimba",
+      "label": "MARIMBA / YARN",
+      "kind": "marimba",
+      "level": 0.55,
+      "showComponents": false
+    },
+    {
+      "id": "rhythm-mic",
+      "label": "rhythm capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-3",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-4",
+          "source": [
+            "uke",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-5",
+          "source": [
+            "marimba",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "lead-mic",
+      "label": "lead capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-3",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-4",
+          "source": [
+            "uke",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-5",
+          "source": [
+            "marimba",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "bass-mic",
+      "label": "bass capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-3",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-4",
+          "source": [
+            "uke",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-5",
+          "source": [
+            "marimba",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "drums-mic",
+      "label": "drums capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-3",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-4",
+          "source": [
+            "uke",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-5",
+          "source": [
+            "marimba",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "uke-mic",
+      "label": "uke capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-3",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-4",
+          "source": [
+            "uke",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-5",
+          "source": [
+            "marimba",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "marimba-mic",
+      "label": "marimba capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "rhythm-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "lead-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "bass-amp",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-3",
+          "source": [
+            "drums",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-4",
+          "source": [
+            "uke",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-5",
+          "source": [
+            "marimba",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "label": "Stereo recording console",
+      "kind": "stereo-mixer",
+      "gain": 0.65,
+      "channels": [
+        {
+          "id": "rhythm",
+          "label": "rhythm",
+          "gain": 0.7,
+          "left": 0.96,
+          "right": 0.27
+        },
+        {
+          "id": "lead",
+          "label": "lead",
+          "gain": 0.7,
+          "left": 0.89,
+          "right": 0.46
+        },
+        {
+          "id": "bass",
+          "label": "bass",
+          "gain": 0.7,
+          "left": 0.78,
+          "right": 0.63
+        },
+        {
+          "id": "drums",
+          "label": "drums",
+          "gain": 0.7,
+          "left": 0.63,
+          "right": 0.78
+        },
+        {
+          "id": "uke",
+          "label": "uke",
+          "gain": 0.7,
+          "left": 0.46,
+          "right": 0.89
+        },
+        {
+          "id": "marimba",
+          "label": "marimba",
+          "gain": 0.7,
+          "left": 0.27,
+          "right": 0.96
+        }
+      ],
+      "parameterBindings": [
+        {
+          "child": "rhythm",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "rhythm",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "rhythm",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "rhythm",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "rhythm",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "lead",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "lead",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "lead",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "lead",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "lead",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "bass",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "drums",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "drums",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "drums",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "drums",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "drums",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "uke",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "uke",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "uke",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "uke",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "uke",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "marimba",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "marimba",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "marimba",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "marimba",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "marimba",
+          "parameter": "trim",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "rhythm",
+        "out"
+      ],
+      "target": [
+        "rhythm-amp",
+        "in"
+      ]
+    },
+    {
+      "source": [
+        "lead",
+        "out"
+      ],
+      "target": [
+        "lead-amp",
+        "in"
+      ]
+    },
+    {
+      "source": [
+        "bass",
+        "out"
+      ],
+      "target": [
+        "bass-amp",
+        "in"
+      ]
+    },
+    {
+      "source": [
+        "rhythm-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "rhythm"
+      ]
+    },
+    {
+      "source": [
+        "lead-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "lead"
+      ]
+    },
+    {
+      "source": [
+        "bass-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "bass"
+      ]
+    },
+    {
+      "source": [
+        "drums-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "drums"
+      ]
+    },
+    {
+      "source": [
+        "uke-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "uke"
+      ]
+    },
+    {
+      "source": [
+        "marimba-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "marimba"
+      ]
+    }
+  ],
+  "emitters": [
+    {
+      "source": [
+        "rhythm-amp",
+        "out"
+      ],
+      "room": "gallery-room"
+    },
+    {
+      "source": [
+        "lead-amp",
+        "out"
+      ],
+      "room": "gallery-room"
+    },
+    {
+      "source": [
+        "bass-amp",
+        "out"
+      ],
+      "room": "gallery-room"
+    },
+    {
+      "source": [
+        "drums",
+        "out"
+      ],
+      "room": "gallery-room"
+    },
+    {
+      "source": [
+        "uke",
+        "out"
+      ],
+      "room": "gallery-room"
+    },
+    {
+      "source": [
+        "marimba",
+        "out"
+      ],
+      "room": "gallery-room"
+    }
+  ],
+  "master": [
+    "mix",
+    "left"
+  ],
+  "masterRight": [
+    "mix",
+    "right"
+  ]
+}

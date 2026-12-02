@@ -1,0 +1,114 @@
+{
+  "format": "submediant.room-scene",
+  "version": 1,
+  "id": "small-gallery-room",
+  "sizeM": [
+    5.800000000000001,
+    7,
+    3.6
+  ],
+  "surfaces": [
+    {
+      "label": "Left wall",
+      "absorption": 0.5
+    },
+    {
+      "label": "Right wall",
+      "absorption": 0.5
+    },
+    {
+      "label": "Near wall",
+      "absorption": 0.55
+    },
+    {
+      "label": "Far wall",
+      "absorption": 0.55
+    },
+    {
+      "label": "Floor",
+      "absorption": 0.25
+    },
+    {
+      "label": "Ceiling",
+      "absorption": 0.65
+    }
+  ],
+  "sources": [
+    {
+      "source": [
+        "xylo",
+        "out"
+      ],
+      "positionM": [
+        1.0,
+        2,
+        1
+      ]
+    },
+    {
+      "source": [
+        "bass",
+        "out"
+      ],
+      "positionM": [
+        2.6,
+        2,
+        1
+      ]
+    },
+    {
+      "source": [
+        "kit",
+        "out"
+      ],
+      "positionM": [
+        4.2,
+        2,
+        1
+      ]
+    }
+  ],
+  "microphones": [
+    {
+      "id": "xylo-mic",
+      "positionM": [
+        1.0,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "bass-mic",
+      "positionM": [
+        2.6,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "kit-mic",
+      "positionM": [
+        4.2,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    }
+  ],
+  "reflectionOrder": 1,
+  "provenance": "Authored illustrative treated rehearsal room and recording placements, not a measured venue. Every microphone captures every emitter with geometric distance, signed cardioid response, propagation delay and finite first-order reflections. Effective broadband materials; no diffuse late reverb."
+}

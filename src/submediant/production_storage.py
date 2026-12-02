@@ -77,13 +77,13 @@ def artifact_status(root,artifact):
     return 'valid'
 
 
-def recover(root,manifest):
+def recover(root,manifest,*,max_outputs=72):
     journal=package_path(root,'.pending.json')
     if not journal.exists():return
     from .component_model import record
     data=read_json(journal);record(data,('stage','outputs'))
     require(isinstance(data['stage'],str) and re.fullmatch(r'\.stage-[a-z0-9_]+',data['stage']),'Invalid recovery stage')
-    require(isinstance(data['outputs'],list) and len(data['outputs'])<=72,'Invalid recovery inventory')
+    require(isinstance(data['outputs'],list) and len(data['outputs'])<=max_outputs,'Invalid recovery inventory')
     retained={a.path for a in manifest.artifacts}
     # Preflight every journal path before any deletion.
     outputs=[]
@@ -100,13 +100,16 @@ def recover(root,manifest):
 
 class Publication:
     """Owned stage; immutable outputs, then one atomic manifest switch."""
-    def __init__(self,root,manifest_decoder=None):
+    def __init__(self,root,manifest_decoder=None,*,max_outputs=72):
+        require(type(max_outputs) is int and 1<=max_outputs<=100000,'Invalid publication output bound')
+        self.max_outputs=max_outputs
         self.manifest_decoder=manifest_decoder or ProductionManifest.from_dict
         self.root=Path(root);self.stage=Path(tempfile.mkdtemp(prefix='.stage-',dir=root));self.outputs=[]
         try:atomic_json(root,'.pending.json',dict(stage=self.stage.name,outputs=[]))
         except BaseException:
             shutil.rmtree(self.stage);raise
     def publish_file(self,source,relative):
+        require(len(self.outputs)<self.max_outputs,'Publication output inventory exceeds bound')
         relative_path(relative,'artifacts');destination=package_path(self.root,relative)
         require(not destination.exists(),'Refusing to overwrite an immutable artifact')
         destination.parent.mkdir(parents=True,exist_ok=True)
@@ -118,4 +121,4 @@ class Publication:
     def finish(self,manifest):
         # Read the actual commit point, including an exception after replacement.
         current=self.manifest_decoder(read_json(package_path(self.root,'manifest.json')))
-        recover(self.root,current)
+        recover(self.root,current,max_outputs=self.max_outputs)

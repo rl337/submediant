@@ -1,0 +1,30 @@
+{
+  "format": "submediant.binding",
+  "version": 1,
+  "assignments": [
+    {
+      "part": "rhythm",
+      "device": "rhythm"
+    },
+    {
+      "part": "lead",
+      "device": "lead"
+    },
+    {
+      "part": "bass",
+      "device": "bass"
+    },
+    {
+      "part": "drums",
+      "device": "drums"
+    },
+    {
+      "part": "uke",
+      "device": "uke"
+    },
+    {
+      "part": "marimba",
+      "device": "marimba"
+    }
+  ]
+}

@@ -1,0 +1,2420 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "After the Count-in / sextet preview arrangement",
+  "sampleRate": 24000,
+  "durationFrames": 480000,
+  "parts": [
+    {
+      "id": "rhythm",
+      "family": "string",
+      "strums": [
+        {
+          "id": "chord-1-0",
+          "startFrame": 60000,
+          "durationFrames": 24000,
+          "velocity": 0.58,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-2",
+              "pitch": 48
+            },
+            {
+              "voice": "string-3",
+              "pitch": 52
+            },
+            {
+              "voice": "string-4",
+              "pitch": 55
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "chord-1-1",
+          "startFrame": 90000,
+          "durationFrames": 24000,
+          "velocity": 0.44,
+          "direction": "up",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-2",
+              "pitch": 48
+            },
+            {
+              "voice": "string-3",
+              "pitch": 52
+            },
+            {
+              "voice": "string-4",
+              "pitch": 55
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "chord-2-0",
+          "startFrame": 120000,
+          "durationFrames": 24000,
+          "velocity": 0.58,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 43
+            },
+            {
+              "voice": "string-2",
+              "pitch": 47
+            },
+            {
+              "voice": "string-3",
+              "pitch": 50
+            },
+            {
+              "voice": "string-4",
+              "pitch": 55
+            },
+            {
+              "voice": "string-5",
+              "pitch": 59
+            },
+            {
+              "voice": "string-6",
+              "pitch": 67
+            }
+          ]
+        },
+        {
+          "id": "chord-2-1",
+          "startFrame": 150000,
+          "durationFrames": 24000,
+          "velocity": 0.44,
+          "direction": "up",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 43
+            },
+            {
+              "voice": "string-2",
+              "pitch": 47
+            },
+            {
+              "voice": "string-3",
+              "pitch": 50
+            },
+            {
+              "voice": "string-4",
+              "pitch": 55
+            },
+            {
+              "voice": "string-5",
+              "pitch": 59
+            },
+            {
+              "voice": "string-6",
+              "pitch": 67
+            }
+          ]
+        },
+        {
+          "id": "chord-3-0",
+          "startFrame": 180000,
+          "durationFrames": 24000,
+          "velocity": 0.58,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-2",
+              "pitch": 45
+            },
+            {
+              "voice": "string-3",
+              "pitch": 52
+            },
+            {
+              "voice": "string-4",
+              "pitch": 57
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "chord-3-1",
+          "startFrame": 210000,
+          "durationFrames": 24000,
+          "velocity": 0.44,
+          "direction": "up",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-2",
+              "pitch": 45
+            },
+            {
+              "voice": "string-3",
+              "pitch": 52
+            },
+            {
+              "voice": "string-4",
+              "pitch": 57
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "chord-4-0",
+          "startFrame": 240000,
+          "durationFrames": 24000,
+          "velocity": 0.58,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 41
+            },
+            {
+              "voice": "string-2",
+              "pitch": 48
+            },
+            {
+              "voice": "string-3",
+              "pitch": 53
+            },
+            {
+              "voice": "string-4",
+              "pitch": 57
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 65
+            }
+          ]
+        },
+        {
+          "id": "chord-4-1",
+          "startFrame": 270000,
+          "durationFrames": 24000,
+          "velocity": 0.44,
+          "direction": "up",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 41
+            },
+            {
+              "voice": "string-2",
+              "pitch": 48
+            },
+            {
+              "voice": "string-3",
+              "pitch": 53
+            },
+            {
+              "voice": "string-4",
+              "pitch": 57
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 65
+            }
+          ]
+        },
+        {
+          "id": "chord-5-0",
+          "startFrame": 300000,
+          "durationFrames": 24000,
+          "velocity": 0.58,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-2",
+              "pitch": 48
+            },
+            {
+              "voice": "string-3",
+              "pitch": 52
+            },
+            {
+              "voice": "string-4",
+              "pitch": 55
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "chord-5-1",
+          "startFrame": 330000,
+          "durationFrames": 24000,
+          "velocity": 0.44,
+          "direction": "up",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-2",
+              "pitch": 48
+            },
+            {
+              "voice": "string-3",
+              "pitch": 52
+            },
+            {
+              "voice": "string-4",
+              "pitch": 55
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "chord-6-0",
+          "startFrame": 360000,
+          "durationFrames": 24000,
+          "velocity": 0.58,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 43
+            },
+            {
+              "voice": "string-2",
+              "pitch": 47
+            },
+            {
+              "voice": "string-3",
+              "pitch": 50
+            },
+            {
+              "voice": "string-4",
+              "pitch": 55
+            },
+            {
+              "voice": "string-5",
+              "pitch": 59
+            },
+            {
+              "voice": "string-6",
+              "pitch": 67
+            }
+          ]
+        },
+        {
+          "id": "chord-6-1",
+          "startFrame": 390000,
+          "durationFrames": 24000,
+          "velocity": 0.44,
+          "direction": "up",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-1",
+              "pitch": 43
+            },
+            {
+              "voice": "string-2",
+              "pitch": 47
+            },
+            {
+              "voice": "string-3",
+              "pitch": 50
+            },
+            {
+              "voice": "string-4",
+              "pitch": 55
+            },
+            {
+              "voice": "string-5",
+              "pitch": 59
+            },
+            {
+              "voice": "string-6",
+              "pitch": 67
+            }
+          ]
+        },
+        {
+          "id": "chord-7-0",
+          "startFrame": 420000,
+          "durationFrames": 24000,
+          "velocity": 0.58,
+          "direction": "down",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-2",
+              "pitch": 45
+            },
+            {
+              "voice": "string-3",
+              "pitch": 52
+            },
+            {
+              "voice": "string-4",
+              "pitch": 57
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 64
+            }
+          ]
+        },
+        {
+          "id": "chord-7-1",
+          "startFrame": 450000,
+          "durationFrames": 24000,
+          "velocity": 0.44,
+          "direction": "up",
+          "spreadFrames": 720,
+          "strings": [
+            {
+              "voice": "string-2",
+              "pitch": 45
+            },
+            {
+              "voice": "string-3",
+              "pitch": 52
+            },
+            {
+              "voice": "string-4",
+              "pitch": 57
+            },
+            {
+              "voice": "string-5",
+              "pitch": 60
+            },
+            {
+              "voice": "string-6",
+              "pitch": 64
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "lead",
+      "family": "string",
+      "notes": [
+        {
+          "id": "lead-1-0",
+          "startFrame": 67500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.53,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-1-1",
+          "startFrame": 75000,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.63,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-1-2",
+          "startFrame": 82500,
+          "durationFrames": 5400,
+          "pitch": 60,
+          "velocity": 0.49,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-1-3",
+          "startFrame": 90000,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.6,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-1-4",
+          "startFrame": 97500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.55,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-1-5",
+          "startFrame": 105000,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.65,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-2-0",
+          "startFrame": 127500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.53,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-2-1",
+          "startFrame": 135000,
+          "durationFrames": 5400,
+          "pitch": 71,
+          "velocity": 0.63,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-2-2",
+          "startFrame": 142500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.49,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-2-3",
+          "startFrame": 150000,
+          "durationFrames": 5400,
+          "pitch": 62,
+          "velocity": 0.6,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-2-4",
+          "startFrame": 157500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.55,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-2-5",
+          "startFrame": 165000,
+          "durationFrames": 5400,
+          "pitch": 71,
+          "velocity": 0.65,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-3-0",
+          "startFrame": 187500,
+          "durationFrames": 5400,
+          "pitch": 60,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-3-1",
+          "startFrame": 195000,
+          "durationFrames": 5400,
+          "pitch": 69,
+          "velocity": 0.63,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-3-2",
+          "startFrame": 202500,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.49,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-3-3",
+          "startFrame": 210000,
+          "durationFrames": 5400,
+          "pitch": 69,
+          "velocity": 0.6,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-3-4",
+          "startFrame": 217500,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.55,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-3-5",
+          "startFrame": 225000,
+          "durationFrames": 5400,
+          "pitch": 60,
+          "velocity": 0.65,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-4-0",
+          "startFrame": 247500,
+          "durationFrames": 5400,
+          "pitch": 60,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-4-1",
+          "startFrame": 255000,
+          "durationFrames": 5400,
+          "pitch": 65,
+          "velocity": 0.63,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-4-2",
+          "startFrame": 262500,
+          "durationFrames": 5400,
+          "pitch": 69,
+          "velocity": 0.49,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-4-3",
+          "startFrame": 270000,
+          "durationFrames": 5400,
+          "pitch": 65,
+          "velocity": 0.6,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-4-4",
+          "startFrame": 277500,
+          "durationFrames": 5400,
+          "pitch": 60,
+          "velocity": 0.55,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-4-5",
+          "startFrame": 285000,
+          "durationFrames": 5400,
+          "pitch": 69,
+          "velocity": 0.65,
+          "voice": "string-6",
+          "bends": [
+            {
+              "offsetFrames": 0,
+              "semitones": 0
+            },
+            {
+              "offsetFrames": 3600,
+              "semitones": 1
+            },
+            {
+              "offsetFrames": 5399,
+              "semitones": 0
+            }
+          ]
+        },
+        {
+          "id": "lead-5-0",
+          "startFrame": 307500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.53,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-5-1",
+          "startFrame": 315000,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.63,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-5-2",
+          "startFrame": 322500,
+          "durationFrames": 5400,
+          "pitch": 60,
+          "velocity": 0.49,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-5-3",
+          "startFrame": 330000,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.6,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-5-4",
+          "startFrame": 337500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.55,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-5-5",
+          "startFrame": 345000,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.65,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-6-0",
+          "startFrame": 367500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.53,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-6-1",
+          "startFrame": 375000,
+          "durationFrames": 5400,
+          "pitch": 71,
+          "velocity": 0.63,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-6-2",
+          "startFrame": 382500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.49,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-6-3",
+          "startFrame": 390000,
+          "durationFrames": 5400,
+          "pitch": 62,
+          "velocity": 0.6,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-6-4",
+          "startFrame": 397500,
+          "durationFrames": 5400,
+          "pitch": 67,
+          "velocity": 0.55,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-6-5",
+          "startFrame": 405000,
+          "durationFrames": 5400,
+          "pitch": 71,
+          "velocity": 0.65,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-7-0",
+          "startFrame": 427500,
+          "durationFrames": 5400,
+          "pitch": 60,
+          "velocity": 0.53,
+          "voice": "string-5"
+        },
+        {
+          "id": "lead-7-1",
+          "startFrame": 435000,
+          "durationFrames": 5400,
+          "pitch": 69,
+          "velocity": 0.63,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-7-2",
+          "startFrame": 442500,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.49,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-7-3",
+          "startFrame": 450000,
+          "durationFrames": 5400,
+          "pitch": 69,
+          "velocity": 0.6,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-7-4",
+          "startFrame": 457500,
+          "durationFrames": 5400,
+          "pitch": 64,
+          "velocity": 0.55,
+          "voice": "string-6"
+        },
+        {
+          "id": "lead-7-5",
+          "startFrame": 465000,
+          "durationFrames": 5400,
+          "pitch": 60,
+          "velocity": 0.65,
+          "voice": "string-5"
+        }
+      ]
+    },
+    {
+      "id": "bass",
+      "family": "string",
+      "notes": [
+        {
+          "id": "bass-1-0",
+          "startFrame": 60000,
+          "durationFrames": 6000,
+          "pitch": 36,
+          "velocity": 0.76,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-1-1",
+          "startFrame": 67500,
+          "durationFrames": 6000,
+          "pitch": 43,
+          "velocity": 0.57,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-1-2",
+          "startFrame": 75000,
+          "durationFrames": 6000,
+          "pitch": 48,
+          "velocity": 0.65,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-1-3",
+          "startFrame": 82500,
+          "durationFrames": 6000,
+          "pitch": 43,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-1-4",
+          "startFrame": 90000,
+          "durationFrames": 6000,
+          "pitch": 36,
+          "velocity": 0.7,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-1-5",
+          "startFrame": 97500,
+          "durationFrames": 6000,
+          "pitch": 48,
+          "velocity": 0.56,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-1-6",
+          "startFrame": 105000,
+          "durationFrames": 6000,
+          "pitch": 29,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-1-7",
+          "startFrame": 112500,
+          "durationFrames": 6000,
+          "pitch": 30,
+          "velocity": 0.56,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-2-0",
+          "startFrame": 120000,
+          "durationFrames": 6000,
+          "pitch": 31,
+          "velocity": 0.76,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-2-1",
+          "startFrame": 127500,
+          "durationFrames": 6000,
+          "pitch": 38,
+          "velocity": 0.57,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-2-2",
+          "startFrame": 135000,
+          "durationFrames": 6000,
+          "pitch": 43,
+          "velocity": 0.65,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-2-3",
+          "startFrame": 142500,
+          "durationFrames": 6000,
+          "pitch": 38,
+          "velocity": 0.54,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-2-4",
+          "startFrame": 150000,
+          "durationFrames": 6000,
+          "pitch": 31,
+          "velocity": 0.7,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-2-5",
+          "startFrame": 157500,
+          "durationFrames": 6000,
+          "pitch": 43,
+          "velocity": 0.56,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-2-6",
+          "startFrame": 165000,
+          "durationFrames": 6000,
+          "pitch": 31,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-2-7",
+          "startFrame": 172500,
+          "durationFrames": 6000,
+          "pitch": 32,
+          "velocity": 0.56,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-3-0",
+          "startFrame": 180000,
+          "durationFrames": 6000,
+          "pitch": 33,
+          "velocity": 0.76,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-3-1",
+          "startFrame": 187500,
+          "durationFrames": 6000,
+          "pitch": 40,
+          "velocity": 0.57,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-3-2",
+          "startFrame": 195000,
+          "durationFrames": 6000,
+          "pitch": 45,
+          "velocity": 0.65,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-3-3",
+          "startFrame": 202500,
+          "durationFrames": 6000,
+          "pitch": 40,
+          "velocity": 0.54,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-3-4",
+          "startFrame": 210000,
+          "durationFrames": 6000,
+          "pitch": 33,
+          "velocity": 0.7,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-3-5",
+          "startFrame": 217500,
+          "durationFrames": 6000,
+          "pitch": 45,
+          "velocity": 0.56,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-3-6",
+          "startFrame": 225000,
+          "durationFrames": 6000,
+          "pitch": 31,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-3-7",
+          "startFrame": 232500,
+          "durationFrames": 6000,
+          "pitch": 30,
+          "velocity": 0.56,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-4-0",
+          "startFrame": 240000,
+          "durationFrames": 6000,
+          "pitch": 29,
+          "velocity": 0.76,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-4-1",
+          "startFrame": 247500,
+          "durationFrames": 6000,
+          "pitch": 36,
+          "velocity": 0.57,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-4-2",
+          "startFrame": 255000,
+          "durationFrames": 6000,
+          "pitch": 41,
+          "velocity": 0.65,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-4-3",
+          "startFrame": 262500,
+          "durationFrames": 6000,
+          "pitch": 36,
+          "velocity": 0.54,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-4-4",
+          "startFrame": 270000,
+          "durationFrames": 6000,
+          "pitch": 29,
+          "velocity": 0.7,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-4-5",
+          "startFrame": 277500,
+          "durationFrames": 6000,
+          "pitch": 41,
+          "velocity": 0.56,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-4-6",
+          "startFrame": 285000,
+          "durationFrames": 6000,
+          "pitch": 34,
+          "velocity": 0.48,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-4-7",
+          "startFrame": 292500,
+          "durationFrames": 6000,
+          "pitch": 35,
+          "velocity": 0.56,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-5-0",
+          "startFrame": 300000,
+          "durationFrames": 6000,
+          "pitch": 36,
+          "velocity": 0.76,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-5-1",
+          "startFrame": 307500,
+          "durationFrames": 6000,
+          "pitch": 43,
+          "velocity": 0.57,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-5-2",
+          "startFrame": 315000,
+          "durationFrames": 6000,
+          "pitch": 48,
+          "velocity": 0.65,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-5-3",
+          "startFrame": 322500,
+          "durationFrames": 6000,
+          "pitch": 43,
+          "velocity": 0.54,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-5-4",
+          "startFrame": 330000,
+          "durationFrames": 6000,
+          "pitch": 36,
+          "velocity": 0.7,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-5-5",
+          "startFrame": 337500,
+          "durationFrames": 6000,
+          "pitch": 48,
+          "velocity": 0.56,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-5-6",
+          "startFrame": 345000,
+          "durationFrames": 6000,
+          "pitch": 29,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-5-7",
+          "startFrame": 352500,
+          "durationFrames": 6000,
+          "pitch": 30,
+          "velocity": 0.56,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-6-0",
+          "startFrame": 360000,
+          "durationFrames": 6000,
+          "pitch": 31,
+          "velocity": 0.76,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-6-1",
+          "startFrame": 367500,
+          "durationFrames": 6000,
+          "pitch": 38,
+          "velocity": 0.57,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-6-2",
+          "startFrame": 375000,
+          "durationFrames": 6000,
+          "pitch": 43,
+          "velocity": 0.65,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-6-3",
+          "startFrame": 382500,
+          "durationFrames": 6000,
+          "pitch": 38,
+          "velocity": 0.54,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-6-4",
+          "startFrame": 390000,
+          "durationFrames": 6000,
+          "pitch": 31,
+          "velocity": 0.7,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-6-5",
+          "startFrame": 397500,
+          "durationFrames": 6000,
+          "pitch": 43,
+          "velocity": 0.56,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-6-6",
+          "startFrame": 405000,
+          "durationFrames": 6000,
+          "pitch": 31,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-6-7",
+          "startFrame": 412500,
+          "durationFrames": 6000,
+          "pitch": 32,
+          "velocity": 0.56,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-7-0",
+          "startFrame": 420000,
+          "durationFrames": 6000,
+          "pitch": 33,
+          "velocity": 0.76,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-7-1",
+          "startFrame": 427500,
+          "durationFrames": 6000,
+          "pitch": 40,
+          "velocity": 0.57,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-7-2",
+          "startFrame": 435000,
+          "durationFrames": 6000,
+          "pitch": 45,
+          "velocity": 0.65,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-7-3",
+          "startFrame": 442500,
+          "durationFrames": 6000,
+          "pitch": 40,
+          "velocity": 0.54,
+          "voice": "string-3"
+        },
+        {
+          "id": "bass-7-4",
+          "startFrame": 450000,
+          "durationFrames": 6000,
+          "pitch": 33,
+          "velocity": 0.7,
+          "voice": "string-2"
+        },
+        {
+          "id": "bass-7-5",
+          "startFrame": 457500,
+          "durationFrames": 6000,
+          "pitch": 45,
+          "velocity": 0.56,
+          "voice": "string-4"
+        },
+        {
+          "id": "bass-7-6",
+          "startFrame": 465000,
+          "durationFrames": 6000,
+          "pitch": 31,
+          "velocity": 0.48,
+          "voice": "string-1"
+        },
+        {
+          "id": "bass-7-7",
+          "startFrame": 472500,
+          "durationFrames": 6000,
+          "pitch": 30,
+          "velocity": 0.56,
+          "voice": "string-1"
+        }
+      ]
+    },
+    {
+      "id": "drums",
+      "family": "percussion",
+      "events": [
+        {
+          "type": "drum",
+          "id": "e0000",
+          "frame": 0,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "hat",
+          "id": "e0008",
+          "frame": 0,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "drum",
+          "id": "e0001",
+          "frame": 7500,
+          "piece": "snare",
+          "velocity": 0.5900000000000001
+        },
+        {
+          "type": "drum",
+          "id": "e0002",
+          "frame": 15000,
+          "piece": "snare",
+          "velocity": 0.63
+        },
+        {
+          "type": "drum",
+          "id": "e0003",
+          "frame": 22500,
+          "piece": "high-tom",
+          "velocity": 0.55
+        },
+        {
+          "type": "drum",
+          "id": "e0004",
+          "frame": 30000,
+          "piece": "snare",
+          "velocity": 0.5900000000000001
+        },
+        {
+          "type": "drum",
+          "id": "e0005",
+          "frame": 37500,
+          "piece": "low-tom",
+          "velocity": 0.63
+        },
+        {
+          "type": "drum",
+          "id": "e0006",
+          "frame": 45000,
+          "piece": "floor-tom",
+          "velocity": 0.55
+        },
+        {
+          "type": "drum",
+          "id": "e0007",
+          "frame": 52500,
+          "piece": "floor-tom",
+          "velocity": 0.5900000000000001
+        },
+        {
+          "type": "hat",
+          "id": "e0009",
+          "frame": 60000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0010",
+          "frame": 60000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0018",
+          "frame": 60000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0025",
+          "frame": 60000,
+          "piece": "crash",
+          "velocity": 0.7,
+          "zone": "edge"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0011",
+          "frame": 67500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0012",
+          "frame": 75000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0022",
+          "frame": 75000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0013",
+          "frame": 82500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0019",
+          "frame": 82500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0014",
+          "frame": 90000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0020",
+          "frame": 90000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0015",
+          "frame": 97500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0024",
+          "frame": 101250,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0016",
+          "frame": 105000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0023",
+          "frame": 105000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "cymbal",
+          "id": "e0017",
+          "frame": 112500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0021",
+          "frame": 112500,
+          "piece": "kick",
+          "velocity": 0.48
+        },
+        {
+          "type": "hat",
+          "id": "e0026",
+          "frame": 120000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0027",
+          "frame": 120000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0035",
+          "frame": 120000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0028",
+          "frame": 127500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0029",
+          "frame": 135000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0039",
+          "frame": 135000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0030",
+          "frame": 142500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0036",
+          "frame": 142500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0031",
+          "frame": 150000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0037",
+          "frame": 150000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0032",
+          "frame": 157500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0033",
+          "frame": 165000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0040",
+          "frame": 165000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "cymbal",
+          "id": "e0034",
+          "frame": 172500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0038",
+          "frame": 172500,
+          "piece": "kick",
+          "velocity": 0.48
+        },
+        {
+          "type": "hat",
+          "id": "e0041",
+          "frame": 180000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0042",
+          "frame": 180000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0050",
+          "frame": 180000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0043",
+          "frame": 187500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0044",
+          "frame": 195000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0054",
+          "frame": 195000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0045",
+          "frame": 202500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0051",
+          "frame": 202500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0046",
+          "frame": 210000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0052",
+          "frame": 210000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0047",
+          "frame": 217500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0056",
+          "frame": 221250,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0048",
+          "frame": 225000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0055",
+          "frame": 225000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "cymbal",
+          "id": "e0049",
+          "frame": 232500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0053",
+          "frame": 232500,
+          "piece": "kick",
+          "velocity": 0.48
+        },
+        {
+          "type": "hat",
+          "id": "e0057",
+          "frame": 240000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0058",
+          "frame": 240000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0067",
+          "frame": 240000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0059",
+          "frame": 247500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0060",
+          "frame": 255000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0071",
+          "frame": 255000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0061",
+          "frame": 262500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0068",
+          "frame": 262500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0062",
+          "frame": 270000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0069",
+          "frame": 270000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0063",
+          "frame": 277500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0064",
+          "frame": 285000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0072",
+          "frame": 285000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "hat",
+          "id": "e0065",
+          "frame": 292500,
+          "piece": "hi-hat",
+          "state": "open"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0066",
+          "frame": 292500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "edge"
+        },
+        {
+          "type": "drum",
+          "id": "e0070",
+          "frame": 292500,
+          "piece": "kick",
+          "velocity": 0.48
+        },
+        {
+          "type": "hat",
+          "id": "e0073",
+          "frame": 300000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0074",
+          "frame": 300000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0082",
+          "frame": 300000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0089",
+          "frame": 300000,
+          "piece": "crash",
+          "velocity": 0.7,
+          "zone": "edge"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0075",
+          "frame": 307500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0076",
+          "frame": 315000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0086",
+          "frame": 315000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0077",
+          "frame": 322500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0083",
+          "frame": 322500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0078",
+          "frame": 330000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0084",
+          "frame": 330000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0079",
+          "frame": 337500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0088",
+          "frame": 341250,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0080",
+          "frame": 345000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0087",
+          "frame": 345000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "cymbal",
+          "id": "e0081",
+          "frame": 352500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0085",
+          "frame": 352500,
+          "piece": "kick",
+          "velocity": 0.48
+        },
+        {
+          "type": "hat",
+          "id": "e0090",
+          "frame": 360000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0091",
+          "frame": 360000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0099",
+          "frame": 360000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0092",
+          "frame": 367500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0093",
+          "frame": 375000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0103",
+          "frame": 375000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0094",
+          "frame": 382500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0100",
+          "frame": 382500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0095",
+          "frame": 390000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0101",
+          "frame": 390000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0096",
+          "frame": 397500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0097",
+          "frame": 405000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0104",
+          "frame": 405000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "cymbal",
+          "id": "e0098",
+          "frame": 412500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0102",
+          "frame": 412500,
+          "piece": "kick",
+          "velocity": 0.48
+        },
+        {
+          "type": "hat",
+          "id": "e0105",
+          "frame": 420000,
+          "piece": "hi-hat",
+          "state": "closed"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0106",
+          "frame": 420000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0114",
+          "frame": 420000,
+          "piece": "kick",
+          "velocity": 0.8
+        },
+        {
+          "type": "cymbal",
+          "id": "e0107",
+          "frame": 427500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0108",
+          "frame": 435000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0118",
+          "frame": 435000,
+          "piece": "snare",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0109",
+          "frame": 442500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0115",
+          "frame": 442500,
+          "piece": "kick",
+          "velocity": 0.55
+        },
+        {
+          "type": "cymbal",
+          "id": "e0110",
+          "frame": 450000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0116",
+          "frame": 450000,
+          "piece": "kick",
+          "velocity": 0.72
+        },
+        {
+          "type": "cymbal",
+          "id": "e0111",
+          "frame": 457500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0120",
+          "frame": 461250,
+          "piece": "snare",
+          "velocity": 0.2,
+          "articulation": "ghost"
+        },
+        {
+          "type": "cymbal",
+          "id": "e0112",
+          "frame": 465000,
+          "piece": "hi-hat",
+          "velocity": 0.5,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0119",
+          "frame": 465000,
+          "piece": "snare",
+          "velocity": 0.78
+        },
+        {
+          "type": "cymbal",
+          "id": "e0113",
+          "frame": 472500,
+          "piece": "hi-hat",
+          "velocity": 0.34,
+          "zone": "bow"
+        },
+        {
+          "type": "drum",
+          "id": "e0117",
+          "frame": 472500,
+          "piece": "kick",
+          "velocity": 0.48
+        }
+      ]
+    },
+    {
+      "id": "uke",
+      "family": "string",
+      "notes": [
+        {
+          "id": "uke-0-1",
+          "startFrame": 67500,
+          "durationFrames": 6500,
+          "pitch": 76,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-0-3",
+          "startFrame": 97500,
+          "durationFrames": 6500,
+          "pitch": 76,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-1-1",
+          "startFrame": 127500,
+          "durationFrames": 6500,
+          "pitch": 71,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-1-3",
+          "startFrame": 157500,
+          "durationFrames": 6500,
+          "pitch": 71,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-2-1",
+          "startFrame": 187500,
+          "durationFrames": 6500,
+          "pitch": 72,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-2-3",
+          "startFrame": 217500,
+          "durationFrames": 6500,
+          "pitch": 72,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-3-1",
+          "startFrame": 247500,
+          "durationFrames": 6500,
+          "pitch": 69,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-3-3",
+          "startFrame": 277500,
+          "durationFrames": 6500,
+          "pitch": 69,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-4-1",
+          "startFrame": 307500,
+          "durationFrames": 6500,
+          "pitch": 76,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-4-3",
+          "startFrame": 337500,
+          "durationFrames": 6500,
+          "pitch": 76,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-5-1",
+          "startFrame": 367500,
+          "durationFrames": 6500,
+          "pitch": 71,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-5-3",
+          "startFrame": 397500,
+          "durationFrames": 6500,
+          "pitch": 71,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-6-1",
+          "startFrame": 427500,
+          "durationFrames": 6500,
+          "pitch": 72,
+          "velocity": 0.38,
+          "voice": "string-1"
+        },
+        {
+          "id": "uke-6-3",
+          "startFrame": 457500,
+          "durationFrames": 6500,
+          "pitch": 72,
+          "velocity": 0.38,
+          "voice": "string-1"
+        }
+      ]
+    },
+    {
+      "id": "marimba",
+      "family": "percussion",
+      "notes": [
+        {
+          "id": "marimba-0-0",
+          "startFrame": 60000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "bar-60"
+        },
+        {
+          "id": "marimba-0-2",
+          "startFrame": 90000,
+          "durationFrames": 6000,
+          "pitch": 64,
+          "velocity": 0.42,
+          "voice": "bar-64"
+        },
+        {
+          "id": "marimba-1-0",
+          "startFrame": 120000,
+          "durationFrames": 6000,
+          "pitch": 55,
+          "velocity": 0.42,
+          "voice": "bar-55"
+        },
+        {
+          "id": "marimba-1-2",
+          "startFrame": 150000,
+          "durationFrames": 6000,
+          "pitch": 59,
+          "velocity": 0.42,
+          "voice": "bar-59"
+        },
+        {
+          "id": "marimba-2-0",
+          "startFrame": 180000,
+          "durationFrames": 6000,
+          "pitch": 57,
+          "velocity": 0.42,
+          "voice": "bar-57"
+        },
+        {
+          "id": "marimba-2-2",
+          "startFrame": 210000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "bar-60"
+        },
+        {
+          "id": "marimba-3-0",
+          "startFrame": 240000,
+          "durationFrames": 6000,
+          "pitch": 53,
+          "velocity": 0.42,
+          "voice": "bar-53"
+        },
+        {
+          "id": "marimba-3-2",
+          "startFrame": 270000,
+          "durationFrames": 6000,
+          "pitch": 57,
+          "velocity": 0.42,
+          "voice": "bar-57"
+        },
+        {
+          "id": "marimba-4-0",
+          "startFrame": 300000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "bar-60"
+        },
+        {
+          "id": "marimba-4-2",
+          "startFrame": 330000,
+          "durationFrames": 6000,
+          "pitch": 64,
+          "velocity": 0.42,
+          "voice": "bar-64"
+        },
+        {
+          "id": "marimba-5-0",
+          "startFrame": 360000,
+          "durationFrames": 6000,
+          "pitch": 55,
+          "velocity": 0.42,
+          "voice": "bar-55"
+        },
+        {
+          "id": "marimba-5-2",
+          "startFrame": 390000,
+          "durationFrames": 6000,
+          "pitch": 59,
+          "velocity": 0.42,
+          "voice": "bar-59"
+        },
+        {
+          "id": "marimba-6-0",
+          "startFrame": 420000,
+          "durationFrames": 6000,
+          "pitch": 57,
+          "velocity": 0.42,
+          "voice": "bar-57"
+        },
+        {
+          "id": "marimba-6-2",
+          "startFrame": 450000,
+          "durationFrames": 6000,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "bar-60"
+        }
+      ]
+    }
+  ]
+}

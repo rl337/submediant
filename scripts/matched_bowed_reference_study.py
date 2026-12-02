@@ -69,14 +69,19 @@ def run(study,out):
     save(out/'complete.json',{str(p.relative_to(out)):digest(p) for p in sorted(out.rglob('*')) if p.is_file()})
 
 def plot(out,summaries):
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    fig,axes=plt.subplots(1,2,figsize=(13,5),constrained_layout=True);rr=[r for r in summaries if r['resolvedStratum']=='all'];x=np.arange(len(rr))
-    for ax,metric,title in zip(axes,('medianHarmonicDistance','medianAbsoluteDistance'),('Pitch-relative harmonic shares','Absolute frequency-band shares')):
-        for j,key in enumerate(('referenceReference','modelIowa','modelTinysol')):ax.bar(x+(j-1)*.25,[r[metric][key] for r in rr],.25,label={'referenceReference':'Iowa ↔ TinySOL','modelIowa':'Model ↔ Iowa','modelTinysol':'Model ↔ TinySOL'}[key])
-        ax.set_xticks(x,[f"{r['family']}\n{r['pairs']} pairs" for r in rr]);ax.set_ylabel('Median share distance (0–100)');ax.set_title(title);ax.legend(fontsize=9)
-    fig.suptitle('Matched ff / pitch / played string; unprocessed references\nDescriptive variability, not an irreducible error floor');fig.savefig(out/'matched-variability.png',dpi=150);plt.close(fig)
+    from unchartable import Chart, Series
+    from submediant.report_charts import save_report
+    rows = [r for r in summaries if r['resolvedStratum'] == 'all']
+    labels = tuple(f"{r['family']} ({r['pairs']} pairs)" for r in rows)
+    names = {'referenceReference': 'Iowa / TinySOL', 'modelIowa': 'Model / Iowa', 'modelTinysol': 'Model / TinySOL'}
+    charts = tuple(Chart(labels, tuple(Series(label, tuple(r[metric][key] for r in rows))
+                                     for key, label in names.items()),
+                         title=title, y_label='Median share distance (0–100)')
+                   for metric, title in (('medianHarmonicDistance', 'Pitch-relative harmonic shares'),
+                                         ('medianAbsoluteDistance', 'Absolute frequency-band shares')))
+    save_report(out/'matched-variability.png', charts, columns=2,
+                title='Matched ff / pitch / played string; unprocessed references',
+                caption='Descriptive variability, not an irreducible error floor')
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('study',type=Path);p.add_argument('output',type=Path);a=p.parse_args();run(a.study,a.output)

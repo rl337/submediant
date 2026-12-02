@@ -52,6 +52,16 @@ resonance) with:
 python -m submediant audio examples/performance/slide-study.song.json build/solo.wav --studio studios/cedar-room.equipment.json --binding examples/performance/cedar.binding.json --video build/solo.mp4 --fps 12
 ```
 
+## Report charts
+
+Six research report paths use [Unchartable](https://rl337.org/unchartable/) for
+shared PNG/SVG chart layout. Install `python -m pip install -e '.[charts]'`
+on Python 3.11+; the `research` and `video` extras also include it. Default retained
+equipment views use its symbols and vector drawing for meters and signal plots.
+Audio-only installation
+continues to support Python 3.10. See the [adoption assessment](docs/architecture/unchartable-adoption.md)
+for migrated reports, examples and equipment-rendering gaps.
+
 ## Verify
 
 The [native fitted xylophone](docs/architecture/xylophone-equipment.md) performs

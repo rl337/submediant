@@ -1,83 +1,253 @@
-# Inspiration: From synthesized performance to mastered records and explorable music
+# Inspiration: reusable productions and intentional visual equipment
 
-Date: 2026-11-29
-Status: inspiration / proposed roadmap, not an implementation specification
+Date: 2026-11-29. Status: revised inspiration and proposed roadmap, not a runtime
+implementation or a claim of standards conformance. This revision supersedes the
+earlier audio-release-first sequence and purpose-to-resolution pairing.
 
-## Motivation
+Implementation update, 2026-11-30: the
+[bounded V1 SVG prototype](../architecture/equipment-representations-v1.md) now
+exercises the first three visualization stories using retained audio. The broader
+modes, reusable observation expansion and360roadmap remain planned.
 
-Submediant should evolve from producing a performance and its visual equipment graph into producing a record: an intentionally captured, mixed and mastered musical performance, suitable for album distribution and video. The next major milestone after that is an optional 360-degree production video with spatial audio, in which the listener can explore how the record was made.
+## Direction
 
-The existing equipment studio is the foundation, not something to replace. See [equipment studios](../architecture/equipment-studios.md), [studio execution](../architecture/studio-execution.md), [EquipmentStudio](../../src/submediant/equipment_studio.py). It already separates musical data, equipment definitions, part bindings, executable factories, routing, observations and visualization. Its documented v1 external audio edges are mono; the session documents 24 kHz 16-bit PCM output. Preserve existing render compatibility and deterministic identity while adding recording capabilities.
+Treat a retained production as something listeners can inspect from several points
+of view: its instruments, musical events, acoustic environment, recording process,
+mix, mastering when used, final signal and authored context. Design the comprehensive
+360-degree production as the maximal visual case. Smaller flat productions are
+intentional compositions/subsets of that vocabulary, not shrunken panoramas or
+scaled collections of all available widgets.
 
-## Milestone 1 — Multitrack recording, sound engineering and mastering
+Prioritize equipment representations, a schematic vocabulary, independently
+renderable production views and eventual orientation-aware spatial video. **Dolby
+codec delivery and album packaging are deferred.** Preserve their existing research
+and channel-aware infrastructure; neither is a prerequisite for visual progress.
 
-### 1. Acoustic capture, rather than instrument-to-console wiring
+See [implementation milestones](recording-production-milestones.md),
+[architectural decisions and implementation review](../architecture/production-visualization.md),
+[stories](../requirements/stories/production-visualization.md) and
+[the revised presentation requirements](../requirements/rendering-profiles.md).
 
-Recent productions use a mixer with inputs for individual instruments, including individual drums. Retain these independent source signals but change the recording topology: acoustic instruments emit into rooms, microphones capture them, and the main recording console receives microphone outputs rather than instrument outputs. Electrically recorded instruments can optionally use an explicit direct input, not an implicit bypass.
+## Reviewed implementation: build on the current system
 
-Introduce typed acoustic source, room, microphone and acoustic connection concepts alongside existing electrical audio edges. A drum kit exposes separate acoustic emitters for kick, snare, cymbals, etc., without requiring those emitters to become independently patchable electrical devices. A room contains source and microphone positions, orientations, and acoustic properties. Acoustic edges carry or derive distance, incidence direction, attenuation, travel time and reflection paths. Support explicitly authored edge distances where appropriate; geometry-derived edges are a proposed convenience, with a single authoritative source of truth and validation of inconsistent inputs.
+The current implementation already has typed immutable components, ports, parameter
+bindings and signal references; injected board/skin/encoder factories; recursive
+visibility accounting; measured widget footprints; explicit arrangements and
+collision/overflow checks. It does **not** simply scale every widget arbitrarily.
+Those protections are useful and should remain.
 
-Every source in a shared room contributes to every microphone according to its transfer function. A close kick microphone therefore hears other drums as well as the kick. Overheads hear the kit as a whole. Bleed is an emergent result, not a post-hoc effect. For clean isolated capture, put source and its microphones in separate isolated rooms or record separately; cross-room paths are absent unless explicitly modeled. Multiple microphones can capture one performance without resynthesis.
+Its main abstraction is nevertheless a collection of panel elements with
+STANDARD/COMPACT/TINY presentation policies, not a catalogue of deliberately designed
+representations of a particular kind of equipment. Equipment videos use the board's
+natural dimensions. The technical mastering view appends a fixed six-card row.
+Room schematics exist separately. Source takes persist full samples for their
+original visible observations, but that does not establish complete reusable data
+for every future expanded graph or mastering analysis.
 
-A microphone is a mono composite component: per-source propagation (distance gain, fractional delay, direct/reflected paths), directional filtering, summation, and capsule/electrical frequency response. Begin with omnidirectional and cardioid patterns; extend to figure-eight and other patterns. A first-order ideal cardioid amplitude response is (1 + cos(theta))/2, omni is unity; real frequency-dependent behavior can be added. Apply directional response to each arrival path, not only direct sound. Use bounded near-field behavior; treat simple point-source and room responses as approximations, not measured physical replicas. Microphone placement and acoustic geometry are distinct from tabletop panel layout.
+Retain the typed graph, parameter ownership, observation references, Config hooks,
+bounded spools and safe export lifecycle. Add semantic representations and view
+planning around them; do not replace the synthesis engine or infer execution from
+labels. The detailed [audit](../architecture/production-visualization.md#current-implementation-evidence)
+identifies concrete reuse points and missing capabilities.
 
-### 2. Recording channels and the mixing console
+## 1. Equipment representations with intentional footprints
 
-Capture each microphone output as an aligned mono track with stable identity and sample clock, including tails. Preserve raw recordings and optional source contributions for diagnosis. Do not normalize individual tracks automatically. Keep instrument internals and acoustic capture distinct from recording channels.
+Provide seven discrete representation families. They are choices, not a cumulative
+quality slider; a graph is not automatically a better equipment face.
 
-A channel strip is a composite of input gain, EQ, optional compression, fader, panner and optional auxiliary sends. For stereo, a mono signal is split into two gain-weighted paths and accumulated in independent L/R buses. Equal-power panning is a reasonable default, with a documented pan law. Retain headroom; avoid intermediate clipping or integer quantization. Use explicit channel layout identities and a configurable bus abstraction so 5.1/7.1 can be added without redesigning instruments. Existing mono processing can remain mono upstream of the console; linked stereo and multichannel processors must preserve channel relationships downstream.
+1. **Schematic:** a functional symbol, identity, typed anchors and logical connections.
+2. **Minimal equipment:** a simple physical enclosure with labels, inputs and outputs.
+3. **Numerical readout:** selected read-only values, usually seven-segment displays,
+   with meaningful units, sign and precision.
+4. **Signal levels:** actual dynamic levels or gain reduction with declared scales.
+5. **Component-specific visualization:** EQ/filter response, microphone polar pattern,
+   compression transfer curve, spectrum or another appropriate view of that equipment.
+6. **Designed equipment face:** an intentionally composed face with the controls,
+   displays and functional glyphs appropriate to that instrument or processor.
+7. **Expanded internal graph:** the actual nested implementation and its connections,
+   with observations only where retained data supports them.
 
-Separate the reusable studio (equipment and wiring), performance (notes/gestures), recording arrangement (room and mic placement), engineering settings (gain, EQ, dynamics, routing), and output profile (format/codec). Use typed immutable definitions, fresh per-render runtimes, constructor-injected factories and validation consistent with the existing model. Preserve observational paths, signal spooling and implementation identities. Cache or spool source/microphone tracks so engineering iterations and alternative mixes can avoid rerendering synthesis. Parameter changes affecting capture invalidate appropriate downstream caches.
+A representation declares its equipment families, semantic equipment/port IDs,
+parameters, required observations, minimum and natural dimensions, supported poses,
+anchor mapping and explicit abstractions/omissions. Repeated representations of one
+instrument have separate visual instance IDs but share the same audio identity.
+A small canvas selects another representation, pages intentionally or fails; it
+does not shrink text below readability. Numeric displays do not become manipulable
+sliders merely because a more elaborate face also offers controls. Video faces are
+read-only depictions of settings, not a promise of interactive controls.
 
-### 3. Mastering rack and measurement
+The [compressor example](visuals/studio-visualization/representation-families.svg)
+shows all seven families with provisional footprints. Its numeric readout uses
+actual vector seven-segment geometry. Sizes are design candidates requiring
+component/content qualification, not a claim that every device fits one rectangle.
+Expanded graphs are measured from their actual contents.
 
-Mixing establishes relationships among recorded channels; mastering prepares the finished stereo or surround mix for distribution. Mastering normally receives the mix buses, not individual instrument tracks. An independently patchable rack can include EQ, linked compressor, multiband compression, stereo/multichannel imaging, optional saturation and oversampled true-peak limiter. Each stage is optional; preserve dynamics appropriate to the music rather than impose maximum loudness. Make controls and observations real, including gain reduction, peak/RMS, spectrum, integrated and short-term loudness (LUFS), loudness range, true peak and phase correlation. Use established loudness measurement algorithms and verify against reference fixtures. Album mastering additionally considers track-to-track level and tonal consistency, sequencing and intentional dynamic contrasts.
+## 2. A first-class schematic vocabulary
 
-Proposed production target: 48 kHz floating-point processing, 24-bit lossless masters, with explicit resampling and dithering at final integer quantization as appropriate. Audit the 24 kHz assumptions in the current renderer, timing, filters, spools and video verification before migration. Keep legacy render profiles available and do not mistake upsampling existing outputs for improved source bandwidth.
+A schematic is an independent rendering family, not a fallback skin on the full
+hardware board. Its functional symbols are reusable on equipment faces. Use
+monochrome vectors, common geometry, stable IDs, named connection-anchor slots,
+readable labels and explicit legends. Prefer established functional conventions;
+use original, consistently documented glyphs where there is no suitable established
+instrument/DSP symbol. Do not present our drawings as a complete USITT or IEC set.
 
-### 4. Sound engineering as a service
+Required families are:
 
-Separate the engineer from the studio: the studio defines available equipment, the engineer selects/adjusts settings against artistic objectives. Start with manual authored settings and repeatable measurement; then implement an injectable analysis/optimization loop with bounded parameters, reproducible decisions, level-matched comparisons and explicit objective tradeoffs. Preserve the intent of the composition and do not confuse loudness with quality. Permit different engineers/presets to make different recordings from the same performance. Report changes, reasons, diagnostics and residual limitations.
+- **Instruments:** bowed strings, plucked strings, keyboards, drums, cymbals, mallet
+  percussion, wind instruments, voice and synthesizers.
+- **Generators:** sine, square, sawtooth, triangle, noise and impulse.
+- **Internals:** envelopes, resonators, delays, filters, gain, multiplication,
+  summation and splitters.
+- **Recording:** microphones; omni, cardioid and figure-eight pattern marks;
+  preamps, DI, recorders and acoustic spaces.
+- **Processing:** mixers, amplifiers, panners, EQ, compressors, limiters, gates,
+  saturators, reverb and crossovers.
+- **Measurement:** oscilloscopes, level/stereo meters, spectrum and loudness
+  analyzers and phase meters.
+- **Output:** speakers, headphones and recorded masters.
 
-Evaluate playback translation using separate virtual listener configurations: headphones (approximately isolated ears), studio monitors, domestic speakers/rooms, small speakers, mono, and systems with subwoofers/crossovers. Model speaker response, room transfer, interaural crossfeed/delay and representative listener geometry where relevant. Compare spectral balance, bass audibility through upper harmonics, masking, phase cancellation, loudness, peaks and spatial stability. Use source/mic observations to diagnose the mix rather than trying to fix every issue on the master bus. Objective metrics identify risks; listening tests remain necessary for artistic quality. These models are approximations until calibrated.
+Use family inheritance: violin, viola and cello share a bowed-string symbol;
+guitar variants share a plucked-string symbol. Text and stable equipment identity
+identify the particular instrument. A glyph does not imply that a corresponding
+instrument DSP implementation already exists.
 
-A stereo master is full range L/R; a standard CD is 44.1 kHz 16-bit PCM stereo, with no separate bass channel. Playback crossovers handle bass management. A 5.1 LFE channel is distinct from redirected bass and should not contain all low-frequency musical content by default.
+The [53-symbol draft atlas](visuals/studio-visualization/symbol-atlas.svg) and
+[machine-readable design catalogue](visuals/studio-visualization/symbol-catalog.json)
+provide original starting assets. [Research and geometry decisions](studio-schematic-vocabulary.md)
+explain their provenance and limits.
 
-### 5. Distribution outputs
+Connections distinguish electrical signals, named multichannel buses, acoustic
+propagation, musical events and controls using stroke patterns/weight and labels,
+not color alone. Waveform/Audio domain badges and Music/control schemas remain
+explicit. A filled junction dot indicates actual connectivity; an unconnected
+crossing uses a bridge or gap and no junction dot. A bundle does not discard channel
+order. A recorded-Performance reference is not a physical cable. The
+[connection sheet](visuals/studio-visualization/connection-conventions.svg) is our
+proposed visual vocabulary, not a new signal-conversion rule. Continuous gain
+control is not automatically Boolean Logic. SIG's pending acoustic/electrical
+terminology remains a separate decision.
 
-Retain lossless multichannel WAV masters with explicit channel layout (and stereo WAV/FLAC for album releases). Offer CD-quality derivatives as appropriate. For generated videos, the intended local/archive delivery is a compatible MP4 with default AAC stereo plus an independently engineered Dolby Digital AC-3 5.1 alternative. FFmpeg is the natural encoding/muxing integration point; verify installed encoder support, channel order, stream selection, decoder compatibility and actual playback. Stereo is a deliberate mix, not merely an automatic downmix. Preserve the existing lossless verified video workflow (ALAC where supported) as a separate profile; lossy delivery copies cannot be sample-exact and need independent checks. A platform upload may re-encode or discard alternate streams; validate YouTube's current upload/playback rules before claiming both tracks survive. E-AC-3 is another potential delivery codec, not a requirement. Dolby Atmos/object audio is distinct and needs separate tooling/metadata validation.
+## 3. Production purpose is independent of resolution and projection
 
-Audio-only singles and albums are stereo, lossless upload masters for a vendor such as Bandcamp or another suitable storefront, with nominal-price/pay-what-you-want distribution if supported. Check current vendor terms before integration. No storefront automation or pricing policy is implied. All publication profiles should derive from the same captured performance without unnecessary resynthesis.
+The six [production-video briefs](../architecture/production-video-purposes.md)
+now define the audience's question: single-instrument experiment; solo performance;
+duet/trio performance; duet/trio room/mastering experiment; quartet/quintet release;
+and six-or-more release. They replace the earlier four-purpose preset grouping.
+A solo need not be isolated; participant counts do not count DSP children or mics.
 
-### Milestone 1 acceptance direction
+Scratch and release are independent rendering modes. Scratch emphasizes targeted
+diagnostics while bounding visual work. Release includes all applicable eight view
+modes within the video, using readable regions or scheduled detail, rather than
+requiring every widget at once. Missing data is unavailable, not inapplicable.
+An unused processor is not invented to complete coverage. Companion exports do not
+replace required in-video coverage.
 
-- Demonstrate a drum kit with independent emitters, close mics and overheads in a shared room; verify bleed, delay, polar response and isolation in a separate-room variant.
-- Demonstrate a chamber ensemble with multiple mic placements and repeatable alternative stereo mixes from the same tracks.
-- Verify channel identity, pan law, mono fold-down, linked dynamics, tails, no accidental clipping, reproducibility, and memory/spooling behavior; preserve legacy outputs.
-- Export a stereo lossless album master and a surround master with explicitly verified layout; verify dual-track video locally and test platform-specific derivatives separately.
-- Demonstrate playback diagnostics and engineer-adjustable settings; do not make automated subjective optimization a prerequisite for the first working master.
+Resolution/projection/layout remain injected choices.480p/1080p/4K and360change how
+content is composed, not the audio or production purpose. Complete-release coverage
+that cannot fit must fail or be explicitly partial. Optional references and controlled
+room/mastering comparisons retain actual branch/input/condition provenance.
 
-## Milestone 2 — Explorable 360-degree production video with spatial audio
+The [new stories](../requirements/stories/production-video-purposes.md) drive the
+[V2 observation plan](../architecture/production-observation-plan.md). Release-ready
+acquisition retains a bounded union independent of the initial scratch layout;
+scratch-only acquisition discloses its limits and cannot silently promote by
+rerunning audio. Recording/retention costs are separate from quick scratch rendering.
 
-The existing finite rectangular graph becomes crowded when internal components are fully visible. Introduce an optional panoramic renderer that uses the actual production graph and observations, giving the viewer the ability to look around while the track plays. Keep the existing flat/tabletop renderer.
+## 4. Eight independently renderable production modes
 
-The viewer begins facing the instrumentation: actual instruments, nested components, cables, controls and synchronized scopes. Rotating around the panorama reveals the recording environment (room geometry, instrument/mic positions, polar patterns and acoustic paths), then the mixing desk (mic channel strips, buses, meters, settings), then everything downstream of the desk (mastering gear, measurements and output). Liner notes and the history/choices that went into the audio should be readily accessible by looking left from the initial view. Exact angular allocation is an open layout decision: the liner notes and recording environment both need space near the initial leftward path; do not silently displace either. Maintain comprehensible signal-flow continuity across sectors, including the panorama seam. Distinguish acoustic paths from electrical cabling.
+Each view consumes the same retained production and timeline, with its own content
+and observation contract. Views may be combined, abstracted or intentionally omitted.
 
-Use actual captured waveforms and settings, not decorative fabricated instrumentation. Notes can include credits, composition/arrangement choices, instrument models, recording setup, engineering decisions and cover art. Derive what is available from versioned production data, with separately authored narrative notes. Existing skins and observations should carry through; panoramic layout is not permission to omit declared signals silently.
+1. **Instrument internals:** implementation structure, parameters and retained internal
+   observations; full topology and live-trace coverage are separate claims.
+2. **Musical performance:** actual notes, strikes, gestures, activity, score/piano-roll
+   context and source timing; musical events are distinct from recorded Performance.
+3. **Physical acoustic environment:** real authored room geometry, instrument/mic
+   positions and acoustic material parameters. Logical symbol footprint is not a
+   room-plan object dimension.
+4. **Recording/capture:** microphone directionality, contributions, capture channels,
+   DI/preamp paths and recording state where modeled.
+5. **Mixing:** actual strips, sends, buses, balances and relevant signal observations.
+6. **Mastering:** the actual selected stages and operation-specific readouts, if used.
+7. **Final listening/analysis:** delivered audio, levels, spectrum, loudness, phase
+   and listening references with declared measurement methods and availability.
+8. **Editorial/liner notes:** authored credits, source material, arrangement choices,
+   lyrics/notes where provided and production history.
 
-Prototype a 2:1 equirectangular spherical video (or cube faces projected into it) using procedural rendering, before committing to a full 3D engine. Favor a comfortable horizon, readable labels at ordinary viewing angles, suitable angular spacing, seam continuity and limited distortion near the poles. Evaluate 4K/8K viewport readability, frame rendering cost and spooled observations. 360 video enables orientation changes at a fixed viewpoint; it does not provide free navigation, zoomable graphs or interactive equipment controls by itself.
+Each plan records **shown, abstracted, omitted or unavailable** content. Accounting
+for hidden descendants is not the same as displaying their topology or signals.
+A schematic symbol can represent a composite instrument without claiming that all
+its internal traces are visible. A mode that needs unavailable data cannot invent it.
 
-Spatial audio should respond to viewer orientation in supported players. This is a separate render/delivery target from fixed speaker surround and from the conventional mastered stereo album. Consider first-order ambisonics (FOA, four channels) with explicit channel order, normalization, orientation and synchronized spherical metadata. Investigate the platform's current supported spatial audio format, head tracking, ingestion metadata and any supported head-locked audio before selecting a profile. The artistic question is whether spatial sound follows the virtual recording room, the visualization layout, or an intentional combination. Do not simply pan the mastered stereo pair or rotate a fixed 5.1 track and call that spatial audio. Keep the default music experience coherent regardless of where the viewer looks; validate a non-spatial fallback.
+## 5. Observation coverage independent of the first layout
 
-### Milestone 2 acceptance direction
+Changing a visualization must not regenerate synthesis, capture, mixing or mastering.
+Register the union of data required by a chosen reusable-view coverage profile
+before normal audio execution: resolved settings/control changes, relevant events
+and initial states, sample streams when waveform/spectral views need them, qualified
+aggregates for meters, stage clocks/extents, latency and provenance.
 
-- A short real production rendered as both flat and spherical video, with all major production stages and liner notes discoverable.
-- Panoramic visualization derives from the same versioned recording/engineering settings and signal observations as the audio master; all displayed controls and meters are traceable.
-- Verify projection, orientation, seam, text readability, audio/video sync and spatial channel conventions; test head-tracked playback on target clients, including a real platform upload.
-- Confirm fallback stereo experience and document platform restrictions instead of assuming multitrack MP4 and spatial audio coexist everywhere.
+Persist this data with a bounded storage/preparation budget. Reuse source-take and
+mastering observation infrastructure, while recognizing their actual limits: visible
+source samples and 10ms stage envelopes are not arbitrary unseen internals or a
+full-band waveform. Plotting a spectrum from saved PCM is analysis, not resynthesis;
+turning meter envelopes into an invented waveform is not acceptable.
 
-## Sequencing and scope
+If a later view lacks data, use a declared permitted abstraction, show the limit,
+or fail before output. An explicitly new audio/observation production revision may
+be authored separately; the visualization renderer itself never reruns audio as a
+fallback. Preserve the full production graph, selected audio branch and immutable
+observation references across all visual instances and views.
 
-Deliver milestone 1 first; milestone 2 visualizes the actual recording architecture created by milestone 1. Within milestone 1, implement acoustic capture and recording tracks before console stereo, mastering, surround export and iterative engineering. Keep the initial DSP simple and measurable, then improve realism. Preserve existing graph rendering, deterministic execution and safe typed configuration. No new DAW, real-time interactive UI, storefront integration, Atmos certification or fully physical room simulation is required to begin.
+## 6. Design the maximal spherical experience first
 
-The desired result is both a record people can listen to and an explorable account of how that record was made. This document captures direction and candidate designs; concrete requirements, migration contracts, validation fixtures and platform compatibility research should follow in implementation proposals.
+Allow individual instruments dedicated regions with fully expanded internal graphs.
+Include physical room configurations, mic positions/materials, capture views,
+mixing/mastering that exists and authored liner notes. The
+[maximal planning sheet](visuals/studio-visualization/maximal-360-plan.svg) sketches
+these regions; it is a planning strip, not an equirectangular frame.
+
+Use a comfortable horizon, stable regions and a declared initial view. Prototype
+2:1 3840×1920 and 7680×3840 candidates; qualify actual perspective viewports rather
+than infer readability from a flat panoramic image. A sphere has finite readable
+capacity. When all expanded instruments do not fit, use authored temporal pages,
+additional view outputs or explicit abstractions; never silently scale everything
+smaller or promise unlimited detail. Spherical video offers orientation, not free
+movement, graph interaction or clickable equipment controls.
+
+Physical sound coordinates stay separate from explanatory panel positions. Moving
+an internal graph to another sector does not move the instrument's sound. Retained
+sources/room/capture data support a separately qualified orientation-aware spatial
+branch. YouTube360 remains the selected target; actual upload and supported-client
+head-orientation/listening checks remain required. Stereo spherical prototypes are
+useful before that audio branch is ready. Dolby/AC-3 delivery is not a prerequisite.
+
+## 7. Revised priorities and implementation discipline
+
+The active [milestones](recording-production-milestones.md) are: agree the design and
+vocabulary; prototype first-class representations/schematic rendering; retain the
+needed view observations; implement independent modes and injected flat composition;
+complete designed faces/expanded instrument regions; qualify spherical composition;
+then qualify orientation-aware spatial delivery.
+
+Native48k audio, richer calibrated acoustics and Performance composition remain
+separate enabling work where actually needed. Explicit rate conversion can support
+an experimental delivery clock without claiming native source bandwidth. Deferred
+Dolby and album packaging research is retained below, not part of the visual critical
+path. Manual engineering stays sufficient; automated mastering assistance is optional.
+
+Before renderer implementation, settle the representation/coverage contracts,
+source map, user stories, original vector examples, acceptance fixtures and
+independent review. Preserve existing technical exports, typed models, injection,
+observation identity, aliases/staging/recovery and old approved audio fixtures.
+
+## Deferred research retained from the original direction
+
+Future work can include independently engineered surround/LFE/link policies,
+validated Dolby Digital alternatives, album sequencing and CD/storefront derivatives,
+cover/liner packaging and bounded engineering assistance. A stereo fallback is an
+intentional mix; LFE is distinct from bass management; spatial/head-tracked audio is
+not a rotated stereo or fixed5.1 track. No storefront integration, Atmos certification,
+real-time DAW, full physical room solver or album distribution is required for this
+visualization evolution. Earlier details remain in Git history and existing audio
+requirements; deferral does not remove implemented bus/layout capabilities.

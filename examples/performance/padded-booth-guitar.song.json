@@ -1,0 +1,39 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Padded booth guitar study",
+  "sampleRate": 24000,
+  "durationFrames": 96000,
+  "parts": [
+    {
+      "id": "guitar",
+      "family": "string",
+      "notes": [
+        {
+          "id": "note-0",
+          "startFrame": 0,
+          "durationFrames": 8000,
+          "pitch": 52,
+          "velocity": 0.25,
+          "voice": "string-1"
+        },
+        {
+          "id": "note-1",
+          "startFrame": 24000,
+          "durationFrames": 8000,
+          "pitch": 55,
+          "velocity": 0.25,
+          "voice": "string-1"
+        },
+        {
+          "id": "note-2",
+          "startFrame": 48000,
+          "durationFrames": 8000,
+          "pitch": 59,
+          "velocity": 0.25,
+          "voice": "string-1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 2,
+  "id": "padded-booth-guitar",
+  "skin": "atomcore",
+  "layoutStyle": "tabletop",
+  "layoutWidth": 3300,
+  "devices": [
+    {
+      "id": "guitar",
+      "label": "Booth guitar",
+      "kind": "simple-electric-guitar",
+      "showComponents": false
+    },
+    {
+      "id": "amp",
+      "label": "Booth guitar amplifier",
+      "kind": "guitar-amp"
+    },
+    {
+      "id": "booth-mic",
+      "label": "Booth microphone",
+      "kind": "microphone",
+      "room": "booth",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "amp",
+          "source": [
+            "amp",
+            "out"
+          ],
+          "distanceM": 0.6,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "label": "Booth stereo console",
+      "kind": "stereo-mixer",
+      "gain": 0.7,
+      "channels": [
+        {
+          "id": "booth",
+          "label": "Booth mic",
+          "gain": 0.25,
+          "left": 0.7,
+          "right": 0.7
+        }
+      ],
+      "parameterBindings": [
+        {
+          "child": "booth",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "booth",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "booth",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "booth",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "booth",
+          "parameter": "trim",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "guitar",
+        "out"
+      ],
+      "target": [
+        "amp",
+        "in"
+      ]
+    },
+    {
+      "source": [
+        "booth-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "booth"
+      ]
+    }
+  ],
+  "emitters": [
+    {
+      "source": [
+        "amp",
+        "out"
+      ],
+      "room": "booth"
+    }
+  ],
+  "master": [
+    "mix",
+    "left"
+  ],
+  "masterRight": [
+    "mix",
+    "right"
+  ]
+}

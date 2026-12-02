@@ -31,9 +31,8 @@ def audit(out):
 
 def run(parent,out):
     import soundfile as sf
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
+    from unchartable import Chart, Series
+    from submediant.report_charts import save_report
     parent=parent.resolve();out=out.resolve()
     if out.exists():raise ValueError('Use a new output directory; preserve completed evidence')
     audit_parent(parent)
@@ -52,7 +51,7 @@ def run(parent,out):
         limitations=['Target-conditioned examined recordings, not new held-out validation.','Hard-bin analysis masks and inverse-STFT playback; audible ringing possible; spectral accounting is not post-ISTFT waveform energy.',
             'The same frozen reference partition and selected-model removal order apply to both candidates. No optimizer bands are excluded.','Static mean-power discrepancy and framewise magnitude discrepancy are distinct.','Noise, pitch, timing and recording-chain differences remain confounded.']))
     inj=get_injector(StudyConfig());a=inj.inject(ReferenceBandAnalyzer);f=inj.inject(FrequencyResidualAnalyzer);reports=[]
-    fig,axes=plt.subplots(3,2,figsize=(15,12),constrained_layout=True)
+    charts = []
     for row,family in enumerate(('violin','viola','cello')):
         folder=out/family;folder.mkdir();waves={}
         for name in ('reference','original','selected'):
@@ -78,17 +77,22 @@ def run(parent,out):
             sf.write(folder/f'drop-{count}-comparison.wav',np.concatenate([part for name in ('reference','original','selected') for part in (audio[f'drop-{count}-{name}']*gain,np.zeros(12000))]),24000,subtype='PCM_24')
         report=dict(family=family,schemaId=schema.identity,removalOrder=order,results=results,listeningGain=gain,listeningOrder=['reference','original','selected'],sourceCommonGain=json.loads((parent/family/'report.json').read_text())['common_headroom'])
         save(folder/'report.json',report);reports.append(report)
-        edges=schema.frequency_edges;labels=[f'{edges[i]:.0f}–{edges[i+1]:.0f}' for i in range(schema.effective_bands)];xx=np.arange(len(labels))
-        ax=axes[row,0]
-        for j,name in enumerate(('reference','original','selected')):
-            shares=(schema.weights()@spectrum(name).power)/spectrum(name).power.sum();ax.bar(xx+(j-1)*.25,100*shares,.25,label=name)
-        ax.set_xticks(xx,labels,rotation=55,ha='right');ax.set_ylabel('Share of each recording energy (%)');ax.set_title(f'{family}: {schema.effective_bands}/11 resolved bands (Hz)');ax.legend()
-        ax=axes[row,1]
-        for name,result in results.items():
-            curve=result['removal'];ax.plot(range(len(curve)),[v['normalizedErrorPercent'] for v in curve],marker='o',label=name)
-        ax.set_xlabel('Bands removed in selected-model match order');ax.set_ylabel('Remaining framewise magnitude NRMSE (%)');ax.set_title('Full-domain score at zero; same removal order');ax.legend();ax.grid(alpha=.2)
+        edges = schema.frequency_edges
+        labels = tuple(f'{edges[i]:.0f}–{edges[i+1]:.0f}' for i in range(schema.effective_bands))
+        shares = tuple(Series(name, tuple(float(v) for v in 100*(schema.weights()@spectrum(name).power)/spectrum(name).power.sum()))
+                       for name in ('reference','original','selected'))
+        charts.append(Chart(labels, shares, title=f'{family}: {schema.effective_bands}/11 resolved bands (Hz)',
+                            y_label='Share of each recording energy (%)'))
+        count = len(results['selected']['removal'])
+        charts.append(Chart(tuple(str(i) for i in range(count)),
+                            tuple(Series(name, tuple(v['normalizedErrorPercent'] for v in result['removal']))
+                                  for name, result in results.items()), kind='line', x_values=tuple(range(count)),
+                            title=family+': full-domain score at zero; same removal order',
+                            x_label='Bands removed in selected-model match order',
+                            y_label='Remaining framewise magnitude NRMSE (%)'))
         print(family,'edges Hz',list(edges),'full errors',{n:r['framewise']['unfiltered']['normalizedErrorPercent'] for n,r in results.items()},'drop3',results['selected']['removal'][min(3,supported)],flush=True)
-    fig.savefig(out/'reference-bands.png',dpi=150);plt.close(fig);save(out/'report.json',dict(tracks=reports))
+    save_report(out/'reference-bands.png', charts, columns=2, panel_width=1500)
+    save(out/'report.json',dict(tracks=reports))
     for path,expected in inputs.items():assert digest(Path(path))==expected
     save(out/'complete.json',{str(p.relative_to(out)):digest(p) for p in sorted(out.rglob('*')) if p.is_file()});audit(out)
 

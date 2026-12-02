@@ -112,3 +112,19 @@ The accepted trio can now be reproduced from checked-in
 [`string-trio/`](string-trio/README.md) data with
 `python scripts/check_string_trio.py --video`; the helper checks the frozen WAV
 hash without requiring any ignored research inputs.
+
+
+## Cedar Changes
+
+[The Cedar jazz study](cedar-jazz/README.md) is an original thirty-second arpeggiated
+solo for the accepted physical Cedar: sixteen swung bars at 128 BPM over ii–V–I
+turnarounds. It includes live actual string diagnostics and trailing five-second
+recording graph and room plates. Run `scripts/render_cedar_jazz.py` for the complete
+retained recording, lossless movie, verified AAC preview and provenance manifests.
+
+
+## Production purpose gallery
+
+[Six purpose-specific study previews](../../docs/architecture/production-purpose-gallery.md)
+reuse Cedar Changes, Lanterns, Wood, Wire and Time and After the Count-in,
+including an explicitly authored six-part opening arrangement.

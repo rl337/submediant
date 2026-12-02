@@ -9,6 +9,10 @@ the shared package primitives own locking, immutable publication and recovery.
 This first profile qualifies mono/stereo and rate-converted 48 kHz PCM24 delivery
 from existing sources. It does not claim native48k synthesis or Dolby delivery.
 
+The new typed Performance input and pre-master composite resolution are specified
+in [PERF-01–07](recorded-performance-composition.md). They are planned extensions;
+current package/mix adapters remain supported without historical schema changes.
+
 ## Requirements
 
 ### MST-01: Frozen source and separate revisions
@@ -100,8 +104,8 @@ MUST normalize to the existing numeric recipe representation. Conceptual infinit
 MUST NOT serialize as a nonfinite number or silently become a finite ratio; callers
 MUST use the separate limiter. Unity MUST NOT claim bit-transparent bypass.
 
-A combined live mastering view MUST preserve the original equipment layout and
-reserve a bottom row for EQ, linked compression, constant gain, limiting, final
+The existing full-detail technical mastering projection MUST preserve the original
+equipment layout and reserve a bottom row for EQ, linked compression, constant gain, limiting, final
 conversion/dither and output observations. It MUST connect the actual console L/R
 outputs separately through the displayed stages. These MUST be rendering-only
 components, not extra synthesis equipment. Insufficient canvas space MUST fail.
@@ -110,8 +114,8 @@ The export MUST synthesize once and master once, retaining temporary source
 observations through painting. Historical retained-mix packages MUST NOT imply
 instrument observations are available without retained data or verified replay.
 
-Live stereo envelope observations MUST derive from actual stage buffers with
-explicit native clocks, extents and bin resolution. Window queries MUST use time,
+In this technical projection, live stereo envelope observations MUST derive from
+actual stage buffers with explicit native clocks, extents and bin resolution. Window queries MUST use time,
 including limiter compensation, preserved capture timing and declared end padding.
 Gain-reduction displays MUST use actual measured gain, with unavailable samples
 explicit. Fixed whole-track statistics MUST be labeled separately. Video audio
@@ -120,14 +124,25 @@ storage MUST remain available until encoding completes and close on failure.
 
 Story: [See the mastering signal path](stories/see-mastering-signal-path.md).
 
-The mastering projection MUST give each processing stage its own readout: tonal
-settings/status for EQ, measured shared gain reduction for compression/limiting,
+The six-panel row above is the existing technical projection contract. New standard
+recording presentations follow [RPF-01–10](rendering-profiles.md) for selected-stage
+coverage and resolution-specific composition; they MUST preserve the existing full
+technical view where its actual stage observations are available, and inherit its
+actual-signal guarantees. Unused mastering MUST NOT be invented; independent
+mastering views require the observations for their selected actual stages. This does not relax the technical
+projection's six-stage tests or silently change existing exports. New standard
+presentations inherit the actual-signal, timing and provenance guarantees, not the
+technical projection's fixed row/card geometry or lossless PCM24 movie profile;
+their selected delivery codecs follow RPF's explicit branch/codec checks.
+
+The technical mastering projection MUST give each processing stage its own readout:
+tonal settings/status for EQ, measured shared gain reduction for compression/limiting,
 applied constant gain and whole-track loudness change for the gain stage, and
 rate/quantization/dither policy for conversion. Repeated generic level and waveform
 plots MUST NOT substitute for those observations. General split L/R levels and
 fixed delivery loudness/true-peak/LRA/correlation belong on the final output panel.
 
-Mastering cards MUST place settings/statistics and their live readout in two
+Its mastering cards MUST place settings/statistics and their live readout in two
 nonoverlapping columns to reduce vertical space. Text MUST wrap using selected
 font measurements, preserving values and readable sizes without clipping.
 The output meter MUST retain its measured stereo footprint and actual readings.

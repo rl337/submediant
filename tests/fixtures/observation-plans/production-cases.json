@@ -1,0 +1,9 @@
+[
+  {"id":"instrument","preset":"instrument-experiment","objective":"instrument-evaluation","participants":1,"story":"video_instrument_evaluation","scratch":["internals","listening"]},
+  {"id":"solo","preset":"solo-performance","objective":"performance","participants":1,"story":"video_solo_performance","scratch":["performance","capture","mixing","listening"]},
+  {"id":"trio","preset":"small-performance","objective":"performance","participants":3,"story":"video_small_ensemble","scratch":["performance","capture","mixing","listening"]},
+  {"id":"room","preset":"small-experiment","objective":"environment-evaluation","participants":2,"story":"video_environment_mastering_comparison","scratch":["environment","capture","listening"]},
+  {"id":"master","preset":"small-experiment","objective":"mastering-evaluation","participants":3,"story":"video_environment_mastering_comparison","scratch":["mastering","listening"]},
+  {"id":"quintet","preset":"medium-release","objective":"performance","participants":5,"story":"video_medium_release","scratch":["performance","capture","mixing","listening"]},
+  {"id":"large","preset":"large-release","objective":"performance","participants":6,"story":"video_large_release","scratch":["performance","capture","mixing","listening"]}
+]

@@ -56,3 +56,13 @@ Explicit DI retention is supported by source takes and algorithmically aligned
 capture tracks. It does not imply that a DI signal becomes an acoustic emitter or
 is automatically included in the default console revision. A chamber arrangement,
 pan-law convenience and named mono/translation diagnostics remain planned.
+
+
+## Padded isolated booth
+
+The [padded-booth example](recorded-performance-composition.md#padded-booth-example)
+adds a small high-absorption capture arrangement and a guitar diagnostic. It uses
+existing room processing and preserves the emitted source when compared with a
+hard-boundary control. Acoustic room membership provides exact modeled separation;
+wall transmission and measured soundproofing are not simulated. Typed reusable
+recordings/composites are covered by [PERF-01–08](../requirements/recorded-performance-composition.md).

@@ -1,6 +1,6 @@
 ---
 name: equipment-studio-development
-description: Build or modify note-driven equipment studios, composite instruments, musical bindings, amp/room processors, or recursively preserved equipment panels in Submediant.
+description: Build or modify note-driven equipment studios, composite instruments, musical bindings, amp/room processors, recursively preserved equipment panels, intentional representations, schematic symbols, or independent production visualization modes in Submediant.
 ---
 
 # Develop musical equipment studios
@@ -866,7 +866,7 @@ revalidation, follow `../luthier-modeling/SKILL.md` and LUT-01–04. New paired
 reports lead with SPC-09 percentile bands; fixed eleven-band objectives below
 remain historical reproduction contracts, not the default new reporting view.
 
-For the live mastering component view follow MST-07. Normalize documented finite
+For the existing full-detail technical mastering view follow MST-07. Normalize documented finite
 CompressionRatio presets into existing numeric settings; infinity directs callers
 to PeakLimiter. Keep the rendering-only projection out of executable equipment.
 Append a reserved six-panel bottom row with actual console L/R cables; preserve
@@ -912,8 +912,200 @@ metadata. Source snapshot hashes still change with JSON bytes. Prove determinism
 empty-layout parity, grouped-anchor geometry, invalid inventories/widths/cables
 and exact audio parity; inspect the real ensemble before delivery.
 
-For compact mastering cards, use two columns for settings/statistics and the
+For compact mastering cards in that technical view, use two columns for settings/statistics and the
 stage readout. Measure/wrap actual text without clipping or shrinking values;
 retain the output stereo meter footprint. Keep header/cable lanes outside the
 card contents and verify column containment, routed stereo leads and a real
 mastered movie with unchanged decoded PCM.
+
+
+For planned intentional production visualizations follow
+[RPF-01–12](../../../docs/requirements/rendering-profiles.md) and
+[the implementation audit/decisions](../../../docs/architecture/production-visualization.md).
+Identify actual instruments, environment, capture and output; include mixing,
+effects and mastering only when used. Microphone, DI and digital capture are valid
+explicit alternatives. Do not invent geometry or processing. Keep the existing
+EQP technical panel family and MST-07 six-stage technical view/fixtures compatible.
+
+For the implemented bounded V1 slice, use `EquipmentViewConfig` and
+`EquipmentViewRenderer` over an open retained result; read
+[the prototype guide](../../../docs/architecture/equipment-representations-v1.md).
+Keep numeric READOUT/KNOB/SLIDER semantics, model-derived versus measured plots,
+scoped inner/outer boundary occurrences and explicit repeated-instance route maps.
+Use configured-font native-size qualification; portable SVG typography is not yet
+qualified. Run `scripts/check_equipment_views.py` with audio execution forbidden,
+compare retained hashes and retain view coverage/identity metadata. Unsupported
+families, missing/closed samples and measured overflow must fail or take only
+explicit alternatives. Keep the provisional API separate from legacy movie boards.
+
+Choose among seven independent representation families with measured readable
+bounds, applicable ports/observations and explicit abstraction. Reuse semantic IDs,
+not DSP nodes, across views. Use first-class monochrome schematics and typed-anchor
+bindings; validate family inheritance, labels and topology-derived crossings/dots.
+Distinguish electrical/bus/acoustic/Music/control/value links without implying type
+conversion. Follow the researched vocabulary and retain asset/source provenance.
+
+Keep six named purpose presets compositional: objective and authored musical
+participant inventory remain independent of scratch/release mode and injected
+size/projection/layout. A kit does not count as several participants. Plan
+eight independently renderable modes and a shown/abstracted/omitted/unavailable
+coverage record. Author complete-purpose or explicitly partial coverage; qualify
+native-size flat frames and ordinary spherical viewports, seams, dwell and finite
+angular capacity. Use authored pages/allowed abstraction rather than shrink-to-fit.
+Design maximal360 regions while testing flat content units early.
+
+Use [the six-purpose stories](../../../docs/requirements/stories/production-video-purposes.md)
+and [V2 observation plan](../../../docs/architecture/production-observation-plan.md).
+Release covers all applicable modes inside the video; a mode label is insufficient.
+Record applicability/reason separately from unavailable evidence, explicit abstraction,
+interval/region and data lineage. Scratch targets cheap visual work and useful
+purpose-specific diagnostics, without lowering audio fidelity or reference-metric
+precision. Report acquisition, analysis and render/encode cost separately. Retain
+release-ready union data even for initial scratch views; scratch-only promotion
+must capability-check and fail or use explicit alternatives, never rerun audio.
+References are optional; comparisons keep source/mix controls, changed variables,
+A/B identity, audition gain/alignment and raw measurements explicit (RPF-12).
+
+Preregister a bounded reusable observation union independently of original visible
+placements. Retain sufficient samples/aggregates, settings/events/initial states,
+clocks/latency/tails and selected branch provenance; preflight disk and memory.
+Do not derive full scopes/FFT from insufficient envelopes. A visual request must
+execute zero synthesis/capture/mix/master; missing data permits only an explicit
+alternative or failure. Additional collection is a separate production revision.
+Preserve old package hashes and storage/encoding lifetimes. Keep physical sound
+coordinates separate from panel poses. Recheck YouTube360 delivery rules and
+qualify actual orientation-aware playback before claiming target support. Dolby
+and album packaging are deferred. Use the V0–V6 stories and negative acceptance
+cases before freezing public schema or footprints.
+
+
+For reusable recorded-audio values and cross-room assembly follow
+[PERF-01–08](../../../docs/requirements/recorded-performance-composition.md).
+Keep the Performance/resolver API marked planned until prototyped. Distinguish
+selected bus, editable recording tracks, source take, authored score and temporary
+result. The mastering rack accepts typed Performance; injected resolution/compositing
+precedes post-mix DSP. Preserve legacy adapters and lineage verification grades.
+Require explicit selections/placements/gains/matrices, common clocks and deterministic
+sum order; allow repeated leaves, reject cycles and bound resources. Preserve full
+tails by default, disclose explicit stored-sample trims and use only explicit
+nonnegative integer scheduling padding; never remove physical delay or round
+unsupported alignment. Wet recordings do not pass through a room again. Distinguish
+master rebuild from resolved audio versus composite rebuild needing leaf bytes and
+recipe. Prove each separately; cleanup never deletes parents. Show each room and
+map member observations to the delivered composite timeline. For the padded booth,
+use authored high broadband absorption with recording-owned placements; compare
+unchanged emissions/direct paths and reduced reflection gains against hard walls.
+Room-membership separation is not measured soundproofing or transmission physics.
+
+
+For the planned strict signal profile follow [SIG-01–10](../../../docs/requirements/typed-signal-domains.md).
+Match Waveform/Audio exactly across external/internal cables, sums and parent/child
+boundaries before DSP; validate clock/layout separately. Require declared conversion
+equipment, never infer domains from amplitude, gain, filenames or array shape.
+Permit same-domain effects and legitimate unity/zero amplifier gain. Keep normalized
+samples uncalibrated unless an explicit physical-reference contract exists. Plots
+may inspect signals but do not convert them. Do not confuse DisplayKind.WAVEFORM
+with the new domain, existing musical-event PortKind.PERFORMANCE with recorded
+Performance, or diagram ACOUSTIC edges with pressure ports. Preserve legacy AUDIO
+semantics/pins through explicit versioned capability boundaries. Keep the extra
+electrical/acoustic interpretation marked proposed until selected; then qualify
+speaker, microphone and preamp conversions without inventing amps for acoustic
+instruments. Prototype complete typed execution/observations/storage before claiming
+support; an enum addition alone is insufficient. Cover both mismatch directions,
+nested/hidden conversions, saved raw input, silence and sample-format mismatches.
+
+For Logic/Music ports in that profile, declare directions, schema and timing for
+outputs as well as inputs. Keep persistent Boolean state/gates distinct from trigger
+occurrences, including initialization, time boundaries and reset. Never coerce0/1
+sample buffers or static Boolean settings into routed Logic. Require declared logic
+operators, event merging and explicit trigger-to-note conversion; a gated amplifier
+has separate control/signal ports. Music producers and transformers must route actual
+produced events with accepted schema/family/timebase, not substitute parent notes.
+Preserve raw versus resolved musical contracts and recorded Performance distinctions.
+Declare deterministic collisions/fan-in while fan-out preserves event identity; do
+not impose a universal note priority. Qualify held-state/boundary-trigger behavior,
+reset and block-size parity with bounded event work before claiming runtime support.
+Existing musical input helpers do not demonstrate music-output or Logic execution.
+
+For implemented V2a observation planning use
+[the logical compiler guide](../../../docs/architecture/observation-planning-v2a.md).
+Author stage/branch/subject data obligations independently of display layout.
+Require all applicable release-intent view obligations, even for a scratch render;
+keep baseline graph/settings/event/state requests explicit. Match actual observed
+signal units/fidelity and preserve multi-input timing/semantic channel distinctions.
+Use named missing/pending obligations rather than fake zero data or implicit audio
+execution. The catalogue and inventory are declarations until V2b/c qualifies their
+producers/artifacts; no V2a result qualifies a movie or rewrites legacy packages.
+
+
+For the implemented V2b–d bounded recording profile, use
+[durable observations and independent replay](../../../docs/architecture/observation-bundles-v2.md).
+Prepare `EquipmentObservationRecorder` before the normal execution; declare hidden
+signals independently of widgets. Retain stage-local immutable fragments and actual
+parent identities. Source identity includes the authored/resolved performance, not
+only gear. Use `ObservationBundleService` for verified bounded private readers and
+`RetainedEquipmentView` for renderer data; never reconstruct a DSP session to view
+observations. Keep the analysis cache separately owned and disposable. Preserve
+normal/authored/declared provenance distinctions and actual native clocks/tails.
+Run the focused observation tests and fresh-process replay proof for changes to
+this boundary. Qualified release data does not qualify an all-mode release video;
+unsupported instruments, legacy migration and new numerical algorithms need fixtures.
+
+
+For mandatory per-view component detail (RPF-07), read
+[the exposure API](../../../docs/architecture/component-exposure.md). Require one
+`EquipmentViewRequest.family`; never silently accept an old families tuple or choose
+a fallback. Require `GraphLayout` for graphs, validate nested overrides and preserve
+inner/outer occurrence identities. Every component gets a complete seven-family
+contract through the injected `ComponentRepresentationLayouts` service. Keep view
+choices out of audio definitions/canonical identity. Render true absence for atomic
+internals/undeclared numeric settings, and require explicit model versus retained
+waveform/spectrum plot meaning. Missing observations and unreadable regions fail.
+Run the component-exposure inventory/matrix and retained replay proofs; use generic
+truthful faces without claiming bespoke artwork or a modeled transfer function.
+
+
+For RPF-13 static plates, use [the scheduler guide](../../../docs/architecture/static-presentation-plates.md).
+Keep `StaticPlatePlan`/integer holds and injected `FlatPlateOutput` independent of
+audio definitions. Require explicit during-audio, silent-intro or picture-only-outro placement and exact
+sample conversion; trailing context starts after the full performance/tail at a hold
+boundary, with positive authored outro frames separate from rounding and no appended PCM; preserve full PCM and final partial video frame. Render each
+plate once from retained observations, label static measurement windows, and require
+room/capture/audio ancestry. Never rebuild sessions or run the room compiler to draw
+a plate. Use configured rasterizer/encoder hooks, bound Pillow/cut assets and full
+scheduled audio/verification volume, verify decoded PCM/cut frames and stage one
+complete new output directory. Run static plate tests and the fresh-process proof;
+record Sharp/resvg qualification separately and keep all-mode release scope explicit.
+
+
+For accepted Cedar instrument studies, use `cedar-electric-guitar` and the native
+release unchanged; `cedar-room` is the older generic preset. See the
+[Cedar jazz example](../../../examples/performance/cedar-jazz/README.md). Preflight
+actual per-string/dry/sympathetic retention; inject any larger record bound locally
+and use it for reading, rather than raising defaults. Optional recorder video is
+staged until normal observations succeed and currently accepts unmastered plans
+only. Protect final video aliases of all authored inputs/cover art before staging.
+For RPF-07 port subsets, select only actual declared endpoints, retain order, reject
+hidden routed endpoints and record semantic omissions. Preserve raw signals/audio.
+Qualify native Cedar signal parity and new media publication failures, then verify
+final decoded PCM, frame/cut images and separately labeled AAC preview levels.
+
+For RPF-14 viewer-facing performances, default to the compact native equipment
+board with every performing instrument visible together. Keep actual amps/capture/
+console and selected mastering, with the mastering row below the equipment. Focused
+diagnostic pages belong to experiments/inspection or supplemental views. Select
+readable native representations and an explicit packing order/header clearance;
+never shrink the finished board. Preserve all typed endpoints, actual observations
+and native cable validators. Account for omitted diagnostic music cards and moved
+routing legends. Reuse retained mixes for explicitly selected child masters; do not
+change dynamics merely to animate equipment. Verify native whole-board proof frames,
+actual stage clocks, complete tails and decoded master PCM. See the
+[gallery implementation](../../../docs/architecture/production-purpose-gallery.md).
+
+For retained mastering clocks, express every ObservationTimeline integer in its
+production_rate and retain native clocks in sample windows. Convert each stage's
+latency and own tail with exact rational arithmetic; reject unrepresentable frame
+quantities. Never silently rewrite old bundles. Publish a separate correction with
+explicit old/new identities, unchanged parent/execution provenance and verified
+identical payload/audio hashes; metadata repair does not require rerendering audio.
+Run test_master_observation_clocks plus cold frame/media proofs.

@@ -1,0 +1,186 @@
+{
+  "format": "submediant.room-scene",
+  "version": 1,
+  "id": "large-gallery-room",
+  "sizeM": [
+    10.600000000000001,
+    7,
+    3.6
+  ],
+  "surfaces": [
+    {
+      "label": "Left wall",
+      "absorption": 0.5
+    },
+    {
+      "label": "Right wall",
+      "absorption": 0.5
+    },
+    {
+      "label": "Near wall",
+      "absorption": 0.55
+    },
+    {
+      "label": "Far wall",
+      "absorption": 0.55
+    },
+    {
+      "label": "Floor",
+      "absorption": 0.25
+    },
+    {
+      "label": "Ceiling",
+      "absorption": 0.65
+    }
+  ],
+  "sources": [
+    {
+      "source": [
+        "rhythm-amp",
+        "out"
+      ],
+      "positionM": [
+        1.0,
+        2,
+        1
+      ]
+    },
+    {
+      "source": [
+        "lead-amp",
+        "out"
+      ],
+      "positionM": [
+        2.6,
+        2,
+        1
+      ]
+    },
+    {
+      "source": [
+        "bass-amp",
+        "out"
+      ],
+      "positionM": [
+        4.2,
+        2,
+        1
+      ]
+    },
+    {
+      "source": [
+        "drums",
+        "out"
+      ],
+      "positionM": [
+        5.800000000000001,
+        2,
+        1
+      ]
+    },
+    {
+      "source": [
+        "uke",
+        "out"
+      ],
+      "positionM": [
+        7.4,
+        2,
+        1
+      ]
+    },
+    {
+      "source": [
+        "marimba",
+        "out"
+      ],
+      "positionM": [
+        9.0,
+        2,
+        1
+      ]
+    }
+  ],
+  "microphones": [
+    {
+      "id": "rhythm-mic",
+      "positionM": [
+        1.0,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "lead-mic",
+      "positionM": [
+        2.6,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "bass-mic",
+      "positionM": [
+        4.2,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "drums-mic",
+      "positionM": [
+        5.800000000000001,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "uke-mic",
+      "positionM": [
+        7.4,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    },
+    {
+      "id": "marimba-mic",
+      "positionM": [
+        9.0,
+        3.0,
+        1
+      ],
+      "forward": [
+        0,
+        -1,
+        0
+      ]
+    }
+  ],
+  "reflectionOrder": 1,
+  "provenance": "Authored illustrative treated rehearsal room and recording placements, not a measured venue. Every microphone captures every emitter with geometric distance, signed cardioid response, propagation delay and finite first-order reflections. Effective broadband materials; no diffuse late reverb."
+}

@@ -1,0 +1,406 @@
+{
+  "format": "submediant.inspiration.symbol-catalog",
+  "version": 1,
+  "status": "draft design assets, not runtime support or USITT/IEC certification",
+  "geometry": {
+    "grid": 8,
+    "viewBox": [
+      0,
+      0,
+      64,
+      64
+    ],
+    "stroke": 1.8,
+    "foreground": "monochrome",
+    "minimumGlyphPixels": [
+      64,
+      64
+    ],
+    "minimumLabelledFootprint": [
+      112,
+      112
+    ],
+    "minimumLabelTextPixels": 16,
+    "anchorSlots": {
+      "left": [
+        0,
+        32
+      ],
+      "right": [
+        64,
+        32
+      ],
+      "top": [
+        32,
+        0
+      ],
+      "bottom": [
+        32,
+        64
+      ]
+    },
+    "anchorPolicy": "Bind only actual typed ports; label/label-overflow clearance increases measured footprint."
+  },
+  "symbols": [
+    {
+      "id": "instrument-bowed-strings",
+      "label": "Bowed strings",
+      "family": "instrument",
+      "parent": "base-strings"
+    },
+    {
+      "id": "instrument-plucked-strings",
+      "label": "Plucked strings",
+      "family": "instrument",
+      "parent": "base-strings"
+    },
+    {
+      "id": "instrument-keyboard",
+      "label": "Keyboard",
+      "family": "instrument",
+      "parent": null
+    },
+    {
+      "id": "instrument-drum",
+      "label": "Drums",
+      "family": "instrument",
+      "parent": null
+    },
+    {
+      "id": "instrument-cymbal",
+      "label": "Cymbals",
+      "family": "instrument",
+      "parent": null
+    },
+    {
+      "id": "instrument-mallet",
+      "label": "Mallet percussion",
+      "family": "instrument",
+      "parent": null
+    },
+    {
+      "id": "instrument-wind",
+      "label": "Wind instruments",
+      "family": "instrument",
+      "parent": null
+    },
+    {
+      "id": "instrument-voice",
+      "label": "Voice",
+      "family": "instrument",
+      "parent": null
+    },
+    {
+      "id": "instrument-synth",
+      "label": "Synthesizer",
+      "family": "instrument",
+      "parent": null
+    },
+    {
+      "id": "generator-sine",
+      "label": "Sine generator",
+      "family": "generator",
+      "parent": null
+    },
+    {
+      "id": "generator-square",
+      "label": "Square generator",
+      "family": "generator",
+      "parent": null
+    },
+    {
+      "id": "generator-saw",
+      "label": "Sawtooth generator",
+      "family": "generator",
+      "parent": null
+    },
+    {
+      "id": "generator-triangle",
+      "label": "Triangle generator",
+      "family": "generator",
+      "parent": null
+    },
+    {
+      "id": "generator-noise",
+      "label": "Noise generator",
+      "family": "generator",
+      "parent": null
+    },
+    {
+      "id": "generator-impulse",
+      "label": "Impulse generator",
+      "family": "generator",
+      "parent": null
+    },
+    {
+      "id": "internal-envelope",
+      "label": "Envelope",
+      "family": "internal",
+      "parent": null
+    },
+    {
+      "id": "internal-resonator",
+      "label": "Resonator",
+      "family": "internal",
+      "parent": null
+    },
+    {
+      "id": "internal-delay",
+      "label": "Delay",
+      "family": "internal",
+      "parent": null
+    },
+    {
+      "id": "internal-filter",
+      "label": "Filter",
+      "family": "internal",
+      "parent": null
+    },
+    {
+      "id": "internal-gain",
+      "label": "Gain",
+      "family": "internal",
+      "parent": null
+    },
+    {
+      "id": "internal-multiply",
+      "label": "Multiply",
+      "family": "internal",
+      "parent": null
+    },
+    {
+      "id": "internal-sum",
+      "label": "Sum",
+      "family": "internal",
+      "parent": null
+    },
+    {
+      "id": "internal-split",
+      "label": "Splitter",
+      "family": "internal",
+      "parent": null
+    },
+    {
+      "id": "recording-mic",
+      "label": "Microphone",
+      "family": "recording",
+      "parent": null
+    },
+    {
+      "id": "pattern-omni",
+      "label": "Omnidirectional pattern",
+      "family": "recording",
+      "parent": null
+    },
+    {
+      "id": "pattern-cardioid",
+      "label": "Cardioid pattern",
+      "family": "recording",
+      "parent": null
+    },
+    {
+      "id": "pattern-figure-eight",
+      "label": "Figure-eight pattern",
+      "family": "recording",
+      "parent": null
+    },
+    {
+      "id": "recording-preamp",
+      "label": "Preamp",
+      "family": "recording",
+      "parent": null
+    },
+    {
+      "id": "recording-di",
+      "label": "DI",
+      "family": "recording",
+      "parent": null
+    },
+    {
+      "id": "recording-recorder",
+      "label": "Recorder",
+      "family": "recording",
+      "parent": null
+    },
+    {
+      "id": "recording-room",
+      "label": "Acoustic space",
+      "family": "recording",
+      "parent": null
+    },
+    {
+      "id": "processor-mixer",
+      "label": "Mixer",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-amp",
+      "label": "Amplifier",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-panner",
+      "label": "Panner",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-eq",
+      "label": "EQ",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-compressor",
+      "label": "Compressor",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-limiter",
+      "label": "Limiter",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-gate",
+      "label": "Gate",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-saturator",
+      "label": "Saturator",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-reverb",
+      "label": "Reverb",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "processor-crossover",
+      "label": "Crossover",
+      "family": "processing",
+      "parent": null
+    },
+    {
+      "id": "measurement-scope",
+      "label": "Oscilloscope",
+      "family": "measurement",
+      "parent": null
+    },
+    {
+      "id": "measurement-level",
+      "label": "Level meter",
+      "family": "measurement",
+      "parent": null
+    },
+    {
+      "id": "measurement-stereo",
+      "label": "Stereo meter",
+      "family": "measurement",
+      "parent": null
+    },
+    {
+      "id": "measurement-spectrum",
+      "label": "Spectrum analyzer",
+      "family": "measurement",
+      "parent": null
+    },
+    {
+      "id": "measurement-loudness",
+      "label": "Loudness meter",
+      "family": "measurement",
+      "parent": null
+    },
+    {
+      "id": "measurement-phase",
+      "label": "Phase meter",
+      "family": "measurement",
+      "parent": null
+    },
+    {
+      "id": "measurement-waveform",
+      "label": "Waveform display",
+      "family": "measurement",
+      "parent": null
+    },
+    {
+      "id": "output-speaker",
+      "label": "Speaker",
+      "family": "output",
+      "parent": null
+    },
+    {
+      "id": "output-headphones",
+      "label": "Headphones",
+      "family": "output",
+      "parent": null
+    },
+    {
+      "id": "output-master",
+      "label": "Recorded master",
+      "family": "output",
+      "parent": null
+    },
+    {
+      "id": "control-logic",
+      "label": "Logic / gate / trigger",
+      "family": "control",
+      "parent": null
+    },
+    {
+      "id": "control-music",
+      "label": "Musical events",
+      "family": "control",
+      "parent": null
+    }
+  ],
+  "aliases": {
+    "violin": "instrument-bowed-strings",
+    "viola": "instrument-bowed-strings",
+    "cello": "instrument-bowed-strings",
+    "electric-guitar": "instrument-plucked-strings",
+    "acoustic-guitar": "instrument-plucked-strings",
+    "piano": "instrument-keyboard",
+    "organ": "instrument-keyboard",
+    "clarinet": "instrument-wind",
+    "flute": "instrument-wind"
+  },
+  "representationExamples": [
+    {
+      "name": "Schematic",
+      "minimum": "112 x 112 min."
+    },
+    {
+      "name": "Minimal equipment",
+      "minimum": "160 x 96 min."
+    },
+    {
+      "name": "Numerical readout",
+      "minimum": "192 x 112 min."
+    },
+    {
+      "name": "Dynamic meter",
+      "minimum": "224 x 144 min."
+    },
+    {
+      "name": "Specific visualization",
+      "minimum": "320 x 240 min."
+    },
+    {
+      "name": "Designed face",
+      "minimum": "384 x 256 min."
+    },
+    {
+      "name": "Expanded internal graph",
+      "minimum": "content-measured, 544 x 256 here"
+    }
+  ],
+  "provenance": "Original geometric drawings authored for Submediant. Familiar block, gain, sum and diagram conventions informed by cited research; no manufacturer/standard artwork copied. Glyph availability does not imply a corresponding DSP instrument exists."
+}

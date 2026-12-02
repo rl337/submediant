@@ -181,17 +181,22 @@ def contact_trace(out,p,ctx,f):
 
 
 def plot(out,results):
-    import matplotlib
-    matplotlib.use('Agg')
-    import matplotlib.pyplot as plt
-    names=['pitched-only','baseline-tonal','baseline-full','coupled-tonal','coupled-full','coupled-rebalanced'];labels=['Pitched','Body/no noise','Body/full','Coupled/no noise','Coupled/full','Coupled/rebalanced']
-    fig,ax=plt.subplots(2,2,figsize=(13,8),layout='constrained');x=np.arange(len(names))
-    for a,key,title in [(ax[0,0],'percentileError','Reference-percentile magnitude error (%)'),(ax[0,1],'shapeError','Full-spectrum shape distance (0–100)')]:
-        a.bar(x,[results[n][key] for n in names]);a.set(xticks=x,xticklabels=labels,title=title);a.tick_params(axis='x',rotation=20)
-    for a,key,title in [(ax[1,0],'offFraction','Off-harmonic fraction of full-band power (%)'),(ax[1,1],'highHarmonicFraction','H6+ fraction of full-band power (%)')]:
-        a.bar(x,[100*results[n]['interior']['predicted'][key] for n in names]);a.axhline(100*results[names[0]]['interior']['reference'][key],color='black',linestyle='--',label='Reference');a.set(xticks=x,xticklabels=labels,title=title);a.tick_params(axis='x',rotation=20);a.legend()
-    fig.suptitle('Violin component isolation · frozen performance · spectral labels do not identify noise perceptually')
-    fig.savefig(out/'buzz-isolation.png',dpi=150);plt.close(fig)
+    from unchartable import Chart, Series
+    from submediant.report_charts import save_report
+    names = ('pitched-only','baseline-tonal','baseline-full','coupled-tonal','coupled-full','coupled-rebalanced')
+    charts = []
+    for key, title in (('percentileError','Reference-percentile magnitude error (%)'),
+                       ('shapeError','Full-spectrum shape distance (0–100)')):
+        charts.append(Chart(names, (Series('Model', tuple(results[n][key] for n in names)),), title=title))
+    for key, title in (('offFraction','Off-harmonic fraction of full-band power (%)'),
+                       ('highHarmonicFraction','H6+ fraction of full-band power (%)')):
+        reference = 100*results[names[0]]['interior']['reference'][key]
+        charts.append(Chart(names, (
+            Series('Model', tuple(100*results[n]['interior']['predicted'][key] for n in names)),
+            Series('Reference', (reference,)*len(names), kind='line', marker_radius=0)), title=title))
+    save_report(out/'buzz-isolation.png', charts, columns=2,
+                title='Violin component isolation · frozen performance',
+                caption='Spectral labels do not identify noise perceptually')
 
 
 def audit(out):

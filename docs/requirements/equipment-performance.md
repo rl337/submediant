@@ -50,6 +50,10 @@ this first profile. The same song MUST run unchanged in two equipment studios.
 
 ### EQP-03: Equipment and routing
 
+The audio-port routing below describes the existing equipment profiles. The planned
+opt-in strict profile follows [SIG-01–10](typed-signal-domains.md) for separate
+Waveform/Audio domains and explicit conversions; it does not redefine legacy ports.
+
 A studio MUST support configured instrument, amp, cabinet, room and mixer
 instances. External connections MUST reference declared exposed audio ports,
 carry explicit finite gains and form an acyclic graph. Musical ports MUST NOT
@@ -80,6 +84,15 @@ Built-in implementations use deterministic fixed seeds. An optional expected WAV
 hash MUST be tied to that complete render identity, not solely to a song.
 
 ### EQP-05: Panels and observations
+
+The compound-panel geometry, per-component compartments and complete display
+coverage below govern the existing full-detail technical rendering family. New
+intentional representations follow [RPF-01–10](rendering-profiles.md), including
+explicit shown/abstracted/omitted/unavailable coverage and complete underlying
+graph/provenance accounting. They MUST NOT quietly weaken the technical family's
+checks or change its legacy fixtures. A new schematic may abstract descendants;
+it MUST NOT claim their individual displays or topology were shown. Rendering
+configuration and representation selection MUST NOT change audio execution.
 
 Every declared panel element MUST have a stable component-instance path and a
 resolved typed signal or setting reference. Recursive aggregation MUST preserve

@@ -1,0 +1,317 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 2,
+  "id": "small-purpose-gallery",
+  "skin": "atomcore",
+  "layoutStyle": "tabletop",
+  "layoutWidth": 1920,
+  "devices": [
+    {
+      "id": "xylo",
+      "label": "XYLOPHONE / ROSEWOOD",
+      "kind": "xylophone",
+      "level": 1,
+      "mallet": "rosewood",
+      "showComponents": false
+    },
+    {
+      "id": "bass",
+      "label": "Solid wood bass",
+      "kind": "solid-wood-bass",
+      "showComponents": false,
+      "stringLeds": true
+    },
+    {
+      "id": "kit",
+      "label": "Pocket drums",
+      "kind": "pocket-drum-kit",
+      "level": 0.18
+    },
+    {
+      "id": "xylo-mic",
+      "label": "mallets capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "xylo",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "bass",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "kit",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "bass-mic",
+      "label": "bass capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "xylo",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "bass",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "kit",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "kit-mic",
+      "label": "drums capture",
+      "kind": "microphone",
+      "room": "gallery-room",
+      "modelVersion": "2",
+      "pattern": "cardioid",
+      "lowCutHz": 0,
+      "highCutHz": 0,
+      "arrivals": [
+        {
+          "id": "from-0",
+          "source": [
+            "xylo",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-1",
+          "source": [
+            "bass",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        },
+        {
+          "id": "from-2",
+          "source": [
+            "kit",
+            "out"
+          ],
+          "distanceM": 1,
+          "angleDegrees": 0
+        }
+      ]
+    },
+    {
+      "id": "mix",
+      "label": "Stereo recording console",
+      "kind": "stereo-mixer",
+      "gain": 0.65,
+      "channels": [
+        {
+          "id": "xylo",
+          "label": "mallets",
+          "gain": 0.7,
+          "left": 0.96,
+          "right": 0.27
+        },
+        {
+          "id": "bass",
+          "label": "bass",
+          "gain": 0.7,
+          "left": 0.71,
+          "right": 0.71
+        },
+        {
+          "id": "kit",
+          "label": "drums",
+          "gain": 0.7,
+          "left": 0.27,
+          "right": 0.96
+        }
+      ],
+      "parameterBindings": [
+        {
+          "child": "xylo",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "xylo",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "xylo",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "xylo",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "xylo",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "bass",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "bass",
+          "parameter": "trim",
+          "value": 1
+        },
+        {
+          "child": "kit",
+          "parameter": "low",
+          "value": 0
+        },
+        {
+          "child": "kit",
+          "parameter": "mid",
+          "value": 0
+        },
+        {
+          "child": "kit",
+          "parameter": "high",
+          "value": 0
+        },
+        {
+          "child": "kit",
+          "parameter": "input_db",
+          "value": 0
+        },
+        {
+          "child": "kit",
+          "parameter": "trim",
+          "value": 1
+        }
+      ]
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "xylo-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "xylo"
+      ]
+    },
+    {
+      "source": [
+        "bass-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "bass"
+      ]
+    },
+    {
+      "source": [
+        "kit-mic",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "kit"
+      ]
+    }
+  ],
+  "emitters": [
+    {
+      "source": [
+        "xylo",
+        "out"
+      ],
+      "room": "gallery-room"
+    },
+    {
+      "source": [
+        "bass",
+        "out"
+      ],
+      "room": "gallery-room"
+    },
+    {
+      "source": [
+        "kit",
+        "out"
+      ],
+      "room": "gallery-room"
+    }
+  ],
+  "master": [
+    "mix",
+    "left"
+  ],
+  "masterRight": [
+    "mix",
+    "right"
+  ]
+}
