@@ -15,7 +15,7 @@ are mapped in the [V2 observation plan](../../architecture/production-observatio
 
 ## video_instrument_evaluation
 
-Persona: instrument designer. I want to hear whether one instrument behaves as
+Persona: [Taloneth](../../personas.md#taloneth--instrument-model-evaluator) — instrument designer. I want to hear whether one instrument behaves as
 expected and see the evidence relevant to the sound I am evaluating. When I have
 a reference recording, I can compare it with the candidate without confusing which
 one I am hearing or mistaking a louder example for a better match.
@@ -44,7 +44,7 @@ required samples, and zero-DSP recomposition. No automatic optimizer is implied.
 
 ## video_solo_performance
 
-Persona: solo musician. I want to evaluate or publish a one-instrument performance,
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — solo musician. I want to evaluate or publish a one-instrument performance,
 or preserve it as a possible contribution to a later mix.
 
 Acceptance:
@@ -69,7 +69,7 @@ rejection, room lineage, scratch/release coverage and unchanged selected audio.
 
 ## video_small_ensemble
 
-Persona: duet/trio performer. I want to see the musical interaction and hear how
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — duet/trio performer. I want to see the musical interaction and hear how
 our instruments balance together without a diagnostic dashboard distracting from
 the performance.
 
@@ -93,7 +93,7 @@ used/unused mixing, readable focus schedule and branch-aware measurements.
 
 ## video_environment_mastering_comparison
 
-Persona: recording/mastering engineer. I want a two- or three-instrument experiment
+Persona: [Pete](../../personas.md#pete--studio-engineer) — recording/mastering engineer. I want a two- or three-instrument experiment
 that makes the effect of a changed environment or mastering method easy to hear
 and explain, with other relevant conditions controlled or disclosed.
 
@@ -123,7 +123,7 @@ explicit engineering operation.
 
 ## video_medium_release
 
-Persona: quartet/quintet producer. I want a release presentation that follows the
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — quartet/quintet producer. I want a release presentation that follows the
 arrangement and gives each instrument a clear identity while explaining the actual
 recording and engineering.
 
@@ -145,7 +145,7 @@ unequal solos/activity, used-stage changes, coverage/dwell and native-size failu
 
 ## video_large_release
 
-Persona: large-production director. I want six or more instruments to form a coherent
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — large-production director. I want six or more instruments to form a coherent
 musical presentation, with a discoverable account of each instrument and the full
 production process.
 
@@ -170,7 +170,7 @@ flat/spherical recomposition. No arbitrary maximum is promised before qualificat
 
 ## video_scratch_to_release
 
-Persona: producer iterating on a release. I want a quick diagnostic scratch video,
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — producer iterating on a release. I want a quick diagnostic scratch video,
 then a comprehensive release presentation of the same selected recording.
 
 Acceptance:
@@ -201,7 +201,7 @@ budgets, invalid mode/partial labels, visual-work metrics and no audio execution
 
 ## video_complete_coverage_by_size
 
-Persona: release video editor. I want video size to determine how we present the
+Persona: [Jill McCormick](../../personas.md#jill-mccormick--presentation-reviewer) — release video editor. I want video size to determine how we present the
 required material while preserving readable content and the same performance.
 
 Acceptance:

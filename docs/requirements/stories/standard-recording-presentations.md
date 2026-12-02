@@ -6,7 +6,7 @@ purpose/size defaults are superseded. Detailed stories are in
 
 ## standard_rendering_shared_recording_rig
 
-Persona: musician studying a recording.
+Persona: [Bob](../../personas.md#bob--listener-and-remixer) — musician studying a recording.
 
 I can understand the instruments, environment, capture and output that actually
 made the sound. Used mixing and mastering remain traceable; an isolated digital
@@ -21,7 +21,7 @@ coverage fixtures, native-size review (RPF-01/02/04/09).
 
 ## standard_rendering_purpose_and_size
 
-Persona: composer sharing a performance.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — composer sharing a performance.
 
 I choose why I am presenting the music separately from its size and projection.
 I can request a detailed high-resolution instrument experiment or a compact ensemble
@@ -35,7 +35,7 @@ small-canvas negative cases, execution counters and retained hashes (RPF-03/06/0
 
 ## standard_rendering_explorable_production
 
-Persona: curious listener.
+Persona: [Alice](../../personas.md#alice--everyday-listener) — curious listener.
 
 I can look around a comprehensive production, discover instruments and their
 internals, rooms, recording, used engineering and musical context in stable regions.

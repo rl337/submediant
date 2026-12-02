@@ -2,7 +2,7 @@
 
 Story ID: `see_mastering_signal_path`
 
-Persona: composer learning to master a stereo performance.
+Persona: [Bob](../../personas.md#bob--listener-and-remixer) — composer learning to master a stereo performance.
 
 Scope: the existing full-detail technical mastering projection. New selected-stage
 standard presentations are covered by

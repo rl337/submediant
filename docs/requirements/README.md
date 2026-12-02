@@ -2,6 +2,9 @@
 
 Durable product and technical constraints for agents and humans.
 
+[Named project personas](../personas.md) describe the creative, audience, engineering, and research cast,
+their goals, and how they relate to the acceptance stories under `stories/`.
+
 ## Project and engineering requirements
 
 | File | Topic |

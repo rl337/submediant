@@ -2,7 +2,7 @@
 
 Story ID: `master_retained_stereo_mix`
 
-Persona: mastering engineer.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — mastering engineer.
 
 I can take a saved stereo mix, adjust its overall tone and dynamics, set delivery
 headroom and a loudness goal, and retain a reproducible finished file. I can inspect

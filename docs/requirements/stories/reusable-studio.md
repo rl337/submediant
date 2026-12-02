@@ -2,7 +2,7 @@
 
 Story ID: `reusable_studio_performance`
 
-Persona: a musician preparing compatible singles or an album.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — a musician preparing compatible singles or an album.
 
 The musician selects a studio containing the available instruments and effects,
 then supplies each song's performance data. The same studio can perform several

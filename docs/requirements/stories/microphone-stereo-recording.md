@@ -2,7 +2,7 @@
 
 Story ID: `recording_microphones_to_stereo`
 
-Persona: a musician recording a short ensemble.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — a musician recording a short ensemble.
 
 I place microphone captures around the band's sound sources, choose their pickup
 patterns and frequency responses, and hear each microphone through a stereo mixing

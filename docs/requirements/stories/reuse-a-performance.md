@@ -2,7 +2,7 @@
 
 Story ID: `recording_reuse_emitted_performance`
 
-Persona: recordist.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — recordist.
 
 I can keep the actual sound emitted by each instrument, close the performance,
 and try different microphone positions and rooms without playing it again. I can
@@ -18,7 +18,7 @@ wrong-take rejection, corruption and exact clean/rebuild checks in
 
 Story ID: `recording_reopen_original_instrument_view`
 
-Persona: musician.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — musician.
 
 I can reopen the original component view after closing the performance and see its
 actual signal activity. Moving component panels preserves that performance. A new
@@ -31,7 +31,7 @@ readers and failed-copy cleanup in `tests/test_source_takes.py`.
 
 Story ID: `mastering_import_saved_recapture_mix`
 
-Persona: mastering engineer.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — mastering engineer.
 
 I can master a saved mix even after its regenerable source tracks are removed.
 The mastering package keeps the selected audio and its history, so deleting the
@@ -46,7 +46,7 @@ See [TAKE-01–05](../retained-performances.md).
 
 Story ID: `recording_separate_kit_close_overhead`
 
-Persona: recordist.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — recordist.
 
 I can record each drum's own emission through a close kick microphone, close snare
 microphone and stereo overhead pair. Every microphone hears the entire kit, so

@@ -5,7 +5,7 @@ Requirements: [RPF-07/13](../rendering-profiles.md). Implementation and API:
 
 ## video_static_context_plates
 
-**Persona:** listener. **Title:** inspect one readable production view at a time.
+**Persona:** [Alice](../../personas.md#alice--everyday-listener) — listener. **Title:** inspect one readable production view at a time.
 
 I can pause a directed signal-path plate, then scrub to the room and microphone
 positions, without comparing several tiny diagrams on one frame. The images have
@@ -31,7 +31,7 @@ composition is not established by this bounded static-context export.
 
 ## video_plate_audio_timeline
 
-**Persona:** production author. **Title:** preserve the selected recording's timing.
+**Persona:** [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — production author. **Title:** preserve the selected recording's timing.
 
 I can place the context after the complete performance, during the music, or
 explicitly add a silent introduction.

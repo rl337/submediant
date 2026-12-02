@@ -5,7 +5,7 @@ implemented; the electrical/acoustic terminology choice is still proposed.
 
 Story ID: `signal_waveform_requires_amplification`
 
-Persona: studio author.
+Persona: [Fangore](../../personas.md#fangore--integration-developer) — studio author.
 
 I cannot accidentally plug an unamplified pickup or generator signal into a port
 expecting amplified audio. I can process that low-level signal first, then route it
@@ -20,7 +20,7 @@ execution counters, source paths and output preservation (SIG-01–04).
 
 Story ID: `signal_nested_conversion_is_visible`
 
-Persona: equipment designer.
+Persona: [Fangore](../../personas.md#fangore--integration-developer) — equipment designer.
 
 I can package conversion equipment inside a larger device without losing its
 signal contract. Invalid internal connections are rejected just like external
@@ -35,7 +35,7 @@ converter, summing and hidden-boundary cases (SIG-02/03).
 
 Story ID: `signal_recorded_type_survives_storage`
 
-Persona: producer reusing a recording.
+Persona: [Bob](../../personas.md#bob--listener-and-remixer) — producer reusing a recording.
 
 Saving low-level signal samples does not let me bypass the equipment they need.
 My reusable recorded performances describe the actual compatible audio they carry,
@@ -54,7 +54,7 @@ amplifier onto an acoustic instrument or claim an unmodeled speaker conversion.
 
 Story ID: `signal_logic_controls_without_becoming_sound`
 
-Persona: equipment designer.
+Persona: [Fangore](../../personas.md#fangore--integration-developer) — equipment designer.
 
 I can use a logical gate to control a processor and distinguish its held state from
 a trigger. I can connect explicit logic operators without accidentally summing
@@ -69,7 +69,7 @@ conversion/fan-in negatives and block-size parity (SIG-07/08/10).
 
 Story ID: `signal_music_has_outputs_and_inputs`
 
-Persona: composer building a reusable instrument rig.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — composer building a reusable instrument rig.
 
 I can connect a sequencer's music output to an instrument and place a transposer
 between them. A trigger can create a note through a configured sequencer, while

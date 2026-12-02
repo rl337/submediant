@@ -5,7 +5,7 @@ example uses existing capture services; the new Performance API is not implement
 
 Story ID: `recorded_performance_remaster`
 
-Persona: mastering engineer.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — mastering engineer.
 
 I can give the mastering rack a saved performance, choose its recorded output and
 make another master without performing or recording it again. I can distinguish a
@@ -23,7 +23,7 @@ execution and independent master reconstruction (PERF-01/02/05/06).
 
 Story ID: `recorded_performance_composite_rooms`
 
-Persona: producer.
+Persona: [Bob](../../personas.md#bob--listener-and-remixer) — producer.
 
 I can combine a booth-recorded part with performances captured in other rooms,
 place them together in time and set their contribution before mastering the
@@ -40,7 +40,7 @@ clock/layout failures, bounded resolution and unchanged parents (PERF-03–07).
 
 Story ID: `recorded_performance_repeated_placement`
 
-Persona: composer.
+Persona: [Bob](../../personas.md#bob--listener-and-remixer) — composer.
 
 I can reuse a recorded phrase several times in one arrangement, with explicit
 positions and levels, while keeping one immutable source recording.
@@ -55,7 +55,7 @@ failure and separate master/composite rebuild checks (PERF-03/04/06).
 
 Story ID: `recorded_performance_padded_booth`
 
-Persona: recordist.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — recordist.
 
 I can record an isolated part in a small padded booth, reuse that recording and
 combine it with another room's performance. I can see which treatment and

@@ -2,7 +2,7 @@
 
 Story ID: `production_saved_recording`
 
-Persona: recordist.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — recordist.
 
 I can close a recording session and keep its microphone tracks, original inputs
 and provenance. I can see what every artifact represents without interpreting its
@@ -16,7 +16,7 @@ concurrent mutation, failure preservation and interrupted-build recovery tests.
 
 Story ID: `production_saved_mix_revision`
 
-Persona: mix engineer.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — mix engineer.
 
 I can save a second mix of the same recording, change its balance and placement,
 and reproduce either revision without performing or recording again. Each mix

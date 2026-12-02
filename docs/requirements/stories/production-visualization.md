@@ -16,7 +16,7 @@ not executed production observations or completed renderer acceptance. Requireme
 `tests/test_equipment_representation.py`, `tests/test_schematic_symbols.py` and
 `scripts/check_equipment_views.py`. Complete cross-mode acceptance remains planned.
 
-**Choose a readable representation** — V1. Persona: equipment author.
+**Choose a readable representation** — V1. Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — equipment author.
 
 I can give an instrument or processor an intentionally designed symbol, compact face or detailed graph. When space is limited, the layout selects a suitable representation so labels and controls remain readable.
 
@@ -34,7 +34,7 @@ planned owning services, not a settled public API.
 `tests/test_equipment_representation.py`, `tests/test_schematic_symbols.py` and
 `scripts/check_equipment_views.py`. Complete cross-mode acceptance remains planned.
 
-**Read a consistent schematic** — V1. Persona: audio engineer.
+**Read a consistent schematic** — V1. Persona: [Pete](../../personas.md#pete--studio-engineer) — audio engineer.
 
 I can follow the actual signal path using familiar functional symbols, clear labels and distinct kinds of connections. I can distinguish a crossing from a connection without relying on color.
 
@@ -52,7 +52,7 @@ planned owning services, not a settled public API.
 `tests/test_equipment_representation.py`, `tests/test_schematic_symbols.py` and
 `scripts/check_equipment_views.py`. Complete cross-mode acceptance remains planned.
 
-**Recognize equipment across views** — V1/V3. Persona: production author.
+**Recognize equipment across views** — V1/V3. Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — production author.
 
 I can show the same instrument in a schematic, a physical view and an expanded graph while hearing exactly the same recording.
 
@@ -65,7 +65,7 @@ planned owning services, not a settled public API.
 
 ## visual_retained_observations
 
-**Recompose without making the sound again** — V2. Persona: rendering developer.
+**Recompose without making the sound again** — V2. Persona: [Fangore](../../personas.md#fangore--integration-developer) — rendering developer.
 
 I can reopen a retained production and make new views even when its instruments are no longer running. If data is missing, I learn which view is unavailable before rendering.
 
@@ -81,7 +81,7 @@ for the revised V2/V3 purpose and observation inputs.
 
 ## visual_purpose_independent_output
 
-**Choose purpose separately from size** — V3. Persona: composer.
+**Choose purpose separately from size** — V3. Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — composer.
 
 I can present any of the six experiment/performance presets in scratch or release mode at a size and projection suited to my audience. Changing the picture does not change the recording.
 
@@ -94,7 +94,7 @@ planned owning services, not a settled public API.
 
 ## visual_independent_modes
 
-**Watch one aspect of a production** — V3. Persona: curious listener.
+**Watch one aspect of a production** — V3. Persona: [Alice](../../personas.md#alice--everyday-listener) — curious listener.
 
 I can watch instrument internals, the musical performance, physical acoustics, recording, mixing, mastering, listening analysis or editorial context independently. I can combine the views when there is room.
 
@@ -107,7 +107,7 @@ planned owning services, not a settled public API.
 
 ## visual_actual_equipment_only
 
-**Show the setup actually used** — V3. Persona: recording engineer.
+**Show the setup actually used** — V3. Persona: [Pete](../../personas.md#pete--studio-engineer) — recording engineer.
 
 I can show microphone, DI or digital capture truthfully. Mixing, effects and mastering appear when the performance uses them.
 
@@ -120,7 +120,7 @@ planned owning services, not a settled public API.
 
 ## visual_isolated_performance
 
-**Present an isolated recording** — V3. Persona: solo musician.
+**Present an isolated recording** — V3. Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — solo musician.
 
 I can present a solo performance in a padded booth with the actual instrument, musical activity, capture and output visible at useful detail.
 
@@ -133,7 +133,7 @@ planned owning services, not a settled public API.
 
 ## visual_component_specific_readout
 
-**See what each processor does** — V4. Persona: mastering engineer.
+**See what each processor does** — V4. Persona: [Pete](../../personas.md#pete--studio-engineer) — mastering engineer.
 
 I can see an EQ response, microphone polar pattern or compression transfer and measured reduction where those observations are available. Numeric values and meters use space deliberately.
 
@@ -146,7 +146,7 @@ planned owning services, not a settled public API.
 
 ## visual_expand_instrument
 
-**Give an instrument its own detailed region** — V4/V5. Persona: instrument designer.
+**Give an instrument its own detailed region** — V4/V5. Persona: [Taloneth](../../personas.md#taloneth--instrument-model-evaluator) — instrument designer.
 
 I can explore a full instrument graph in a dedicated region while preserving its place in the overall production.
 
@@ -159,7 +159,7 @@ planned owning services, not a settled public API.
 
 ## visual_maximal_360
 
-**Fill a panorama with meaningful views** — V5. Persona: production designer.
+**Fill a panorama with meaningful views** — V5. Persona: [Jill McCormick](../../personas.md#jill-mccormick--presentation-reviewer) — production designer.
 
 I can arrange dedicated instrument graphs, physical rooms/materials, microphones, used engineering and liner notes around a comprehensive production, then choose useful flat subsets.
 
@@ -172,7 +172,7 @@ planned owning services, not a settled public API.
 
 ## visual_editorial_context
 
-**Learn who and what made the recording** — V3/V5. Persona: listener reading liner notes.
+**Learn who and what made the recording** — V3/V5. Persona: [Alice](../../personas.md#alice--everyday-listener) — listener reading liner notes.
 
 I can read authored credits, instrument descriptions and recording context alongside the performance or in a separate editorial view.
 
@@ -185,7 +185,7 @@ planned owning services, not a settled public API.
 
 ## visual_turn_and_listen
 
-**Hear sound in a stable world while looking around** — V6. Persona: youtube360 listener.
+**Hear sound in a stable world while looking around** — V6. Persona: [Alice](../../personas.md#alice--everyday-listener) — youtube360 listener.
 
 I can turn toward instruments in a spherical production and hear the authored spatial sound remain aligned with the room. The analysis view describes the branch I actually hear.
 
@@ -200,7 +200,7 @@ planned owning services, not a settled public API.
 
 ## visual_component_exposure
 
-**Persona:** production author. **Title:** choose each component's exposure per view.
+**Persona:** [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — production author. **Title:** choose each component's exposure per view.
 I can show the same equipment as a symbol, a face or an internal graph in different
 views, while keeping the actual sound and readable labels unchanged.
 
