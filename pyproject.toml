@@ -11,9 +11,9 @@ dependencies = ["numpy>=1.24", "pyiv>=1.1.1,<2", "scipy>=1.10,<2"]
 
 [project.optional-dependencies]
 docs = ["sphinx>=8,<9", "Pillow>=10"]
-video = ["Pillow>=10", "unchartable[pillow]==0.1.0"]
-charts = ["unchartable[pillow]==0.1.0"]
-research = ["soundfile>=0.13,<0.14", "unchartable[pillow]==0.1.0", "matplotlib>=3.8,<4"]
+video = ["Pillow>=10", "unchartable[pillow]==0.2.0"]
+charts = ["unchartable[pillow]==0.2.0"]
+research = ["soundfile>=0.13,<0.14", "unchartable[pillow]==0.2.0", "matplotlib>=3.8,<4"]
 
 [project.scripts]
 submediant = "submediant.cli:main"

@@ -1,10 +1,30 @@
 # Unchartable adoption
 
-Submediant now uses the released `unchartable[pillow]==0.1.0` for six research
+Submediant now uses the released `unchartable[pillow]==0.2.0` for six research
 report paths and the default retained-equipment vector artwork. It is not yet a
 complete replacement for native equipment layout or animated video widgets. This assessment uses the installed PyPI
 wheel and the sibling Unchartable source, rather than assuming the package's
 Submediant adapters cover every current consumer contract.
+
+## 0.2.0 upgrade
+
+The `charts`, `research` and `video` extras now pin 0.2.0. Existing report and
+retained-equipment wiring stays in place. The released package passed all nine
+existing chart/artwork tests before upgrading the project environment.
+
+The new `RenderSession.render_rgba()` API returns caller-owned Pillow images;
+a probe confirmed exact decoded-PNG equality and mutation isolation. Reusable
+sessions expose bounded caches and backend/font metadata. The transparent red
+text probe now preserves red at 255 along partially transparent edges. These
+APIs are available for a future animated-widget migration; the current physical
+video boards have not been migrated in this dependency upgrade.
+
+Remaining requests are tracked in
+[Unchartable issue #5](https://github.com/rl337/unchartable/issues/5): compact
+observation components, diverging/symmetric-log scales, measured graph bodies
+and anchors, edge-label sizing, symbol metadata and dense categorical labels.
+The original acoustic-label failure below was observed with 0.1.0; it is not a
+confirmed 0.2.0 regression. The core raw-raster request is satisfied in 0.2.0.
 
 ## Installed scope
 
@@ -54,7 +74,7 @@ save_report('build/comparison.svg', (chart,), config=ReportChartConfig)
 Panels reserve 944 × 520 pixels by default, with an explicit `panel_width` override
 for dense labels. Broad mechanism reports use 2200 pixels; reference-band reports
 use 1500 per panel. Layout happens before rendering, without shrinking an already
-painted chart. Multi-line/rotated categorical labels are not available in 0.1.0;
+painted chart. Multi-line/rotated categorical labels are not available in 0.2.0;
 wider native panels preserve all labels.
 
 ## Default equipment wiring
@@ -97,7 +117,7 @@ proposed upstream compact components and in-place video API therefore remain use
 | Acoustic route labels | `studio_graph(studio, acoustic_labels=True)` on that same fixture fails in a 1900 × 1450 Figure with “Connection label has no clear space”. Unlabelled rendering works. Needs measured label-aware routing, explicit larger gaps, or a reported required extent. |
 | Recursive equipment views | `component_graph` shows immediate children and boundary ports. Current Submediant views also require recursive overrides, inner/outer occurrences, exact chosen signals, omissions and coverage metadata. Those semantics remain local. |
 | Schematic symbol catalogue | Unchartable contains the transferred vector vocabulary, but its `resolve()` returns an ID. Submediant needs a metadata record with family, parent, anchors, identity and SVG definitions. Replacing imports directly would break that contract. |
-| Physical equipment/video | Shared connection skins are useful, but current boards own rotated sockets, native footprints, obstacle validation, frame clocks and skin-specific controls. The Pillow backend returns encoded PNG bytes; a raw-image/in-place scene API is preferable before per-frame adoption. |
+| Physical equipment/video | Shared connection skins are useful, but current boards own rotated sockets, native footprints, obstacle validation, frame clocks and skin-specific controls. 0.2.0 provides raw RGBA images and reusable sessions; per-frame adoption still needs consumer geometry and visual qualification. |
 | Room/context illustrations | Physical placements, acoustic lineage and view provenance remain Submediant concerns. Shared scene primitives can eventually paint them, but `studio_graph` is not a physical room map. |
 
 ## Proposed upstream changes
@@ -115,12 +135,13 @@ proposed upstream compact components and in-place video API therefore remain use
 4. Support measured custom node bodies, explicit port anchors and returned geometry
    so Submediant can preserve its occurrence/coverage manifest while sharing layout.
    Recursive expansion policies remain owned by Submediant.
-5. Expose a supported Pillow image or draw-into-target API, with bounded caching and
-   clipping, to avoid a PNG encode/decode cycle for every animated widget.
+5. **Core request satisfied in 0.2.0:** raw Pillow RGBA images and reusable sessions
+   with bounded caching avoid a PNG encode/decode cycle for every animated widget.
+   Consumer integration remains future work; no draw-into-target API is assumed.
 6. Support wrapped/rotated category labels and per-observation bar colours where
    consumers need dense reports or deliberate categorical highlighting.
 
-These are proposed package changes, not implemented capabilities. No changes to
+Except for item 5, these remain upstream requests; see issue #5 above. No changes to
 the sibling Unchartable checkout or published distribution are part of this patch.
 Retained equipment views use shared vector artwork, while their semantic
 layout and provenance remain Submediant-owned; they do not use a topology-only
@@ -157,3 +178,18 @@ not the still-local animated physical boards.
 
 The final full suite after default equipment wiring completed 1,084 tests
 successfully, with four skips (`build/unchartable-adoption/wiring-full-suite.log`).
+
+0.2.0 upgrade validation: the full suite completed 1084 tests successfully
+with 4 skips (`build/unchartable-0.2-review/full-suite.log`). A fresh-process
+check also confirmed that audio-only imports load neither Unchartable nor Pillow.
+
+Visual smoke check after the upgrade: five synthetic report entrypoints and
+14 retained equipment views rendered successfully. Inspection covered grouped
+bars, reference lines, logarithmic plots with missing-data gaps, schematics,
+minimal/face/numeric views, meters including silence, polar plots, recursive
+internals, waveforms and spectra. No obvious clipping or missing artwork was
+observed in those samples. The equipment proof disabled audio execution during
+view rendering and verified unchanged retained artifact hashes. PNG report
+proofs, rasterized equipment SVGs and contact sheets are under
+`build/unchartable-0.2-review/`. This is representative static rendering
+qualification, not an exhaustive visual review of every study or animated board.
