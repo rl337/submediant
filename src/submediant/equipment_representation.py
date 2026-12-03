@@ -105,7 +105,7 @@ class _Edge:
 
 
 class EquipmentViewRenderer:
-    implementation_id='submediant.equipment-representations-v3-unchartable'
+    implementation_id='submediant.equipment-representations-v4-native-observations'
     def __init__(self,symbols: SchematicSymbols,typography: ViewTypography,layouts: ComponentRepresentationLayouts,artwork: EquipmentChartArtwork):
         self.symbols,self.typography,self.layouts=symbols,typography,layouts
         self.artwork=artwork
@@ -169,7 +169,8 @@ class EquipmentViewRenderer:
                 if request.plot is ComponentPlot.WAVEFORM:
                     # One interval per horizontal pixel; extrema preserve short peaks.
                     bins=np.array_split(values,min(256,len(values)))
-                    plot=('waveform',tuple((float(np.min(b)),float(np.max(b))) for b in bins))
+                    plot=('waveform',tuple((float(np.min(b)),float(np.max(b))) for b in bins),
+                          tuple(float(v) for v in np.r_[0,np.cumsum([len(b) for b in bins])]+options.start_frame))
                     lines=(request.signal.port+' / actual retained waveform',f'Frames {options.start_frame}:{options.stop_frame} @ {rate} Hz','Time (ms) / linear amplitude')
                 else:
                     require(len(values)>=2,'Spectrum needs at least two retained samples')
@@ -337,21 +338,22 @@ class EquipmentViewRenderer:
     def _signal_plot(self,c,bottom,txt,options,rate):
         """Display bounded interval extrema/power, retaining explicit axes/units."""
         x=c.x+96;y=bottom+len(c.lines)*26+18;width=c.width-126;height=140
-        out=[];segments=[]
+        out=[]
         if c.plot[0]=='waveform':
             values=c.plot[1];peak=max((abs(v) for pair in values for v in pair),default=0);scale=max(peak,1e-12)
-            for i,(lo,hi) in enumerate(values):
-                cx=x+(i+.5)*width/len(values)
-                segments.append(((cx,y+height/2-hi/scale*height/2),(cx,y+height/2-lo/scale*height/2)))
+            edges=tuple(frame/rate*1000 for frame in c.plot[2])
+            artwork=self.artwork.waveform((x,y,width,height),edges,values,(-scale,scale))
             out.extend((txt(c.x+8,y+14,f'{peak:.2g}'),txt(c.x+8,y+height,f'{-peak:.2g}'),txt(x,y+height+24,f'{options.start_frame/rate*1000:.3g}'),txt(x+width-60,y+height+24,f'{options.stop_frame/rate*1000:.3g} ms')))
         else:
             values=np.array(c.plot[1]);db=10*np.log10(np.maximum(values,1e-120));ceiling=max(0,float(np.max(db)));floor=ceiling-120
-            groups=np.array_split(db,min(256,len(db)));points=[]
-            for i,g in enumerate(groups):
-                v=max(floor,float(np.max(g)));points.append((x+(i+.5)*width/len(groups),y+(ceiling-v)/120*height))
-            segments.append(tuple(points))
+            groups=np.array_split(np.arange(len(db)),min(256,len(db)))
+            magnitudes=tuple(max(floor,float(np.max(db[g]))) for g in groups)
+            # Use actual FFT-bin centres, including unequal final aggregation bins.
+            n=options.stop_frame-options.start_frame
+            positions=tuple(float(np.mean(g))*rate/n for g in groups)
+            artwork=self.artwork.spectrum((x,y,width,height),positions,magnitudes,(0,rate/2),(floor,ceiling))
             out.extend((txt(c.x+8,y+14,f'{ceiling:g}'),txt(c.x+8,y+height,f'{floor:g}'),txt(x,y+height+24,'0'),txt(x+width-95,y+height+24,f'{rate/2:g} Hz')))
-        return [self.artwork.signal((x,y,width,height),segments),*out]
+        return [artwork,*out]
 
     def _size(self,cards,edges):
         gutter=40+len(edges)*10
@@ -492,6 +494,10 @@ class EquipmentViewConfig(Config):
         from pyiv import get_injector
         from unchartable.renderers.base import Renderer
         return get_injector(self.get_chart_config_class()).inject(Renderer)
+    def get_chart_figures(self):
+        from pyiv import get_injector
+        from unchartable import FigureService
+        return get_injector(self.get_chart_config_class()).inject(FigureService)
     def get_typography_class(self):return ViewTypography
     def get_typography_options(self):return ViewTypographyOptions()
     def get_renderer_class(self):return EquipmentViewRenderer
@@ -500,6 +506,8 @@ class EquipmentViewConfig(Config):
         super().configure()
         from unchartable import SchematicSymbols as SharedGlyphs
         from unchartable.renderers.base import Renderer
+        from unchartable import FigureService
+        self.register(FigureService,self.get_chart_figures,singleton=True)
         self.register(Renderer,self.get_chart_renderer,singleton=True)
         self.register(SharedGlyphs,SharedGlyphs,singleton=True)
         self.register(EquipmentChartArtwork,self.get_chart_artwork_class(),singleton=True)

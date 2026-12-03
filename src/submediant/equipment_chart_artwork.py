@@ -1,19 +1,43 @@
 """Unchartable vector output for native retained-equipment footprints.
 
-Submediant owns observations and geometry; this boundary only serializes shared
-scene primitives. It never acquires samples or changes a measurement scale.
+Submediant owns observations and outer layout; native compact components and
+scene primitives own drawing. No samples are acquired or renormalized here.
 """
 import xml.etree.ElementTree as ET
-from unchartable.scene import Scene, Path, Rectangle, Polyline
+from types import MappingProxyType
+from unchartable import Scene, Group, CompactWaveform, CompactSpectrum, FigureService
+from unchartable.scene import Path, Rectangle
+from unchartable.components import LayoutContext
 from unchartable.renderers.base import Renderer
 from unchartable import SchematicSymbols as SharedGlyphs
-from .schematic_symbols import SchematicSymbols
+from .schematic_symbols import SchematicSymbols, SchematicSymbol
 from .component_model import identity
 
 
 class EquipmentChartArtwork:
-    def __init__(self, renderer: Renderer):
+    def __init__(self, renderer: Renderer, figures: FigureService):
         self.renderer = renderer
+        self.figures = figures
+
+    def observation(self, box, component):
+        """Arrange a native compact component in the existing retained viewport."""
+        x, y, width, height = box
+        context = LayoutContext(self.renderer, self.figures.chart_layout,
+                                self.figures.skin, self.figures.graphs, self.figures.composer)
+        items = component.arrange(context, width, height)
+        border = Path((('M',0,0),('L',width,0),('L',width,height),
+                       ('L',0,height),('Z',)), stroke='#000000')
+        # Native compact geometry is bounded. Avoid per-fragment clip IDs, which
+        # would collide when several independently encoded fragments are joined.
+        return self.fragment((Group((border, *items), x, y),),
+                             int(x+width+1), int(y+height+1))
+
+    def waveform(self, box, edges, extrema, domain):
+        return self.observation(box, CompactWaveform(tuple(edges),
+            tuple(pair[0] for pair in extrema), tuple(pair[1] for pair in extrema), domain))
+
+    def spectrum(self, box, positions, values, x_domain, domain):
+        return self.observation(box, CompactSpectrum(tuple(positions), tuple(values), x_domain, domain))
 
     def fragment(self, items, width, height):
         result = self.renderer.render(Scene(width, height, tuple(items)))
@@ -21,13 +45,6 @@ class EquipmentChartArtwork:
             raise ValueError('Equipment artwork requires an SVG renderer')
         root = ET.fromstring(result.data)
         return ''.join(ET.tostring(child, encoding='unicode') for child in root)
-
-    def signal(self, box, segments):
-        x, y, width, height = box
-        border = Path((('M',x,y),('L',x+width,y),('L',x+width,y+height),
-                       ('L',x,y+height),('Z',)), stroke='#000000')
-        items = (border, *(Polyline(tuple(points), '#000000', 1) for points in segments))
-        return self.fragment(items, int(x+width+1), int(y+height+1))
 
     def meter(self, box, fraction):
         x, y, width, height = box
@@ -38,20 +55,23 @@ class EquipmentChartArtwork:
 
 
 class SharedSchematicSymbols(SchematicSymbols):
-    """Keep domain metadata and aliases; draw glyphs from the shared catalogue."""
-    implementation_id = 'submediant.unchartable-symbols-v1'
+    """Adapt native catalogue records to the existing local view contract."""
+    implementation_id = 'submediant.unchartable-symbols-v2-native-metadata'
 
     def __init__(self, artwork: EquipmentChartArtwork, glyphs: SharedGlyphs):
-        super().__init__()
+        records = tuple(glyphs.metadata(key) for key in glyphs.ids)
+        self.symbols = tuple(SchematicSymbol(r.canonical_id, r.label, r.family, r.parent,
+            tuple((int(x*64),int(y*64)) for _,x,y in r.anchors)) for r in records)
+        self._by_id = MappingProxyType({s.id:s for s in self.symbols})
+        self._aliases = MappingProxyType({alias:r.canonical_id for r in records for alias in r.aliases})
         definitions = ET.Element('defs')
         # Routing owns its arrow semantics; glyph geometry comes from Unchartable.
-        legacy = ET.fromstring(self._definitions)
-        for element in legacy:
-            if element.tag.rsplit('}',1)[-1] == 'marker':
-                definitions.append(element)
+        marker = ET.SubElement(definitions, 'marker', id='arrow', viewBox='0 0 10 10',
+            refX='9', refY='5', markerWidth='6', markerHeight='6', orient='auto-start-reverse')
+        ET.SubElement(marker, 'path', d='M1 1 L9 5 L1 9 Z', fill='black', stroke='none')
         for symbol in self.symbols:
             node = ET.SubElement(definitions,'symbol',id=symbol.id,viewBox='0 0 64 64')
             fragment = artwork.fragment(glyphs.geometry(symbol.id),64,64)
             node.extend(ET.fromstring('<g>'+fragment+'</g>'))
         self._definitions = ET.tostring(definitions,encoding='unicode')
-        self.identity = identity((self.identity,self.implementation_id,self._definitions))
+        self.identity = identity((glyphs.content_identity,self.implementation_id,self._definitions))

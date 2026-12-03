@@ -22,17 +22,44 @@ class EquipmentChartArtworkTests(unittest.TestCase):
         self.assertFalse(any(n.tag.rsplit('}',1)[-1]=='text' for n in root.iter()))
         self.assertEqual(symbols.identity,get_injector(EquipmentViewConfig()).inject(SchematicSymbols).identity)
 
-    def test_signal_extrema_and_meter_fraction_survive_serialization(self):
+    def test_native_observations_keep_bins_gaps_and_bounds(self):
+        from unchartable import CompactWaveform, CompactSpectrum
+        from unittest.mock import patch
         artwork = get_injector(EquipmentViewConfig()).inject(EquipmentChartArtwork)
-        cases = (
-            (artwork.signal((10,20,100,140),(((15,20),(15,160)),)), 'polyline', 'points', '15,20 15,160'),
-            (artwork.meter((10,20,100,20),.25), 'rect', 'width', '25.0'),
-        )
-        for fragment,kind,attribute,expected in cases:
-            with self.subTest(kind=kind):
-                root=ET.fromstring('<g>'+fragment+'</g>')
-                node=next(n for n in root.iter() if n.tag.rsplit('}',1)[-1]==kind)
-                self.assertEqual(node.attrib[attribute],expected)
+        with patch.object(artwork, 'observation', wraps=artwork.observation) as draw:
+            fragment=artwork.waveform((10,20,100,140),(0,1,4,6),((-1,.5),(None,None),(-.5,1)),(-1,1))
+            model=draw.call_args.args[1]
+            self.assertIsInstance(model,CompactWaveform)
+            self.assertEqual(model.edges,(0,1,4,6))
+            self.assertEqual(model.minima,(-1,None,-.5))
+            root=ET.fromstring('<g>'+fragment+'</g>')
+            bins=[n for n in root.iter() if n.tag.rsplit('}',1)[-1]=='rect']
+            # The two visible bins retain their unequal supplied widths.
+            widths=[float(n.attrib['width']) for n in bins if float(n.attrib['width'])<100]
+            self.assertAlmostEqual(widths[-1]/widths[-2],2)
+            spectrum=artwork.spectrum((10,200,200,140),(20,100,1000),(-90,None,-10),(0,12000),(-120,0))
+            combined=ET.fromstring('<g>'+fragment+spectrum+'</g>')
+            ids=[n.attrib['id'] for n in combined.iter() if 'id' in n.attrib]
+            self.assertEqual(len(ids),len(set(ids)), 'Composed plots must not reuse SVG IDs')
+            model=draw.call_args.args[1]
+            self.assertIsInstance(model,CompactSpectrum)
+            self.assertEqual(model.positions,(20,100,1000))
+            self.assertEqual(model.values,(-90,None,-10))
+            self.assertEqual(model.domain,(-120,0))
+        root=ET.fromstring('<g>'+artwork.meter((10,20,100,20),.25)+'</g>')
+        bar=next(n for n in root.iter() if n.tag.rsplit('}',1)[-1]=='rect')
+        self.assertEqual(float(bar.attrib['width']),25)
+
+    def test_native_catalogue_does_not_load_legacy_assets(self):
+        from unittest.mock import patch
+        from unchartable import SchematicSymbols as NativeSymbols
+        with patch('submediant.schematic_symbols.files',side_effect=AssertionError('legacy catalogue read')):
+            symbols=get_injector(EquipmentViewConfig()).inject(SchematicSymbols)
+        native=NativeSymbols()
+        for record in symbols.symbols:
+            metadata=native.metadata(record.id)
+            self.assertEqual(record.anchors,tuple((int(x*64),int(y*64)) for _,x,y in metadata.anchors))
+            for alias in metadata.aliases:self.assertEqual(symbols.resolve(alias),record)
 
     def test_chart_config_override_reaches_default_equipment_renderer(self):
         from unchartable import ChartConfig

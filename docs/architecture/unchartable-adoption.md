@@ -1,12 +1,51 @@
 # Unchartable adoption
 
-Submediant now uses the released `unchartable[pillow]==0.2.0` for six research
+Submediant now uses the released `unchartable[pillow]==0.3.0` for six research
 report paths and the default retained-equipment vector artwork. It is not yet a
 complete replacement for native equipment layout or animated video widgets. This assessment uses the installed PyPI
 wheel and the sibling Unchartable source, rather than assuming the package's
 Submediant adapters cover every current consumer contract.
 
-## 0.2.0 upgrade
+## Native 0.3.0 integration
+
+The `charts`, `research` and `video` extras pin published 0.3.0. Reports use
+native Chart/Series/Axis models, Figure/ChartView components and FigureService.
+Retained equipment plots now use CompactWaveform and CompactSpectrum rather
+than consumer-generated drawing segments. The caller supplies measured extrema,
+actual bin edges in milliseconds, FFT-bin positions in Hz and explicit amplitude
+or dB domains. Missing bins/observations remain missing. Aggregation, Hann FFT,
+RMS/peak calculation and observation clocks stay with Submediant.
+
+SharedSchematicSymbols now builds the local immutable record interface from
+Unchartable's public metadata(), ids and content_identity. All four normalized
+anchors map to the existing 64-unit viewport slots. Default equipment rendering
+no longer reads the local symbol JSON/SVG. The local catalogue remains available
+for callers of the standalone audio-independent SchematicSymbols API. Routing's
+arrow marker and local record adaptation remain Submediant responsibilities.
+
+Compact component arrangement uses the FigureService's configured skin, layout
+and graph services, plus the existing renderer override. `get_chart_figures()`
+is the injectable service hook; `get_chart_config_class()` continues to select
+fonts, skin and output. Continuous horizontal meters intentionally retain their
+existing continuous scale using native scene primitives; substituting the new
+segmented vertical CompactMeter would change their display semantics.
+
+No production file imports or calls `SubmediantDiagramService`, `studio_graph`,
+`component_graph` or `submediant_skin` from Unchartable. Recursive exposure,
+selected ports, omission/coverage manifests and audio provenance remain in this
+application. The graph adapter was evaluated in disposable probes only, so it
+requires no replacement production path. Unchartable 0.3.0 still imports and
+registers its compatibility service internally; removing that registration is
+part of upstream retirement, not a downstream dependency on the shim.
+
+Renderer and symbol implementation identities were advanced for the new artwork.
+Existing frozen audio and completed export identities are not rewritten. The
+historical assessments below describe earlier integrations and are superseded
+by this section. Native scientific heatmaps, dense category labels and graph
+plans are available for later migrations of additional studies; this migration
+does not claim all legacy Matplotlib scripts or animated boards were replaced.
+
+## 0.2.0 upgrade (historical)
 
 The `charts`, `research` and `video` extras now pin 0.2.0. Existing report and
 retained-equipment wiring stays in place. The released package passed all nine
@@ -193,3 +232,21 @@ view rendering and verified unchanged retained artifact hashes. PNG report
 proofs, rasterized equipment SVGs and contact sheets are under
 `build/unchartable-0.2-review/`. This is representative static rendering
 qualification, not an exhaustive visual review of every study or animated board.
+
+Published 0.3.0 validation: 26 focused consumer tests and 21 upstream adoption
+regression tests passed against the installed wheel (no sibling source override).
+All 53 symbol anchors match the local contract. The real labelled studio rendered
+in SVG/PNG, and the retained-equipment proof generated 14 views with audio
+execution disabled and unchanged artifact hashes. Audio-only imports remain
+isolated. Logs and proofs are under `build/unchartable-0.3-review/`. The full audio
+suite was last run for the 0.2.0 upgrade; it was not repeated for this focused
+rendering dependency verification.
+
+Native migration validation: the full suite completed 1,085 tests successfully
+with four skips (`build/unchartable-0.3-review/native-full-suite.log`). After
+removing unnecessary fragment clipping to avoid duplicate SVG clip IDs, the
+focused geometry/catalogue/exposure checks and 14-view retained proof passed
+again. Retained audio hashes remain unchanged; representative waveform/spectrum
+renders were visually inspected. Upstream retirement is tracked in
+[issue #8](https://github.com/rl337/unchartable/issues/8). Generic rendering APIs
+and regression fixtures must remain available when retiring compatibility exports.
