@@ -2,6 +2,16 @@
 import tempfile
 from pathlib import Path
 import unittest
+
+# Only the absent optional package is skippable. An installed old/broken API
+# must fail collection, otherwise CI can pass without testing pack adoption.
+try:
+    import unchartable
+except ModuleNotFoundError as exc:
+    if exc.name != 'unchartable':
+        raise
+    raise unittest.SkipTest('Install the charts/skins extra') from exc
+
 from unchartable import Figure, NumericValue, NumericWidget, PillowChartConfig, render, export_skin_pack, load_skin_pack
 from unchartable.skin_pack import load_packaged_skin_pack
 
