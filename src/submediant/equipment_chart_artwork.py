@@ -30,7 +30,7 @@ class EquipmentChartArtwork:
             self.figures.skin,
             self.figures.graphs,
             self.figures.composer,
-            self.figures.skin_pack,
+            skin_pack=self.figures.skin_pack,
         )
         items = component.arrange(context, width, height)
         border = Path((('M',0,0),('L',width,0),('L',width,height),

@@ -60,7 +60,8 @@ on Python 3.11+; the `research`, `video`, and `skins` extras also include it.
 Default retained equipment views use its symbols and vector drawing for meters
 and signal plots. On the SVG Skin Pack v1 adoption branch, Unchartable is pinned
 to the [PR #13](https://github.com/rl337/unchartable/pull/13) merge SHA until a
-0.4.x release; do not merge that pin to `main` early. Audio-only installation
+published release and resolution of [authored SVG loading](https://github.com/rl337/unchartable/issues/14);
+do not merge that pin to `main` early. Audio-only installation
 continues to support Python 3.10. See the [adoption assessment](docs/architecture/unchartable-adoption.md)
 for migrated reports, examples and equipment-rendering gaps.
 

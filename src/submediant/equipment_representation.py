@@ -498,8 +498,11 @@ class EquipmentViewConfig(Config):
         return get_injector(self.get_chart_config_class()).inject(Renderer)
     def get_chart_figures(self):
         from pyiv import get_injector
-        from unchartable import FigureService
-        return get_injector(self.get_chart_config_class()).inject(FigureService)
+        from unchartable import FigureService, SkinPack
+        injector = get_injector(self.get_chart_config_class())
+        # Do not let FigureService optional injection swallow pack load errors.
+        injector.inject(SkinPack)
+        return injector.inject(FigureService)
     def get_typography_class(self):return ViewTypography
     def get_typography_options(self):return ViewTypographyOptions()
     def get_renderer_class(self):return EquipmentViewRenderer

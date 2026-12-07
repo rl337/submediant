@@ -11,18 +11,107 @@ video widgets. This assessment uses the installed package (PyPI historically;
 git pin on the pack branch), rather than assuming Submediant adapters cover
 every current consumer contract.
 
-## SVG Skin Pack v1 (post-#13 pin)
+## SVG Skin Pack v1 qualification (PR #6)
 
-Chrome for Unchartable `Window` / `Button` comes from packaged `svg-skin-pack/v1`
-artifacts via `ChartConfig.get_skin_pack()` and the Python loader — not from
-removed `WidgetSkin.window_chrome` / `button` methods. `ReportChartConfig` and
-`EquipmentViewConfig` inherit that hook. `EquipmentChartArtwork` passes
-`figures.skin_pack` into `LayoutContext` so compact observation layout shares the
-same pack-aware context. Non-conformant packs fail validation/load hard.
+The branch pins upstream `d082e81fa2fd755748da880b11d6d2398ca08892`.
+It passes `FigureService.skin_pack` into the equipment `LayoutContext` and
+supports an external directory or local `.skinpack`/ZIP through the existing
+`ChartConfig.get_skin_pack()` hook. No new registry or song-level skin field is
+needed. HTTP download, immutable asset storage and digest verification remain
+host responsibilities; the Python loader accepts filesystem paths, not URLs.
 
-Chart series paint still uses `WidgetSkin` / `palette_skin` tokens. Submediant’s
-own `EquipmentSkin*` families (Atomcore, LedCity, …) remain local Pillow board
-renderers and are not Unchartable skin packs.
+```python
+from pathlib import Path
+from unchartable import load_skin_pack
+from submediant.report_charts import ReportChartConfig
+from submediant.equipment_representation import EquipmentViewConfig
+
+class StudioCharts(ReportChartConfig):
+    def get_skin_pack(self):
+        return load_skin_pack(Path("assets/studio.skinpack"))
+
+class StudioViews(EquipmentViewConfig):
+    def get_chart_config_class(self):
+        return StudioCharts
+```
+
+The example expects an already downloaded/validated distribution artifact at
+that path. For PNG reports, subclass `PNGReportChartConfig` instead. Equipment
+fragments still require SVG, with the existing separate rasterization boundary.
+
+### Supported scope and blockers
+
+External pack tokens and content insets reach Window/Button chrome in SVG and
+PNG. Directory and archive forms produce identical output. Report charts and
+compact waveform/spectrum/meter observations still use their existing chart
+models and widget tokens; changing only the chrome pack leaves their measurements
+and drawing unchanged. Atomcore, LED City and other `EquipmentSkin*` material
+families remain local Pillow board renderers. A chrome pack is not a replacement
+for their controls, cable routing, seven-segment displays or animated signals.
+
+The upstream Python implementation currently redraws chrome from manifest
+metadata instead of consuming the referenced SVG symbols. Replacing a validated
+button symbol with a magenta circle produced byte-identical SVG and PNG output.
+This blocks claiming authored external artwork support; see
+[Unchartable #14](https://github.com/rl337/unchartable/issues/14). Keep the existing
+material renderers until the shared implementation and representative assets
+qualify their actual capabilities. Do not build another downstream SVG renderer.
+
+There is also a dependency-injection failure mode: an invalid pack provider can
+be swallowed by `FigureService`'s optional `SkinPack=None` argument. Reports now
+register an explicitly loaded pack; equipment explicitly resolves `SkinPack`
+before `FigureService`. These small composition-root guards preserve actionable
+validation failures. Remove them only after upstream fixes
+[Unchartable #15](https://github.com/rl337/unchartable/issues/15), keeping the
+negative consumer tests.
+
+### Merge gate and verification
+
+Keep this PR unmerged until authored SVG consumption is qualified and the tested
+upstream commit is published. Replace all four Git requirements with the same
+exact released version (not an unbounded `>=0.4`), remove branch-only notes and
+rerun the consumer checks against the installed wheel.
+
+`tests/test_unchartable_skin_pack_adoption.py` exercises external directory/archive
+parity in SVG and PNG (including actual pixels), custom insets through equipment
+artwork, independent pack selection, unchanged report/observation output, invalid
+schema/resources/symbols through Config, and audio imports with visual dependencies
+blocked in a fresh process. Only a truly absent optional Unchartable installation
+is skipped; a broken or outdated installed API fails collection. The redundant
+runtime Git-SHA constant and its tautological test were removed: `pyproject.toml`
+is the dependency source of truth.
+
+Run the documented full suite (`python -m unittest discover -s tests -v`) plus
+`scripts/check_equipment_views.py`. The latter renders 14 retained views with
+synthesis/capture/mastering disabled during rendering and verifies unchanged
+artifact hashes. Review native-size plots and schematic/face/meter views, plus
+external-pack chrome and representative multi-panel PNG reports. Generated
+verification stays under ignored `build/` paths. Skin-pack chrome does not enter
+current retained views, so this change does not claim pack-based render identities
+or an Atomcore/LED City migration; content-addressed pack provenance is a gate for
+any future use in retained view artwork.
+
+### Qualification results
+
+On Darwin ARM64 / Python 3.13.18 (NumPy 2.5.5, SciPy 1.18.1), the full
+1130-test discovery completed. Its initial run had one error and 34 skips because
+the isolated copy lacked FFmpeg/Node tool paths. All 35 affected cases were then
+rerun with those tools available against the built upstream wheel; none remained
+failing or skipped. Separately, all 15 report/equipment/pack integration tests
+passed against that wheel, including the five new external-pack tests. The wheel
+was built from the pinned commit and retains upstream's unreleased `0.3.0`
+metadata; it is not the published 0.3.0 wheel.
+
+Documentation checks (warnings-as-errors Sphinx, retained links and executable
+PCM examples) passed. The 14-view retained proof passed with zero audio executions
+during view rendering and unchanged three artifact hashes. Representative
+waveform/spectrum, meter, face, schematic, external-token chrome and multi-panel
+report renders were inspected. This establishes existing consumer compatibility,
+not authored SVG fidelity: #14 remains independently reproduced and unresolved.
+
+Logs: `build/skin-pack-full-suite.log`, `build/skin-pack-environment-final.log`,
+`build/skin-pack-wheel-tests.log`, `build/skin-pack-documentation.log`; render proof
+and contact sheet: `build/skin-pack-proof/`.
 
 ## Native 0.3.0 integration
 

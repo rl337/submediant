@@ -8,12 +8,8 @@ legacy WidgetSkin chrome methods.
 from pyiv import get_injector
 from unchartable import (
     ChartConfig, PillowChartConfig, FigureService, Figure, ChartView, Grid,
-    MeasuredColumn, Sized, TextBlock,
+    MeasuredColumn, Sized, TextBlock, SkinPack,
 )
-
-
-# Keep in sync with pyproject.toml Unchartable git pin (unchartable#13 merge).
-UNCHARTABLE_PIN = 'd082e81fa2fd755748da880b11d6d2398ca08892'
 
 
 class ReportCharts:
@@ -50,6 +46,9 @@ class ReportChartConfig(ChartConfig):
 
     def configure(self):
         super().configure()
+        # Resolve explicitly: upstream FigureService currently defaults a failed
+        # optional SkinPack injection to None. Invalid configured packs must fail.
+        self.register_instance(SkinPack, self.get_skin_pack())
         self.register(ReportCharts, self.get_report_charts_class())
 
 
