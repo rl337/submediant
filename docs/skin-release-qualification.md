@@ -1,6 +1,6 @@
 # Shared skin release qualification
 
-Unchartable owns the [normative host contract](https://github.com/rl337/unchartable/blob/cursor/skin-pack-fidelity-311b/docs/requirements/skin-host-contract.md).
+Unchartable owns the [normative host contract](https://github.com/rl337/unchartable/blob/a5075cf3bdbfb964f7e375be703bdd21d5d2b613/docs/requirements/skin-host-contract.md).
 This branch consumes one immutable candidate; the final PyPI version must replace
 its Git requirements only after the tested distribution is published.
 
@@ -21,7 +21,9 @@ Before merge: install the exact published wheel, rerun this test and the existin
 project checks, replace all temporary pins with one exact PyPI version, and
 refresh any vendored browser resources from that wheel.
 
-Qualified candidate: `a5075cf3bdbfb964f7e375be703bdd21d5d2b613` (package version `0.4.0`, not yet published).
+Qualified candidate: `a5075cf3bdbfb964f7e375be703bdd21d5d2b613` (package version `0.4.0`, built from source for qualification).
+See [the adoption results](architecture/unchartable-adoption.md#qualification-results)
+for verified fixes, test results and remaining migration limitations.
 
 ## Project-owned skin sources
 

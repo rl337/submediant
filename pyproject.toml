@@ -12,7 +12,7 @@ dependencies = ["numpy>=1.24", "pyiv>=1.1.1,<2", "scipy>=1.10,<2"]
 [project.optional-dependencies]
 docs = ["sphinx>=8,<9", "Pillow>=10"]
 # SVG Skin Pack v1 (unchartable#13) — git pin until Unchartable cuts a 0.4.x release.
-# Hold merge until the tested release exists and unchartable#14 is qualified.
+# Authored SVG qualification passed; hold merge until the published wheel is tested.
 video = [
   "Pillow>=10",
   "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@a5075cf3bdbfb964f7e375be703bdd21d5d2b613 ; python_version >= '3.11'",
