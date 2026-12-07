@@ -1,13 +1,19 @@
 """Report composition over Unchartable; measurement and DSP stay with callers.
 
 Install the charts extra on Python 3.11+. Existing audio-only imports do not load
-this module. Config subclasses own fonts, palettes and output backends.
+this module. Config subclasses own fonts, palettes, skin packs and output backends.
+Window/Button chrome uses SVG Skin Pack v1 via ChartConfig.get_skin_pack() — not
+legacy WidgetSkin chrome methods.
 """
 from pyiv import get_injector
 from unchartable import (
     ChartConfig, PillowChartConfig, FigureService, Figure, ChartView, Grid,
     MeasuredColumn, Sized, TextBlock,
 )
+
+
+# Keep in sync with pyproject.toml Unchartable git pin (unchartable#13 merge).
+UNCHARTABLE_PIN = 'd082e81fa2fd755748da880b11d6d2398ca08892'
 
 
 class ReportCharts:
@@ -37,6 +43,8 @@ class ReportCharts:
 
 
 class ReportChartConfig(ChartConfig):
+    """SVG reports; chrome packs come from ChartConfig.get_skin_pack()."""
+
     def get_report_charts_class(self):
         return ReportCharts
 

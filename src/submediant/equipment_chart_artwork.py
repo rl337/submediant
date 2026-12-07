@@ -22,8 +22,16 @@ class EquipmentChartArtwork:
     def observation(self, box, component):
         """Arrange a native compact component in the existing retained viewport."""
         x, y, width, height = box
-        context = LayoutContext(self.renderer, self.figures.chart_layout,
-                                self.figures.skin, self.figures.graphs, self.figures.composer)
+        # Chrome (Window/Button) comes from SVG Skin Pack v1 via figures.skin_pack;
+        # compact observation components still use widget-skin tokens for ink/paint.
+        context = LayoutContext(
+            self.renderer,
+            self.figures.chart_layout,
+            self.figures.skin,
+            self.figures.graphs,
+            self.figures.composer,
+            self.figures.skin_pack,
+        )
         items = component.arrange(context, width, height)
         border = Path((('M',0,0),('L',width,0),('L',width,height),
                        ('L',0,height),('Z',)), stroke='#000000')

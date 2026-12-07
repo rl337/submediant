@@ -1,15 +1,34 @@
 # Unchartable adoption
 
-Submediant now uses the released `unchartable[pillow]==0.3.0` for six research
-report paths and the default retained-equipment vector artwork. It is not yet a
-complete replacement for native equipment layout or animated video widgets. This assessment uses the installed PyPI
-wheel and the sibling Unchartable source, rather than assuming the package's
-Submediant adapters cover every current consumer contract.
+Submediant currently pins Unchartable from GitHub at the [PR #13](https://github.com/rl337/unchartable/pull/13)
+merge (`d082e81`) for SVG Skin Pack v1 on the pack-adoption branch. Do **not**
+merge that branch to `main` until Unchartable publishes a proper 0.4.x release;
+production `main` should stay on a released pin. The pin appears in the
+`charts`, `research`, `video`, and `skins` extras.
+
+It is not yet a complete replacement for native equipment layout or animated
+video widgets. This assessment uses the installed package (PyPI historically;
+git pin on the pack branch), rather than assuming Submediant adapters cover
+every current consumer contract.
+
+## SVG Skin Pack v1 (post-#13 pin)
+
+Chrome for Unchartable `Window` / `Button` comes from packaged `svg-skin-pack/v1`
+artifacts via `ChartConfig.get_skin_pack()` and the Python loader — not from
+removed `WidgetSkin.window_chrome` / `button` methods. `ReportChartConfig` and
+`EquipmentViewConfig` inherit that hook. `EquipmentChartArtwork` passes
+`figures.skin_pack` into `LayoutContext` so compact observation layout shares the
+same pack-aware context. Non-conformant packs fail validation/load hard.
+
+Chart series paint still uses `WidgetSkin` / `palette_skin` tokens. Submediant’s
+own `EquipmentSkin*` families (Atomcore, LedCity, …) remain local Pillow board
+renderers and are not Unchartable skin packs.
 
 ## Native 0.3.0 integration
 
-The `charts`, `research` and `video` extras pin published 0.3.0. Reports use
-native Chart/Series/Axis models, Figure/ChartView components and FigureService.
+The `charts`, `research` and `video` extras historically pinned published 0.3.0;
+the pack-adoption branch replaces those with the #13 git SHA until 0.4.x.
+Reports use native Chart/Series/Axis models, Figure/ChartView components and FigureService.
 Retained equipment plots now use CompactWaveform and CompactSpectrum rather
 than consumer-generated drawing segments. The caller supplies measured extrema,
 actual bin edges in milliseconds, FFT-bin positions in Hz and explicit amplitude

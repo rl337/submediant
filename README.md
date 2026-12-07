@@ -56,9 +56,11 @@ python -m submediant audio examples/performance/slide-study.song.json build/solo
 
 Six research report paths use [Unchartable](https://rl337.org/unchartable/) for
 shared PNG/SVG chart layout. Install `python -m pip install -e '.[charts]'`
-on Python 3.11+; the `research` and `video` extras also include it. Default retained
-equipment views use its symbols and vector drawing for meters and signal plots.
-Audio-only installation
+on Python 3.11+; the `research`, `video`, and `skins` extras also include it.
+Default retained equipment views use its symbols and vector drawing for meters
+and signal plots. On the SVG Skin Pack v1 adoption branch, Unchartable is pinned
+to the [PR #13](https://github.com/rl337/unchartable/pull/13) merge SHA until a
+0.4.x release; do not merge that pin to `main` early. Audio-only installation
 continues to support Python 3.10. See the [adoption assessment](docs/architecture/unchartable-adoption.md)
 for migrated reports, examples and equipment-rendering gaps.
 

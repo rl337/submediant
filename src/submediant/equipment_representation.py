@@ -488,6 +488,8 @@ class EquipmentViewConfig(Config):
     def get_symbols_class(self):return SharedSchematicSymbols
     def get_chart_artwork_class(self):return EquipmentChartArtwork
     def get_chart_config_class(self):
+        # ChartConfig.get_skin_pack() supplies SVG Skin Pack v1 for chrome;
+        # EquipmentChartArtwork forwards figures.skin_pack into LayoutContext.
         from unchartable import ChartConfig
         return ChartConfig
     def get_chart_renderer(self):
