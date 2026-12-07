@@ -13,7 +13,7 @@ every current consumer contract.
 
 ## SVG Skin Pack v1 qualification (PR #6)
 
-The branch pins upstream `d082e81fa2fd755748da880b11d6d2398ca08892`.
+The branch pins upstream `a5075cf3bdbfb964f7e375be703bdd21d5d2b613`.
 It passes `FigureService.skin_pack` into the equipment `LayoutContext` and
 supports an external directory or local `.skinpack`/ZIP through the existing
 `ChartConfig.get_skin_pack()` hook. No new registry or song-level skin field is

@@ -15,18 +15,18 @@ docs = ["sphinx>=8,<9", "Pillow>=10"]
 # Hold merge until the tested release exists and unchartable#14 is qualified.
 video = [
   "Pillow>=10",
-  "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@d082e81fa2fd755748da880b11d6d2398ca08892 ; python_version >= '3.11'",
+  "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@a5075cf3bdbfb964f7e375be703bdd21d5d2b613 ; python_version >= '3.11'",
 ]
 charts = [
-  "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@d082e81fa2fd755748da880b11d6d2398ca08892 ; python_version >= '3.11'",
+  "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@a5075cf3bdbfb964f7e375be703bdd21d5d2b613 ; python_version >= '3.11'",
 ]
 research = [
   "soundfile>=0.13,<0.14",
-  "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@d082e81fa2fd755748da880b11d6d2398ca08892 ; python_version >= '3.11'",
+  "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@a5075cf3bdbfb964f7e375be703bdd21d5d2b613 ; python_version >= '3.11'",
   "matplotlib>=3.8,<4",
 ]
 skins = [
-  "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@d082e81fa2fd755748da880b11d6d2398ca08892 ; python_version >= '3.11'",
+  "unchartable[pillow] @ git+https://github.com/rl337/unchartable.git@a5075cf3bdbfb964f7e375be703bdd21d5d2b613 ; python_version >= '3.11'",
 ]
 
 [project.scripts]
