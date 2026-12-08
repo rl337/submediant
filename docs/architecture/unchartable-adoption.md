@@ -1,28 +1,16 @@
 # Unchartable adoption
 
-Submediant's pack-adoption branch pins Unchartable candidate
-`a5075cf3bdbfb964f7e375be703bdd21d5d2b613` (package version `0.4.0`). Do **not**
-merge that branch to `main` until the qualified distribution is published;
-production `main` should stay on a released pin. The pin appears in the
-`charts`, `research`, `video`, and `skins` extras.
+The `charts`, `research`, `video` and `skins` extras pin published
+`unchartable[pillow]==0.4.0` on Python 3.11+. Audio-only installation continues
+to support Python 3.10. Temporary Git pins have been removed.
 
-It is not yet a complete replacement for native equipment layout or animated
-video widgets. This assessment uses the installed package (PyPI historically;
-git pin on the pack branch), rather than assuming Submediant adapters cover
-every current consumer contract.
+## External skin packs
 
-## SVG Skin Pack v1 qualification (PR #6)
-
-The branch pins upstream `a5075cf3bdbfb964f7e375be703bdd21d5d2b613`.
-It passes `FigureService.skin_pack` into the equipment `LayoutContext` and
-supports external directories and `.skinpack`/ZIP archives through the existing
-`ChartConfig.get_skin_pack()` hook. The candidate also supports bundled skin IDs
-and URL loading. `SkinRegistry` accepts additional local/file-URL sources and
-HTTP(S) catalogues; `builtin:ID` bypasses external overrides. Supply selection
-through a Config provider, without adding a song-level skin field. See
-[shared skin release qualification](../skin-release-qualification.md) for discovery
-and palette configuration. Retained artifact storage and provenance remain
-Submediant responsibilities.
+Report and equipment Config providers select bundled or external packs through
+`get_skin_pack()`. Equipment passes the selected pack into `LayoutContext`.
+Authored SVG is consumed in SVG/Pillow output, and invalid pack providers fail
+during service construction. Existing explicit pack registration and resolution
+remain covered by negative tests.
 
 ```python
 from pathlib import Path
@@ -39,95 +27,63 @@ class StudioViews(EquipmentViewConfig):
         return StudioCharts
 ```
 
-The example expects an already downloaded/validated distribution artifact at
-that path. For PNG reports, subclass `PNGReportChartConfig` instead. Equipment
-fragments still require SVG, with the existing separate rasterization boundary.
+Use `PNGReportChartConfig` for PNG reports. Equipment fragments retain their SVG
+composition boundary. Directories and ZIP archives are supported.
+`SkinRegistry` accepts ordered local paths/file URLs and HTTP(S) catalogues;
+`builtin:ID` bypasses external overrides. Selection belongs in a Config provider.
+See [release qualification](../skin-release-qualification.md).
 
-### Supported scope and blockers
+## Scope and remaining migration
 
-External pack tokens and content insets reach Window/Button chrome in SVG and
-PNG. Directory and archive forms produce identical output. Report charts and
-compact waveform/spectrum/meter observations still use their existing chart
-models and widget tokens; changing only the chrome pack leaves their measurements
-and drawing unchanged. Atomcore, LED City and other `EquipmentSkin*` material
-families remain local Pillow board renderers. A chrome pack is not a replacement
-for their controls, cable routing, seven-segment displays or animated signals.
+Report charts and compact waveform/spectrum/meter observations retain their
+native chart models, measured values and clocks. Pack selection does not change
+audio processing or measurements. Atomcore, LED City, Guitar, Amp, Mixer,
+Drum Machine, Bass, Navy and Diagnostic material painters remain local.
 
-The pinned candidate consumes authored SVG symbols in both SVG and Pillow.
-The [Unchartable #14](https://github.com/rl337/unchartable/issues/14) regression
-now passes: replacing a button symbol with a magenta circle changes both outputs.
-The [#15](https://github.com/rl337/unchartable/issues/15) regression also passes:
-`FigureService` requires its pack, so invalid providers fail during construction
-instead of silently becoming `None`. Existing explicit pack registration/resolution
-and negative consumer tests remain in place.
+The shared contract is agreed in [Unchartable #17](https://github.com/rl337/unchartable/issues/17).
+The release includes exact numeric proposals, measurement overflow semantics,
+fixed threshold zones, compact meter composition, signed polar paths and bounded
+packaged PNG materials. Image resources use the explicit material component;
+arbitrary SVG image elements are not implied. Custom states must be declared in
+the selected symbol's `state_group` (or its family when no group is declared).
 
-These fixes qualify the shared artwork boundary, not migration of all equipment
-skins. Embedded images/textures remain outside the candidate's supported SVG
-subset. Keep local material renderers until representative equipment scenes,
-controls, routing and animated signals pass migration checks; do not build another
-downstream SVG renderer. The generic widget catalogue remains tracked by
-[Unchartable #17](https://github.com/rl337/unchartable/issues/17).
+Those capabilities are prerequisites for later migration, not evidence that all
+existing equipment appearances or browser interactions have been replaced.
+Keep local painters until production fixtures pass. Submediant owns DSP,
+measurements, parameter authority, clocks, topology and retained-artifact
+provenance; generic widget rendering and declarative appearance belong upstream.
 
-### Merge gate and verification
+## Published-wheel qualification
 
-Authored SVG consumption is qualified for the pinned candidate. Keep this PR
-unmerged until the tested distribution is published. Replace all four Git requirements with the same
-exact released version (not an unbounded `>=0.4`), remove branch-only notes and
-rerun the consumer checks against the installed wheel.
+Verified the PyPI 0.4.0 wheel and source archive against their published SHA256
+digests. Wheel SHA256:
+`fdde0e9e615365217cb6456cb95e15ed4161b7e09542afcd51ebd2f91b44e827`.
 
-`tests/test_complete_skin_contract.py` checks external-archive appearance/value
-preservation and project-owned skin discovery alongside bundled selection.
-Both pack test modules skip only when Unchartable itself is absent; a missing
-transitive dependency or installed outdated/broken API must still fail collection.
+On Darwin ARM64 / Python 3.13.18:
 
-`tests/test_unchartable_skin_pack_adoption.py` exercises external directory/archive
-parity in SVG and PNG (including actual pixels), custom insets through equipment
-artwork, independent pack selection, unchanged report/observation output, invalid
-schema/resources/symbols through Config, and audio imports with visual dependencies
-blocked in a fresh process. Only a truly absent optional Unchartable installation
-is skipped; a broken or outdated installed API fails collection. The redundant
-runtime Git-SHA constant and its tautological test were removed: `pyproject.toml`
-is the dependency source of truth.
+- 54 focused Submediant tests passed, including external pack loading, exact
+  values, report/equipment rendering, skin selection and independent stereo levels.
+- 66 upstream Python regression tests from the published source archive passed
+  against the installed wheel.
+- 19 JavaScript DOM tests from the published source archive passed.
+- All 14 retained views rendered without audio execution during view rendering;
+  all three retained audio artifact hashes remained unchanged.
+- A custom archived pack rendered compact stereo strips, signed polar paths and
+  a packaged PNG material in SVG and PNG.
 
-Run the documented full suite (`python -m unittest discover -s tests -v`) plus
-`scripts/check_equipment_views.py`. The latter renders 14 retained views with
-synthesis/capture/mastering disabled during rendering and verifies unchanged
-artifact hashes. Review native-size plots and schematic/face/meter views, plus
-external-pack chrome and representative multi-panel PNG reports. Generated
-verification stays under ignored `build/` paths. Skin-pack chrome does not enter
-current retained views, so this change does not claim pack-based render identities
-or an Atomcore/LED City migration; content-addressed pack provenance is a gate for
-any future use in retained view artwork.
+The full 1,132-test Submediant suite previously passed against the earlier
+a5075cf candidate; it was not repeated for the published-wheel qualification.
+Real-browser visual acceptance and all nine appearance migrations are not
+certified by this run. The package-publication/pin gate is satisfied.
 
-### Qualification results
-
-The candidate wheel built from `a5075cf` carries version `0.4.0`; it is not
-the installed published 0.3.0 package. On Darwin ARM64 / Python 3.13.18
-(NumPy 2.5.5, SciPy 1.18.1), qualification completed:
-
-- All 1,132 Submediant tests passed, including 46 focused consumer tests.
-- All 51 upstream pack/fidelity/registry/widget tests passed, including the
-  authored-symbol mutation and invalid-provider regressions.
-- All 14 retained views rendered with zero audio executions during view rendering
-  and unchanged three audio artifact hashes.
-- Representative schematic, face, meter and waveform views and digital/analogue
-  knobs were visually inspected. The two knob appearances preserved the exact
-  gain value and formatted text.
-
-The separate JavaScript suite could not start because its `linkedom` test
-dependency was unavailable; browser interaction is not certified by this run.
-Existing equipment painters remain local. The full application migration and
-published-wheel qualification are still outstanding.
-
-Logs: `build/skin-candidate-full.log`, `build/skin-candidate-consumer.log`,
-`build/skin-candidate-upstream.log`, `build/skin-candidate-browser.log`;
-retained proof and representative renders: `build/skin-candidate-proof/`.
+Evidence: `build/skin-pypi-040-consumer.log`,
+`build/skin-pypi-040-upstream.log`, `build/skin-pypi-040-browser.log`,
+`build/skin-pypi-040-proof/` and `build/skin-pypi-040-custom-v2/`.
 
 ## Native 0.3.0 integration
 
 The `charts`, `research` and `video` extras historically pinned published 0.3.0;
-the pack-adoption branch replaces those with the candidate Git SHA above until
-published-wheel qualification.
+the current extras now pin published 0.4.0 as described above.
 Reports use native Chart/Series/Axis models, Figure/ChartView components and FigureService.
 Retained equipment plots now use CompactWaveform and CompactSpectrum rather
 than consumer-generated drawing segments. The caller supplies measured extrema,
