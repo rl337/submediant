@@ -1,0 +1,18 @@
+
+
+instr sine(f, a) {
+asig x, y, init, arate;
+
+if (init == 0) {
+    init = 1;
+    x = 0.0;
+
+    // default sample rate. This should be global
+    arate= f * 3.14159 * 2 / 32000; 
+}
+
+x = x + arate;
+y = sin(x);
+
+output(y * a);
+}
