@@ -12,6 +12,7 @@ from functools import cached_property
 from hashlib import sha256
 from pathlib import Path
 import io
+import math
 from pyiv import Config
 import numpy as np
 from .component_model import Direction,PortKind,DisplayKind,NumericControlKind,SignalRef,identity,require,canonical
