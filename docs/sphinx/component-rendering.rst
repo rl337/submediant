@@ -20,7 +20,8 @@ From the repository root, install the dependencies and reproduce the images::
 
 Images are generated under ``build/docs/components/``. The documentation checker
 regenerates them before Sphinx and verifies that they reach the published site.
-Pillow is included in the docs extra; FFmpeg and an audio render are unnecessary.
+The docs extra includes Sphinx, Pillow, and Unchartable on Python 3.11+ (equipment
+pack painting). FFmpeg and an audio render are unnecessary.
 Download the :download:`complete runnable example <examples/render_components.py>`.
 The downloaded script also works with an installed Submediant package; output
 is relative to the current working directory, under ``build/docs/components/``.

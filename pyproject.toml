@@ -10,7 +10,12 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "pyiv>=1.1.1,<2", "scipy>=1.10,<2"]
 
 [project.optional-dependencies]
-docs = ["sphinx>=8,<9", "Pillow>=10"]
+docs = [
+  "sphinx>=8,<9",
+  "Pillow>=10",
+  # Component gallery paints equipment through Unchartable pack artwork.
+  "unchartable[pillow]==0.4.0 ; python_version >= '3.11'",
+]
 # Published SVG skin-pack release; preserve the Python 3.10 audio-only floor.
 video = [
   "Pillow>=10",
