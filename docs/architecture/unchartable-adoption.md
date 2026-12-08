@@ -89,15 +89,30 @@ The shared contract is agreed in [Unchartable #17](https://github.com/rl337/unch
 Submediant owns DSP, measurements, parameter authority, clocks, topology,
 visibility, signal aggregation and retained-artifact provenance. Its physical
 cable paths/plugs, compartment boundaries, text-flow layout, room floors and
-jewel-case composition remain application artwork. Older Wiggle excerpt and
-full-song illustration pipelines still use their material helpers, including
-9-pixel segment faces below Unchartable's 12-pixel minimum; those shared helpers
-are not dead code and have not been deleted. This equipment migration
-changes drawing, not the serialized audio or parameter contracts. Retained numeric
-views also use `SevenSegmentDisplay`; their renderer identity advances to v5 so
-new artwork cannot masquerade as the old retained view.
+jewel-case composition remain application artwork. The older Wiggle excerpt,
+instrument-rig and full-song pipelines now use the same resource packs and shared
+widgets. Their bespoke chassis, knob/fader, gauge, segment-digit, scope and
+spectrum painters have been removed. Tiny controls and 9-pixel digit faces render
+at a supported native size and scale into the existing layout; captions and
+parameter selection stay application-owned. The two arrangement reference scripts
+and executable documentation use this same drawing adapter.
+
+Retained controls, numeric views and signed polar response plots also delegate
+their geometry to Unchartable. Their renderer identity advances to v6 so new
+artwork cannot masquerade as the old retained view. No DSP, clocks, serialized
+audio or parameter contracts change. Scientific exponent readouts still use
+shared text shaping because the segment alphabet has no E.
 
 ## Equipment migration qualification
+
+The final legacy-video migration additionally checks both Atomcore and LED City
+at the start, middle and end of excerpts, with and without instrument grouping,
+and renders their full-song cabinets. Compact controls and CRTs fit their original
+footprints, full-song encoding preserves decoded PCM, and custom one-colour host
+palettes expand to the six colours required by the pack contract. Gauge contrast
+is authored in the Atomcore/Guitar resources, not a renderer-specific branch.
+The follow-up deletes the superseded painters; remaining code adapts measurements,
+layout rectangles and application captions to shared components.
 
 Against published Unchartable 0.4.0, the full regression run completed **1,136
 tests with five skips**. Final numeric-domain and intensity refinements passed

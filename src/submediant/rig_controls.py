@@ -113,7 +113,6 @@ def paint_controls(draw, box, node, tube=False, font=None):
     rim=(111,94,76) if tube else (79,93,101)
     text=(231,213,183) if tube else (189,216,221)
     value=(255,229,175) if tube else (160,255,226)
-    marker=(246,201,141) if tube else (95,228,204)
     draw.rounded_rectangle((x,y,x+w-1,y+h-1),radius=3,fill=fill,outline=rim)
     for i, c in enumerate(controls):
         left=int(x+i*sx)
@@ -133,20 +132,11 @@ def paint_controls(draw, box, node, tube=False, font=None):
         if vwidth>area:
             val=val[:max(1,int(area/4))]
             vwidth=draw.textlength(val,font=vfont)
-        if c.mode=='dial' and area-vwidth >= 13 and h>=24:
-            cx,cy=left+9,bottom-5
-            draw.ellipse((cx-5,cy-5,cx+5,cy+5),fill=(73,67,62) if tube else (54,65,71),outline=rim)
-            a=math.radians(132+(c.position or 0)*276)
-            draw.line((cx,cy,cx+math.cos(a)*4,cy+math.sin(a)*4),fill=marker,width=1)
+        if c.mode=='dial' and area-vwidth>=13 and h>=24:
+            draw.control((left+4,bottom-10,10,10),c.position or 0)
         elif c.mode=='fader' and h>=26:
-            ay=y+13
-            a0,a1=left+pad,right-pad-1
-            ax=a0+(a1-a0)*(c.position or 0)
-            draw.line((a0,ay,a1,ay),fill=rim,width=1)
-            draw.rectangle((ax-2,ay-2,ax+2,ay+2),fill=marker)
-        elif c.mode=='selector' and area-vwidth >= 13 and h>=24:
-            ax=left+5
-            draw.rounded_rectangle((ax,bottom-9,ax+8,bottom),radius=2,fill=(91,78,63) if tube else (40,57,65),outline=rim)
-            draw.line((ax+3,bottom-6,ax+6,bottom-8),fill=marker,width=2)
+            draw.control((left+pad,y+11,area,5),c.position or 0,'slider')
+        elif c.mode=='selector' and area-vwidth>=13 and h>=24:
+            draw.symbol((left+5,bottom-9,8,9),'detent')
         draw.text((right-pad,bottom),val,font=vfont,anchor='rd',fill=value)
     return tuple(c.name for c in controls)

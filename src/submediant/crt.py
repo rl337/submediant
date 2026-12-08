@@ -60,24 +60,9 @@ def _caption(draw, ink, xy, label, font=None, anchor='lt'):
         draw.text(xy, label, font=font(8, True), fill=ink, anchor=anchor)
 
 
-def _grid(draw, box, *, divisions):
-    x, y, w, h = box
-    draw.rounded_rectangle((x-3, y-3, x+w+3, y+h+3), radius=5,
-                           fill='#081410', outline='#26382a')
-    draw.rounded_rectangle((x, y, x+w, y+h), radius=3, fill='#112319')
-    for i in range(1, divisions):
-        a = x + i*w/divisions
-        draw.line((a,y+1,a,y+h-1), fill='#284333')
-    for i in range(1, 4):
-        b = y + i*h/4
-        draw.line((x+1,b,x+w-1,b), fill='#3c5742' if i==2 else '#284333')
-
-
-def _beam(draw, points):
-    if len(points) > 1:
-        draw.line(points, fill='#224b34', width=5, joint='curve')
-        draw.line(points, fill='#468963', width=3, joint='curve')
-        draw.line(points, fill='#b4f7a8', width=1)
+def _grid(draw,box,*,divisions):
+    x,y,w,h=box
+    draw.symbol((x-3,y-3,w+6,h+6),'plot_frame')
 
 
 def paint_crt_monitor(draw, box, history, *, font=None):
@@ -101,14 +86,7 @@ def paint_crt_monitor(draw, box, history, *, font=None):
     _caption(draw,'#aaa18b',(right+b,y+5),'20 Hz - 12 kHz',font,anchor='rt')
     wave = _triggered_window(history)
     if len(wave)>1:
-        steps=min(a-7,len(wave))
-        interpolated=np.interp(np.linspace(0,len(wave)-1,steps),np.arange(len(wave)),wave)
-        points=[(left+4+i*(a-8)/max(1,steps-1),
-                 top+pair_h/2-np.clip(v,-1,1)*max(1,pair_h/2-3))
-                for i,v in enumerate(interpolated)]
-        _beam(draw,points)
-    levels = spectrum_sweep(history, min(180,b-7))
-    points=[(right+4+i*(b-8)/(len(levels)-1),
-             top+pair_h-3-(v-FLOOR_DBFS)/(0-FLOOR_DBFS)*(pair_h-6))
-            for i,v in enumerate(levels)]
-    _beam(draw,points)
+        draw.plot((left+4,top+3,a-8,pair_h-6),np.clip(wave,-1,1),'#b4f7a8')
+    levels=spectrum_sweep(history,min(180,b-7))
+    draw.plot((right+4,top+3,b-8,pair_h-6),
+        (levels-FLOOR_DBFS)/(-FLOOR_DBFS),'#b4f7a8',kind='history')

@@ -23,6 +23,7 @@ def artwork(skin):
     p = skin.excerpt
     digital = skin.id in ('led-city', 'drum-machine', 'diagnostic')
     face = '#e8d8af' if skin.id in ('atomcore', 'guitar') else p.panel
+    gauge_ink = '#514226' if skin.id in ('atomcore','guitar') else p.ink
     knob = f'<circle cx="50" cy="50" r="43" fill="{p.panel}" stroke="{p.edge}" stroke-width="3"/>'
     if skin.id != 'diagnostic':
         for i in range(28 if not digital else 12):
@@ -36,11 +37,11 @@ def artwork(skin):
     for i in range(11):
         a=math.radians(-135+i*27)
         x,y=50+40*math.sin(a),50-40*math.cos(a)
-        gauge += f'<circle cx="{x:.3f}" cy="{y:.3f}" r="1.5" fill="{p.ink}"/>'
+        gauge += f'<circle cx="{x:.3f}" cy="{y:.3f}" r="1.5" fill="{gauge_ink}"/>'
     pointer = f'<path d="M48 53 L50 15 L52 53 Z" fill="{p.source_colors[0]}" stroke="{p.ink}"/>'
     lamp = f'<rect x="15" y="15" width="70" height="70" rx="{7 if digital else 32}" fill="{p.source_colors[0]}" stroke="{p.edge}" stroke-width="3"/>'
     return dict(knob=(knob,100,100), gauge=(gauge,100,100), dial_pointer=(pointer,100,100),
-        gauge_pointer=(pointer,100,100), lamp=(lamp,100,100),
+        gauge_pointer=(f'<path d="M48 53 L50 15 L52 53 Z" fill="{gauge_ink}" stroke="{gauge_ink}"/>' if skin.id in ('atomcore','guitar') else pointer,100,100), lamp=(lamp,100,100),
         segment=(f'<rect x="0" y="0" width="120" height="32" rx="{0 if digital else 3}" fill="{p.source_colors[0]}"/>',120,32),
         slider_thumb=(f'<rect x="1" y="1" width="118" height="30" rx="3" fill="{p.edge}" stroke="{p.background}"/><path d="M8 16 H112" stroke="{p.ink}"/>',120,32),
         readout=(f'<rect x="1" y="1" width="118" height="30" rx="3" fill="{p.background}" stroke="{p.edge}"/>',120,32),

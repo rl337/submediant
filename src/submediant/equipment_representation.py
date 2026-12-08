@@ -12,7 +12,6 @@ from functools import cached_property
 from hashlib import sha256
 from pathlib import Path
 import io
-import math
 from pyiv import Config
 import numpy as np
 from .component_model import Direction,PortKind,DisplayKind,NumericControlKind,SignalRef,identity,require,canonical
@@ -105,7 +104,7 @@ class _Edge:
 
 
 class EquipmentViewRenderer:
-    implementation_id='submediant.equipment-representations-v5-shared-digits'
+    implementation_id='submediant.equipment-representations-v6-shared-controls'
     def __init__(self,symbols: SchematicSymbols,typography: ViewTypography,layouts: ComponentRepresentationLayouts,artwork: EquipmentChartArtwork):
         self.symbols,self.typography,self.layouts=symbols,typography,layouts
         self.artwork=artwork
@@ -398,30 +397,14 @@ class EquipmentViewRenderer:
             if c.family is F.PLOT and c.plot[0]!='polar':
                 out.extend(self._signal_plot(c,bottom,txt,options,metadata['observationRate']))
             if c.family is F.PLOT and c.plot[0]=='polar':
-                cx=c.x+c.width/2;cy=bottom+len(c.lines)*26+115;r=90
-                out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke-dasharray="2 7"/>')
-                out.append(txt(cx-25,cy-r-8,'0 deg'))
-                for negative in (False,True):
-                    segments=[];active=[]
-                    for angle in range(-180,181,2):
-                        v=c.device.pattern.response(angle)
-                        if (v<0)==negative:
-                            theta=math.radians(angle);active.append((cx+abs(v)*r*math.sin(theta),cy-abs(v)*r*math.cos(theta)))
-                        elif active:segments.append(active);active=[]
-                    if active:segments.append(active)
-                    for points in segments:
-                        out.append('<polyline points="'+' '.join(f'{x:.3f},{y:.3f}' for x,y in points)+'"'+(' stroke-dasharray="8 4"' if negative else '')+'/>')
+                samples=tuple((angle,c.device.pattern.response(angle)) for angle in range(-180,181,2))
+                out.append(self.artwork.polar((c.x+16,bottom+len(c.lines)*26+10,c.width-32,220),samples))
             if c.family is F.FACE:
                 for i,element in enumerate(c.controls):
                     if element.numeric is None or element.numeric.control is NumericControlKind.READOUT:continue
                     y=bottom+20+i*26;cx=c.x+c.width-20;cy=y-5
                     out.append(f'<g data-control="{element.numeric.control.value}" data-setting="{escape(element.id,quote=True)}">')
-                    if element.numeric.control is NumericControlKind.SLIDER:
-                        value=element.numeric.position
-                        out.append(f'<path d="M{cx} {cy-10} V{cy+10}"/><path d="M{cx-6} {cy+10-20*value} H{cx+6}" stroke-width="4"/>')
-                    elif element.numeric.control is NumericControlKind.KNOB:
-                        angle=math.radians(-225+270*element.numeric.position)
-                        out.append(f'<circle cx="{cx}" cy="{cy}" r="8"/><path d="M{cx} {cy} L{cx+6*math.cos(angle)} {cy+6*math.sin(angle)}"/>')
+                    out.append(self.artwork.control((cx-10,cy-10,20,20),element.numeric))
                     out.append('</g>')
             out.append('</g>')
         out.extend(self._wires(cards,edges,txt))

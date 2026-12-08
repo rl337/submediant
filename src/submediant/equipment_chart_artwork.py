@@ -54,6 +54,22 @@ class EquipmentChartArtwork:
         root = ET.fromstring(result.data)
         return ''.join(ET.tostring(child, encoding='unicode') for child in root)
 
+    def polar(self,box,samples):
+        from unchartable.signed_polar import SignedPolar
+        return self.observation(box,SignedPolar(tuple(samples)))
+
+    def control(self,box,numeric):
+        from .legacy_chart_artwork import ControlBody
+        from unchartable import NumericValue
+        x,y,width,height=box;value=numeric.value;spec=value.spec
+        model=NumericValue(float(value.display_value),float(spec.minimum),float(spec.maximum),
+            step=10**-getattr(spec,'decimal_places',0),formatted='')
+        context=LayoutContext(self.renderer,self.figures.chart_layout,self.figures.skin,
+            self.figures.graphs,self.figures.composer,self.figures.skin_pack)
+        component=ControlBody(model,numeric.control.value,'vertical')
+        fragment=self.fragment(component.arrange(context,64,64),64,64)
+        return f'<g transform="translate({x} {y}) scale({width/64} {height/64})">{fragment}</g>'
+
     def digits(self,x,y,text):
         """Retain the measured digit row while delegating segment geometry."""
         import math

@@ -32,11 +32,13 @@ class EquipmentPackArtwork:
         pack = registry.load(selected)
         p=theme.excerpt
         if pack.manifest.id != theme.id:
+            # Host source palettes are nonempty; the pack contract requires six.
+            colors=(*theme.full_song.source_colors,theme.full_song.output)
             tokens=dict(pack.manifest.tokens, surface=p.panel, ink=p.ink,
                         accent=p.source_colors[0], edge_idle=p.edge, edge_live=p.source_colors[0])
             pack=replace(pack,manifest=replace(pack.manifest,tokens=tokens,
                 palette=dict(canvas=p.background,text=p.ink,grid=p.edge,
-                             series=list(theme.full_song.source_colors))))
+                             series=[colors[i%len(colors)] for i in range(6)])))
         class Config(PillowChartConfig):
             def get_skin_pack(self):return pack
             def get_widget_skin(self):return skin_pack_palette(pack)
@@ -55,7 +57,13 @@ class EquipmentPackArtwork:
         context=LayoutContext(f.renderer,f.chart_layout,f.skin,f.graphs,f.composer,f.skin_pack)
         if color is not None:
             from dataclasses import replace
-            context=replace(context,skin=replace(context.skin,accent=color))
+            pack=context.skin_pack
+            states={group:dict(values) for group,values in pack.manifest.states.items()}
+            for group in states:
+                for state in ('active','low'):
+                    if state in states[group]:states[group][state]=dict(states[group][state],fill=color)
+            pack=replace(pack,manifest=replace(pack.manifest,states=states))
+            context=replace(context,skin=replace(context.skin,accent=color),skin_pack=pack)
         # Scene supports compact rectangles below Figure's minimum canvas size.
         scene=Scene(w,h,component.arrange(context,w,h))
         tile=session.render_rgba(scene)

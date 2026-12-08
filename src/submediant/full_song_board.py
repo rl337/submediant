@@ -1,13 +1,12 @@
 """Shared full-song cabinet painter with Atomcore and LED City faces."""
-import math
-from PIL import ImageDraw
 from .sequence import RATE
 from .song_model import encode_node
+from .legacy_chart_artwork import Drawing
 from .visual import font, _scope, _band, _spectrum
 from .skin_model import SkinStyle, legacy_skin
-from .materials import floor, paint_chassis
+from .materials import floor
 from .chalk import painter_tape_label
-from .rig_geometry import CaseLayers, rotate_point, center_of
+from .rig_geometry import CaseLayers
 from .physical import _unit, cable_path, _cable, _plug
 from .rig_controls import paint_controls
 from .analog_face import paint_face_analog
@@ -25,6 +24,10 @@ def text(d, xy, txt, size=11, color=INK, bold=False, anchor='lt', max_width=None
 
 class Atomcore:
     def __init__(self, cover, config, pcm, fps, skin='atomcore'):
+        from pyiv import get_injector
+        from .equipment_skin_config import EquipmentSkinConfig
+        from .equipment_pack_artwork import EquipmentPackArtwork
+        self.artwork=get_injector(EquipmentSkinConfig()).inject(EquipmentPackArtwork)
         self.skin_definition=definition=legacy_skin(skin)
         self.skin=definition.id
         self.tube=definition.style is SkinStyle.ATOMCORE
@@ -57,7 +60,7 @@ class Atomcore:
         self.layers=ly=CaseLayers(self.base,self.boxes,self.tube)
         # Broad horizontal monitor is square to keep the live spectrum legible.
         ly.angles['scope']=0
-        d=ImageDraw.Draw(self.base)
+        d=self.drawing(self.base)
         painter_tape_label(d,(52,27),'SOURCE MODULES  /  ANALOG PATCH',size=15)
         painter_tape_label(d,(91,293),'RHYTHM & RETURN',size=15)
         painter_tape_label(d,(937,315),'SUMMING AMP',size=11)
@@ -67,7 +70,7 @@ class Atomcore:
         text(d,(85,622),f'{len(pcm)/RATE:.2f} S   •   MONO 24 kHz',11,'#31302e')
         text(d,(85,640),config.credit,11,'#31302e')
         for k in self.boxes:ly.shadow(k)
-        d=ImageDraw.Draw(self.base)
+        d=self.drawing(self.base)
         def port(k,side,n=0,cnt=1):return ly.socket(k,_unit(self.boxes[k],side,n,cnt))
         plugs=[]
         def patch(a,b,key,via=(),coil=False,shade=None):
@@ -90,8 +93,8 @@ class Atomcore:
         patch(port('output','right',1,2),port('scope','right'),'output',((1191,484),(1260,528),(1268,616)),True,'#5b525d')
         for k,b in self.boxes.items():
             lay,draw=ly.begin(k)
-            kind='monitor' if k=='scope' else 'bank' if k=='kit' else 'pedal'
-            paint_chassis(lay,b,self.tube,kind,k)
+            draw=self.drawing(lay)
+            self.artwork.panel(lay,self.skin_definition,b)
             x,y,w,h=b
             text(draw,(x+12,y+10),self.names[k],11,self.ink,bold=True,max_width=w-24)
             if k!='scope': text(draw,(x+13,y+26),self.captions[k],8,self.faint,max_width=w-26)
@@ -117,14 +120,16 @@ class Atomcore:
             elif k=='output':
                 self.plate(draw,k,k,(x+18,y+48,w-35,63))
             ly.end(k)
-        d=ImageDraw.Draw(self.base)
+        d=self.drawing(self.base)
         # Full cabinet is static. The visible plugs sit on the case lip.
         for p,c in plugs:_plug(d,p,self.tube,c,False)
         paint_jewel_case(self.base,cover,title=self.title)
-        d=ImageDraw.Draw(self.base)
+        d=self.drawing(self.base)
         text(d,(1350,548),'A WIGGLE SEQUENCE',11,'#2e2b26',True)
         text(d,(1350,567),'H.264 VIDEO  /  LOSSLESS PCM',10,'#37332b')
         self.show_base=self.base
+
+    def drawing(self,image):return Drawing(image,self.artwork,self.skin_definition)
 
     def paint_parameter(self,d,b,n,desc):
         # The control values are fixed (as on a cabinet); lamps/needles are live.
@@ -134,43 +139,22 @@ class Atomcore:
             paint_controls(d,b,encode_node(n),False,font)
 
     def plate(self,d,cab,group,b):
-        x,y,w,h=b
-        if not self.tube:
-            d.rounded_rectangle((x,y,x+w-1,y+h-1),radius=3,fill='#080d11',outline='#4a7a90')
-            self.meters[group]=(b,self.colors[group])
-            return
-        d.rounded_rectangle((x,y,x+w-1,y+h-1),radius=4,fill='#332c24',outline='#b59567')
-        d.rounded_rectangle((x+2,y+2,x+w-3,y+h-3),radius=3,fill='#dfc99f',outline='#6a5334')
-        cx=x+w/2;cy=y+h-7
-        r=min(w*.43,h*.75)
-        for i in range(13):
-            t=math.radians(213+114*i/12)
-            q=.79 if i%3==0 else .88
-            d.line((cx+r*q*math.cos(t),cy+r*q*math.sin(t),cx+r*math.cos(t),cy+r*math.sin(t)),
-                   fill='#93452f' if i>9 else '#5c4a31')
-        text(d,(x+7,y+7),'VU',7,'#514226',True)
-        d.line((x+9,y+4,x+w-10,y+4),fill='#f8ddb2')
-        center=center_of(self.boxes[cab]); angle=self.layers.angles[cab]
-        self.meters[group]=(rotate_point((cx,cy),center,angle),r,angle)
+        self.meters[group]=(cab,b)
+        if self.tube:d.control(b,0,'gauge')
+        else:d.symbol(b,'meter_track')
 
     def frame(self, i, pcm, levels):
         im=self.show_base.copy()
-        d=ImageDraw.Draw(im)
-        for k,meter in self.meters.items():
-            if self.tube:
-                p,r,tilt=meter
-                a=math.radians(213+114*levels[k][i]-tilt)
-                p2=(p[0]+r*.93*math.cos(a),p[1]+r*.93*math.sin(a))
-                d.line((*p,*p2),fill='#8c3e29',width=2)
-                d.ellipse((p[0]-2.5,p[1]-2.5,p[0]+2.5,p[1]+2.5),fill='#56402d')
+        d=self.drawing(im)
+        layers=CaseLayers(im,self.boxes,self.tube)
+        for k,(cab,box) in self.meters.items():
+            layer,_=layers.begin(cab);face=self.drawing(layer)
+            if self.tube:face.control(box,float(levels[k][i]),'gauge')
             else:
-                (x,y,w,h),color=meter
-                for j in range(16):
-                    left=x+5+j*(w-10)/16
-                    lit=levels[k][i]>=(j+1)/16
-                    d.rectangle((left,y+8,left+(w-10)/16-2,y+h-12),
-                                fill=(color if j<13 else '#ffc684') if lit else '#203744')
-                text(d,(x+5,y+h-10),'LEVEL',7,self.faint,bold=True)
+                from unchartable import NumericValue,NumericWidget
+                face.component(box,NumericWidget('level',NumericValue(float(levels[k][i]),0,1,range_policy='clamp'),
+                    'segmented',segments=16,show_text=False,thresholds=((0,'low'),(13/16,'high'))),color=self.colors[k])
+            layers.end(cab)
         for j,(k,path,c) in enumerate(self.cables):
             power=levels[k][i]
             if power>.13:
