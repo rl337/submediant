@@ -80,11 +80,11 @@ class CoverVideoTests(unittest.TestCase):
         x, y, w, h = ART_BOX
         cx, cy = x + w//2, y + h//2
         flat = Image.new("RGB", COVER_STAGE_SIZE, "#252525")
-        paint_jewel_case(flat, title="Black Canal", angle=0)
+        paint_jewel_case(flat, title="Zigzag Fill", angle=0)
         self.assertEqual(flat.getpixel((cx,cy)), (23,30,30))  # Center spindle recess.
         self.assertNotEqual(flat.getpixel((cx,cy+115)), flat.getpixel((cx,cy+119)))
         posed = Image.new("RGB", COVER_STAGE_SIZE, "#252525")
-        paint_jewel_case(posed, title="Black Canal")
+        paint_jewel_case(posed, title="Zigzag Fill")
         self.assertNotEqual(posed.tobytes(), flat.tobytes())
         self.assertEqual(posed.crop((0,0,1280,720)).tobytes(),
                          flat.crop((0,0,1280,720)).tobytes())

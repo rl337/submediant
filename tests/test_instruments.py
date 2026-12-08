@@ -1,5 +1,4 @@
-"""Check grouped source telemetry against the pinned Black Canal graph fixture."""
-import gzip
+"""Check grouped source telemetry against the authored Zigzag Fill fixture."""
 import hashlib
 import json
 from pathlib import Path
@@ -14,10 +13,10 @@ from submediant.instruments import harbor_visual_rig, instrument_groups
 class InstrumentsTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        path=Path(__file__).parent/'fixtures'/'black-canal.sequence.json.gz'
-        cls.seq=json.loads(gzip.decompress(path.read_bytes()))
+        path=Path(__file__).parent/'fixtures'/'zigzag-fill.sequence.json'
+        cls.seq=json.loads(path.read_text())
         cls.seq['visualRig']=harbor_visual_rig(cls.seq)
-        cls.trace=RenderTrace(int(34.4*24000),int(40.5*24000))
+        cls.trace=RenderTrace(0,cls.seq["outputFrames"])
         cls.wav=replay(cls.seq,trace=cls.trace)
         cls.groups={g.key:g for g in instrument_groups(cls.seq,cls.trace)}
 
@@ -46,7 +45,7 @@ class InstrumentsTests(unittest.TestCase):
             self.assertFalse(g.nodes)
             self.assertEqual(g.peak(self.trace.start_frame,self.trace.stop_frame),0)
 
-    def test_music_taps_have_actual_bowed_graph_and_separate_kit(self):
+    def test_music_taps_have_actual_lead_graph_and_separate_kit(self):
         lead=self.groups['music/lead']
         self.assertGreater(lead.peak(self.trace.start_frame,self.trace.stop_frame),0)
         self.assertIn('Sawtooth oscillator',lead.node_labels)

@@ -159,14 +159,12 @@ For the slower complete acceptance check:
 python scripts/check_full_song_video.py
 ```
 
-It executes both canonical singles using the normal CLI, verifies their pinned
-WAV digests, decodes each MP4's audio and compares every sample and sample count,
-checks video frame counts and first/12s/120s/final timestamps, then runs both
-unmodified reference scripts end to end from copies under `build/`. It checks
-the reference movies' decoded audio too, saves proof PNGs, compares their case, source, rhythm, scope, and chapter
-regions, and writes `build/full-song-verification/verification.json`. Inspect the
-proofs for panel stability, artwork, chapter text, and scope synchronization.
-`--reuse` can reuse already exported new movies while rebuilding the references.
+It runs the original Zigzag Fill and Tabletop scores through the normal CLI,
+checks their pinned WAV digests, compares every decoded MP4 audio sample, and
+checks frame count and timestamps. It writes proof PNGs and
+`build/full-song-verification/verification.json`. Use `--reuse` to verify
+previous fixture exports. This does not rerun the historical comparison to
+the privately archived reference videos.
 
 The default Atomcore cabinet retains the reference device positions, cables, controls,
 meter mapping, scope, and artwork. It normalizes the title/footer placement and

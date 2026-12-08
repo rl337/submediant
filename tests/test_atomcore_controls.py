@@ -51,7 +51,7 @@ class AtomcoreInstrumentTests(unittest.TestCase):
         from submediant.instrument_rig import ATOMCORE_KIT_BOX, atomcore_section_grid
 
         x,y,w,h = ATOMCORE_KIT_BOX
-        # Same insets as the seven-channel Black Canal face with a boundary port.
+        # Same insets as the seven-channel Zigzag Fill face with a boundary port.
         zones = atomcore_section_grid(("exciter", "shape", "tone", "mix"),
                                      (x+24,y+59,(w-37)//7-10,h-84-25))
         self.assertEqual([stage for stage,_ in zones], ["exciter","shape","tone","mix"])

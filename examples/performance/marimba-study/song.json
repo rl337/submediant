@@ -1,0 +1,2496 @@
+{
+  "format": "submediant.performance",
+  "version": 1,
+  "title": "Marimba Steps - alternating bar study",
+  "sampleRate": 24000,
+  "tempoBpm": 84,
+  "durationFrames": 1371429,
+  "parts": [
+    {
+      "id": "marimba",
+      "family": "percussion",
+      "notes": [
+        {
+          "id": "strike-0",
+          "startFrame": 0,
+          "durationFrames": 8571,
+          "pitch": 49,
+          "velocity": 0.3864,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-1",
+          "startFrame": 0,
+          "durationFrames": 8571,
+          "pitch": 61,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-61"
+        },
+        {
+          "id": "strike-2",
+          "startFrame": 8571,
+          "durationFrames": 8572,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-3",
+          "startFrame": 8571,
+          "durationFrames": 8572,
+          "pitch": 64,
+          "velocity": 0.552,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-4",
+          "startFrame": 17143,
+          "durationFrames": 8571,
+          "pitch": 49,
+          "velocity": 0.3864,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-5",
+          "startFrame": 17143,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.552,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-6",
+          "startFrame": 25714,
+          "durationFrames": 8572,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-7",
+          "startFrame": 25714,
+          "durationFrames": 8572,
+          "pitch": 61,
+          "velocity": 0.552,
+          "voice": "bar-61"
+        },
+        {
+          "id": "strike-8",
+          "startFrame": 34286,
+          "durationFrames": 8571,
+          "pitch": 49,
+          "velocity": 0.3864,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-9",
+          "startFrame": 34286,
+          "durationFrames": 8571,
+          "pitch": 64,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-10",
+          "startFrame": 42857,
+          "durationFrames": 8572,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-11",
+          "startFrame": 42857,
+          "durationFrames": 8572,
+          "pitch": 68,
+          "velocity": 0.552,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-12",
+          "startFrame": 51429,
+          "durationFrames": 8571,
+          "pitch": 49,
+          "velocity": 0.3864,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-13",
+          "startFrame": 51429,
+          "durationFrames": 8571,
+          "pitch": 64,
+          "velocity": 0.552,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-14",
+          "startFrame": 60000,
+          "durationFrames": 8571,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-15",
+          "startFrame": 60000,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.552,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-16",
+          "startFrame": 68571,
+          "durationFrames": 8572,
+          "pitch": 50,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-17",
+          "startFrame": 68571,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-18",
+          "startFrame": 77143,
+          "durationFrames": 8571,
+          "pitch": 57,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-57"
+        },
+        {
+          "id": "strike-19",
+          "startFrame": 77143,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-20",
+          "startFrame": 85714,
+          "durationFrames": 8572,
+          "pitch": 50,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-21",
+          "startFrame": 85714,
+          "durationFrames": 8572,
+          "pitch": 70,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-22",
+          "startFrame": 94286,
+          "durationFrames": 8571,
+          "pitch": 57,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-57"
+        },
+        {
+          "id": "strike-23",
+          "startFrame": 94286,
+          "durationFrames": 8571,
+          "pitch": 62,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-24",
+          "startFrame": 102857,
+          "durationFrames": 8572,
+          "pitch": 50,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-25",
+          "startFrame": 102857,
+          "durationFrames": 8572,
+          "pitch": 65,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-26",
+          "startFrame": 111429,
+          "durationFrames": 8571,
+          "pitch": 57,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-57"
+        },
+        {
+          "id": "strike-27",
+          "startFrame": 111429,
+          "durationFrames": 8571,
+          "pitch": 70,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-28",
+          "startFrame": 120000,
+          "durationFrames": 8571,
+          "pitch": 50,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-29",
+          "startFrame": 120000,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-30",
+          "startFrame": 128571,
+          "durationFrames": 8572,
+          "pitch": 57,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-57"
+        },
+        {
+          "id": "strike-31",
+          "startFrame": 128571,
+          "durationFrames": 8572,
+          "pitch": 70,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-32",
+          "startFrame": 137143,
+          "durationFrames": 8571,
+          "pitch": 58,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-33",
+          "startFrame": 137143,
+          "durationFrames": 8571,
+          "pitch": 70,
+          "velocity": 0.6583061674602865,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-34",
+          "startFrame": 145714,
+          "durationFrames": 8572,
+          "pitch": 53,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-35",
+          "startFrame": 145714,
+          "durationFrames": 8572,
+          "pitch": 61,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-61"
+        },
+        {
+          "id": "strike-36",
+          "startFrame": 154286,
+          "durationFrames": 8571,
+          "pitch": 58,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-37",
+          "startFrame": 154286,
+          "durationFrames": 8571,
+          "pitch": 66,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-38",
+          "startFrame": 162857,
+          "durationFrames": 8572,
+          "pitch": 53,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-39",
+          "startFrame": 162857,
+          "durationFrames": 8572,
+          "pitch": 70,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-40",
+          "startFrame": 171429,
+          "durationFrames": 8571,
+          "pitch": 58,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-41",
+          "startFrame": 171429,
+          "durationFrames": 8571,
+          "pitch": 61,
+          "velocity": 0.6583061674602865,
+          "voice": "bar-61"
+        },
+        {
+          "id": "strike-42",
+          "startFrame": 180000,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-43",
+          "startFrame": 180000,
+          "durationFrames": 8571,
+          "pitch": 66,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-44",
+          "startFrame": 188571,
+          "durationFrames": 8572,
+          "pitch": 58,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-45",
+          "startFrame": 188571,
+          "durationFrames": 8572,
+          "pitch": 61,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-61"
+        },
+        {
+          "id": "strike-46",
+          "startFrame": 197143,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-47",
+          "startFrame": 197143,
+          "durationFrames": 8571,
+          "pitch": 66,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-48",
+          "startFrame": 205714,
+          "durationFrames": 8572,
+          "pitch": 51,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-51"
+        },
+        {
+          "id": "strike-49",
+          "startFrame": 205714,
+          "durationFrames": 8572,
+          "pitch": 63,
+          "velocity": 0.6686561360929458,
+          "voice": "bar-63"
+        },
+        {
+          "id": "strike-50",
+          "startFrame": 214286,
+          "durationFrames": 8571,
+          "pitch": 58,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-51",
+          "startFrame": 214286,
+          "durationFrames": 8571,
+          "pitch": 66,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-52",
+          "startFrame": 222857,
+          "durationFrames": 8572,
+          "pitch": 51,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-51"
+        },
+        {
+          "id": "strike-53",
+          "startFrame": 222857,
+          "durationFrames": 8572,
+          "pitch": 71,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-54",
+          "startFrame": 231429,
+          "durationFrames": 8571,
+          "pitch": 58,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-55",
+          "startFrame": 231429,
+          "durationFrames": 8571,
+          "pitch": 63,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-63"
+        },
+        {
+          "id": "strike-56",
+          "startFrame": 240000,
+          "durationFrames": 8571,
+          "pitch": 51,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-51"
+        },
+        {
+          "id": "strike-57",
+          "startFrame": 240000,
+          "durationFrames": 8571,
+          "pitch": 66,
+          "velocity": 0.6686561360929458,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-58",
+          "startFrame": 248571,
+          "durationFrames": 8572,
+          "pitch": 58,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-59",
+          "startFrame": 248571,
+          "durationFrames": 8572,
+          "pitch": 71,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-60",
+          "startFrame": 257143,
+          "durationFrames": 8571,
+          "pitch": 51,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-51"
+        },
+        {
+          "id": "strike-61",
+          "startFrame": 257143,
+          "durationFrames": 8571,
+          "pitch": 66,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-62",
+          "startFrame": 265714,
+          "durationFrames": 8572,
+          "pitch": 58,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-63",
+          "startFrame": 265714,
+          "durationFrames": 8572,
+          "pitch": 71,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-64",
+          "startFrame": 274286,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-65",
+          "startFrame": 274286,
+          "durationFrames": 8571,
+          "pitch": 71,
+          "velocity": 0.6686561360929458,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-66",
+          "startFrame": 282857,
+          "durationFrames": 8572,
+          "pitch": 54,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-54"
+        },
+        {
+          "id": "strike-67",
+          "startFrame": 282857,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-68",
+          "startFrame": 291429,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-69",
+          "startFrame": 291429,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-70",
+          "startFrame": 300000,
+          "durationFrames": 8571,
+          "pitch": 54,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-54"
+        },
+        {
+          "id": "strike-71",
+          "startFrame": 300000,
+          "durationFrames": 8571,
+          "pitch": 71,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-72",
+          "startFrame": 308571,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-73",
+          "startFrame": 308571,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.6686561360929458,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-74",
+          "startFrame": 317143,
+          "durationFrames": 8571,
+          "pitch": 54,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-54"
+        },
+        {
+          "id": "strike-75",
+          "startFrame": 317143,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-76",
+          "startFrame": 325714,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-77",
+          "startFrame": 325714,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-78",
+          "startFrame": 334286,
+          "durationFrames": 8571,
+          "pitch": 54,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-54"
+        },
+        {
+          "id": "strike-79",
+          "startFrame": 334286,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-80",
+          "startFrame": 342857,
+          "durationFrames": 8572,
+          "pitch": 52,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-81",
+          "startFrame": 342857,
+          "durationFrames": 8572,
+          "pitch": 64,
+          "velocity": 0.6583061674602865,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-82",
+          "startFrame": 351429,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-83",
+          "startFrame": 351429,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-84",
+          "startFrame": 360000,
+          "durationFrames": 8571,
+          "pitch": 52,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-85",
+          "startFrame": 360000,
+          "durationFrames": 8571,
+          "pitch": 70,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-86",
+          "startFrame": 368571,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-87",
+          "startFrame": 368571,
+          "durationFrames": 8572,
+          "pitch": 64,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-88",
+          "startFrame": 377143,
+          "durationFrames": 8571,
+          "pitch": 52,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-89",
+          "startFrame": 377143,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.6583061674602865,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-90",
+          "startFrame": 385714,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-91",
+          "startFrame": 385714,
+          "durationFrames": 8572,
+          "pitch": 70,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-92",
+          "startFrame": 394286,
+          "durationFrames": 8571,
+          "pitch": 52,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-93",
+          "startFrame": 394286,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-94",
+          "startFrame": 402857,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-95",
+          "startFrame": 402857,
+          "durationFrames": 8572,
+          "pitch": 70,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-96",
+          "startFrame": 411429,
+          "durationFrames": 8571,
+          "pitch": 48,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-97",
+          "startFrame": 411429,
+          "durationFrames": 8571,
+          "pitch": 60,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-98",
+          "startFrame": 420000,
+          "durationFrames": 8571,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-99",
+          "startFrame": 420000,
+          "durationFrames": 8571,
+          "pitch": 63,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-63"
+        },
+        {
+          "id": "strike-100",
+          "startFrame": 428571,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-101",
+          "startFrame": 428571,
+          "durationFrames": 8572,
+          "pitch": 68,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-102",
+          "startFrame": 437143,
+          "durationFrames": 8571,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-103",
+          "startFrame": 437143,
+          "durationFrames": 8571,
+          "pitch": 60,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-104",
+          "startFrame": 445714,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-105",
+          "startFrame": 445714,
+          "durationFrames": 8572,
+          "pitch": 63,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-63"
+        },
+        {
+          "id": "strike-106",
+          "startFrame": 454286,
+          "durationFrames": 8571,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-107",
+          "startFrame": 454286,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-108",
+          "startFrame": 462857,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-109",
+          "startFrame": 462857,
+          "durationFrames": 8572,
+          "pitch": 63,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-63"
+        },
+        {
+          "id": "strike-110",
+          "startFrame": 471429,
+          "durationFrames": 8571,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-111",
+          "startFrame": 471429,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-112",
+          "startFrame": 480000,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.3864,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-113",
+          "startFrame": 480000,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-114",
+          "startFrame": 488571,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.3864,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-115",
+          "startFrame": 488571,
+          "durationFrames": 8572,
+          "pitch": 68,
+          "velocity": 0.552,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-116",
+          "startFrame": 497143,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.3864,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-117",
+          "startFrame": 497143,
+          "durationFrames": 8571,
+          "pitch": 71,
+          "velocity": 0.552,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-118",
+          "startFrame": 505714,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.3864,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-119",
+          "startFrame": 505714,
+          "durationFrames": 8572,
+          "pitch": 65,
+          "velocity": 0.552,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-120",
+          "startFrame": 514286,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.3864,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-121",
+          "startFrame": 514286,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-122",
+          "startFrame": 522857,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.3864,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-123",
+          "startFrame": 522857,
+          "durationFrames": 8572,
+          "pitch": 71,
+          "velocity": 0.552,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-124",
+          "startFrame": 531429,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.3864,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-125",
+          "startFrame": 531429,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.552,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-126",
+          "startFrame": 540000,
+          "durationFrames": 8571,
+          "pitch": 48,
+          "velocity": 0.3864,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-127",
+          "startFrame": 540000,
+          "durationFrames": 8571,
+          "pitch": 71,
+          "velocity": 0.552,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-128",
+          "startFrame": 548571,
+          "durationFrames": 8572,
+          "pitch": 50,
+          "velocity": 0.3864,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-129",
+          "startFrame": 548571,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-130",
+          "startFrame": 557143,
+          "durationFrames": 8571,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-131",
+          "startFrame": 557143,
+          "durationFrames": 8571,
+          "pitch": 66,
+          "velocity": 0.552,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-132",
+          "startFrame": 565714,
+          "durationFrames": 8572,
+          "pitch": 50,
+          "velocity": 0.3864,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-133",
+          "startFrame": 565714,
+          "durationFrames": 8572,
+          "pitch": 69,
+          "velocity": 0.552,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-134",
+          "startFrame": 574286,
+          "durationFrames": 8571,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-135",
+          "startFrame": 574286,
+          "durationFrames": 8571,
+          "pitch": 62,
+          "velocity": 0.552,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-136",
+          "startFrame": 582857,
+          "durationFrames": 8572,
+          "pitch": 50,
+          "velocity": 0.3864,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-137",
+          "startFrame": 582857,
+          "durationFrames": 8572,
+          "pitch": 66,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-138",
+          "startFrame": 591429,
+          "durationFrames": 8571,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-139",
+          "startFrame": 591429,
+          "durationFrames": 8571,
+          "pitch": 69,
+          "velocity": 0.552,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-140",
+          "startFrame": 600000,
+          "durationFrames": 8571,
+          "pitch": 50,
+          "velocity": 0.3864,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-141",
+          "startFrame": 600000,
+          "durationFrames": 8571,
+          "pitch": 66,
+          "velocity": 0.552,
+          "voice": "bar-66"
+        },
+        {
+          "id": "strike-142",
+          "startFrame": 608571,
+          "durationFrames": 8572,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-143",
+          "startFrame": 608571,
+          "durationFrames": 8572,
+          "pitch": 69,
+          "velocity": 0.552,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-144",
+          "startFrame": 617143,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-145",
+          "startFrame": 617143,
+          "durationFrames": 8571,
+          "pitch": 71,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-146",
+          "startFrame": 625714,
+          "durationFrames": 8572,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-147",
+          "startFrame": 625714,
+          "durationFrames": 8572,
+          "pitch": 64,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-148",
+          "startFrame": 634286,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-149",
+          "startFrame": 634286,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-150",
+          "startFrame": 642857,
+          "durationFrames": 8572,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-151",
+          "startFrame": 642857,
+          "durationFrames": 8572,
+          "pitch": 71,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-152",
+          "startFrame": 651429,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-153",
+          "startFrame": 651429,
+          "durationFrames": 8571,
+          "pitch": 64,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-154",
+          "startFrame": 660000,
+          "durationFrames": 8571,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-155",
+          "startFrame": 660000,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-156",
+          "startFrame": 668571,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-157",
+          "startFrame": 668571,
+          "durationFrames": 8572,
+          "pitch": 64,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-158",
+          "startFrame": 677143,
+          "durationFrames": 8571,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-159",
+          "startFrame": 677143,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-160",
+          "startFrame": 685714,
+          "durationFrames": 8572,
+          "pitch": 51,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-51"
+        },
+        {
+          "id": "strike-161",
+          "startFrame": 685714,
+          "durationFrames": 8572,
+          "pitch": 63,
+          "velocity": 0.6583061674602865,
+          "voice": "bar-63"
+        },
+        {
+          "id": "strike-162",
+          "startFrame": 694286,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-163",
+          "startFrame": 694286,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-164",
+          "startFrame": 702857,
+          "durationFrames": 8572,
+          "pitch": 51,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-51"
+        },
+        {
+          "id": "strike-165",
+          "startFrame": 702857,
+          "durationFrames": 8572,
+          "pitch": 70,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-166",
+          "startFrame": 711429,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-167",
+          "startFrame": 711429,
+          "durationFrames": 8571,
+          "pitch": 63,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-63"
+        },
+        {
+          "id": "strike-168",
+          "startFrame": 720000,
+          "durationFrames": 8571,
+          "pitch": 51,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-51"
+        },
+        {
+          "id": "strike-169",
+          "startFrame": 720000,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.6583061674602865,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-170",
+          "startFrame": 728571,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-171",
+          "startFrame": 728571,
+          "durationFrames": 8572,
+          "pitch": 70,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-172",
+          "startFrame": 737143,
+          "durationFrames": 8571,
+          "pitch": 51,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-51"
+        },
+        {
+          "id": "strike-173",
+          "startFrame": 737143,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-174",
+          "startFrame": 745714,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-175",
+          "startFrame": 745714,
+          "durationFrames": 8572,
+          "pitch": 70,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-176",
+          "startFrame": 754286,
+          "durationFrames": 8571,
+          "pitch": 58,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-177",
+          "startFrame": 754286,
+          "durationFrames": 8571,
+          "pitch": 70,
+          "velocity": 0.6686561360929458,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-178",
+          "startFrame": 762857,
+          "durationFrames": 8572,
+          "pitch": 54,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-54"
+        },
+        {
+          "id": "strike-179",
+          "startFrame": 762857,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-180",
+          "startFrame": 771429,
+          "durationFrames": 8571,
+          "pitch": 58,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-181",
+          "startFrame": 771429,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-182",
+          "startFrame": 780000,
+          "durationFrames": 8571,
+          "pitch": 54,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-54"
+        },
+        {
+          "id": "strike-183",
+          "startFrame": 780000,
+          "durationFrames": 8571,
+          "pitch": 70,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-70"
+        },
+        {
+          "id": "strike-184",
+          "startFrame": 788571,
+          "durationFrames": 8572,
+          "pitch": 58,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-185",
+          "startFrame": 788571,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.6686561360929458,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-186",
+          "startFrame": 797143,
+          "durationFrames": 8571,
+          "pitch": 54,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-54"
+        },
+        {
+          "id": "strike-187",
+          "startFrame": 797143,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-188",
+          "startFrame": 805714,
+          "durationFrames": 8572,
+          "pitch": 58,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-58"
+        },
+        {
+          "id": "strike-189",
+          "startFrame": 805714,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-190",
+          "startFrame": 814286,
+          "durationFrames": 8571,
+          "pitch": 54,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-54"
+        },
+        {
+          "id": "strike-191",
+          "startFrame": 814286,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-192",
+          "startFrame": 822857,
+          "durationFrames": 8572,
+          "pitch": 52,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-193",
+          "startFrame": 822857,
+          "durationFrames": 8572,
+          "pitch": 64,
+          "velocity": 0.6686561360929458,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-194",
+          "startFrame": 831429,
+          "durationFrames": 8571,
+          "pitch": 48,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-195",
+          "startFrame": 831429,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-196",
+          "startFrame": 840000,
+          "durationFrames": 8571,
+          "pitch": 52,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-197",
+          "startFrame": 840000,
+          "durationFrames": 8571,
+          "pitch": 71,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-198",
+          "startFrame": 848571,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-199",
+          "startFrame": 848571,
+          "durationFrames": 8572,
+          "pitch": 64,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-200",
+          "startFrame": 857143,
+          "durationFrames": 8571,
+          "pitch": 52,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-201",
+          "startFrame": 857143,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.6686561360929458,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-202",
+          "startFrame": 865714,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-203",
+          "startFrame": 865714,
+          "durationFrames": 8572,
+          "pitch": 71,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-204",
+          "startFrame": 874286,
+          "durationFrames": 8571,
+          "pitch": 52,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-205",
+          "startFrame": 874286,
+          "durationFrames": 8571,
+          "pitch": 68,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-68"
+        },
+        {
+          "id": "strike-206",
+          "startFrame": 882857,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.4191575778493093,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-207",
+          "startFrame": 882857,
+          "durationFrames": 8572,
+          "pitch": 71,
+          "velocity": 0.5987965397847276,
+          "voice": "bar-71"
+        },
+        {
+          "id": "strike-208",
+          "startFrame": 891429,
+          "durationFrames": 8571,
+          "pitch": 49,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-209",
+          "startFrame": 891429,
+          "durationFrames": 8571,
+          "pitch": 61,
+          "velocity": 0.6583061674602865,
+          "voice": "bar-61"
+        },
+        {
+          "id": "strike-210",
+          "startFrame": 900000,
+          "durationFrames": 8571,
+          "pitch": 57,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-57"
+        },
+        {
+          "id": "strike-211",
+          "startFrame": 900000,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-212",
+          "startFrame": 908571,
+          "durationFrames": 8572,
+          "pitch": 49,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-213",
+          "startFrame": 908571,
+          "durationFrames": 8572,
+          "pitch": 69,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-214",
+          "startFrame": 917143,
+          "durationFrames": 8571,
+          "pitch": 57,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-57"
+        },
+        {
+          "id": "strike-215",
+          "startFrame": 917143,
+          "durationFrames": 8571,
+          "pitch": 61,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-61"
+        },
+        {
+          "id": "strike-216",
+          "startFrame": 925714,
+          "durationFrames": 8572,
+          "pitch": 49,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-217",
+          "startFrame": 925714,
+          "durationFrames": 8572,
+          "pitch": 65,
+          "velocity": 0.6583061674602865,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-218",
+          "startFrame": 934286,
+          "durationFrames": 8571,
+          "pitch": 57,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-57"
+        },
+        {
+          "id": "strike-219",
+          "startFrame": 934286,
+          "durationFrames": 8571,
+          "pitch": 69,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-220",
+          "startFrame": 942857,
+          "durationFrames": 8572,
+          "pitch": 49,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-221",
+          "startFrame": 942857,
+          "durationFrames": 8572,
+          "pitch": 65,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-222",
+          "startFrame": 951429,
+          "durationFrames": 8571,
+          "pitch": 57,
+          "velocity": 0.4126695378109258,
+          "voice": "bar-57"
+        },
+        {
+          "id": "strike-223",
+          "startFrame": 951429,
+          "durationFrames": 8571,
+          "pitch": 69,
+          "velocity": 0.5895279111584655,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-224",
+          "startFrame": 960000,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-225",
+          "startFrame": 960000,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-226",
+          "startFrame": 968571,
+          "durationFrames": 8572,
+          "pitch": 49,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-227",
+          "startFrame": 968571,
+          "durationFrames": 8572,
+          "pitch": 69,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-228",
+          "startFrame": 977143,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-229",
+          "startFrame": 977143,
+          "durationFrames": 8571,
+          "pitch": 60,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-230",
+          "startFrame": 985714,
+          "durationFrames": 8572,
+          "pitch": 49,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-231",
+          "startFrame": 985714,
+          "durationFrames": 8572,
+          "pitch": 65,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-232",
+          "startFrame": 994286,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-233",
+          "startFrame": 994286,
+          "durationFrames": 8571,
+          "pitch": 69,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-234",
+          "startFrame": 1002857,
+          "durationFrames": 8572,
+          "pitch": 49,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-235",
+          "startFrame": 1002857,
+          "durationFrames": 8572,
+          "pitch": 60,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-236",
+          "startFrame": 1011429,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-237",
+          "startFrame": 1011429,
+          "durationFrames": 8571,
+          "pitch": 69,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-238",
+          "startFrame": 1020000,
+          "durationFrames": 8571,
+          "pitch": 49,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-49"
+        },
+        {
+          "id": "strike-239",
+          "startFrame": 1020000,
+          "durationFrames": 8571,
+          "pitch": 60,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-240",
+          "startFrame": 1028571,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.3864,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-241",
+          "startFrame": 1028571,
+          "durationFrames": 8572,
+          "pitch": 60,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-242",
+          "startFrame": 1037143,
+          "durationFrames": 8571,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-243",
+          "startFrame": 1037143,
+          "durationFrames": 8571,
+          "pitch": 64,
+          "velocity": 0.552,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-244",
+          "startFrame": 1045714,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.3864,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-245",
+          "startFrame": 1045714,
+          "durationFrames": 8572,
+          "pitch": 67,
+          "velocity": 0.552,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-246",
+          "startFrame": 1054286,
+          "durationFrames": 8571,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-247",
+          "startFrame": 1054286,
+          "durationFrames": 8571,
+          "pitch": 60,
+          "velocity": 0.552,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-248",
+          "startFrame": 1062857,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.3864,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-249",
+          "startFrame": 1062857,
+          "durationFrames": 8572,
+          "pitch": 64,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-250",
+          "startFrame": 1071429,
+          "durationFrames": 8571,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-251",
+          "startFrame": 1071429,
+          "durationFrames": 8571,
+          "pitch": 67,
+          "velocity": 0.552,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-252",
+          "startFrame": 1080000,
+          "durationFrames": 8571,
+          "pitch": 48,
+          "velocity": 0.3864,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-253",
+          "startFrame": 1080000,
+          "durationFrames": 8571,
+          "pitch": 64,
+          "velocity": 0.552,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-254",
+          "startFrame": 1088571,
+          "durationFrames": 8572,
+          "pitch": 56,
+          "velocity": 0.3864,
+          "voice": "bar-56"
+        },
+        {
+          "id": "strike-255",
+          "startFrame": 1088571,
+          "durationFrames": 8572,
+          "pitch": 67,
+          "velocity": 0.552,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-256",
+          "startFrame": 1097143,
+          "durationFrames": 8571,
+          "pitch": 50,
+          "velocity": 0.3864,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-257",
+          "startFrame": 1097143,
+          "durationFrames": 8571,
+          "pitch": 69,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-258",
+          "startFrame": 1105714,
+          "durationFrames": 8572,
+          "pitch": 53,
+          "velocity": 0.3864,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-259",
+          "startFrame": 1105714,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.552,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-260",
+          "startFrame": 1114286,
+          "durationFrames": 8571,
+          "pitch": 50,
+          "velocity": 0.3864,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-261",
+          "startFrame": 1114286,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.552,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-262",
+          "startFrame": 1122857,
+          "durationFrames": 8572,
+          "pitch": 53,
+          "velocity": 0.3864,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-263",
+          "startFrame": 1122857,
+          "durationFrames": 8572,
+          "pitch": 69,
+          "velocity": 0.552,
+          "voice": "bar-69"
+        },
+        {
+          "id": "strike-264",
+          "startFrame": 1131429,
+          "durationFrames": 8571,
+          "pitch": 50,
+          "velocity": 0.3864,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-265",
+          "startFrame": 1131429,
+          "durationFrames": 8571,
+          "pitch": 62,
+          "velocity": 0.6164000000000001,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-266",
+          "startFrame": 1140000,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.3864,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-267",
+          "startFrame": 1140000,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.552,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-268",
+          "startFrame": 1148571,
+          "durationFrames": 8572,
+          "pitch": 50,
+          "velocity": 0.3864,
+          "voice": "bar-50"
+        },
+        {
+          "id": "strike-269",
+          "startFrame": 1148571,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.552,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-270",
+          "startFrame": 1157143,
+          "durationFrames": 8571,
+          "pitch": 53,
+          "velocity": 0.3864,
+          "voice": "bar-53"
+        },
+        {
+          "id": "strike-271",
+          "startFrame": 1157143,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.552,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-272",
+          "startFrame": 1165714,
+          "durationFrames": 8572,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-273",
+          "startFrame": 1165714,
+          "durationFrames": 8572,
+          "pitch": 62,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-274",
+          "startFrame": 1174286,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-275",
+          "startFrame": 1174286,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-276",
+          "startFrame": 1182857,
+          "durationFrames": 8572,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-277",
+          "startFrame": 1182857,
+          "durationFrames": 8572,
+          "pitch": 67,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-278",
+          "startFrame": 1191429,
+          "durationFrames": 8571,
+          "pitch": 59,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-279",
+          "startFrame": 1191429,
+          "durationFrames": 8571,
+          "pitch": 62,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-62"
+        },
+        {
+          "id": "strike-280",
+          "startFrame": 1200000,
+          "durationFrames": 8571,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-281",
+          "startFrame": 1200000,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.6396561684167011,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-282",
+          "startFrame": 1208571,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-283",
+          "startFrame": 1208571,
+          "durationFrames": 8572,
+          "pitch": 67,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-284",
+          "startFrame": 1217143,
+          "durationFrames": 8571,
+          "pitch": 55,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-55"
+        },
+        {
+          "id": "strike-285",
+          "startFrame": 1217143,
+          "durationFrames": 8571,
+          "pitch": 65,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-65"
+        },
+        {
+          "id": "strike-286",
+          "startFrame": 1225714,
+          "durationFrames": 8572,
+          "pitch": 59,
+          "velocity": 0.40097849363434995,
+          "voice": "bar-59"
+        },
+        {
+          "id": "strike-287",
+          "startFrame": 1225714,
+          "durationFrames": 8572,
+          "pitch": 67,
+          "velocity": 0.5728264194776428,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-288",
+          "startFrame": 1234286,
+          "durationFrames": 4285,
+          "pitch": 60,
+          "velocity": 0.42,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-289",
+          "startFrame": 1238571,
+          "durationFrames": 4286,
+          "pitch": 64,
+          "velocity": 0.4449494028981311,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-290",
+          "startFrame": 1242857,
+          "durationFrames": 4286,
+          "pitch": 60,
+          "velocity": 0.468808397169096,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-291",
+          "startFrame": 1247143,
+          "durationFrames": 4286,
+          "pitch": 64,
+          "velocity": 0.49053423027509674,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-292",
+          "startFrame": 1251429,
+          "durationFrames": 4285,
+          "pitch": 60,
+          "velocity": 0.5091773790572873,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-293",
+          "startFrame": 1255714,
+          "durationFrames": 4286,
+          "pitch": 64,
+          "velocity": 0.5239230484541326,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-294",
+          "startFrame": 1260000,
+          "durationFrames": 4286,
+          "pitch": 60,
+          "velocity": 0.5341267819554184,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-295",
+          "startFrame": 1264286,
+          "durationFrames": 4285,
+          "pitch": 64,
+          "velocity": 0.5393426274441928,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-296",
+          "startFrame": 1268571,
+          "durationFrames": 4286,
+          "pitch": 60,
+          "velocity": 0.5393426274441928,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-297",
+          "startFrame": 1272857,
+          "durationFrames": 4286,
+          "pitch": 64,
+          "velocity": 0.5341267819554184,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-298",
+          "startFrame": 1277143,
+          "durationFrames": 4286,
+          "pitch": 60,
+          "velocity": 0.5239230484541326,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-299",
+          "startFrame": 1281429,
+          "durationFrames": 4285,
+          "pitch": 64,
+          "velocity": 0.5091773790572873,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-300",
+          "startFrame": 1285714,
+          "durationFrames": 4286,
+          "pitch": 60,
+          "velocity": 0.4905342302750968,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-301",
+          "startFrame": 1290000,
+          "durationFrames": 4286,
+          "pitch": 64,
+          "velocity": 0.468808397169096,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-302",
+          "startFrame": 1294286,
+          "durationFrames": 4285,
+          "pitch": 60,
+          "velocity": 0.4449494028981311,
+          "voice": "bar-60"
+        },
+        {
+          "id": "strike-303",
+          "startFrame": 1298571,
+          "durationFrames": 4286,
+          "pitch": 64,
+          "velocity": 0.42000000000000004,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-304",
+          "startFrame": 1302857,
+          "durationFrames": 8572,
+          "pitch": 48,
+          "velocity": 0.56,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-305",
+          "startFrame": 1302857,
+          "durationFrames": 8572,
+          "pitch": 67,
+          "velocity": 0.64,
+          "voice": "bar-67"
+        },
+        {
+          "id": "strike-306",
+          "startFrame": 1311429,
+          "durationFrames": 8571,
+          "pitch": 52,
+          "velocity": 0.42,
+          "voice": "bar-52"
+        },
+        {
+          "id": "strike-307",
+          "startFrame": 1311429,
+          "durationFrames": 8571,
+          "pitch": 64,
+          "velocity": 0.56,
+          "voice": "bar-64"
+        },
+        {
+          "id": "strike-308",
+          "startFrame": 1320000,
+          "durationFrames": 8571,
+          "pitch": 48,
+          "velocity": 0.52,
+          "voice": "bar-48"
+        },
+        {
+          "id": "strike-309",
+          "startFrame": 1320000,
+          "durationFrames": 8571,
+          "pitch": 60,
+          "velocity": 0.62,
+          "voice": "bar-60"
+        }
+      ]
+    }
+  ]
+}

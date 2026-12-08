@@ -86,10 +86,7 @@ produce pinned ordinary `SongData` and verify its WAV through the normal studio.
 - `tests/test_mallet_recipe_compiler.py`: real Config override, pole preservation,
   causality, asset partitioning, aggregate preflight, overlapping headroom, ID
   independence, deterministic playback and ordinary Studio verification.
-- `python3 scripts/instrument_study.py log-cabin check`: full arrangement,
-  unchanged source, two approved WAV pins and repeated normal replay.
-- Existing suite and canonical single/album audio pins remain acceptance gates.
+- Authored mallet motifs retain exact event timing and source-mapping coverage
+  without distributing a third-party score.
 
-Example, credits and usage:
-[Log Cabin Blues](../../examples/performance/log-cabin-blues/README.md).
 Procedure: [equipment studio development](../../.cursor/skills/equipment-studio-development/SKILL.md).

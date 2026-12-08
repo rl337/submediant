@@ -2,10 +2,7 @@
 
 Implemented by the normal `audio ... --video ...` path. See the [full-song video guide](full-song-video.md) for setup, metadata, and verification. The text below preserves the original handoff acceptance criteria.
 
-The per-single `render-patchboard.py` files are working reference implementations, not the final runtime API:
-
-- [Tumble of the Bumblebee](../../songs/nikolai-rimsky-korsakov/flight-of-the-bumblebee/arrangements/tumble-of-the-bumblebee/README.md)
-- [In the Hall of the Mountain King (Violin Harmony)](../../songs/edvard-grieg/in-the-hall-of-the-mountain-king/arrangements/violin-harmony/README.md)
+The historical per-single reference scripts are not shipped here. The normal CLI is checked against original conformance fixtures.
 
 ## Target behavior
 

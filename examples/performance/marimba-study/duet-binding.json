@@ -1,0 +1,14 @@
+{
+  "format": "submediant.binding",
+  "version": 1,
+  "assignments": [
+    {
+      "part": "marimba",
+      "device": "marimba"
+    },
+    {
+      "part": "xylo",
+      "device": "xylo"
+    }
+  ]
+}

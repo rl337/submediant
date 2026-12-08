@@ -1,4 +1,4 @@
-"""Bounded marimba transfer diagnostics and a sourced keyboard adaptation."""
+"""Bounded marimba transfer diagnostics and an original keyboard validation score."""
 import argparse
 from pathlib import Path
 import subprocess
@@ -19,7 +19,7 @@ OUTPUT=ROOT/'build/marimba-validation-v1'
 DATA=ROOT/'.env/data/marimba-transfer-v1'
 PROTOCOL=ROOT/'docs/inspiration/marimba-validation-v1.protocol.json'
 GEOMETRY=ROOT/'build/marimba-geometry-v2'
-HARMONY=ROOT/'examples/performance/bach-marimba/harmony.json'
+HARMONY=ROOT/'tests/fixtures/marimba-authored-bars.json'
 
 
 def inputs():
@@ -139,12 +139,14 @@ def arrange():
     from submediant.phrase_directions import BeatClock
     from submediant.performance_model import MusicalSong
     harmony=json.loads(HARMONY.read_text());clock=BeatClock(84);notes=[];mapping=[]
-    require(sha256(SCORE_PATH.read_bytes()).hexdigest()==harmony['sourceSha256'],'Inspected score changed')
+    OUTPUT.mkdir(parents=True,exist_ok=True)
+    if 'sourceSha256' in harmony:
+        require(sha256(SCORE_PATH.read_bytes()).hexdigest()==harmony['sourceSha256'],'Inspected score changed')
     def strike(beat,pitch,velocity,voice,duration=.5):
         notes.append(dict(id='strike-'+str(len(notes)),startFrame=clock.frame(beat),durationFrames=clock.frame(beat+duration)-clock.frame(beat),pitch=pitch,velocity=float(velocity),voice=voice))
     for bar,source in enumerate(harmony['bars']+[[50,53,57,62,65],[55,59,62,65,67]]):
         lower=[48+p%12 for p in source[:2]];upper=[60+p%12 for p in source[2:]]
-        mapping.append(dict(arrangementBar=bar+1,sourceBar=bar+1 if bar<16 else None,sourcePitches=source,
+        mapping.append(dict(arrangementBar=bar+1,sourceBar=bar+1 if bar<16 and 'sourceSha256' in harmony else None,sourcePitches=source,
             lower=lower,upper=upper,octave_collisions=len(set(upper))<len(upper)))
         # Authored dynamic arch, not an inferred physical strike law.
         swell=.92+.08*np.sin(np.pi*(bar%8)/7)
@@ -157,7 +159,7 @@ def arrange():
     strike(76.5,52,.42,'left');strike(76.5,64,.56,'right')
     strike(77,48,.52,'left');strike(77,60,.62,'right')
     song=performance_wire(harmony['title'],80,notes);MusicalSong.from_dict(song)
-    write_new(OUTPUT/'bach-arrangement.json',song)
+    write_new(OUTPUT/'marimba-arrangement.json',song)
     write_new(OUTPUT/'arrangement-provenance.json',dict(source=harmony,barMapping=mapping,
         ending=dict(arrangementBars=[17,18,19,20],sourceBar=None,authored=True),master_gain=.55,
         arrangement_script_sha256=sha256(Path(__file__).read_bytes()).hexdigest(),harmony_sha256=sha256(HARMONY.read_bytes()).hexdigest()))
@@ -169,7 +171,7 @@ def arrange():
         strike(24+i,48,.5,'left');strike(24+i,67,.6,'right')
     diagnostic=performance_wire('Marimba repeated strikes, roll and two-note decay probe',36,notes)
     MusicalSong.from_dict(diagnostic);write_new(OUTPUT/'diagnostic-score.json',diagnostic)
-    print('Wrote Bach arrangement and explicit repeated-strike/roll/rest diagnostic.')
+    print('Wrote original marimba arrangement and explicit repeated-strike/roll/rest diagnostic.')
 
 
 def render():
@@ -178,7 +180,7 @@ def render():
     renderer=get_injector(SonicScoreConfig()).inject(SonicScoreRenderer);records=[]
     for name in ('constant','register'):
         model=SonicModel.parse((OUTPUT/(name+'-model.json')).read_text())
-        for score_name in ('bach-arrangement','diagnostic-score'):
+        for score_name in ('marimba-arrangement','diagnostic-score'):
             score_path=OUTPUT/(score_name+'.json');song=MusicalSong.load(score_path)
             rendered=renderer.render(model,song)
             repeated=renderer.render(SonicModel.parse(model.to_json()),song)

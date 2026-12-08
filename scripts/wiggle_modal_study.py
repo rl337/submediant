@@ -104,22 +104,37 @@ def benchmark():
 
 
 def legacy_check():
-    from submediant.album import perform_album
     studio = Studio(StudioDefinition.load(ROOT/'studios/wiggle.studio.json'))
-    singles = {
-        'tumble':'songs/nikolai-rimsky-korsakov/flight-of-the-bumblebee/arrangements/tumble-of-the-bumblebee',
-        'mountain':'songs/edvard-grieg/in-the-hall-of-the-mountain-king/arrangements/violin-harmony'}
+    from submediant.album import perform_album
+
+    album_dir = OUTPUT/'legacy-album'
+    album_dir.mkdir(parents=True, exist_ok=True)
     results = {}
-    for name, relative in singles.items():
-        song = SongData.from_json((ROOT/relative/'sequence.json').read_bytes())
+    tracks = []
+    for name, relative in (
+        ('zigzag-fill', 'tests/fixtures/zigzag-fill.sequence.json'),
+        ('tabletop', 'examples/tabletop.sequence.json'),
+    ):
+        source = (ROOT/relative).read_bytes()
+        song = SongData.from_json(source)
         rendered = studio.session(song).render_audio()
         assert sha256(rendered).hexdigest() == song.expected_wav_sha256
         results[name] = song.expected_wav_sha256
-        print(name, song.expected_wav_sha256, flush=True)
-    album = perform_album(ROOT/'songs/harbor-after-hours.json', studio=studio)
-    save('legacy-verification.json', dict(singles=results,
-        tracks={key:track.wav_sha256 for key,track in album.tracks.items()},
-        side_frames={key:side.frames for key,side in album.sides.items()}))
+        (album_dir/(name+'.json')).write_bytes(source)
+        tracks.append(dict(id=name, slot=f'A{len(tracks)+1}', sequence=name+'.json',
+                           sequenceSha256=sha256(source).hexdigest(), wavSha256=song.expected_wav_sha256,
+                           frameCount=song.output_frames, sideStartFrame=0))
+    gap = 1200
+    tracks[1]['sideStartFrame'] = tracks[0]['frameCount'] + gap
+    tracks.append(dict(tracks[0], id='zigzag-reprise', slot='B1'))
+    sides = {'A': {'trackIds': ['zigzag-fill','tabletop'],
+                   'frames': sum(t['frameCount'] for t in tracks[:2]) + gap},
+             'B': {'trackIds': ['zigzag-reprise'], 'frames': tracks[0]['frameCount']}}
+    index = album_dir/'album.json'
+    index.write_text(json.dumps(dict(format='submediant.wiggle-album',version=1,sampleRate=RATE,
+                                     interTrackGapFrames=gap, tracks=tracks,sides=sides), indent=2)+'\n')
+    album = perform_album(index, studio=studio)
+    save('legacy-verification.json', dict(tracks=results,side_frames={k:v.frames for k,v in album.sides.items()}))
 
 
 def run(action):

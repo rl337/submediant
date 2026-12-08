@@ -61,7 +61,7 @@ was selected from this inconclusive check.
 
 ## Musical result
 
-[The Bach arrangement](../../examples/performance/bach-marimba/README.md) adapts
+The historical Bach arrangement (source score not distributed here) adapts
 the harmonic material of BWV 846 measures 1–16 into alternating two-note broken
 chords, followed by four explicitly authored ending bars. It lasts approximately
 58 seconds including the complete final ring. Its bass/inner voices are folded

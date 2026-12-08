@@ -3,7 +3,7 @@ from dataclasses import replace
 import unittest
 
 from submediant.mallet_performance import (MalletScore,ScoredMalletStrike,MalletRole,
-    MalletPerformer,MalletExpressionOptions)
+    MalletPerformer,MalletExpressionOptions,mallet_score_from_dict)
 from submediant.phrase_directions import BeatClock,DirectionProfile,PhraseDirection,PerformanceMode
 
 
@@ -14,6 +14,28 @@ def strike(id_,beat,pitch=76,part='xylo',velocity=.66):
 
 class MalletPerformanceTests(unittest.TestCase):
     def performer(self): return MalletPerformer(MalletExpressionOptions())
+
+    def test_authored_motif_preserves_double_stop_tie_and_sixteenths(self):
+        raw = {
+            'format': 'submediant.mallet-arrangement', 'version': 1,
+            'title': 'Three Corners (original test motif)', 'part': 'xylo',
+            'tempoBpm': 112, 'melodyVelocity': .66, 'supportVelocity': .4,
+            'motifs': {
+                'opening': [{'sourceBar': 1, 'events': [
+                    [0, 1.5, [69, 76]], [2.25, .25, [82]], [2.5, .25, [74]],
+                ]}],
+                'ending': [{'sourceBar': None, 'events': [[1, .75, [71]]]}],
+            },
+            'form': [{'id': 'a', 'motif': 'opening'}, {'id': 'b', 'motif': 'ending'}],
+        }
+        score = mallet_score_from_dict(raw)
+        self.assertEqual(score.beats, 8)
+        self.assertEqual(sorted((n.beat, n.pitch, n.duration_beats)
+                                for n in score.strikes),
+                         [(0, 69, 1.5), (0, 76, 1.5), (2.25, 82, .25),
+                          (2.5, 74, .25), (5, 71, .75)])
+        self.assertEqual({n.source_bar for n in score.strikes if n.beat < 4}, {1})
+        self.assertIsNone(score.strikes[-1].source_bar)
 
     def test_normal_zero_weight_and_nonexpressive_preserve_authored_controls(self):
         base = MalletScore('Study',120,4,(strike('a',0,velocity=.44),strike('b',1,velocity=.77)))

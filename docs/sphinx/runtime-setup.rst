@@ -48,8 +48,8 @@ not supply it.
 For example, render an excerpt from the distributable fixture::
 
    mkdir -p build
-   gzip -dc tests/fixtures/black-canal.sequence.json.gz > build/black-canal.json
-   python -m submediant video build/black-canal.json build/black-canal.mp4 --duration 2
+   cp tests/fixtures/zigzag-fill.sequence.json build/zigzag-fill.json
+   python -m submediant video build/zigzag-fill.json build/zigzag-fill.mp4 --duration 2
 
 The historical macOS full-song validation used a local FFmpeg binary supplied
 by ``imageio-ffmpeg``. That package is outside Submediant's declared dependencies,

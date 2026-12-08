@@ -86,9 +86,9 @@ class PerformanceModeTests(unittest.TestCase):
                 self.assertEqual(main(['audio',str(ROOT/'examples/performance/bow-color-and-contact.song.json'),str(out),'--studio',str(ROOT/'studios/cello-room.equipment.json'),'--binding',str(ROOT/'examples/performance/grain-and-ember.binding.json'),'--performance-mode',mode]),0)
                 hashes.append(out.read_bytes())
             self.assertNotEqual(*hashes)
-            import gzip,io
+            import io
             from contextlib import redirect_stderr
-            imported=Path(folder)/'imported.json';imported.write_bytes(gzip.decompress((ROOT/'tests/fixtures/black-canal.sequence.json.gz').read_bytes()));error=io.StringIO()
+            imported=Path(folder)/'imported.json';imported.write_bytes((ROOT/'tests/fixtures/zigzag-fill.sequence.json').read_bytes());error=io.StringIO()
             with redirect_stderr(error):self.assertEqual(main(['audio',str(imported),str(Path(folder)/'unsupported.wav'),'--performance-mode','goat']),2)
             self.assertIn('--performance-mode requires a note-driven musical song',error.getvalue())
 

@@ -30,7 +30,10 @@ submediant video sequence.json atomcore.mp4 --skin atomcore --duration 8
 submediant video sequence.json circuit.mp4 --view circuit --duration 8
 ```
 
-A compressed, graph-only *Black Canal* input is at `tests/fixtures/black-canal.sequence.json.gz`. Decompress with `gzip -dc tests/fixtures/black-canal.sequence.json.gz > black-canal.json`. The 11-track Harbor After Hours sequence archive in ChatGPT Library is the full album fixture. No prerecorded audio is needed for either input.
+The original [Zigzag Fill](tests/fixtures/zigzag-fill.sequence.json) conformance
+score exercises grouped drum and lead signals. It contains no sampled audio.
+Tracked music is limited to original examples and evaluation material; imported
+scores, covers, and their rendered media belong outside the repository.
 
 Opt in to a complete movie with `audio ... --video song.mp4`; its lossless audio comes from the same execution as the WAV. See [full-song video setup and verification](docs/production/full-song-video.md). The `video` command renders excerpts up to 12 seconds. `--start` selects an excerpt in track seconds. The CLI defaults to an instrument view derived from the sequence. Use `--rig` to supply a [visual rig definition](docs/architecture/visual-rig.md) with named channels and housings. Choose `--view circuit` for the room circuit, or `--focus BUNDLE ASSET` for another graph. Both skins use the same 24 kHz render clock and signals. They lay out Wiggle components as physical gear, with quarter-inch-style cables and a separate scope fed by the master output. Parallel delay taps can share a chassis without merging their DSP. This is an offline video view, not a clone of the Wiggle editor or a new native Wiggle video format.
 
@@ -39,9 +42,7 @@ A [reusable studio](docs/architecture/studio-execution.md) supplies injectable i
 The opt-in [modal recipe extension](docs/architecture/wiggle-modal-extension.md)
 adds deterministic impulse-driven resonators through `studios/modal.studio.json`.
 Generate an authored audition with `python3 scripts/instrument_study.py vm demo`.
-For a short musical arrangement with Awkward/GOAT sections, render
-[Log Cabin Blues](examples/performance/log-cabin-blues/README.md) with
-`python3 scripts/instrument_study.py log-cabin render`.
+
 
 A [musical equipment studio](docs/architecture/equipment-studios.md) performs note
 data with configured instruments, amp/cabinet chains, room acoustics and skins.

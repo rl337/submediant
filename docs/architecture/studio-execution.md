@@ -5,7 +5,8 @@ Use a studio capability descriptor with any compatible serialized song:
 ```sh
 python -m submediant audio path/to/sequence.json build/song.wav --studio studios/wiggle.studio.json
 python -m submediant audio path/to/sequence.json build/song.wav --video build/song.mp4 --studio studios/wiggle.studio.json
-python -m submediant album songs/harbor-after-hours.json --studio studios/wiggle.studio.json
+python scripts/instrument_study.py vm legacy-check
+python -m submediant album build/wiggle-modal/legacy-album/album.json --studio studios/wiggle.studio.json
 ```
 
 The same `studios/wiggle.studio.json` performs both checked-in singles and the
@@ -183,7 +184,8 @@ or introduce a per-song Python execution program.
 ```sh
 python -m unittest discover -s tests -v
 python scripts/check_full_song_video.py --studio studios/wiggle.studio.json --output-dir build/studio-verification
-python -m submediant album songs/harbor-after-hours.json --studio studios/wiggle.studio.json
+python scripts/instrument_study.py vm legacy-check
+python -m submediant album build/wiggle-modal/legacy-album/album.json --studio studios/wiggle.studio.json
 ```
 
 Tests exercise real injected overrides and independent service instances, not

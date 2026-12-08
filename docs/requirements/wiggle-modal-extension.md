@@ -93,8 +93,8 @@ reproducing a fitted model that includes different contact or taper algorithms.
   WAV through the ordinary studio renderer.
 - `python3 scripts/instrument_study.py vm benchmark`: representative and
   near-budget processing measurements, without a real-time guarantee.
-- `python3 scripts/instrument_study.py vm legacy-check`: both canonical singles
-  and all Harbor After Hours album track/frame pins.
+- `python3 scripts/instrument_study.py vm legacy-check`: both original legacy-wire fixtures and their exact WAV/frame pins.
+  A temporary album made from those fixtures also verifies track pins, gaps, and side lengths.
 
 Procedure: [Wiggle conformance](../../.cursor/skills/wiggle-conformance/SKILL.md).
 Usage and remaining instrument work:

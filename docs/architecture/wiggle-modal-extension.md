@@ -4,8 +4,7 @@ Select `studios/modal.studio.json` to execute impulse-driven modal instruments
 through the existing recipe, asset and sequence machinery. Existing studios,
 recipes and instrument defaults retain their behavior.
 
-For a musical example with shared Awkward/GOAT phrase tags, try the
-[Log Cabin Blues theme and variations](../../examples/performance/log-cabin-blues/README.md).
+For a musical example with shared Awkward/GOAT phrase tags, try the original mallet score fixtures.
 Its authored voice and expression are separate from the frozen physical fitting
 study; the ordinary sequence contains the already resolved numeric performance.
 

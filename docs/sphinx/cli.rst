@@ -67,9 +67,9 @@ Usage::
 Imported sequence example::
 
    mkdir -p build
-   gzip -dc tests/fixtures/black-canal.sequence.json.gz > build/black-canal.json
-   submediant audio build/black-canal.json build/black-canal.wav
-   submediant audio build/black-canal.json build/black-canal.wav --studio studios/wiggle.studio.json --video build/black-canal.mp4 --skin atomcore --fps 24
+   cp tests/fixtures/zigzag-fill.sequence.json build/zigzag-fill.json
+   submediant audio build/zigzag-fill.json build/zigzag-fill.wav
+   submediant audio build/zigzag-fill.json build/zigzag-fill.wav --studio studios/wiggle.studio.json --video build/zigzag-fill.mp4 --skin atomcore --fps 24
 
 Note-driven equipment example::
 
@@ -126,8 +126,8 @@ the imported audio before selecting the visual excerpt.
 
 Examples after decompressing the fixture above::
 
-   submediant video build/black-canal.json build/excerpt.mp4 --start 12 --duration 4 --skin led-city
-   submediant video build/black-canal.json build/room-circuit.mp4 --view circuit --focus room room --duration 2
+   submediant video build/zigzag-fill.json build/excerpt.mp4 --start 1 --duration 2 --skin led-city
+   submediant video build/zigzag-fill.json build/room-circuit.mp4 --view circuit --focus room room --duration 2
 
 The excerpt flags ``--start``, ``--duration``, ``--rig``, ``--view``, ``--cover``,
 ``--title``, and ``--focus`` do not belong to ``audio``. Full-song ``--video``,

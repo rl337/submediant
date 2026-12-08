@@ -25,12 +25,12 @@ class MarimbaValidationTests(unittest.TestCase):
     def test_arrangement_has_explicit_source_mapping_and_at_most_two_attacks(self):
         data=json.loads(study.HARMONY.read_text())
         self.assertEqual(len(data['bars']),16)
-        self.assertEqual(data['bars'][0],[60,64,67,72,76])
+        self.assertEqual(data['bars'][0],[49,56,61,64,68])
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);score=root/'source.ly';score.write_bytes(b'test source gate')
             data['sourceSha256']=sha256(score.read_bytes()).hexdigest();harmony=root/'harmony.json';harmony.write_text(json.dumps(data))
             with patch.object(study,'OUTPUT',root),patch.object(study,'HARMONY',harmony),patch.object(study,'SCORE_PATH',score):study.arrange()
-            song=MusicalSong.load(root/'bach-arrangement.json');counts={}
+            song=MusicalSong.load(root/'marimba-arrangement.json');counts={}
             for n in song.parts[0].notes:
                 counts.setdefault(n.start_frame,[]).append(n.pitch)
                 self.assertTrue(48<=n.pitch<=71)

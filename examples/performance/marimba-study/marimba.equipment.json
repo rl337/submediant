@@ -1,0 +1,38 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "marimba-study",
+  "layoutStyle": "compound",
+  "devices": [
+    {
+      "id": "marimba",
+      "label": "MARIMBA / YARN",
+      "kind": "marimba",
+      "level": 0.55,
+      "showComponents": false
+    },
+    {
+      "id": "mix",
+      "label": "Master",
+      "kind": "mixer",
+      "gain": 1
+    }
+  ],
+  "connections": [
+    {
+      "source": [
+        "marimba",
+        "out"
+      ],
+      "target": [
+        "mix",
+        "in"
+      ],
+      "gain": 1
+    }
+  ],
+  "master": [
+    "mix",
+    "out"
+  ]
+}

@@ -58,7 +58,6 @@ def main():
     check=commands.add_parser('check');check.add_argument('--pattern',default='test_*.py')
     probe=commands.add_parser('probe');probe.add_argument('kind',choices=('identifiability','relative-bands'))
     vm=commands.add_parser('vm');vm.add_argument('action',choices=('demo','benchmark','legacy-check'))
-    cabin=commands.add_parser('log-cabin');cabin.add_argument('action',choices=('fetch-source','inspect-source','render','check'))
     bridge=commands.add_parser('bridge');bridge.add_argument('action',choices=('compare','check'))
     equipment=commands.add_parser('equipment');equipment.add_argument('action',choices=('package','score','render','check','video'))
     equipment.add_argument('--ffmpeg',type=Path)
@@ -112,7 +111,7 @@ def main():
     luthier=commands.add_parser('luthier',add_help=False)
     luthier.add_argument('arguments',nargs=argparse.REMAINDER)
     args=parser.parse_args()
-    numerical=args.command in ('fit','evaluate','check','probe','vm','log-cabin','bridge','equipment','marimba','marimba-geometry','auto-modeler','marimba-validation','marimba-equipment','ukulele','ukulele-native','ukulele-fit','ukulele-sources','ukulele-transfer','ukulele-strum')
+    numerical=args.command in ('fit','evaluate','check','probe','vm','bridge','equipment','marimba','marimba-geometry','auto-modeler','marimba-validation','marimba-equipment','ukulele','ukulele-native','ukulele-fit','ukulele-sources','ukulele-transfer','ukulele-strum')
     bootstrap(numerical or args.command in ('luthier','timbre','marimba-damping','modeler','cedar-study','resonance-study','cedar-release','solid-guitar','physics-hierarchy','shared-guitar','physics-batch','physics-batch-report','rock-physics','bowed-physics','georgia-physics','bowed-sources','bowed-expanded','bowed-geometry','bowed-end-to-end','bowed-ablation','bowed-contact','bowed-position','urmp-phrases','urmp-expression','bow-bite','bowed-pressure','bowed-texture','bowed-pulse','bowed-pulse-grid','frequency-residual','reference-bands','bowed-resonance','bowed-source-response','bowed-dynamic-layers','bowed-matched-analysis'))
     if args.command=='luthier':
         from scripts.luthier import main as luthier_main
@@ -284,9 +283,6 @@ def main():
         if not result.wasSuccessful():raise SystemExit(1)
     elif args.command=='vm':
         from scripts.wiggle_modal_study import run
-        run(args.action)
-    elif args.command=='log-cabin':
-        from scripts.log_cabin_study import run
         run(args.action)
     elif args.command=='bridge':
         from scripts.fitted_bridge_study import run

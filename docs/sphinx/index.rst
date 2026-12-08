@@ -25,8 +25,8 @@ Install Python 3.10 or newer, then create a virtual environment from a checkout:
 For a complete example, run these commands from the repository root::
 
    mkdir -p build
-   gzip -dc tests/fixtures/black-canal.sequence.json.gz > build/black-canal.json
-   submediant audio build/black-canal.json build/black-canal.wav
+   cp tests/fixtures/zigzag-fill.sequence.json build/zigzag-fill.json
+   submediant audio build/zigzag-fill.json build/zigzag-fill.wav
 
 See :doc:`runtime-setup` for video dependencies, FFmpeg setup, tests, and the
 distinction between local execution and CI.

@@ -1,5 +1,4 @@
-"""Replay the distributable imported performance and decode its verified WAV."""
-import gzip
+"""Replay the original conformance sequence and decode its verified WAV."""
 import io
 from pathlib import Path
 import wave
@@ -9,9 +8,8 @@ from submediant import SongData, Studio
 
 
 def main():
-    source = Path("tests/fixtures/black-canal.sequence.json.gz")
-    with gzip.open(source, "rb") as stream:
-        song = SongData.from_json(stream.read())
+    source = Path("tests/fixtures/zigzag-fill.sequence.json")
+    song = SongData.from_json(source.read_bytes())
     session = Studio().session(song)
     wav_bytes = session.render_audio()  # Includes a WAV header; verifies the approved hash.
     with wave.open(io.BytesIO(wav_bytes), "rb") as wav:

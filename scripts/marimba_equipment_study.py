@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 STUDY=ROOT/'build/marimba-validation-v1'
-SOURCE=ROOT/'examples/performance/bach-marimba'
+SOURCE=ROOT/'examples/performance/marimba-study'
 OUTPUT=ROOT/'build/marimba-equipment'
 
 
@@ -23,19 +23,19 @@ def package():
 
 
 def prepare():
-    song=json.loads((STUDY/'bach-arrangement.json').read_text())
-    song['title']='Bach BWV 846 - alternating marimba study'
+    song=json.loads((STUDY/'marimba-arrangement.json').read_text())
+    song['title']='Marimba Steps - alternating bar study'
     for note in song['parts'][0]['notes']:note['voice']=f"bar-{note['pitch']}"
     write(SOURCE/'song.json',song)
     write(SOURCE/'binding.json',dict(format='submediant.binding',version=1,assignments=[dict(part='marimba',device='marimba')]))
-    studio=dict(format='submediant.equipment-studio',version=1,id='bach-marimba',layoutStyle='compound',
+    studio=dict(format='submediant.equipment-studio',version=1,id='marimba-study',layoutStyle='compound',
         devices=[dict(id='marimba',label='MARIMBA / YARN',kind='marimba',level=.55,showComponents=False),
                  dict(id='mix',label='Master',kind='mixer',gain=1)],
         connections=[dict(source=['marimba','out'],target=['mix','in'],gain=1)],master=['mix','out'])
     write(SOURCE/'marimba.equipment.json',studio)
     # A short ensemble proof uses the same authored pitches/rhythm below and
     # doubles the upper line one octave higher on xylophone.
-    duet=json.loads(json.dumps(song));duet['title']='Bach study - marimba and xylophone'
+    duet=json.loads(json.dumps(song));duet['title']='Marimba Steps - marimba and xylophone'
     duet['durationFrames']=432000
     duet['parts'][0]['notes']=[n for n in duet['parts'][0]['notes'] if n['startFrame']+n['durationFrames']<=432000]
     upper=[]
@@ -61,7 +61,7 @@ def render(video=False,duet=False):
     song=MusicalSong.load(SOURCE/('duet-song.json' if duet else 'song.json'))
     binding=PerformanceBinding.load(SOURCE/('duet-binding.json' if duet else 'binding.json'))
     studio=EquipmentStudioDefinition.load(SOURCE/('duet.equipment.json' if duet else 'marimba.equipment.json'))
-    stem='mallet-duet' if duet else 'bach-marimba'
+    stem='mallet-duet' if duet else 'marimba-study'
     wav=OUTPUT/f'{stem}.wav';movie=OUTPUT/f'{stem}.mp4'
     with EquipmentStudio(studio).session(song,binding).export(wav,movie if video else None,options=VideoOptions(fps=12)) as result:
         record=dict(wavSha256=result.wav_sha256,renderId=result.render_id,frames=result.frames,

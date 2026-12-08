@@ -1,0 +1,949 @@
+{
+  "format": "submediant.wiggle-sequence",
+  "version": 1,
+  "sampleRate": 24000,
+  "frames": 96000,
+  "outputFrames": 96000,
+  "assets": {
+    "music": [
+      {
+        "id": "harmony-phrase-zigzag-0",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "n1e",
+              "op": "envelope",
+              "params": {
+                "attackMs": 32,
+                "releaseMs": 72
+              },
+              "inputs": {
+                "in": "n1m"
+              }
+            },
+            {
+              "id": "n1f",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 180,
+                "tailMs": 100
+              },
+              "inputs": {
+                "in": "n1q"
+              }
+            },
+            {
+              "id": "n1m",
+              "op": "mix",
+              "params": {
+                "weights": {
+                  "color": 1000,
+                  "main": 1000
+                }
+              },
+              "inputs": {
+                "color": "n1f",
+                "main": "n1s"
+              }
+            },
+            {
+              "id": "n1q",
+              "op": "sawtooth",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 62,
+                "frequencyMilliHz": 587330,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "n1s",
+              "op": "triangle",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 220,
+                "frequencyMilliHz": 293665,
+                "phase": 0
+              },
+              "inputs": {}
+            }
+          ],
+          "output": "n1e"
+        },
+        "recipeHash": "e7f0c1edcec5b68e0d603321f9cebf3fdab0c90cd3e30f03c78d8f30de2981c0",
+        "manifestHash": "4d71a24898a50a8fef3f21290f0eaa864979a54b06b1d4544c1ffb6a412104ec"
+      },
+      {
+        "id": "harmony-phrase-zigzag-1",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "n1e",
+              "op": "envelope",
+              "params": {
+                "attackMs": 32,
+                "releaseMs": 72
+              },
+              "inputs": {
+                "in": "n1m"
+              }
+            },
+            {
+              "id": "n1f",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 180,
+                "tailMs": 100
+              },
+              "inputs": {
+                "in": "n1q"
+              }
+            },
+            {
+              "id": "n1m",
+              "op": "mix",
+              "params": {
+                "weights": {
+                  "color": 1000,
+                  "main": 1000
+                }
+              },
+              "inputs": {
+                "color": "n1f",
+                "main": "n1s"
+              }
+            },
+            {
+              "id": "n1q",
+              "op": "sawtooth",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 62,
+                "frequencyMilliHz": 932328,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "n1s",
+              "op": "triangle",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 220,
+                "frequencyMilliHz": 466164,
+                "phase": 0
+              },
+              "inputs": {}
+            }
+          ],
+          "output": "n1e"
+        },
+        "recipeHash": "019f8cae32e2443c99ce75ebe3ac39a387f700af654ae3d74a5e891a588b3c42",
+        "manifestHash": "31359b78cb3317c72292013b168ff853d318e85366f8f263d9d84158c235b341"
+      },
+      {
+        "id": "harmony-phrase-zigzag-2",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "n1e",
+              "op": "envelope",
+              "params": {
+                "attackMs": 32,
+                "releaseMs": 72
+              },
+              "inputs": {
+                "in": "n1m"
+              }
+            },
+            {
+              "id": "n1f",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 180,
+                "tailMs": 100
+              },
+              "inputs": {
+                "in": "n1q"
+              }
+            },
+            {
+              "id": "n1m",
+              "op": "mix",
+              "params": {
+                "weights": {
+                  "color": 1000,
+                  "main": 1000
+                }
+              },
+              "inputs": {
+                "color": "n1f",
+                "main": "n1s"
+              }
+            },
+            {
+              "id": "n1q",
+              "op": "sawtooth",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 62,
+                "frequencyMilliHz": 698456,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "n1s",
+              "op": "triangle",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 220,
+                "frequencyMilliHz": 349228,
+                "phase": 0
+              },
+              "inputs": {}
+            }
+          ],
+          "output": "n1e"
+        },
+        "recipeHash": "51ae97fd089c8503abb250fc3081e56eb763963d72d2a1616a7b5e37cf3e8b95",
+        "manifestHash": "212f90fa1c123bf3a6ea5f99b3446d03cbaa885f2d2cc7083b0650497faa24a7"
+      },
+      {
+        "id": "harmony-phrase-zigzag-3",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "n1e",
+              "op": "envelope",
+              "params": {
+                "attackMs": 32,
+                "releaseMs": 72
+              },
+              "inputs": {
+                "in": "n1m"
+              }
+            },
+            {
+              "id": "n1f",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 180,
+                "tailMs": 100
+              },
+              "inputs": {
+                "in": "n1q"
+              }
+            },
+            {
+              "id": "n1m",
+              "op": "mix",
+              "params": {
+                "weights": {
+                  "color": 1000,
+                  "main": 1000
+                }
+              },
+              "inputs": {
+                "color": "n1f",
+                "main": "n1s"
+              }
+            },
+            {
+              "id": "n1q",
+              "op": "sawtooth",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 62,
+                "frequencyMilliHz": 830610,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "n1s",
+              "op": "triangle",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 220,
+                "frequencyMilliHz": 415305,
+                "phase": 0
+              },
+              "inputs": {}
+            }
+          ],
+          "output": "n1e"
+        },
+        "recipeHash": "e6183378bdf33734df673aba1965a41ce0a8aea387108dbe6d4daed7153cb6f4",
+        "manifestHash": "cac6d3998b7b28696228c95bf40566c5f26b99c58bd3857a530081abdbb38f2d"
+      },
+      {
+        "id": "harmony-phrase-zigzag-4",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "n1e",
+              "op": "envelope",
+              "params": {
+                "attackMs": 32,
+                "releaseMs": 72
+              },
+              "inputs": {
+                "in": "n1m"
+              }
+            },
+            {
+              "id": "n1f",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 180,
+                "tailMs": 100
+              },
+              "inputs": {
+                "in": "n1q"
+              }
+            },
+            {
+              "id": "n1m",
+              "op": "mix",
+              "params": {
+                "weights": {
+                  "color": 1000,
+                  "main": 1000
+                }
+              },
+              "inputs": {
+                "color": "n1f",
+                "main": "n1s"
+              }
+            },
+            {
+              "id": "n1q",
+              "op": "sawtooth",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 62,
+                "frequencyMilliHz": 523252,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "n1s",
+              "op": "triangle",
+              "params": {
+                "durationMs": 220,
+                "amplitudeMilli": 220,
+                "frequencyMilliHz": 261626,
+                "phase": 0
+              },
+              "inputs": {}
+            }
+          ],
+          "output": "n1e"
+        },
+        "recipeHash": "a9b28f0ee22248cfc54bbb62c4bf089aed104d4afe8dd3739a8722c8c2393333",
+        "manifestHash": "b846e909faff87fc227fc0efa4c640538ca3aad4dc09d9e2a2506224d596ae64"
+      }
+    ],
+    "kit": [
+      {
+        "id": "deep-hull-kick",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "sine",
+              "params": {
+                "durationMs": 160,
+                "amplitudeMilli": 540,
+                "frequencyMilliHz": 72000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 390,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 1,
+                "releaseMs": 98
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "3050d1623d64e86678f53eba546f05f953a7fa5fd86c521e735a02b8ccb9f4ec",
+        "manifestHash": "22e6864d3e0903f206dbfea006a7ce90fcf805db24d570415d231b4dd0e39ec5"
+      },
+      {
+        "id": "parade-snare",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "noise",
+              "params": {
+                "durationMs": 90,
+                "amplitudeMilli": 300,
+                "seed": 171
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 650,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 2,
+                "releaseMs": 84
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "299a7c457a831dc8f9be36826ddfb2b0d1d6946c37ff8fb3b21efdc70b2337d7",
+        "manifestHash": "031a127f3dd767ef97a3bd7f31c1d3e94f08a4fb6fe1bf1586b8cb2b063990a3"
+      },
+      {
+        "id": "kit-high-tom",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "sine",
+              "params": {
+                "durationMs": 145,
+                "amplitudeMilli": 125,
+                "frequencyMilliHz": 1800000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 760,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 2,
+                "releaseMs": 137
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "3d57ab555a15f17accc0c0cda84264659a58973c0360212f0a16c90a6d2ccb79",
+        "manifestHash": "c70357b587dc1dea7049984ec0ed25939e8cf8ef2aa7bfd118881fe47dcee968"
+      },
+      {
+        "id": "kit-low-tom",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "sine",
+              "params": {
+                "durationMs": 160,
+                "amplitudeMilli": 540,
+                "frequencyMilliHz": 72000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 390,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 1,
+                "releaseMs": 98
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "3050d1623d64e86678f53eba546f05f953a7fa5fd86c521e735a02b8ccb9f4ec",
+        "manifestHash": "ac91e8f12d492e8d9992197cb2b6742bf3eb7c69d2686823c7b0a3c1eb22f2d5"
+      },
+      {
+        "id": "kit-hat-closed",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "noise",
+              "params": {
+                "durationMs": 90,
+                "amplitudeMilli": 300,
+                "seed": 171
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 650,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 2,
+                "releaseMs": 84
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "299a7c457a831dc8f9be36826ddfb2b0d1d6946c37ff8fb3b21efdc70b2337d7",
+        "manifestHash": "e907a1789e5a8143a88d6ec837cc6907717a0ee76f20706901c10cc1fa394a28"
+      },
+      {
+        "id": "kit-hat-open",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "sine",
+              "params": {
+                "durationMs": 145,
+                "amplitudeMilli": 125,
+                "frequencyMilliHz": 1800000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 760,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 2,
+                "releaseMs": 137
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "3d57ab555a15f17accc0c0cda84264659a58973c0360212f0a16c90a6d2ccb79",
+        "manifestHash": "59d713cc91ada48a2f89bb48a3d429f3536776e05712555f80769ccad6654a56"
+      },
+      {
+        "id": "kit-crash",
+        "kind": "Wiggle",
+        "schemaVersion": 2,
+        "rendererVersion": "wiggle-vm-v1",
+        "recipe": {
+          "version": 1,
+          "engine": "wiggle-vm-v1",
+          "kind": "sound",
+          "nodes": [
+            {
+              "id": "carrier",
+              "op": "sine",
+              "params": {
+                "durationMs": 160,
+                "amplitudeMilli": 540,
+                "frequencyMilliHz": 72000,
+                "phase": 0
+              },
+              "inputs": {}
+            },
+            {
+              "id": "color",
+              "op": "lowpass",
+              "params": {
+                "alphaMilli": 390,
+                "tailMs": 0
+              },
+              "inputs": {
+                "in": "shape"
+              }
+            },
+            {
+              "id": "shape",
+              "op": "envelope",
+              "params": {
+                "attackMs": 1,
+                "releaseMs": 98
+              },
+              "inputs": {
+                "in": "carrier"
+              }
+            }
+          ],
+          "output": "color"
+        },
+        "recipeHash": "3050d1623d64e86678f53eba546f05f953a7fa5fd86c521e735a02b8ccb9f4ec",
+        "manifestHash": "3323010a6a5f7ffd33d33bf00fd39ea24c9fbf2507c204be0c1e3499ea0b3920"
+      }
+    ]
+  },
+  "roomRecipe": {
+    "version": 1,
+    "engine": "wiggle-vm-v1",
+    "kind": "filter",
+    "nodes": [
+      {
+        "id": "room-out",
+        "op": "gain",
+        "params": {
+          "gainMilli": 180
+        },
+        "inputs": {
+          "in": "socket"
+        }
+      },
+      {
+        "id": "socket",
+        "op": "input",
+        "params": {
+          "name": "send",
+          "maxDurationMs": 5000
+        },
+        "inputs": {}
+      }
+    ],
+    "output": "room-out"
+  },
+  "events": [
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "deep-hull-kick",
+      "offsetFrames": 0,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "parade-snare",
+      "offsetFrames": 2900,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "music",
+      "rootId": "harmony-phrase-zigzag-0",
+      "offsetFrames": 3000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-high-tom",
+      "offsetFrames": 5800,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-low-tom",
+      "offsetFrames": 8700,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-hat-closed",
+      "offsetFrames": 11600,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "music",
+      "rootId": "harmony-phrase-zigzag-1",
+      "offsetFrames": 11750,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-hat-open",
+      "offsetFrames": 14500,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-crash",
+      "offsetFrames": 17400,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "music",
+      "rootId": "harmony-phrase-zigzag-2",
+      "offsetFrames": 20500,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "music",
+      "rootId": "harmony-phrase-zigzag-3",
+      "offsetFrames": 29250,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "music",
+      "bundle": "music",
+      "rootId": "harmony-phrase-zigzag-4",
+      "offsetFrames": 38000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "deep-hull-kick",
+      "offsetFrames": 48000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "parade-snare",
+      "offsetFrames": 52000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-high-tom",
+      "offsetFrames": 56000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-low-tom",
+      "offsetFrames": 60000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-hat-closed",
+      "offsetFrames": 64000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-hat-open",
+      "offsetFrames": 68000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    },
+    {
+      "bus": "drums",
+      "bundle": "kit",
+      "rootId": "kit-crash",
+      "offsetFrames": 72000,
+      "trimStartFrames": 0,
+      "trimEndFrames": null,
+      "gain": 0.65,
+      "gainMode": "ratio"
+    }
+  ],
+  "drumGain": 1,
+  "masterGain": 0.82,
+  "roomWindowFrames": 96000,
+  "roomPrerollFrames": 0,
+  "title": "Zigzag Fill (original routing fixture)",
+  "expectedWavSha256": "b0fb2336e6922b913a0507300db3f388fea7839215927a625242337ad6c74a4a"
+}

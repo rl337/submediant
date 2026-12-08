@@ -53,29 +53,29 @@ def audition():
     from submediant import EquipmentStudio,EquipmentStudioDefinition,MusicalSong,PerformanceBinding
     from submediant.marimba_profile import load_marimba_profile
     from scripts.marimba_baseline_archive import load_archived_baseline
-    source=ROOT/'examples/performance/bach-marimba'
+    source=ROOT/'examples/performance/marimba-study'
     song=MusicalSong.load(source/'song.json');binding=PerformanceBinding.load(source/'binding.json')
     base=EquipmentStudioDefinition.load(source/'marimba.equipment.json');records=[]
     for version in ('1','2'):
         profile=load_archived_baseline() if version=='1' else load_marimba_profile()
         studio=replace(base,devices=tuple(replace(d,profile=profile) if d.id=='marimba' else d for d in base.devices))
-        path=OUT/f'bach-marimba-v{version}.wav'
+        path=OUT/f'marimba-study-v{version}.wav'
         require(not path.exists(),'Audition already exists; preserve evidence')
         with EquipmentStudio(studio).session(song,binding).export(path) as result:
             records.append(dict(version=version,path=str(path),wavSha256=result.wav_sha256,frames=result.frames,renderId=result.render_id))
         with wave.open(str(path),'rb') as stream:
             params=stream.getparams();clip=stream.readframes(12*stream.getframerate())
-        with wave.open(str(OUT/f'bach-opening-v{version}.wav'),'wb') as target:
+        with wave.open(str(OUT/f'marimba-opening-v{version}.wav'),'wb') as target:
             target.setparams(params);target.writeframes(clip)
-    prior=ROOT/'build/marimba-validation-v1/register-bach-arrangement.wav'
-    with wave.open(str(prior),'rb') as original,wave.open(str(OUT/'bach-marimba-v1.wav'),'rb') as replay:
+    prior=ROOT/'build/marimba-validation-v1/register-marimba-arrangement.wav'
+    with wave.open(str(prior),'rb') as original,wave.open(str(OUT/'marimba-study-v1.wav'),'rb') as replay:
         while True:
             chunk=original.readframes(4096)
             if not chunk:break
-            require(replay.readframes(len(chunk)//(original.getsampwidth()*original.getnchannels()))==chunk,'V1 historical PCM changed')
+            require(replay.readframes(len(chunk)//(original.getsampwidth()*original.getnchannels()))==chunk,'V1 reference PCM changed')
         require(not any(replay.readframes(replay.getnframes())),'V1 added non-silent tail')
     write_new(OUT/'audition.json',dict(renders=records,scoreSha256=checksum(source/'song.json'),
-        v1HistoricalPcmExact=True,gain='identical score/velocities/studio gain; no normalization',excerpt='First12seconds, cropped listening excerpt; full performances retained'))
+        v1ReferencePcmExact=True,gain='identical score/velocities/studio gain; no normalization',excerpt='First12seconds, cropped listening excerpt; full performances retained'))
     print(json.dumps(records,indent=2))
 
 
