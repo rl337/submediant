@@ -1,3 +1,4 @@
+from submediant.equipment_pack_artwork import EquipmentPackArtwork
 """One mono-sized widget, two independent real stereo observations."""
 import unittest
 from dataclasses import replace
@@ -20,7 +21,7 @@ class StereoLevelWidgetTests(unittest.TestCase):
         self.assertNotIn('right_signal',canonical(legacy))
         self.assertNotEqual(identity(widget),identity(replace(widget,right_signal=SignalRef(('mix',),'other'))))
     def test_independent_levels_shared_scale_and_equal_mono_width(self):
-        skin=MixerSkin();widget=self.widget()
+        skin=MixerSkin(EquipmentPackArtwork());widget=self.widget()
         mono=DisplayElement('mono','M',DisplayKind.LED_STRIP,signal=widget.signal,orientation=DisplayOrientation.VERTICAL)
         for hardware in (False,True):
             self.assertEqual(skin.measure(widget,Presentation.STANDARD,hardware=hardware)[0],skin.measure(mono,Presentation.STANDARD,hardware=hardware)[0])
@@ -32,7 +33,7 @@ class StereoLevelWidgetTests(unittest.TestCase):
         from PIL import Image
         from submediant.skin_model import MIXER
         from submediant.performance_layout import DisplayPlacement,DisplayId,Rect
-        skin=MixerSkin();widget=self.widget();p=DisplayPlacement(DisplayId(('mix',),'level'),'Stereo',widget,Rect(0,0,48,188),Presentation.STANDARD,hardware=True)
+        skin=MixerSkin(EquipmentPackArtwork());widget=self.widget();p=DisplayPlacement(DisplayId(('mix',),'level'),'Stereo',widget,Rect(0,0,48,188),Presentation.STANDARD,hardware=True)
         for left,right,expected in ((.1,0,(True,False)),(0,.1,(False,True)),(.1,.1,(True,True))):
             with self.subTest(expected=expected):
                 im=Image.new('RGB',(48,188));skin.stereo_levels(im,MIXER,p,np.full(128,left),np.full(128,right))
@@ -45,7 +46,7 @@ class StereoLevelWidgetTests(unittest.TestCase):
         from submediant.ranged_values import FixedRange
         from submediant.performance_layout import DisplayPlacement,DisplayId,Rect
         from submediant.skin_model import MIXER
-        skin=MixerSkin()
+        skin=MixerSkin(EquipmentPackArtwork())
         for value in (-2.,-.01,0.,2.):
             for label in ('Gain','Master Right','A very long descriptive slider label'):
                 with self.subTest(value=value,label=label):

@@ -164,9 +164,8 @@ def _kit_meter_box(kit_box, ch_x, ch_width, compact):
 
 
 def draw_instrument_rig(board,start,stop,helpers):
-    from PIL import ImageDraw
 
-    from .materials import floor, paint_chassis
+    from .materials import floor
     from .chalk import painter_tape_label, tape_label
     from .physical import _plug, _cable, cable_path
     from .rig_controls import paint_controls
@@ -248,7 +247,7 @@ def draw_instrument_rig(board,start,stop,helpers):
     by_box={b:k for k,b,_ in chassis}
     kinds={k:kind for k,_,kind in chassis}
     # Tape is part of the floor, beneath shadows, wires, and hardware.
-    d=ImageDraw.Draw(im)
+    d=board.drawing(im)
     def header(page,xy):
         if not page.channels:
             return
@@ -267,7 +266,7 @@ def draw_instrument_rig(board,start,stop,helpers):
         layers.shadow(key)
     def socket(box,*args):
         return layers.socket(by_box[box], _port(box,*args))
-    d=ImageDraw.Draw(im)
+    d=board.drawing(im)
     connections=[]
     def cable(ap,bp,signal,color,via=(),coil=False,*,jacket=None):
         _cable(d,cable_path(ap,bp,via,coil),tube,color,amp(signal),start,jacket=jacket)
@@ -325,8 +324,10 @@ def draw_instrument_rig(board,start,stop,helpers):
     def begin(box):
         key=by_box[box]
         lay,draw=layers.begin(key)
+        draw=board.drawing(lay)
         display=_display_box(box) if not tube or key=="monitor" else None
-        paint_chassis(lay,box,tube,kinds[key],key,display)
+        board.artwork.panel(lay,board.skin_definition,box)
+        if display:draw.symbol(display,'readout')
         return draw
 
     def face(group,box,tone,rows):
@@ -504,7 +505,7 @@ def draw_instrument_rig(board,start,stop,helpers):
     else:
         scope(d,(x+20,y+61,w-40,48),sig.get("output",empty),board.colors[0])
     layers.end("monitor")
-    d=ImageDraw.Draw(im)
+    d=board.drawing(im)
     for p,color,a in connections:
         _plug(d,p,tube,color,amp(a)>.09)
     return im

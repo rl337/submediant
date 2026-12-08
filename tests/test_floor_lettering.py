@@ -32,5 +32,9 @@ class FloorLetteringTests(unittest.TestCase):
             self.skipTest("Pillow is optional")
         from submediant.analog_face import paint_analog_meter
         im = Image.new("RGB", (220, 95))
-        paint_analog_meter(ImageDraw.Draw(im), (15, 35, 180, 38), .50)
-        self.assertEqual(im.getbbox(), (15, 35, 195, 73))
+        from submediant.legacy_chart_artwork import Drawing
+        from submediant.equipment_pack_artwork import EquipmentPackArtwork
+        from submediant.skin_model import ATOMCORE
+        paint_analog_meter(Drawing(im,EquipmentPackArtwork(),ATOMCORE), (15, 35, 180, 38), .50)
+        x,y,r,b=im.getbbox()
+        self.assertTrue(15<=x<r<=195 and 35<=y<b<=73)

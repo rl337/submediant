@@ -265,8 +265,7 @@ def room_wiring(nodes, layout=None, socket=None):
 
 
 def draw_rig(board,start,stop,helpers):
-    from PIL import ImageDraw
-    from .materials import floor, paint_chassis
+    from .materials import floor
     from .rig_controls import controls_for, paint_controls
     from .analog_face import paint_face_analog, paint_analog_meter
     font,scope,meter,spectral,tube,amp,_slice,timecode,columns=helpers
@@ -325,14 +324,14 @@ def draw_rig(board,start,stop,helpers):
     out_via=((401,538),(329,553),(294,578),(298,b[0][1])) if tube_mode else ((408,511),(377,549),(311,581))
     wiring.append(('output',a,b,out_via,True))
     # Paint on the floor before placing any shadows, cables, or controls.
-    d=ImageDraw.Draw(im)
+    d=board.drawing(im)
     from .chalk import painter_tape_label, tape_label
     label_feed=painter_tape_label if tube_mode else tape_label
     for xy,label in feed_labels:
         label_feed(d,xy,label,size=12)
     for name in boxes:
         layers.shadow(name)
-    d=ImageDraw.Draw(im)
+    d=board.drawing(im)
     empty=np.empty(0,dtype=np.int32)
     for src,a,b,via,coil in wiring:
         level=amp(values.get(src,sig.get(src,empty)))
@@ -344,7 +343,9 @@ def draw_rig(board,start,stop,helpers):
         if tube_mode and kind!='monitor':
             display=None
         layer,d=layers.begin(name)
-        paint_chassis(layer,box,tube_mode,kind,name,display)
+        d=board.drawing(layer)
+        board.artwork.panel(layer,board.skin_definition,box)
+        if display:d.symbol(display,'readout')
         if w<18 or h<18:
             layers.end(name)
             continue
@@ -421,7 +422,7 @@ def draw_rig(board,start,stop,helpers):
                         d.line((cx+cw*pos,cy,cx+cw*pos,cy+ch),fill=c,width=1)
                 else:spectral(d,chart,values[name],c,('pedal',name))
         layers.end(name)
-    d=ImageDraw.Draw(im)
+    d=board.drawing(im)
     done=set()
     for src,a,b,_,_ in wiring:
         level=amp(values.get(src,sig.get(src,empty)))

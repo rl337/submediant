@@ -127,7 +127,9 @@ def paint_panel(factory, theme, elements, *, hardware=True,
 def legacy_selector():
     from submediant.analog_face import paint_face_analog
     image = Image.new('RGB', (720, 110), '#31291e')
-    draw = ImageDraw.Draw(image)
+    from submediant.legacy_chart_artwork import Drawing
+    from submediant.equipment_pack_artwork import EquipmentPackArtwork
+    draw = Drawing(image,get_injector(EquipmentSkinConfig()).inject(EquipmentPackArtwork),ATOMCORE)
     for i, op in enumerate(('sine', 'triangle', 'square', 'sawtooth', 'noise')):
         node = {'id': 'tone', 'op': op, 'inputs': {}, 'params': {}}
         shown = paint_face_analog(draw, (8 + i * 142, 12, 136, 80), node, .6)

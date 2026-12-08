@@ -105,7 +105,7 @@ class _Edge:
 
 
 class EquipmentViewRenderer:
-    implementation_id='submediant.equipment-representations-v4-native-observations'
+    implementation_id='submediant.equipment-representations-v6-shared-controls'
     def __init__(self,symbols: SchematicSymbols,typography: ViewTypography,layouts: ComponentRepresentationLayouts,artwork: EquipmentChartArtwork):
         self.symbols,self.typography,self.layouts=symbols,typography,layouts
         self.artwork=artwork
@@ -398,30 +398,14 @@ class EquipmentViewRenderer:
             if c.family is F.PLOT and c.plot[0]!='polar':
                 out.extend(self._signal_plot(c,bottom,txt,options,metadata['observationRate']))
             if c.family is F.PLOT and c.plot[0]=='polar':
-                cx=c.x+c.width/2;cy=bottom+len(c.lines)*26+115;r=90
-                out.append(f'<circle cx="{cx}" cy="{cy}" r="{r}" stroke-dasharray="2 7"/>')
-                out.append(txt(cx-25,cy-r-8,'0 deg'))
-                for negative in (False,True):
-                    segments=[];active=[]
-                    for angle in range(-180,181,2):
-                        v=c.device.pattern.response(angle)
-                        if (v<0)==negative:
-                            theta=math.radians(angle);active.append((cx+abs(v)*r*math.sin(theta),cy-abs(v)*r*math.cos(theta)))
-                        elif active:segments.append(active);active=[]
-                    if active:segments.append(active)
-                    for points in segments:
-                        out.append('<polyline points="'+' '.join(f'{x:.3f},{y:.3f}' for x,y in points)+'"'+(' stroke-dasharray="8 4"' if negative else '')+'/>')
+                samples=tuple((angle,c.device.pattern.response(angle)) for angle in range(-180,181,2))
+                out.append(self.artwork.polar((c.x+16,bottom+len(c.lines)*26+10,c.width-32,220),samples))
             if c.family is F.FACE:
                 for i,element in enumerate(c.controls):
                     if element.numeric is None or element.numeric.control is NumericControlKind.READOUT:continue
                     y=bottom+20+i*26;cx=c.x+c.width-20;cy=y-5
                     out.append(f'<g data-control="{element.numeric.control.value}" data-setting="{escape(element.id,quote=True)}">')
-                    if element.numeric.control is NumericControlKind.SLIDER:
-                        value=element.numeric.position
-                        out.append(f'<path d="M{cx} {cy-10} V{cy+10}"/><path d="M{cx-6} {cy+10-20*value} H{cx+6}" stroke-width="4"/>')
-                    elif element.numeric.control is NumericControlKind.KNOB:
-                        angle=math.radians(-225+270*element.numeric.position)
-                        out.append(f'<circle cx="{cx}" cy="{cy}" r="8"/><path d="M{cx} {cy} L{cx+6*math.cos(angle)} {cy+6*math.sin(angle)}"/>')
+                    out.append(self.artwork.control((cx-10,cy-10,20,20),element.numeric))
                     out.append('</g>')
             out.append('</g>')
         out.extend(self._wires(cards,edges,txt))
@@ -429,17 +413,7 @@ class EquipmentViewRenderer:
         out.append('</g></svg>');return ''.join(out)
 
     def _digits(self,x,y,text):
-        from .equipment_skins import SEGMENTS
-        require(all(c in SEGMENTS or c=='.' for c in text),'Setting cannot use seven-segment notation')
-        parts=[]
-        for char in text:
-            if char=='.':parts.append(f'<circle cx="{x}" cy="{y+36}" r="2" fill="black"/>');x+=10;continue
-            segments={'a':(x,y,x+18,y),'b':(x+18,y,x+18,y+18),'c':(x+18,y+18,x+18,y+36),
-                      'd':(x,y+36,x+18,y+36),'e':(x,y+18,x,y+36),'f':(x,y,x,y+18),'g':(x,y+18,x+18,y+18)}
-            for key,(a,b,c,d) in segments.items():
-                if key in SEGMENTS[char]:parts.append(f'<path d="M{a} {b} L{c} {d}" stroke-width="3"/>')
-            x+=28
-        return ''.join(parts)
+        return self.artwork.digits(x,y,text)
 
     def _wires(self,cards,edges,txt):
         by_id={c.id:c for c in cards};segments=[];out=[];targets={};fanout={};fanin={}
@@ -488,6 +462,8 @@ class EquipmentViewConfig(Config):
     def get_symbols_class(self):return SharedSchematicSymbols
     def get_chart_artwork_class(self):return EquipmentChartArtwork
     def get_chart_config_class(self):
+        # ChartConfig.get_skin_pack() supplies SVG Skin Pack v1 for chrome;
+        # EquipmentChartArtwork forwards figures.skin_pack into LayoutContext.
         from unchartable import ChartConfig
         return ChartConfig
     def get_chart_renderer(self):
@@ -496,8 +472,11 @@ class EquipmentViewConfig(Config):
         return get_injector(self.get_chart_config_class()).inject(Renderer)
     def get_chart_figures(self):
         from pyiv import get_injector
-        from unchartable import FigureService
-        return get_injector(self.get_chart_config_class()).inject(FigureService)
+        from unchartable import FigureService, SkinPack
+        injector = get_injector(self.get_chart_config_class())
+        # Do not let FigureService optional injection swallow pack load errors.
+        injector.inject(SkinPack)
+        return injector.inject(FigureService)
     def get_typography_class(self):return ViewTypography
     def get_typography_options(self):return ViewTypographyOptions()
     def get_renderer_class(self):return EquipmentViewRenderer

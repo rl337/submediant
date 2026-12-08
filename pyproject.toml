@@ -10,16 +10,35 @@ requires-python = ">=3.10"
 dependencies = ["numpy>=1.24", "pyiv>=1.1.1,<2", "scipy>=1.10,<2"]
 
 [project.optional-dependencies]
-docs = ["sphinx>=8,<9", "Pillow>=10"]
-video = ["Pillow>=10", "unchartable[pillow]==0.3.0"]
-charts = ["unchartable[pillow]==0.3.0"]
-research = ["soundfile>=0.13,<0.14", "unchartable[pillow]==0.3.0", "matplotlib>=3.8,<4"]
+docs = [
+  "sphinx>=8,<9",
+  "Pillow>=10",
+  # Component gallery paints equipment through Unchartable pack artwork.
+  "unchartable[pillow]==0.4.0 ; python_version >= '3.11'",
+]
+# Published SVG skin-pack release; preserve the Python 3.10 audio-only floor.
+video = [
+  "Pillow>=10",
+  "unchartable[pillow]==0.4.0 ; python_version >= '3.11'",
+]
+charts = [
+  "unchartable[pillow]==0.4.0 ; python_version >= '3.11'",
+]
+research = [
+  "soundfile>=0.13,<0.14",
+  "unchartable[pillow]==0.4.0 ; python_version >= '3.11'",
+  "matplotlib>=3.8,<4",
+]
+skins = [
+  "unchartable[pillow]==0.4.0 ; python_version >= '3.11'",
+]
 
 [project.scripts]
 submediant = "submediant.cli:main"
+submediant-skins = "submediant.skin_packs:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-submediant = ["data/percussion/*.json", "data/bowed/*.json", "data/xylophone/*.json", "data/marimba/*.json", "data/ukulele/*.json", "data/cedar/*.json", "data/schematic/*.json", "data/schematic/*.svg"]
+submediant = ["data/percussion/*.json", "data/bowed/*.json", "data/xylophone/*.json", "data/marimba/*.json", "data/ukulele/*.json", "data/cedar/*.json", "data/schematic/*.json", "data/schematic/*.svg", "data/skins/*.json", "data/skins/*/*.json", "data/skins/*/*.svg", "data/skins/*/*.png", "data/skins/*/*.md", "data/skins/*/LICENSE"]

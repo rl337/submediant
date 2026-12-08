@@ -22,8 +22,16 @@ class EquipmentChartArtwork:
     def observation(self, box, component):
         """Arrange a native compact component in the existing retained viewport."""
         x, y, width, height = box
-        context = LayoutContext(self.renderer, self.figures.chart_layout,
-                                self.figures.skin, self.figures.graphs, self.figures.composer)
+        # Chrome (Window/Button) comes from SVG Skin Pack v1 via figures.skin_pack;
+        # compact observation components still use widget-skin tokens for ink/paint.
+        context = LayoutContext(
+            self.renderer,
+            self.figures.chart_layout,
+            self.figures.skin,
+            self.figures.graphs,
+            self.figures.composer,
+            skin_pack=self.figures.skin_pack,
+        )
         items = component.arrange(context, width, height)
         border = Path((('M',0,0),('L',width,0),('L',width,height),
                        ('L',0,height),('Z',)), stroke='#000000')
@@ -45,6 +53,34 @@ class EquipmentChartArtwork:
             raise ValueError('Equipment artwork requires an SVG renderer')
         root = ET.fromstring(result.data)
         return ''.join(ET.tostring(child, encoding='unicode') for child in root)
+
+    def polar(self,box,samples):
+        from unchartable.signed_polar import SignedPolar
+        return self.observation(box,SignedPolar(tuple(samples)))
+
+    def control(self,box,numeric):
+        from .legacy_chart_artwork import ControlBody
+        from unchartable import NumericValue
+        x,y,width,height=box;value=numeric.value;spec=value.spec
+        model=NumericValue(float(value.display_value),float(spec.minimum),float(spec.maximum),
+            step=10**-getattr(spec,'decimal_places',0),formatted='')
+        context=LayoutContext(self.renderer,self.figures.chart_layout,self.figures.skin,
+            self.figures.graphs,self.figures.composer,self.figures.skin_pack)
+        component=ControlBody(model,numeric.control.value,'vertical')
+        fragment=self.fragment(component.arrange(context,64,64),64,64)
+        return f'<g transform="translate({x} {y}) scale({width/64} {height/64})">{fragment}</g>'
+
+    def digits(self,x,y,text):
+        """Retain the measured digit row while delegating segment geometry."""
+        import math
+        from unchartable import SevenSegmentDisplay
+        context=LayoutContext(self.renderer,self.figures.chart_layout,
+            self.figures.skin,self.figures.graphs,self.figures.composer,self.figures.skin_pack)
+        display=SevenSegmentDisplay(text,digit_height=36,thickness=3,spacing=8,
+            lit='#000000',hide_inactive=True)
+        width,height=display.measure(context)
+        return self.fragment((Group(display.arrange(context,width,height),x,y),),
+            math.ceil(x+width+1),math.ceil(y+height+1))
 
     def meter(self, box, fraction):
         x, y, width, height = box

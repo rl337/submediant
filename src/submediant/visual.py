@@ -12,6 +12,7 @@ from types import MappingProxyType
 
 import numpy as np
 
+from .legacy_chart_artwork import scope as _scope, spectrum as _spectrum, meter as _meter, Drawing
 from .skin_model import ATOMCORE, LED_CITY, SkinStyle, resolve_skin, legacy_skin
 
 # Detached legacy tuple view; painters use the typed definitions directly.
@@ -61,51 +62,8 @@ def _slice(a,origin,start,stop):
     return a[max(0,start-origin):max(0,stop-origin)]
 
 
-def _scope(d,b,a,c):
-    x,y,w,h=b
-    d.line((x,y+h/2,x+w,y+h/2),fill='#483e36')
-    if len(a)<2:return
-    idx=np.linspace(0,len(a)-1,max(2,w)).astype(int)
-    vals=np.clip(a[idx].astype(np.float64)/32768,-1,1)
-    d.line([(x+i,y+h*(.5-.45*v)) for i,v in enumerate(vals)],fill=c,width=2)
-
-
-def _spectrum(d,box,levels,hold,color):
-    x,y,w,h=box
-    rows=7
-    dx=w/len(levels)
-    dy=h/rows
-    for j,(v,p) in enumerate(zip(levels,hold)):
-        for i in range(rows):
-            lit=(i+1)/rows<=v
-            yy=y+h-(i+1)*dy
-            d.rectangle((x+j*dx,yy,x+(j+1)*dx-2,yy+max(0,dy-1)),
-                        fill=(color if i<5 else '#ffd67e') if lit else '#203744')
-        if p>.04:
-            yy=y+h-p*h
-            d.line((x+j*dx,yy,x+(j+1)*dx-2,yy),fill='#dbfff0',width=1)
-
-
-def _meter(d,b,v,color):
-    x,y,w,h=b
-    r=min(w*.45,h*.93); cx=x+w/2; cy=y+h-2
-    for i in range(13):
-        a=math.radians(205+i*130/12)
-        xx,yy=math.cos(a)*r,math.sin(a)*r
-        inset=.71 if i%3==0 else .86
-        d.line((cx+xx,cy+yy,cx+xx*inset,cy+yy*inset),fill='#ffe1a7' if i<10 else '#d97739',width=1)
-    a=math.radians(205+130*v)
-    d.line((cx,cy,cx+math.cos(a)*r*.87,cy+math.sin(a)*r*.87),fill=color,width=2)
-    d.ellipse((cx-2,cy-2,cx+2,cy+2),fill='#ffdfaa')
-
-
 def _tube(d,x,y,level):
-    fire=(int(97+158*level),int(52+103*level),int(21+52*level))
-    d.rounded_rectangle((x,y,x+14,y+24),radius=5,fill=(74,45,29),outline='#bb7e45')
-    for j in (4,7,10):
-        d.line((x+j,y+7,x+j,y+18),fill=fire,width=2)
-    d.line((x+3,y+20,x+11,y+20),fill=fire,width=2)
-    d.rounded_rectangle((x-1,y+23,x+15,y+28),radius=2,fill='#885d38')
+    d.indicator((x-7,y-15,14,30),min(1,max(0,float(level))))
 
 
 def _columns(nodes,rect):
@@ -153,6 +111,10 @@ def _param(n):
 class Board:
     """Aesthetic display of actual node and bus PCM, driven by sample intervals."""
     def __init__(self,trace,skin,title):
+        from pyiv import get_injector
+        from .equipment_skin_config import EquipmentSkinConfig
+        from .equipment_pack_artwork import EquipmentPackArtwork
+        self.artwork=get_injector(EquipmentSkinConfig()).inject(EquipmentPackArtwork)
         self.trace=trace
         self.skin_definition=definition=legacy_skin(skin)
         self.skin=definition.id
@@ -168,6 +130,8 @@ class Board:
         for n in trace.nodes:
             key=(n.occurrence,n.bundle,n.asset,n.scope)
             self.groups.setdefault(key,[]).append(n)
+
+    def drawing(self,image):return Drawing(image,self.artwork,self.skin_definition)
 
     def _components(self,start,stop):
         active=[]
