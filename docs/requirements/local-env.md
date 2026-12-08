@@ -9,14 +9,15 @@ git and Docker images clean.
 
 ### ENV-01: Secrets root
 
-All credentials, authorizations, identifiers, and other non-shareable materials
+All credentials, authorizations, private identifiers, and secret configuration
 MUST live under `.env/` (see `.cursor/rules/env-secrets.mdc`).
 
 ### ENV-02: Optional local data
 
 When a project needs durable local data (SQLite, caches, media), it SHOULD use
 `.env/data/` (or another path under `.env/`) and bind-mount that path into
-containers rather than writing into the tracked tree.
+containers rather than writing into the tracked tree. Musical projects instead
+use `local-music/`; see [music workspaces](music-workspaces.md).
 
 ### ENV-03: Tracked examples
 

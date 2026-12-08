@@ -28,6 +28,7 @@ their goals, and how they relate to the acceptance stories under `stories/`.
 | [`requirements-style.md`](./requirements-style.md) | How to write normative requirements |
 | [`documentation-urls.md`](./documentation-urls.md) | Canonical documentation URLs and preserved citation/API anchors |
 | [`validation-and-ci.md`](./validation-and-ci.md) | `run_checks`, PR CI, `build/` |
+| [`music-workspaces.md`](./music-workspaces.md) | Ignored musical projects and deliberately tracked original fixtures |
 | [`local-env.md`](./local-env.md) | `.env/` secrets and local data |
 | [`engineering-practice.md`](./engineering-practice.md) | Work → Right → Practice (`ub-mode`) |
 

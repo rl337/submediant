@@ -32,8 +32,9 @@ submediant video sequence.json circuit.mp4 --view circuit --duration 8
 
 The original [Zigzag Fill](tests/fixtures/zigzag-fill.sequence.json) conformance
 score exercises grouped drum and lead signals. It contains no sampled audio.
-Tracked music is limited to original examples and evaluation material; imported
-scores, covers, and their rendered media belong outside the repository.
+Keep ongoing musical work in [`local-music/`](local-music/README.md), which is
+Git-ignored apart from its guide. Deliberately shared original music belongs in
+`examples/` or `tests/fixtures/`; disposable test renders belong in `build/`.
 
 Opt in to a complete movie with `audio ... --video song.mp4`; its lossless audio comes from the same execution as the WAV. See [full-song video setup and verification](docs/production/full-song-video.md). The `video` command renders excerpts up to 12 seconds. `--start` selects an excerpt in track seconds. The CLI defaults to an instrument view derived from the sequence. Use `--rig` to supply a [visual rig definition](docs/architecture/visual-rig.md) with named channels and housings. Choose `--view circuit` for the room circuit, or `--focus BUNDLE ASSET` for another graph. Both skins use the same 24 kHz render clock and signals. They lay out Wiggle components as physical gear, with quarter-inch-style cables and a separate scope fed by the master output. Parallel delay taps can share a chassis without merging their DSP. This is an offline video view, not a clone of the Wiggle editor or a new native Wiggle video format.
 

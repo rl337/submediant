@@ -101,3 +101,6 @@ AGENTS.md
 *.log
 .parcel-cache/
 .eslintcache
+
+# Local compositions, source assets, and renders
+local-music/

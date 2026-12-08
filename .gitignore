@@ -116,3 +116,7 @@ Thumbs.db
 # Cursor / agent local (keep project rules/skills tracked)
 # ---------------------------------------------------------------------------
 .cursor/mcp.json.local
+
+# Local musical work: keep only the workspace guide in Git.
+/local-music/*
+!/local-music/README.md

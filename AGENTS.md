@@ -22,6 +22,8 @@ This repository is **Submediant**, a Python composition and rendering project de
 | Architecture notes | `docs/architecture/` |
 | Why these skills exist | `docs/meta/COMMON-THREADS.md` |
 | Editor defaults | `.vscode/`, `.editorconfig` |
+| Local compositions, source assets, and renders | `local-music/` (ignored except its README) |
+| Deliberately shared original music | `examples/` and `tests/fixtures/` |
 | Secrets / local env | `.env/` only (gitignored + dockerignored; see `env-secrets`) |
 
 ## Skills
@@ -53,6 +55,8 @@ This repository is **Submediant**, a Python composition and rendering project de
 - **Requirements → skills** — when requirements are added or change, create or update `.cursor/skills/` in the same effort (see `.cursor/rules/requirements-skills-sync.mdc`).
 
 ## Do not
+
+- Put new local musical projects outside `local-music/` or force-add its contents. Promote reviewed original examples or fixtures explicitly; see [music workspaces](docs/requirements/music-workspaces.md).
 
 - Commit anything under `.env/` (except the tracked `.env/README.md`), or put secrets anywhere else in the tree.
 - Claim interoperability from a listening comparison alone; prove the supported scope with fixtures.

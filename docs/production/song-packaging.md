@@ -2,10 +2,11 @@
 
 An imported score is an input, not a finished single. A finished single pairs a
 verified Submediant sequence with a square cover and a square PDF liner-note
-booklet. Keep all three with the arrangement, under its original composition:
+booklet. Use the Git-ignored [local music workspace](../../local-music/README.md).
+Keep all three with the arrangement, under its original composition:
 
 ```text
-songs/<original-author>/<song>/arrangements/<single>/
+local-music/songs/<original-author>/<song>/arrangements/<single>/
   sequence.json    # playable Submediant sequence
   cover.png        # square single cover artwork
   booklet.pdf      # square illustrated liner notes
@@ -13,12 +14,12 @@ songs/<original-author>/<song>/arrangements/<single>/
   CREDITS.md       # source, transcription, arrangement, and art credits
 ```
 
-Use `songs/unknown/` when the original composer is uncredited or unresolved.
+Use `local-music/songs/unknown/` when the original composer is uncredited or unresolved.
 Credit a named lyricist, collector, editor, or later arranger without presenting
 them as the original composer. Co-composers share one folder, preserving both names.
 
 For a track included on an album, keep its single cover and booklet in its own
-folder. Store a distinct album cover at `albums/<album>/cover.png`, beside the
+folder. Store a distinct album cover at `local-music/albums/<album>/cover.png`, beside the
 album’s editorial notes and tracklist. An album booklet can add a sequencing or
 production essay and track excerpts without duplicating the individual project
 files. Do not copy sequence, score, or source bytes into the album’s folder; its

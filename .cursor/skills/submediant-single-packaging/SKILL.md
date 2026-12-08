@@ -10,6 +10,13 @@ asset paths and the [liner-note template](../../../docs/production/liner-notes-t
 when drafting the booklet. Keep the existing author and composition directory;
 an arrangement and its packaging belong together, not in a duplicate song folder.
 
+Create new musical projects under `local-music/`, following the
+[music workspace requirements](../../../docs/requirements/music-workspaces.md).
+Keep source scores, packaging, and renders there; verify ignore behavior with
+`git check-ignore -v <asset-path>` before staging other changes. Do not force-add
+local music. Only deliberately selected, reviewed original examples or minimal
+test fixtures belong in `examples/` or `tests/fixtures/`.
+
 1. **Confirm what is finished.** Locate the actual `sequence.json` and credits.
    Render it with `python -m submediant audio <sequence.json> <scratch.wav>`; if
    applicable, verify its album index with `python -m submediant album <album.json>`.
