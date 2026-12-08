@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61"]
+requires = ["setuptools>=77"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -7,7 +7,14 @@ name = "submediant"
 version = "0.1.0"
 description = "Deterministic playback and visualization for serialized Wiggle sequences"
 requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
 dependencies = ["numpy>=1.24", "pyiv>=1.1.1,<2", "scipy>=1.10,<2"]
+
+[project.urls]
+Repository = "https://github.com/rl337/submediant"
+Documentation = "https://rl337.org/submediant/"
+Issues = "https://github.com/rl337/submediant/issues"
 
 [project.optional-dependencies]
 docs = [

@@ -90,3 +90,7 @@ The [sequence format](docs/architecture/sequence-format.md) specifies PCM and ti
 python -m pip install -e '.[docs]'
 python scripts/check_documentation.py
 ```
+
+## License
+
+Submediant code is licensed under the [MIT License](LICENSE). Materials with their own license or attribution notices retain those terms.
