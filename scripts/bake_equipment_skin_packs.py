@@ -31,8 +31,10 @@ def artwork(skin):
             knob += f'<circle cx="{x:.3f}" cy="{y:.3f}" r="1.5" fill="{p.ink}"/>'
     knob += f'<circle cx="50" cy="50" r="29" fill="{p.background}" stroke="{p.edge}"/>'
     gauge = f'<rect x="2" y="2" width="96" height="96" rx="{2 if digital else 10}" fill="{face}" stroke="{p.edge}" stroke-width="3"/>'
+    # Match NumericWidget defaults (start_angle=-135, sweep=270): north-based
+    # ticks so mid-scale aligns with the authored up-pointing gauge_pointer.
     for i in range(11):
-        a=math.radians(-225+i*27)
+        a=math.radians(-135+i*27)
         x,y=50+40*math.sin(a),50-40*math.cos(a)
         gauge += f'<circle cx="{x:.3f}" cy="{y:.3f}" r="1.5" fill="{p.ink}"/>'
     pointer = f'<path d="M48 53 L50 15 L52 53 Z" fill="{p.source_colors[0]}" stroke="{p.ink}"/>'

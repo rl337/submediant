@@ -97,6 +97,8 @@ class EquipmentPackResourcesTests(unittest.TestCase):
 
     def test_baker_uses_canonical_art_and_produces_valid_packs(self):
         import importlib.util
+        import math
+        import xml.etree.ElementTree as ET
         script=Path(__file__).resolve().parents[1]/'scripts/bake_equipment_skin_packs.py'
         spec=importlib.util.spec_from_file_location('bake_equipment',script)
         module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
@@ -105,3 +107,13 @@ class EquipmentPackResourcesTests(unittest.TestCase):
             for name in IDS:
                 self.assertEqual((root/name/'panel.png').read_bytes(),(equipment_skin_source()/name/'panel.png').read_bytes())
                 unchartable.load_skin_pack(root/name)
+                gauge=next(n for n in ET.parse(root/name/'skin-defs.svg').iter() if n.get('id')=='instrument-gauge')
+                ticks=[(float(c.get('cx')),float(c.get('cy'))) for c in gauge if c.tag.endswith('circle')]
+                self.assertEqual(len(ticks),11)
+                mid=ticks[5]
+                self.assertAlmostEqual(mid[0],50,places=2)
+                self.assertAlmostEqual(mid[1],10,places=2)
+                start,end=ticks[0],ticks[-1]
+                self.assertAlmostEqual(start[0],50+40*math.sin(math.radians(-135)),places=2)
+                self.assertAlmostEqual(end[0],50+40*math.sin(math.radians(135)),places=2)
+                self.assertLess(mid[1],min(start[1],end[1]))
