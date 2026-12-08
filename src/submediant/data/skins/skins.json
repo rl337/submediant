@@ -1,0 +1,50 @@
+{
+  "schema": "svg-skin-catalog/v1",
+  "skins": [
+    {
+      "id": "atomcore",
+      "href": "atomcore",
+      "profile": "desktop-instruments-v1"
+    },
+    {
+      "id": "led-city",
+      "href": "led-city",
+      "profile": "desktop-instruments-v1"
+    },
+    {
+      "id": "guitar",
+      "href": "guitar",
+      "profile": "desktop-instruments-v1"
+    },
+    {
+      "id": "amp",
+      "href": "amp",
+      "profile": "desktop-instruments-v1"
+    },
+    {
+      "id": "mixer",
+      "href": "mixer",
+      "profile": "desktop-instruments-v1"
+    },
+    {
+      "id": "drum-machine",
+      "href": "drum-machine",
+      "profile": "desktop-instruments-v1"
+    },
+    {
+      "id": "bass",
+      "href": "bass",
+      "profile": "desktop-instruments-v1"
+    },
+    {
+      "id": "navy",
+      "href": "navy",
+      "profile": "desktop-instruments-v1"
+    },
+    {
+      "id": "diagnostic",
+      "href": "diagnostic",
+      "profile": "desktop-instruments-v1"
+    }
+  ]
+}

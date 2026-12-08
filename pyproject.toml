@@ -30,9 +30,10 @@ skins = [
 
 [project.scripts]
 submediant = "submediant.cli:main"
+submediant-skins = "submediant.skin_packs:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
 
 [tool.setuptools.package-data]
-submediant = ["data/percussion/*.json", "data/bowed/*.json", "data/xylophone/*.json", "data/marimba/*.json", "data/ukulele/*.json", "data/cedar/*.json", "data/schematic/*.json", "data/schematic/*.svg"]
+submediant = ["data/percussion/*.json", "data/bowed/*.json", "data/xylophone/*.json", "data/marimba/*.json", "data/ukulele/*.json", "data/cedar/*.json", "data/schematic/*.json", "data/schematic/*.svg", "data/skins/*.json", "data/skins/*/*.json", "data/skins/*/*.svg", "data/skins/*/*.png", "data/skins/*/*.md", "data/skins/*/LICENSE"]

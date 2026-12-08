@@ -1,5 +1,6 @@
 """Typed constructor bindings for equipment skin renderers."""
 from pyiv import Config
+from .equipment_pack_artwork import EquipmentPackArtwork
 from .equipment_skins import EquipmentSkinFactory,AtomcoreSkin,LedCitySkin,GuitarSkin,DiagnosticSkin,AmpSkin,MixerSkin,DrumMachineSkin,BassSkin
 
 
@@ -14,7 +15,10 @@ class EquipmentSkinConfig(Config):
     def get_bass_skin_class(self): return BassSkin
     def get_skin_factory_class(self): return EquipmentSkinFactory
 
+    def get_equipment_pack_artwork_class(self):return EquipmentPackArtwork
+
     def configure(self):
+        self.register(EquipmentPackArtwork,self.get_equipment_pack_artwork_class(),singleton=True)
         self.register(AtomcoreSkin,self.get_atomcore_skin_class(),singleton=True)
         self.register(LedCitySkin,self.get_led_city_skin_class(),singleton=True)
         self.register(GuitarSkin,self.get_guitar_skin_class(),singleton=True)

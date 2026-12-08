@@ -59,8 +59,8 @@ shared PNG/SVG chart layout. Install `python -m pip install -e '.[charts]'`
 on Python 3.11+; the `research`, `video`, and `skins` extras also include it.
 Default retained equipment views use its symbols and vector drawing for meters
 and signal plots. The visual extras pin published Unchartable `0.4.0`, including external SVG
-skin packs and discovery. Existing equipment material painters remain in place
-until their migration fixtures pass. Audio-only installation
+skin packs and discovery. The nine equipment appearances are packaged, discoverable resources, with
+shared widgets replacing their local material/control painters. Audio-only installation
 continues to support Python 3.10. See the [adoption assessment](docs/architecture/unchartable-adoption.md)
 for migrated reports, examples and equipment-rendering gaps.
 

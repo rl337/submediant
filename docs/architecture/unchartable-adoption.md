@@ -33,25 +33,95 @@ composition boundary. Directories and ZIP archives are supported.
 `builtin:ID` bypasses external overrides. Selection belongs in a Config provider.
 See [release qualification](../skin-release-qualification.md).
 
-## Scope and remaining migration
+## Equipment resource packs and shared drawing
 
-Report charts and compact waveform/spectrum/meter observations retain their
-native chart models, measured values and clocks. Pack selection does not change
-audio processing or measurements. Atomcore, LED City, Guitar, Amp, Mixer,
-Drum Machine, Bass, Navy and Diagnostic material painters remain local.
+Submediant ships nine complete `desktop-instruments-v1` packs: `atomcore`,
+`led-city`, `guitar`, `amp`, `mixer`, `drum-machine`, `bass`, `navy`, and
+`diagnostic`. Their SVG symbols, states, palettes and panel PNGs are included in
+the wheel. Panel images are canonical authored resources; the authoring script
+copies them while rebuilding the declarative symbols and manifests. Runtime
+rendering no longer calls the retired equipment material painters.
+
+```sh
+python -m pip install 'submediant[skins]'
+submediant-skins
+submediant-skins --export build/standalone-skins
+```
+
+The exported library includes Unchartable's matching JavaScript runtime, fonts,
+bundled packs and the nine equipment packs in one HTTP-discoverable catalogue.
+It requires a new destination. `equipment_skin_registry(search_urls)` resolves
+explicit host sources first, then Submediant packs, then upstream bundled packs.
+`builtin:ID` selects an upstream pack explicitly. Invalid sources fail; there is
+no silent replacement of malformed artwork. Unknown typed appearance IDs use
+their declared geometry family only when no resource pack with that ID exists.
+
+For chart use, subclass `EquipmentPackChartConfig` and override `get_skin_id()`
+and optionally `get_skin_search_urls()`. For animated equipment, subclass
+`EquipmentPackArtwork.create_registry()` and select that class with
+`EquipmentSkinConfig.get_equipment_pack_artwork_class()`. For example:
+
+```python
+from submediant.equipment_pack_artwork import EquipmentPackArtwork
+from submediant.equipment_studio import EquipmentStudioConfig
+from submediant.skin_packs import equipment_skin_registry
+
+class StudioArtwork(EquipmentPackArtwork):
+    def create_registry(self):
+        return equipment_skin_registry(("https://assets.example.org/skins/",))
+
+class StudioConfig(EquipmentStudioConfig):
+    def get_equipment_pack_artwork_class(self):
+        return StudioArtwork
+```
+
+Equipment skins now retain layout policy and call one injected, lazy drawing
+adapter. `PackImage`, `SkinSymbol`, `NumericWidget`, `CompactWaveform`,
+`CompactSpectrum` and `SevenSegmentDisplay` replace local panel textures,
+knob/slider geometry, VU needles, mono/stereo meter cells, waveform/history
+painting and digit segments. Numeric parameter text stays exact; display-unit values, declared ranges and
+steps pass directly to Unchartable without DSP unit scaling. Observations retain their fixed -60..0 dBFS
+scale and explicit display clamping. Segmented strips now light complete cells
+using Unchartable's fraction rule. Scientific notation uses shared text shaping
+because 0.4.0's segment alphabet has no E; it is never shortened or clamped.
 
 The shared contract is agreed in [Unchartable #17](https://github.com/rl337/unchartable/issues/17).
-The release includes exact numeric proposals, measurement overflow semantics,
-fixed threshold zones, compact meter composition, signed polar paths and bounded
-packaged PNG materials. Image resources use the explicit material component;
-arbitrary SVG image elements are not implied. Custom states must be declared in
-the selected symbol's `state_group` (or its family when no group is declared).
+Submediant owns DSP, measurements, parameter authority, clocks, topology,
+visibility, signal aggregation and retained-artifact provenance. Its physical
+cable paths/plugs, compartment boundaries, text-flow layout, room floors and
+jewel-case composition remain application artwork. Older Wiggle excerpt and
+full-song illustration pipelines still use their material helpers, including
+9-pixel segment faces below Unchartable's 12-pixel minimum; those shared helpers
+are not dead code and have not been deleted. This equipment migration
+changes drawing, not the serialized audio or parameter contracts. Retained numeric
+views also use `SevenSegmentDisplay`; their renderer identity advances to v5 so
+new artwork cannot masquerade as the old retained view.
 
-Those capabilities are prerequisites for later migration, not evidence that all
-existing equipment appearances or browser interactions have been replaced.
-Keep local painters until production fixtures pass. Submediant owns DSP,
-measurements, parameter authority, clocks, topology and retained-artifact
-provenance; generic widget rendering and declarative appearance belong upstream.
+## Equipment migration qualification
+
+Against published Unchartable 0.4.0, the full regression run completed **1,136
+tests with five skips**. Final numeric-domain and intensity refinements passed
+26 focused pack/device/stereo checks and a repeated nine-appearance board proof.
+The additional exact-domain test was added after full-suite collection.
+
+- All nine real equipment boards render and preserve identical PCM SHA256
+  `252c49bec63464322d2eae5cbc277a20bff86ff6f5d847b4adbe175c95c77960`.
+- Fourteen retained views render with audio execution disabled and all three
+  retained artifact hashes unchanged, including the migrated numeric view.
+- All nine packs validate, round-trip through archives, load from the built
+  wheel and render their packaged material. External source precedence and
+  the injected artwork override are covered by tests.
+- Browser DOM checks load the exported HTTP catalogue, create all **585**
+  symbols across the nine packs, apply disabled states and verify silent
+  programmatic numeric updates. This is not real-browser visual certification.
+- The nine-skin control gallery and representative equipment board were
+  visually inspected. These are new pack-based appearances, not pixel-identical
+  copies of every procedural material variation.
+- Warnings-as-errors documentation, published links and PCM examples pass.
+
+Evidence remains under `build/pack-migration-*`; run the unittest suite and
+`scripts/check_equipment_views.py` to repeat consumer checks. The authoring
+command is `python scripts/bake_equipment_skin_packs.py NEW_DIRECTORY`.
 
 ## Published-wheel qualification
 
@@ -73,8 +143,8 @@ On Darwin ARM64 / Python 3.13.18:
 
 The full 1,132-test Submediant suite previously passed against the earlier
 a5075cf candidate; it was not repeated for the published-wheel qualification.
-Real-browser visual acceptance and all nine appearance migrations are not
-certified by this run. The package-publication/pin gate is satisfied.
+This earlier run did not certify real-browser visual acceptance or the nine
+equipment migrations; the migration checks below cover the latter. The package-publication/pin gate is satisfied.
 
 Evidence: `build/skin-pypi-040-consumer.log`,
 `build/skin-pypi-040-upstream.log`, `build/skin-pypi-040-browser.log`,

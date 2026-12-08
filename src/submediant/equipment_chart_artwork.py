@@ -54,6 +54,18 @@ class EquipmentChartArtwork:
         root = ET.fromstring(result.data)
         return ''.join(ET.tostring(child, encoding='unicode') for child in root)
 
+    def digits(self,x,y,text):
+        """Retain the measured digit row while delegating segment geometry."""
+        import math
+        from unchartable import SevenSegmentDisplay
+        context=LayoutContext(self.renderer,self.figures.chart_layout,
+            self.figures.skin,self.figures.graphs,self.figures.composer,self.figures.skin_pack)
+        display=SevenSegmentDisplay(text,digit_height=36,thickness=3,spacing=8,
+            lit='#000000',hide_inactive=True)
+        width,height=display.measure(context)
+        return self.fragment((Group(display.arrange(context,width,height),x,y),),
+            math.ceil(x+width+1),math.ceil(y+height+1))
+
     def meter(self, box, fraction):
         x, y, width, height = box
         border = Path((('M',x,y),('L',x+width,y),('L',x+width,y+height),

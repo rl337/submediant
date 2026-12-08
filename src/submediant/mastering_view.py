@@ -218,7 +218,8 @@ class MasteringBoard:
             if not stage.processes_audio:
                 from .stereo_levels import StereoLevelReading,paint_stereo_levels
                 reading=self.observations.stages['delivery'].window(start,end)
-                paint_stereo_levels(image,(x+(w-48)//2,y,48,188),StereoLevelReading(tuple(reading.rms),tuple(reading.peak)))
+                paint_stereo_levels(image,(x+(w-48)//2,y,48,188),StereoLevelReading(tuple(reading.rms),tuple(reading.peak)),
+                    artwork=self.board.studio_skin.renderer.artwork,theme=self.board.studio_skin.definition)
                 m=self.report['measurements']['delivered_pcm24']
                 lines=('WHOLE TRACK',
                     'Loudness '+available(m['integratedLufs'],' LUFS'),

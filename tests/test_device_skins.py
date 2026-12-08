@@ -1,3 +1,4 @@
+from submediant.equipment_pack_artwork import EquipmentPackArtwork
 """Device skin inheritance, injected renderers, and faithful guitar controls."""
 from dataclasses import replace
 import copy
@@ -67,14 +68,14 @@ class DeviceSkinTests(unittest.TestCase):
         for value in (-.125,.123,0):
             numeric=NumericDisplay(RangedFixedFloat(value,-.999,.999,3))
             element=DisplayElement('n','Numeric',DisplayKind.SETTING,value=numeric.text,numeric=numeric)
-            w,h=GuitarSkin().minimum_size(element)
+            w,h=GuitarSkin(EquipmentPackArtwork()).minimum_size(element)
             image=Image.new('RGB',(w,80))
-            seven_segment(image,numeric.text,(0,0,w,40))
+            seven_segment(image,numeric.text,(0,0,w,40),artwork=EquipmentPackArtwork(),theme=GUITAR)
             self.assertEqual(element.value,numeric.value.text)
         with self.assertRaises(ValueError): NumericDisplay(True)
         with self.assertRaises(ValueError): NumericDisplay(.5,NumericControlKind.KNOB)
         with self.assertRaises(ValueError): DisplayElement('n','Numeric',DisplayKind.SETTING,value='other',numeric=NumericDisplay(RangedFixedFloat(.5,0,1,2)))
-        with self.assertRaisesRegex(ValueError,'space'): seven_segment(Image.new('RGB',(10,10)),'12345',(0,0,10,10))
+        with self.assertRaisesRegex(ValueError,'space'): seven_segment(Image.new('RGB',(10,10)),'12345',(0,0,10,10),artwork=EquipmentPackArtwork(),theme=GUITAR)
 
     def test_painter_families_change_material_and_controls_not_only_colors(self):
         from PIL import Image
@@ -127,7 +128,7 @@ class DeviceSkinTests(unittest.TestCase):
         from submediant.equipment_skins import AtomcoreSkin
         song,studio,binding=fixture();result=EquipmentStudio(studio).session(song,binding).render()
         placement=next(p for p in result.layout.placements if p.id.path==('amp',) and p.element.signal)
-        regions=AtomcoreSkin().signal_regions(placement);regions.validate(placement.box)
+        regions=AtomcoreSkin(EquipmentPackArtwork()).signal_regions(placement);regions.validate(placement.box)
         for rectangle in (regions.wave,regions.history,regions.reading,regions.bar):
             self.assertFalse(regions.vu.overlaps(rectangle))
 
@@ -161,7 +162,7 @@ class DeviceSkinTests(unittest.TestCase):
             from submediant.component_model import NumericDisplay
             with self.assertRaises(ValueError): NumericDisplay(value)
         with self.assertRaisesRegex(ValueError,'metric envelope'):
-            GuitarSkin().validate_reading(Rect(0,0,100,32))
+            GuitarSkin(EquipmentPackArtwork()).validate_reading(Rect(0,0,100,32))
         class TightMetrics(GuitarSkin):
             def signal_regions(self,p):
                 regions=super().signal_regions(p)

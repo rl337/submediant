@@ -105,7 +105,7 @@ class _Edge:
 
 
 class EquipmentViewRenderer:
-    implementation_id='submediant.equipment-representations-v4-native-observations'
+    implementation_id='submediant.equipment-representations-v5-shared-digits'
     def __init__(self,symbols: SchematicSymbols,typography: ViewTypography,layouts: ComponentRepresentationLayouts,artwork: EquipmentChartArtwork):
         self.symbols,self.typography,self.layouts=symbols,typography,layouts
         self.artwork=artwork
@@ -429,17 +429,7 @@ class EquipmentViewRenderer:
         out.append('</g></svg>');return ''.join(out)
 
     def _digits(self,x,y,text):
-        from .equipment_skins import SEGMENTS
-        require(all(c in SEGMENTS or c=='.' for c in text),'Setting cannot use seven-segment notation')
-        parts=[]
-        for char in text:
-            if char=='.':parts.append(f'<circle cx="{x}" cy="{y+36}" r="2" fill="black"/>');x+=10;continue
-            segments={'a':(x,y,x+18,y),'b':(x+18,y,x+18,y+18),'c':(x+18,y+18,x+18,y+36),
-                      'd':(x,y+36,x+18,y+36),'e':(x,y+18,x,y+36),'f':(x,y,x,y+18),'g':(x,y+18,x+18,y+18)}
-            for key,(a,b,c,d) in segments.items():
-                if key in SEGMENTS[char]:parts.append(f'<path d="M{a} {b} L{c} {d}" stroke-width="3"/>')
-            x+=28
-        return ''.join(parts)
+        return self.artwork.digits(x,y,text)
 
     def _wires(self,cards,edges,txt):
         by_id={c.id:c for c in cards};segments=[];out=[];targets={};fanout={};fanin={}

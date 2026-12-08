@@ -13,9 +13,9 @@ Invalid packs fail with their original cause.
 
 Applications own data, commands, clocks, DSP, persistence and topology.
 Programmatic state updates remain silent; user proposals carry stable IDs and
-semantic values. Keep existing integration checks and local equipment painters
-until actual scene/equipment migration passes. A catalogue or smoke test does not
-certify full application migration or real-browser visual fidelity.
+semantic values. Equipment now uses shared rendering and packaged appearances;
+its measurements and layout policy stay local. Keep production integration checks.
+DOM checks do not certify real-browser visual fidelity.
 
 ## Project-owned skin sources
 
@@ -28,5 +28,5 @@ Custom state paint follows each symbol's declared state group.
 
 For subsequent upgrades, qualify one immutable upstream candidate, then install
 and test the exact published wheel before changing the pin. Refresh any vendored
-browser resources from that wheel. Full equipment appearance migration remains
+browser resources from that wheel. The shared contract and remaining upstream enhancements are
 tracked in [Unchartable #17](https://github.com/rl337/unchartable/issues/17).
