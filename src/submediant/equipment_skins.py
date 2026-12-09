@@ -493,6 +493,81 @@ class BassSkin(GuitarSkin):
     pass
 
 
+class ChromePedalSkin(EquipmentSkin):
+    """Polished enclosure, cut-in lettering and recessed metal controls."""
+
+    def paint_group(self,image,theme,group):
+        from PIL import Image, ImageDraw, ImageColor
+
+        box=group.box
+        width,height=box.width,box.height
+        # A hard change at the reflected horizon gives the metal a mirror finish.
+        stops=(0,.07,.22,.42,.43,.68,.88,1)
+        shades=('#6c7b8a','#e6edf3','#f4f8fb','#c3cdd7','#9eacba','#dae2ea','#f2f6fa','#9aabba')
+        reflection=np.array([ImageColor.getrgb(color) for color in shades])
+        rows=np.column_stack([np.interp(np.linspace(0,1,height),stops,channel)
+                              for channel in reflection.T]).astype(np.uint8)
+        surface=Image.fromarray(rows[:,None,:]).resize((width,height),Image.Resampling.NEAREST)
+        mask=Image.new('L',(width,height))
+        bounds=(0,0,width-1,height-1)
+        ImageDraw.Draw(mask).rounded_rectangle(bounds,radius=12,fill=255)
+        edge=ImageDraw.Draw(surface)
+        edge.rounded_rectangle(bounds,radius=12,outline='#354350',width=2)
+        edge.rounded_rectangle((2,2,width-3,height-3),radius=10,outline='#82909e',width=3)
+        edge.rounded_rectangle((5,5,width-6,height-6),radius=7,outline='#f7fbff',width=1)
+        edge.line((13,height-4,width-14,height-4),fill='#526171',width=2)
+        image.paste(surface,(box.x,box.y),mask)
+
+    def text(self,image,theme,xy,value,size=10,bold=False,color=None):
+        x,y=xy
+        super().text(image,theme,(x,y+1),value,size,bold,'#f3f8fc')
+        super().text(image,theme,xy,value,size,bold,color)
+
+    def element(self,image,theme,p):
+        b,e=p.box,p.element
+        numeric=e.numeric
+        if numeric is None or numeric.control is not NumericControlKind.KNOB:
+            return super().element(image,theme,p)
+        from PIL import ImageDraw
+
+        lines=textwrap.wrap(e.label,width=max(1,b.width//10))
+        for index,line in enumerate(lines):
+            self.text(image,theme,(b.x,b.y+index*12),line,10,True)
+        x,y=b.x+25,b.y+len(lines)*12+28
+        draw=ImageDraw.Draw(image)
+        draw.ellipse((x-22,y-22,x+22,y+22),fill='#eff6fb')
+        draw.ellipse((x-22,y-23,x+22,y+20),fill='#364350')
+        draw.ellipse((x-19,y-19,x+19,y+19),fill='#778695')
+        draw.ellipse((x-16,y-16,x+16,y+16),fill='#c8d3de',outline='#eef4fa',width=2)
+        angle=math.radians(135+270*numeric.position)
+        dx,dy=math.cos(angle),math.sin(angle)
+        draw.line((x+5*dx,y+5*dy,x+13*dx,y+13*dy),fill='#263542',width=3)
+        self.text(image,theme,(x+33,y-9),numeric.text,15,True)
+        if numeric.unit:
+            self.text(image,theme,(x+33,y+10),numeric.unit,9)
+
+    def hardware_element(self,image,theme,p):
+        super().hardware_element(image,theme,p)
+        if p.element.kind is DisplayKind.WAVEFORM:
+            from PIL import ImageDraw
+
+            box=p.box
+            top=box.y+len(self.hardware_text(p.element,box.width)[0])*10+4
+            draw=ImageDraw.Draw(image)
+            draw.rounded_rectangle((box.x,top,box.right-1,top+36),radius=5,
+                                   fill='#1c2834',outline='#576b7d',width=2)
+            draw.line((box.x+6,top+36,box.right-7,top+36),fill='#f6fbff')
+
+    def port(self,image,theme,point,kind):
+        from PIL import ImageDraw
+
+        x,y=point
+        draw=ImageDraw.Draw(image)
+        draw.ellipse((x-6,y-6,x+6,y+6),fill='#f5f9fc',outline='#536374')
+        draw.ellipse((x-4,y-5,x+4,y+3),fill='#253341')
+        draw.ellipse((x-2,y-2,x+2,y+2),fill='#101720')
+
+
 @dataclass(frozen=True)
 class BoundSkin:
     definition: SkinDefinition
@@ -503,9 +578,10 @@ class BoundSkin:
 
 
 class EquipmentSkinFactory:
-    def __init__(self,atomcore: AtomcoreSkin,led_city: LedCitySkin,guitar: GuitarSkin,diagnostic: DiagnosticSkin,amp: AmpSkin,mixer: MixerSkin,drums: DrumMachineSkin,bass: BassSkin):
+    def __init__(self,atomcore: AtomcoreSkin,led_city: LedCitySkin,guitar: GuitarSkin,diagnostic: DiagnosticSkin,amp: AmpSkin,mixer: MixerSkin,drums: DrumMachineSkin,bass: BassSkin,chrome_pedal: ChromePedalSkin):
         self.atomcore,self.led_city,self.guitar,self.diagnostic=atomcore,led_city,guitar,diagnostic
         self.amp,self.mixer,self.drums,self.bass=amp,mixer,drums,bass
+        self.chrome_pedal=chrome_pedal
 
     def bind(self,definition: SkinDefinition):
         require(isinstance(definition,SkinDefinition),'Expected typed skin definition')
@@ -517,5 +593,6 @@ class EquipmentSkinFactory:
         elif definition.style is SkinStyle.MIXER: renderer=self.mixer
         elif definition.style is SkinStyle.DRUM_MACHINE: renderer=self.drums
         elif definition.style is SkinStyle.BASS: renderer=self.bass
+        elif definition.style is SkinStyle.CHROME_PEDAL: renderer=self.chrome_pedal
         else: raise ValueError('Unsupported equipment skin renderer family')
         return BoundSkin(definition,renderer)

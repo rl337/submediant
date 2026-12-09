@@ -21,6 +21,7 @@ class MaterialStyle(Enum):
     GLOSS_BLACK = 'gloss-black'
     MATTE_BLACK='matte-black'
     WHITE_RESIN='white-resin'
+    POLISHED_CHROME='polished-chrome'
 
 
 class SkinStyle(Enum):
@@ -33,6 +34,7 @@ class SkinStyle(Enum):
     MIXER='mixer'
     DRUM_MACHINE='drum-machine'
     BASS='bass'
+    CHROME_PEDAL='chrome-pedal'
 
 
 @dataclass(frozen=True)
@@ -96,7 +98,7 @@ class SkinDefinition:
         _require(all(isinstance(s,str) and s.strip() for s in (self.name,self.subtitle)),'Invalid skin display text')
         _require(isinstance(self.material,MaterialStyle),'Expected typed skin material')
         if self.style is None:
-            style={MaterialStyle.ANALOG:SkinStyle.ATOMCORE,MaterialStyle.DIGITAL:SkinStyle.LED_CITY,MaterialStyle.GLOSS_WOOD:SkinStyle.GUITAR,MaterialStyle.GLOSS_BLACK:SkinStyle.GUITAR,MaterialStyle.MATTE_BLACK:SkinStyle.AMP,MaterialStyle.WHITE_RESIN:SkinStyle.BASS}[self.material]
+            style={MaterialStyle.ANALOG:SkinStyle.ATOMCORE,MaterialStyle.DIGITAL:SkinStyle.LED_CITY,MaterialStyle.GLOSS_WOOD:SkinStyle.GUITAR,MaterialStyle.GLOSS_BLACK:SkinStyle.GUITAR,MaterialStyle.MATTE_BLACK:SkinStyle.AMP,MaterialStyle.WHITE_RESIN:SkinStyle.BASS,MaterialStyle.POLISHED_CHROME:SkinStyle.CHROME_PEDAL}[self.material]
             object.__setattr__(self,'style',style)
         _require(isinstance(self.style,SkinStyle),'Expected typed skin renderer family')
         _require(isinstance(self.excerpt,ExcerptPalette) and isinstance(self.full_song,FullSongPalette),'Expected typed skin palettes')
@@ -137,6 +139,12 @@ DRUM_MACHINE = SkinDefinition('drum-machine','DRUM MACHINE','PADS / PERFORMANCE'
     AMP.excerpt,AMP.full_song,SkinStyle.DRUM_MACHINE)
 BASS = SkinDefinition('bass','RESIN BODY','REFRIGERATOR WHITE / GLOSS',MaterialStyle.WHITE_RESIN,
     ExcerptPalette('#bdc5c4','#e8ede8','#9aafa6','#182723','#405951',GUITAR.excerpt.source_colors),GUITAR.full_song,SkinStyle.BASS)
+CHROME_PEDAL = SkinDefinition('chrome-pedal','CHROME PEDAL','POLISHED CHROME / ETCHED CONTROLS',
+    MaterialStyle.POLISHED_CHROME,
+    ExcerptPalette('#e4eaf0','#ced8e2','#697889','#182431','#485766',
+                   ('#79d6f0','#c0d9f6','#9dd7ce','#d3c7fa')),
+    FullSongPalette('#182431','#485766','#79d6f0','#c0d9f6','#9dd7ce','#79d6f0',
+                    ('#79d6f0','#c0d9f6','#9dd7ce','#d3c7fa','#a0baf0')))
 NAVY = SkinDefinition('navy','NAVY INSTRUMENT','SILVER TRIM / BLACK CONTROLS',MaterialStyle.MATTE_BLACK,
     ExcerptPalette('#161c36','#30395f','#b8becb','#eef0e8','#c3c9d8',
                    ('#dce2ec','#aebedc','#e4d7b5','#a9d2d5')),
@@ -157,6 +165,7 @@ def resolve_skin(value: SkinDefinition | str) -> SkinDefinition:
         if value=='mixer': return MIXER
         if value=='drum-machine': return DRUM_MACHINE
         if value=='bass': return BASS
+        if value=='chrome-pedal': return CHROME_PEDAL
         if value=='navy': return NAVY
     raise ValueError(f'Unknown skin: {value!r}')
 

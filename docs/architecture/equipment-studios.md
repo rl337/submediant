@@ -6,6 +6,51 @@ skin. Bindings connect song parts to equipment. The included Cedar and Neon
 rooms are authored examples, not measured reproductions of a real place or
 commercial instrument.
 
+## Patch an effects pedal
+
+Add a `pedal` device to an equipment studio. Route an upstream device's `out`
+to the pedal's `in`, then route the pedal's `out` to the next audio input.
+For example, put this delay between a guitar and its amp, or between a drum
+kit and the mixer.
+
+```json
+{
+  "id": "echo",
+  "label": "Delay",
+  "kind": "pedal",
+  "effect": "delay",
+  "settings": {"time_ms": 250, "feedback": 0.48, "repeats": 5, "mix": 0.3}
+}
+```
+
+Omit `settings` to use the defaults below, or set `"bypass": true` for a
+sample-identical pass-through with no added tail. The output waveform is
+available to equipment panels and observations. Pedals default to the
+`chrome-pedal` skin, with a beveled chrome enclosure, etched labels, recessed
+knobs, and a waveform window. Set the device's `"skin"` field to override the
+finish, or select it explicitly with `"skin": "chrome-pedal"`.
+
+Pedals process mono audio at
+the equipment studio's 24 kHz clock. Each model is a generic digital effect.
+
+| Effect | Settings and defaults | Sound |
+| --- | --- | --- |
+| `overdrive` | `drive` 4, `level` 0.65 | Soft saturation |
+| `distortion` | `drive` 9, `level` 0.45 | Hard clipping |
+| `fuzz` | `drive` 18, `level` 0.35 | Asymmetric saturation |
+| `compressor` | `threshold_db` −18, `ratio` 4, `attack_ms` 8, `release_ms` 90 | Reduces peaks with smoothed gain |
+| `tremolo` | `rate_hz` 4.5, `depth` 0.65 | Pulses the volume |
+| `chorus` | `rate_hz` 0.8, `depth` 0.65, `mix` 0.35 | Adds a short, gently varying copy |
+| `flanger` | `rate_hz` 0.4, `depth` 0.85, `mix` 0.5 | Sweeps a comb filter with a very short inverted copy |
+| `phaser` | `rate_hz` 0.7, `depth` 0.8, `mix` 0.5 | Sweeps notches using four all-pass stages |
+| `delay` | `time_ms` 250, `feedback` 0.48, `repeats` 5, `mix` 0.3 | Adds a finite series of decaying echoes |
+| `reverb` | `decay_s` 0.85, `mix` 0.25 | Adds a diffuse, decaying impulse response |
+
+`mix` sets the wet fraction from 0 to 1. Modulation `depth` also ranges from
+0 to 1. Drive and level are linear multipliers. Delay supports 20–450 ms
+spacing and 1–8 repeats. Reverb supports 0.15–1.80 seconds of decay.
+Serial pedals contribute to the graph's four-second total tail budget.
+
 ## Run the clean electric solo
 
 Install `python -m pip install -e '.[video]'` and put FFmpeg on PATH for movies.

@@ -236,6 +236,14 @@ instrument-specific. Natural tails can extend the rendered frame count.
    :members:
    :undoc-members:
 
+A pedal is a mono audio processor with one input and one output. The effect
+selects its available controls and defaults.
+
+.. autoclass:: submediant.PedalDefinition
+   :members:
+
+.. autoclass:: submediant.PedalEffect
+
 .. autoclass:: submediant.ChannelMixerDefinition
    :members:
    :undoc-members:

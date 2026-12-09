@@ -185,7 +185,7 @@ Navy
 ~~~~
 
 ``NAVY`` is an Amp-family theme with navy/silver styling. It is used by the
-native mallet instruments; it is a palette choice, not a ninth painter family.
+native mallet instruments.
 
 .. figure:: ../../build/docs/components/skin-navy.png
    :alt: Navy and silver Amp-family panel with real hardware widgets.
@@ -205,6 +205,21 @@ upcoming strikes. See :doc:`modeled-piano` for the configuration and audio.
 .. figure:: ../../build/docs/components/skin-piano.png
    :alt: Glossy black grand piano equipment panel with three rows of key activity.
    :width: 760px
+
+.. _skin-chrome-pedal:
+
+Chrome pedal
+~~~~~~~~~~~~
+
+``CHROME_PEDAL`` is the default for effect pedals. It draws a beveled chrome
+enclosure with etched labels and recessed controls. The waveform window
+shows the pedal's output.
+
+.. figure:: ../../build/docs/components/skin-chrome-pedal.png
+   :alt: Beveled chrome panel with engraved labels and recessed controls.
+   :width: 760px
+
+   Chrome pedal, tabletop presentation, shared synthetic signal.
 
 .. _component-widgets:
 

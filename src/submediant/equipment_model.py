@@ -603,10 +603,17 @@ def _decode_device(data):
         from .recording_decode import decode_recording_device
         return decode_recording_device(data)
     record(data,('id','label','kind'),('skin','modelVersion','pressureCents','pressureSettleMs','pressureLiftMs','showComponents','stringLeds','stringDetail','neckVolume','neckTone','bridgeVolume','bridgeTone','level','pluckStrength','pluckDecaySeconds','harmonicDecaySeconds','decaySeconds','brightness','releaseFrames','slideLevel','liftLevel','liftFrames',
-        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color','mallet','body','lcdRows'))
+        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color','mallet','body','lcdRows','effect','settings','bypass'))
     skin=resolve_skin(data['skin']) if 'skin' in data else None
     kind=data['kind'];base=(data['id'],data['label'],data.get('modelVersion','1'))
     common={'id','label','kind','modelVersion','skin'}
+    if kind=='pedal':
+        from .pedal_model import PedalDefinition,PedalEffect
+        require(set(data)<=common|{'effect','settings','bypass'},'Unknown pedal field')
+        settings=data.get('settings',{})
+        require(isinstance(settings,dict),'Expected pedal settings record')
+        return PedalDefinition(*base,skin=skin,effect=PedalEffect(data.get('effect')),
+                               settings=tuple(settings.items()),bypass=data.get('bypass',False))
     if kind=='cedar-electric-guitar':
         require(set(data)<=common|{'level','showComponents'},'Cedar now uses the physical profile; obsolete recipe/pickup controls require explicit migration')
         return SixStringCedarElectricDefinition(*base,skin=skin,level=data.get('level',.5),show_components=data.get('showComponents',False))
@@ -782,7 +789,8 @@ class EquipmentStudioDefinition:
         if any(isinstance(d,(MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices):
             from .recording_model import RecordingStudioDefinition
             require(isinstance(self,RecordingStudioDefinition),'Microphones require a recording studio with acoustic room membership')
-        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,PianoDefinition,MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
+        from .pedal_model import PedalDefinition
+        require(all(isinstance(d,(*DEVICE_TYPES,PedalDefinition,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,PianoDefinition,MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
         require(len(self.routing)<=128 and len({(c.source,c.target) for c in self.routing})==len(self.routing),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:
