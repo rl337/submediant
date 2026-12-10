@@ -1,6 +1,6 @@
 {
   "format": "submediant.room-scene",
-  "version": 1,
+  "version": 2,
   "id": "abbey-road-studio-two",
   "sizeM": [
     11.5824,
@@ -134,5 +134,55 @@
     }
   ],
   "reflectionOrder": 2,
-  "provenance": "Abbey Road Studio Two inspired, authored treated configuration. Approximate envelope follows Joanna Bolme's firsthand Tape Op account: 38 x 60 x 24 ft. Converted digits are not measurement precision. All effective broadband absorption values are authored for early-reflection contrast, not calibrated to the studio or its reported reverberation time. Shared source/microphone coordinates and 1.2 m elevation are an A/B fixture, not a claim about a real Abbey stage. No hinged screens, booths, platform deck or diffuse late reverberation is simulated."
+  "provenance": "Abbey Road Studio Two inspired, authored treated configuration. Approximate envelope follows Joanna Bolme's firsthand Tape Op account: 38 x 60 x 24 ft. Converted digits are not measurement precision. All effective broadband absorption values are authored for early-reflection contrast, not calibrated to the studio or its reported reverberation time. Shared source/microphone coordinates and 1.2 m elevation are an A/B fixture, not a claim about a real Abbey stage. No hinged screens, booths, platform deck or diffuse late reverberation is simulated. Frequency-band materials, scattering, audience absorption and late gains are authored approximations without measured venue impulse responses.",
+  "acoustics": {
+    "surfaceBands": [
+      [
+        0.28,
+        0.6,
+        0.68
+      ],
+      [
+        0.28,
+        0.6,
+        0.68
+      ],
+      [
+        0.24,
+        0.55,
+        0.64
+      ],
+      [
+        0.24,
+        0.55,
+        0.64
+      ],
+      [
+        0.1,
+        0.12,
+        0.16
+      ],
+      [
+        0.22,
+        0.5,
+        0.6
+      ]
+    ],
+    "scattering": [
+      0.24,
+      0.24,
+      0.26,
+      0.26,
+      0.12,
+      0.17
+    ],
+    "occupancy": 0,
+    "audienceAbsorptionM2": [
+      12,
+      40,
+      55
+    ],
+    "lateGain": 0.38,
+    "modeGain": 0.12
+  }
 }

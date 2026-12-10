@@ -93,7 +93,8 @@ class AttackPerformer:
         from .equipment_model import BassDefinition,PluckedInstrumentDefinition,StringedInstrumentDefinition,DrumKitDefinition,PercussionKitDefinition
         from .xylophone_equipment import MalletInstrumentDefinition
         from .ukulele_equipment import UkuleleDefinition
-        if isinstance(definition,UkuleleDefinition):return ExpressionFamily.PLUCKED
+        from .piano_equipment import PianoDefinition
+        if isinstance(definition,(UkuleleDefinition,PianoDefinition)):return ExpressionFamily.PLUCKED
         if isinstance(definition,MalletInstrumentDefinition):return ExpressionFamily.PERCUSSION
         if isinstance(definition,BassDefinition):return ExpressionFamily.BASS
         if isinstance(definition,PluckedInstrumentDefinition):return ExpressionFamily.PLUCKED

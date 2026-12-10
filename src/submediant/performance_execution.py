@@ -8,7 +8,7 @@ import wave
 
 import numpy as np
 
-from .component_model import (RATE,MAX_FRAMES,Presentation,DisplayKind,PortKind,Direction,SignalRef,require,identity)
+from .component_model import (RATE,MAX_BASE_TAIL_FRAMES,MAX_RENDER_TAIL_FRAMES,Presentation,DisplayKind,PortKind,Direction,SignalRef,require,identity)
 from .equipment_model import EquipmentDefinition,EquipmentStudioDefinition,SixStringCedarElectricDefinition,StringedInstrumentDefinition,DrumKitDefinition,PercussionKitDefinition
 from .performance_model import MusicalSong,PerformanceBinding,Note
 from .bowed_performance import PerformanceInterpreter,BowedNote
@@ -16,6 +16,8 @@ from .phrase_directions import InterpretationTrace
 from .bowed_equipment import BowedInstrumentDefinition
 from .xylophone_equipment import MalletInstrumentDefinition
 from .ukulele_equipment import UkuleleDefinition
+from .piano_equipment import PianoDefinition
+from .room_capture_model import RoomMicrophoneDefinition
 from .performance_layout import PerformanceLayout,DisplayId,PanelLayout,minimum_display_height
 from .equipment_dsp import EquipmentFactories
 from .performance_spool import SpoolingExecutor
@@ -90,8 +92,8 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
         if isinstance(device,(UkuleleDefinition,SixStringCedarElectricDefinition)):
             require(not part.events,'Ukulele requires pitched notes and strums')
             device.validate_events(resolved)
-        elif isinstance(device,MalletInstrumentDefinition):
-            require(not part.events,'Mallet instruments require pitched note events')
+        elif isinstance(device,(MalletInstrumentDefinition,PianoDefinition)):
+            require(not part.events,'Struck instruments require pitched note events')
             device.validate_events(resolved)
         elif isinstance(device,StringedInstrumentDefinition):
             for n in part.notes:
@@ -107,11 +109,18 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
         assigned[a.device]=resolved
     require({d.id for d in studio.devices if d.family is not None}==set(assigned),'Every instrument must have a part binding')
     planned=[];indices={};display_ids=[];signal_refs=[]
+    frames_without_room_field=[]
     for id_ in studio.topological_order():
         d=devices[id_];links=tuple(InputLink(indices[c.source.device],c.source.port,c.target.port,c.gain)
                                   for c in studio.routing if c.target.device==id_)
         frames=max((planned[l.source_index].output_frames for l in links),default=song.duration_frames)+d.tail_frames
-        require(frames<=song.duration_frames+RATE*4,'Performance tail/allocation limit exceeded')
+        base_tail = d.early_tail_frames if isinstance(d, RoomMicrophoneDefinition) else d.tail_frames
+        base_frames = max((frames_without_room_field[l.source_index] for l in links),
+                          default=song.duration_frames) + base_tail
+        require(base_frames <= song.duration_frames + MAX_BASE_TAIL_FRAMES
+                and frames <= song.duration_frames + MAX_RENDER_TAIL_FRAMES,
+                'Performance tail/allocation limit exceeded')
+        frames_without_room_field.append(base_frames)
         indices[id_]=len(planned);planned.append(PlannedDevice(d,assigned.get(id_,()),links,frames))
         for path,component in d.component.walk():
             signal_refs.extend(SignalRef(path,p.id) for p in component.ports if p.kind is PortKind.AUDIO and p.direction is Direction.OUTPUT)

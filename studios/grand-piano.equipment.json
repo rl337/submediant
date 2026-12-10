@@ -1,0 +1,16 @@
+{
+  "format": "submediant.equipment-studio",
+  "version": 1,
+  "id": "grand-piano",
+  "layoutStyle": "tabletop",
+  "devices": [
+    {
+      "id": "piano",
+      "kind": "piano",
+      "label": "Grand Piano",
+      "lcdRows": 3
+    }
+  ],
+  "connections": [],
+  "master": ["piano", "out"]
+}

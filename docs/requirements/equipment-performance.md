@@ -117,7 +117,8 @@ compound panels to retain every declaration. Limits are
 256 visible displays, 4096 declared display records and 4096 parameter records, 4096 observed
 signals, 3840 pixels per canvas dimension, 24 devices, 128 external routes,
 16 parts, 8192 total notes/strike/control events (4096 per part), 240 authored
-seconds plus at most 4 seconds of tail, and
+seconds plus at most 4 seconds of source, early-path and processing tail. Banded
+room fields may extend the total tail to at most 8 seconds. The renderer uses
 disk-backed observations as specified in EQP-14. Oversized model, display,
 route and duration inputs MUST fail before DSP. The batch reference renderer
 MAY retain its separate 90-million-sample allocation guard.
@@ -823,3 +824,14 @@ room-capture compilation. Validation: `tests/test_layout_tension.py` and the rea
 ensemble mastering export, including audio parity and movie decode checks.
 
 Story: [Keep recording equipment together](stories/cluster-recording-equipment.md).
+
+### EQP-24 — Native grand piano and key display
+
+The native grand piano MUST expose one mono audio output and a key activity display
+with 88 chromatic columns from A0 through C8. The display MUST support one, two or
+three rows. The bottom row shows held keys with brightness driven by strike
+velocity. Additional rows show upcoming strikes in successive time windows. The
+display MUST use the resolved performance in both panel layouts and preserve the
+audio when its row count or layout changes.
+
+Acceptance is covered by `tests/test_piano_equipment.py`.

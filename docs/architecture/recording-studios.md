@@ -57,9 +57,8 @@ The component view shows dotted acoustic edges. The routing legend identifies
 each source/receiver pair with its distance and angle; receiver panels repeat
 those capture settings. Dotted edges have no electrical cable length or coils.
 Ordinary cables connect microphones to the console. Layout positions are display
-coordinates and do not affect acoustic delay or gain. A static physical room view,
-positioned treatment patches and a full late reverberation model remain subsequent
-work. The geometric early-reflection extension below adds bounded reflected paths.
+coordinates and do not affect acoustic delay or gain. The geometric capture below
+adds bounded reflected paths, a physical room view and a banded late field.
 
 The sample clock remains 24 kHz and final PCM is signed 16-bit. Mono results keep
 shape `(frames,)`; recording results have shape `(frames, 2)` and L/R interleaving.
@@ -82,7 +81,7 @@ changed waveform. Verification details live in
 
 Requirements: [REC-01 through REC-07](../requirements/recording-capture.md).
 
-## Compare geometric early reflections
+## Compare geometric room captures
 
 ```sh
 .venv/bin/python scripts/check_room_comparison.py
@@ -117,8 +116,8 @@ or geometry compilation. Existing version-2 captures retain their original range
 precision, identities and DSP.
 
 The shoebox solver supports order 0–3 (1, 7, 25 or 63 paths per source/mic), limits
-travel to one second per path, and rejects a complete processing tail exceeding
-the existing four-second allowance. It unfolds source images across six infinite,
+travel to one second per path. Source and early-path processing tails are
+bounded to four seconds. It unfolds source images across six infinite,
 axis-aligned boundaries. Each path applies inverse-distance amplitude, its own
 signed polar response, versioned fractional travel delay, and a boundary product
 `sqrt(1 - energy_absorption)` per hit before the common capsule filter. Direct
@@ -128,19 +127,53 @@ still has one exposed input and dotted diagram relation per emitter, with a dire
 path readout plus a reflection count. Full-precision runtime values are independent
 of rounded display text and layout.
 
+### Banded native captures
+
+The standard Studio Two and Rickshaw Stop scenes use scene version 2 and
+compile to room microphone model 3. Each emitter keeps its existing
+performance signal, position, and optional forward axis. The compiler
+resolves the scene into per-microphone data. A saved capture includes the
+resolved gains, decay, mode coupling and seeds so it can replay without
+the scene or an external impulse-response file.
+
+The version-two acoustic fields are:
+
+| Field | Meaning |
+| --- | --- |
+| `surfaceBands` | Six triples of energy absorption, in x-min, x-max, y-min, y-max, floor, ceiling order. Bands cross over at 350 Hz and 2.4 kHz. |
+| `scattering` | Six energy fractions removed from the specular reflection. Mean scattering contributes to the diffuse return. |
+| `occupancy`, `audienceAbsorptionM2` | Fraction of a fully occupied audience and its equivalent absorption area in each band. It changes the decay after the early arrivals. |
+| `lateGain`, `modeGain` | Amplitudes of the diffuse return and the bounded rectangular-room modes. Mode coupling depends on each source and mic position. |
+| `coupledSpace` | Optional secondary return with `delaySeconds`, three `decaySeconds`, and `gain`. Use it for an authored doorway or connected-space contribution. |
+| Source `forward` and `directivity` | Optional axis in room coordinates and a three-band blend from omnidirectional (0) to cardioid-like (1). A piano lid or directional amp can use this approximation. |
+
+Model 3 combines band-dependent image paths with an Eyring-style decay
+estimate, partly correlated seeded diffuse responses for stereo capture,
+and the first sixteen eligible low-frequency modes. Its FIR has a
+declared processing latency of 160 samples at 24 kHz and a bounded room field under four seconds. The planner gives the source, early
+paths and other processing four seconds and caps the complete tail at eight
+seconds. Capsule response and console processing remain separate. Scene version 1 and compiled microphone
+models 1 and 2 retain their legacy replay.
+
+Both native scenes use authored absorption, occupancy and scattering
+parameters. Their decay values are model estimates. Neither scene has
+a measured impulse response, and the secondary-space return is a
+delay-and-decay approximation when an arrangement supplies it.
+
 ### Preset assumptions and limits
 
-Both presets use **order two** and exactly the same source/microphone coordinates,
-source execution, microphone profiles and console. Four mono captures still feed
+The early paths of both presets use **order two**. The comparison uses identical
+source and microphone coordinates, source execution, capsule profiles and console. Four mono captures still feed
 the stereo board. Room compilation has no left/right or speaker-layout logic;
 future multichannel mastering can consume these mono captures separately.
 
 - **Rickshaw Stop:** authored interior 7.6 × 24 × 6.5 m, within the sourced parcel
   bounds but not measured from them. Boundaries in x-min, x-max, y-min, y-max,
-  floor, ceiling order use effective broadband energy absorption
+  floor, ceiling order use legacy broadband energy absorption
   `[0.20, 0.20, 0.10, 0.10, 0.03, 0.15]`. The curtained side-wall values combine
   unknown theatrical-drape coverage/mounting with the underlying wall. The
-  sparse-show recollection motivates the target; people are not simulated.
+  sparse-show recollection motivates the target. The banded scene uses a
+  fractional audience absorption allowance.
   [Research and opposing photographs](../inspiration/rickshaw-stop-room-research.md)
   distinguish visual evidence, accepted assumptions and unresolved geometry.
 - **Abbey Road Studio Two:** approximate 38 × 60 × 24 ft envelope, converted to
@@ -157,13 +190,13 @@ future multichannel mastering can consume these mono captures separately.
 All arrangement elevations include the same authored 1.2 m stage-relative offset
 for the A/B fixture. That does not add a reflecting stage deck to either room:
 the shoebox floor is the modeled lower boundary. Rickshaw's accepted 4.2672 m stage
-depth constrains placement, but no stage face, door passage, mezzanine, irregular
-ceiling, PA radiation, air attenuation, scattering, fabric frequency response or
-late diffuse decay is simulated. Materials are effective scalar boundary values,
-not discrete treatment props. These are venue-inspired demonstrations of **early
-reflection contrast**, not calibrated replicas or a completed M2 milestone.
+depth constrains placement. The stage face, door passage, mezzanine, irregular
+ceiling and PA geometry remain unmodeled. The banded materials describe effective
+boundaries and audience absorption. The response is a venue-inspired approximation.
 
-The report checks identical emitted PCM and direct paths, distinct capture/output
+Run the previous broadband path comparison with
+`scripts/check_room_comparison.py --early-only`. The report checks identical
+emitted PCM and direct paths, distinct capture/output
 identities, full-tail/headroom validity and serialized replay. Its reflected/direct
 path-energy statistic sums squared path gains before interference and capsule
 filtering. It is not measured reverberant energy, RT60 or perceptual loudness.

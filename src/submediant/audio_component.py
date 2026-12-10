@@ -5,7 +5,7 @@ from typing import Mapping
 import sys
 from abc import ABC,abstractmethod
 import numpy as np
-from .component_model import require,integer,MAX_FRAMES,RATE
+from .component_model import require,integer,MAX_RENDER_FRAMES
 
 
 @dataclass(frozen=True)
@@ -26,7 +26,7 @@ class InputHistory:
     frames: int=0
     def __post_init__(self):
         from .component_model import identifier
-        identifier(self.port);integer(self.frames,0,MAX_FRAMES+RATE*4,'input lookback')
+        identifier(self.port);integer(self.frames,0,MAX_RENDER_FRAMES,'input lookback')
 
 
 @dataclass(frozen=True)
@@ -35,7 +35,7 @@ class AudioBlock:
     frames: int
     total: int
     def __post_init__(self):
-        integer(self.total,1,MAX_FRAMES+RATE*4,'audio duration')
+        integer(self.total,1,MAX_RENDER_FRAMES,'audio duration')
         integer(self.start,0,self.total-1,'block start')
         integer(self.frames,1,self.total-self.start,'block frames')
     @property
@@ -49,7 +49,7 @@ class SampleHistory:
     independently without widening a component's declared access interval.
     """
     def __init__(self,source,lookback,max_read_frames=65536):
-        integer(lookback,0,MAX_FRAMES+RATE*4,'input lookback')
+        integer(lookback,0,MAX_RENDER_FRAMES,'input lookback')
         integer(max_read_frames,1,131072,'history read size')
         self.max_read_frames=max_read_frames
         self.source,self.lookback=source,lookback;self.closed=False;self.generation=0;self.end=0

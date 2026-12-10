@@ -1,7 +1,12 @@
 {
   "index.html": [],
+  "modeled-piano.html": ["modeled-piano"],
+  "modeled-rooms.html": ["modeled-rooms", "native-room-previews"],
   "api.html": [
     "module-submediant",
+    "submediant.PianoDefinition",
+    "submediant.room_capture.RoomScene",
+    "submediant.room_capture.RoomCaptureConfig",
     "submediant.RenderTrace",
     "submediant.RenderTrace.begin",
     "submediant.RenderTrace.capture",
@@ -731,6 +736,7 @@
     "skin-drum-machine",
     "skin-bass",
     "skin-navy",
+    "skin-piano",
     "component-widgets",
     "widget-knob",
     "widget-slider",

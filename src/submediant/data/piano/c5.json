@@ -1,0 +1,226 @@
+{
+  "action": {
+    "coupling_cents": 28.0,
+    "damper_close_frames": 3960,
+    "hammer": {
+      "bridge_order": 0.15,
+      "felt_exponent": 2.3,
+      "felt_stiffness": 325000000.0,
+      "impact_gain": 0.36,
+      "tension_n": 800.0
+    },
+    "radiation": {
+      "bridge_x": 0.40254466260906363,
+      "bridge_y": 0.31361662247118444,
+      "frequency_scale": 0.9307952864480032,
+      "loss_scale": 1.64999956027849,
+      "transverse_rigidity_scale": 1.1042233162996653,
+      "view_x": 0.1582217152115315,
+      "view_y": -0.04300445482870163
+    },
+    "ring_seconds": 1.5,
+    "string_scale": {
+      "load_bridge": false,
+      "unisons": true,
+      "wires": [
+        {
+          "core_diameter_m": 0.00116,
+          "pitch": 21,
+          "speaking_length_m": 1.53,
+          "tension_n": 730.0
+        },
+        {
+          "core_diameter_m": 0.0011,
+          "pitch": 33,
+          "speaking_length_m": 1.31,
+          "tension_n": 760.0
+        },
+        {
+          "core_diameter_m": 0.00102,
+          "pitch": 45,
+          "speaking_length_m": 0.99,
+          "tension_n": 790.0
+        },
+        {
+          "core_diameter_m": 0.00098,
+          "pitch": 57,
+          "speaking_length_m": 0.67,
+          "tension_n": 810.0
+        },
+        {
+          "core_diameter_m": 0.00096,
+          "pitch": 69,
+          "speaking_length_m": 0.4,
+          "tension_n": 780.0
+        },
+        {
+          "core_diameter_m": 0.00091,
+          "pitch": 81,
+          "speaking_length_m": 0.20609846153846154,
+          "tension_n": 745.0
+        },
+        {
+          "core_diameter_m": 0.00082,
+          "pitch": 93,
+          "speaking_length_m": 0.10836,
+          "tension_n": 720.0
+        },
+        {
+          "core_diameter_m": 0.00068,
+          "pitch": 108,
+          "speaking_length_m": 0.045759999999999995,
+          "tension_n": 680.0
+        }
+      ]
+    },
+    "sympathy": 0.16,
+    "una_corda_contact_scale": 1.3,
+    "una_corda_gain": 0.8
+  },
+  "bass_inharmonicity": 7.1040402475340975e-09,
+  "bass_t60_seconds": 4.326781238121342,
+  "board_high_hz": 9499.806296337974,
+  "board_low_hz": 115.81720936444961,
+  "gain": 0.44999802748305723,
+  "hard_contact_seconds": 0.00039104625499843815,
+  "high_pitch": 108,
+  "low_pitch": 21,
+  "mechanics": {
+    "damper_t60_seconds": 0.14,
+    "late_decay_mix": 0.12,
+    "late_decay_ratio": 2.4,
+    "onset_seconds": 0.00035,
+    "registers": [
+      {
+        "contact_scale": 1.0,
+        "pitch": 21,
+        "strike_fraction": 0.13,
+        "tuning_cents": -10.826127040790258,
+        "unison_cents": 2.8
+      },
+      {
+        "contact_scale": 1.0,
+        "pitch": 33,
+        "strike_fraction": 0.13,
+        "tuning_cents": -7.933504731973527,
+        "unison_cents": 2.8
+      },
+      {
+        "contact_scale": 1.0,
+        "pitch": 45,
+        "strike_fraction": 0.13,
+        "tuning_cents": -5.040882423156797,
+        "unison_cents": 2.8
+      },
+      {
+        "contact_scale": 1.0,
+        "pitch": 57,
+        "strike_fraction": 0.13,
+        "tuning_cents": 0.7299030837229724,
+        "unison_cents": 2.8
+      },
+      {
+        "contact_scale": 0.8276923076923077,
+        "pitch": 69,
+        "strike_fraction": 0.13,
+        "tuning_cents": 1.2699199501653335,
+        "unison_cents": 2.8
+      },
+      {
+        "contact_scale": 0.6553846153846153,
+        "pitch": 81,
+        "strike_fraction": 0.13,
+        "tuning_cents": 7.109439184087911,
+        "unison_cents": 2.8
+      },
+      {
+        "contact_scale": 0.48307692307692296,
+        "pitch": 93,
+        "strike_fraction": 0.13,
+        "tuning_cents": 13.19681914414371,
+        "unison_cents": 1.832228533095809
+      },
+      {
+        "contact_scale": 0.43999999999999995,
+        "pitch": 108,
+        "strike_fraction": 0.13,
+        "tuning_cents": 20.80604409421346,
+        "unison_cents": 1.832228533095809
+      }
+    ],
+    "release_noise_gain": 0.008,
+    "release_noise_t60_seconds": 0.3,
+    "soundboard_mix": 0.65,
+    "soundboard_modes": [
+      {
+        "hz": 234.9573466208418,
+        "t60_seconds": 0.2938114249189922,
+        "weight": -0.4009960512327532
+      },
+      {
+        "hz": 232.71649968233172,
+        "t60_seconds": 0.29488330375687766,
+        "weight": -0.2780693150064194
+      },
+      {
+        "hz": 512.5638753934822,
+        "t60_seconds": 0.21844407648103398,
+        "weight": -0.2978890458620182
+      },
+      {
+        "hz": 444.8428784042046,
+        "t60_seconds": 0.23052922295546321,
+        "weight": 0.28071045947342493
+      },
+      {
+        "hz": 724.6902541153552,
+        "t60_seconds": 0.19150785437871395,
+        "weight": 0.2899781937292134
+      },
+      {
+        "hz": 134.76991818342907,
+        "t60_seconds": 0.3629102076477203,
+        "weight": 0.16452495561331132
+      },
+      {
+        "hz": 93.53976080625986,
+        "t60_seconds": 0.41693267638040843,
+        "weight": -0.14803704716093494
+      },
+      {
+        "hz": 346.896296905302,
+        "t60_seconds": 0.25337784505463984,
+        "weight": -0.18552276604708434
+      },
+      {
+        "hz": 729.9188969718786,
+        "t60_seconds": 0.1909853960753599,
+        "weight": 0.2398722918247167
+      },
+      {
+        "hz": 303.4252925896227,
+        "t60_seconds": 0.26660287857236026,
+        "weight": 0.13135780113801973
+      },
+      {
+        "hz": 579.6627120438853,
+        "t60_seconds": 0.20846726658064416,
+        "weight": -0.13720209368334985
+      },
+      {
+        "hz": 583.2726683007733,
+        "t60_seconds": 0.20797603415511554,
+        "weight": 0.13728973426885951
+      }
+    ],
+    "undamped_from_pitch": 91
+  },
+  "partial_damping": 0.008938120058799901,
+  "partials": 18,
+  "release_frames": 12000,
+  "soft_contact_seconds": 0.0008000011060246796,
+  "strike_fraction": 0.22008449549320536,
+  "treble_inharmonicity": 0.002987582526508037,
+  "treble_t60_seconds": 3.1207873229203904,
+  "unison_cents": 2.8
+}

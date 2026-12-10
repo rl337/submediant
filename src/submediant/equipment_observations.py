@@ -59,10 +59,6 @@ def master_stage_timeline(production_rate,stage_frames,stage_rate,authored_durat
     return ObservationTimeline(production_rate,algorithmic_latency=exact(capture_latency),
         tail_frames=exact(Fraction(stage_frames,stage_rate)-authored_duration),physical_timing_id=physical_timing_id)
 
-def _scene_document(s):
-    return dict(format='submediant.room-scene',version=1,id=s.id,sizeM=list(s.room.size.xyz),surfaces=[dict(label=b.label,absorption=b.absorption) for b in s.room.surfaces],
-                sources=[dict(source=[p.source.device,p.source.port],positionM=list(p.position.xyz)) for p in s.sources],
-                microphones=[dict(id=m.id,positionM=list(m.position.xyz),forward=list(m.forward.xyz)) for m in s.microphones],reflectionOrder=s.reflection_order,provenance=s.provenance)
 
 
 class EquipmentObservationRecorder:
@@ -129,7 +125,7 @@ class EquipmentObservationRecorder:
         state=snapshot(source,K.CONTROL_STATE,dict(initial=settings,events=[],rate=rate))
         baseline.extend(obligation('baseline-'+name,data) for name,data in (('graph',graph_need),('parameters',parameters),('events',event_need),('state',state)))
         routing=snapshot(capture,K.ROUTING,dict(graph=graph_for(microphones,capture),capture=canonical(microphones)))
-        geometry=snapshot(capture,K.GEOMETRY,dict(scene=_scene_document(scene)))
+        geometry=snapshot(capture,K.GEOMETRY,dict(scene=scene.payload()))
         mix_routing=snapshot(mix,K.ROUTING,dict(graph=graph_for(mixers,mix,studio.master.device,plan.master_ports)))
         editorial_need=snapshot(editorial,K.EDITORIAL,dict(title=title,credits=list(credits),notes='Captured from the authored equipment performance and compiled room arrangement.'))
         view_rows={V.INTERNALS:[obligation('instrument-internals',graph_need)],V.PERFORMANCE:[obligation('musical-performance',event_need)],V.ENVIRONMENT:[obligation('room-environment',geometry)],

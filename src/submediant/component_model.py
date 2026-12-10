@@ -10,7 +10,10 @@ from .panel_arrangement import PanelContainer
 from .ranged_values import RangedNumber,IntegerRange,FixedRange
 
 RATE=24000
-MAX_FRAMES=RATE*240  # Authored score duration; processing may add at most four seconds.
+MAX_FRAMES=RATE*240  # Authored score duration.
+MAX_BASE_TAIL_FRAMES=RATE*4
+MAX_RENDER_TAIL_FRAMES=2*MAX_BASE_TAIL_FRAMES
+MAX_RENDER_FRAMES=MAX_FRAMES+MAX_RENDER_TAIL_FRAMES
 
 
 def require(condition,message):
@@ -48,7 +51,7 @@ def typed_tuple(owner,name,kind):
 
 
 def canonical(value):
-    if is_dataclass(value): return {'type':type(value).__name__,**{f.name:canonical(getattr(value,f.name)) for f in fields(value) if f.name!='source_path' and f.metadata.get('identity',True)}}
+    if is_dataclass(value): return {'type':type(value).__name__,**{f.name:canonical(getattr(value,f.name)) for f in fields(value) if f.name!='source_path' and f.metadata.get('identity',True) and not (f.metadata.get('identity_omit_none') and getattr(value,f.name) is None)}}
     if isinstance(value,Enum): return value.value
     if isinstance(value,(tuple,list)): return [canonical(v) for v in value]
     if isinstance(value,(dict,MappingProxyType)): return {k:canonical(v) for k,v in value.items()}
@@ -114,6 +117,7 @@ class DisplayKind(Enum):
     METER='meter'
     LED_STRIP='led-strip'
     STEREO_LEVEL='stereo-level'
+    PIANO_KEYS='piano-keys'
     SETTING='setting'
 
 
@@ -190,6 +194,9 @@ class DisplayElement:
         require(isinstance(self.kind,DisplayKind),'Expected typed display kind')
         if self.kind is DisplayKind.SETTING:
             require(self.signal is None and isinstance(self.value,str) and len(self.value)<=160,'Invalid setting display')
+        elif self.kind is DisplayKind.PIANO_KEYS:
+            require(isinstance(self,PianoKeysDisplay) and self.signal is None and self.value is None,
+                    'Piano keys display reads the performed note events')
         else: require(isinstance(self.signal,SignalRef) and self.value is None,'Display needs an actual signal reference')
         require(self.numeric is None or isinstance(self.numeric,NumericDisplay) and self.kind is DisplayKind.SETTING and self.value==self.numeric.text,'Numeric display disagrees with declared setting')
         require(self.kind is not DisplayKind.STEREO_LEVEL or isinstance(self,StereoLevelDisplay),'Stereo levels require two typed signal references')
@@ -198,6 +205,17 @@ class DisplayElement:
     def signal_refs(self):
         """Actual observation references, in display order (empty for settings)."""
         return (self.signal,) if self.signal is not None else ()
+
+
+@dataclass(frozen=True)
+class PianoKeysDisplay(DisplayElement):
+    """An 88-column note-event display with up to two rows of lookahead."""
+    kind: DisplayKind=field(default=DisplayKind.PIANO_KEYS,init=False)
+    rows: int=field(default=3,kw_only=True)
+
+    def __post_init__(self):
+        super().__post_init__()
+        integer(self.rows,1,3,'piano display rows')
 
 
 @dataclass(frozen=True)

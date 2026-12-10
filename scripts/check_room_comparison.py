@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
-"""Compile and render identical rock performances in two authored early-reflection rooms."""
+"""Compile and render identical rock performances in two native room scenes."""
 import argparse
 from copy import deepcopy
+from dataclasses import replace
 from hashlib import sha256
 import json
 import math
@@ -34,16 +35,19 @@ def write_wav(path,samples):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir',type=Path,default=ROOT/'build/room-comparison')
+    parser.add_argument('--early-only',action='store_true',help='Use the legacy broadband image paths')
     args=parser.parse_args();output=args.output_dir.resolve();output.mkdir(parents=True,exist_ok=True)
     template_path=ROOT/'studios/session-ensemble.equipment.json'
     song_path=ROOT/'examples/performance/session-ensemble.song.json'
     binding_path=ROOT/'examples/performance/session-ensemble.binding.json'
     scenes=tuple(RoomScene.load(ROOT/'studios/rooms'/f'{name}.room.json') for name in ('rickshaw-stop','abbey-road-studio-two'))
+    if args.early_only:
+        scenes=tuple(replace(s,acoustics=None) for s in scenes)
     template=EquipmentStudioDefinition.load(template_path);raw=json.loads(template_path.read_text())
     song=MusicalSong.load(song_path);binding=PerformanceBinding.load(binding_path)
     source_files=(template_path,song_path,binding_path,*(ROOT/'studios/rooms'/f'{scene.id}.room.json' for scene in scenes))
     pins={str(p.relative_to(ROOT)):sha256(p.read_bytes()).hexdigest() for p in source_files}
-    report=dict(scope='Authored shoebox early reflections, order two; broadband effective boundaries; no calibrated venue or late reverb claim',
+    report=dict(scope=('Legacy broadband early reflections' if args.early_only else 'Banded reflections and authored late-field parameters'),
         sourceFiles=pins,channels=['left','right'],sampleRate=RATE,rooms={})
     previous_sources=None;previous_direct=None;masters={};capture_ids=set()
     for scene in scenes:
@@ -78,12 +82,25 @@ def main():
                 for arrival in mic.arrivals:
                     reflected=sum(p.amplitude(mic.pattern)**2 for p in arrival.paths[1:])
                     dry=arrival.paths[0].amplitude(mic.pattern)**2
-                    captures.append(dict(microphone=mic.id,source=arrival.source.device,pathCount=len(arrival.paths),
-                        directDistanceM=arrival.paths[0].distance_m,latestArrivalMs=max(p.distance_m/343*1000 for p in arrival.paths),
-                        reflectedToDirectPathEnergyDb=10*math.log10(reflected/dry) if reflected and dry else None))
+                    capture=dict(microphone=mic.id,source=arrival.source.device,pathCount=len(arrival.paths),
+                        directDistanceM=arrival.paths[0].distance_m,latestArrivalMs=max(p.distance_m/343*1000 for p in arrival.paths))
+                    if arrival.field:
+                        def band_energy(path,gain):
+                            return (gain*mic.pattern.response(path.angle_degrees)/max(.25,path.distance_m))**2
+                        ratios=[]
+                        for band in range(3):
+                            ref_energy=band_energy(arrival.paths[0],arrival.field.path_bands[0][band])
+                            sum_energy=sum(band_energy(path,gains[band]) for path,gains in
+                                           zip(arrival.paths[1:],arrival.field.path_bands[1:]))
+                            ratios.append(10*math.log10(sum_energy/ref_energy) if sum_energy and ref_energy else None)
+                        capture['reflectedToDirectBandEnergyDb']=ratios
+                    else:
+                        capture['reflectedToDirectPathEnergyDb']=10*math.log10(reflected/dry) if reflected and dry else None
+                    captures.append(capture)
             report['rooms'][scene.id]=dict(sceneId=identity(scene),renderId=result.render_id,wavSha256=result.wav_sha256,
                 frames=result.frames,peaks=peak.tolist(),rms=rms.tolist(),emitterPcmSha256=sources,
-                captures=captures,provenance=scene.provenance)
+                captures=captures,provenance=scene.provenance,
+                decaySeconds=scene.acoustics.decay(scene.room.size.xyz) if scene.acoustics else None)
     assert len(capture_ids)==len(scenes),'Room captures must have distinct identities'
     assert len({r['renderId'] for r in report['rooms'].values()})==len(scenes),'Room render identities must differ'
     assert len({r['wavSha256'] for r in report['rooms'].values()})==len(scenes),'Room outputs must differ'

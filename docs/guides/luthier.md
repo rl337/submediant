@@ -121,3 +121,117 @@ See [lower body modes and high-frequency compensation](luthier-body-poles.md) fo
 See [the provisional violin trio](luthier-violin-trio.md) for saved lower-body/brightness settings and the expressive Thread of Dusk transfer audition.
 
 See [detailed viola and cello body fitting](luthier-family-body.md) for family-specific numerical qualification, fitted coefficients and the complete physical trio.
+
+## Piano
+
+The [native grand piano studio](../../studios/grand-piano.equipment.json)
+uses the C5 profile with gentler dampers and a polished ebony finish.
+Bind a string-family score part with notes on `key-21` through `key-108`.
+The device accepts notes and exposes one mono `out` port. Its `level`
+controls the output gain.
+
+Set `lcdRows` to 1, 2, or 3. Each column is one key from A0 through C8,
+including the black keys. The bottom row shows active note gates. Each
+additional row previews another 180 ms of upcoming attacks. Brightness
+follows the resolved velocity of each key. The display follows the
+performance clock independently of the damper and soundboard tails.
+
+The native preset uses the packaged physical parameters. The research
+candidate workflows below also support explicit pedal timelines and
+diagnostic acoustic observations.
+
+Build and audition the first struck-string keyboard candidate through the modeler.
+Use fresh output paths.
+
+```sh
+mkdir -p build
+python3 scripts/instrument_study.py luthier model example piano build/piano.request.json
+python3 scripts/instrument_study.py luthier model build build/piano.request.json build/piano
+python3 scripts/instrument_study.py luthier model audit build/piano
+python3 scripts/instrument_study.py luthier model audition build/piano/candidate.json build/piano.wav
+```
+
+The piano prior spans A0 to C8. Key velocity controls strike level and effective
+hammer contact time. Shorter contact excites brighter partials. Stiffness stretches
+the upper partials, and additional slightly detuned strings enter as the register
+rises. A broad soundboard response shapes the output. Key gates control damper
+timing, and separate keys can ring together. Use MIDI pitch identity as the note
+voice, for example `key-60` for middle C, and allow the profile's `release_frames`
+after the last note ends.
+
+The candidate is a standalone, corpus-free effective model. Its coefficients are
+authored priors with unknown specimen dimensions. This first pass omits pedal and
+sympathetic resonance, and acoustic comparison and native equipment adaptation
+require separate work.
+
+### Detailed piano candidate profiles
+
+A piano request can opt into detailed mechanics with a `mechanics` object in
+its struck-string keyboard profile. Register knots span the full key range and
+interpolate tuning in cents, unison spread, hammer contact duration scale, and
+strike position. This version separates the modal strike spectrum from the
+attack envelope. The `contact_law` can be `gaussian` or `raised-cosine`; each
+is an effective force spectrum with an independent attack envelope.
+
+The string model supports fast and slow decay, a key-dependent damper and an
+optional mechanical key-up transient. A finite, causal damped-mode soundboard
+response receives the bridge signal after the damper is applied. A zero board
+mix auditions the bridge signal on its own. The soundboard tail adds support
+after the string source ends. Keep the board modes fixed across keys when
+comparing recording views, and treat microphone response and recording gain
+as observation parameters.
+
+Both profile versions use the existing Luthier model build, audit and audition
+commands. The detailed renderer has its own runtime identity. An effective
+soundboard bank describes a one-way response and requires separate measurement
+before it can represent the properties of a particular piano soundboard.
+
+### Piano pedals, sympathetic strings and phrase scores
+
+A detailed piano candidate can carry a `PianoAction` profile. The sustain
+pedal opens all damped keys, while sostenuto captures keys already down when
+the pedal engages. A zero-velocity key gate silently opens only that key.
+Una corda picks a different strike voicing at onset, with softer effective
+contact and one fewer excited unison where applicable. Pedal events use the
+24 kHz score clock and binary down/up states. A same-frame pedal change
+precedes the attack. A sostenuto depression captures keys held from an
+earlier frame through that instant.
+
+The sympathetic layer drives a bounded set of other-key modes whose
+frequencies overlap the struck partials. Open receivers accumulate energy.
+Closing the damper attenuates the existing state and stops new drive. The
+model shares the existing soundboard radiation path for direct and received
+energy. This is a weak feed-forward approximation with authored coupling
+strengths. Continuous pedal travel, measured bridge coupling and
+recording-calibrated pedal noise would require additional evidence.
+
+```sh
+python3 scripts/instrument_study.py luthier model piano-action-study DETAILED_CANDIDATE build/piano-action
+python3 scripts/instrument_study.py luthier model piano-score build/piano-action/candidate.json SCORE PEDALS OUTPUT
+```
+
+The study exports matched velocities with pedal up, sustain, silent holds,
+sostenuto, una corda and combined una corda and sustain. The piano score
+adapter reads the normal `submediant.performance` document with one pitched
+part, plus a pedal sidecar of `frame`, `pedal` and `down` events. Awkward and
+GOAT use the shared plucked-attack contour at each audible onset. Silent
+holds, authored timing, pitches and pedal events survive unchanged. Use
+`--performance-mode non-expressive` to hear the original written velocities
+with all the written pedaling. The render includes a sympathetic stem and a
+per-attack velocity trace.
+
+An action profile can also carry an experimental `hammer` object. It models
+finite felt compression against two outgoing string waves. String tension,
+an assumed speaking length, and the note's frequency set the wave impedance.
+A normalized hammer-force pulse drives the damped modes in time. The fitted
+observation gain sets level separately. This sits alongside the earlier
+effective hammer envelope, which remains available for historical comparison.
+
+The board modes can come from an equivalent orthotropic grand-size plate.
+The plate approximation supplies pole frequencies and signed bridge-to-receiver
+weights under assumed dimensions and boundary conditions. Its reduced modal
+bank represents effective radiation. Actual rib geometry and bridge loading
+would need further measurements.
+
+See [Piano hammer, bridge, and soundboard observations](piano-physical-observations.md)
+for the literature, SI-unit observation model, and fixed-gain treble comparison.

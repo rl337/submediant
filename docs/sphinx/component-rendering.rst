@@ -56,12 +56,12 @@ The gallery's synthetic controls deliberately use demonstration ranges.
 Skin gallery
 ------------
 
-Every image below is a tabletop-style component panel with the same declarations
-and signal. Numeric values are gain .65, fader .35, and frequency 440 Hz.
+The first nine skins use a shared tabletop panel with the same declarations and
+signal. The grand piano preview uses a short performed score. Numeric values are gain .65, fader .35, and frequency 440 Hz.
 The signal is a 440 Hz sine at .32 amplitude, sampled at 24 kHz, with a synthetic
 history ramp. These are widget specimens, not measurements from a song.
 
-There are **nine named themes backed by eight renderer families**. Navy uses
+There are **ten named themes backed by eight renderer families**. Navy uses
 the Amp renderer with its own palette. A numeric KNOB/SLIDER declaration is a
 semantic request: the selected skin and presentation decide whether it appears
 as physical hardware or a textual setting. The gallery does not substitute one
@@ -192,6 +192,19 @@ native mallet instruments; it is a palette choice, not a ninth painter family.
    :width: 760px
 
    Navy, tabletop presentation, shared synthetic signal.
+
+.. _skin-piano:
+
+Grand piano
+~~~~~~~~~~~
+
+The native grand piano uses the glossy black ``PIANO`` skin. Its LCD follows
+the resolved note performance, with one column per key and up to two rows of
+upcoming strikes. See :doc:`modeled-piano` for the configuration and audio.
+
+.. figure:: ../../build/docs/components/skin-piano.png
+   :alt: Glossy black grand piano equipment panel with three rows of key activity.
+   :width: 760px
 
 .. _component-widgets:
 

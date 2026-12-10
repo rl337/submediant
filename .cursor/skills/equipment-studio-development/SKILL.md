@@ -22,9 +22,8 @@ immutable single-room scene into version-3 full-precision paths, keeping version
 direct capture intact. Validate exact placements and preflight full tails before
 DSP; apply signed polar response independently to each image path. Use six effective
 broadband absorption values and bounded order0–3 images; distinguish image cells
-even when boundary hit counts coincide. Do not claim fabric/people simulation,
-frequency-dependent treatment, a reflecting stage deck from elevation alone, or
-late diffuse reverb. Compare unchanged source PCM/direct paths, serialize/reload
+even when boundary hit counts coincide. Describe version-1 scenes as broadband
+early-reflection models. Describe source height as elevation. Compare unchanged source PCM/direct paths, serialize/reload
 capture and verify awkward-block equality, actual Config overrides and failure
 cleanup. Run scripts/check_room_comparison.py; retain common-gain masters and
 labeled listening derivatives with authored preset provenance. Temporary readers still expire on result close.
@@ -1109,3 +1108,11 @@ quantities. Never silently rewrite old bundles. Publish a separate correction wi
 explicit old/new identities, unchanged parent/execution provenance and verified
 identical payload/audio hashes; metadata repair does not require rerendering audio.
 Run test_master_observation_clocks plus cold frame/media proofs.
+
+For EQP-24, route the native piano through its mono output. Use the resolved note
+sequence when painting the 88-column LCD in either panel layout. Verify held
+chords, preview rows and equal audio across layouts and rendering paths.
+
+For REC-14, serialize the compiled banded fields and preserve model 1 and 2
+propagation. Check deterministic block rendering and include the room field in
+the extended tail budget. Label authored and measured room parameters accurately.

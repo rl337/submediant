@@ -2,7 +2,7 @@
 
 These are bounded specular early paths, not a diffuse reverberation model.
 """
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 import math
 from typing import ClassVar
 from .propagation_profile import propagation_tail,propagation_latency
@@ -11,6 +11,7 @@ from .component_model import (RATE, require, number, integer, identifier, typed_
 from .equipment_model import EquipmentDefinition, Endpoint, panel, wire
 from .microphone_model import MicrophonePattern, LOW_CUT, HIGH_CUT, SENSITIVITY
 from .ranged_values import RangedNumber
+from .room_acoustics import RoomField
 
 
 @dataclass(frozen=True)
@@ -54,11 +55,14 @@ class RoomSourceCapture:
     id: str
     source: Endpoint
     paths: tuple[PropagationPath,...]
+    field: RoomField | None = field(default=None, metadata={'identity_omit_none':True})
 
     def __post_init__(self):
         identifier(self.id);require(isinstance(self.source,Endpoint),'Expected emitter endpoint')
         typed_tuple(self,'paths',PropagationPath)
         require(0<len(self.paths)<=63,'Invalid capture path budget')
+        require(self.field is None or (isinstance(self.field,RoomField) and
+                len(self.field.path_bands)==len(self.paths)),'Room field must describe each path')
         images=tuple(p.image_index for p in self.paths)
         require(images[0]==(0,)*3 and len(set(images))==len(images),'Expected unique images with direct path first')
 
@@ -75,7 +79,7 @@ class RoomMicrophoneDefinition(EquipmentDefinition):
     filter_frames: int=256
     scene_id: str=''
     compiler_id: str=''
-    MODEL_VERSIONS: ClassVar[tuple[str,...]]=('1','2')
+    MODEL_VERSIONS: ClassVar[tuple[str,...]]=('1','2','3')
     KIND: ClassVar[str]='room-microphone'
 
     def __post_init__(self):
@@ -84,6 +88,8 @@ class RoomMicrophoneDefinition(EquipmentDefinition):
         require(len({a.source for a in self.arrivals})==len(self.arrivals),'Duplicate emitter capture')
         require(all(a.id not in ('out','sum','capsule') for a in self.arrivals),'Reserved capture id')
         require(isinstance(self.pattern,MicrophonePattern),'Expected microphone pattern')
+        require(all((a.field is not None)==(self.model_version=='3') for a in self.arrivals),
+                'Resolved room field requires microphone model three')
         for name,spec in (('sensitivity',SENSITIVITY),('low_cut_hz',LOW_CUT),('high_cut_hz',HIGH_CUT)):
             object.__setattr__(self,name,spec.from_dsp(getattr(self,name)))
         low,high=self.low_cut_hz.as_int(),self.high_cut_hz.as_dsp_float()
@@ -97,8 +103,15 @@ class RoomMicrophoneDefinition(EquipmentDefinition):
         return 1+(bool(self.low_cut_hz.as_int())+bool(self.high_cut_hz.as_dsp_float()))*(self.filter_frames-1)
 
     @property
+    def early_tail_frames(self):
+        return max(propagation_tail(path.delay_frames, self.model_version)
+                   for arrival in self.arrivals for path in arrival.paths) + self.response_frames - 1
+
+    @property
     def tail_frames(self):
-        return max(propagation_tail(p.delay_frames,self.model_version) for a in self.arrivals for p in a.paths)+self.response_frames-1
+        return max(room_field_extent(a) if a.field else
+                   max(propagation_tail(p.delay_frames,self.model_version) for p in a.paths)
+                   for a in self.arrivals)+self.response_frames-1
 
     @property
     def processing_latency_frames(self):return propagation_latency(self.model_version)
@@ -130,4 +143,24 @@ class RoomMicrophoneDefinition(EquipmentDefinition):
             sceneId=self.scene_id,compilerId=self.compiler_id,
             arrivals=[dict(id=a.id,source=[a.source.device,a.source.port],paths=[dict(distanceM=p.distance_m,
                 angleDegrees=p.angle_degrees,reflectionGain=p.reflection_gain,wallHits=list(p.wall_hits),imageIndex=list(p.image_index)) for p in a.paths]) for a in self.arrivals])
+        if self.model_version=='3':
+            result['modelVersion']='3'
+            for saved,arrival in zip(result['arrivals'],self.arrivals):
+                saved['field']=arrival.field.payload()
         return result
+
+
+def room_field_extent(arrival):
+    field = arrival.field
+    if field is None:
+        raise ValueError('Missing room field')
+    early = max(propagation_tail(p.delay_frames,'3') for p in arrival.paths)
+    diffuse = field.mix_seconds + max(field.decay_seconds) if field.gain else 0
+    if field.coupled_space and field.coupled_space.gain:
+        diffuse = max(diffuse,field.coupled_space.delay_seconds+max(field.coupled_space.decay_seconds))
+    if field.modes:
+        diffuse = max(diffuse,max(t for _,t,_ in field.modes))
+    if not diffuse:
+        return early
+    remaining = math.ceil(arrival.paths[0].delay_frames + diffuse*RATE) + propagation_latency('3')
+    return max(early,min(4*RATE-1024,remaining))
