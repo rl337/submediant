@@ -105,10 +105,14 @@ class Pedal(AudioComponent):
         feedback = self.controls['feedback']
         result = np.zeros(block.frames)
         # The impulse response stops at the authored repeat count, keeping the graph tail finite.
+        total_weight = 0.
         for repeat in range(self.definition.tail_frames // spacing):
             delay = (repeat + 1) * spacing
-            result += feedback ** repeat * window.read(block.start - delay, block.end - delay)
-        return result
+            weight = feedback ** repeat
+            result += weight * window.read(block.start - delay, block.end - delay)
+            total_weight += weight
+        # Keep the wet path at unity gain even when all repeats overlap.
+        return result / total_weight
 
     @staticmethod
     def _modulated_tap(window, frames, delay):
@@ -145,7 +149,7 @@ class Pedal(AudioComponent):
 
 
 class PedalFactory:
-    implementation_id = 'submediant.pedal-effects-v1'
+    implementation_id = 'submediant.pedal-effects-v2'
 
     def create(self, definition: PedalDefinition) -> Pedal:
         return Pedal(definition)

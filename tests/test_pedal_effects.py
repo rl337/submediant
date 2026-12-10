@@ -52,11 +52,20 @@ class PedalEffectsTests(unittest.TestCase):
                 self.assertEqual(bypass.definition.tail_frames, 0)
                 np.testing.assert_array_equal(render(bypass, source, len(source), 1), source)
 
+    def test_delay_overlapping_repeats_preserve_full_scale(self):
+        for settings in ({}, {'time_ms': 20, 'feedback': .85, 'repeats': 8, 'mix': 1}):
+            with self.subTest(settings=settings):
+                echo = pedal('delay', **settings)
+                source = np.ones(echo.tail_frames + 1024)
+                output = render(PedalFactory().create(echo), source, len(source), 257)
+                self.assertLessEqual(float(np.max(output)), 1.)
+                np.testing.assert_array_equal(output[echo.tail_frames:], 1.)
+
     def test_delay_repeats_and_compressor_steady_gain(self):
         echo = pedal('delay', time_ms=40, repeats=3, feedback=.5, mix=.5)
         impulse = render(PedalFactory().create(echo), np.ones(1), echo.tail_frames + 2, 1)
         np.testing.assert_array_equal(np.flatnonzero(impulse), [0, 960, 1920, 2880])
-        np.testing.assert_array_equal(impulse[[0, 960, 1920, 2880]], [.5, .5, .25, .125])
+        np.testing.assert_array_equal(impulse[[0, 960, 1920, 2880]], [.5, 2/7, 1/7, 1/14])
         compression = pedal('compressor', threshold_db=-12, ratio=4, attack_ms=5)
         output = render(PedalFactory().create(compression), np.full(8000, .5), 8000, 41)
         expected = .5 * 10 ** ((-12 - 20 * np.log10(.5)) * .75 / 20)

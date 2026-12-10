@@ -68,7 +68,8 @@ This JSON record adds a short delay to a studio's ``devices`` array.
      "settings": {"time_ms": 105, "repeats": 3, "feedback": 0.24, "mix": 0.28}
    }
 
-The delay spacing supports 20–450 ms and 1–8 repeats. Reverb supports
+The delay spacing supports 20–450 ms and 1–8 repeats. Delay normalizes the
+wet repeat weights so overlapping echoes stay within the input peak. Reverb supports
 0.15–1.8 seconds of decay. Set ``"bypass": true`` for a sample-identical
 pass-through with zero added tail. Serial pedals contribute to the studio's
 four-second total tail budget.
