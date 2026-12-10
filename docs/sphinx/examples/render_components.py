@@ -20,10 +20,10 @@ from submediant.equipment_skin_config import EquipmentSkinConfig
 from submediant.equipment_skins import EquipmentSkinFactory
 from submediant.performance_layout import ComponentGroup, DisplayId, DisplayPlacement, Rect
 from submediant.skin_model import (
-    AMP, ATOMCORE, BASS, DIAGNOSTIC, DRUM_MACHINE, GUITAR, LED_CITY, MIXER, NAVY,
+    AMP, ATOMCORE, BASS, CHROME_PEDAL, DIAGNOSTIC, DRUM_MACHINE, GUITAR, LED_CITY, MIXER, NAVY,
 )
 
-THEMES = (ATOMCORE, LED_CITY, GUITAR, DIAGNOSTIC, AMP, MIXER, DRUM_MACHINE, BASS, NAVY)
+THEMES = (ATOMCORE, LED_CITY, GUITAR, DIAGNOSTIC, AMP, MIXER, DRUM_MACHINE, BASS, NAVY, CHROME_PEDAL)
 OUTPUT = Path('build/docs/components')
 
 

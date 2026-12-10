@@ -20,6 +20,8 @@ from .xylophone_dsp import XylophoneFactory,XylophoneKernelProvider,XylophonePre
 from .marimba_dsp import MarimbaFactory,MarimbaKernelProvider,MarimbaPreparationOptions,MarimbaResponseRenderer
 from .ukulele_dsp import UkuleleFactory,UkuleleStringCompiler,UkuleleBodyFactory,UkuleleOptions
 from .studio_instruments import RecipeRenderer
+from .combination_splitter import CombinationSplitterFactory
+from .pedal_dsp import PedalFactory
 from .equipment_dsp import (GuitarStringFactory,GuitarFactory,DrumKitFactory,AmplifierFactory,CabinetFactory,RoomFactory,MixerFactory,EquipmentFactories)
 from .performance_layout import PerformanceLayout
 from .performance_execution import PerformanceRenderer,PerformancePlanner,compile_performance
@@ -178,6 +180,8 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
     def get_ukulele_string_compiler_class(self):return UkuleleStringCompiler
     def get_ukulele_body_factory_class(self):return UkuleleBodyFactory
     def get_ukulele_options(self):return UkuleleOptions()
+    def get_combination_splitter_factory_class(self): return CombinationSplitterFactory
+    def get_pedal_factory_class(self): return PedalFactory
     def get_amp_factory_class(self): return AmplifierFactory
     def get_cabinet_factory_class(self): return CabinetFactory
     def get_room_factory_class(self): return RoomFactory
@@ -247,7 +251,7 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
         self.register_instance(EquipmentStudioDefinition,self.studio)
         self.register_instance(PerformanceBinding,self.binding)
         for contract,implementation in ((BowedInstrumentFactory,self.get_bowed_factory_class()),(BowedPerformer,self.get_bowed_performer_class()),(PerformanceInterpreter,self.get_performance_interpreter_class()),(ParameterResolver,self.get_parameter_resolver_class()),(GuitarStringFactory,self.get_guitar_string_factory_class()),(GuitarFactory,self.get_guitar_factory_class()),(DrumKitFactory,self.get_drum_kit_factory_class()),
-            (AmplifierFactory,self.get_amp_factory_class()),(CabinetFactory,self.get_cabinet_factory_class()),(RoomFactory,self.get_room_factory_class()),
+            (CombinationSplitterFactory,self.get_combination_splitter_factory_class()),(PedalFactory,self.get_pedal_factory_class()),(AmplifierFactory,self.get_amp_factory_class()),(CabinetFactory,self.get_cabinet_factory_class()),(RoomFactory,self.get_room_factory_class()),
             (MixerFactory,self.get_mixer_factory_class()),(MicrophoneFactory,self.get_microphone_factory_class()),(RoomMicrophoneFactory,self.get_room_microphone_factory_class()),(BandlimitedMicrophoneFactory,self.get_bandlimited_microphone_factory_class()),(BandlimitedRoomMicrophoneFactory,self.get_bandlimited_room_microphone_factory_class()),(BandedRoomMicrophoneFactory,self.get_banded_room_microphone_factory_class()),(StereoMixerFactory,self.get_stereo_mixer_factory_class()),(SpoolingExecutor,self.get_spooling_executor_class()),(PerformanceLayout,self.get_layout_class()),(PerformanceRenderer,self.get_renderer_class()),
             (TabletopBoardFactory,self.get_tabletop_board_factory_class()),(PerformancePlanner,PerformancePlanner),(EquipmentFactories,EquipmentFactories),(PerformanceVideo,self.get_video_class()),(PerformanceBoardFactory,self.get_board_factory_class()),
             (VideoEncoder,self.get_video_encoder_class()),(EquipmentSession,self.get_session_class())):

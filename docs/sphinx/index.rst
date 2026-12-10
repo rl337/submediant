@@ -38,6 +38,7 @@ distinction between local execution and CI.
    cli
    python-api
    component-rendering
+   effects-pedals
    modeled-piano
    modeled-rooms
    api

@@ -20,6 +20,7 @@ from .piano_equipment import PianoDefinition
 from .room_capture_model import RoomMicrophoneDefinition
 from .performance_layout import PerformanceLayout,DisplayId,PanelLayout,minimum_display_height
 from .equipment_dsp import EquipmentFactories
+from .combination_splitter import CombinationSplitterDefinition
 from .performance_spool import SpoolingExecutor
 from .parameter_bindings import ParameterResolver
 from .equipment_binding_resolution import resolve_equipment
@@ -111,7 +112,10 @@ def compile_performance(song,studio,binding,layout_service,*,default_skin=None,v
     planned=[];indices={};display_ids=[];signal_refs=[]
     frames_without_room_field=[]
     for id_ in studio.topological_order():
-        d=devices[id_];links=tuple(InputLink(indices[c.source.device],c.source.port,c.target.port,c.gain)
+        d=devices[id_]
+        if isinstance(d,CombinationSplitterDefinition):
+            require(d.cues[-1].start_frame<song.duration_frames,'Splitter cue is beyond the performance')
+        links=tuple(InputLink(indices[c.source.device],c.source.port,c.target.port,c.gain)
                                   for c in studio.routing if c.target.device==id_)
         frames=max((planned[l.source_index].output_frames for l in links),default=song.duration_frames)+d.tail_frames
         base_tail = d.early_tail_frames if isinstance(d, RoomMicrophoneDefinition) else d.tail_frames

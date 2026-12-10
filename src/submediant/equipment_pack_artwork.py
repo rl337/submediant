@@ -25,10 +25,13 @@ class EquipmentPackArtwork:
         # external IDs use their own pack without a renderer-name dispatch.
         registry = self.create_registry()
         ids = {entry.id for entry in registry.discover()}
-        from .skin_model import resolve_skin
+        from .skin_model import SkinStyle, resolve_skin
         try: original=resolve_skin(theme.id)
         except ValueError: original=None
         selected=theme.id if theme.id in ids and (original is None or original.style is theme.style) else theme.style.value
+        if selected not in ids and theme.style is SkinStyle.CHROME_PEDAL:
+            # Chrome cases and controls are native. Signal widgets use the shared digital pack.
+            selected = SkinStyle.LED_CITY.value
         pack = registry.load(selected)
         p=theme.excerpt
         if pack.manifest.id != theme.id:

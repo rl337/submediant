@@ -89,3 +89,6 @@ __all__+=('StereoLevelDisplay',)
 
 from .layout_tension import LayoutTension,TensionKind
 __all__+=('LayoutTension','TensionKind')
+
+from .pedal_model import PedalDefinition,PedalEffect
+__all__+=('PedalDefinition','PedalEffect')

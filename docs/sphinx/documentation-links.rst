@@ -29,6 +29,10 @@ API reference
 -------------
 
 * `Component skins and rendered widgets <https://rl337.org/submediant/component-rendering.html>`_
+* `Chrome pedal skin <https://rl337.org/submediant/component-rendering.html#skin-chrome-pedal>`_
+* `Effects catalog <https://rl337.org/submediant/effects-pedals.html#effects-pedal-catalog>`_
+* `Combination splitter <https://rl337.org/submediant/effects-pedals.html#combination-splitter>`_
+* `Five-solo pedalboard demo <https://rl337.org/submediant/effects-pedals.html#five-solos-demo>`_
 * `Skin gallery <https://rl337.org/submediant/component-rendering.html#component-skin-gallery>`_
 * `Knob example <https://rl337.org/submediant/component-rendering.html#widget-knob>`_
 * `Slider and fader examples <https://rl337.org/submediant/component-rendering.html#widget-slider>`_
