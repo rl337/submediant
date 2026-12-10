@@ -125,6 +125,8 @@ def main():
             manifest.append(dict(file=filename, size=image.size))
     subprocess.run([sys.executable, '-m', 'sphinx', '-E', '-a', '-W', '--keep-going',
                     '-b', 'html', 'docs/sphinx', str(HTML)], check=True, cwd=ROOT)
+    subprocess.run([sys.executable, '-m', 'sphinx', '-W', '-b', 'doctest',
+                    'docs/sphinx', str(ROOT / 'build/docs/doctest')], check=True, cwd=ROOT)
     check_urls()
     for entry in manifest:
         path = HTML / '_images' / entry['file']

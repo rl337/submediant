@@ -213,7 +213,8 @@ Chrome pedal
 
 ``CHROME_PEDAL`` is the default for effect pedals. It draws a beveled chrome
 enclosure with etched labels and recessed controls. The waveform window
-shows the pedal's output.
+shows the pedal's output. See :doc:`effects-pedals` for the settings, routing,
+and five-solo example.
 
 .. figure:: ../../build/docs/components/skin-chrome-pedal.png
    :alt: Beveled chrome panel with engraved labels and recessed controls.

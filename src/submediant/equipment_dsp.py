@@ -11,6 +11,7 @@ from .component_model import ComponentDefinition,RATE,SignalRef,PortKind,Directi
 from .guitar_strings import GuitarStringDefinition,GuitarString
 from .equipment_model import (GuitarDefinition,StringedInstrumentDefinition,PercussionKitDefinition,DrumKitDefinition,AmplifierDefinition,CabinetDefinition,
                               RoomDefinition,MixerDefinition)
+from .combination_splitter import CombinationSplitterDefinition,CombinationSplitterFactory
 from .pedal_dsp import PedalFactory
 from .pedal_model import PedalDefinition
 from .performance_model import Note
@@ -526,7 +527,7 @@ class EquipmentFactories:
     """Resolved typed factory collaborators, not a runtime service locator."""
     def __init__(self,guitar: GuitarFactory,kit: DrumKitFactory,amp: AmplifierFactory,
                  cabinet: CabinetFactory,room: RoomFactory,mixer: MixerFactory,percussion: PercussionKitFactory,bowed: BowedInstrumentFactory,xylophone: XylophoneFactory,marimba: MarimbaFactory,ukulele: UkuleleFactory,cedar: CedarFactory,microphone: MicrophoneFactory,stereo_mixer: StereoMixerFactory,room_microphone: RoomMicrophoneFactory,bandlimited_microphone: BandlimitedMicrophoneFactory,bandlimited_room_microphone: BandlimitedRoomMicrophoneFactory,banded_room_microphone: BandedRoomMicrophoneFactory,piano: PianoFactory,
-                 pedal: PedalFactory):
+                 pedal: PedalFactory, splitter: CombinationSplitterFactory):
         self.guitar,self.kit,self.amp,self.cabinet,self.room,self.mixer=guitar,kit,amp,cabinet,room,mixer
         self.percussion=percussion;self.bowed=bowed
         self.xylophone=xylophone
@@ -536,6 +537,7 @@ class EquipmentFactories:
         self.cedar=cedar
         self.microphone,self.stereo_mixer=microphone,stereo_mixer
         self.pedal=pedal
+        self.splitter=splitter
         self.room_microphone=room_microphone
         self.bandlimited_microphone,self.bandlimited_room_microphone=bandlimited_microphone,bandlimited_room_microphone
         self.banded_room_microphone=banded_room_microphone
@@ -559,6 +561,7 @@ class EquipmentFactories:
         if isinstance(definition,StringedInstrumentDefinition): return self.guitar
         if isinstance(definition,PercussionKitDefinition): return self.percussion
         if isinstance(definition,DrumKitDefinition): return self.kit
+        if isinstance(definition,CombinationSplitterDefinition): return self.splitter
         if isinstance(definition,PedalDefinition): return self.pedal
         if isinstance(definition,AmplifierDefinition): return self.amp
         if isinstance(definition,CabinetDefinition): return self.cabinet

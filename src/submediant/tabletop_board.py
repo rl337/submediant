@@ -32,7 +32,7 @@ class TabletopBoard:
         self.base=Image.new('RGB',(result.layout.width,result.layout.height))
         renderer,theme=self.studio_skin.renderer,self.studio_skin.definition
         renderer.background(self.base,theme);renderer.text(self.base,theme,(20,15),title,18,True)
-        caption=' / dotted: acoustic paths' if len(getattr(studio,'master_ports',()))>1 else ''
+        caption=' / dotted: acoustic paths' if getattr(studio,'emitters',()) else ''
         renderer.text(self.base,theme,(20,44),'SUBMEDIANT / '+studio.id+' / audio patch / blue: musical events'+caption,11)
         renderer.cover(self.base,theme,cover,title)
         layers=self.layers(self.base)

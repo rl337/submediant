@@ -244,6 +244,19 @@ selects its available controls and defaults.
 
 .. autoclass:: submediant.PedalEffect
 
+See :ref:`effects-pedal-catalog` for the ten effect models and controls.
+
+.. autoclass:: submediant.combination_splitter.SplitterOutput
+
+.. autoclass:: submediant.combination_splitter.SplitterCue
+
+.. autoclass:: submediant.combination_splitter.CombinationSplitterDefinition
+
+.. autoclass:: submediant.combination_splitter.CombinationSplitter
+   :members: level_at
+
+.. autoclass:: submediant.equipment_model.DirectStereoStudioDefinition
+
 .. autoclass:: submediant.ChannelMixerDefinition
    :members:
    :undoc-members:

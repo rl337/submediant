@@ -66,7 +66,22 @@ PHASER_TAIL = RATE // 10
 
 @dataclass(frozen=True)
 class PedalDefinition(EquipmentDefinition):
-    """A versioned mono processor with exact, effect-specific settings."""
+    """A versioned mono processor with exact, effect-specific settings.
+
+    Omitted controls use the effect defaults. Bypass carries the input
+    samples straight to the output.
+
+    >>> from submediant import PedalDefinition, PedalEffect
+    >>> from submediant.skin_model import ATOMCORE
+    >>> echo = PedalDefinition("echo", "Delay", effect=PedalEffect.DELAY)
+    >>> echo.resolved_skin(ATOMCORE).id
+    'chrome-pedal'
+    >>> echo.tail_frames
+    30000
+    >>> from dataclasses import replace
+    >>> replace(echo, bypass=True).tail_frames
+    0
+    """
 
     effect: PedalEffect = field(kw_only=True)
     settings: tuple[tuple[str, RangedNumber | int | float], ...] = field(default=(), kw_only=True)

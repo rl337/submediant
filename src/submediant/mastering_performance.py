@@ -62,7 +62,8 @@ class MasteringPerformanceExporter:
                     diagramIdentity=result.layout.diagram_identity,layoutTensions=[t.to_dict() for t in studio.layout_tensions],
                     source='Exact live floating console outputs',sourceSha256=source_hash,mixer=mixer,ports=list(plan.master_ports),
                     observationResolutionSeconds=.01,stageRates={k:v.rate for k,v in observations.stages.items()},
-                    compensatedSchedulingLatencyFrames=0,sourceTiming='Acoustic propagation and microphone algorithmic latency preserved in live signals',
+                    compensatedSchedulingLatencyFrames=0,sourceTiming=('Acoustic propagation and microphone algorithmic latency preserved in live signals'
+                                  if hasattr(studio,'emitters') else 'Direct electrical routing at the performance clock'),
                     settings=settings.to_dict())
                 staged={audio:root/'master-24bit.wav'}
                 if preview is not None or video is not None:

@@ -599,6 +599,9 @@ def decode_device(data):
 
 
 def _decode_device(data):
+    if isinstance(data,dict) and data.get('kind')=='combination-splitter':
+        from .combination_splitter import decode_combination_splitter
+        return decode_combination_splitter(data)
     if isinstance(data,dict) and data.get('kind') in ('microphone','room-microphone','stereo-mixer'):
         from .recording_decode import decode_recording_device
         return decode_recording_device(data)
@@ -790,7 +793,8 @@ class EquipmentStudioDefinition:
             from .recording_model import RecordingStudioDefinition
             require(isinstance(self,RecordingStudioDefinition),'Microphones require a recording studio with acoustic room membership')
         from .pedal_model import PedalDefinition
-        require(all(isinstance(d,(*DEVICE_TYPES,PedalDefinition,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,PianoDefinition,MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
+        from .combination_splitter import CombinationSplitterDefinition
+        require(all(isinstance(d,(*DEVICE_TYPES,PedalDefinition,CombinationSplitterDefinition,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,PianoDefinition,MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
         require(len(self.routing)<=128 and len({(c.source,c.target) for c in self.routing})==len(self.routing),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:
@@ -850,10 +854,34 @@ class EquipmentStudioDefinition:
         if isinstance(data,dict) and type(data.get('version')) is int and data.get('version') in (2,3):
             from .recording_model import RecordingStudioDefinition
             return RecordingStudioDefinition.from_dict(data)
-        record(data,('format','version','id','devices','connections','master'),('skin','layoutStyle','layoutWidth','layoutTensions'))
+        record(data,('format','version','id','devices','connections','master'),('skin','layoutStyle','layoutWidth','layoutTensions','masterRight'))
         require(data['format']=='submediant.equipment-studio' and type(data['version']) is int and data['version']==1,'Unsupported equipment studio format')
         require(isinstance(data['devices'],list) and 0<len(data['devices'])<=24 and isinstance(data['connections'],list) and len(data['connections'])<=128,'Expected bounded equipment and connections')
         routes=[]
         for c in data['connections']:
             record(c,('source','target'),('gain',));routes.append(Connection(Endpoint.decode(c['source']),Endpoint.decode(c['target']),c.get('gain',1)))
-        return cls(data['id'],tuple(decode_device(d) for d in data['devices']),tuple(routes),Endpoint.decode(data['master']),resolve_skin(data.get('skin','atomcore')),layout_style=EquipmentLayoutStyle(data.get('layoutStyle','compound')),tabletop_width=data.get('layoutWidth'),layout_tensions=decode_layout_tensions(data.get('layoutTensions',[])))
+        kind=DirectStereoStudioDefinition if 'masterRight' in data else cls
+        stereo={'master_right':Endpoint.decode(data['masterRight'])} if 'masterRight' in data else {}
+        return kind(data['id'],tuple(decode_device(d) for d in data['devices']),tuple(routes),Endpoint.decode(data['master']),resolve_skin(data.get('skin','atomcore')),layout_style=EquipmentLayoutStyle(data.get('layoutStyle','compound')),tabletop_width=data.get('layoutWidth'),layout_tensions=decode_layout_tensions(data.get('layoutTensions',[])),**stereo)
+
+
+@dataclass(frozen=True)
+class DirectStereoStudioDefinition(EquipmentStudioDefinition):
+    """An electrical rig feeding the left and right outputs of a stereo console.
+
+    A version-1 studio descriptor selects this model with ``masterRight``.
+    The main and right endpoints are the same console's ``left`` and
+    ``right`` ports. The rendered channels retain that order.
+    """
+    master_right: Endpoint = field(kw_only=True)
+
+    def __post_init__(self):
+        super().__post_init__()
+        from .stereo_console import StereoMixerDefinition
+        require(isinstance(self.master_right,Endpoint) and self.master_right==Endpoint(self.master.device,'right')
+                and self.master.port=='left' and any(isinstance(d,StereoMixerDefinition) and d.id==self.master.device
+                for d in self.devices),'Direct stereo requires a shared left/right console')
+
+    @property
+    def master_ports(self):
+        return (self.master.port,self.master_right.port)
