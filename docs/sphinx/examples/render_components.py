@@ -141,7 +141,7 @@ def main(output_dir=OUTPUT):
     output_dir = Path(output_dir)
     output_dir.mkdir(parents=True, exist_ok=True)
     factory, elements = skin_factory(), make_elements()
-    assert {e.kind for e in elements} == set(DisplayKind)
+    assert {e.kind for e in elements} == set(DisplayKind) - {DisplayKind.PIANO_KEYS}
     assert {e.numeric.control for e in elements if e.numeric} == set(NumericControlKind)
     assert {e.orientation for e in elements if e.kind is DisplayKind.LED_STRIP} == set(DisplayOrientation)
     from submediant.skin_model import SkinStyle

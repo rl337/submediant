@@ -34,6 +34,9 @@ API reference
 * `Slider and fader examples <https://rl337.org/submediant/component-rendering.html#widget-slider>`_
 * `Buttons, switches, and the legacy selector <https://rl337.org/submediant/component-rendering.html#buttons-and-switches>`_
 
+* `Modeled grand piano and audio example <https://rl337.org/submediant/modeled-piano.html>`_
+* `Modeled recording rooms <https://rl337.org/submediant/modeled-rooms.html>`_
+
 Public objects retain ``api.html#submediant.Name`` targets, including these
 common integration entry points:
 

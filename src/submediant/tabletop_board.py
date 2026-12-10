@@ -3,7 +3,7 @@ from types import MappingProxyType
 import numpy as np
 
 from .signal_spool import validate_signal
-from .component_model import RATE,require,StereoLevelDisplay
+from .component_model import RATE,require,StereoLevelDisplay,DisplayKind
 from .panel_visibility import VisibilityPlan
 from .equipment_skins import EquipmentSkinFactory
 from .rig_geometry import CaseLayers
@@ -15,6 +15,7 @@ class TabletopBoard:
     def __init__(self,result,title,studio,cover,skin,skins):
         from PIL import Image
         self.result=result;self.skin=skin
+        self.notes={d.definition.id:d.notes for d in result.plan.devices}
         self.studio_skin=skins.bind(skin)
         self.device_skins=MappingProxyType({d.id:skins.bind(d.resolved_skin(skin)) for d in studio.devices})
         require(result.layout.visibility==VisibilityPlan.derive(tuple(d.component for d in studio.devices)),'Board visibility differs from declared policy')
@@ -92,6 +93,9 @@ class TabletopBoard:
         for key,(extent,template) in self.templates.items():
             layer,_=layers.begin(key);layer.paste(template,extent[:2])
             bound=self.skin_for((key,));r,t=bound.renderer,bound.definition
+            for p in self.result.layout.placements:
+                if p.id.path[0]==key and p.element.kind is DisplayKind.PIANO_KEYS:
+                    r.piano_keys(layer,t,p,self.notes[key],left,right)
             for number,p in enumerate(p for p in self.result.layout.placements if p.id.path[0]==key and p.element.signal):
                 if isinstance(p.element,StereoLevelDisplay):
                     r.stereo_levels(layer,t,p,*(self.result.signals[ref][left:right] for ref in p.element.signal_refs))

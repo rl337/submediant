@@ -10,7 +10,7 @@ import math
 import textwrap
 import numpy as np
 
-from .skin_model import SkinDefinition,SkinStyle
+from .skin_model import SkinDefinition,SkinStyle,MaterialStyle
 from .component_model import DisplayKind,NumericControlKind,PortKind,Presentation,require
 
 
@@ -79,6 +79,8 @@ class EquipmentSkin(ABC):
         return labels,values
 
     def hardware_minimum_size(self,element):
+        if element.kind is DisplayKind.PIANO_KEYS:
+            return 370,16+11*element.rows
         if element.kind in (DisplayKind.LED_STRIP,DisplayKind.STEREO_LEVEL) and element.orientation is DisplayOrientation.VERTICAL:
             return 48,188
         if element.numeric: return 156,12*len(textwrap.wrap(element.label,width=15))+100
@@ -91,6 +93,8 @@ class EquipmentSkin(ABC):
         if p.element.numeric:return self.element(image,theme,p)
         b,e=p.box,p.element
         if isinstance(e,StereoLevelDisplay):return
+        if e.kind is DisplayKind.PIANO_KEYS:
+            return self.piano_keys(image,theme,p,(),0,0)
         labels,values=self.hardware_text(e,b.width)
         for i,line in enumerate(labels):self.text(image,theme,(b.x,b.y+10*i),line,9,True)
         if e.signal is None:
@@ -179,7 +183,7 @@ class EquipmentSkin(ABC):
         return textwrap.wrap(label,width=max(1,(width-66)//12),break_long_words=True)
 
     def measure(self,element,presentation,*,hardware=False):
-        if hardware: return self.hardware_minimum_size(element)
+        if hardware or element.kind is DisplayKind.PIANO_KEYS: return self.hardware_minimum_size(element)
         if isinstance(element,StereoLevelDisplay) and presentation is not Presentation.STANDARD:
             lines=textwrap.wrap(element.label+': L .000 / R .000 RMS %',width=11,break_long_words=True)
             return 140,max(28,4+12*len(lines))
@@ -200,6 +204,8 @@ class EquipmentSkin(ABC):
 
     def compact(self,image,theme,p,values=None):
         b,e=p.box,p.element
+        if e.kind is DisplayKind.PIANO_KEYS:
+            return self.piano_keys(image,theme,p,(),0,0)
         require(not isinstance(e,StereoLevelDisplay),'Use stereo_levels with both L/R windows')
         unit=e.numeric.unit if e.numeric else 'RMS %' if e.signal else ''
         if e.numeric: reading=e.numeric.value.compact_text
@@ -235,6 +241,18 @@ class EquipmentSkin(ABC):
 
     def paint_group(self,image,theme,group):
         b=group.box
+        if theme.material is MaterialStyle.GLOSS_BLACK:
+            from PIL import Image,ImageDraw
+            y=np.arange(b.height)/max(1,b.height-1)
+            levels=np.rint(8+39*np.exp(-((y-.10)/.14)**2)+13*np.exp(-((y-.8)/.21)**2)).astype(np.uint8)
+            band=np.broadcast_to(levels[:,None],(b.height,b.width))
+            lacquer=Image.fromarray(np.stack([band,band+1,band+4],axis=-1))
+            mask=Image.new('L',lacquer.size)
+            ImageDraw.Draw(mask).rounded_rectangle((0,0,b.width-1,b.height-1),radius=12,fill=255)
+            image.paste(lacquer,(b.x,b.y),mask)
+            ImageDraw.Draw(image).rounded_rectangle((b.x,b.y,b.right-1,b.bottom-1),radius=12,
+                outline=theme.excerpt.edge,width=1)
+            return
         self.artwork.panel(image,theme,(b.x,b.y,b.width,b.height))
 
     def port(self,image,theme,point,kind):
@@ -243,8 +261,15 @@ class EquipmentSkin(ABC):
         d=ImageDraw.Draw(image);d.ellipse((x-5,y-5,x+5,y+5),fill='#131512',outline='#c9c5aa',width=2)
         d.ellipse((x-2,y-2,x+2,y+2),fill=color)
 
+    def piano_keys(self,image,theme,p,notes,left,right):
+        from .piano_lcd import key_rows,paint_keys
+        b=p.box
+        paint_keys(image,theme,(b.x,b.y,b.width,b.height),key_rows(notes,left,right,p.element.rows))
+
     def element(self,image,theme,p):
         b,e=p.box,p.element
+        if e.kind is DisplayKind.PIANO_KEYS:
+            return self.piano_keys(image,theme,p,(),0,0)
         if isinstance(e,StereoLevelDisplay):return
         lines=textwrap.wrap(e.label,width=max(1,b.width//10))
         for i,line in enumerate(lines):self.text(image,theme,(b.x,b.y+i*12),line,bold=True)

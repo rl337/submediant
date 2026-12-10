@@ -34,6 +34,7 @@ def decode_recording_device(data):
 def decode_room_microphone(data,base,skin):
     from decimal import Decimal
     from .room_capture_model import PropagationPath, RoomSourceCapture, RoomMicrophoneDefinition
+    from .room_acoustics import RoomField
     record(data,('id','label','kind','room','arrivals','sceneId','compilerId'),
         ('modelVersion','skin','pattern','sensitivity','lowCutHz','highCutHz','filterFrames'))
     require(isinstance(data['arrivals'],list) and 0<len(data['arrivals'])<=24,'Invalid room arrivals')
@@ -42,13 +43,14 @@ def decode_room_microphone(data,base,skin):
         return float(value)
     arrivals=[]
     for a in data['arrivals']:
-        record(a,('id','source','paths'))
+        record(a,('id','source','paths'),('field',))
         require(isinstance(a['paths'],list) and 0<len(a['paths'])<=63,'Invalid path budget')
         paths=[]
         for p in a['paths']:
             record(p,('distanceM','angleDegrees','reflectionGain','wallHits','imageIndex'))
             paths.append(PropagationPath(scalar(p['distanceM']),scalar(p['angleDegrees']),scalar(p['reflectionGain']),p['wallHits'],p['imageIndex']))
-        arrivals.append(RoomSourceCapture(a['id'],Endpoint.decode(a['source']),tuple(paths)))
+        arrivals.append(RoomSourceCapture(a['id'],Endpoint.decode(a['source']),tuple(paths),
+                                          RoomField.decode(a['field']) if 'field' in a else None))
     return RoomMicrophoneDefinition(*base,skin=skin,room=data['room'],arrivals=tuple(arrivals),
         pattern=MicrophonePattern(data.get('pattern','cardioid')),sensitivity=data.get('sensitivity',1),
         low_cut_hz=data.get('lowCutHz',40),high_cut_hz=data.get('highCutHz',10000),filter_frames=data.get('filterFrames',256),

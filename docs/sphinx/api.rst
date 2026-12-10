@@ -184,6 +184,10 @@ instrument-specific. Natural tails can extend the rendered frame count.
    :members:
    :undoc-members:
 
+.. autoclass:: submediant.PianoDefinition
+   :members:
+   :undoc-members:
+
 .. autoclass:: submediant.MalletInstrumentDefinition
    :members:
    :undoc-members:
@@ -244,9 +248,8 @@ Microphone recording and stereo consoles
 ----------------------------------------
 
 The opt-in recording profile keeps mono microphone observations and exports
-left/right stereo PCM at the existing 24 kHz clock. Distances and angles are
-authored direct paths; room reflections and durable recording publication are
-not included. See the repository recording-studio guide for the full example.
+left/right stereo PCM at 24 kHz. Use explicit distances and angles for direct
+capture or compile a geometric arrangement as shown in :doc:`modeled-rooms`.
 
 .. autoclass:: submediant.RecordingStudioDefinition
    :members:
@@ -624,3 +627,9 @@ qualified at 24 kHz. Mastering may convert that clock explicitly.
 
 .. autoclass:: submediant.room_illustration.RoomIllustrator
    :members:
+
+.. autoclass:: submediant.room_capture.RoomScene
+   :members: load
+
+.. autoclass:: submediant.room_capture.RoomCaptureConfig
+   :members: compile, illustrate

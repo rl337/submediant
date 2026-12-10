@@ -159,19 +159,16 @@ Display rounding MUST NOT change path precision or audio.
 ### REC-10: Honest room comparisons
 
 Rickshaw Stop and Abbey Road Studio Two presets MUST distinguish sourced geometry,
-recollections and authored interior/treatment values. Presets MUST NOT claim
-calibrated venue acoustics, frequency-dependent curtain response, simulated people,
-platform/booth/mezzanine geometry, scattering or late diffuse reverberation. Source
-height alone MUST NOT be described as a reflecting stage deck. Rickshaw's parcel
-bounds MUST NOT be substituted for its performance-room interior.
+recollections and authored interior/treatment values. Treat both presets as room
+approximations. Version 1 scenes model broadband early reflections only. Describe
+source height as elevation unless the scene includes a reflecting platform. Use the
+authored performance-room interior for Rickshaw Stop.
 
 The comparison MUST freeze score, source execution, microphone profiles and console
 settings, verify identical emitter PCM and direct paths for the common arrangement,
 and retain unnormalized masters. Listening derivatives MAY use documented constant
 per-clip gain. Path-gain energy statistics MUST NOT be called measured reverberant
 energy or decay time. The report MUST include provenance and complete output tails.
-This is the first early-reflection slice of M2; positioned frequency-dependent
-patches, full room decay and a physical room illustration remain later work.
 
 Acceptance: `tests/test_room_capture.py` covers analytic images, absorption limits,
 direct-profile parity, signed pickup, strict interchange, identities, geometry and
@@ -267,3 +264,16 @@ metadata, deterministic images, changed-scene rejection, source-free execution,
 protected outputs and unchanged capture identities. The retained-performance proof
 produces both schematics alongside captures. This initial schematic does not fulfill
 the later realistic instrument/prop room illustration.
+
+### REC-14 — Banded room fields
+
+Version 2 scenes MAY describe banded boundary absorption, scattering, occupancy,
+source directivity, low room modes and a coupled space. Compilation to microphone
+model 3 MUST preserve the banded image-path gains and bounded, deterministic
+decay parameters through serialization. Describe venue parameters as authored
+estimates when measurements are unavailable. Legacy scene and microphone versions
+retain their early-path rendering behavior and tail limits. Version 3 fields
+use the bounded extended tail in EQP-05.
+
+Acceptance is covered by `tests/test_room_capture.py` and
+`tests/test_recording_panel_layout.py`.

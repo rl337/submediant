@@ -603,13 +603,17 @@ def _decode_device(data):
         from .recording_decode import decode_recording_device
         return decode_recording_device(data)
     record(data,('id','label','kind'),('skin','modelVersion','pressureCents','pressureSettleMs','pressureLiftMs','showComponents','stringLeds','stringDetail','neckVolume','neckTone','bridgeVolume','bridgeTone','level','pluckStrength','pluckDecaySeconds','harmonicDecaySeconds','decaySeconds','brightness','releaseFrames','slideLevel','liftLevel','liftFrames',
-        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color','mallet','body'))
+        'tuning','seed','octaveUpLevel','subOctaveLevel','fourthHarmonicLevel','quarterFrequencyLevel','channels','strings','gain','drive','lowCutHz','highCutHz','filterFrames','taps','modes','description','reflections','voices','pieces','bodyGain','bite','color','mallet','body','lcdRows'))
     skin=resolve_skin(data['skin']) if 'skin' in data else None
     kind=data['kind'];base=(data['id'],data['label'],data.get('modelVersion','1'))
     common={'id','label','kind','modelVersion','skin'}
     if kind=='cedar-electric-guitar':
         require(set(data)<=common|{'level','showComponents'},'Cedar now uses the physical profile; obsolete recipe/pickup controls require explicit migration')
         return SixStringCedarElectricDefinition(*base,skin=skin,level=data.get('level',.5),show_components=data.get('showComponents',False))
+    if kind=='piano':
+        from .piano_equipment import PianoDefinition
+        require(set(data)<=common|{'level','lcdRows'},'Unknown piano setting')
+        return PianoDefinition(*base,skin=skin,level=data.get('level',.5),lcd_rows=data.get('lcdRows',3))
     if kind=='ukulele':
         from .ukulele_equipment import UkuleleDefinition
         require(set(data)<=common|{'level','body','showComponents'},'Unknown ukulele setting')
@@ -772,12 +776,13 @@ class EquipmentStudioDefinition:
         from .xylophone_equipment import XylophoneDefinition
         from .marimba_equipment import MarimbaDefinition
         from .ukulele_equipment import UkuleleDefinition
+        from .piano_equipment import PianoDefinition
         from .microphone_model import MicrophoneDefinition
         from .room_capture_model import RoomMicrophoneDefinition
         if any(isinstance(d,(MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices):
             from .recording_model import RecordingStudioDefinition
             require(isinstance(self,RecordingStudioDefinition),'Microphones require a recording studio with acoustic room membership')
-        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
+        require(all(isinstance(d,(*DEVICE_TYPES,BowedInstrumentDefinition,XylophoneDefinition,MarimbaDefinition,UkuleleDefinition,PianoDefinition,MicrophoneDefinition,RoomMicrophoneDefinition)) for d in self.devices),'Unknown equipment definition')
         require(len(self.routing)<=128 and len({(c.source,c.target) for c in self.routing})==len(self.routing),'Duplicate or too many connections')
         components={d.id:d.component for d in self.devices}
         for d in self.devices:

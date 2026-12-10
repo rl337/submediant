@@ -22,6 +22,7 @@ class PerformanceBoard:
         require(result.layout.visibility==VisibilityPlan.derive(tuple(d.component for d in studio.devices)),'Board visibility differs from declared policy')
         result.layout.validate_coverage(result.plan.display_ids)
         self.result,self.skin=result,skin;self.levels={};self.studio_skin=skins.bind(skin)
+        self.notes={d.definition.id:d.notes for d in result.plan.devices}
         self.device_skins=MappingProxyType({d.id:skins.bind(d.resolved_skin(skin)) for d in studio.devices})
         for placement in result.layout.placements:
             bound=self.skin_for(placement.id.path)
@@ -102,6 +103,10 @@ class PerformanceBoard:
     def frame(self,index,fps):
         image=self.base.copy();left=index*RATE//fps;right=min(self.result.frames,(index+1)*RATE//fps)
         for i,p in enumerate(self.result.layout.placements):
+            if p.element.kind is DisplayKind.PIANO_KEYS:
+                bound=self.skin_for(p.id.path)
+                bound.renderer.piano_keys(image,bound.definition,p,self.notes[p.id.path[0]],left,right)
+                continue
             if p.element.signal is None or p.text_flow: continue
             values=self.result.signals[p.element.signal][left:right]
             end=min(len(self.levels[p.element.signal]),right//240)

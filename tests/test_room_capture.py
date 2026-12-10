@@ -193,3 +193,59 @@ class RoomCaptureTests(unittest.TestCase):
 
 
 if __name__=='__main__':unittest.main()
+
+
+class BandedRoomTests(unittest.TestCase):
+    def profile(self, **kw):
+        from submediant.room_acoustics import RoomAcoustics
+        return replace(RoomAcoustics(((.45,.7,.85),)*6,(.25,)*6,0.,(8,20,35),.3,.1),**kw)
+
+    def test_versioned_roundtrip_direction_materials_and_coupling(self):
+        from submediant import EquipmentStudioDefinition
+        from submediant.room_acoustics import CoupledSpace
+        from submediant.room_field_dsp import room_kernel
+        from scripts.check_room_comparison import compiled_document
+        import json
+        start = scene(order=1)
+        s = replace(start,acoustics=self.profile(coupled_space=CoupledSpace(.15,(.8,.6,.4),.1)),
+                    sources=(replace(start.sources[0],forward=Point3(-1,0,0),
+                                     directivity=(0.,.4,1.)),start.sources[1]))
+        self.assertEqual(s,RoomScene.from_dict(s.payload()))
+        template_path = Path('studios/session-ensemble.equipment.json')
+        authored = json.loads(template_path.read_text())
+        native = RoomScene.load('studios/rooms/abbey-road-studio-two.room.json')
+        qualified = RoomCaptureCompiler().compile(EquipmentStudioDefinition.from_dict(authored),native)
+        reloaded = EquipmentStudioDefinition.from_dict(json.loads(json.dumps(compiled_document(authored,qualified))))
+        self.assertEqual(identity(qualified),identity(reloaded))
+        rendered = RoomCaptureCompiler().compile(recording_definition(),s)
+        a = next(d for d in rendered.devices if d.id=='mic-a').arrivals[0]
+        self.assertEqual(a.field.path_bands[0],(1.,.6,0.))
+        self.assertEqual(a.field.coupled_space.delay_seconds,.15)
+        self.assertTrue(a.field.modes)
+        kernel=room_kernel(a,MicrophonePattern.OMNI)
+        self.assertTrue(np.isfinite(kernel).all())
+        no_coupling=room_kernel(replace(a,field=replace(a.field,coupled_space=None)),MicrophonePattern.OMNI)
+        self.assertGreater(len(kernel),len(no_coupling))
+        self.assertTrue(np.any(kernel[len(no_coupling):]!=0))
+        occupied = replace(s.acoustics,occupancy=1.)
+        self.assertTrue(all(x<y for x,y in zip(occupied.decay(s.room.size.xyz)[:2],
+                                              s.acoustics.decay(s.room.size.xyz)[:2])))
+
+    def test_new_capture_retains_tail_and_streams_the_same_pcm(self):
+        from submediant import EquipmentStudioConfig
+        from submediant.audio_component import BlockOptions
+        from submediant.component_model import SignalRef
+        s = replace(scene(order=1),acoustics=self.profile())
+        d = RoomCaptureCompiler().compile(recording_definition(),s)
+        baseline = recording_session(d).render()
+        mic = next(x for x in d.devices if x.id=='mic-a')
+        self.assertEqual(mic.model_version,'3')
+        self.assertEqual(mic.processing_latency_frames,160)
+        self.assertTrue(np.any(baseline.signals[SignalRef(('mic-a',),'out')][RATE//4:]!=0))
+        class Blocks(EquipmentStudioConfig):
+            def get_block_options(self):return BlockOptions(257)
+        with tempfile.TemporaryDirectory() as tmp:
+            with recording_session(d,Blocks).export(Path(tmp)/'banded.wav') as result:
+                self.assertEqual(result.wav,baseline.wav)
+                for ref in baseline.signals:
+                    np.testing.assert_allclose(result.signals[ref][:],baseline.signals[ref],atol=2e-12,rtol=0)

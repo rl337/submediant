@@ -9,9 +9,12 @@ import numpy as np
 from pyiv import Config
 from .audio_component import AudioComponent, DeviceAudio
 from .component_model import RATE, require, integer, identifier
+from .instrument_playback import CandidatePlaybackOptions
 from .instrument_description import parse_json, fields, canonical_json
 from .sonic_model import SonicModel, digest, evidence, hash_value
 from .struck_bar_response import StruckBarRenderer
+from .piano_action import PedalStruckStringKeyboard
+from .struck_string_keyboard import CoupledStruckStringKeyboard, StruckStringKeyboard, StruckStringKeyboardProfile
 from .ukulele_profile import UkuleleProfile, UkuleleBodyMode
 from .guitar_candidate import CedarGuitarModel,GuitarPhysicsModel,GuitarCandidateFactory,GuitarPhysicsCompiler,GuitarCandidateOptions
 from .equipment_dsp import GuitarFactory,GuitarStringFactory
@@ -31,7 +34,7 @@ def parse_ukulele_profile(data):
 @dataclass(frozen=True)
 class InstrumentCandidate:
     id: str
-    model: SonicModel | UkuleleProfile | CedarGuitarModel | GuitarPhysicsModel
+    model: SonicModel | UkuleleProfile | CedarGuitarModel | GuitarPhysicsModel | StruckStringKeyboardProfile
     request_identity: str
     runtime_identity: tuple[str,...]
     qualification: str
@@ -39,7 +42,9 @@ class InstrumentCandidate:
     def __post_init__(self):
         identifier(self.id);hash_value(self.request_identity);evidence(self.qualification)
         require(self.resonance is None or isinstance(self.resonance,ResonanceProfile),'Invalid resonance profile')
-        require(isinstance(self.model,(SonicModel,UkuleleProfile,CedarGuitarModel,GuitarPhysicsModel)), 'Unsupported candidate model')
+        require(isinstance(self.model,(SonicModel,UkuleleProfile,CedarGuitarModel,GuitarPhysicsModel,StruckStringKeyboardProfile)), 'Unsupported candidate model')
+        if isinstance(self.model, StruckStringKeyboardProfile):
+            require(self.resonance is None, 'Struck-string keyboard coupling is not supported')
         require(isinstance(self.runtime_identity,(tuple,list)) and 1 <= len(self.runtime_identity) <= 8, 'Missing runtime identity')
         object.__setattr__(self,'runtime_identity',tuple(self.runtime_identity))
         for value in self.runtime_identity:evidence(value)
@@ -47,10 +52,11 @@ class InstrumentCandidate:
     def family(self):
         if isinstance(self.model,CedarGuitarModel):return 'cedar-guitar'
         if isinstance(self.model,GuitarPhysicsModel):return 'physical-guitar'
+        if isinstance(self.model, StruckStringKeyboardProfile):return 'struck-string-keyboard'
         return 'struck-bar' if isinstance(self.model,SonicModel) else 'plucked-string'
     def payload(self):
         data=dict(format='submediant.instrument-candidate',version=1,id=self.id,family=self.family,
-            model=parse_json(self.model.to_json()) if isinstance(self.model,SonicModel) else (self.model.payload() if isinstance(self.model,(CedarGuitarModel,GuitarPhysicsModel)) else asdict(self.model)),
+            model=parse_json(self.model.to_json()) if isinstance(self.model,SonicModel) else (self.model.payload() if isinstance(self.model,(CedarGuitarModel,GuitarPhysicsModel)) else (self.model.payload() if isinstance(self.model, StruckStringKeyboardProfile) else asdict(self.model))),
             request_identity=self.request_identity,runtime_identity=self.runtime_identity,qualification=self.qualification)
         if self.resonance is not None:data['resonance']=self.resonance.payload()
         return data
@@ -62,23 +68,13 @@ class InstrumentCandidate:
         d=parse_json(payload)
         fields(d,('format','version','id','family','model','request_identity','runtime_identity','qualification','identity')+ (('resonance',) if 'resonance' in d else ()), 'candidate')
         require(d['format']=='submediant.instrument-candidate' and type(d['version']) is int and d['version']==1,'Unsupported candidate format')
-        require(d['family'] in ('struck-bar','plucked-string','cedar-guitar','physical-guitar'),'Unsupported candidate family')
+        require(d['family'] in ('struck-bar','plucked-string','cedar-guitar','physical-guitar','struck-string-keyboard'),'Unsupported candidate family')
         model=SonicModel.parse(canonical_json(d['model'])) if d['family']=='struck-bar' else (parse_ukulele_profile(d['model']) if d['family']=='plucked-string' else None)
         if d['family']=='cedar-guitar':model=CedarGuitarModel.parse(d['model'])
         elif d['family']=='physical-guitar':model=GuitarPhysicsModel.parse(d['model'])
+        elif d['family']=='struck-string-keyboard':model=StruckStringKeyboardProfile.parse(d['model'])
         result=cls(d['id'],model,d['request_identity'],d['runtime_identity'],d['qualification'],ResonanceProfile.parse(d['resonance']) if 'resonance' in d else None)
         require(result.identity==d['identity'],'Candidate identity mismatch');return result
-
-
-@dataclass(frozen=True)
-class CandidatePlaybackOptions:
-    max_kernel_frames: int=2400000
-    max_events: int=1024
-    max_frames: int=24000*94
-    max_strike_work: int=64000000
-    def __post_init__(self):
-        for name,hi in (('max_kernel_frames',2400000),('max_events',4096),('max_frames',24000*244),('max_strike_work',128000000)):
-            integer(getattr(self,name),1,hi,name)
 
 
 class CandidateBarBank(AudioComponent):
@@ -130,11 +126,38 @@ class CandidateFactory:
     def runtime_identity(self,model,resonance=None):
         if resonance is not None:return (*self.runtime_identity(model),ResonantInstrument.implementation_id,self.resonance.implementation_id)
         if isinstance(model,(CedarGuitarModel,GuitarPhysicsModel)):return (self.implementation_id,*self.guitars.implementation_identity(model))
+        if isinstance(model, StruckStringKeyboardProfile):
+            if model.action is not None:
+                if model.action.radiation is not None:
+                    ids = (self.implementation_id, PedalStruckStringKeyboard.implementation_id,
+                           ('submediant.piano-hammer-registers-v1' if model.action.hammer.registers
+                            else 'submediant.felt-contact-hammer-v1'), 'submediant.coherent-piano-radiation-v1')
+                    if model.action.string_scale:
+                        ids = (*ids, 'submediant.piano-wire-scale-v1')
+                    if model.action.string_scale and model.action.string_scale.bending_shear:
+                        ids = (*ids, 'submediant.piano-bending-shear-v1')
+                    if model.action.string_scale and model.action.string_scale.reflected_contact:
+                        ids = (*ids, 'submediant.piano-reflected-contact-v1')
+                    if model.action.damper_close_frames:
+                        ids = (*ids, 'submediant.piano-damper-contact-v1')
+                    return ids
+                action_id = 'submediant.felt-contact-hammer-v1' if model.action.hammer is not None else None
+                ids = (self.implementation_id, PedalStruckStringKeyboard.implementation_id)
+                if action_id:
+                    ids = (*ids, action_id)
+                if model.action.damper_close_frames:
+                    ids = (*ids, 'submediant.piano-damper-contact-v1')
+                return ids
+            renderer = CoupledStruckStringKeyboard if model.mechanics is not None else StruckStringKeyboard
+            return (self.implementation_id, renderer.implementation_id)
         return (self.implementation_id,CandidateBarBank.implementation_id,self.renderer.implementation_id) if isinstance(model,SonicModel) else (self.implementation_id,*self.ukulele.implementation_identity())
     def check(self,candidate):
         require(isinstance(candidate,InstrumentCandidate),'Expected instrument candidate')
         require(candidate.runtime_identity==self.runtime_identity(candidate.model,candidate.resonance),'Candidate requires a different runtime implementation')
-    def create_audio_component(self,candidate,resonance_controls=()):
+    def create_audio_component(self,candidate,resonance_controls=(),*,piano_pedals=()):
+        require(not piano_pedals or (isinstance(candidate, InstrumentCandidate)
+                and isinstance(candidate.model, StruckStringKeyboardProfile)
+                and candidate.model.action is not None), 'Piano pedals require a piano action profile')
         self.check(candidate)
         if candidate.resonance is not None:
             base=replace(candidate,resonance=None,runtime_identity=self.runtime_identity(candidate.model))
@@ -161,6 +184,11 @@ class CandidateFactory:
         require(not resonance_controls,'Receiver controls need a resonance profile')
         if isinstance(candidate.model,(CedarGuitarModel,GuitarPhysicsModel)):return self.guitars.create(candidate.model)
         if isinstance(candidate.model,SonicModel):return CandidateBarBank(candidate.model,self.renderer,self.options)
+        if isinstance(candidate.model, StruckStringKeyboardProfile):
+            if candidate.model.action is not None:
+                return PedalStruckStringKeyboard(candidate.model, self.options, piano_pedals)
+            renderer = CoupledStruckStringKeyboard if candidate.model.mechanics is not None else StruckStringKeyboard
+            return renderer(candidate.model, self.options)
         return self.ukulele.create(self.create_equipment_definition(candidate,candidate.id,candidate.id))
     def create_equipment_definition(self,candidate,id,label):
         self.check(candidate)
@@ -170,6 +198,8 @@ class CandidateFactory:
         if isinstance(candidate.model,UkuleleProfile):
             from .ukulele_equipment import UkuleleDefinition
             return UkuleleDefinition(id,label,level=1,profile=candidate.model)
+        require(not isinstance(candidate.model, StruckStringKeyboardProfile),
+                'Struck-string keyboards are available as standalone candidates')
         from .marimba_profile import NativeMarimbaProfile,MarimbaHitPin,response_frames
         from .marimba_equipment import MarimbaDefinition
         import scipy

@@ -34,6 +34,8 @@ class RoomIllustrator:
                 require(d.id in mics,'Room image microphone inventory disagrees')
                 arrivals=tuple(MicrophoneArrival(a.id,a.source,1,0) for a in d.arrivals)
                 values={f.name:getattr(d,f.name) for f in fields(MicrophoneDefinition) if f.name!='arrivals'}
+                if d.model_version=='3':
+                    values['model_version']='2'
                 direct.append(MicrophoneDefinition(**values,arrivals=arrivals))
             else:direct.append(d)
         template=replace(recording,devices=tuple(direct))
@@ -89,8 +91,12 @@ class RoomIllustrator:
         for i,m in enumerate(scene.microphones,1):
             d=devices[m.id];length=math.hypot(*m.forward.xyz);f=tuple(round(v/length,3) for v in m.forward.xyz)
             line(f'M{i} {d.label} · {d.pattern.value} · z={m.position.z:g} m · forward {f}')
-        y+=8;line('BOUNDARIES · effective broadband energy absorption','#e4d6ba')
-        for name,surface in zip(('x-min','x-max','y-min','y-max','floor','ceiling'),scene.room.surfaces):line(f'{name}: {surface.label} / absorption={surface.absorption:g}')
+        y+=8
+        banded=scene.acoustics
+        line('BOUNDARIES · absorption'+(' (low / mid / high)' if banded else ''),'#e4d6ba')
+        for i,(name,surface) in enumerate(zip(('x-min','x-max','y-min','y-max','floor','ceiling'),scene.room.surfaces)):
+            absorption='/'.join(f'{n:g}' for n in banded.surface_bands[i]) if banded else f'{surface.absorption:g}'
+            line(f'{name}: {surface.label} / {absorption}')
         y+=8;line('1 m grid. +x right, +y down, +z above floor. Vertical pointing uses a z marker. No unauthored stage, balcony or treatment geometry is inferred.')
         require(y<options.height-30,'Room illustration legend exceeds canvas')
         metadata=dict(format='submediant.room-illustration',version=1,sceneId=identity(scene),captureId=identity(recording),

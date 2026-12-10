@@ -18,6 +18,7 @@ class MaterialStyle(Enum):
     ANALOG = 'analog'
     DIGITAL = 'digital'
     GLOSS_WOOD = 'gloss-wood'
+    GLOSS_BLACK = 'gloss-black'
     MATTE_BLACK='matte-black'
     WHITE_RESIN='white-resin'
 
@@ -95,7 +96,7 @@ class SkinDefinition:
         _require(all(isinstance(s,str) and s.strip() for s in (self.name,self.subtitle)),'Invalid skin display text')
         _require(isinstance(self.material,MaterialStyle),'Expected typed skin material')
         if self.style is None:
-            style={MaterialStyle.ANALOG:SkinStyle.ATOMCORE,MaterialStyle.DIGITAL:SkinStyle.LED_CITY,MaterialStyle.GLOSS_WOOD:SkinStyle.GUITAR,MaterialStyle.MATTE_BLACK:SkinStyle.AMP,MaterialStyle.WHITE_RESIN:SkinStyle.BASS}[self.material]
+            style={MaterialStyle.ANALOG:SkinStyle.ATOMCORE,MaterialStyle.DIGITAL:SkinStyle.LED_CITY,MaterialStyle.GLOSS_WOOD:SkinStyle.GUITAR,MaterialStyle.GLOSS_BLACK:SkinStyle.GUITAR,MaterialStyle.MATTE_BLACK:SkinStyle.AMP,MaterialStyle.WHITE_RESIN:SkinStyle.BASS}[self.material]
             object.__setattr__(self,'style',style)
         _require(isinstance(self.style,SkinStyle),'Expected typed skin renderer family')
         _require(isinstance(self.excerpt,ExcerptPalette) and isinstance(self.full_song,FullSongPalette),'Expected typed skin palettes')
@@ -118,6 +119,12 @@ GUITAR = SkinDefinition('guitar','LACQUER GUITAR','SEMI-HOLLOW / GLOSS WOOD',Mat
                    ('#ffd374','#e8b66c','#9ee4b1','#efc78c')),
     FullSongPalette('#fff0cf','#e2be89','#ffd374','#e8b66c','#9ee4b1','#ffd374',
                     ('#ffd374','#e8b66c','#9ee4b1','#efc78c','#e9a872')),SkinStyle.GUITAR)
+PIANO = SkinDefinition('piano','POLISHED EBONY','GRAND PIANO',MaterialStyle.GLOSS_BLACK,
+    ExcerptPalette('#0e1014','#15171d','#666e7b','#f3f4f7','#acb4bf',
+                   ('#a3eaf1','#7ab8ee','#d6dce8','#94aebd')),
+    FullSongPalette('#f3f4f7','#acb4bf','#a3eaf1','#7ab8ee','#d6dce8','#a3eaf1',
+                   ('#a3eaf1','#7ab8ee','#d6dce8','#94aebd')),SkinStyle.GUITAR)
+
 DIAGNOSTIC = SkinDefinition('diagnostic','DIAGNOSTIC','EXPLICIT SIGNAL VIEW',MaterialStyle.DIGITAL,
     LED_CITY.excerpt,LED_CITY.full_song,SkinStyle.DIAGNOSTIC)
 
@@ -144,6 +151,7 @@ def resolve_skin(value: SkinDefinition | str) -> SkinDefinition:
         if value in ('atomcore','vacuum-tube-core'): return ATOMCORE
         if value=='led-city': return LED_CITY
         if value=='guitar': return GUITAR
+        if value=='piano': return PIANO
         if value=='diagnostic': return DIAGNOSTIC
         if value=='amp': return AMP
         if value=='mixer': return MIXER

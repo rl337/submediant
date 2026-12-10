@@ -1,4 +1,4 @@
-"""Unified offline lifecycle with explicit bar and plucked-string inverse problems."""
+"""Unified offline lifecycle with explicit family hypotheses and calibration policies."""
 from .string_handling import StringHandlingRenderer
 from .sympathetic_resonance import ResonanceProfile,ResonanceOptions,SympatheticResonance
 from dataclasses import dataclass, asdict, replace
@@ -15,6 +15,7 @@ from .sonic_model import SonicModel, SonicNote, digest, evidence, hash_value
 from .bar_auto_modeler import ModelRequest, BarAutoModeler, AutoModelerConfig, AutoModelerOptions, AcousticPrior, LOWER, UPPER, PARAMETERS
 from .instrument_candidate import InstrumentCandidate, CandidateFactory, CandidatePlaybackOptions, parse_ukulele_profile
 from .ukulele_profile import UkuleleProfile
+from .struck_string_keyboard import StruckStringKeyboard, StruckStringKeyboardProfile
 from .guitar_candidate import CedarGuitarModel,GuitarPhysicsModel,GuitarCandidateFactory,GuitarPhysicsCompiler,GuitarCandidateOptions
 from .guitar_modeling import GuitarModelingAdapter
 from .equipment_dsp import GuitarFactory,GuitarStringFactory
@@ -80,7 +81,7 @@ class ModelDerivation:
 class ModelingRequest:
     id: str
     description: str
-    hypothesis: ModelRequest | SonicModel | UkuleleProfile | CedarGuitarModel | GuitarPhysicsModel
+    hypothesis: ModelRequest | SonicModel | UkuleleProfile | CedarGuitarModel | GuitarPhysicsModel | StruckStringKeyboardProfile
     physical_evidence: str
     method: str
     observation: str
@@ -91,13 +92,16 @@ class ModelingRequest:
         identifier(self.id);evidence(self.description);evidence(self.physical_evidence)
         require(self.resonance is None or isinstance(self.resonance,ResonanceProfile),'Invalid resonance description')
         if self.resonance is not None:require(self.method=='none','Coupling fit needs interaction recordings and is not implemented')
-        require(isinstance(self.hypothesis,(ModelRequest,SonicModel,UkuleleProfile,CedarGuitarModel,GuitarPhysicsModel)),'Unsupported physical hypothesis')
+        require(isinstance(self.hypothesis,(ModelRequest,SonicModel,UkuleleProfile,CedarGuitarModel,GuitarPhysicsModel,StruckStringKeyboardProfile)),'Unsupported physical hypothesis')
         methods=('none','bar-acoustics-v1') if isinstance(self.hypothesis,ModelRequest) else (('none','effective-bar-acoustics-v1') if isinstance(self.hypothesis,SonicModel) else ('none','ukulele-source-v1'))
         if isinstance(self.hypothesis,CedarGuitarModel):methods=('none','cedar-grid-v1')
         elif isinstance(self.hypothesis,GuitarPhysicsModel):methods=('none','guitar-physics-grid-v1')
+        elif isinstance(self.hypothesis, StruckStringKeyboardProfile):
+            methods = ('none',)
+            require(self.resonance is None, 'Struck-string keyboard coupling is not supported')
         require(self.method in methods,'Unsupported family calibration method')
         require(self.observation in ('identity','synth-highpass-190hz'),'Unsupported observation model')
-        require(isinstance(self.hypothesis,UkuleleProfile) or self.observation=='identity','Bar calibration requires identity observation')
+        require(isinstance(self.hypothesis,UkuleleProfile) or self.observation=='identity','This family requires identity observation')
         integer(self.max_evaluations,1,40,'optimizer evaluation limit')
         require(self.derivation is None or isinstance(self.derivation,ModelDerivation),'Expected typed derivation')
         if isinstance(self.hypothesis,ModelRequest):
@@ -109,6 +113,8 @@ class ModelingRequest:
             hypothesis=dict(family='effective-struck-bar',model=parse_json(self.hypothesis.to_json()))
         elif isinstance(self.hypothesis,(CedarGuitarModel,GuitarPhysicsModel)):
             hypothesis=dict(family='cedar-guitar' if isinstance(self.hypothesis,CedarGuitarModel) else 'physical-guitar',profile=self.hypothesis.payload())
+        elif isinstance(self.hypothesis, StruckStringKeyboardProfile):
+            hypothesis = dict(family='struck-string-keyboard', profile=self.hypothesis.payload())
         else:
             hypothesis=dict(family='effective-plucked-string',dimensions=dict(length_m=None,tension_n=None,linear_density_kg_m=None),profile=asdict(self.hypothesis))
         data=dict(format='submediant.physical-modeling-request',version=1,id=self.id,description=self.description,
@@ -138,6 +144,9 @@ class ModelingRequest:
         elif h.get('family') in ('cedar-guitar','physical-guitar'):
             fields(h,('family','profile'),'guitar hypothesis')
             hypothesis=(CedarGuitarModel if h['family']=='cedar-guitar' else GuitarPhysicsModel).parse(h['profile'])
+        elif h.get('family') == 'struck-string-keyboard':
+            fields(h, ('family', 'profile'), 'struck-string keyboard hypothesis')
+            hypothesis = StruckStringKeyboardProfile.parse(h['profile'])
         else:raise ValueError('Unsupported physical family')
         fields(d['calibration'],('method','observation','max_evaluations'),'calibration policy')
         derivation=None
@@ -238,6 +247,31 @@ class PhysicalModeler:
             return request.hypothesis,dict(source='Inherited concrete modal responses',frequency_policy='Preserved concrete frequencies; geometry unknown',
                 equations='Sum of damped modal responses through the declared contact kernel; see candidate responses and archived struck_bar_response.py.',
                 omitted=['geometry reconstruction','material identification','coupled resonators'])
+        if isinstance(request.hypothesis, StruckStringKeyboardProfile) and request.hypothesis.mechanics is not None:
+            return request.hypothesis, dict(
+                renderer=self.factory.runtime_identity(request.hypothesis)[1],
+                runtime=self.factory.runtime_identity(request.hypothesis),
+                equations='Piecewise-linear tuning, unison, strike position and temporal-force width by MIDI key. '
+                          'Stiff-string modes with fast/slow exponential decay drive a causal finite damped-mode '
+                          'soundboard response. Damper attenuation precedes radiation and operates per key.',
+                piano_action=('Binary sustain, sostenuto, una corda and silent key gates with bounded one-way '
+                              'frequency-matched sympathetic strings.' if request.hypothesis.action is not None else None),
+                coherent_radiation=('Fixed-bridge SI force drives a finite phase-aware panel response. '
+                                    'The fitted direction is built into its radiation impulse response.'
+                                    if request.hypothesis.action and request.hypothesis.action.radiation else None),
+                felt_contact=('Finite nonlinear compression against the impedance of two outgoing string waves. '
+                              'The resulting normalized force drives causal damped string modes.'
+                              if request.hypothesis.action and request.hypothesis.action.hammer else None),
+                omitted=['measured bridge admittance', 'two-way coupling', 'half pedal', 'measured felt force'])
+        if isinstance(request.hypothesis, StruckStringKeyboardProfile):
+            return request.hypothesis, dict(
+                renderer=StruckStringKeyboard.implementation_id,
+                frequency_policy='Equal-tempered MIDI anchors; f_n = n*f_1*sqrt((1+B*n²)/(1+B)); unisons offset in cents.',
+                equations='Hammer position weights sin(pi*n*x); velocity shortens the effective contact duration and scales force. '
+                          'Gaussian contact spectrum and broad soundboard magnitude weights shape damped sinusoidal string modes. '
+                          'Mode decay uses ln(1000)*(1+slope*(n²-1))/T60. Note-off applies a cosine damper release.',
+                omitted=['measured dimensions', 'hammer/string contact simulation', 'two-way bridge coupling',
+                         'sympathetic resonance', 'sustain pedal', 'corpus calibration'])
         p=request.hypothesis
         modes={str(pitch):[asdict(m) for m in self.strings.compiler.modes(p,pitch)] for pitch in sorted({s+f for s in p.tuning for f in range(p.frets+1)})}
         return p,dict(compiler=self.strings.compiler.implementation_id,body=self.strings.body.implementation_id,modes=modes,
@@ -332,6 +366,8 @@ class PhysicalModeler:
         request=ModelingRequest.parse(request.to_json()) # Validate programmatic derivation too.
         if cancel():raise InterruptedError('Modeling cancelled')
         require(request.resonance is None or corpus is None,'Coupling comparisons require explicit availability and interaction probes; isolated corpus path is unsupported')
+        is_keyboard = isinstance(request.hypothesis, StruckStringKeyboardProfile)
+        require(not is_keyboard or corpus is None, 'Struck-string keyboard corpus comparison is not supported')
         entries=() if corpus is None else corpus.entries
         active=tuple(e for e in entries if e.role!='reserved')
         # Validate ALL metadata before any corpus contents or DSP are accessed.
@@ -394,7 +430,7 @@ class PhysicalModeler:
             physics=physics,resonance=None if request.resonance is None else dict(profile=request.resonance.payload(),implementation=self.factory.resonance.implementation_id,
                 equation='h[k]=(1-r)*r^k*cos(2*pi*f*k/RATE), k=0..ceil(T60*RATE)-1; r=exp(-ln(1000)/(T60*RATE)). Explicit sparse feed-forward observation routes. No backreaction or mechanical energy-conservation claim.'),fit=fit,parameter_provenance=provenance,comparisons=rows,reserved=[asdict(e) for e in entries if e.role=='reserved'],
             corpus_reader=self.reader.implementation_id,diagnostics=self.timbre.implementation_id,
-            objective=self.bars.features.implementation_id if is_bar else self.string_features.implementation_id,
+            objective=None if is_keyboard else (self.bars.features.implementation_id if is_bar else self.string_features.implementation_id),
             observation=request.observation,comparison_render_calls=2*len(rows)+sum('starting_point' in row and 'unavailable' not in row['starting_point'] for row in rows),
             options=dict(modeling=asdict(self.options),bar_fit=asdict(self.bars.options),playback=asdict(self.factory.options)),
             qualification=qualifier,limitations=['Aligned isolated-note PCM corpus only; no automatic segmentation or performance transcription.',

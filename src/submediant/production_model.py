@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from enum import Enum
 from pathlib import PurePosixPath
-from .component_model import require, identifier, integer, number, record, typed_tuple, RATE, MAX_FRAMES
+from .component_model import require, identifier, integer, number, record, typed_tuple, RATE, MAX_RENDER_FRAMES, MAX_RENDER_TAIL_FRAMES
 from .session_equipment import MixerChannel
 
 
@@ -97,8 +97,8 @@ class CaptureTrack:
     origin_frame: int=0
     def __post_init__(self):
         identifier(self.id);identifier(self.source_device);identifier(self.source_port)
-        integer(self.frames,1,MAX_FRAMES+RATE*4,'capture extent')
-        integer(self.tail_frames,0,RATE*4,'capture tail');integer(self.origin_frame,0,0,'capture origin')
+        integer(self.frames,1,MAX_RENDER_FRAMES,'capture extent')
+        integer(self.tail_frames,0,MAX_RENDER_TAIL_FRAMES,'capture tail');integer(self.origin_frame,0,0,'capture origin')
 
 
 @dataclass(frozen=True)
@@ -165,7 +165,7 @@ class Artifact:
         for c in self.channels:identifier(c)
         require(len(set(self.channels))==len(self.channels),'Duplicate channel names')
         object.__setattr__(self,'channels',tuple(self.channels))
-        integer(self.frames,1,MAX_FRAMES+RATE*4,'artifact extent');integer(self.sample_rate,RATE,RATE,'artifact clock')
+        integer(self.frames,1,MAX_RENDER_FRAMES,'artifact extent');integer(self.sample_rate,RATE,RATE,'artifact clock')
         integer(self.origin_frame,0,0,'artifact origin')
         require(self.dtype=={'capture':'<f8','mix':'<f8','measurement':'json','listening':'<i2'}[self.role],'Invalid artifact dtype')
 

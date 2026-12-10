@@ -36,3 +36,12 @@ class BandlimitedRoomMicrophoneFactory:
         children={a.id:BandlimitedArrivalAudio(a.paths,definition.pattern) for a in definition.arrivals}
         children.update(sum=SumAudio(),capsule=MicrophoneResponseAudio(definition))
         return CompositeAudioComponent(definition.component,children)
+
+
+class BandedRoomMicrophoneFactory:
+    implementation_id='submediant.banded-room-microphone-v3'
+    def create(self,definition):
+        from .room_field_dsp import RoomFieldArrivalAudio
+        children={a.id:RoomFieldArrivalAudio(a,definition.pattern) for a in definition.arrivals}
+        children.update(sum=SumAudio(),capsule=MicrophoneResponseAudio(definition))
+        return CompositeAudioComponent(definition.component,children)

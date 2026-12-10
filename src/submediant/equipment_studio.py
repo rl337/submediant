@@ -13,6 +13,8 @@ from pyiv.errors import CreationError
 
 from .component_model import require
 from .performance_model import MusicalSong,PerformanceBinding
+from .piano_equipment import PianoFactory
+from .instrument_playback import CandidatePlaybackOptions
 from .equipment_model import EquipmentStudioDefinition
 from .xylophone_dsp import XylophoneFactory,XylophoneKernelProvider,XylophonePreparationOptions
 from .marimba_dsp import MarimbaFactory,MarimbaKernelProvider,MarimbaPreparationOptions,MarimbaResponseRenderer
@@ -29,7 +31,7 @@ from .tabletop_board import TabletopBoardFactory
 from .performance_spool import SpoolingExecutor
 from .signal_spool import SpoolOptions
 from .audio_component import BlockOptions
-from .equipment_dsp import MicrophoneFactory,StereoMixerFactory,RoomMicrophoneFactory,BandlimitedMicrophoneFactory,BandlimitedRoomMicrophoneFactory
+from .equipment_dsp import MicrophoneFactory,StereoMixerFactory,RoomMicrophoneFactory,BandlimitedMicrophoneFactory,BandlimitedRoomMicrophoneFactory,BandedRoomMicrophoneFactory
 from .parameter_bindings import ParameterResolver
 from .percussion_factory import PercussionKitFactory
 from .percussion_config import PercussionConfig
@@ -184,6 +186,10 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
     def get_room_microphone_factory_class(self): return RoomMicrophoneFactory
     def get_bandlimited_microphone_factory_class(self): return BandlimitedMicrophoneFactory
     def get_bandlimited_room_microphone_factory_class(self): return BandlimitedRoomMicrophoneFactory
+    def get_banded_room_microphone_factory_class(self): return BandedRoomMicrophoneFactory
+    def get_piano_factory_class(self):return PianoFactory
+    def get_piano_playback_options(self):
+        return CandidatePlaybackOptions(max_events=4096,max_strike_work=384000000,max_frames=24000*244)
     def get_stereo_mixer_factory_class(self): return StereoMixerFactory
     def get_layout_class(self): return PerformanceLayout
     def get_cable_policy(self): return CablePolicy()
@@ -234,13 +240,15 @@ class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
         self.register_instance(BowedInterpretationOptions,self._bowed_options_override)
         self.register_instance(SpoolOptions,self.get_spool_options())
         self.register_instance(BlockOptions,self.get_block_options())
+        self.register_instance(CandidatePlaybackOptions,self.get_piano_playback_options())
+        self.register(PianoFactory,self.get_piano_factory_class(),singleton=True)
         self.register_instance(CablePolicy,self.get_cable_policy())
         self.register_instance(MusicalSong,self.song)
         self.register_instance(EquipmentStudioDefinition,self.studio)
         self.register_instance(PerformanceBinding,self.binding)
         for contract,implementation in ((BowedInstrumentFactory,self.get_bowed_factory_class()),(BowedPerformer,self.get_bowed_performer_class()),(PerformanceInterpreter,self.get_performance_interpreter_class()),(ParameterResolver,self.get_parameter_resolver_class()),(GuitarStringFactory,self.get_guitar_string_factory_class()),(GuitarFactory,self.get_guitar_factory_class()),(DrumKitFactory,self.get_drum_kit_factory_class()),
             (AmplifierFactory,self.get_amp_factory_class()),(CabinetFactory,self.get_cabinet_factory_class()),(RoomFactory,self.get_room_factory_class()),
-            (MixerFactory,self.get_mixer_factory_class()),(MicrophoneFactory,self.get_microphone_factory_class()),(RoomMicrophoneFactory,self.get_room_microphone_factory_class()),(BandlimitedMicrophoneFactory,self.get_bandlimited_microphone_factory_class()),(BandlimitedRoomMicrophoneFactory,self.get_bandlimited_room_microphone_factory_class()),(StereoMixerFactory,self.get_stereo_mixer_factory_class()),(SpoolingExecutor,self.get_spooling_executor_class()),(PerformanceLayout,self.get_layout_class()),(PerformanceRenderer,self.get_renderer_class()),
+            (MixerFactory,self.get_mixer_factory_class()),(MicrophoneFactory,self.get_microphone_factory_class()),(RoomMicrophoneFactory,self.get_room_microphone_factory_class()),(BandlimitedMicrophoneFactory,self.get_bandlimited_microphone_factory_class()),(BandlimitedRoomMicrophoneFactory,self.get_bandlimited_room_microphone_factory_class()),(BandedRoomMicrophoneFactory,self.get_banded_room_microphone_factory_class()),(StereoMixerFactory,self.get_stereo_mixer_factory_class()),(SpoolingExecutor,self.get_spooling_executor_class()),(PerformanceLayout,self.get_layout_class()),(PerformanceRenderer,self.get_renderer_class()),
             (TabletopBoardFactory,self.get_tabletop_board_factory_class()),(PerformancePlanner,PerformancePlanner),(EquipmentFactories,EquipmentFactories),(PerformanceVideo,self.get_video_class()),(PerformanceBoardFactory,self.get_board_factory_class()),
             (VideoEncoder,self.get_video_encoder_class()),(EquipmentSession,self.get_session_class())):
             self.register(contract,implementation,singleton=True)

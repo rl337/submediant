@@ -80,21 +80,44 @@ def audit(output):
     print('Verified artifact integrity; acoustic acceptance and provenance claims require review.')
 
 
-def audition(candidate_path,output,controls_path=None):
+def audition(candidate_path,output,controls_path=None,pedals_path=None):
     from submediant.performance_model import Note
     from submediant.marimba_profile import response_frames
     from submediant.sonic_model import SonicModel
+    from submediant.struck_string_keyboard import StruckStringKeyboardProfile
     candidate=InstrumentCandidate.parse(read_json(candidate_path));factory=get_injector(CandidateConfig()).inject(CandidateFactory)
+    from submediant.instrument_description import parse_json,fields,canonical_json
+    pedals = ()
+    if pedals_path is not None:
+        from submediant.piano_action import PianoPedal
+        require(isinstance(candidate.model, StruckStringKeyboardProfile) and candidate.model.action is not None,
+                'Piano pedals require a piano action profile')
+        data = parse_json(read_json(pedals_path))
+        require(isinstance(data,list) and len(data)<=512, 'Expected bounded piano pedal events')
+        pedals = tuple(PianoPedal.parse(row) for row in data)
     if isinstance(candidate.model,SonicModel):
         notes=tuple(Note(f'n-{i}',i*18000,6000,n.pitch,.7,f'bar-{n.pitch}') for i,n in enumerate(candidate.model.notes))
         frames=max(n.start_frame+response_frames(row.response) for n,row in zip(notes,candidate.model.notes))
+    elif isinstance(candidate.model, StruckStringKeyboardProfile):
+        profile = candidate.model
+        width = profile.high_pitch - profile.low_pitch
+        # Separate registers, followed by an overlapping chord and key release.
+        events = [(i * 18000, 12000, profile.low_pitch + width * step // 5, velocity)
+                  for i, (step, velocity) in enumerate(((0, .72), (2, .34), (2, .9), (5, .72)))]
+        chord = sorted({profile.low_pitch + width * step // 12 for step in (5, 6, 7, 8)})
+        events.extend((72000 + i * 280, 36000 - i * 280, pitch, .65) for i, pitch in enumerate(chord))
+        notes = tuple(Note(f'n-{i}', start, gate, pitch, velocity, f'key-{pitch}')
+                      for i, (start, gate, pitch, velocity) in enumerate(events))
+        keyboard = factory.create_audio_component(candidate, piano_pedals=pedals)
+        frames = max(n.end_frame + keyboard.tail_frames(n.pitch) for n in notes)
+        if pedals:
+            frames = max(frames, max(p.frame for p in pedals) + keyboard.tail_frames(profile.low_pitch))
     else:
         notes=tuple(Note(f'n-{i}',i*36000,24000,p,.7,f'string-{i+1}') for i,p in enumerate(candidate.model.tuning))
         from submediant.guitar_candidate import GuitarPhysicsModel
         tail=candidate.model.release_frames+127 if isinstance(candidate.model,GuitarPhysicsModel) else factory.create_equipment_definition(candidate,candidate.id,candidate.id).tail_frames
         frames=max(n.end_frame for n in notes)+tail
     from submediant.sympathetic_resonance import ResonanceControl
-    from submediant.instrument_description import parse_json,fields,canonical_json
     controls=[]
     if controls_path is not None:
         data=parse_json(read_json(controls_path));require(isinstance(data,list) and len(data)<=4096,'Expected bounded availability controls')
@@ -102,15 +125,24 @@ def audition(candidate_path,output,controls_path=None):
             fields(row,('frame','voice','open'),'availability control');controls.append(ResonanceControl(**row))
     if candidate.resonance is not None:frames+=candidate.resonance.tail_frames
     require(frames<=24000*94,'Audition exceeds output budget')
-    component=factory.create_audio_component(candidate,tuple(controls))
+    component=factory.create_audio_component(candidate,tuple(controls),piano_pedals=pedals)
     samples=component.process(notes,{},frames).outputs['out']
     wav_file(output,samples)
-    print(json.dumps(dict(candidate_identity=candidate.identity,performance_identity=sha256(canonical_json(dict(candidate=candidate.identity,notes=[asdict(n) for n in notes],controls=[asdict(c) for c in controls],frames=frames)).encode()).hexdigest(),frames=frames,peak=float(abs(samples).max()),wav_sha256=sha256(output.read_bytes()).hexdigest())))
+    print(json.dumps(dict(candidate_identity=candidate.identity,performance_identity=sha256(canonical_json(dict(candidate=candidate.identity,notes=[asdict(n) for n in notes],controls=[asdict(c) for c in controls],frames=frames,**({'piano_pedals':[asdict(p) for p in pedals]} if pedals else {}))).encode()).hexdigest(),frames=frames,peak=float(abs(samples).max()),wav_sha256=sha256(output.read_bytes()).hexdigest())))
 
 
 def example(family,output):
     from submediant.bar_auto_modeler import ModelRequest,UNKNOWN
     from submediant.ukulele_profile import load_ukulele_profile
+    if family == 'piano':
+        from submediant.struck_string_keyboard import piano_profile
+        request = ModelingRequest(
+            'experimental-piano', 'Acoustic piano with hammer-excited stiff strings', piano_profile(),
+            'Illustrative effective coefficients and standard 88-key compass. Physical dimensions and material properties are unknown.',
+            'none', 'identity', 1)
+        write_new(output, request.payload())
+        print(output)
+        return
     if family=='bar':
         hypothesis=ModelRequest(json.dumps(dict(format='submediant.bar-model-request',version=1,modelId='experimental-bar',
             physicalModel=dict(family='undercut-elastic-bar',boundary='free-free',shape=dict(depth_fraction=.58,span_fraction=.64,flat_fraction=.25),
@@ -160,14 +192,17 @@ def derive(base_path,overrides_path,output):
 
 def main(argv):
     parser=argparse.ArgumentParser(description=__doc__);commands=parser.add_subparsers(dest='action',required=True)
-    p=commands.add_parser('example');p.add_argument('family',choices=('bar','ukulele'));p.add_argument('output',type=Path)
+    p=commands.add_parser('example');p.add_argument('family',choices=('bar','ukulele','piano'));p.add_argument('output',type=Path)
     p=commands.add_parser('seed');p.add_argument('kind',choices=('marimba','ukulele','candidate','cedar','guitar-physics'));p.add_argument('output',type=Path);p.add_argument('--candidate',type=Path)
     p=commands.add_parser('derive');p.add_argument('base',type=Path);p.add_argument('overrides',type=Path);p.add_argument('output',type=Path)
     p=commands.add_parser('validate');p.add_argument('request',type=Path)
     p=commands.add_parser('build');p.add_argument('request',type=Path);p.add_argument('output',type=Path);p.add_argument('--corpus',type=Path)
     p=commands.add_parser('audit');p.add_argument('output',type=Path)
-    p=commands.add_parser('audition');p.add_argument('candidate',type=Path);p.add_argument('output',type=Path);p.add_argument('--resonance-controls',type=Path)
+    p=commands.add_parser('audition');p.add_argument('candidate',type=Path);p.add_argument('output',type=Path);p.add_argument('--resonance-controls',type=Path);p.add_argument('--piano-pedals',type=Path)
     p=commands.add_parser('from-template');p.add_argument('parent',type=Path);p.add_argument('derivation',type=Path);p.add_argument('output',type=Path);p.add_argument('--id',required=True);p.add_argument('--description',required=True);p.add_argument('--method',choices=('none','guitar-physics-grid-v1','ukulele-source-v1'),default='none')
+    p=commands.add_parser('piano-score');p.add_argument('candidate',type=Path);p.add_argument('score',type=Path);p.add_argument('pedals',type=Path);p.add_argument('output',type=Path)
+    p.add_argument('--performance-mode',choices=('normal','non-expressive','awkward','goat'),default='normal')
+    p=commands.add_parser('piano-action-study');p.add_argument('candidate',type=Path);p.add_argument('output',type=Path)
     p=commands.add_parser('audit-template');p.add_argument('bundle',type=Path)
     p=commands.add_parser('build-template');p.add_argument('bundle',type=Path);p.add_argument('output',type=Path);p.add_argument('--corpus',type=Path)
     args=parser.parse_args(argv)
@@ -180,6 +215,13 @@ def main(argv):
     elif args.action=='build-template':
         from scripts.template_requests import build_template
         build_template(args.bundle,args.output,args.corpus)
+    elif args.action=='piano-score':
+        from scripts.piano_score import render_score
+        from submediant.phrase_directions import PerformanceMode
+        render_score(args.candidate,args.score,args.pedals,args.output,PerformanceMode(args.performance_mode))
+    elif args.action=='piano-action-study':
+        from scripts.piano_action_study import action_study
+        action_study(args.candidate,args.output)
     elif args.action=='example':example(args.family,args.output)
     elif args.action=='seed':seed(args.kind,args.output,args.candidate)
     elif args.action=='derive':derive(args.base,args.overrides,args.output)
@@ -187,4 +229,4 @@ def main(argv):
         request=ModelingRequest.parse(read_json(args.request));print(request.identity)
     elif args.action=='build':build(args.request,args.output,args.corpus)
     elif args.action=='audit':audit(args.output)
-    else:audition(args.candidate,args.output,args.resonance_controls)
+    else:audition(args.candidate,args.output,args.resonance_controls,args.piano_pedals)

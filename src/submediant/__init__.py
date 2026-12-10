@@ -74,6 +74,8 @@ from .marimba_equipment import MarimbaDefinition
 __all__+=('MarimbaDefinition',)
 from .ukulele_equipment import UkuleleDefinition
 __all__+=('UkuleleDefinition',)
+from .piano_equipment import PianoDefinition
+__all__+=('PianoDefinition',)
 
 from .panel_arrangement import RowContainer,ColumnContainer,DisplayItem,ChildPanelItem,ChildPanels
 from .component_model import DisplayOrientation
