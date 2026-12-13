@@ -25,6 +25,13 @@ Python examples
 * `Result lifetime and verification <https://rl337.org/submediant/python-api.html#result-lifetime>`_
 * `Extend studio implementations <https://rl337.org/submediant/python-api.html#extending-studios>`_
 
+* `Ongoing Foley work <https://rl337.org/submediant/foley.html#foley-work>`_
+* `Riverbed production <https://rl337.org/submediant/foley.html#riverbed-production>`_
+* `Reproduce the Foley example <https://rl337.org/submediant/foley.html#foley-reproduction>`_
+
+* `Production cards <https://rl337.org/submediant/production-cards/index.html>`_
+* `Riverbed Resonance production card <https://rl337.org/submediant/production-cards/riverbed-resonance.html>`_
+
 API reference
 -------------
 

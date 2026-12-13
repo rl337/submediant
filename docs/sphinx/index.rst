@@ -12,6 +12,13 @@ Python program. See :doc:`cli` for audio, video, and album commands. The
 :doc:`api` groups the public classes by role; :doc:`documentation-links` lists
 stable addresses for articles.
 
+Featured Foley production
+-------------------------
+
+:doc:`production-cards/riverbed-resonance` features the official production card.
+:doc:`foley` follows the original riverbed film from bottle-and-can resonance
+studies to a song with wet-sand rain and a camera-following stereo mix.
+
 Getting started
 ---------------
 
@@ -41,6 +48,8 @@ distinction between local execution and CI.
    effects-pedals
    modeled-piano
    modeled-rooms
+   foley
+   production-cards/index
    api
    documentation-links
    contributing

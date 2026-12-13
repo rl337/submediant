@@ -1,0 +1,45 @@
+{
+  "title": "Riverbed Resonance",
+  "author": "Richard Lee",
+  "promotionDate": "2026-12-13",
+  "rights": "Original composition and resolved creative camera/placement/contact data deliberately promoted by the author as a Submediant Foley example. No recorded samples or third-party film assets included.",
+  "environment": "open field along a riverbed; cave-named originals are historical",
+  "durationSeconds": 216,
+  "clockHz": 48000,
+  "pictureFps": 24,
+  "acceptedMovieSha256": "171ab9cc603f81f2664b017e01702e43917d25af89c8919cbe6769bfabe8c82e",
+  "acceptedWaxworksSceneFingerprint": "8233951d43f20acd097e76dc69e1dabe94bb5c40e047f50a9e586c473f11c010",
+  "originalCompositionSha256": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8",
+  "monoSourcePlanSha256": "3d15c71ab254b3d6ba3d560d3b30140d05cdf4b6ce9ad944b321a76d22a01b9f",
+  "originalPortableParentMasterSha256": "b4882b02297706d29feda68fcb08afc7794f2a7e8e081b260e95e1dbf243f770",
+  "historicalValidation": {
+    "decodedSourcePcmTolerance": 1.800060272216797e-07,
+    "videoPacketsAndTimestampsUnchanged": true,
+    "aacLagSamples": 0,
+    "notes": "Verified on local accepted production before promotion; film and original parent PCM are not required to run the example."
+  },
+  "inputs": {
+    "camera.json": "c25c4e1d9fa95b6d9cc1b6c1c2e20af8cea8eac5247cef3df934301075451b6b",
+    "layout.json": "0356651d9c805c6039d695e87464c33b9b0c98e7e683b220fc48ecdc8a81136a",
+    "composition.json": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8",
+    "contacts.json": "8b41ad2803abc2e99dcdbb7e8329ce639e30ff80dee0189449f65b7826ac32d1"
+  },
+  "referenceRuntime": {
+    "python": "3.13.18",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "pyiv": "1.1.1"
+  },
+  "reproducibilityScope": "Exact source-plan and PCM identity verified in this runtime; no claim of bit-identical floating-point output across all platforms or library versions.",
+  "historicalTitle": "Cave of Small Hours",
+  "productionId": "riverbed-001",
+  "titleNote": "Official display title changed 2026-12-13. Frozen composition title and all original hashes remain historical evidence.",
+  "reviewedSynthesisSources": {
+    "examples/foley/riverbed/render.py": "9327c1bc6624c533bc3f6c608ef062c93d4e922f18cbb0b8bc977082a8caeb58",
+    "examples/foley/riverbed/ground_rain.py": "a2a1b34e649724f4eb805439ddc5a277575bcf915e4e7e06d4134d35a842e096",
+    "scripts/luthier_vessel_study.py": "52c87e7b21d9b14e6fddeeb70150ba69fdfbd1f49f7d79836a68f20459e4794a",
+    "src/submediant/luthier_vessels.py": "e069c0c98b286a99e180f2d13ca0dc243b280626013838448b68c02d45c4b472",
+    "src/submediant/luthier_can_contact.py": "ddfdf5d6dae512b8c8b4ef2923f70e589542399fc32793ffd02efc11f8b6fb5a",
+    "src/submediant/component_model.py": "34c6bd0a69cce81e0dbb07375cfed8decc706b3408f3d3158650242ec21a7bdd"
+  }
+}

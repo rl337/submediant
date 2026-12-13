@@ -9,6 +9,15 @@ pipeline: physical descriptions, optional reference corpora, performance-matched
 studies and reference-energy percentile diagnostics.
 Start with `python3 scripts/instrument_study.py luthier --help`.
 
+## Foley production
+
+[*Riverbed Resonance*](docs/guides/foley-riverbed-production.md) turns drips,
+wind-driven bottles, tins and wet-sand rain into a 3:36 riverbed film score.
+The [reproducible example](examples/foley/riverbed/README.md) includes the original
+composition and camera-following stereo mix as part of our ongoing Foley work.
+[Production cards](https://rl337.org/submediant/production-cards/index.html) collect
+notes, experiments, short audio examples and permanent video-credit links.
+
 ## Run
 
 Python 3.10+; installation includes NumPy, SciPy, and pyiv for audio. The current setup uses a local Python virtual environment; the repository does not provide a Dockerfile or Compose service. Install the optional video extra and FFmpeg separately to render MP4. See the [runtime setup guide](https://rl337.org/submediant/runtime-setup.html).

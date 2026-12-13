@@ -1,0 +1,67 @@
+{
+  "productionId": "riverbed-001",
+  "title": "Riverbed Resonance",
+  "permalink": "https://rl337.org/submediant/production-cards/riverbed-resonance.html",
+  "waxworksPermalink": "https://rl337.org/waxworks/productions/001-riverbed.html",
+  "edition": "riverbed-camera-v5",
+  "musicSeconds": 216,
+  "pictureFps": 24,
+  "creditSeconds": {
+    "waxworks": 5,
+    "submediant": 5
+  },
+  "clips": [
+    {
+      "id": "emergence",
+      "startSeconds": 12,
+      "durationSeconds": 8,
+      "label": "The scattered drips find a melody"
+    },
+    {
+      "id": "sad",
+      "startSeconds": 32,
+      "durationSeconds": 8,
+      "label": "Sad glass phrases"
+    },
+    {
+      "id": "anger",
+      "startSeconds": 96,
+      "durationSeconds": 8,
+      "label": "Angry tins and dissonant glass"
+    },
+    {
+      "id": "return",
+      "startSeconds": 170,
+      "durationSeconds": 8,
+      "label": "Sadness returns"
+    },
+    {
+      "id": "ending",
+      "startSeconds": 208,
+      "durationSeconds": 8,
+      "label": "Last contacts and silence"
+    }
+  ],
+  "comparisons": [
+    {
+      "id": "can-original",
+      "durationSeconds": 2,
+      "label": "Earlier can hypothesis"
+    },
+    {
+      "id": "can-refined",
+      "durationSeconds": 2,
+      "label": "Refined can hypothesis"
+    },
+    {
+      "id": "rain-bright",
+      "durationSeconds": 5,
+      "label": "Earlier bright ground-rain hypothesis"
+    },
+    {
+      "id": "rain-sand",
+      "durationSeconds": 5,
+      "label": "Muffled wet-sand hypothesis"
+    }
+  ]
+}

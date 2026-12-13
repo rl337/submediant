@@ -1,7 +1,12 @@
 {
   "index.html": [],
-  "modeled-piano.html": ["modeled-piano"],
-  "modeled-rooms.html": ["modeled-rooms", "native-room-previews"],
+  "modeled-piano.html": [
+    "modeled-piano"
+  ],
+  "modeled-rooms.html": [
+    "modeled-rooms",
+    "native-room-previews"
+  ],
   "api.html": [
     "module-submediant",
     "submediant.PianoDefinition",
@@ -769,5 +774,22 @@
     "component-presentation",
     "component-painting",
     "widget-stereo-level"
+  ],
+  "foley.html": [
+    "foley-work",
+    "riverbed-production",
+    "foley-reproduction",
+    "foley-modeling-limits"
+  ],
+  "production-cards/index.html": [
+    "production-cards"
+  ],
+  "production-cards/riverbed-resonance.html": [
+    "riverbed-resonance",
+    "riverbed-production-notes",
+    "riverbed-listen",
+    "riverbed-experiments",
+    "riverbed-editions",
+    "riverbed-credit-assets"
   ]
 }
