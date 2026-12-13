@@ -780,5 +780,16 @@
     "riverbed-production",
     "foley-reproduction",
     "foley-modeling-limits"
+  ],
+  "production-cards/index.html": [
+    "production-cards"
+  ],
+  "production-cards/riverbed-resonance.html": [
+    "riverbed-resonance",
+    "riverbed-production-notes",
+    "riverbed-listen",
+    "riverbed-experiments",
+    "riverbed-editions",
+    "riverbed-credit-assets"
   ]
 }

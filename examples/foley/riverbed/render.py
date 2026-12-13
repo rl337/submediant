@@ -209,13 +209,13 @@ def render(out,start=0.,seconds=None):
     # The supplied resolved score and accepted contact/camera data remain timing authority.
     for name in ['composition.json','camera.json','layout.json','contacts.json']:
         shutil.copy2(HERE/'data'/name,out/name)
-    save(out/'animation-timeline.json',dict(format='submediant.riverbed-example',version=1,clockHz=CLOCK,durationFrames=216*CLOCK,pictureRate=[24,1],pictureFrameOneAtSample=0,composition='composition.json',contacts='contacts.json',camera='camera.json',layout='layout.json',spatialControls='spatial-controls.npz',wind=score['wind'],sections=score['sections'],master='master.wav',stems={k:k+'.wav' for k in tracks},notes='Supplied example interchange, not a general Waxworks importer; no Doppler or propagation delay. World metres, Z up.'))
+    save(out/'animation-timeline.json',dict(format='submediant.riverbed-example',version=1,title=provenance['title'],clockHz=CLOCK,durationFrames=216*CLOCK,pictureRate=[24,1],pictureFrameOneAtSample=0,composition='composition.json',contacts='contacts.json',camera='camera.json',layout='layout.json',spatialControls='spatial-controls.npz',wind=score['wind'],sections=score['sections'],master='master.wav',stems={k:k+'.wav' for k in tracks},notes='Supplied example interchange, not a general Waxworks importer; no Doppler or propagation delay. World metres, Z up.'))
     actual=decode(out/'master.wav');summed=np.zeros_like(actual)
     for name in tracks:summed+=decode(out/f'{name}.wav')
     error=float(np.max(abs(actual-summed)))
     if error>9/2**23:raise ValueError('Decoded stem reconstruction failed')
     save(out/'validation.json',dict(monoSourcePlanSha256=plan,frames=len(actual),decodedTruePeak=independent_true_peak(actual),commonGain=gain,decodedReconstructionError=error,tolerance=9/2**23,excerpt=excerpt))
-    save(out/'run.json',dict(owner='Richard Lee / Submediant Foley example',purpose='Reproduce the original riverbed Foley production from distributed sources',command=['python','examples/foley/riverbed/render.py','--output',str(out.relative_to(ROOT)),'--start',str(start),*(['--seconds',str(seconds)] if seconds is not None else [])],createdUtc=datetime.now(timezone.utc).isoformat(),status='complete',retention='Retained reproducible Foley example render',environment=environment(),producerSha256=digest(Path(__file__)),inputProvenanceSha256=digest(HERE/'provenance.json'),files={p.name:digest(p) for p in out.iterdir() if p.is_file()}))
+    save(out/'run.json',dict(title=provenance['title'],owner='Richard Lee / Submediant Foley example',purpose='Reproduce the original riverbed Foley production from distributed sources',command=['python','examples/foley/riverbed/render.py','--output',str(out.relative_to(ROOT)),'--start',str(start),*(['--seconds',str(seconds)] if seconds is not None else [])],createdUtc=datetime.now(timezone.utc).isoformat(),status='complete',retention='Retained reproducible Foley example render',environment=environment(),producerSha256=digest(Path(__file__)),inputProvenanceSha256=digest(HERE/'provenance.json'),files={p.name:digest(p) for p in out.iterdir() if p.is_file()}))
     return out
 
 

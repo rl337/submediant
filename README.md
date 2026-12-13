@@ -11,10 +11,12 @@ Start with `python3 scripts/instrument_study.py luthier --help`.
 
 ## Foley production
 
-[*Cave of Small Hours*](docs/guides/foley-riverbed-production.md) turns drips,
+[*Riverbed Resonance*](docs/guides/foley-riverbed-production.md) turns drips,
 wind-driven bottles, tins and wet-sand rain into a 3:36 riverbed film score.
 The [reproducible example](examples/foley/riverbed/README.md) includes the original
 composition and camera-following stereo mix as part of our ongoing Foley work.
+[Production cards](https://rl337.org/submediant/production-cards/index.html) collect
+notes, experiments, short audio examples and permanent video-credit links.
 
 ## Run
 

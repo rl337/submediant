@@ -29,6 +29,9 @@ Python examples
 * `Riverbed production <https://rl337.org/submediant/foley.html#riverbed-production>`_
 * `Reproduce the Foley example <https://rl337.org/submediant/foley.html#foley-reproduction>`_
 
+* `Production cards <https://rl337.org/submediant/production-cards/index.html>`_
+* `Riverbed Resonance production card <https://rl337.org/submediant/production-cards/riverbed-resonance.html>`_
+
 API reference
 -------------
 

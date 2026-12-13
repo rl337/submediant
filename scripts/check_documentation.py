@@ -110,6 +110,36 @@ def check_cli():
     print('Checked CLI help coverage and descriptor-loading example')
 
 
+def check_production_cards():
+    """Validate local audio URLs, accessibility and copied PCM at the published path."""
+    page=HTML/'production-cards/riverbed-resonance.html'
+    class Audio(HTMLParser):
+        def __init__(self):
+            super().__init__();self.items=[];self.links=[]
+        def handle_starttag(self,tag,attributes):
+            attrs=dict(attributes)
+            if tag=='audio':self.items.append(attrs)
+            if tag=='a':self.links.append(attrs.get('href',''))
+    parsed=Audio();parsed.feed(page.read_text())
+    manifest=json.loads((HTML/'_static/production-cards/riverbed-resonance/manifest.json').read_text())
+    expected={clip['path']:clip for clip in manifest['clips']}
+    assert len(parsed.items)==len(expected)==9
+    assert 'riverbed-media-verification' in page.read_text()
+    if not manifest['exactReferenceSourceMatch']:
+        assert 'not numerically verified against the reference audio' in page.read_text()
+    for attrs in parsed.items:
+        assert 'controls' in attrs and 'autoplay' not in attrs
+        assert attrs.get('preload')=='none' and attrs.get('aria-label')
+        source=attrs['src'];assert source in parsed.links
+        path=(page.parent/source).resolve()
+        assert path.is_relative_to(HTML.resolve()) and path.is_file()
+        clip=expected[path.name]
+        with wave.open(str(path)) as wav:
+            assert wav.getframerate()==24000 and wav.getsampwidth()==2
+            assert wav.getnframes()==round(clip['durationSeconds']*24000)
+    print('Checked 9 inline production audio examples, controls, durations and download links')
+
+
 def main():
     started = perf_counter()
     # Remove stale pages/source assets so this directory is the exact artifact.
@@ -123,8 +153,12 @@ def main():
     for filename in previews['main'](output):
         with Image.open(output / filename) as image:
             manifest.append(dict(file=filename, size=image.size))
+    cards = runpy.run_path(str(ROOT / 'scripts/build_production_card_assets.py'))
+    card_media = cards['prepare']()
     subprocess.run([sys.executable, '-m', 'sphinx', '-E', '-a', '-W', '--keep-going',
                     '-b', 'html', 'docs/sphinx', str(HTML)], check=True, cwd=ROOT)
+    cards['publish'](card_media, HTML)
+    check_production_cards()
     check_urls()
     for entry in manifest:
         path = HTML / '_images' / entry['file']

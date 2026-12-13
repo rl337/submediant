@@ -1,7 +1,8 @@
-# Riverbed Foley production: Cave of Small Hours
+# Riverbed Foley production: Riverbed Resonance
 
 An original 3:36 production by Richard Lee, deliberately shared as a Foley
-composition example. The title preserves its origin in a cave-entrance study;
+composition example. The frozen score retains the historical title *Cave of Small Hours* from its
+origin in a cave-entrance study;
 the finished film takes place in an **open field along a riverbed**.
 
 Thirty containers provide 18 struck-glass voices, four tin percussion voices,

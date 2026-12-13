@@ -26,6 +26,7 @@ their goals, and how they relate to the acceptance stories under `stories/`.
 | [`plucked-string-probe.md`](./plucked-string-probe.md) | Experimental ukulele string initial conditions and bounded graph auditions |
 | [`ukulele-equipment.md`](./ukulele-equipment.md) | Native fretted ukulele, strums, release tails and authored body response |
 | [`requirements-style.md`](./requirements-style.md) | How to write normative requirements |
+| [`production-cards.md`](./production-cards.md) | Permanent production pages, reproducible audio examples, plots and video-credit QR assets |
 | [`documentation-urls.md`](./documentation-urls.md) | Canonical documentation URLs and preserved citation/API anchors |
 | [`validation-and-ci.md`](./validation-and-ci.md) | `run_checks`, PR CI, `build/` |
 | [`music-workspaces.md`](./music-workspaces.md) | Ignored musical projects and deliberately tracked original fixtures |

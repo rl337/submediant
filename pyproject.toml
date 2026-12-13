@@ -20,6 +20,8 @@ Issues = "https://github.com/rl337/submediant/issues"
 docs = [
   "sphinx>=8,<9",
   "Pillow>=10",
+  "matplotlib>=3.8",
+  "qrcode[pil]==8.2",
   # Component gallery paints equipment through Unchartable pack artwork.
   "unchartable[pillow]==0.4.0 ; python_version >= '3.11'",
 ]

@@ -1,9 +1,9 @@
 # Foley production: an open riverbed learns a song
 
-*Cave of Small Hours* is a 3:36 original production by Richard Lee that turns
+*Riverbed Resonance* is a 3:36 original production by Richard Lee that turns
 scattered drips, wind and rain into a song. Waxworks supplies the film; Submediant
 supplies the resolved composition, procedural audio and a camera-following mix.
-The finished location is an open field along a riverbed. The title and earlier
+The finished location is an open field along a riverbed. The frozen score retains its historical title *Cave of Small Hours*. Earlier
 cave-named study files preserve the project's history.
 
 The [shared example](../../examples/foley/riverbed/README.md) reproduces the audio
@@ -73,3 +73,30 @@ reconstruction. Authored glass pitches and wind harmonics must remain distinct
 from air-cavity calculations. Next mechanisms can be studied independently:
 liquid-loaded structural modes, viscosity-dependent losses, liquid-surface
 impacts, flow excitation and measured surface-contact references.
+
+## Production card and end credits
+
+The official title is **Riverbed Resonance**, production ID `riverbed-001`.
+Its permanent card is
+<https://rl337.org/submediant/production-cards/riverbed-resonance.html>.
+The card contains inline excerpts, experiment/version comparisons, measured
+figures and downloadable QR/logo credit artwork. The frozen score and original
+hashes retain their historical title as evidence.
+
+`python scripts/check_documentation.py` explicitly prepares the card media with
+verified content caching, then checks the built HTML audio and link targets.
+Generated media stays under `build/docs/production-cards/`. New runtime output
+that does not match the reference source plan is visibly labelled as not
+numerically verified; it is not described as floating-point-only drift.
+
+`python scripts/assemble_production_credits.py --help` describes the optional
+local assembly helper. It takes an existing 216-second film and PCM master plus
+the Waxworks logo/QR files explicitly. Install the documentation extra and
+provide FFmpeg on PATH (or install `imageio-ffmpeg`). It appends five seconds of
+Waxworks credits and five seconds of Submediant credits, yielding a 226-second
+preview while preserving the musical clock. QR PNG/SVG and individual credit
+clips can also be handed directly to the video editor.
+
+Before distribution, publish both canonical cards and verify their live pages.
+Decode both QR codes from the compressed final video at its presentation size.
+A successful local build or QR scan does not establish public URL availability.

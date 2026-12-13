@@ -70,3 +70,19 @@ when changing the Sphinx site or preparing blog citation links.
 - Run `python scripts/check_documentation.py` with the docs extra installed
   before publication. It checks retained targets, root exports, CLI help, and
   the exact PCM examples as well as the warnings-as-errors Sphinx build.
+
+## Production cards
+
+Follow [PCD-01–04](../../../docs/requirements/production-cards.md) when featuring a
+production or preparing video-credit QR assets. Keep the stable production ID
+and canonical page independent from display title and edition hashes. Preserve
+older page anchors. Include notes, attempted experiments and outcomes, model
+limits, attributed artwork, small labelled audio auditions and measured plots.
+State gain and parameter differences for comparisons. Build media explicitly
+through `scripts/build_production_card_assets.py`; verify its content cache and
+the copied HTML audio files rather than relying on private renders. Excerpts
+must preserve full-performance state. Keep audio controls accessible, without
+autoplay and with a download link. Record edition/clip/credit timing separately.
+Generate canonical-address QR PNG/SVG with four-module quiet zones; keep logos
+beside the code. Check decoding after video encoding at presentation size and
+check the deployed URL separately. Report an unpublished destination explicitly.

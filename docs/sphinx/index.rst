@@ -15,7 +15,8 @@ stable addresses for articles.
 Featured Foley production
 -------------------------
 
-:doc:`foley` follows an original riverbed film from bottle-and-can resonance
+:doc:`production-cards/riverbed-resonance` features the official production card.
+:doc:`foley` follows the original riverbed film from bottle-and-can resonance
 studies to a song with wet-sand rain and a camera-following stereo mix.
 
 Getting started
@@ -48,6 +49,7 @@ distinction between local execution and CI.
    modeled-piano
    modeled-rooms
    foley
+   production-cards/index
    api
    documentation-links
    contributing

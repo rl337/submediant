@@ -10,7 +10,7 @@ resolved timing and parameters so a production can be reproduced.
 
 .. _riverbed-production:
 
-Featured production: Cave of Small Hours
+Featured production: Riverbed Resonance
 ----------------------------------------
 
 An open field along a riverbed becomes an ensemble. Scattered drips find a sad
@@ -28,13 +28,17 @@ produced the film and Submediant produced the procedural sound.
 
 Thirty containers provide eighteen struck-glass voices, four tin percussion
 voices and eight wind bottles. The score retains 1,094 vessel impacts, 5,299
-wet-sand rain contacts and 78 wind envelopes. The cave-derived title is historical;
-the finished scene and spatial mix are outdoors.
+wet-sand rain contacts and 78 wind envelopes. The frozen score
+retains its historical title, *Cave of Small Hours*; the finished production is
+*Riverbed Resonance* and the scene and spatial mix are outdoors.
 
 .. _foley-reproduction:
 
 Reproduce the production
 ------------------------
+
+See the :doc:`production card <production-cards/riverbed-resonance>` for inline
+audio, attempted experiments, measured plots and video-credit QR assets.
 
 The `original Foley example <https://github.com/rl337/submediant/tree/main/examples/foley/riverbed>`_
 contains the resolved composition, camera path, object placements, contacts and
