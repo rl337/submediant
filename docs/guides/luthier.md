@@ -3,6 +3,29 @@
 Luthier is the name of Submediant's physical modeling and analysis pipeline.
 Its first unified command surface reuses the existing injected services.
 
+The [riverbed Foley production](foley-riverbed-production.md) develops these
+studies into an original, reproducible song and camera-following film mix.
+
+The [bottle/liquid/fill matrix](luthier-bottle-liquids.md) adds
+`luthier liquid-matrix register/run/audit`: reusable property snapshots, actual
+liquid loads, separate reference and viscosity-control series, and explicitly
+air-only previews. Wall loading, viscosity-dependent loss and sloshing remain
+separate unimplemented mechanisms.
+
+The [bottle-and-can cave-entrance study](../inspiration/bottles-and-cans-at-the-cave.md)
+adds `luthier vessels register/run/audit`: sourced vessel forms, approximate
+air-cavity responses, explicit structural priors and a separated wind/drip scene.
+It is a prior-only computational and listening study, not fitted vessel physics
+or native musical equipment.
+
+`luthier can-contact register/run/audit` adds a frozen-parent four-arm comparison
+after the original cans were judged wooden-sounding: contact bandwidth versus
+structural-response priors, with isolated energy-matched auditions and unchanged
+scene controls. See the vessel study's listening-rejection section.
+`can-contact register-structure PARENT OUTPUT` follows that comparison with fixed
+interaction and frequencies, isolating an upper-mode gain boost and selected
+longer decays; the same `run/audit` commands consume the resolved structural arms.
+
 The [spectral-balance study](luthier-spectral-balance.md) compares fixed-body
 diagnostic corrections, native excitation coefficients and fast-modulation
 controls with frozen performance matching and percentile reporting.

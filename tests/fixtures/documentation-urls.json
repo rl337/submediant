@@ -1,7 +1,12 @@
 {
   "index.html": [],
-  "modeled-piano.html": ["modeled-piano"],
-  "modeled-rooms.html": ["modeled-rooms", "native-room-previews"],
+  "modeled-piano.html": [
+    "modeled-piano"
+  ],
+  "modeled-rooms.html": [
+    "modeled-rooms",
+    "native-room-previews"
+  ],
   "api.html": [
     "module-submediant",
     "submediant.PianoDefinition",
@@ -769,5 +774,11 @@
     "component-presentation",
     "component-painting",
     "widget-stereo-level"
+  ],
+  "foley.html": [
+    "foley-work",
+    "riverbed-production",
+    "foley-reproduction",
+    "foley-modeling-limits"
   ]
 }

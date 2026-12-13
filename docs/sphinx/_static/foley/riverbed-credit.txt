@@ -1,0 +1,9 @@
+Title: Cave of Small Hours — riverbed percussion cluster, film time 100 seconds
+Creator: Richard Lee
+Production: Waxworks, accepted first film edition, 2026-12-13
+Original creative artwork: CC BY 4.0, per Waxworks original-asset licensing policy
+License: https://creativecommons.org/licenses/by/4.0/
+Source: author's accepted original film; original film SHA-256
+171ab9cc603f81f2664b017e01702e43917d25af89c8919cbe6769bfabe8c82e
+This is a deliberately selected documentation still; no other private meshes,
+label assets or rendered film are redistributed by this example.

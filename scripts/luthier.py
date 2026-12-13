@@ -81,6 +81,9 @@ def main(arguments=None):
     c.add_argument('--performance',required=True,choices=('matched','flat-counterfactual','percussive-decay','unmatched-diagnostic'),help='Explicit preparation declaration; matched studies additionally require frozen control provenance')
     c.add_argument('--legacy-absolute',action='store_true')
     for name, help_text in (
+        ('liquid-matrix','Bottle/liquid/fill parameter matrix and air-only previews'),
+        ('can-contact','Can-only contact and structural-response comparison'),
+        ('vessels','Registered bottle/can resonances and cave-entrance sketch'),
         ('family-body','Fit detailed viola and cello bodies and render the trio'),
         ('violin-trio','Audition the provisional physical violin in Thread of Dusk'),
         ('body-poles','Lower body modes versus high-frequency compensation'),
@@ -132,6 +135,15 @@ def main(arguments=None):
         a.arguments=a.arguments[1:]
     if a.command=='compare':
         compare(a.reference,a.candidates,a.output,a.performance,a.legacy_absolute)
+    elif a.command=='vessels':
+        from scripts.luthier_vessel_study import main as run
+        run(a.arguments)
+    elif a.command=='can-contact':
+        from scripts.luthier_can_contact import main as run
+        run(a.arguments)
+    elif a.command=='liquid-matrix':
+        from scripts.luthier_liquid_matrix import main as run
+        run(a.arguments)
     elif a.command=='family-body':
         from scripts.luthier_family_body import main as run
         run(a.arguments)
