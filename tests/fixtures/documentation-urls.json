@@ -790,6 +790,17 @@
     "riverbed-listen",
     "riverbed-experiments",
     "riverbed-editions",
-    "riverbed-credit-assets"
+    "riverbed-credit-assets",
+    "production-notes",
+    "listen-along-the-dramatic-arc",
+    "experiments-attempted",
+    "editions-and-reproduction",
+    "qr-code-and-video-credits",
+    "riverbed-media-verification"
+  ],
+  "production-projects.html": [
+    "production-projects",
+    "production-project-handoffs",
+    "production-project-cards"
   ]
 }

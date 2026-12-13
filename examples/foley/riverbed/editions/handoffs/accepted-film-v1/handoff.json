@@ -1,0 +1,220 @@
+{
+  "schema": "production.handoff/1",
+  "roots": [
+    {
+      "producer": "waxworks",
+      "project": "riverbed-resonance",
+      "edition": "accepted-film-v1",
+      "id": "camera",
+      "sha256": "c25c4e1d9fa95b6d9cc1b6c1c2e20af8cea8eac5247cef3df934301075451b6b"
+    },
+    {
+      "producer": "waxworks",
+      "project": "riverbed-resonance",
+      "edition": "accepted-film-v1",
+      "id": "layout",
+      "sha256": "0356651d9c805c6039d695e87464c33b9b0c98e7e683b220fc48ecdc8a81136a"
+    },
+    {
+      "producer": "waxworks",
+      "project": "riverbed-resonance",
+      "edition": "accepted-film-v1",
+      "id": "contacts",
+      "sha256": "8b41ad2803abc2e99dcdbb7e8329ce639e30ff80dee0189449f65b7826ac32d1"
+    }
+  ],
+  "artifacts": [
+    {
+      "key": {
+        "producer": "submediant",
+        "project": "riverbed-001",
+        "edition": "score-v4",
+        "id": "score",
+        "sha256": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8"
+      },
+      "path": "data/composition.json",
+      "role": "score",
+      "format": "submediant.local-foley-composition/1",
+      "parents": [],
+      "clock": {
+        "timeline": "riverbed-score-v4",
+        "rate": [
+          48000,
+          1
+        ],
+        "origin": 0,
+        "frames": 10368000,
+        "offset": [
+          0,
+          1
+        ]
+      },
+      "space": null,
+      "coverage_policy": "full",
+      "root": "project"
+    },
+    {
+      "key": {
+        "producer": "waxworks",
+        "project": "riverbed-resonance",
+        "edition": "accepted-film-v1",
+        "id": "camera",
+        "sha256": "c25c4e1d9fa95b6d9cc1b6c1c2e20af8cea8eac5247cef3df934301075451b6b"
+      },
+      "path": "camera.json",
+      "role": "camera",
+      "format": "waxworks.legacy-camera-json/unversioned",
+      "parents": [
+        {
+          "producer": "submediant",
+          "project": "riverbed-001",
+          "edition": "score-v4",
+          "id": "score",
+          "sha256": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8"
+        }
+      ],
+      "clock": {
+        "timeline": "riverbed-score-v4",
+        "rate": [
+          24,
+          1
+        ],
+        "origin": 0,
+        "frames": 5184,
+        "offset": [
+          0,
+          1
+        ]
+      },
+      "space": {
+        "units": "metres",
+        "coordinates": "right-handed-z-up",
+        "to_canonical": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "coverage_policy": "full",
+      "root": "project"
+    },
+    {
+      "key": {
+        "producer": "waxworks",
+        "project": "riverbed-resonance",
+        "edition": "accepted-film-v1",
+        "id": "layout",
+        "sha256": "0356651d9c805c6039d695e87464c33b9b0c98e7e683b220fc48ecdc8a81136a"
+      },
+      "path": "layout.json",
+      "role": "layout",
+      "format": "waxworks.legacy-layout-json/unversioned",
+      "parents": [
+        {
+          "producer": "submediant",
+          "project": "riverbed-001",
+          "edition": "score-v4",
+          "id": "score",
+          "sha256": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8"
+        }
+      ],
+      "clock": null,
+      "space": {
+        "units": "metres",
+        "coordinates": "right-handed-z-up",
+        "to_canonical": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "coverage_policy": "full",
+      "root": "project"
+    },
+    {
+      "key": {
+        "producer": "waxworks",
+        "project": "riverbed-resonance",
+        "edition": "accepted-film-v1",
+        "id": "contacts",
+        "sha256": "8b41ad2803abc2e99dcdbb7e8329ce639e30ff80dee0189449f65b7826ac32d1"
+      },
+      "path": "contacts.json",
+      "role": "contacts",
+      "format": "waxworks.legacy-contacts-json/unversioned",
+      "parents": [
+        {
+          "producer": "submediant",
+          "project": "riverbed-001",
+          "edition": "score-v4",
+          "id": "score",
+          "sha256": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8"
+        }
+      ],
+      "clock": {
+        "timeline": "riverbed-score-v4",
+        "rate": [
+          48000,
+          1
+        ],
+        "origin": 0,
+        "frames": 10368000,
+        "offset": [
+          0,
+          1
+        ]
+      },
+      "space": {
+        "units": "metres",
+        "coordinates": "right-handed-z-up",
+        "to_canonical": [
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "coverage_policy": "full",
+      "root": "project"
+    }
+  ],
+  "adapter": "Waxworks native-scene JSON adapter; not native production.handoff/1 support"
+}

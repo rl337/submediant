@@ -1,0 +1,467 @@
+{
+  "schema": "submediant.production-project/1",
+  "id": "riverbed-001",
+  "title": "Riverbed Resonance",
+  "kind": "foley",
+  "edition": "riverbed-camera-v5",
+  "status": "complete",
+  "author": "Richard Lee",
+  "licenses": {
+    "software": "MIT",
+    "artwork": "MIT; Waxworks spatial data CC-BY-4.0, Richard Lee"
+  },
+  "layout": "legacy",
+  "paths": {
+    "source": "render.py",
+    "assets": "data",
+    "notes": "README.md",
+    "scores": "data/composition.json",
+    "editions": "editions"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "6638cdbebae0fb90d2747bf61b45912a631c1acbcf5f3d89ef82400ba562f596",
+      "role": "source",
+      "license": "MIT"
+    },
+    {
+      "path": "data/camera.json",
+      "sha256": "c25c4e1d9fa95b6d9cc1b6c1c2e20af8cea8eac5247cef3df934301075451b6b",
+      "role": "source",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/composition.json",
+      "sha256": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8",
+      "role": "source",
+      "license": "MIT"
+    },
+    {
+      "path": "data/contacts.json",
+      "sha256": "8b41ad2803abc2e99dcdbb7e8329ce639e30ff80dee0189449f65b7826ac32d1",
+      "role": "source",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "data/layout.json",
+      "sha256": "0356651d9c805c6039d695e87464c33b9b0c98e7e683b220fc48ecdc8a81136a",
+      "role": "source",
+      "license": "CC-BY-4.0"
+    },
+    {
+      "path": "editions/handoffs/accepted-film-v1/handoff.json",
+      "sha256": "22e27804f3a257ade1d7fa4d409ebd3e594480ec88d9ec61777b6a06fee3100f",
+      "role": "source",
+      "license": "MIT"
+    },
+    {
+      "path": "editions/handoffs/accepted-film-v1/receipt.json",
+      "sha256": "fc1e8745c7cad6b7cdd8939bad6982491d04ebebd25498a7eb68af4c0d85bdcf",
+      "role": "source",
+      "license": "MIT"
+    },
+    {
+      "path": "ground_rain.py",
+      "sha256": "a2a1b34e649724f4eb805439ddc5a277575bcf915e4e7e06d4134d35a842e096",
+      "role": "source",
+      "license": "MIT"
+    },
+    {
+      "path": "production-card.json",
+      "sha256": "ad1406ed92d08c795f4ff0a0b59759c5914994afed8378d7a27251d4ddcafc58",
+      "role": "source",
+      "license": "MIT"
+    },
+    {
+      "path": "provenance.json",
+      "sha256": "bbdc5f28095960d2a15f02150957188a89f80af4e8a988c842a3927c4f7432cd",
+      "role": "source",
+      "license": "MIT"
+    },
+    {
+      "path": "render.py",
+      "sha256": "9327c1bc6624c533bc3f6c608ef062c93d4e922f18cbb0b8bc977082a8caeb58",
+      "role": "source",
+      "license": "MIT"
+    }
+  ],
+  "artifacts": [
+    {
+      "key": {
+        "producer": "submediant",
+        "project": "riverbed-001",
+        "edition": "score-v4",
+        "id": "score",
+        "sha256": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8"
+      },
+      "path": "data/composition.json",
+      "role": "score",
+      "format": "submediant.local-foley-composition/1",
+      "parents": [],
+      "clock": {
+        "timeline": "riverbed-score-v4",
+        "rate": [
+          48000,
+          1
+        ],
+        "origin": 0,
+        "frames": 10368000,
+        "offset": [
+          0,
+          1
+        ]
+      },
+      "space": null,
+      "coverage_policy": "full",
+      "root": "project"
+    },
+    {
+      "key": {
+        "producer": "submediant",
+        "project": "riverbed-001",
+        "edition": "riverbed-camera-v5",
+        "id": "spatial-mix",
+        "sha256": "b4882b02297706d29feda68fcb08afc7794f2a7e8e081b260e95e1dbf243f770"
+      },
+      "path": "music/cave-of-small-hours/v5-riverbed-camera-03/master.wav",
+      "role": "spatial-audio",
+      "format": "audio/pcm24-wave",
+      "parents": [
+        {
+          "producer": "submediant",
+          "project": "riverbed-001",
+          "edition": "score-v4",
+          "id": "score",
+          "sha256": "e5606cee471dc09cce3965ca0baecca3e6f6b307f092f90b568e2a7852a59ae8"
+        },
+        {
+          "producer": "waxworks",
+          "project": "riverbed-resonance",
+          "edition": "accepted-film-v1",
+          "id": "camera",
+          "sha256": "c25c4e1d9fa95b6d9cc1b6c1c2e20af8cea8eac5247cef3df934301075451b6b"
+        },
+        {
+          "producer": "waxworks",
+          "project": "riverbed-resonance",
+          "edition": "accepted-film-v1",
+          "id": "layout",
+          "sha256": "0356651d9c805c6039d695e87464c33b9b0c98e7e683b220fc48ecdc8a81136a"
+        },
+        {
+          "producer": "waxworks",
+          "project": "riverbed-resonance",
+          "edition": "accepted-film-v1",
+          "id": "contacts",
+          "sha256": "8b41ad2803abc2e99dcdbb7e8329ce639e30ff80dee0189449f65b7826ac32d1"
+        }
+      ],
+      "clock": {
+        "timeline": "riverbed-score-v4",
+        "rate": [
+          48000,
+          1
+        ],
+        "origin": 0,
+        "frames": 10368000,
+        "offset": [
+          0,
+          1
+        ]
+      },
+      "space": null,
+      "coverage_policy": "full",
+      "root": "build"
+    }
+  ],
+  "handoffs": [
+    "editions/handoffs/accepted-film-v1/receipt.json"
+  ],
+  "dependencies": [
+    {
+      "scope": "workspace",
+      "target": "src/submediant/luthier_vessels.py",
+      "purpose": "Public Submediant model or prepared-media producer; execute separately.",
+      "distributable": true,
+      "sha256": "e069c0c98b286a99e180f2d13ca0dc243b280626013838448b68c02d45c4b472"
+    },
+    {
+      "scope": "workspace",
+      "target": "src/submediant/luthier_can_contact.py",
+      "purpose": "Public Submediant model or prepared-media producer; execute separately.",
+      "distributable": true,
+      "sha256": "ddfdf5d6dae512b8c8b4ef2923f70e589542399fc32793ffd02efc11f8b6fb5a"
+    },
+    {
+      "scope": "workspace",
+      "target": "src/submediant/component_model.py",
+      "purpose": "Public Submediant model or prepared-media producer; execute separately.",
+      "distributable": true,
+      "sha256": "34c6bd0a69cce81e0dbb07375cfed8decc706b3408f3d3158650242ec21a7bdd"
+    },
+    {
+      "scope": "workspace",
+      "target": "src/submediant/mastering_dsp.py",
+      "purpose": "Public Submediant model or prepared-media producer; execute separately.",
+      "distributable": true,
+      "sha256": "f3c1316c4adddcb4666044b982208be90da048a5578e31b251ac48b0549f511d"
+    },
+    {
+      "scope": "workspace",
+      "target": "scripts/luthier_vessel_study.py",
+      "purpose": "Public Submediant model or prepared-media producer; execute separately.",
+      "distributable": true,
+      "sha256": "52c87e7b21d9b14e6fddeeb70150ba69fdfbd1f49f7d79836a68f20459e4794a"
+    },
+    {
+      "scope": "workspace",
+      "target": "scripts/build_production_card_assets.py",
+      "purpose": "Public Submediant model or prepared-media producer; execute separately.",
+      "distributable": true,
+      "sha256": "4b18a7f17376267aa5b60bf51797390a4b864833525e82f66a4166994f996418"
+    },
+    {
+      "scope": "workspace",
+      "target": "docs/sphinx/_static/foley/riverbed.png",
+      "purpose": "Selected public film still, Richard Lee / Waxworks, CC BY4.0.",
+      "distributable": true,
+      "sha256": "f497809e7dc443bc4819f49b928e9dfe70f8a2c7ea3035391bbc72c38a33e02a"
+    }
+  ],
+  "card": {
+    "permalink": "https://rl337.org/submediant/production-cards/riverbed-resonance.html",
+    "summary": "Wind, glass, tins and wet-sand rain discover a sad\u2192angry\u2192sad song beside a riverbed.",
+    "sections": [
+      {
+        "id": "riverbed-production-notes",
+        "title": "Production notes",
+        "text": [
+          "An open field along a riverbed becomes a thirty-container ensemble: eighteen struck-glass voices, four percussion tins and eight wind bottles. The 216-second D-minor performance at 90 BPM in 3/4 contains 1,094 vessel impacts, 5,299 wet-sand rain contacts and 78 wind envelopes. No recorded audio samples are used.",
+          "The official title is Riverbed Resonance. The frozen score retains its historical title, Cave of Small Hours. Current staging and sound are outdoors; the long cave-reverberation tail was removed.",
+          "The project follows the actual authoring round trip: Submediant score/events \u2192 Waxworks scene/camera/layout \u2192 Submediant camera-following spatial mix. Artifact editions, hashes, clocks and coordinate transforms retain those relationships."
+        ],
+        "kind": "text"
+      },
+      {
+        "id": "riverbed-listen",
+        "title": "Listen along the dramatic arc",
+        "text": [
+          "These short previews are cropped after complete synthesis at the original song time, preserving winds, filters and ring-downs. They share the full-production gain. Auditions are stereo 24 kHz PCM16; delivery masters are 48 kHz/24-bit."
+        ],
+        "kind": "text"
+      },
+      {
+        "id": "riverbed-experiments",
+        "title": "Experiments attempted",
+        "text": [],
+        "kind": "experiments"
+      },
+      {
+        "id": "riverbed-editions",
+        "title": "Editions, inputs and reproduction",
+        "text": [
+          "The source-only example reproduces audio without a private Waxworks project or prior renders. Exact byte identity was verified in the recorded reference runtime; identical floating-point output across all platforms is not guaranteed. The media verification notice distinguishes the current documentation build from that historical result.",
+          "Run python examples/foley/riverbed/render.py --validate-only to inspect the source; run python scripts/check_documentation.py to prepare the card media and build the documentation. No project-management command executes a producer."
+        ],
+        "kind": "lineage"
+      },
+      {
+        "id": "riverbed-credit-assets",
+        "title": "QR code and video credits",
+        "text": [
+          "Canonical card: https://rl337.org/submediant/production-cards/riverbed-resonance.html . Visual companion: https://rl337.org/waxworks/productions/001-riverbed.html . Stable addresses remain unchanged across future editions.",
+          "The musical film covers 0\u2013216 seconds, followed by five seconds of Waxworks credits and five seconds of Submediant credits. The assembled film lasts 226seconds. Credits are silent and outside the music clock. Both QR codes were decoded from compressed 960\u00d7540 first/last credit frames; live-page availability is checked separately before distribution.",
+          "Concept, direction and original music: Richard Lee. Visual modeling and rendering: Waxworks. Procedural synthesis, composition and spatial mix: Submediant. Selected Waxworks imagery is CC BY 4.0; keep the QR quiet zone and place logos beside the modules."
+        ],
+        "kind": "text"
+      }
+    ],
+    "experiments": [
+      {
+        "title": "Can excitation and structural response",
+        "attempted": "Earlier cans sounded wooden and marimba-like; study arms compared contact bandwidth and inharmonic shell hypotheses, then upper-mode weighting and body decay.",
+        "outcome": "The production uses the refined can response.",
+        "qualification": "The two audition versions use one shared gain and contact area/strength/seed; both excitation and structure differ, so this is not a single-mechanism comparison."
+      },
+      {
+        "title": "Liquid and fill matrix",
+        "attempted": "Parameterize actual fill volume, density, viscosity, surface tension and temperature.",
+        "outcome": "Current air-mode previews use displaced air volume.",
+        "qualification": "Liquid-loaded walls, slosh, viscosity damping and flow feedback are unimplemented. Struck-glass pitches and wind harmonic voicings are authored musical choices, not a measured bottle fit."
+      },
+      {
+        "title": "Ground rain",
+        "attempted": "The earlier bright stone/soil response sounded papery.",
+        "outcome": "Muffled filtered-noise impacts represent wet sand underneath the musical foreground.",
+        "qualification": "The isolated 1:40\u20131:45 versions keep the same contacts and fixed stereo placement. Historical version gains are 4.0 earlier and approximately 8.727 wet sand; these are not shared-gain material measurements."
+      },
+      {
+        "title": "Film-relative spatial mix",
+        "attempted": "Use the accepted camera, object positions and contact points instead of fixed stereo staging.",
+        "outcome": "Equal-power pan and softened distance gains follow every ringing impact and wind envelope.",
+        "qualification": "Short outdoor reflection taps replace cave reverb. There is no Doppler, propagation delay, HRTF or terrain occlusion; sound-pressure calibration is not claimed."
+      }
+    ],
+    "media": [
+      {
+        "id": "film-still",
+        "kind": "image",
+        "asset": "riverbed-still.png",
+        "label": "Four percussion tins beside the riverbed at 1:40",
+        "caption": "Richard Lee / Waxworks, CC BY 4.0.",
+        "section": "riverbed-production-notes"
+      },
+      {
+        "id": "emergence",
+        "kind": "audio",
+        "asset": "emergence.wav",
+        "label": "The scattered drips find a melody",
+        "caption": "Full-performance excerpt; common production gain; original song time.",
+        "section": "riverbed-listen"
+      },
+      {
+        "id": "sad",
+        "kind": "audio",
+        "asset": "sad.wav",
+        "label": "Sad glass phrases",
+        "caption": "Full-performance excerpt; common production gain; original song time.",
+        "section": "riverbed-listen"
+      },
+      {
+        "id": "anger",
+        "kind": "audio",
+        "asset": "anger.wav",
+        "label": "Angry tins and dissonant glass",
+        "caption": "Full-performance excerpt; common production gain; original song time.",
+        "section": "riverbed-listen"
+      },
+      {
+        "id": "return",
+        "kind": "audio",
+        "asset": "return.wav",
+        "label": "Sadness returns",
+        "caption": "Full-performance excerpt; common production gain; original song time.",
+        "section": "riverbed-listen"
+      },
+      {
+        "id": "ending",
+        "kind": "audio",
+        "asset": "ending.wav",
+        "label": "Last contacts and silence",
+        "caption": "Full-performance excerpt; common production gain; original song time.",
+        "section": "riverbed-listen"
+      },
+      {
+        "id": "can-original",
+        "kind": "audio",
+        "asset": "can-original.wav",
+        "label": "Earlier can hypothesis",
+        "caption": "Version comparison with gain and changed parameters qualified above.",
+        "section": "riverbed-experiments"
+      },
+      {
+        "id": "can-refined",
+        "kind": "audio",
+        "asset": "can-refined.wav",
+        "label": "Refined can hypothesis",
+        "caption": "Version comparison with gain and changed parameters qualified above.",
+        "section": "riverbed-experiments"
+      },
+      {
+        "id": "rain-bright",
+        "kind": "audio",
+        "asset": "rain-bright.wav",
+        "label": "Earlier bright ground-rain hypothesis",
+        "caption": "Version comparison with gain and changed parameters qualified above.",
+        "section": "riverbed-experiments"
+      },
+      {
+        "id": "rain-sand",
+        "kind": "audio",
+        "asset": "rain-sand.wav",
+        "label": "Muffled wet-sand hypothesis",
+        "caption": "Version comparison with gain and changed parameters qualified above.",
+        "section": "riverbed-experiments"
+      },
+      {
+        "id": "riverbed-dynamics",
+        "kind": "image",
+        "asset": "riverbed-dynamics.png",
+        "label": "Riverbed Dynamics",
+        "caption": "Measured 100 ms component RMS after common gain; levels, not calibrated force.",
+        "section": "riverbed-listen"
+      },
+      {
+        "id": "riverbed-rain-spectrum",
+        "kind": "image",
+        "asset": "riverbed-rain-spectrum.png",
+        "label": "Riverbed Rain Spectrum",
+        "caption": "Measured PSD for the same five-second isolated rain windows at recorded version gains.",
+        "section": "riverbed-experiments"
+      },
+      {
+        "id": "riverbed-camera",
+        "kind": "image",
+        "asset": "riverbed-camera.png",
+        "label": "Riverbed Camera",
+        "caption": "Cluster-center camera-right direction and distance gain; individual objects are rendered separately.",
+        "section": "riverbed-experiments"
+      },
+      {
+        "id": "riverbed-glass-spectrogram",
+        "kind": "image",
+        "asset": "riverbed-glass-spectrogram.png",
+        "label": "Riverbed Glass Spectrogram",
+        "caption": "Direct-glass PSD from 32\u201340seconds; authored partials, not measured material identification.",
+        "section": "riverbed-experiments"
+      },
+      {
+        "id": "qr",
+        "kind": "image",
+        "asset": "production-qr.png",
+        "label": "QR code for the permanent Submediant Riverbed Resonance card",
+        "caption": "The project logo belongs beside the QR, never over its modules.",
+        "section": "riverbed-credit-assets"
+      },
+      {
+        "id": "qr-svg",
+        "kind": "download",
+        "asset": "production-qr.svg",
+        "label": "Download QR SVG",
+        "caption": "Scalable canonical-address QR with four-module quiet zone.",
+        "section": "riverbed-credit-assets"
+      },
+      {
+        "id": "credit-art",
+        "kind": "download",
+        "asset": "submediant-credit.png",
+        "label": "Download Submediant credit artwork",
+        "caption": "Five-second credit artwork at 960\u00d7540; generated with the existing project logo.",
+        "section": "riverbed-credit-assets"
+      }
+    ],
+    "presentation_spec": "production-card.json"
+  },
+  "publication": {
+    "reviewed": true,
+    "notes": "Richard Lee deliberately promoted the original source and accepted spatial snapshots. All listed files, card text and complete handoff ancestry metadata are reviewed for this public example; no private session or film meshes are included.",
+    "files": [
+      "README.md",
+      "data/camera.json",
+      "data/composition.json",
+      "data/contacts.json",
+      "data/layout.json",
+      "editions/handoffs/accepted-film-v1/handoff.json",
+      "editions/handoffs/accepted-film-v1/receipt.json",
+      "ground_rain.py",
+      "production-card.json",
+      "provenance.json",
+      "render.py"
+    ]
+  },
+  "relocation": {
+    "ready": false,
+    "notes": "Published example has repository-relative reviewed source pins and a preserved permalink. Adopted in place; review downstream callers before creating a relocated source snapshot."
+  }
+}
