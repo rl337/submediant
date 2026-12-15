@@ -64,9 +64,9 @@ def main():
     native=commands.add_parser('marimba-equipment');native.add_argument('action',choices=('package','prepare','check','video','duet-video'))
     native.add_argument('--ffmpeg',type=Path)
     uke=commands.add_parser('ukulele');uke.add_argument('action',choices=('validate','compile','audition'))
-    uke_native=commands.add_parser('ukulele-native');uke_native.add_argument('action',choices=('prepare','check','video','proofs'))
-    uke_native.add_argument('--ffmpeg',type=Path)
-    uke_fit=commands.add_parser('ukulele-fit');uke_fit.add_argument('action',choices=('fetch','register','fit','evaluate','audition','report'))
+    uke_fit=commands.add_parser('ukulele-fit');uke_fit.add_argument('action',choices=('fetch','register','fit','evaluate','audition','report','recover'))
+    uke_fit.add_argument('--score-project',type=Path,help='Directory with inline song.json, binding.json and warm.equipment.json; frozen inputs used after registration')
+    uke_fit.add_argument('--baseline-wav',type=Path,help='Caller-supplied 24 kHz mono PCM16 baseline for register')
     uke_sources=commands.add_parser('ukulele-sources');uke_sources.add_argument('arguments',nargs=argparse.REMAINDER)
     uke_transfer=commands.add_parser('ukulele-transfer');uke_transfer.add_argument('action',choices=('headers','register','evaluate'))
     uke_strum=commands.add_parser('ukulele-strum');uke_strum.add_argument('action',choices=('inspect','render','audition'))
@@ -111,7 +111,7 @@ def main():
     luthier=commands.add_parser('luthier',add_help=False)
     luthier.add_argument('arguments',nargs=argparse.REMAINDER)
     args=parser.parse_args()
-    numerical=args.command in ('fit','evaluate','check','probe','vm','bridge','equipment','marimba','marimba-geometry','auto-modeler','marimba-validation','marimba-equipment','ukulele','ukulele-native','ukulele-fit','ukulele-sources','ukulele-transfer','ukulele-strum')
+    numerical=args.command in ('fit','evaluate','check','probe','vm','bridge','equipment','marimba','marimba-geometry','auto-modeler','marimba-validation','marimba-equipment','ukulele','ukulele-fit','ukulele-sources','ukulele-transfer','ukulele-strum')
     bootstrap(numerical or args.command in ('luthier','timbre','marimba-damping','modeler','cedar-study','resonance-study','cedar-release','solid-guitar','physics-hierarchy','shared-guitar','physics-batch','physics-batch-report','rock-physics','bowed-physics','georgia-physics','bowed-sources','bowed-expanded','bowed-geometry','bowed-end-to-end','bowed-ablation','bowed-contact','bowed-position','urmp-phrases','urmp-expression','bow-bite','bowed-pressure','bowed-texture','bowed-pulse','bowed-pulse-grid','frequency-residual','reference-bands','bowed-resonance','bowed-source-response','bowed-dynamic-layers','bowed-matched-analysis'))
     if args.command=='luthier':
         from scripts.luthier import main as luthier_main
@@ -243,12 +243,9 @@ def main():
     if args.command=='ukulele-fit':
         if args.action=='report':
             from scripts.ukulele_fit_report import report
-            report();return
+            report(args.score_project);return
         from scripts.ukulele_fit_study import run
-        run(args.action);return
-    if args.command=='ukulele-native':
-        from scripts.ukulele_performance_study import run
-        run(args.action,ffmpeg=args.ffmpeg);return
+        run(args.action,args.score_project,args.baseline_wav);return
     if args.command=='ukulele':
         from scripts.ukulele_study import run
         run(args.action);return

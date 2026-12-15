@@ -25,7 +25,7 @@ class UkuleleMode:
 
 
 class UkuleleStringCompiler:
-    implementation_id='submediant.ukulele-endpoint-force-v1'
+    implementation_id='submediant.ukulele-endpoint-force-bends-v2'
     def __init__(self,options: UkuleleOptions):self.options=options
     def modes(self,profile,pitch):
         fundamental=440*2**((pitch-69)/12);p=profile.pluck_fraction;modes=[]
@@ -46,7 +46,11 @@ class UkuleleStringCompiler:
         for n in sorted(notes,key=lambda n:(n.start_frame,n.voice,n.id)):
             modes=cache[n.pitch];frames=min(n.duration_frames+profile.release_frames,max(m.frames for m in modes))
             bound=sum(abs(m.amplitude)*math.hypot(1,m.gamma/(2*math.pi*m.frequency)) for m in modes)*n.velocity*definition.level.as_dsp_float()
-            entries.append((n,modes,frames));work+=frames*len(modes)
+            if n.bends:
+                maximum=n.pitch+max((0.,*(p.semitones for p in n.bends)))
+                require(all(m.harmonic*440*2**((maximum-69)/12)<.98*RATE/2 for m in modes),
+                        'Ukulele bend moves a retained mode outside safe frequency support')
+            entries.append((n,modes,frames));work+=frames*(len(modes)+(12*(len(n.bends)+1) if n.bends else 0))
             edges.extend(((n.start_frame,1,n.voice,bound),(n.start_frame+frames,-1,n.voice,bound)))
         require(work<=self.options.max_work,'Ukulele aggregate work budget exceeded')
         active={};level=0.
@@ -55,6 +59,26 @@ class UkuleleStringCompiler:
             require(active[voice]<=self.options.max_tails_per_string,'Ukulele release-tail density exceeded')
             require(level<.95,'Ukulele conservative headroom exceeded')
         return tuple(entries)
+
+
+def bent_fundamental_phase(note,ages):
+    """Absolute-age radians: sum f[k] for k=0..age-1, then hold exit pitch.
+
+    Semitone-linear segments give geometric frequency sums. Coefficients,
+    damping and retained modes stay fixed at pluck onset; this is a
+    phase-following approximation, not a variable-tension string solution.
+    """
+    points=[(p.offset_frames,note.pitch+p.semitones) for p in note.bends]
+    if points[0][0]!=0:points.insert(0,(0,float(note.pitch)))
+    cycles=np.zeros_like(ages,dtype=np.float64)
+    for i,(left,pitch) in enumerate(points):
+        right=points[i+1][0] if i+1<len(points) else math.inf
+        count=np.clip(ages-left,0,right-left)
+        slope=(points[i+1][1]-pitch)/(right-left) if i+1<len(points) else 0.
+        step=math.log(2)*slope/12
+        frequency=440*2**((pitch-69)/12)
+        cycles+=frequency*(np.expm1(step*count)/math.expm1(step) if step else count)
+    return cycles*(2*math.pi/RATE)
 
 
 class UkuleleStringBank(AudioComponent):
@@ -72,9 +96,11 @@ class UkuleleStringBank(AudioComponent):
             if start>=end:continue
             ages=np.arange(start-note.start_frame,end-note.start_frame,dtype=np.float64);t=ages/RATE
             values=np.zeros(len(ages))
+            phase=bent_fundamental_phase(note,ages) if note.bends else None
             for mode in modes:
                 omega=2*math.pi*mode.frequency
-                motion=mode.amplitude*np.exp(-mode.gamma*t)*(np.cos(omega*t)+mode.gamma/omega*np.sin(omega*t))
+                angle=phase*mode.harmonic if phase is not None else omega*t
+                motion=mode.amplitude*np.exp(-mode.gamma*t)*(np.cos(angle)+mode.gamma/omega*np.sin(angle))
                 fade=max(2,math.ceil(mode.frames*.05))
                 motion*=np.clip((mode.frames-1-ages)/(fade-1),0,1)
                 values+=motion
@@ -128,7 +154,7 @@ class UkuleleBody(AudioComponent):
 
 
 class UkuleleFactory:
-    implementation_id='submediant.native-ukulele-release-v1'
+    implementation_id='submediant.native-ukulele-expressive-release-v2'
     def __init__(self,compiler: UkuleleStringCompiler,body: UkuleleBodyFactory):self.compiler,self.body=compiler,body
     def implementation_identity(self):return (self.implementation_id,self.compiler.implementation_id,self.body.implementation_id)
     def create(self,definition):

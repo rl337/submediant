@@ -7,7 +7,7 @@ import sys
 import numpy as np
 import scipy
 import soundfile as sf
-from scripts.ukulele_fit_study import ROOT,OUTPUT,write_json,profile_from_dict
+from scripts.ukulele_fit_study import ROOT,OUTPUT,write_json,profile_from_dict,performance_source
 from submediant import EquipmentStudio,EquipmentStudioDefinition,MusicalSong,PerformanceBinding
 from submediant.component_model import SignalRef,require,identity
 
@@ -24,7 +24,7 @@ def qualified_profile(candidate):
     return result
 
 
-def report():
+def report(score_project=None):
     selection=json.loads((OUTPUT/'selection.json').read_text())
     held=json.loads((OUTPUT/'test-results.json').read_text())
     marker=json.loads((OUTPUT/'test-opened.json').read_text())
@@ -35,7 +35,7 @@ def report():
     require(verify_source()==protocol['source'],'Pinned reference source changed')
     for name,digest in protocol['snapshot'].items():
         require(sha256((OUTPUT/'baseline'/name).read_bytes()).hexdigest()==digest,'Baseline snapshot changed')
-    source=ROOT/'examples/performance/lanterns-ukulele'
+    source=performance_source(protocol,score_project)
     song=MusicalSong.load(source/'song.json');binding=PerformanceBinding.load(source/'binding.json')
     definition=EquipmentStudioDefinition.load(source/'warm.equipment.json')
     records={};baseline=selection['candidates']['baseline']

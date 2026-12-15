@@ -37,6 +37,7 @@ This repository is **Submediant**, a Python composition and rendering project de
 | `equipment-studio-development` | Note-driven equipment, composite instruments, bindings and complete panels |
 | `studio-development` | Typed song/album models, reusable studios, compatibility and performance isolation |
 | `project-docs` | Writing or syncing `docs/` + README |
+| `procedural-audio` | Event/chip synthesis, authored bends and private production separation |
 | `data-driven-tests` | Fixture matrices instead of clone tests |
 | `user-stories` | Acceptance stories tied to validation |
 | `write-requirements` | Normative MUST/SHOULD under `docs/requirements/` |

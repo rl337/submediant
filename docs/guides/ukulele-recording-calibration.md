@@ -6,12 +6,30 @@ convolution; its recording correction is used only for analysis.
 
 ```
 python3 scripts/instrument_study.py ukulele-fit fetch
-python3 scripts/instrument_study.py ukulele-fit register
+python3 scripts/instrument_study.py ukulele-fit register --score-project /path/to/score-directory --baseline-wav /path/to/baseline.wav
 python3 scripts/instrument_study.py ukulele-fit fit
 python3 scripts/instrument_study.py ukulele-fit evaluate
 python3 scripts/instrument_study.py ukulele-fit audition
 python3 scripts/instrument_study.py ukulele-fit report
 ```
+
+`--score-project` is a directory containing inline `song.json`, `binding.json`
+and `warm.equipment.json`, not a codified production-project descriptor. Registration
+requires it and a nonempty mono PCM16 24 kHz baseline WAV, and freezes their bytes
+before publishing the protocol. Recording their pairing does not prove that the
+WAV was rendered from the score. Choose a fresh registration output; existing
+studies remain immutable. Audition and report use the frozen closure by default.
+An explicit `--score-project` override must match its raw-file hashes. Historical
+registrations that froze only a score require an explicit directory whose song
+matches the original raw-file pin; auxiliary inputs remain explicitly supplied.
+The complete Lanterns authoring program is in its local production source edition.
+
+An interrupted publication retains a `.registration-pending.json` ownership record
+and its staged evidence. Inspect it before `ukulele-fit recover`. Recovery removes
+only unchanged inventory-listed incomplete output, preserves unrelated files and
+keeps a successfully published protocol. Registration is complete only when its
+protocol is present; publication is not a multi-file transaction. Failed staging
+evidence remains beside the output for inspection and later audited cleanup.
 
 The commands reuse the project interpreter. SoundFile is an offline dependency,
 installed in ignored `build/research-deps` in this checkout. Source files live in
