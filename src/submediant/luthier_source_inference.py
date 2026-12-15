@@ -71,6 +71,23 @@ class BodyInferenceRenderer:
 
 
 class BodyInferenceConfig(ResonanceConfig):
+    """Compose reference-defined low-band envelopes and bounded cached physical rendering.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_inference_options()``: ``InferenceOptions()``.
+        * ``get_inference_analyzer_class()``: ``BodyInferenceAnalyzer``.
+        * ``get_inference_renderer_class()``: ``BodyInferenceRenderer``.
+
+    Examples:
+        >>> config = BodyInferenceConfig()
+        >>> type(config.get_inference_options()).__name__
+        'InferenceOptions'"""
     def get_inference_options(self):return InferenceOptions()
     def get_inference_analyzer_class(self):return BodyInferenceAnalyzer
     def get_inference_renderer_class(self):return BodyInferenceRenderer

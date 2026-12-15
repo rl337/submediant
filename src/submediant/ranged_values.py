@@ -46,6 +46,10 @@ def _spec(digits,unit,base_scale):
 
 
 class RangedNumber(ABC):
+    """Exact bound parameter with presentation and explicit DSP conversion.
+
+    Obtain values through ``range.bind``. ``position`` is normalized within the
+    range. ``text`` is presentation; ``as_dsp_float`` is the numerical boundary."""
     @property
     @abstractmethod
     def text(self): raise NotImplementedError
@@ -67,11 +71,13 @@ class RangedNumber(ABC):
 
 @dataclass(frozen=True)
 class IntegerRange:
-    """Exact integer parameter specification with inclusive bounds.
+    """Inclusive integer display range with exact base-unit conversion.
 
-    ``bind`` accepts displayed integers; ``from_dsp`` converts DSP-unit inputs by
-    ``base_scale``. ``digits`` limits readout capacity to 1–3 digits. Invalid bounds,
-    precision, or out-of-range values raise ValueError rather than silently clamp."""
+    ``digits`` is a 1–3 digit capacity, ``unit`` a short label and ``base_scale``
+    an allowed power of ten. Binding rejects booleans and out-of-range values.
+
+    >>> IntegerRange(1, 99, digits=2).bind(12).as_dsp_float()
+    12.0"""
     minimum: int
     maximum: int
     digits: int=3
@@ -97,12 +103,20 @@ class IntegerRange:
 
 @dataclass(frozen=True,init=False)
 class FixedRange:
-    """Exact fixed-point parameter specification with inclusive bounds.
+    """Inclusive fixed-point display range stored as integer ticks.
 
-    Use ``bind`` for display-unit values and ``from_dsp`` for values scaled by
-    ``base_scale``. ``decimal_places`` is 1–3; excess precision is rejected.
-    ``quantized`` explicitly rounds a display value with half-even rounding for
-    readouts. Decimal/string inputs preserve intended decimal values."""
+    ``decimal_places`` and ``digits`` are 1–3. ``base_scale`` converts display
+    values to DSP base units. ``bind`` rejects excess precision; ``quantized``
+    explicitly uses half-even rounding for display readouts. Do not silently
+    quantize physical inputs to make them pass validation.
+
+    >>> spec = FixedRange('0', '1', 2)
+    >>> spec.bind('0.25').as_dsp_float()
+    0.25
+    >>> spec.bind('0.251')
+    Traceback (most recent call last):
+        ...
+    ValueError: Value has excess fixed-point precision"""
     minimum_ticks: int
     maximum_ticks: int
     decimal_places: int

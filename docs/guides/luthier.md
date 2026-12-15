@@ -3,6 +3,11 @@
 Luthier is the name of Submediant's physical modeling and analysis pipeline.
 Its first unified command surface reuses the existing injected services.
 
+The installed `luthier` entry point discovers pyiv command objects. Use
+`luthier list --json` to distinguish native commands from checkout-only research
+adapters. Existing script invocation remains supported; see the
+[DI extension guide](luthier-extension.md) before adding a command.
+
 The [riverbed Foley production](foley-riverbed-production.md) develops these
 studies into an original, reproducible song and camera-following film mix.
 

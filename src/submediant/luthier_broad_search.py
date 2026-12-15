@@ -83,6 +83,22 @@ class BroadSearch:
 
 
 class BroadSearchConfig(BodyInferenceConfig):
+    """Compose deterministic broad inventories and pitch-balanced, training-only selection.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_broad_search_options()``: ``BroadSearchOptions()``.
+        * ``get_broad_search_class()``: ``BroadSearch``.
+
+    Examples:
+        >>> config = BroadSearchConfig()
+        >>> type(config.get_broad_search_options()).__name__
+        'BroadSearchOptions'"""
     def get_broad_search_options(self): return BroadSearchOptions()
     def get_broad_search_class(self): return BroadSearch
     def configure(self):

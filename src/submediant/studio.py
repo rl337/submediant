@@ -168,7 +168,23 @@ class StudioSession:
 
 
 class InstrumentConfig(Config):
-    """Typed instrument bindings; every instance owns fresh pyiv scopes."""
+    """Typed instrument bindings; every instance owns fresh pyiv scopes.
+
+    Compose reusable pyiv studios and isolated performance sessions.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_recipe_renderer_class()``: ``RecipeRenderer``.
+        * ``get_graph_instrument_class()``: ``GraphInstrument``.
+        * ``get_pcm_instrument_class()``: ``PcmInstrument``.
+        * ``get_composite_instrument_class()``: ``CompositeInstrument``.
+        * ``get_effect_class()``: ``GraphEffect``.
+        * ``get_mixer_class()``: ``SequenceMixer``."""
     def get_recipe_renderer_class(self): return RecipeRenderer
     def get_graph_instrument_class(self): return GraphInstrument
     def get_pcm_instrument_class(self): return PcmInstrument
@@ -191,7 +207,21 @@ class StudioConfig(InstrumentConfig):
 
     Override configure() only for additional bindings and call super().configure().
     Reuse the class through Studio rather than sharing configured instances.
-    """
+
+    Compose reusable pyiv studios and isolated performance sessions.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_sequence_renderer_class()``: ``SequenceRenderer``.
+        * ``get_session_class()``: ``StudioSession``.
+        * ``get_video_renderer_class()``: ``PillowVideoRenderer``.
+        * ``get_board_factory_class()``: ``SongBoardFactory``.
+        * ``get_video_encoder_class()``: ``VideoEncoder``."""
     def __init__(self,song: SongData,definition: StudioDefinition):
         self.song,self.definition=song,definition
         super().__init__()

@@ -172,3 +172,9 @@ production-card preparation and pinned inter-project artifact handoffs. See
 :doc:`production-projects` for the score → scene → spatial-mix workflow. Use
 ``submediant projects --help`` and individual command help for arguments.
 Git and producer execution remain manual.
+
+Installed Luthier commands
+--------------------------
+
+Use ``luthier list --json`` for command availability and migration status. See
+:doc:`luthier` for native comparison and checkout-only research adapters.

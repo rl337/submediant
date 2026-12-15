@@ -90,6 +90,26 @@ class UkuleleCalibrationFeatures:
 
 
 class UkuleleCalibrationConfig(Config):
+    """Compose offline, amplitude-independent calibration of the native effective ukulele.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_renderer_class()``: ``UkuleleCalibrationRenderer``.
+        * ``get_features_class()``: ``UkuleleCalibrationFeatures``.
+        * ``get_compiler_class()``: ``UkuleleStringCompiler``.
+        * ``get_body_class()``: ``UkuleleBodyFactory``.
+        * ``get_analysis_options()``: ``BandAnalysisOptions()``.
+        * ``get_ukulele_options()``: ``UkuleleOptions()``.
+
+    Examples:
+        >>> config = UkuleleCalibrationConfig()
+        >>> type(config.get_analysis_options()).__name__
+        'BandAnalysisOptions'"""
     def get_renderer_class(self):return UkuleleCalibrationRenderer
     def get_features_class(self):return UkuleleCalibrationFeatures
     def get_compiler_class(self):return UkuleleStringCompiler

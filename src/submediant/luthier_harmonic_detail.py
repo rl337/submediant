@@ -80,6 +80,22 @@ class HarmonicDetailAnalyzer:
 
 
 class HarmonicDetailConfig(CrispnessConfig):
+    """Compose report-only sustained harmonic balance and motion measurements.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_harmonic_detail_options()``: ``HarmonicDetailOptions()``.
+        * ``get_harmonic_detail_analyzer_class()``: ``HarmonicDetailAnalyzer``.
+
+    Examples:
+        >>> config = HarmonicDetailConfig()
+        >>> type(config.get_harmonic_detail_options()).__name__
+        'HarmonicDetailOptions'"""
     def get_harmonic_detail_options(self):return HarmonicDetailOptions()
     def get_harmonic_detail_analyzer_class(self):return HarmonicDetailAnalyzer
     def configure(self):

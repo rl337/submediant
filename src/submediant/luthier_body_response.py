@@ -93,6 +93,17 @@ class BodyResponseFactory(BowedBodyFactory):
 
 
 class BodyResponseRuntimeConfig(SourceResponseConfig):
+    """Compose opt-in reduced acoustic body correction, not an identified mechanical model.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_body_response_options()``: ``BodyResponseOptions()``.
+        * ``get_bowed_body_factory_class()``: ``BodyResponseFactory``."""
     def get_body_response_options(self):
         return BodyResponseOptions()
 

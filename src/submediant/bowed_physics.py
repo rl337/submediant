@@ -98,5 +98,16 @@ class PhysicsHarmonicFactory(ContinuousHarmonicSourceFactory):
         return PhysicsHarmonicSource(definition,string,self.options)
 
 class PhysicsBowedConfig(ContinuousBowedConfig):
+    """Compose opt-in playable bowed hypotheses: prescribed modal drive, not a friction solver.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_bowed_harmonic_factory_class()``: ``PhysicsHarmonicFactory``.
+        * ``get_continuous_bowed_options()``: ``ContinuousBowedOptions(portamento_frames=288)``."""
     def get_bowed_harmonic_factory_class(self):return PhysicsHarmonicFactory
     def get_continuous_bowed_options(self):return ContinuousBowedOptions(portamento_frames=288)

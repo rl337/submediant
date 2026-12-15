@@ -106,6 +106,17 @@ class HollowBodyFactory(BowedBodyFactory):
 
 
 class HollowBodyRuntimeConfig(BodyResponseRuntimeConfig):
+    """Compose experimental coupled-coordinate radiation proxy and direct-path ablation.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_hollow_body_options()``: ``HollowBodyOptions()``.
+        * ``get_bowed_body_factory_class()``: ``HollowBodyFactory``."""
     def get_hollow_body_options(self):return HollowBodyOptions()
     def get_bowed_body_factory_class(self):return HollowBodyFactory
     def configure(self):

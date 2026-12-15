@@ -119,6 +119,22 @@ class WidebandMechanics:
 
 
 class WidebandConfig(BodyInferenceConfig):
+    """Compose offline frequency-targeted mechanics checks; no instrument fitting.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_wideband_options()``: ``WidebandOptions()``.
+        * ``get_wideband_mechanics_class()``: ``WidebandMechanics``.
+
+    Examples:
+        >>> config = WidebandConfig()
+        >>> type(config.get_wideband_options()).__name__
+        'WidebandOptions'"""
     def get_wideband_options(self):return WidebandOptions()
     def get_wideband_mechanics_class(self):return WidebandMechanics
     def configure(self):

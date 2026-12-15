@@ -44,6 +44,7 @@ skins = [
 
 [project.scripts]
 submediant = "submediant.cli:main"
+luthier = "submediant.luthier_cli:main"
 submediant-skins = "submediant.skin_packs:main"
 
 [tool.setuptools.packages.find]

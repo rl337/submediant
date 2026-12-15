@@ -80,6 +80,22 @@ class HarmonicCombo:
         return y,dict(**metadata,energyCompensation=gain,rawEnergyRatio=raw_energy,peak=float(abs(y).max()),envelopeDriftDbRms=float(np.sqrt(np.mean(db*db))),envelopeDriftDbMax=float(abs(db).max()))
 
 class HarmonicComboConfig(HarmonicDetailConfig):
+    """Compose bounded reference-conditioned harmonic amplitude interventions, not synthesis physics.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_harmonic_combo_options()``: ``HarmonicComboOptions()``.
+        * ``get_harmonic_combo_class()``: ``HarmonicCombo``.
+
+    Examples:
+        >>> config = HarmonicComboConfig()
+        >>> type(config.get_harmonic_combo_options()).__name__
+        'HarmonicComboOptions'"""
     def get_harmonic_combo_options(self):return HarmonicComboOptions()
     def get_harmonic_combo_class(self):return HarmonicCombo
     def configure(self):

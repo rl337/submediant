@@ -14,6 +14,12 @@ from .luthier_geometry_body import PlateGeometry, CompiledGeometryBody
 
 @dataclass(frozen=True)
 class CutBodyOptions:
+    """Coupled top/back/post/cavity approximation and reduction controls.
+
+    Soundpost stiffness is N/m; rib depth is metres. Damping ratio is dimensionless
+    and its low/high anchors are Hz. Krylov levels control numerical reduction,
+    not an extra physical resonance. Geometry and coupling are hypotheses; this
+    reduced flat-plate system is not a complete carved-shell instrument."""
     rib_depth_m: float = .030
     post_stiffness_n_m: float = 60000.
     damping_ratio: float = .04

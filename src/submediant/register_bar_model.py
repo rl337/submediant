@@ -119,6 +119,22 @@ class RegisterBarFitter:
 
 
 class RegisterBarConfig(AutoModelerConfig):
+    """Compose offline conditional cross-pitch calibration with bounded shared decay laws.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_register_fitter_class()``: ``RegisterBarFitter``.
+        * ``get_register_fit_options()``: ``RegisterFitOptions()``.
+
+    Examples:
+        >>> config = RegisterBarConfig()
+        >>> type(config.get_register_fit_options()).__name__
+        'RegisterFitOptions'"""
     def get_register_fitter_class(self):return RegisterBarFitter
     def get_register_fit_options(self):return RegisterFitOptions()
     def configure(self):

@@ -5,6 +5,15 @@ description: Run Submediant physical-model fitting, reference-conditioned compar
 
 # Luthier
 
+When extending Luthier code or commands, follow LUT-07–09 and
+[the extension guide](../../../docs/guides/luthier-extension.md). Discover commands
+with `luthier list --json` (or the existing script bootstrap). Distinguish native
+services from historical checkout adapters. Use owning Config hooks and typed
+constructor dependencies; command objects are composition boundaries, not physics
+implementations. Prove actual injected replacement and default parity. The
+mandolin/piano/voice scenarios in the architecture guide are design checks only.
+This additive guidance has not undergone isolated before/after/no-skill evaluation.
+
 Read `docs/requirements/luthier.md`, `spectral-analysis.md` and the relevant
 instrument-family requirements before designing a study. Use the repository's
 `scripts/instrument_study.py luthier` entrypoint; run subcommand help before use.

@@ -134,6 +134,17 @@ class XylophoneSession:
 
 
 class XylophoneConfig(Config):
+    """Compose opt-in experimental modal leaf on submediant's bounded audiocomponent contract.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_voice_factory_class()``: ``XylophoneVoiceFactory``.
+        * ``get_block_options()``: ``BlockOptions()``."""
     def __init__(self,model): self.model=model;super().__init__()
     def get_voice_factory_class(self): return XylophoneVoiceFactory
     def get_block_options(self): return BlockOptions()

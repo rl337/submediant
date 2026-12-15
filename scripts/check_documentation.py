@@ -142,6 +142,10 @@ def check_production_cards():
 
 def main():
     started = perf_counter()
+    declarations = runpy.run_path(str(ROOT / 'scripts/luthier_documentation.py'))
+    declarations['generate']()
+    subprocess.run([sys.executable, '-m', 'unittest', 'discover', '-s', 'tests',
+                    '-p', 'test_documentation_examples.py'], check=True, cwd=ROOT)
     # Remove stale pages/source assets so this directory is the exact artifact.
     if HTML.exists():
         shutil.rmtree(HTML)

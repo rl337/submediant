@@ -15,6 +15,19 @@ DEFAULT_CENTERS=(45.,90.,180.,360.,720.,1440.,2600.,4000.,5800.,8200.,11000.)
 
 @dataclass(frozen=True)
 class BandAnalysisOptions:
+    """FFT measurement protocol and retained legacy absolute-band partition.
+
+    ``centers_hz`` contains 2–32 ascending centers below Nyquist (12 kHz).
+    ``window_frames`` is a power of two from 128–8192, with ``hop_frames`` no
+    larger than half the window. Defaults are 2048 samples and a 240-sample hop.
+    ``quiet_dbfs`` gates displays, not accumulated summary energy. ``read_frames``
+    bounds streaming chunks; ``max_windows`` bounds report size.
+    New percentile diagnostics reuse this spectrum protocol but derive their
+    reporting regions from reference energy instead of ``centers_hz``.
+
+    >>> options = BandAnalysisOptions()
+    >>> options.method()['sampleRate'], options.hop_frames
+    (24000, 240)"""
     centers_hz: tuple[float,...]=DEFAULT_CENTERS
     window_frames: int=2048
     hop_frames: int=240
@@ -179,6 +192,22 @@ class BandEnergyAnalyzer:
 
 
 class BandAnalysisConfig(Config):
+    """Compose windowed spectral-energy shares, independent of synthesis and source material.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_options()``: ``BandAnalysisOptions()``.
+        * ``get_analyzer_class()``: ``BandEnergyAnalyzer``.
+
+    Examples:
+        >>> config = BandAnalysisConfig()
+        >>> type(config.get_options()).__name__
+        'BandAnalysisOptions'"""
     def get_options(self):return BandAnalysisOptions()
     def get_analyzer_class(self):return BandEnergyAnalyzer
     def configure(self):

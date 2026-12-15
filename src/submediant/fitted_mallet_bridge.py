@@ -125,6 +125,17 @@ class FittedMalletBridge:
 
 
 class FittedMalletBridgeConfig(Config):
+    """Compose versioned approximate lowering of effective mallet profiles to the modal vm.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_bridge_class()``: ``FittedMalletBridge``.
+        * ``get_recipe_renderer_class()``: ``RecipeRenderer``."""
     def get_bridge_class(self): return FittedMalletBridge
     def get_recipe_renderer_class(self): return RecipeRenderer
     def configure(self):

@@ -802,5 +802,25 @@
     "production-projects",
     "production-project-handoffs",
     "production-project-cards"
+  ],
+  "luthier.html": [
+    "luthier-cli"
+  ],
+  "luthier-api.html": [
+    "luthier-native-api",
+    "submediant.luthier_comparison.LuthierConfig",
+    "submediant.luthier_comparison.LuthierComparison"
+  ],
+  "luthier-configurations.html": [
+    "luthier-configuration"
+  ],
+  "luthier-parameters.html": [
+    "luthier-parameter-contracts"
+  ],
+  "luthier-performances.html": [
+    "luthier-typed-performances"
+  ],
+  "luthier-inventory.html": [
+    "luthier-declaration-inventory"
   ]
 }

@@ -146,6 +146,18 @@ class TextureContactFactory(ContactNoiseFactory):
         return super().create(definition,string)
 
 class TextureBowedConfig(BowedContactConfig):
+    """Compose independent, portable stochastic contact-texture hypotheses for bowed models.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_texture_carrier_class()``: ``TextureCarrier``.
+        * ``get_bowed_harmonic_factory_class()``: ``TextureHarmonicFactory``.
+        * ``get_bowed_contact_factory_class()``: ``TextureContactFactory``."""
     def get_texture_carrier_class(self):return TextureCarrier
     def get_bowed_harmonic_factory_class(self):return TextureHarmonicFactory
     def get_bowed_contact_factory_class(self):return TextureContactFactory

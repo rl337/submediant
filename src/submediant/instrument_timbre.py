@@ -205,6 +205,22 @@ class InstrumentTimbreAnalyzer:
 
 
 class TimbreAnalysisConfig(ReferenceBandConfig,PerformanceEnergyConfig):
+    """Compose report-only onset brightness and declared partial-band decay diagnostics.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_timbre_options()``: ``TimbreOptions()``.
+        * ``get_timbre_analyzer_class()``: ``InstrumentTimbreAnalyzer``.
+
+    Examples:
+        >>> config = TimbreAnalysisConfig()
+        >>> type(config.get_timbre_options()).__name__
+        'TimbreOptions'"""
     def get_timbre_options(self):return TimbreOptions()
     def get_timbre_analyzer_class(self):return InstrumentTimbreAnalyzer
     def configure(self):

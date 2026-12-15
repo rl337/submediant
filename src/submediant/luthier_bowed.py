@@ -92,6 +92,17 @@ class ResearchFactory(SourceResponseFactory):
 
 
 class ResearchRuntimeConfig(SourceResponseConfig):
+    """Compose opt-in luthier source-law and event-texture experiments; no production defaults.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_bowed_harmonic_factory_class()``: ``ResearchFactory``.
+        * ``get_pulse_envelope_class()``: ``PulseEnvelope``."""
     def get_bowed_harmonic_factory_class(self):return ResearchFactory
     def get_pulse_envelope_class(self):return PulseEnvelope
     def configure(self):

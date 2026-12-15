@@ -7,7 +7,9 @@ A Python audio project for verified Wiggle playback and note-driven performances
 [Luthier](docs/guides/luthier.md) is Submediant's physical modeling and analysis
 pipeline: physical descriptions, optional reference corpora, performance-matched
 studies and reference-energy percentile diagnostics.
-Start with `python3 scripts/instrument_study.py luthier --help`.
+Start with `luthier list --json` after installation, or
+`python3 scripts/instrument_study.py luthier --help` from a checkout.
+See the [extension guide](docs/guides/luthier-extension.md) for command and Config contracts.
 
 ## Foley production
 

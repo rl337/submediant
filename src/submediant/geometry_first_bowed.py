@@ -175,6 +175,16 @@ class GeometryFirstHarmonicFactory(PhysicsHarmonicFactory):
 
 
 class GeometryFirstBowedConfig(PhysicsBowedConfig):
+    """Compose reduced-order plate/cavity compiler and opt-in stopped-string excitation.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_bowed_harmonic_factory_class()``: ``GeometryFirstHarmonicFactory``."""
     def get_bowed_harmonic_factory_class(self):return GeometryFirstHarmonicFactory
 
 

@@ -55,6 +55,22 @@ class DiscretizationAnalyzer:
         return outputs,dict(maximumModalRoundTripDifference=float(np.max(abs(modal-actual))),minimumSquaredNaturalFrequency=float(w.min()),maximumSquaredNaturalFrequency=float(w.max()),zeroResidueModes=int(np.sum(r==0)))
 
 class DiscretizationConfig(BodyInferenceConfig):
+    """Compose same-model bilinear rate diagnostics; no resampling or instrument fitting.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_discretization_options()``: ``DiscretizationOptions()``.
+        * ``get_discretization_analyzer_class()``: ``DiscretizationAnalyzer``.
+
+    Examples:
+        >>> config = DiscretizationConfig()
+        >>> type(config.get_discretization_options()).__name__
+        'DiscretizationOptions'"""
     def get_discretization_options(self):return DiscretizationOptions()
     def get_discretization_analyzer_class(self):return DiscretizationAnalyzer
     def configure(self):

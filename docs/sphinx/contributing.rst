@@ -18,6 +18,7 @@ page/fragment inventory, verifies root-export coverage and CLI help coverage,
 and runs the exact Python examples included in the integration guide. It
 requires no FFmpeg. For a faster prose-only preview, run::
 
+   python scripts/luthier_documentation.py inventory
    python docs/sphinx/examples/render_components.py
    python -m sphinx -W --keep-going -b html docs/sphinx build/docs/html
 
@@ -39,3 +40,17 @@ The repository can remain private. For a private personal repository, GitHub
 Pages requires GitHub Pro. The published site is public, so only the dedicated
 Sphinx sources and generated API documentation are uploaded. Implementation
 source-code pages are not generated.
+
+Luthier and executable source documentation
+-------------------------------------------
+
+``luthier docs check`` delegates to the same canonical documentation gate. The
+``build`` and ``doctest`` actions also run that complete gate so required media
+and inventories are prepared. ``luthier docs inventory`` only reads AST source
+declarations and writes ``build/docs/luthier/coverage.json`` and its RST include.
+It does not import research modules or execute defaults.
+
+Cheap deterministic source ``>>>`` examples run in the normal unittest suite and
+the documentation gate. Guide examples additionally run through Sphinx doctest.
+The declared inventory exposes missing explanations; it does not claim resolved
+inheritance, complete scientific coverage or prepared private research inputs.

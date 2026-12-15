@@ -16,6 +16,16 @@ def canonical(value):
 
 @dataclass(frozen=True)
 class ReferenceBandOptions:
+    """Reference-energy partition resolution, independent of an optimizer.
+
+    ``target_bands`` requests 2–32 equal-energy regions. ``minimum_bins`` requires
+    2 bins by default (allowed 1–16). Weak regions may yield fewer actual bands;
+    inspect effective_bands and unresolved_targets instead of assuming equality.
+
+    Examples:
+        >>> options = ReferenceBandOptions(target_bands=16, minimum_bins=2)
+        >>> options.target_bands, options.minimum_bins
+        (16, 2)"""
     target_bands: int=11
     minimum_bins: int=2
     def __post_init__(self):
@@ -52,6 +62,13 @@ class ReferenceSpectrum:
 
 @dataclass(frozen=True)
 class ReferenceBandSchema:
+    """Frozen reference-only FFT-bin partition and its measurement provenance.
+
+    Edges span DC through Nyquist; no candidate contributes to their placement.
+    Frequency edges are in Hz, cumulative quantiles are fractions in [0, 1], and
+    ``window_frames`` identifies the FFT support. Keep the same schema for all
+    candidates in a comparison. ``identity`` includes resolved edges and protocol,
+    so scores under different schemas must not be presented as like-for-like gains."""
     bin_edges: tuple
     achieved_quantiles: tuple
     unresolved_targets: tuple
@@ -102,6 +119,13 @@ class ReferenceBandSchema:
 
 
 class ReferenceBandAnalyzer:
+    """Fit reference-energy quantiles and compare spectra without fitting sound.
+
+    Constructor dependencies separate partition options from the injected energy
+    analyzer. ``fit`` consumes one reference analysis; ``compare_analyses`` consumes
+    reference and prediction under that schema. Full-domain missing/excess energy
+    remains visible even in low-reference-energy tails. This is not a perceptual
+    loudness metric or a unique explanation of instrument physics."""
     implementation_id='submediant.reference-energy-quantiles-v1'
     def __init__(self,options:ReferenceBandOptions,energy:BandEnergyAnalyzer):
         self.options=options;self.energy=energy
@@ -143,6 +167,22 @@ class ReferenceBandAnalyzer:
 
 
 class ReferenceBandConfig(BandAnalysisConfig):
+    """Compose reference-only, protocol-scoped energy quantiles for paired diagnostics.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_reference_band_options()``: ``ReferenceBandOptions()``.
+        * ``get_reference_band_analyzer_class()``: ``ReferenceBandAnalyzer``.
+
+    Examples:
+        >>> config = ReferenceBandConfig()
+        >>> type(config.get_reference_band_options()).__name__
+        'ReferenceBandOptions'"""
     def get_reference_band_options(self):return ReferenceBandOptions()
     def get_reference_band_analyzer_class(self):return ReferenceBandAnalyzer
     def configure(self):

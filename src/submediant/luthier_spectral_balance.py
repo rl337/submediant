@@ -69,6 +69,23 @@ class SpectralBalanceAnalyzer:
 
 
 class SpectralBalanceConfig(ViolinCandidateConfig):
+    """Compose training-only coordinate diagnostics; no accepted instrument equalization.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_spectral_balance_options()``: ``SpectralBalanceOptions()``.
+        * ``get_spectral_balance_analyzer_class()``: ``SpectralBalanceAnalyzer``.
+        * ``get_pulse_envelope_class()``: ``PulseEnvelope``.
+
+    Examples:
+        >>> config = SpectralBalanceConfig()
+        >>> type(config.get_spectral_balance_options()).__name__
+        'SpectralBalanceOptions'"""
     def get_spectral_balance_options(self):return SpectralBalanceOptions()
     def get_spectral_balance_analyzer_class(self):return SpectralBalanceAnalyzer
     def get_pulse_envelope_class(self):return PulseEnvelope

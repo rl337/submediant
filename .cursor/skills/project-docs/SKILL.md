@@ -92,3 +92,14 @@ check the deployed URL separately. Report an unpublished destination explicitly.
 Production-project documentation follows [PJP-01–06](../../../docs/requirements/production-projects.md).
 The [published workflow](../../../docs/sphinx/production-projects.rst) covers
 source adoption, score/scene/mix handoffs, card preparation and reviewed snapshots.
+
+## Executable Python API documentation
+
+Follow VAL-05 in `docs/requirements/validation-and-ci.md`. Explain hierarchy roles,
+owning Config hooks, units/defaults, validation and lifecycle in source docstrings.
+Use cheap deterministic `>>>` examples and real injected overrides. Run
+`luthier docs check` or `python scripts/check_documentation.py`; both use the
+canonical `docs/sphinx` site and preserve published targets. Inspect
+`build/docs/luthier/coverage.json`; static declarations and generated signatures
+are not authored explanations or proof of supported instrument capabilities.
+Keep generated inventories under build, and publication in the existing workflow.

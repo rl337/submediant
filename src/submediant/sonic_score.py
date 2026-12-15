@@ -63,6 +63,22 @@ class SonicScoreRenderer:
 
 
 class SonicScoreConfig(SonicModelConfig):
+    """Compose bounded opt-in performance of a portable sonic model through component graphs.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_score_renderer_class()``: ``SonicScoreRenderer``.
+        * ``get_score_options()``: ``SonicScoreOptions()``.
+
+    Examples:
+        >>> config = SonicScoreConfig()
+        >>> type(config.get_score_options()).__name__
+        'SonicScoreOptions'"""
     def get_score_renderer_class(self):return SonicScoreRenderer
     def get_score_options(self):return SonicScoreOptions()
     def configure(self):

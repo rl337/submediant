@@ -37,6 +37,19 @@ def parse_json(payload):
 
 @dataclass(frozen=True)
 class PhysicalValue:
+    """Physical quantity with units, evidence and optional uncertainty bounds.
+
+    Supported units are mm, m, kg/m3, GPa and Pa. Provenance is measured,
+    manufacturer-specified, literature-derived, inferred or unknown. Known values
+    require a citation or inference rationale. Unknowns retain ``None`` for value,
+    source and uncertainty. Bounds, when supplied, contain the positive value in
+    the stated units. ``si`` and ``si_uncertainty`` convert without inventing data.
+
+    >>> quantity = PhysicalValue(350, 'mm', 'inferred', 'Example hypothesis', (340, 360))
+    >>> round(quantity.si, 3)
+    0.35
+    >>> PhysicalValue(None, 'mm', 'unknown', None, None).si is None
+    True"""
     value: float | None
     unit: str
     provenance: str
@@ -82,6 +95,13 @@ class PhysicalValue:
 
 @dataclass(frozen=True)
 class ElasticBar:
+    """One xylophone bar with evidence-bearing dimensions and material properties.
+
+    ``pitch`` is concert MIDI 53–108. Length, width and thickness are PhysicalValue
+    quantities in mm or m; density uses kg/m3 and elastic modulus Pa or GPa.
+    Unknown dimensions remain unknown. Known width/thickness cannot exceed the
+    bar length. This strict experimental type does not imply a general-purpose
+    instrument language or infer measurements from note frequency alone."""
     id: str
     pitch: int
     length: PhysicalValue

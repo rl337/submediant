@@ -1,0 +1,189 @@
+"""Injected, report-only comparison of explicitly prepared clips (LUT-07)."""
+from dataclasses import dataclass, asdict
+from hashlib import sha256
+from pathlib import Path
+import inspect
+import io
+import os
+import stat
+import wave
+import numpy as np
+from .component_model import integer
+from .reference_energy_bands import ReferenceBandAnalyzer, ReferenceBandConfig
+
+
+def digest(path):
+    return sha256(path.read_bytes()).hexdigest()
+
+
+@dataclass(frozen=True)
+class ComparisonOptions:
+    """Input-size budget for prepared-clip comparison, measured in audio frames.
+
+    Input bytes and candidate count are bounded before allocation. The format
+    remains mono PCM16 at 24 kHz; changing these budgets does not change
+    the FFT or fitting objective. ``max_frames`` is an integer from 1 to 240000.
+
+    Examples:
+        >>> ComparisonOptions(max_frames=24000).max_frames
+        24000
+        >>> ComparisonOptions(max_frames=0)
+        Traceback (most recent call last):
+        ...
+        ValueError: Invalid comparison frame budget
+    """
+    max_frames: int = 240000
+    max_input_bytes: int = 2_000_000
+    max_candidates: int = 32
+    def __post_init__(self):
+        integer(self.max_frames, 1, 240000, 'comparison frame budget')
+        integer(self.max_input_bytes, 44, 8_000_000, 'comparison input byte budget')
+        integer(self.max_candidates, 1, 64, 'comparison candidate budget')
+
+
+@dataclass(frozen=True)
+class ComparisonRequest:
+    """Immutable input paths and preparation declaration for one comparison.
+
+    ``reference`` defines the percentile edges; every candidate uses those same
+    edges. Paths are converted to Path and candidates defensively copied to a tuple.
+    ``performance`` declares matched, flat-counterfactual, percussive-decay, or
+    unmatched-diagnostic preparation; it does not prove matching provenance.
+    ``legacy`` adds historical absolute-band views without changing the primary score.
+
+    Examples:
+        >>> request = ComparisonRequest('reference.wav', ['candidate.wav'], 'matched')
+        >>> request.reference.name, request.candidates[0].name, request.legacy
+        ('reference.wav', 'candidate.wav', False)
+    """
+    reference: Path
+    candidates: tuple[Path, ...]
+    performance: str
+    legacy: bool = False
+    def __post_init__(self):
+        object.__setattr__(self, 'reference', Path(self.reference))
+        object.__setattr__(self, 'candidates', tuple(Path(p) for p in self.candidates))
+        if type(self.legacy) is not bool:
+            raise ValueError('Expected boolean legacy reporting option')
+
+
+class LuthierComparison:
+    """Compare prepared recordings through an injected spectral analyzer.
+
+    The analyzer owns FFT and percentile settings; options own only the frame
+    budget. ``run`` validates equal support and returns a JSON-ready report without
+    alignment, loudness normalization, fitting, printing or file publication.
+    Use LuthierConfig at the composition boundary; this service never resolves an
+    injector. A silent reference is invalid; silent-candidate shape is unavailable.
+    Magnitude error is level-sensitive and unbounded, not a probability of failure.
+    """
+    def __init__(self, analyzer: ReferenceBandAnalyzer, options: ComparisonOptions):
+        self.analyzer, self.options = analyzer, options
+
+    def implementation_pins(self):
+        # Include concrete overrides as well as the inherited implementations.
+        classes=(LuthierComparison, type(self), ReferenceBandAnalyzer,
+                 type(self.analyzer), type(self.analyzer.energy))
+        return {cls.__module__+'.'+cls.__qualname__: digest(Path(inspect.getfile(cls)))
+                for cls in classes}
+
+    def run(self, request: ComparisonRequest):
+        """Return a JSON-ready report; never print, publish, fit or normalize."""
+        if not isinstance(request, ComparisonRequest):
+            raise ValueError('Expected typed ComparisonRequest')
+        reference, candidates = request.reference, request.candidates
+        performance, legacy = request.performance, request.legacy
+        if performance not in ('matched','flat-counterfactual','percussive-decay','unmatched-diagnostic'):
+            raise ValueError('Unknown performance preparation')
+        if not candidates or len(candidates)>self.options.max_candidates:
+            raise ValueError('Comparison requires a bounded candidate inventory')
+        if len(set(p.resolve() for p in candidates)) != len(candidates):
+            raise ValueError('Duplicate candidates')
+        paths=[reference, *candidates]
+        raw=[]
+        for path in paths:
+            with path.open('rb') as stream:
+                info=os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_size>self.options.max_input_bytes:
+                    raise ValueError('Comparison input byte budget exceeded')
+                # Verify headers before allocating the complete file or PCM array.
+                with wave.open(stream,'rb') as audio:
+                    if (audio.getframerate(),audio.getnchannels(),audio.getsampwidth())!=(24000,1,2) or not 0<audio.getnframes()<=self.options.max_frames:
+                        raise ValueError('Expected bounded 24 kHz mono PCM16 WAV')
+                stream.seek(0)
+                data=stream.read(self.options.max_input_bytes+1)
+                if len(data)>self.options.max_input_bytes:
+                    raise ValueError('Comparison input grew beyond byte budget')
+                raw.append(data)
+        pins={str(p.resolve()):sha256(data).hexdigest() for p,data in zip(paths,raw)}
+        analyzer=self.analyzer
+        clips=[]
+        for data in raw:
+            with wave.open(io.BytesIO(data),'rb') as source:
+                if source.getframerate()!=24000 or source.getnchannels()!=1 or source.getsampwidth()!=2 or not 0<source.getnframes()<=self.options.max_frames:
+                    raise ValueError(f'Expected 24 kHz mono PCM16 WAV within {self.options.max_frames} frames')
+                frames=source.getnframes();samples=source.readframes(frames)
+                if len(samples)!=frames*2:
+                    raise ValueError('Truncated WAV')
+            clips.append(np.frombuffer(samples,dtype='<i2').astype(float)/32768)
+        observations=[analyzer.energy.analyze_samples(clip,sample_rate=24000) for clip in clips]
+        lengths=[len(clip) for clip in clips]
+        if len(set(lengths)) != 1:
+            raise ValueError('Equal observation lengths required; align clips explicitly')
+        schema=analyzer.fit(observations[0])
+        rows=[]
+        for path, observation in zip(candidates,observations[1:]):
+            report=analyzer.compare_analyses(observations[0],observation,schema)
+            error=sum(b['squaredDiscrepancy'] for b in report['bands'])
+            report['fullSpectrumMagnitudeErrorPercent']=float(100*np.sqrt(error/report['reference']['totalPower']))
+            ref_power=observations[0].mean_power_spectrum
+            pred_power=observation.mean_power_spectrum
+            report['normalizedShapeErrorPercent']=float(100*np.sqrt(.5*np.sum((np.sqrt(ref_power/ref_power.sum())-np.sqrt(pred_power/pred_power.sum()))**2))) if pred_power.sum()>1e-30 else None
+            row=dict(path=str(path.resolve()),percentile=report)
+            if legacy:
+                row['legacyAbsolute']=observation.report()
+            rows.append(row)
+        for path, pin in pins.items():
+            with Path(path).open('rb') as stream:
+                info=os.fstat(stream.fileno())
+                if not stat.S_ISREG(info.st_mode) or info.st_size>self.options.max_input_bytes:
+                    raise ValueError('Input changed during analysis: '+path)
+                current=stream.read(self.options.max_input_bytes+1)
+            if len(current)>self.options.max_input_bytes or sha256(current).hexdigest()!=pin:
+                raise ValueError('Input changed during analysis: '+path)
+        result=dict(format='submediant.luthier-comparison',version=1,
+            performancePreparation=dict(declared=performance,source='caller',provenanceVerified=False), inputs=pins,
+            implementationSha256=self.implementation_pins(),
+            execution=dict(comparison=type(self).__module__+'.'+type(self).__qualname__,analyzer=type(analyzer).__module__+'.'+type(analyzer).__qualname__,options=asdict(self.options)),
+            schema=schema.to_json(),candidates=rows,
+            metrics=dict(fullSpectrumMagnitudeErrorPercent='100 sqrt(sum((sqrt(Pref)-sqrt(Pcandidate))^2)/sum(Pref)); level-sensitive, unbounded',normalizedShapeErrorPercent='100 sqrt(0.5 sum((sqrt(Pref/sum(Pref))-sqrt(Pcandidate/sum(Pcandidate)))^2)); Hellinger distance scaled 0-100, unavailable for silent candidate'),
+            qualification='Report-only supplied clips; performance declaration is caller supplied, not verified control provenance. No fitting, alignment, gain matching or promotion. Static spectra do not prove temporal agreement.')
+        if legacy:
+            result['legacyAbsoluteReference']=observations[0].report()
+        return result
+
+
+class LuthierConfig(ReferenceBandConfig):
+    """Compose injected, report-only comparison of explicitly prepared clips (lut-07).
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_comparison_class()``: ``LuthierComparison``.
+        * ``get_comparison_options()``: ``ComparisonOptions()``.
+
+    Examples:
+        >>> config = LuthierConfig()
+        >>> type(config.get_comparison_options()).__name__
+        'ComparisonOptions'
+    """
+    def get_comparison_class(self): return LuthierComparison
+    def get_comparison_options(self): return ComparisonOptions()
+    def configure(self):
+        super().configure()
+        self.register_instance(ComparisonOptions, self.get_comparison_options())
+        self.register(LuthierComparison, self.get_comparison_class(), singleton=True)

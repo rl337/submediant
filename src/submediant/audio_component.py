@@ -16,6 +16,13 @@ class DeviceAudio:
 
 @dataclass(frozen=True)
 class BlockOptions:
+    """Execution block capacity in samples, 1–65536 (default 2048).
+
+    Scheduling size is not an instrument coefficient. DSP must preserve its
+    absolute clock and history across block boundaries.
+
+    >>> BlockOptions(512).frames
+    512"""
     frames: int=2048
     def __post_init__(self): integer(self.frames,1,65536,'audio block size')
 
@@ -31,6 +38,13 @@ class InputHistory:
 
 @dataclass(frozen=True)
 class AudioBlock:
+    """Half-open absolute sample interval within a complete render.
+
+    ``start`` is nonnegative; positive ``frames`` cannot extend past ``total``.
+    Components use absolute time to keep envelopes independent of block size.
+
+    >>> AudioBlock(512, 256, 1024).end
+    768"""
     start: int
     frames: int
     total: int

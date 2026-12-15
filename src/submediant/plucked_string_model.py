@@ -11,6 +11,16 @@ from .equipment_dsp import CabinetToneFilter,CompositeAudioComponent,SumAudio
 
 @dataclass(frozen=True)
 class OpenString:
+    """Declared open-string MIDI anchor with explicitly unknown dimensions.
+
+    This probe accepts pitches 48–84 and requires length_m, tension_n and
+    linear_density_kg_m to remain None. Equal-tempered tuning is an authored anchor,
+    not evidence that material properties or tension were identified.
+
+    Examples:
+        >>> string = OpenString('string-1', 67)
+        >>> string.pitch, string.length_m
+        (67, None)"""
     id: str
     pitch: int
     length_m: None=None
@@ -24,6 +34,13 @@ class OpenString:
 
 @dataclass(frozen=True)
 class UkuleleStringRequest:
+    """Bounded ideal-string probe using normalized positions and effective decay.
+
+    Four ordered strings are required. Pluck and displacement-observation positions
+    are fractions of speaking length; they are distinct physical operations.
+    Mode count is 1–31, fundamental T60 is seconds, damping_slope is an effective
+    mode-index coefficient, and output_scale is fixed displacement scaling.
+    This initial-value probe does not implement an acoustic body or identify tension."""
     id: str
     strings: tuple[OpenString,...]
     pluck_fraction: float
@@ -131,6 +148,15 @@ class PluckedStringModel:
 
 @dataclass(frozen=True)
 class PluckedStringOptions:
+    """Whole-inventory preparation budgets, not physical string parameters.
+
+    ``max_kernel_frames`` bounds summed retained modal decay lengths;
+    ``max_graph_work`` bounds an FFT/filter work proxy. Neither is an RSS limit.
+    Validation occurs after compiling the inventory, before expensive rendering.
+    Raising a limit does not change the string coefficients or qualify a model.
+
+    >>> PluckedStringOptions().max_kernel_frames
+    4000000"""
     max_kernel_frames: int=4000000
     max_graph_work: int=300000000
     def __post_init__(self):
@@ -202,6 +228,23 @@ class PluckedStringRenderer:
 
 
 class PluckedStringConfig(Config):
+    """Compose bounded offline ideal-string initial-value graphs; no acoustic-body claim.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_plucked_string_options()``: ``PluckedStringOptions()``.
+        * ``get_plucked_string_compiler_class()``: ``PluckedStringCompiler``.
+        * ``get_plucked_string_renderer_class()``: ``PluckedStringRenderer``.
+
+    Examples:
+        >>> config = PluckedStringConfig()
+        >>> type(config.get_plucked_string_options()).__name__
+        'PluckedStringOptions'"""
     def get_plucked_string_options(self):return PluckedStringOptions()
     def get_plucked_string_compiler_class(self):return PluckedStringCompiler
     def get_plucked_string_renderer_class(self):return PluckedStringRenderer

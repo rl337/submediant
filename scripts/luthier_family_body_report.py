@@ -32,6 +32,6 @@ def run(parent,out):
     (out/'report.html').write_text('<!doctype html><meta charset="utf-8"><title>Detailed physical string trio</title><style>body{font:18px system-ui;max-width:900px;margin:40px auto;padding:20px}audio{width:100%}</style><h1>Thread of Dusk — detailed family bodies</h1><audio controls src="../'+parent.name+'/trio/thread-of-dusk.wav"></audio><p>Saved violin unchanged; independently fitted detailed viola and cello bodies. Same expressive score and mixer. Iowa training only; TinySOL is a transfer diagnostic. Geometry remains hypothetical; missing hollow/bite texture is unresolved.</p><p><a href="../'+parent.name+'/summary.json">Per-family and dataset evaluation</a> · <a href="index.json">Attack, decay and energy diagnostics</a> · <a href="../'+parent.name+'/trio/checks.json">Trio verification</a></p>')
     archive.finish(out);print(out/'report.html')
 
-def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument('parent',type=Path);p.add_argument('output',type=Path);a=p.parse_args();run(a.parent.resolve(),a.output.resolve())
+def main(argv=None):
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument('parent',type=Path);p.add_argument('output',type=Path);a=p.parse_args(argv);run(a.parent.resolve(),a.output.resolve())
 if __name__=='__main__':main()

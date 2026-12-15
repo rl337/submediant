@@ -219,6 +219,22 @@ class BowBiteAnalyzer:
 
 
 class BowBiteConfig(PerformanceEnergyConfig):
+    """Compose continuous, report-only spectral texture observations for annotated bowed notes.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_bite_options()``: ``BiteOptions()``.
+        * ``get_bite_analyzer_class()``: ``BowBiteAnalyzer``.
+
+    Examples:
+        >>> config = BowBiteConfig()
+        >>> type(config.get_bite_options()).__name__
+        'BiteOptions'"""
     def get_bite_options(self): return BiteOptions()
     def get_bite_analyzer_class(self): return BowBiteAnalyzer
     def configure(self):

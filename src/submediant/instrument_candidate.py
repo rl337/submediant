@@ -33,6 +33,14 @@ def parse_ukulele_profile(data):
 
 @dataclass(frozen=True)
 class InstrumentCandidate:
+    """Unparented, portable snapshot of a supported sonic model.
+
+    Includes the request identity, runtime implementation identities, qualification
+    and optional sympathetic-resonance profile. Serialization resolves complete
+    model values; playback needs no runtime parent lookup. Supported families are
+    struck bars, effective plucked strings, Cedar, physical guitar and struck-string keyboards. The separate
+    detailed-bowed bundles are not yet represented by this type. Constructing or
+    auditioning a candidate does not accept it as the native instrument."""
     id: str
     model: SonicModel | UkuleleProfile | CedarGuitarModel | GuitarPhysicsModel | StruckStringKeyboardProfile
     request_identity: str
@@ -120,6 +128,13 @@ class CandidateBarBank(AudioComponent):
 
 
 class CandidateFactory:
+    """Create independent candidate playback components from frozen snapshots.
+
+    Renderer, ukulele factory, guitar factory, resonance service and playback limits
+    are constructor-injected. ``create`` preserves optional receiver controls;
+    ``create_equipment_definition`` is a narrower capability and rejects conversions
+    that would lose coupling or unsupported scratch-guitar behavior. Do not infer
+    native-conversion support merely because standalone playback is possible."""
     implementation_id='submediant.instrument-candidate-factory-v1'
     def __init__(self,renderer: StruckBarRenderer,ukulele: UkuleleFactory,options: CandidatePlaybackOptions,guitars: GuitarCandidateFactory,resonance: SympatheticResonance):
         self.renderer,self.ukulele,self.options,self.guitars,self.resonance=renderer,ukulele,options,guitars,resonance
@@ -213,6 +228,35 @@ class CandidateFactory:
 
 
 class CandidateConfig(Config):
+    """Compose portable experimental instruments; playback never imports fitting or a corpus.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_candidate_factory_class()``: ``CandidateFactory``.
+        * ``get_candidate_playback_options()``: ``CandidatePlaybackOptions()``.
+        * ``get_candidate_renderer_class()``: ``StruckBarRenderer``.
+        * ``get_candidate_ukulele_factory_class()``: ``UkuleleFactory``.
+        * ``get_candidate_string_compiler_class()``: ``UkuleleStringCompiler``.
+        * ``get_candidate_body_factory_class()``: ``UkuleleBodyFactory``.
+        * ``get_candidate_ukulele_options()``: ``UkuleleOptions()``.
+        * ``get_guitar_candidate_factory_class()``: ``GuitarCandidateFactory``.
+        * ``get_guitar_physics_compiler_class()``: ``GuitarPhysicsCompiler``.
+        * ``get_guitar_candidate_options()``: ``GuitarCandidateOptions()``.
+        * ``get_string_handling_renderer_class()``: ``StringHandlingRenderer``.
+        * ``get_sympathetic_resonance_class()``: ``SympatheticResonance``.
+        * ``get_resonance_options()``: ``ResonanceOptions()``.
+        * ``get_native_guitar_factory_class()``: ``GuitarFactory``.
+        * ``get_native_guitar_string_factory_class()``: ``GuitarStringFactory``.
+
+    Examples:
+        >>> config = CandidateConfig()
+        >>> type(config.get_candidate_playback_options()).__name__
+        'CandidatePlaybackOptions'"""
     def get_candidate_factory_class(self):return CandidateFactory
     def get_candidate_playback_options(self):return CandidatePlaybackOptions()
     def get_candidate_renderer_class(self):return StruckBarRenderer

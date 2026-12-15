@@ -62,6 +62,12 @@ def parameter_object(raw,family=FAMILY):
 
 @dataclass(frozen=True)
 class PhysicalModelTemplate:
+    """Offline shared parameter contract with explicit family semantics.
+
+    Supported contracts distinguish magnetic observation, endpoint/body acoustic
+    strings, and struck bars. Equal field values do not establish equal mechanisms.
+    Resolve a template and leaf overrides before playback; this is not a global
+    registry or a runtime recursive inheritance graph. Unsupported fields fail."""
     id: str
     family: str
     parameters_json: str
@@ -86,6 +92,11 @@ class PhysicalModelTemplate:
 
 @dataclass(frozen=True)
 class TemplateDerivation:
+    """Pinned template parent plus explicit leaf parameter overrides.
+
+    Overrides retain the declared family's meaning and bounds. Sharing implementation
+    does not tie numerical coefficients. Complete resolved leaves must replay exactly
+    before extraction can be described as sound-preserving."""
     parent_identity: str
     overrides_json: str
     evidence: str

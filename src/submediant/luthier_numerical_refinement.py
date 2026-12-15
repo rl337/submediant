@@ -11,6 +11,17 @@ from .luthier_wideband import WidebandConfig, WidebandMechanics
 
 @dataclass(frozen=True)
 class NumericalRefinementOptions:
+    """Versioned modal-tier and eigensolve inventories for convergence checks.
+
+    ``tiers`` requests retained mode counts; a near-degenerate cluster may extend a
+    tier. ``eigenvectors`` is the larger solve inventory, not the retained count.
+    ``cluster_gap`` is the fixed relative cluster threshold 0.005. Supported tuples
+    are validated together; insufficient inventory fails rather than cutting a cluster.
+
+    Examples:
+        >>> options = NumericalRefinementOptions()
+        >>> options.tiers, options.eigenvectors
+        ((48, 96, 144), 160)"""
     tiers: tuple = (48, 96, 144)
     eigenvectors: int = 160
     cluster_gap: float = .005
@@ -20,6 +31,12 @@ class NumericalRefinementOptions:
 
 
 class NumericalRefinement:
+    """Build nested, cluster-complete reductions from one mechanical system.
+
+    Injected mechanics and immutable inventory options separate equation evaluation
+    from numerical policy. Reductions check eigensolve residuals, mass orthogonality
+    and complete clusters before producing bases. Do not optimize acoustic loss on
+    a candidate whose numerical qualification is unresolved."""
     def __init__(self, options: NumericalRefinementOptions, mechanics: WidebandMechanics):
         self.options = options
         self.mechanics = mechanics
@@ -66,6 +83,22 @@ class NumericalRefinement:
 
 
 class NumericalRefinementConfig(WidebandConfig):
+    """Compose shared offline spectral refinement; no source-specific physics branches.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_numerical_refinement_options()``: ``NumericalRefinementOptions()``.
+        * ``get_numerical_refinement_class()``: ``NumericalRefinement``.
+
+    Examples:
+        >>> config = NumericalRefinementConfig()
+        >>> type(config.get_numerical_refinement_options()).__name__
+        'NumericalRefinementOptions'"""
     def get_numerical_refinement_options(self): return NumericalRefinementOptions()
     def get_numerical_refinement_class(self): return NumericalRefinement
     def configure(self):

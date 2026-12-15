@@ -254,6 +254,22 @@ class MalletTransferStudy:
 
 
 class MalletTransferConfig(TimbreAnalysisConfig):
+    """Compose controlled offline fitting and measurements for the registered mallet trial.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_transfer_options()``: ``TransferOptions()``.
+        * ``get_response_renderer_class()``: ``MalletResponseRenderer``.
+
+    Examples:
+        >>> config = MalletTransferConfig()
+        >>> type(config.get_transfer_options()).__name__
+        'TransferOptions'"""
     def get_transfer_options(self):return TransferOptions()
     def get_response_renderer_class(self):return MalletResponseRenderer
     def configure(self):

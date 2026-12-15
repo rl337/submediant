@@ -69,6 +69,22 @@ class CrispnessAnalyzer:
 
 
 class CrispnessConfig(SpectralBalanceConfig):
+    """Compose causal shelf and onset-local brightness diagnostics, outside native synthesis.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_crispness_options()``: ``CrispnessOptions()``.
+        * ``get_crispness_analyzer_class()``: ``CrispnessAnalyzer``.
+
+    Examples:
+        >>> config = CrispnessConfig()
+        >>> type(config.get_crispness_options()).__name__
+        'CrispnessOptions'"""
     def get_crispness_options(self):return CrispnessOptions()
     def get_crispness_analyzer_class(self):return CrispnessAnalyzer
     def configure(self):

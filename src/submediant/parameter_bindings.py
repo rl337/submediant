@@ -8,6 +8,13 @@ from .ranged_values import RangedNumber
 
 @dataclass(frozen=True)
 class ParameterAddress:
+    """Absolute owner path (1–8 component IDs) plus a parameter identifier.
+
+    Paths identify declaration ownership, not a Python attribute traversal.
+    Frozen addresses are keys in the resolved DSP-value table.
+
+    >>> ParameterAddress(('studio', 'instrument'), 'gain').id
+    'gain'"""
     path: tuple[str,...]
     id: str
     def __post_init__(self):
@@ -17,6 +24,11 @@ class ParameterAddress:
 
 @dataclass(frozen=True)
 class ParameterSlot:
+    """Locally declared control with an already-bound exact numeric value.
+
+    ``id`` is stable identity, ``label`` display text, and ``control`` selects the
+    presentation kind (knob by default). The value's range owns units/precision;
+    passing a raw float instead of a RangedNumber is an error."""
     id: str
     label: str
     value: RangedNumber
@@ -28,7 +40,10 @@ class ParameterSlot:
 
 @dataclass(frozen=True)
 class ParameterTarget:
-    """Address a parameter published by one direct child of the owning component."""
+    """Name one published parameter of a direct child.
+
+    Ancestors cannot reach through a child to bind arbitrary grandchildren.
+    The child must explicitly forward or expose the parameter first."""
     child: str
     parameter: str
     def __post_init__(self): identifier(self.child);identifier(self.parameter)
@@ -36,7 +51,10 @@ class ParameterTarget:
 
 @dataclass(frozen=True)
 class ParameterExposure:
-    """Public control ID and display label for a parent-owned bound parameter."""
+    """Parent-owned public ID and display label for a bound child control.
+
+    Exposure keeps the bound value adjustable at the parent. Omitting exposure
+    from a binding fixes the value and removes the corresponding child control."""
     id: str
     label: str
     def __post_init__(self): identifier(self.id);text(self.label)
@@ -44,6 +62,11 @@ class ParameterExposure:
 
 @dataclass(frozen=True)
 class ForwardedParameter:
+    """Publish one alias for one or more direct-child parameter targets.
+
+    Targets must be nonempty and distinct. Resolution requires identical range
+    specifications and equal values across a fan-out. Partial fan-out rebinding
+    is rejected so one displayed control cannot disagree with its DSP targets."""
     id: str
     targets: tuple[ParameterTarget,...]
     def __post_init__(self):
@@ -53,7 +76,12 @@ class ForwardedParameter:
 
 @dataclass(frozen=True)
 class ParameterBinding:
-    """Bind an exact ranged value to a direct-child target, optionally exposing a control."""
+    """Parent assignment to a child interface, optionally exposed on the parent.
+
+    ``value`` must retain the target's exact range, units and precision. Exposure
+    transfers the visible control to the parent; ``None`` makes it fixed there.
+    Bindings describe ownership before DSP/panel construction; they do not mutate
+    a running instrument."""
     target: ParameterTarget
     value: RangedNumber
     exposure: ParameterExposure|None=None
@@ -64,6 +92,13 @@ class ParameterBinding:
 
 @dataclass(frozen=True)
 class ParameterNode:
+    """Immutable declaration tree for local controls, children and ownership.
+
+    ``parameters`` declares local slots; ``children`` holds immediate descendants;
+    ``published`` forwards child interfaces and ``bindings`` assigns child values.
+    IDs are unique within each collection. Resolution enforces depth/size limits,
+    rejects competing assignments, and produces separate values and controls.
+    Use ParameterResolver rather than manually interpreting this tree."""
     id: str
     parameters: tuple[ParameterSlot,...]=()
     children: tuple['ParameterNode',...]=()
@@ -79,6 +114,11 @@ class ParameterNode:
 
 @dataclass(frozen=True)
 class ParameterControl:
+    """Resolved display control and the complete set of DSP origins it owns.
+
+    ``address`` identifies the current presentation owner. ``origins`` identifies
+    all underlying declarations, constrained to that owner's subtree. The
+    resolver verifies each origin has exactly this control's bound value."""
     address: ParameterAddress
     label: str
     value: RangedNumber
@@ -93,6 +133,11 @@ class ParameterControl:
 
 @dataclass(frozen=True)
 class BindingRecord:
+    """Audit record of one parent assignment and the owners it superseded.
+
+    ``owner`` and ``previous_owners`` are component paths. ``origins`` records
+    original declaration addresses even after public aliases change. These
+    records explain ownership; they are not additional signal processors."""
     owner: tuple[str,...]
     target: ParameterTarget
     value: RangedNumber
@@ -111,6 +156,12 @@ class BindingRecord:
 
 @dataclass(frozen=True)
 class ResolvedParameters:
+    """Validated immutable DSP values, visible controls and ownership evidence.
+
+    ``values`` maps declaration addresses to exact numbers; ``controls`` contains
+    the surviving display controls; ``manifest`` records binding provenance;
+    ``interfaces`` maps the root's published names to original declarations.
+    Input mappings are defensively copied into read-only proxies."""
     values: Mapping[ParameterAddress,RangedNumber]
     controls: tuple[ParameterControl,...]
     manifest: tuple[BindingRecord,...]
@@ -131,11 +182,25 @@ class ResolvedParameters:
 
 
 class ParameterResolver:
-    """Resolve a ParameterNode tree into effective values, controls, and provenance.
+    """Resolve ownership before constructing DSP and instrument panels.
 
-    ``resolve(root)`` validates direct-child ownership, compatible fan-out specs,
-    and consistent defaults before DSP or panels are built. This is a typed Config
-    extension service, not a global parameter registry."""
+    Each parent binds only direct-child published interfaces. Fixed bindings
+    remove child controls; exposed bindings create parent-owned controls. Ranges,
+    units and precision must match exactly. No numeric coercion or fitting occurs.
+
+    >>> from submediant.ranged_values import FixedRange
+    >>> from submediant.parameter_bindings import ParameterNode, ParameterSlot, ParameterBinding, ParameterTarget, ParameterExposure, ParameterResolver, ParameterAddress
+    >>> gain = FixedRange('0', '1', 2)
+    >>> child = ParameterNode('body', (ParameterSlot('gain', 'Gain', gain.bind('.5')),))
+    >>> binding = ParameterBinding(ParameterTarget('body', 'gain'), gain.bind('.25'),
+    ...                            ParameterExposure('body-gain', 'Body gain'))
+    >>> result = ParameterResolver().resolve(ParameterNode('instrument', children=(child,), bindings=(binding,)))
+    >>> result.controls[0].address
+    ParameterAddress(path=('instrument',), id='body-gain')
+    >>> result.values[ParameterAddress(('instrument', 'body'), 'gain')].as_dsp_float()
+    0.25
+    >>> len(result.manifest)
+    1"""
     implementation_id='submediant.parameter-owner-resolution-v1'
     def resolve(self,root: ParameterNode):
         require(isinstance(root,ParameterNode),'Expected a parameter tree')

@@ -126,14 +126,77 @@ from .tabletop_cable_lengths import CablePolicy
 
 
 class EquipmentStudioConfig(EquipmentSkinConfig,PercussionConfig):
-    """Typed dependency-injection hooks for equipment performance services.
+    """Compose composition root for musical studios made from configured equipment.
 
-    Applications normally pass this class or a subclass to EquipmentStudio rather
-    than instantiate it. The studio creates a fresh instance per session. Override
-    ``get_*_class`` and owning option hooks to change implementations; when adding
-    bindings in ``configure``, call ``super().configure()``. Keep song notes and
-    routing in typed data, not in per-song configuration subclasses. Custom DSP
-    providers must report meaningful implementation identities for render pins."""
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Owning replacement hooks:
+        * ``get_performance_options()``.
+        * ``get_family_expression_options()``.
+        * ``get_expression_evaluator_class()``.
+        * ``get_attack_performer_class()``.
+        * ``get_bowed_interpretation_options()``.
+        * ``get_bowed_factory_class()``.
+        * ``get_bowed_harmonic_factory_class()``.
+        * ``get_bowed_contact_factory_class()``.
+        * ``get_bowed_body_factory_class()``.
+        * ``get_bowed_performer_class()``.
+        * ``get_performance_interpreter_class()``.
+        * ``get_guitar_factory_class()``.
+        * ``get_guitar_string_factory_class()``.
+        * ``get_percussion_factory_class()``.
+        * ``get_drum_kit_factory_class()``.
+        * ``get_xylophone_factory_class()``.
+        * ``get_xylophone_kernel_provider_class()``.
+        * ``get_xylophone_recipe_renderer_class()``.
+        * ``get_xylophone_preparation_options()``.
+        * ``get_marimba_factory_class()``.
+        * ``get_marimba_kernel_provider_class()``.
+        * ``get_marimba_response_renderer_class()``.
+        * ``get_marimba_preparation_options()``.
+        * ``get_cedar_execution_options()``.
+        * ``get_cedar_factory_class()``.
+        * ``get_cedar_compiler_class()``.
+        * ``get_cedar_handling_class()``.
+        * ``get_cedar_resonance_class()``.
+        * ``get_cedar_options()``.
+        * ``get_cedar_resonance_options()``.
+        * ``get_ukulele_factory_class()``.
+        * ``get_ukulele_string_compiler_class()``.
+        * ``get_ukulele_body_factory_class()``.
+        * ``get_ukulele_options()``.
+        * ``get_combination_splitter_factory_class()``.
+        * ``get_pedal_factory_class()``.
+        * ``get_amp_factory_class()``.
+        * ``get_cabinet_factory_class()``.
+        * ``get_room_factory_class()``.
+        * ``get_mixer_factory_class()``.
+        * ``get_microphone_factory_class()``.
+        * ``get_room_microphone_factory_class()``.
+        * ``get_bandlimited_microphone_factory_class()``.
+        * ``get_bandlimited_room_microphone_factory_class()``.
+        * ``get_banded_room_microphone_factory_class()``.
+        * ``get_piano_factory_class()``.
+        * ``get_piano_playback_options()``.
+        * ``get_stereo_mixer_factory_class()``.
+        * ``get_layout_class()``.
+        * ``get_cable_policy()``.
+        * ``get_renderer_class()``.
+        * ``get_spooling_executor_class()``.
+        * ``get_parameter_resolver_class()``.
+        * ``get_spool_options()``.
+        * ``get_block_options()``.
+        * ``get_video_class()``.
+        * ``get_board_factory_class()``.
+        * ``get_tabletop_board_factory_class()``.
+        * ``get_video_encoder_class()``.
+        * ``get_session_class()``.
+
+    See the generated declaration inventory for defaults; inherited hooks remain available."""
     def __init__(self,song: MusicalSong,studio: EquipmentStudioDefinition,binding: PerformanceBinding):
         self.song,self.studio,self.binding=song,studio,binding
         self._bowed_options_override=None

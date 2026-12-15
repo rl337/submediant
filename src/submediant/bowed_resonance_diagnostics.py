@@ -93,6 +93,22 @@ class ResonanceAnalyzer:
         return rows
 
 class ResonanceConfig(ReferenceBandConfig):
+    """Compose report-only persistent spectral-shape and temporal-discrepancy diagnostics.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_resonance_options()``: ``ResonanceOptions()``.
+        * ``get_resonance_analyzer_class()``: ``ResonanceAnalyzer``.
+
+    Examples:
+        >>> config = ResonanceConfig()
+        >>> type(config.get_resonance_options()).__name__
+        'ResonanceOptions'"""
     def get_resonance_options(self):return ResonanceOptions()
     def get_resonance_analyzer_class(self):return ResonanceAnalyzer
     def configure(self):

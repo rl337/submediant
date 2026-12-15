@@ -82,3 +82,12 @@ Production project coordination
 * `Production project workflow <https://rl337.org/submediant/production-projects.html>`_
 * `Score, scene and spatial mix <https://rl337.org/submediant/production-projects.html#production-project-handoffs>`_
 * `Cards and reviewed snapshots <https://rl337.org/submediant/production-projects.html#production-project-cards>`_
+
+Luthier command and extension contracts
+---------------------------------------
+
+* `Commands <https://rl337.org/submediant/luthier.html#luthier-cli>`_
+* `Native comparison API <https://rl337.org/submediant/luthier-api.html#luthier-native-api>`_
+* `Configuration <https://rl337.org/submediant/luthier-configurations.html#luthier-configuration>`_
+* `Parameter contracts <https://rl337.org/submediant/luthier-parameters.html#luthier-parameter-contracts>`_
+* `Declaration inventory <https://rl337.org/submediant/luthier-inventory.html#luthier-declaration-inventory>`_

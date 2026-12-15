@@ -14,6 +14,17 @@ from .reference_energy_bands import ReferenceSpectrum,canonical
 
 @dataclass(frozen=True)
 class ViolinFitOptions:
+    """Frozen fitting and kernel-cache protocol for the detailed violin study.
+
+    Frequency support is 30–3600 Hz and harmonic count at most 24. Kernel onset is
+    1024 frames; maximum signal support is 90 seconds at 24 kHz. These values form
+    a registered protocol: changing them requires a new version, not an unchecked
+    Config override. Numerical convergence and acoustic fitness remain separate.
+
+    Examples:
+        >>> options = ViolinFitOptions()
+        >>> options.low_hz, options.high_hz, options.maximum_harmonic
+        (30.0, 3600.0, 24)"""
     low_hz: float = 30.
     high_hz: float = 3600.
     maximum_harmonic: int = 24
@@ -75,7 +86,12 @@ class ViolinFitAnalyzer:
 
 
 class ViolinKernelRenderer:
-    """Measured finite-response cache preserves negative lags and bounded full tails."""
+    """Render a continuous pitched drive through a qualified body kernel.
+
+    The injected oversampled renderer owns the numerical implementation. Body state
+    must span note boundaries; reference-dependent corrections are separate stages.
+    This existing linear-body implementation is not a universal requirement for
+    future piano, course-coupled strings or time-varying vocal-tract models."""
     def __init__(self,options:ViolinFitOptions,renderer:OversampledBodyRenderer):self.options=options;self.renderer=renderer
     def measure(self,body,receivers):
         x=np.zeros(2048);x[self.options.kernel_onset]=1
@@ -101,6 +117,23 @@ class ViolinKernelRenderer:
 
 
 class ViolinCandidateConfig(FixedBoundaryConfig):
+    """Compose bounded offline violin candidate fitting; independent of accepted vm instruments.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_violin_fit_options()``: ``ViolinFitOptions()``.
+        * ``get_violin_fit_analyzer_class()``: ``ViolinFitAnalyzer``.
+        * ``get_violin_kernel_renderer_class()``: ``ViolinKernelRenderer``.
+
+    Examples:
+        >>> config = ViolinCandidateConfig()
+        >>> type(config.get_violin_fit_options()).__name__
+        'ViolinFitOptions'"""
     def get_violin_fit_options(self):return ViolinFitOptions()
     def get_violin_fit_analyzer_class(self):return ViolinFitAnalyzer
     def get_violin_kernel_renderer_class(self):return ViolinKernelRenderer

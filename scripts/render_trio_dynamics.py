@@ -145,12 +145,12 @@ def render(out):
     print(out/'thread-of-dusk-dynamics.wav', flush=True)
 
 
-def main():
+def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='command', required=True)
     sub.add_parser('author')
     sub.add_parser('render').add_argument('output', type=Path)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
     if args.command == 'author':
         author()
     else:

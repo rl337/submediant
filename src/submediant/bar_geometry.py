@@ -153,6 +153,23 @@ def illustrative_dimensions(shape,coefficient,fundamental,*,thickness_m=.02,modu
 
 
 class BarGeometryConfig(Config):
+    """Compose offline free-free beam inversion for explicitly effective undercut geometry.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_bar_solver_class()``: ``FreeBarSolver``.
+        * ``get_geometry_fitter_class()``: ``GeometryFitter``.
+        * ``get_geometry_fit_options()``: ``GeometryFitOptions()``.
+
+    Examples:
+        >>> config = BarGeometryConfig()
+        >>> type(config.get_geometry_fit_options()).__name__
+        'GeometryFitOptions'"""
     def get_bar_solver_class(self):return FreeBarSolver
     def get_geometry_fitter_class(self):return GeometryFitter
     def get_geometry_fit_options(self):return GeometryFitOptions()

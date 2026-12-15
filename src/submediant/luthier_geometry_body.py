@@ -15,6 +15,18 @@ def strict(value, cls):
 
 @dataclass(frozen=True)
 class PlateGeometry:
+    """Equivalent orthotropic plate hypothesis; not measured carved-shell geometry.
+
+    Thickness and arch height are metres, density kg/m³ and the longitudinal,
+    transverse and shear moduli pascals. ``poisson_lt`` is dimensionless.
+    ``arch_restraint`` scales the effective shallow-shell contribution (0–.15);
+    it is not a recovered material property. Defaults describe a 2.8 mm,
+    440 kg/m³ top plate. Reciprocal orthotropic stiffness must stay positive.
+    ``modal`` returns mass and stiffness for integer rectangular mode indices.
+
+    >>> mass, stiffness = PlateGeometry().modal(.355, .155, 1, 1)
+    >>> mass > 0 and stiffness > 0
+    True"""
     thickness_m: float = .0028
     density_kg_m3: float = 440.
     longitudinal_pa: float = 11e9
@@ -50,6 +62,18 @@ class PlateGeometry:
 
 @dataclass(frozen=True)
 class ApertureGeometry:
+    """One or two equivalent elliptical openings, all dimensions in metres.
+
+    ``length_m``/``width_m`` are full major/minor axes, not radii. ``wall_m``
+    adds finite neck resistance to the thin-aperture conductance. Conductance
+    has units of length. This approximation differs from the resolved S-shaped
+    f-hole mesh. ``equal_area_circle`` conserves total opening area, not airflow.
+
+    >>> aperture = ApertureGeometry()
+    >>> aperture.equal_area_circle().count
+    1
+    >>> aperture.conductance() > 0
+    True"""
     count: int = 2
     length_m: float = .070
     width_m: float = .006
@@ -74,6 +98,23 @@ class ApertureGeometry:
 
 @dataclass(frozen=True)
 class CoupledBodyGeometry:
+    """Shared top/back/air mechanical model with independent physical coefficients.
+
+    Length, equivalent width, rib depth, bridge dimensions and post offsets are
+    metres. ``bridge_length_fraction`` locates the bridge along body length.
+    Post stiffness is N/m; ``damping_ratio`` is dimensionless (.01–.15).
+    ``air_coupled`` adds a cavity/opening coordinate to the three plate modes.
+    These are coupled mechanical coordinates, not cascaded audio filters.
+
+    Defaults are violin-scale hypotheses, not measurements of corpus instruments.
+    The version-1 parser requires every declared field and rejects unknown keys.
+    Compilation is separate from playback; geometry alone is not a qualified fit.
+
+    >>> geometry = CoupledBodyGeometry()
+    >>> CoupledBodyGeometry.parse(geometry.payload()) == geometry
+    True
+    >>> len(geometry.mechanical()[0])
+    4"""
     length_m: float = .355
     equivalent_width_m: float = .155
     rib_depth_m: float = .030
@@ -271,6 +312,17 @@ class GeometryBodyFactory(BowedBodyFactory):
 
 
 class GeometryBodyRuntimeConfig(BodyResponseRuntimeConfig):
+    """Compose geometry-derived low-frequency body; equivalent plates/openings, not shell fem.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_geometry_body_options()``: ``GeometryBodyOptions()``.
+        * ``get_bowed_body_factory_class()``: ``GeometryBodyFactory``."""
     def get_geometry_body_options(self): return GeometryBodyOptions()
     def get_bowed_body_factory_class(self): return GeometryBodyFactory
     def configure(self):

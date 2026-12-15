@@ -64,6 +64,22 @@ class PhraseCombo:
         return y,dict(notes=reports,energyCompensation=gain,rawEnergyRatio=energy,neutralMaxError=float(np.max(abs(inverse(z)-base))),restDeltaBeforeGlobalGain=spill,ownedWindows=int(owned.sum()),totalWindows=len(t),samplePeak=float(abs(y).max()))
 
 class PhraseComboConfig(HarmonicComboConfig):
+    """Compose continuous phrase harmonic correction with explicit note-local support.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_phrase_combo_options()``: ``PhraseComboOptions()``.
+        * ``get_phrase_combo_class()``: ``PhraseCombo``.
+
+    Examples:
+        >>> config = PhraseComboConfig()
+        >>> type(config.get_phrase_combo_options()).__name__
+        'PhraseComboOptions'"""
     def get_phrase_combo_options(self):return PhraseComboOptions()
     def get_phrase_combo_class(self):return PhraseCombo
     def configure(self):

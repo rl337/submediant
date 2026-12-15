@@ -35,6 +35,17 @@ class FeedBodyFactory(BowedBodyFactory):
     def create(self,definition):return FeedBody(definition,self.options)
 
 class BodyFeedRuntimeConfig(SourceResponseConfig):
+    """Compose opt-in body-excitation filter experiment; existing body modes remain fixed.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_body_feed_options()``: ``BodyFeedOptions()``.
+        * ``get_bowed_body_factory_class()``: ``FeedBodyFactory``."""
     def get_body_feed_options(self):return BodyFeedOptions()
     def get_bowed_body_factory_class(self):return FeedBodyFactory
     def configure(self):

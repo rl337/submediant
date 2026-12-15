@@ -34,6 +34,18 @@ def wire(a,ap,b,bp): return InternalConnection(InternalEndpoint(a,ap),InternalEn
 
 @dataclass(frozen=True)
 class EquipmentDefinition:
+    """Immutable identity and presentation contract shared by studio devices.
+
+    ``id`` is the routing identifier; ``label`` is display text. ``model_version``
+    must belong to the concrete class's supported versions. ``skin`` overrides
+    family presentation. Parameter bindings describe declared controls; resolved
+    projections are execution metadata excluded from identity.
+    Subclasses provide family parameters; factories build executable components.
+    Constructing a definition does not render audio.
+
+    >>> device = EquipmentDefinition('example', 'Example')
+    >>> (device.id, device.model_version, device.parameter_bindings)
+    ('example', '1', ())"""
     MODEL_VERSIONS: ClassVar[tuple[str,...]]=('1',)
     id: str
     label: str

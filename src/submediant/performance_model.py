@@ -32,23 +32,16 @@ class BendPoint:
 
 @dataclass(frozen=True)
 class Note:
-    """An immutable pitched event on the 24,000 Hz score clock.
+    """Authored note on a named physical voice at the 24 kHz sample clock.
 
-    Args:
-        id: Unique event identifier within its part.
-        start_frame: Absolute, zero-based attack frame.
-        duration_frames: Positive gate length; natural instrument decay can outlast it.
-        pitch: MIDI note number in [0, 127].
-        velocity: Dimensionless attack strength in [0, 1].
-        voice: Instrument-specific lane, such as ``string-1`` or ``bar-65``.
-            Notes on the same lane must not overlap within a part.
-        slide_from: Previous same-voice note ID for a contiguous string slide.
-        bends: Ordered pitch offsets relative to this note's attack.
-        finger_lift: Whether to include the instrument's finger-lift articulation.
+    ``start_frame`` is absolute, ``duration_frames`` positive, ``pitch`` MIDI
+    0–127 and ``velocity`` normalized 0–1. ``voice`` selects a resource such as
+    ``string-1``. ``slide_from`` identifies a previous note. Bend offsets are
+    strictly ordered frames within the note; bend amounts are semitones.
+    ``finger_lift`` controls release articulation, not global render length.
 
-    Construction validates general bounds; studio planning also validates the
-    instrument's pitch range, voice names, and supported articulations. A Note
-    alone contains no instrument implementation and produces no audio."""
+    >>> Note('n1', 2400, 1200, 60, .5, 'string-1').end_frame
+    3600"""
     id: str
     start_frame: int
     duration_frames: int
@@ -161,22 +154,19 @@ class MusicalPart:
 
 @dataclass(frozen=True)
 class MusicalSong:
-    """An authored score independent of equipment and routing.
+    """Validated musical parts and phrase directions, independent of equipment.
 
-    Args:
-        title: Nonempty display title.
-        duration_frames: Authored score length at 24,000 frames per second.
-            All gates and attacks must fit; rendered instrument/effect tails may
-            extend the output beyond this length.
-        parts: One to sixteen uniquely named MusicalPart objects.
-        sample_rate: Must be 24,000; the selected studio owns mono/stereo output.
-        source_path: Optional origin used to protect input files during export.
-        tempo_bpm: Optional constant tempo, required for beat-scoped phrases.
-        phrases: Nonoverlapping directions for the selected parts.
+    ``duration_frames`` bounds authored events; rendered tails may last longer.
+    ``sample_rate`` must be 24000. Parts have unique IDs (at most 16), with at
+    most 8192 combined notes/events. ``tempo_bpm`` provides the beat clock for
+    ``phrases``; it does not rescale authored frames. ``source_path`` records
+    provenance. Bind part IDs through ``PerformanceBinding`` before rendering.
 
-    Construct this type directly to compose a new performance. Use ``load`` or
-    ``from_dict`` for a ``submediant.performance`` version-1 document. This is
-    separate from SongData, which imports an already authored Wiggle sequence."""
+    >>> from submediant.component_model import InstrumentFamily
+    >>> part = MusicalPart('lead', InstrumentFamily.STRING,
+    ...                    (Note('n1', 0, 1200, 60, .5, 'string-1'),))
+    >>> MusicalSong('Example', 2400, (part,)).sample_rate
+    24000"""
     title: str
     duration_frames: int
     parts: tuple[MusicalPart,...]

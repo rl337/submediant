@@ -5,6 +5,28 @@ from .equipment_skins import EquipmentSkinFactory,AtomcoreSkin,LedCitySkin,Guita
 
 
 class EquipmentSkinConfig(Config):
+    """Compose typed constructor bindings for equipment skin renderers.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Owning replacement hooks:
+        * ``get_atomcore_skin_class()``.
+        * ``get_led_city_skin_class()``.
+        * ``get_guitar_skin_class()``.
+        * ``get_diagnostic_skin_class()``.
+        * ``get_amp_skin_class()``.
+        * ``get_mixer_skin_class()``.
+        * ``get_drum_machine_skin_class()``.
+        * ``get_bass_skin_class()``.
+        * ``get_chrome_pedal_skin_class()``.
+        * ``get_skin_factory_class()``.
+        * ``get_equipment_pack_artwork_class()``.
+
+    See the generated declaration inventory for defaults; inherited hooks remain available."""
     def get_atomcore_skin_class(self): return AtomcoreSkin
     def get_led_city_skin_class(self): return LedCitySkin
     def get_guitar_skin_class(self): return GuitarSkin

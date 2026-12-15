@@ -22,6 +22,11 @@ def hash_value(value):
 
 @dataclass(frozen=True)
 class SonicNote:
+    """One MIDI-pitch anchor and its resolved struck-bar response.
+
+    The response contains frequencies, modal gains, decay and contact behavior;
+    the note does not contain a score onset or performance velocity. Sparse anchor
+    sets remain explicit rather than implying arbitrary-pitch interpolation."""
     pitch: int
     response: StruckBarResponse
     def __post_init__(self):
@@ -34,6 +39,12 @@ class SonicNote:
 
 @dataclass(frozen=True)
 class SonicModel:
+    """Frozen struck-bar note responses with request identity and qualification.
+
+    Each SonicNote binds a MIDI pitch to a concrete modal response. Unknown geometry
+    cannot be recovered from this representation. Serialize for corpus-independent
+    playback and preserve the request hash when comparing derived models. This
+    container is distinct from equipment placement and performance velocity."""
     model_id: str
     notes: tuple[SonicNote,...]
     request_sha256: str
@@ -89,6 +100,17 @@ class SonicModelRenderer:
 
 
 class SonicModelConfig(Config):
+    """Compose portable exact-pitch sonic models. no fitting, corpus or beam-solver imports.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_struck_bar_renderer_class()``: ``StruckBarRenderer``.
+        * ``get_sonic_model_renderer_class()``: ``SonicModelRenderer``."""
     def get_struck_bar_renderer_class(self):return StruckBarRenderer
     def get_sonic_model_renderer_class(self):return SonicModelRenderer
     def configure(self):

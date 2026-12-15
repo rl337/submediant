@@ -15,6 +15,13 @@ API behavior across future versions.
 
 .. py:module:: submediant
 
+.. testsetup::
+
+   from submediant.performance_model import Note, MusicalPart, MusicalSong
+   from submediant.component_model import InstrumentFamily
+   from submediant.ranged_values import IntegerRange, FixedRange
+
+
 .. _execution-api:
 
 Execution and verified imports

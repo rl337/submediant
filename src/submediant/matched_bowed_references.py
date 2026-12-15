@@ -47,6 +47,22 @@ class MatchedReferenceAnalyzer:
             method='100*Hellinger distance,0..100; relative harmonic shares plus unassigned complement; full DC–Nyquist. Same paired relative support, differing native FFT resolution in harmonic units. Not percent physical error or an irreducible floor.')
 
 class MatchedReferenceConfig(ResonanceConfig):
+    """Compose matched reference variability without waveform retuning or privileged targets.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_matched_reference_options()``: ``MatchedReferenceOptions()``.
+        * ``get_matched_reference_analyzer_class()``: ``MatchedReferenceAnalyzer``.
+
+    Examples:
+        >>> config = MatchedReferenceConfig()
+        >>> type(config.get_matched_reference_options()).__name__
+        'MatchedReferenceOptions'"""
     def get_matched_reference_options(self):return MatchedReferenceOptions()
     def get_matched_reference_analyzer_class(self):return MatchedReferenceAnalyzer
     def configure(self):

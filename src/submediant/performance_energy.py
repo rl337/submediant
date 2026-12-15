@@ -102,6 +102,22 @@ class PerformanceEnergyAnalyzer:
         return result
 
 class PerformanceEnergyConfig(Config):
+    """Compose report-only short-window energy relative to a rest-aware local baseline.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_energy_options()``: ``EnergyOptions()``.
+        * ``get_energy_analyzer_class()``: ``PerformanceEnergyAnalyzer``.
+
+    Examples:
+        >>> config = PerformanceEnergyConfig()
+        >>> type(config.get_energy_options()).__name__
+        'EnergyOptions'"""
     def get_energy_options(self):return EnergyOptions()
     def get_energy_analyzer_class(self):return PerformanceEnergyAnalyzer
     def configure(self):

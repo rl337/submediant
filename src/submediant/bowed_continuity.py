@@ -98,7 +98,19 @@ class ContinuousHarmonicSourceFactory(HarmonicSourceFactory):
     def create(self,definition,string):return ContinuousHarmonicSource(definition,string,self.options)
 
 class ContinuousBowedConfig(EquipmentStudioConfig):
-    """Reusable opt-in studio policy; existing baseline studios stay unchanged."""
+    """Reusable opt-in studio policy; existing baseline studios stay unchanged.
+
+    Compose opt-in continuous string vibration with explicit entry portamento.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_continuous_bowed_options()``: ``ContinuousBowedOptions()``.
+        * ``get_bowed_harmonic_factory_class()``: ``ContinuousHarmonicSourceFactory``."""
     def get_continuous_bowed_options(self):return ContinuousBowedOptions()
     def get_bowed_harmonic_factory_class(self):return ContinuousHarmonicSourceFactory
     def configure(self):

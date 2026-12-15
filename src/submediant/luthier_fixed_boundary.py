@@ -15,6 +15,17 @@ from .luthier_resonance_attribution import ResonanceAttributionOptions, Resonanc
 
 @dataclass(frozen=True)
 class FixedBoundaryOptions:
+    """Registered nested-mesh resource envelope, not a free fitting parameter.
+
+    Supported pairs are 500000 DOFs with factors (1,2,3), or the opt-in 900000 DOF
+    family study with factors (1,2,3,4). Boundary raster identity must stay fixed
+    while comparing meshes. A larger budget alone does not establish convergence.
+
+    Examples:
+        >>> FixedBoundaryOptions().factors
+        (1, 2, 3)
+        >>> FixedBoundaryOptions(900000, (1, 2, 3, 4)).maximum_dofs
+        900000"""
     maximum_dofs: int = 500000
     factors: tuple = (1, 2, 3)
     def __post_init__(self):
@@ -150,6 +161,29 @@ class EnrichedBodyCompiler:
 
 
 class FixedBoundaryConfig(NumericalRefinementConfig):
+    """Compose nested fixed raster boundaries and enriched research modal banks.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_fixed_boundary_options()``: ``FixedBoundaryOptions()``.
+        * ``get_fixed_boundary_geometry_class()``: ``FixedBoundaryGeometry``.
+        * ``get_enriched_body_compiler_class()``: ``EnrichedBodyCompiler``.
+        * ``get_discretization_options()``: ``DiscretizationOptions()``.
+        * ``get_discretization_analyzer_class()``: ``DiscretizationAnalyzer``.
+        * ``get_oversampled_body_options()``: ``OversampledBodyOptions()``.
+        * ``get_oversampled_body_renderer_class()``: ``OversampledBodyRenderer``.
+        * ``get_resonance_attribution_options()``: ``ResonanceAttributionOptions()``.
+        * ``get_resonance_attributor_class()``: ``ResonanceAttributor``.
+
+    Examples:
+        >>> config = FixedBoundaryConfig()
+        >>> type(config.get_fixed_boundary_options()).__name__
+        'FixedBoundaryOptions'"""
     def get_fixed_boundary_options(self):return FixedBoundaryOptions()
     def get_fixed_boundary_geometry_class(self):return FixedBoundaryGeometry
     def get_enriched_body_compiler_class(self):return EnrichedBodyCompiler

@@ -11,6 +11,17 @@ from .luthier_geometry_body import PlateGeometry
 
 @dataclass(frozen=True)
 class FHoleShape:
+    """Authored pair of S-shaped apertures, with every length expressed in metres.
+
+    length_m and slot_width_m define each slot; sweep_m controls its centerline,
+    eye_radius_m the terminal eyes, and separation_m the pair spacing. Overlapping
+    pairs are rejected. ``area_reference`` integrates the contour independently of
+    the mechanical mesh. Equal-area circle/ellipse controls require explicit area.
+
+    Examples:
+        >>> shape = FHoleShape()
+        >>> shape.length_m, shape.separation_m
+        (0.07, 0.064)"""
     length_m: float = .070
     slot_width_m: float = .0035
     sweep_m: float = .007

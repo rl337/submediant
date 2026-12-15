@@ -65,6 +65,12 @@ def leaf_values(value,prefix=''):
 
 @dataclass(frozen=True)
 class ModelDerivation:
+    """Immutable evidence of a modeling request's base and explicit overrides.
+
+    The base JSON and identity are pinned before overrides are applied. Derivation
+    records provenance; it is not runtime parent lookup, implicit parameter tying,
+    or permission to mutate the starting instrument. Arrays are replaced as whole
+    values by the request-derivation workflow."""
     base_json: str
     overrides_json: str
     def __post_init__(self):
@@ -79,6 +85,18 @@ class ModelDerivation:
 
 @dataclass(frozen=True)
 class ModelingRequest:
+    """Strict physical hypothesis plus explicit calibration and evidence policy.
+
+    The hypothesis is one of the currently supported bar, ukulele, Cedar or physical
+    guitar types. ``method`` selects a versioned, family-compatible fitting method;
+    ``none`` compiles a prior. Derivation retains a flattened base and explicit
+    overrides. Descriptive prose never becomes executable physics. Resonance and
+    observation settings remain explicit, and unknown geometry stays unknown.
+    Use ``parse``/``to_json`` for identity-checked interchange. This closed union
+    does not yet include the detailed bowed candidate format.
+
+    Current typed hypotheses also include struck-string keyboards; their supported
+    method is explicit in the request validator. Family dispatch remains bounded."""
     id: str
     description: str
     hypothesis: ModelRequest | SonicModel | UkuleleProfile | CedarGuitarModel | GuitarPhysicsModel | StruckStringKeyboardProfile
@@ -167,6 +185,13 @@ class ModelingRequest:
 
 @dataclass(frozen=True)
 class CorpusEntry:
+    """One pinned, onset-aligned recording and its declared training role.
+
+    ``path`` is relative to the manifest root and cannot escape it. ``sha256`` pins
+    bytes; pitch is MIDI and fundamental_hz is the measured frequency anchor.
+    Voice identifies a physical string or bar, not a logical melody part. Source,
+    license, processing and prior exposure are required evidence strings.
+    Roles are train, evaluation and reserved; the reader refuses reserved audio."""
     id: str
     path: str
     sha256: str
@@ -189,6 +214,12 @@ class CorpusEntry:
 
 @dataclass(frozen=True)
 class ModelingCorpus:
+    """Bounded immutable corpus manifest with role-leakage checks.
+
+    One to 64 entries are accepted. IDs are unique, and identical recording hashes
+    cannot appear under different roles. Metadata qualification precedes audio
+    access. Parsing a manifest does not grant redistribution rights or make
+    previously examined evaluation data fresh validation."""
     entries: tuple[CorpusEntry,...]
     def __post_init__(self):
         require(isinstance(self.entries,(list,tuple)) and 1<=len(self.entries)<=64 and all(isinstance(e,CorpusEntry) for e in self.entries),'Expected bounded corpus entries')
@@ -211,6 +242,12 @@ class ModelingCorpus:
 
 
 class CorpusReader:
+    """Read qualified aligned PCM under a corpus root without opening reserves.
+
+    Validates path containment, byte budget, digest, mono 24 kHz PCM16/32 encoding,
+    declared observation length, clipping and non-silence. Returned samples are
+    read-only floating amplitudes. Inject a replacement through
+    PhysicalModelerConfig.get_corpus_reader_class; keep qualification semantics."""
     implementation_id='submediant.aligned-pcm-corpus-v1'
     def read(self,entry,root,frames):
         require(entry.role!='reserved','Reserved recordings cannot be opened by modeling')
@@ -230,11 +267,31 @@ class CorpusReader:
 
 @dataclass(frozen=True)
 class ModelingOptions:
+    """Global residual-evaluation budget for one physical-modeling run.
+
+    ``max_residual_calls`` counts actual residual calls, not optimizer iterations;
+    the allowed range is 1–24000. Budget exhaustion must preserve the exact prior
+    when no admissible improvement has been selected. This is not a convergence claim.
+
+    Examples:
+        >>> ModelingOptions(max_residual_calls=120).max_residual_calls
+        120"""
     max_residual_calls: int=1000
     def __post_init__(self):integer(self.max_residual_calls,1,24000,'modeling residual-call budget')
 
 
 class PhysicalModeler:
+    """Compile, optionally fit, and analyze a supported physical hypothesis.
+
+    Constructor-injected family compilers, renderers, metrics, reader and options
+    own their behavior. ``run`` validates metadata before reading recordings,
+    excludes reserved audio, selects on training rows and returns candidate/evidence
+    data. No hierarchy placement or native promotion happens here. Family dispatch
+    is still closed; introducing a new family requires an explicit adapter contract,
+    not assuming it is a ukulele because it is a string instrument.
+
+    Current typed hypotheses also include struck-string keyboards; their supported
+    method is explicit in the request validator. Family dispatch remains bounded."""
     implementation_id='submediant.physical-modeler-v1'
     def __init__(self,bars: BarAutoModeler,strings: UkuleleCalibrationRenderer,string_features: UkuleleCalibrationFeatures,
                  timbre: InstrumentTimbreAnalyzer,factory: CandidateFactory,reader: CorpusReader,options: ModelingOptions,guitars: GuitarModelingAdapter):
@@ -442,6 +499,41 @@ class PhysicalModeler:
 
 
 class PhysicalModelerConfig(AutoModelerConfig):
+    """Compose unified offline lifecycle with explicit bar and plucked-string inverse problems.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_modeler_class()``: ``PhysicalModeler``.
+        * ``get_modeling_options()``: ``ModelingOptions()``.
+        * ``get_auto_modeler_options()``: ``AutoModelerOptions(self.get_modeling_options().max_residual_calls)``.
+        * ``get_corpus_reader_class()``: ``CorpusReader``.
+        * ``get_candidate_factory_class()``: ``CandidateFactory``.
+        * ``get_candidate_playback_options()``: ``CandidatePlaybackOptions()``.
+        * ``get_string_compiler_class()``: ``UkuleleStringCompiler``.
+        * ``get_string_body_class()``: ``UkuleleBodyFactory``.
+        * ``get_string_factory_class()``: ``UkuleleFactory``.
+        * ``get_string_renderer_class()``: ``UkuleleCalibrationRenderer``.
+        * ``get_string_features_class()``: ``UkuleleCalibrationFeatures``.
+        * ``get_string_options()``: ``UkuleleOptions()``.
+        * ``get_guitar_modeling_class()``: ``GuitarModelingAdapter``.
+        * ``get_guitar_candidate_factory_class()``: ``GuitarCandidateFactory``.
+        * ``get_guitar_physics_compiler_class()``: ``GuitarPhysicsCompiler``.
+        * ``get_guitar_candidate_options()``: ``GuitarCandidateOptions()``.
+        * ``get_string_handling_renderer_class()``: ``StringHandlingRenderer``.
+        * ``get_sympathetic_resonance_class()``: ``SympatheticResonance``.
+        * ``get_resonance_options()``: ``ResonanceOptions()``.
+        * ``get_native_guitar_factory_class()``: ``GuitarFactory``.
+        * ``get_native_guitar_string_factory_class()``: ``GuitarStringFactory``.
+
+    Examples:
+        >>> config = PhysicalModelerConfig()
+        >>> type(config.get_modeling_options()).__name__
+        'ModelingOptions'"""
     def get_modeler_class(self):return PhysicalModeler
     def get_modeling_options(self):return ModelingOptions()
     def get_auto_modeler_options(self):return AutoModelerOptions(self.get_modeling_options().max_residual_calls)

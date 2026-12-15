@@ -52,6 +52,12 @@ distinction between local execution and CI.
    production-projects
    production-cards/index
    api
+   luthier
+   luthier-api
+   luthier-configurations
+   luthier-parameters
+   luthier-performances
+   luthier-inventory
    documentation-links
    contributing
 

@@ -157,6 +157,23 @@ class BarAutoModeler:
 
 
 class AutoModelerConfig(MarimbaStudyConfig):
+    """Compose offline, bounded physical-hypothesis compilation and acoustic calibration.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_bar_solver_class()``: ``FreeBarSolver``.
+        * ``get_auto_modeler_class()``: ``BarAutoModeler``.
+        * ``get_auto_modeler_options()``: ``AutoModelerOptions()``.
+
+    Examples:
+        >>> config = AutoModelerConfig()
+        >>> type(config.get_auto_modeler_options()).__name__
+        'AutoModelerOptions'"""
     def get_bar_solver_class(self):return FreeBarSolver
     def get_auto_modeler_class(self):return BarAutoModeler
     def get_auto_modeler_options(self):return AutoModelerOptions()

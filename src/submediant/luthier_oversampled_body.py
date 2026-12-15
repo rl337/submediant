@@ -92,6 +92,22 @@ class OversampledBodyRenderer:
 
 
 class OversampledBodyConfig(DiscretizationConfig):
+    """Compose opt-in finite-waveform body rendering with shared multirate mechanics.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_oversampled_body_options()``: ``OversampledBodyOptions()``.
+        * ``get_oversampled_body_renderer_class()``: ``OversampledBodyRenderer``.
+
+    Examples:
+        >>> config = OversampledBodyConfig()
+        >>> type(config.get_oversampled_body_options()).__name__
+        'OversampledBodyOptions'"""
     def get_oversampled_body_options(self): return OversampledBodyOptions()
     def get_oversampled_body_renderer_class(self): return OversampledBodyRenderer
     def configure(self):

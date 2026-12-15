@@ -64,7 +64,55 @@ unchanged controls MUST remain available. Cached stem recombination MUST be chec
 against native compensated rendering. Cropped sustained clips MUST NOT establish
 body T60 or distinguish room decay from instrument ringing.
 
+### LUT-07 — Dependency-injected extension boundaries
+New or migrated Luthier workflows MUST receive their compiler, renderer,
+measurement, fitting and reporting dependencies through typed constructors.
+Owning Config subclasses MUST expose replacement hooks and immutable options;
+configuration MUST NOT carry mutable per-run state. Injectors MUST stay at
+composition boundaries, not inside scientific services. CLI commands MUST adapt
+arguments to requests and publish results without owning scientific algorithms.
+No global service locator, string-keyed service registry or executable import
+path in user JSON is permitted. Explicit supported-format dispatch at decoding
+and composition boundaries remains appropriate.
+
+Each migrated path MUST demonstrate a real injected replacement affecting its
+execution, independent configurations, preserved default numerical behavior and
+explicit rejection of unsupported capabilities. Existing closed family adapters
+remain migration work; this requirement does not claim universal family support.
+
+### LUT-08 — Family and observation semantics
+Family physical descriptions and resolved performance controls MUST retain typed,
+versioned meanings and units. Shared orchestration MUST NOT assume independent
+notes, fixed linear body convolution, a fixed number of strings, or a universal
+mapping from loudness to pressure. New mechanisms MUST be implemented through
+owning injected services, not family-name branches spread across study logic.
+Reuse MUST preserve complete leaf coefficients and declared capabilities.
+
+Physical excitation, resonator state, observation/recording models, and
+reference-conditioned corrections MUST be distinguished. Candidate snapshots MUST
+identify which stages are needed for standalone playback and which require a
+reference. Promotion, parameter fitting, parent extraction and audition remain
+separate operations. Future instrument scenarios are design checks, not approved
+implementations or claims of physical completeness.
+
+### LUT-09 — Discoverable commands
+New and migrated Luthier commands MUST be separate pyiv command objects exposed
+through one entry point. Discovery/help MUST NOT open corpora, initialize solvers
+or perform fitting. Command inventory MUST distinguish packaged workflows from
+checkout-only historical adapters; checkout availability MUST NOT imply a corpus
+or fitted artifact is present. Adapters MUST preserve argument and exit behavior.
+Configuration failure MUST prevent execution; command cleanup MUST run once.
+The existing `instrument_study.py luthier` entry point MUST remain compatible.
+
 ## Acceptance anchors
+
+`tests/test_luthier_commands.py` exercises LUT-07/09 through the actual command
+entry point, analyzer/comparison replacements, default isolation and lifecycle.
+LUT-08 describes the extension boundary for subsequent family work; it does not
+add a new instrument family. Existing native piano support remains governed
+by its equipment requirements. See the
+[extension guide](../guides/luthier-extension.md) and
+[architecture boundary](../architecture/luthier-extension-boundaries.md).
 
 `tests/test_luthier_body_feed.py` covers neutral, bypass/muted, fixed resonators and compensation parity.
 `tests/test_luthier_experiments.py` covers opt-in source invariants and selection helpers.

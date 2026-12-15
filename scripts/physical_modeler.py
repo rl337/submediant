@@ -17,7 +17,7 @@ ROOT=Path(__file__).resolve().parents[1]
 
 
 def snapshot():
-    paths=sorted((ROOT/'src/submediant').glob('*.py'))+sorted((ROOT/'scripts').glob('*.py'))+sorted((ROOT/'src/submediant/data').rglob('*.json'))
+    paths=sorted((ROOT/'src/submediant').rglob('*.py'))+sorted((ROOT/'scripts').rglob('*.py'))+sorted((ROOT/'src/submediant/data').rglob('*.json'))
     return {str(p.relative_to(ROOT)):p.read_bytes() for p in paths}
 
 

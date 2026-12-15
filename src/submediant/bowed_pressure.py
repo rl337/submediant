@@ -151,6 +151,18 @@ class PressureContactFactory(ContactNoiseFactory):
 
 
 class PressureBowedConfig(BowedContactConfig):
+    """Compose opt-in model-owned effective pressure response; not a solved friction law.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_pressure_excitation_class()``: ``PressureExcitation``.
+        * ``get_bowed_harmonic_factory_class()``: ``PressureHarmonicFactory``.
+        * ``get_bowed_contact_factory_class()``: ``PressureContactFactory``."""
     def get_pressure_excitation_class(self):return PressureExcitation
     def get_bowed_harmonic_factory_class(self):return PressureHarmonicFactory
     def get_bowed_contact_factory_class(self):return PressureContactFactory

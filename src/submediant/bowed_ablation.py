@@ -107,6 +107,16 @@ class BowedAblationFactory(GeometryFirstHarmonicFactory):
         return super().create(definition,string)
 
 class BowedAblationConfig(GeometryFirstBowedConfig):
+    """Compose opt-in independent source/body composition for controlled bowed experiments.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_bowed_harmonic_factory_class()``: ``BowedAblationFactory``."""
     def get_bowed_harmonic_factory_class(self):return BowedAblationFactory
 
 

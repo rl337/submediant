@@ -141,6 +141,24 @@ class MarimbaStudy:
 
 
 class MarimbaStudyConfig(TimbreAnalysisConfig):
+    """Compose offline two-prior marimba comparison with explicit fitted acoustic coefficients.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_struck_bar_renderer_class()``: ``StruckBarRenderer``.
+        * ``get_marimba_features_class()``: ``MarimbaFeatures``.
+        * ``get_marimba_study_class()``: ``MarimbaStudy``.
+        * ``get_marimba_fit_options()``: ``MarimbaFitOptions()``.
+
+    Examples:
+        >>> config = MarimbaStudyConfig()
+        >>> type(config.get_marimba_fit_options()).__name__
+        'MarimbaFitOptions'"""
     def get_struck_bar_renderer_class(self):return StruckBarRenderer
     def get_marimba_features_class(self):return MarimbaFeatures
     def get_marimba_study_class(self):return MarimbaStudy

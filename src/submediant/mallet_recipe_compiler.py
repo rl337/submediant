@@ -146,7 +146,26 @@ class MalletRecipeCompiler:
 
 
 class MalletArrangementConfig(Config):
-    """Fresh compiler/performer per run; custom interpretation stays injectable."""
+    """Fresh compiler/performer per run; custom interpretation stays injectable.
+
+    Compose compile resolved musical strikes into opt-in modal vm assets and placements.
+
+    Subclass the owning get_* hooks to replace implementations or options.
+    Create a fresh Config instance for each independent execution; reuse its class,
+    not configured scope caches. Additional bindings belong in configure(), which
+    must call super().configure(). Scientific services receive typed constructor
+    dependencies, not this Config or its injector.
+
+    Extension hooks and default providers:
+        * ``get_performer_class()``: ``MalletPerformer``.
+        * ``get_expression_options()``: ``MalletExpressionOptions()``.
+        * ``get_voice_options()``: ``MalletVoiceOptions()``.
+        * ``get_compilation_limits()``: ``MalletCompilationLimits()``.
+
+    Examples:
+        >>> config = MalletArrangementConfig()
+        >>> type(config.get_expression_options()).__name__
+        'MalletExpressionOptions'"""
     def __init__(self, mode=PerformanceMode.NORMAL):
         self.performance = PerformanceOptions(mode)
         super().__init__()
