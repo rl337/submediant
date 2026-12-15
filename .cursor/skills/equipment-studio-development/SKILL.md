@@ -5,6 +5,21 @@ description: Build or modify note-driven equipment studios, composite instrument
 
 # Develop musical equipment studios
 
+For native ukulele changes follow
+[UKU requirements](../../../docs/requirements/ukulele-equipment.md) and
+[recording calibration](../../../docs/guides/ukulele-recording-calibration.md).
+Preserve physical reentrant string order and exact unbent audio. For authored
+bends retain onset modes, coefficients and damping; use absolute-age discrete
+phase, preflight the complete curve against retained-mode limits, hold its final
+pitch through release and charge curve work to the existing budget. This models
+phase following, not changing tension. Run the bend, equipment and string-model
+tests. Keep complete Lanterns production sources in local-music and renders in
+build. Register calibration with explicit score-directory and baseline-WAV inputs;
+freeze their raw bytes, distinguish caller pairing from render proof and require
+hash-matched overrides. On interruption inspect the ownership record and use the
+recover action; preserve unrelated files, changed evidence and published baselines.
+Run registration/recovery tests, calibration tests and documentation checks.
+
 For microphone capture/stereo boards, read [REC-01–07](../../../docs/requirements/recording-capture.md)
 and [the recording guide](../../../docs/architecture/recording-studios.md). Use the
 opt-in version-2 RecordingStudioDefinition and one authored distance/angle per

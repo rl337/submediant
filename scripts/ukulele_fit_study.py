@@ -65,23 +65,77 @@ def verify_source():
     return manifest
 
 
-def register():
+PERFORMANCE_FILES=('song.json','binding.json','warm.equipment.json')
+
+
+def performance_inputs(directory):
+    """Supported closure: inline performance, binding and equipment JSON only."""
+    from submediant import MusicalSong,PerformanceBinding,EquipmentStudioDefinition
+    if directory is None:raise ValueError('Supply --score-project with song.json, binding.json and warm.equipment.json')
+    directory=Path(directory)
+    if directory.is_symlink():raise ValueError('Linked score directories are unsupported')
+    files={}
+    for name in PERFORMANCE_FILES:
+        path=directory/name
+        if path.is_symlink() or not path.is_file() or path.stat().st_size>2_000_000:raise ValueError('Invalid bounded score input: '+name)
+        files[name]=path.read_bytes()
+    MusicalSong.from_dict(json.loads(files['song.json']))
+    PerformanceBinding.from_dict(json.loads(files['binding.json']))
+    EquipmentStudioDefinition.from_dict(json.loads(files['warm.equipment.json']))
+    return files
+
+
+def performance_source(protocol,override=None):
+    """Use frozen closure by default; verify explicit overrides using raw hashes."""
+    declared=protocol.get('performanceSnapshot')
+    if 'performanceSnapshot' in protocol:
+        if not isinstance(declared,dict) or set(declared)!=set(PERFORMANCE_FILES) or any(not isinstance(v,str) or len(v)!=64 or any(c not in '0123456789abcdef' for c in v) for v in declared.values()):raise ValueError('Invalid frozen performance inventory')
+        directory=Path(override) if override is not None else OUTPUT/'baseline/production-source'
+        files=performance_inputs(directory)
+        if any(sha256(files[name]).hexdigest()!=declared[name] for name in PERFORMANCE_FILES):raise ValueError('Performance input differs from frozen score closure')
+        return directory
+    # Historical registrations pinned only the score; other explicitly supplied
+    # inputs are validated, not presented as independently frozen historical data.
+    files=performance_inputs(override)
+    expected=protocol.get('snapshot',{}).get('examples/performance/lanterns-ukulele/song.json')
+    if expected is None or sha256(files['song.json']).hexdigest()!=expected:raise ValueError('Performance score differs from historical raw-file pin')
+    return Path(override)
+
+
+def register(score_project=None,baseline_wav=None):
     """Freeze the experiment and archive baseline before any sample decoding."""
     from submediant.ukulele_profile import load_ukulele_profile
-    if (OUTPUT/'protocol.json').exists():raise ValueError('Protocol already registered; do not overwrite')
-    manifest=verify_source();baseline=OUTPUT/'baseline'
-    baseline.mkdir(parents=True,exist_ok=True)
+    import tempfile,wave,os
+    if OUTPUT.exists() or OUTPUT.is_symlink():raise ValueError('Choose a fresh registration output; do not overwrite')
+    inputs=performance_inputs(score_project)
+    if baseline_wav is None:raise ValueError('Supply --baseline-wav; pairing is recorded, not inferred')
+    source=Path(baseline_wav)
+    if source.is_symlink() or not source.is_file() or source.stat().st_size>128_000_000:raise ValueError('Invalid bounded baseline WAV')
+    for candidate in [source,*(Path(score_project)/name for name in PERFORMANCE_FILES)]:
+        if candidate.resolve().is_relative_to(OUTPUT.resolve()):raise ValueError('Registration output aliases an input')
+    with wave.open(str(source),'rb') as audio:
+        if (audio.getnchannels(),audio.getframerate(),audio.getsampwidth())!=(1,24000,2) or audio.getnframes()<=0:raise ValueError('Baseline must be nonempty mono PCM16 at 24 kHz')
+    expected_wav=sha256(source.read_bytes()).hexdigest()
+    manifest=verify_source()
+    OUTPUT.parent.mkdir(parents=True,exist_ok=True)
+    stage=Path(tempfile.mkdtemp(prefix='.ukulele-registration-',dir=OUTPUT.parent))
+    write_json(stage/'.registration-pending.json',dict(schema='submediant.ukulele-registration-attempt/1',state='preparing incomplete snapshot; inspect before cleanup',files={},output=str(OUTPUT)))
+    baseline=stage/'baseline';baseline.mkdir()
     paths=('src/submediant/ukulele_dsp.py','src/submediant/ukulele_profile.py','src/submediant/ukulele_equipment.py',
-           'src/submediant/data/ukulele/effective-v1.json','examples/performance/lanterns-ukulele/song.json',
+           'src/submediant/data/ukulele/effective-v1.json',
            'src/submediant/ukulele_calibration.py','scripts/ukulele_fit_study.py')
     files={}
     for name in paths:
         raw=(ROOT/name).read_bytes();dest=baseline/name;dest.parent.mkdir(parents=True,exist_ok=True);dest.write_bytes(raw)
         files[name]=sha256(raw).hexdigest()
-    source=ROOT/'build/ukulele-performance/warm.wav'
+    for name,raw in inputs.items():
+        dest=baseline/'production-source'/name;dest.parent.mkdir(exist_ok=True);dest.write_bytes(raw)
+        files['production-source/'+name]=sha256(raw).hexdigest()
     shutil.copyfile(source,baseline/'lanterns.wav')
-    write_json(OUTPUT/'protocol.json',dict(version=1,source=manifest,splits=SPLITS,excluded=['C6 outside native fret range','body-tap','chuck'],
-        baselineProfile=asdict(load_ukulele_profile()),baselineWavSha256=sha256(source.read_bytes()).hexdigest(),snapshot=files,
+    staged_inputs=performance_inputs(baseline/'production-source')
+    if staged_inputs!=inputs or sha256((baseline/'lanterns.wav').read_bytes()).hexdigest()!=expected_wav or performance_inputs(score_project)!=inputs:raise ValueError('Registration inputs changed while snapshotting')
+    write_json(stage/'protocol.json',dict(version=1,performanceSnapshot={name:sha256(raw).hexdigest() for name,raw in staged_inputs.items()},baselineProvenance='Caller-supplied score/WAV pairing; rendering correspondence is not independently established by registration.',source=manifest,splits=SPLITS,excluded=['C6 outside native fret range','body-tap','chuck'],
+        baselineProfile=asdict(load_ukulele_profile()),baselineWavSha256=expected_wav,snapshot=files,
         decoding='Mono FLAC at 48000 Hz, <=8 seconds and <=4 MB; resample_poly down 2; no SFZ retuning or envelope',
         onset='First sample >=1% of peak in first100ms; require peak>1e-5; onset<=100ms; no candidate-specific shifting',
         fundamental='Prior-conditioned Hann FFT32768 anchor on50–300ms, within50cents MIDI, log-parabolic refinement. Independent autocorrelation pitch gate on same interval: first peak>=90% highest normalized peak over100–2000Hz, correlation>=.6, parabolic lag refinement, within50cents MIDI.',
@@ -98,7 +152,59 @@ def register():
         unknowns=['physical string/fret assignment','dimensions/tension/density','mic/room response','source says tenor and later soprano','actual dynamics removed by source level matching','recording highpass phase'],
         license='CC0-1.0 per pinned source LICENSE.txt and README.txt; source not redistributed in repository',
         environment=dict(python=sys.version,platform=platform.platform())))
+    # Protocol publication is the logical commit point, not a multi-file transaction.
+    pending=dict(schema='submediant.ukulele-registration-attempt/1',state='pending',
+        files={'baseline/'+name:digest for name,digest in files.items()},
+        protocolSha256=sha256((stage/'protocol.json').read_bytes()).hexdigest())
+    pending['files']['baseline/lanterns.wav']=expected_wav
+    write_json(stage/'.registration-pending.json',pending)
+    OUTPUT.mkdir()  # exclusive reservation; never replace a racing directory
+    try:
+        with (OUTPUT/'.registration-pending.json').open('x') as marker:json.dump(pending,marker)
+    except OSError:
+        try:OUTPUT.rmdir()  # only a still-empty reservation can be removed
+        except OSError:pass
+        raise
+    try:
+        (stage/'baseline').rename(OUTPUT/'baseline')
+        os.link(stage/'protocol.json',OUTPUT/'protocol.json')
+    except OSError:
+        pending['state']='failed; inspect then run ukulele-fit recover'
+        write_json(stage/'.registration-pending.json',pending)
+        write_json(OUTPUT/'.registration-pending.json',pending)
+        raise
+    (OUTPUT/'.registration-pending.json').unlink()
+    (stage/'protocol.json').unlink();(stage/'.registration-pending.json').unlink();stage.rmdir()
     print(OUTPUT/'protocol.json')
+
+
+def recover_registration():
+    """Explicitly remove unchanged owned incomplete output; keep unrelated files."""
+    marker=OUTPUT/'.registration-pending.json'
+    if marker.is_symlink() or not marker.is_file() or marker.stat().st_size>100000:raise ValueError('No bounded owned registration marker')
+    pending=json.loads(marker.read_text())
+    if pending.get('schema')!='submediant.ukulele-registration-attempt/1' or not isinstance(pending.get('files'),dict):raise ValueError('Unknown registration owner')
+    protocol=OUTPUT/'protocol.json'
+    if protocol.exists():
+        if protocol.is_symlink() or sha256(protocol.read_bytes()).hexdigest()!=pending['protocolSha256']:raise ValueError('Published protocol changed')
+        marker.unlink();return  # valid completed registration is preserved
+    files=[];directories=set()
+    for relative,expected in pending['files'].items():
+        parts=Path(relative).parts
+        if not parts or parts[0]!='baseline' or Path(relative).is_absolute() or '..' in parts:raise ValueError('Unsafe recovery inventory')
+        path=OUTPUT/relative
+        if any(OUTPUT.joinpath(*parts[:i]).is_symlink() for i in range(1,len(parts)+1)):raise ValueError('Linked recovery path')
+        if path.exists():
+            if not path.is_file() or sha256(path.read_bytes()).hexdigest()!=expected:raise ValueError('Registration output changed; preserve it')
+            files.append(path)
+        directories.update(OUTPUT.joinpath(*parts[:i]) for i in range(1,len(parts)))
+    for path in files:path.unlink()
+    for directory in sorted(directories,key=lambda p:len(p.parts),reverse=True):
+        try:directory.rmdir()
+        except OSError:pass  # unrelated entries stay intact
+    marker.unlink()
+    try:OUTPUT.rmdir()
+    except OSError:pass
 
 
 def services():
@@ -256,12 +362,12 @@ def evaluate():
     print(json.dumps({k:v['meanLoss'] for k,v in results.items()},indent=2))
 
 
-def audition():
+def audition(score_project=None):
     import numpy as np
     import soundfile as sf
     from submediant import EquipmentStudio,EquipmentStudioDefinition,MusicalSong,PerformanceBinding
     selection=json.loads((OUTPUT/'selection.json').read_text());key=selection['selected']
-    profile=profile_from_dict(selection['candidates'][key]['profile']);source=ROOT/'examples/performance/lanterns-ukulele'
+    profile=profile_from_dict(selection['candidates'][key]['profile']);source=performance_source(json.loads((OUTPUT/'protocol.json').read_text()),score_project)
     definition=EquipmentStudioDefinition.load(source/'warm.equipment.json')
     definition=replace(definition,devices=tuple(replace(d,profile=profile) if d.id=='uke' else d for d in definition.devices))
     song=MusicalSong.load(source/'song.json');binding=PerformanceBinding.load(source/'binding.json')
@@ -282,10 +388,11 @@ def audition():
     print(OUTPUT/'lanterns-fitted.wav')
 
 
-def run(action):
+def run(action,score_project=None,baseline_wav=None):
     if action=='fetch':fetch()
-    elif action=='register':register()
+    elif action=='register':register(score_project,baseline_wav)
+    elif action=='recover':recover_registration()
     elif action=='fit':fit()
     elif action=='evaluate':evaluate()
-    elif action=='audition':audition()
+    elif action=='audition':audition(score_project)
     else:raise ValueError('Unknown ukulele fitting action')

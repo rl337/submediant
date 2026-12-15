@@ -51,7 +51,8 @@ class UkuleleDefinition(EquipmentDefinition):
             require(n.voice in ('string-1','string-2','string-3','string-4'),'Ukulele has four strings')
             opening=self.profile.tuning[int(n.voice[-1])-1]
             require(opening<=n.pitch<=opening+self.profile.frets,'Ukulele pitch outside supported frets')
-            require(not n.bends and n.slide_from is None and n.finger_lift,'Unsupported ukulele articulation')
+            require(n.slide_from is None and n.finger_lift,'Unsupported ukulele articulation')
+            require(all(opening<=n.pitch+b.semitones<=opening+self.profile.frets for b in n.bends),'Ukulele bend outside supported frets')
             require(previous.get(n.voice,0)<=n.start_frame,'Overlapping authored notes on one ukulele string')
             previous[n.voice]=n.end_frame
     @property

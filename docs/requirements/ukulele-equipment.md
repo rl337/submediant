@@ -6,8 +6,15 @@ The native `ukulele` kind MUST own four reentrant strings in physical G4/C4/E4/A
 order and support frets 0–12. It MUST remain separate from the legacy guitar
 pickup/voicing hierarchy until a later explicitly validated generalization.
 Musical notes and up/down strums MUST remain ordinary score data. Physical string
-order MUST NOT be sorted by pitch. Unsupported bows, bends, slides, missing voices
-and out-of-range frets MUST fail before synthesis.
+order MUST NOT be sorted by pitch. Unsupported bows, slides, missing voices and
+out-of-range frets MUST fail before synthesis. Authored per-note bends MAY use
+semitone-linear control points inside the string's supported pitch range. They
+MUST retain onset modal coefficients, damping and inventory, use absolute-age
+discrete phase, place pitch motion before note-off and hold the final pitch
+through release. A bend moving any retained mode outside existing safe frequency
+support MUST fail before synthesis; future bend maxima MUST NOT prune earlier
+audio. This is a phase-following approximation, not changing-tension physics.
+Unbent audio MUST remain exact. Bend work MUST count toward the existing budget.
 
 The packaged immutable JSON profile MUST keep length, tension and linear density
 unknown and distinguish authored effective coefficients from measurements.
@@ -97,10 +104,10 @@ MUST remain opt-in until separately accepted. Research dependencies and referenc
 audio MUST NOT become runtime dependencies.
 
 Acceptance: `test_ukulele_equipment.py`, `test_plucked_string_model.py`,
-`ukulele-native prepare/check/video`, wheel isolation, existing suite and legacy
+the private production prepare/check/video workflow, wheel isolation, existing suite and legacy
 audio pins. Calibration: `test_ukulele_calibration.py` and
 `ukulele-fit fetch/register/fit/evaluate/audition`. See
 [recording calibration](../guides/ukulele-recording-calibration.md),
 [completion plan](../guides/ukulele-implementation-plan.md),
-[demo](../../examples/performance/lanterns-ukulele/README.md) and
+[production ownership](../guides/ukulele-recording-calibration.md#production-ownership) and
 [equipment workflow](../../.cursor/skills/equipment-studio-development/SKILL.md).
