@@ -19,6 +19,9 @@ def _video_title(sequence, path):
 
 def main(argv=None, *, studio=None):
     args0 = sys.argv[1:] if argv is None else argv
+    if args0[:1] in (["projects"],["project"]):
+        from .production_project_cli import main as run_projects
+        return run_projects(args0[1:])
     if args0[:1] == ["album"]:
         from .album import main as run_album
         try:
@@ -38,6 +41,7 @@ def main(argv=None, *, studio=None):
     audio.add_argument("--video-config", type=Path, help="Full-song cabinet metadata (default: adjacent full-video.json)")
     video = sub.add_parser("video", help="Render a synchronized patchboard video")
     sub.add_parser("album", help="Verify or render album sides")
+    sub.add_parser("projects", help="Manage production sources, cards and handoffs; Git stays manual")
     for p in (audio, video):
         p.add_argument("sequence", type=Path)
         p.add_argument("output", type=Path)

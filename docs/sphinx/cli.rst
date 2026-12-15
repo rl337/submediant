@@ -163,3 +163,12 @@ For an album index you supply, the command forms are::
 The ``path/to/album.json`` placeholder is not a bundled full-album fixture.
 Generalized equipment-album routing is separate from this imported-sequence
 album command.
+
+Production project commands
+---------------------------
+
+``submediant projects`` manages typed source declarations, reviewed snapshots,
+production-card preparation and pinned inter-project artifact handoffs. See
+:doc:`production-projects` for the score → scene → spatial-mix workflow. Use
+``submediant projects --help`` and individual command help for arguments.
+Git and producer execution remain manual.

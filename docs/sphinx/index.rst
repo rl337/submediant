@@ -49,6 +49,7 @@ distinction between local execution and CI.
    modeled-piano
    modeled-rooms
    foley
+   production-projects
    production-cards/index
    api
    documentation-links

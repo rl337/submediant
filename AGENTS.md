@@ -26,6 +26,17 @@ This repository is **Submediant**, a Python composition and rendering project de
 | Deliberately shared original music | `examples/` and `tests/fixtures/` |
 | Secrets / local env | `.env/` only (gitignored + dockerignored; see `env-secrets`) |
 
+## Production coordination
+
+Use `submediant projects` for maintained production metadata, validation, card
+preparation and reviewed source snapshots. Read
+[production project requirements](docs/requirements/production-projects.md) and
+[the workflow](docs/sphinx/production-projects.rst). Keep source projects separate
+from capture/mix `production.json` packages. Exchange immutable artifact editions
+and explicit clocks/coordinates for score → scene → spatial-audio work; never
+infer a sibling checkout or execute its scripts. Adopt existing sources in place.
+Transfers preserve originals and releases; Git and deployment remain manual.
+
 ## Skills
 
 | Skill | Use when |

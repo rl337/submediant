@@ -124,7 +124,7 @@ def check_production_cards():
     manifest=json.loads((HTML/'_static/production-cards/riverbed-resonance/manifest.json').read_text())
     expected={clip['path']:clip for clip in manifest['clips']}
     assert len(parsed.items)==len(expected)==9
-    assert 'riverbed-media-verification' in page.read_text()
+    assert 'production-media-verification' in page.read_text()
     if not manifest['exactReferenceSourceMatch']:
         assert 'not numerically verified against the reference audio' in page.read_text()
     for attrs in parsed.items:
@@ -155,6 +155,7 @@ def main():
             manifest.append(dict(file=filename, size=image.size))
     cards = runpy.run_path(str(ROOT / 'scripts/build_production_card_assets.py'))
     card_media = cards['prepare']()
+    cards['prepare_project_card'](card_media)
     subprocess.run([sys.executable, '-m', 'sphinx', '-E', '-a', '-W', '--keep-going',
                     '-b', 'html', 'docs/sphinx', str(HTML)], check=True, cwd=ROOT)
     cards['publish'](card_media, HTML)

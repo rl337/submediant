@@ -1,0 +1,38 @@
+{
+  "schema": "production.receipt/1",
+  "handoff_path": "editions/handoffs/accepted-film-v1/handoff.json",
+  "handoff_sha256": "22e27804f3a257ade1d7fa4d409ebd3e594480ec88d9ec61777b6a06fee3100f",
+  "payloads": [
+    {
+      "key": {
+        "producer": "waxworks",
+        "project": "riverbed-resonance",
+        "edition": "accepted-film-v1",
+        "id": "camera",
+        "sha256": "c25c4e1d9fa95b6d9cc1b6c1c2e20af8cea8eac5247cef3df934301075451b6b"
+      },
+      "path": "data/camera.json"
+    },
+    {
+      "key": {
+        "producer": "waxworks",
+        "project": "riverbed-resonance",
+        "edition": "accepted-film-v1",
+        "id": "layout",
+        "sha256": "0356651d9c805c6039d695e87464c33b9b0c98e7e683b220fc48ecdc8a81136a"
+      },
+      "path": "data/layout.json"
+    },
+    {
+      "key": {
+        "producer": "waxworks",
+        "project": "riverbed-resonance",
+        "edition": "accepted-film-v1",
+        "id": "contacts",
+        "sha256": "8b41ad2803abc2e99dcdbb7e8329ce639e30ff80dee0189449f65b7826ac32d1"
+      },
+      "path": "data/contacts.json"
+    }
+  ],
+  "verification": "Accepted public camera/layout/contact snapshots verified from the preserved native-scene export; score ancestry is metadata, with the source score separately owned and pinned by this project."
+}

@@ -75,3 +75,10 @@ the old location. Canonical metadata alone is not a redirect, and an HTTP
 redirect cannot translate a fragment that was never sent to the server.
 Theme-generated navigation, search results, and private repository URLs are
 outside this documentation URL contract.
+
+Production project coordination
+-------------------------------
+
+* `Production project workflow <https://rl337.org/submediant/production-projects.html>`_
+* `Score, scene and spatial mix <https://rl337.org/submediant/production-projects.html#production-project-handoffs>`_
+* `Cards and reviewed snapshots <https://rl337.org/submediant/production-projects.html#production-project-cards>`_

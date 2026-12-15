@@ -86,3 +86,9 @@ autoplay and with a download link. Record edition/clip/credit timing separately.
 Generate canonical-address QR PNG/SVG with four-module quiet zones; keep logos
 beside the code. Check decoding after video encoding at presentation size and
 check the deployed URL separately. Report an unpublished destination explicitly.
+
+## Production project workflow
+
+Production-project documentation follows [PJP-01–06](../../../docs/requirements/production-projects.md).
+The [published workflow](../../../docs/sphinx/production-projects.rst) covers
+source adoption, score/scene/mix handoffs, card preparation and reviewed snapshots.
