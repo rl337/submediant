@@ -175,6 +175,26 @@ class RoomCaptureCompiler:
         require(not any(isinstance(d,RoomMicrophoneDefinition) for d in template.devices),'Recompile from the original direct-capture template')
         require({s.source for s in scene.sources}=={e.source for e in template.emitters},'Scene must place every emitter exactly once')
         require({m.id for m in scene.microphones}=={m.id for m in mics},'Scene must place every microphone exactly once')
+        compiled={m.id:m for m in self.compile_microphones(mics,scene)}
+        return replace(template,devices=tuple(compiled.get(d.id,d) for d in template.devices),
+            emitters=tuple(AcousticEmitter(e.source,scene.id) for e in template.emitters))
+
+    def compile_microphones(self,microphones,scene: RoomScene):
+        """Compile geometry for independently supplied mono emissions.
+
+        This validates endpoint inventory, not PCM existence or an executable
+        equipment graph. Audio owners must bind and verify every saved emission.
+        """
+        require(isinstance(scene,RoomScene),'Expected typed room scene')
+        require(isinstance(microphones,(tuple,list)) and 0<len(microphones)<=24,'Invalid microphone inventory')
+        mics=tuple(microphones)
+        require(all(isinstance(m,MicrophoneDefinition) for m in mics),'Expected original authored microphones')
+        require(len({m.id for m in mics})==len(mics),'Duplicate microphones')
+        require({m.id for m in mics}=={m.id for m in scene.microphones},'Scene must place every microphone exactly once')
+        expected={s.source for s in scene.sources}
+        require(all(len(m.arrivals)==len(expected) and {a.source for a in m.arrivals}==expected for m in mics),
+                'Every microphone must capture every declared source exactly once')
+        require(sum(len(m.arrivals) for m in mics)<=128,'Capture arrival budget exceeded')
         positions={m.id:m for m in scene.microphones};sources={s.source:s for s in scene.sources}
         compiled={}
         acoustics=scene.acoustics
@@ -229,8 +249,7 @@ class RoomCaptureCompiler:
                 room=scene.id,arrivals=tuple(captures),pattern=mic.pattern,sensitivity=mic.sensitivity,
                 low_cut_hz=mic.low_cut_hz,high_cut_hz=mic.high_cut_hz,filter_frames=mic.filter_frames,
                 scene_id=scene_id,compiler_id='submediant.shoebox-banded-field-v1' if acoustics else self.implementation_id)
-        return replace(template,devices=tuple(compiled.get(d.id,d) for d in template.devices),
-            emitters=tuple(AcousticEmitter(e.source,scene.id) for e in template.emitters))
+        return tuple(compiled.values())
 
 
 class RoomCaptureConfig(Config):
@@ -246,6 +265,10 @@ class RoomCaptureConfig(Config):
     def compile(self,template,scene):
         """Resolve geometry and acoustics into a standalone recording definition."""
         return get_injector(self).inject(RoomCaptureCompiler).compile(template,scene)
+
+    def compile_microphones(self,microphones,scene):
+        """Resolve standalone microphone geometry without synthesizing sources."""
+        return get_injector(self).inject(RoomCaptureCompiler).compile_microphones(microphones,scene)
 
     def illustrate(self,scene,recording,path,*,options=None,protected_inputs=()):
         """Draw a validated compiled arrangement, without synthesizing audio."""

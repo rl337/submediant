@@ -277,3 +277,52 @@ use the bounded extended tail in EQP-05.
 
 Acceptance is covered by `tests/test_room_capture.py` and
 `tests/test_recording_panel_layout.py`.
+
+
+### REC-15: Open-space direct capture
+
+An opt-in open-space acoustic scene MUST represent source and microphone poses
+without an enclosing room. Its compiler MUST resolve exactly one direct path per
+source/microphone arrival and no early reflections, late field, room modes or
+coupled-space returns. It MUST preserve the selected microphone's polar response,
+capsule response and existing versioned distance/delay semantics. It MUST reject
+unsupported fields, incomplete inventories and source/microphone separation outside
+0.01–343 m; coordinates retain the existing ±100 m bound. Room scenes, microphone
+schemas, execution defaults and historical identities MUST remain compatible.
+
+Already-spotted listener-perspective audio MUST NOT receive geometric propagation
+again merely to select an open-space mix. A dry mix MUST report no added
+reflections separately from unknown reflections embedded in source recordings.
+The profile MUST NOT claim dereverberation, atmospheric absorption, ground
+interference, wind refraction or unlimited-distance qualification. Intentional
+musical effects remain separately owned by the score.
+
+Acceptance: `tests/test_open_space_capture.py` checks direct-only structure, analytic
+geometry, strict interchange, injected compiler identity, whole/streamed rendering
+and PCM parity against the existing zero-reflection capture. Procedure:
+[open-space capture guide](../guides/open-space-capture.md), linked from the
+[studio-development skill](../../.cursor/skills/studio-development/SKILL.md).
+
+### REC-16: Geometry compilation for saved emissions
+
+The room compiler MAY expose a geometry-only microphone compilation entry point
+for externally supplied mono emissions. It MUST retain the full-studio compiler's
+path, field, capsule, identity and ordering semantics without weakening that
+compiler's equipment/endpoint validation. Standalone compilation MUST validate
+original authored microphone types, unique microphone IDs, exact microphone poses
+and complete per-microphone scene-source coverage. It MUST reject compiled
+microphones, missing/unknown source endpoints and more than128 total arrivals.
+Existing per-scene24-source and24-microphone bounds remain in force.
+
+Geometry compilation MUST NOT claim that PCM exists, synthesize sources or invent
+an executable equipment identity for recorded audio. The consuming producer MUST
+bind every declared endpoint to verified finite mono PCM with an explicit clock,
+length, source hash and channel mapping before capture. Recorded room processing
+MUST NOT be applied twice. New algorithmic latency compensation MUST be distinct
+from physical propagation and existing listener-space timing.
+
+Acceptance: `tests/test_retained_room_geometry.py` verifies equality to full-studio
+compilation, identities, injection and strict rejection. A retained producer's
+actual PCM adapter requires complete microphone-output parity with the normal
+renderer, including capsule, room field and tails. Procedure:
+[retained emission capture](../guides/retained-emission-room-capture.md).

@@ -128,3 +128,8 @@ normal/authored/declared provenance distinctions and actual native clocks/tails.
 Run the focused observation tests and fresh-process replay proof for changes to
 this boundary. Qualified release data does not qualify an all-mode release video;
 unsupported instruments, legacy migration and new numerical algorithms need fixtures.
+
+
+Open-space capture procedure: [REC-15 guide](../../../docs/guides/open-space-capture.md).
+
+Saved-emission room capture procedure: [REC-16 guide](../../../docs/guides/retained-emission-room-capture.md).

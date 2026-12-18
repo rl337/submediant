@@ -1,0 +1,211 @@
+{
+  "schema_version": 1,
+  "updated": "2026-12-18",
+  "scope": "Reed Bed reference-media lineage for the closed working-score and storm milestone. Repository-relative private/build paths are provenance locators, not redistributed media. Recorded acquisition/license evidence is historical; original recordings remain retained locally.",
+  "collections": [
+    {
+      "id": "reed-bed-buzzometer-8365112",
+      "title": "Reed Bed: buzzOmeter bee flight reference recordings",
+      "workspace": "main",
+      "selectors": [
+        "build/references/reed-bed/buzzometer-8365112/"
+      ],
+      "origin": {
+        "urls": [
+          "https://zenodo.org/records/8365112",
+          "https://doi.org/10.5061/dryad.mw6m90627"
+        ],
+        "publisher": "Zenodo / Dryad",
+        "creators": [
+          "Marta Skowron Volponi",
+          "Leonardo Dapporto",
+          "Paolo Volponi"
+        ]
+      },
+      "published_purpose": "Research free-flying insect acoustics and demonstrate the buzzOmeter field recording method.",
+      "submediant_uses": "Retained for Reed Bed bee Foley research and future listening comparisons; not yet auditioned or used in a production.",
+      "evidence": [
+        "build/references/reed-bed/buzzometer-8365112/record.json",
+        "build/references/reed-bed/buzzometer-8365112/acquisition.json",
+        "local-music/productions/reed-bed/notes/macro-recording-references.json"
+      ],
+      "rights": "CC0-1.0; verified from retained publisher API metadata. Retain attribution for audit.",
+      "retention": "retain original reference files, archives, extracted examples and metadata",
+      "acquisition_manifests": [
+        {
+          "path": "build/references/reed-bed/buzzometer-8365112/acquisition.json",
+          "base": "build/references/reed-bed/buzzometer-8365112/",
+          "key": "members",
+          "path_key": "member"
+        }
+      ],
+      "recorded_hashes": {
+        "build/references/reed-bed/buzzometer-8365112/listening-examples/Bombus_pascuorum_C0001_BOMBUS_0053_27mag2020-u-1.wav": "74148e7899f7b807fd4fcb4466d9c2eea972e70a146e041c44bb0647e225add0",
+        "build/references/reed-bed/buzzometer-8365112/listening-examples/Bombus_terrestris_C0001_TEREST_0030_16set2020-u-1.wav": "e3a8df884bfb84804503e5db3bc3314c242865fa1c5e315ca979ecfa2dd40a01"
+      }
+    },
+    {
+      "id": "reed-bed-bigsoundbank-storm-20261217",
+      "title": "Reed Bed deluge and thunder reference recordings",
+      "workspace": "main",
+      "selectors": [
+        "build/references/reed-bed/bigsoundbank-storm-20261217/",
+        "build/projects/reed-bed/runs/storm-reference-review-20261217/",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/",
+        "build/projects/reed-bed/runs/dual-environment-20261217-e/",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/",
+        "build/projects/reed-bed/runs/continuity-20261217-a/",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/"
+      ],
+      "origin": {
+        "urls": [
+          "https://bigsoundbank.com/rain-and-storm-2-s0740.html",
+          "https://bigsoundbank.com/rain-on-puddle-s1290.html"
+        ],
+        "publisher": "BigSoundBank / LaSonotheque",
+        "creators": [
+          "Joseph SARDIN"
+        ]
+      },
+      "published_purpose": "Reusable realistic weather sound effects: heavy outdoor rain/thunder and large drops on puddles; descriptions and CC0 statements verified on primary pages.",
+      "submediant_uses": "Retained originals and unprocessed listening excerpts; recordings1290 and0740 now sampled in private deluge-score-mix-v2 listening draft for rain impacts and designed thunder bodies. Source intervals, filtering, envelopes and placements in build/projects/reed-bed/runs/deluge-score-20261217-a/run.json; user listening review pending. Revised in deluge-open-space-v3 with additional concurrent rain samples at peak and louder thunder; dry listener-space summing adds no reflections; source acoustics unknown. Processing and intervals retained in that run. storm-wind-thunder-v4 keeps the reference-derived rain and thunder, raises thunder over the weather bed, and adds synthesized dry wind; precise processing in retained run.json. dual-environment-v5 retains the derived weather bus unchanged and separately mastered while musical sources receive Studio Two capture; combined auditions retain its reference lineage. shared-groove-v6 reuses the exact dual-environment weather master while changing only the musical percussion and its room capture; source/master hashes and matched-gain comparisons retained. onbeat-v7 reuses the same weather float master while straightening the musical notes and rebuilding the Studio Two capture; reference/weather hashes remain preserved. full-beat-v8 preserves the same reference-derived weather master while adding a fuller synthetic drum performance and separate musical-room return; matched-gain auditions and original reference hashes retained. continuity-v9 reuses the exact weather master while developing the score motif and harmonic handovers; same-gain full-piece and transition comparisons retain the original reference lineage. score-closeout-v1 retains the accepted continuity-v9 weather in48k PCM and AC-3 matrix delivery; source-bound production-card excerpts preserve the approved gain and full render state. Codec diagnostics contain synthetic test signals, not reference-derived weather.",
+      "evidence": [
+        "build/references/reed-bed/bigsoundbank-storm-20261217/acquisition.json",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/run.json",
+        "local-music/productions/reed-bed/notes/deluge-score-mix-v2.md",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/run.json",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/run.json",
+        "build/projects/reed-bed/runs/dual-environment-20261217-e/run.json",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/run.json",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/run.json",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/run.json",
+        "build/projects/reed-bed/runs/continuity-20261217-a/run.json",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/run.json",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/run.json"
+      ],
+      "rights": "CC0 stated on both primary pages at acquisition; no account needed. Creator attribution retained.",
+      "retention": "retain reference material",
+      "acquisition_manifests": [
+        {
+          "path": "build/references/reed-bed/bigsoundbank-storm-20261217/acquisition.json",
+          "base": "build/references/reed-bed/bigsoundbank-storm-20261217/",
+          "key": "members",
+          "path_key": "member"
+        }
+      ],
+      "recorded_hashes": {
+        "build/references/reed-bed/bigsoundbank-storm-20261217/0740-original.wav": "36847b8eaf2107ea3a811e44081f3d988064400e18b6cc942230947371152933",
+        "build/references/reed-bed/bigsoundbank-storm-20261217/1290-original.wav": "412c59465f8b2c1e0d6f5d44b5a38d3b916347d2de2f38f4c2c360cf6788c06c",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/score-unchanged.wav": "1e3972232882f88e3900cbda703ec6929ff227e8628a63bd7a425dc48935db20",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/rain-stem.wav": "e8df992c1ccf4f4b063f619fb6d8c5ac7181b28dfc407007211c3d3b143a88ce",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/thunder-stem.wav": "56ec349dc72faa89d2c6e8d7350e7ee5fd9e6a3aec53498d9ce4a1fe0e3bcc7e",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/ground-strikes-stem.wav": "12591d06ed02c368e0ff8ce702411722c0159237d8c8be4e82d091cab4d51aeb",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/cloud-rolls-stem.wav": "1c0899b0328a55a96477f7828e59a4974270e6c80428f4635e9c1340a8f19cf2",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/score-weather-228s.wav": "1fd7844787c92fa33113bb0b37eaba3233e5c8b16d7fc98c6f95151e6db0bde7",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/score-weather-228s-audition.wav": "11815dd9f791267ca8efe7ad8b8ad1ff0a313d55196e0e3625edab623c3069f1",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/storm-with-score.wav": "bb6dbbb340f19dcd9ae2ad23530b44d638d19999733f55022b0b72000f1bc795",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/previous-storm-same-gain.wav": "2037c451efacdbff51c0ecf4ea494558eb4ba26cb2d46ce7958302726af84b46",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/storm-music-only.wav": "84b841cf11977fbaab76c07a7cfbcbcc84c478d27396e372b863f029560bca81",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/weather-only.wav": "2c0fe7ab5899627e0caa69673d6aabb52ef17b5a0e5c7029368e093c315d7d23",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/deluge-and-strikes-with-score.wav": "c89a7a50abf18abb487cdce36f11507f1ad1853eef2e820b23a91c0432dbc9dd",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/first-ground-strike-with-score.wav": "bfef902d9e735200d7f1358cbc16065b98220112d5f6bc68bc4bc07b9c03473b",
+        "build/projects/reed-bed/runs/deluge-score-20261217-a/second-ground-strike-with-score.wav": "75dcfc9ee0669f8fc65c1b58b4f1e0fd7f177c4ecbc112305be4927aeceb1756",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/score-unchanged.wav": "1e3972232882f88e3900cbda703ec6929ff227e8628a63bd7a425dc48935db20",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/rain-stem.wav": "10be7f1ed5f5b76d68c9f6c262f2f3a860146552437b656cc19883183927e453",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/thunder-stem.wav": "f669f3950c8a25bd27f2e65c9ca0da36596cbd56140542b2c26d7d89283102a5",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/ground-strikes-stem.wav": "71cc9f62a98831f48e560b388e54818971994107e0d59a4f2632f045555f2bf1",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/cloud-rolls-stem.wav": "186f8e315baadeb570d9e3da4cd79b0d1ae444886df06153561999ce5754c247",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/score-weather-228s.wav": "c75d4c809da8d0b92cf6551c786fa58e56c96e69dbe414c0b19f2c91ef67c1c0",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/score-weather-228s-audition.wav": "6b86250f326b75113ac37830d90b57bd5de5f4d66f743bef995c958e191133a2",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/storm-with-score.wav": "7497d790dba4f76075d1a6e68b28c513a979f23905ade084e0b8c6d955393935",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/previous-storm-same-gain.wav": "d56f76ced33039f0c2d6cc495ef0227a09e09ef7f9e450c009cc7cf45cd5228b",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/storm-music-only.wav": "7170e73410e0b0a9bae1dc584a01cffcd59309da209a23795aa4faf746e2da70",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/weather-only.wav": "b02eab3577fb21c8d04f4d0312c502b90288408e04a6d6f606be7ee3ec85ac88",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/deluge-and-strikes-with-score.wav": "c35fabc296c0ac3db2f9a74147ec2b4b054e4d70a69628d87a97e1acb2c129ab",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/first-ground-strike-with-score.wav": "b29e90997c72dc7ce9452994b4d7b24092a19f1b10b565473f220d277f028f0b",
+        "build/projects/reed-bed/runs/deluge-open-space-20261217-a/second-ground-strike-with-score.wav": "4d7da78b60d8428b30fd5b5e0399027e4bcad5276d3e5537812fea2e6c98fe79",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/score-unchanged.wav": "1e3972232882f88e3900cbda703ec6929ff227e8628a63bd7a425dc48935db20",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/rain-stem.wav": "d45a2048a2f9f99f9c284f69f197a06ddd1e80d358e6a62aa90cbf6c31ecae92",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/wind-stem.wav": "b53e17cc9f20a106d0569c896cdb288d7e12faeb66ce2424c2a375bc4a601870",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/thunder-stem.wav": "a8a0ac08c65ccf5ede869a093fb8ba5103380a542ecd332f3b9daac0bcfdf82c",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/ground-strikes-stem.wav": "911bb797ad4567fad4ebbc2c512a90373f095ebc38caf1c68a1bb8e51c17d113",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/cloud-rolls-stem.wav": "fba0d1c8046b40b0441faccefda5375089878c19b3a5b13f5198408bb04344c6",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/score-weather-228s.wav": "34d3915f95b46ea6b93f95beb75da4e4235897eb139a389f8319d06738b165cd",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/score-weather-228s-audition.wav": "f8a9444c476ac0ea8ac4b5b1125d25f5154bdbe23b3ba1cd4b7366d4c363e383",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/storm-with-score.wav": "45d9c2e1b7be13b841448a69c6c803fcd87248f34b62b035900b9dc262c15ec9",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/previous-storm-same-gain.wav": "42d6f7b2fb358fccab3137bfb27390ed06b80824c7c449e5980e1293661c6e4d",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/storm-music-only.wav": "b415f819c8c4fd056cc7118ea3352f71514b34600e5c1e96c4060c57006a0930",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/weather-only.wav": "9d5acbeee51cbeeca330e538a197be6b3775d27a297219cb613abe35fa14efd6",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/deluge-and-strikes-with-score.wav": "f8d8aa6538183bc9bce0e0a56b143421d2718982c84fc4e4b3738f2a282de0fc",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/first-ground-strike-with-score.wav": "332591a0bac47d19225c9a3d38a4d789b16f26b97a5844d9ab0b979cd660b2e9",
+        "build/projects/reed-bed/runs/storm-wind-thunder-20261217-b/second-ground-strike-with-score.wav": "841eeee2faceb53b15a9aec803d3cf2a0b278f8d8f64876925363a3a3235f75f",
+        "build/projects/reed-bed/runs/dual-environment-20261217-e/full-tail-with-score.wav": "1cf706e69fe4b55ed164130e799fb26c6bda5d7f96b36abf7b1307278b2446f9",
+        "build/projects/reed-bed/runs/dual-environment-20261217-e/score-weather-228s-audition.wav": "85cd100b7889656f8e701160d04d18481798da43a8d49852e958b43c2c134a04",
+        "build/projects/reed-bed/runs/dual-environment-20261217-e/storm-with-score.wav": "06b0254ca693886bb93e4c8a7e947166931347e231720855c3267b325fe32777",
+        "build/projects/reed-bed/runs/dual-environment-20261217-e/studio-two-music-only.wav": "f541b6bae207bdfb54611c775c201a486864fb5f108ac093f3f0d2095c691d85",
+        "build/projects/reed-bed/runs/dual-environment-20261217-e/previous-storm-same-gain.wav": "a28e586b5e1c71de4c1062119011d505f11639f238930377e3ae92caecd9c205",
+        "build/projects/reed-bed/runs/dual-environment-20261217-e/ensemble-with-cardioid-bleed.wav": "b1bbf95835cef28bd6a5d799dbcd5863787b9a3b881a46f5c43ce7a999452c67",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/score-weather-228s-audition.wav": "e43f359e7d796798058ec025c2ef409a76ac428dc471c25142fe87237bb89e54",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/full-tail-with-score.wav": "746c776fd3ebf70cb0f216f3d54c7ed7f80d33a45d2ab58b9e876b4a0d301351",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/drums-studio-two.wav": "a87612df8b91d9c86517e1167bea25300ec7b50ab3c7d31990ddeb646f4dadc0",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/minimal-groove-with-score.wav": "44366d182dae03c35cbf063b90d23cdb4cd5ce1fc17742b36fa587b29a1950fc",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/growth-tempo-handoffs.wav": "a2b539708ece648d9074c91bcfdd68bdf6a6488d50563c000c77c75181c4cda9",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/normal-to-fast-return.wav": "ef6cd44f20110651efe6a947cf8f4101c27fa37bbd19c20ef010dbb57d48c973",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/previous-minimal-same-gain.wav": "f65a371d36cf5e117ae4cdefa85e5d3b0776286b6fdc3497229f3f2feca43fff",
+        "build/projects/reed-bed/runs/shared-groove-20261217-c/minimal-groove-drums-only.wav": "a3a255e43405f180e0b1bd70c05f50b4187dcfb1439abc380caac9bf6deffa85",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/score-weather-228s-audition.wav": "e64b5fb89bcf731284f208605043dae59c24af2ce8250ed209260301793d5e62",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/full-tail-with-score.wav": "897c7205fedd5bc90f1f85a09d4ed5b768755f1ef26fc95a26848335e9d015f2",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/drums-dry.wav": "46472c9487120beba84dfe50e0348562485efda1f0d42ef017f9402fc0e32acd",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/straight-ensemble.wav": "3f788ef1cd0c87643489166ab0bd6108b862aaf4eb9dc21593260ccda714eea1",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/straight-tempo-changes.wav": "0838c7805807b21a47d3afef1d21b69de0d2cce46f00ca3bab0b2195d8256367",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/previous-syncopated-ensemble.wav": "4bde7d10d50d393daecc07bcbb52d1cb05e68c02131ae2f6ead56022d9d7ef98",
+        "build/projects/reed-bed/runs/onbeat-20261217-b/straight-opening.wav": "23b4081fbb03795c252eeedfdd4206f3bc2ce37d21ed523469fb9df76bf203a5",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/score-weather-228s-audition.wav": "45cbdc60524a5e87b5f55743959b25996178cc00b70859d3ca40e16f97f890a7",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/full-tail-with-score.wav": "3b4cae1abe1948533180ad88ccd860a0991c540d74ab4783fd19b6d629b8ba83",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/drums-studio-two.wav": "8524d95ac217cd7d0d56e844c92ca95532004df16172975278b4d863fab6b36d",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/full-opening.wav": "4c95440327807a874407fde839e7974fc033f2552c79c8f69f7f8c143e0fd268",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/previous-opening-same-gain.wav": "52d96cc1d91b957d5cefdb60f18c86a7e32d37fdc36d6b7006cba5a3a22c5de3",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/full-groove-normal-time.wav": "32928311b298a6e2dc6711583405154e25f757686a1ad9b0a531b551af56b7ce",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/full-groove-tempo-changes.wav": "2971088d89c955f38bc0a52b53cb134039a93985acac7b463283a6a693365ce5",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/opening-drums-only.wav": "2aaec0a53ef25756f4dc29ec847ec38fa2ea32fd7d889c7600550dfd58c45e0b",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/full-opening-with-tail.wav": "a2af476945cea9900f8f3313612925f149a7482922cc37a557c9f7183a4bd05a",
+        "build/projects/reed-bed/runs/full-beat-20261217-a/previous-opening-with-tail.wav": "6ab5625bb8929c2e0f21567ef431f642d4d4762bfbdf9fde3b25501936b42af0",
+        "build/projects/reed-bed/runs/continuity-20261217-a/score-weather-228s-audition.wav": "af489f2896214a068616492a2969bffdb6fff2af277813962397754f2f83a4ab",
+        "build/projects/reed-bed/runs/continuity-20261217-a/previous-full-same-gain.wav": "45cbdc60524a5e87b5f55743959b25996178cc00b70859d3ca40e16f97f890a7",
+        "build/projects/reed-bed/runs/continuity-20261217-a/full-tail-with-score.wav": "b96e47a16bb0094f2159f7d55954d00e6149933e88931b884403d15e713945fc",
+        "build/projects/reed-bed/runs/continuity-20261217-a/opening-to-growth.wav": "d21c319e6bf4d49aa97da3afef3dba95794c15d7da6782a96e9271b68fda0ce2",
+        "build/projects/reed-bed/runs/continuity-20261217-a/opening-to-growth-previous.wav": "81c7723c011d296a81739f1ebc85c6e2f37e879cb2845cee7488db8b3de44f42",
+        "build/projects/reed-bed/runs/continuity-20261217-a/growth-through-flight.wav": "1c9596eb548a9cfd7997452e0c316a62ce6434667bf60f43e07164fba29eff83",
+        "build/projects/reed-bed/runs/continuity-20261217-a/growth-through-flight-previous.wav": "ba7119ace546184a49c1beecda64d773a01177bcdff32baa01e9a9e860277cc0",
+        "build/projects/reed-bed/runs/continuity-20261217-a/flowers-to-bees.wav": "aaf05384fe8972434fd3ed32bb7206dac3ccf005f62f7e2c800e64b2fbd3f986",
+        "build/projects/reed-bed/runs/continuity-20261217-a/flowers-to-bees-previous.wav": "959ae462cbfc0d83b7a3738e4052a951ad408493868a4e4ed1fe9490ae1f10f7",
+        "build/projects/reed-bed/runs/continuity-20261217-a/bee-phrase-handover.wav": "09081a67e7764149032f098e1619c1c6ea2bb8d698a4113911435e09f7d37a4e",
+        "build/projects/reed-bed/runs/continuity-20261217-a/bee-phrase-handover-previous.wav": "8d96c54d29ee71fe1124447094a5320ae1e3ca73bf0b0a5fa1cbd293f5ef1e86",
+        "build/projects/reed-bed/runs/continuity-20261217-a/piano-to-closing.wav": "967b49cf02b65ea25fa81d92ece5481e0d5004423a325183aaa3fc14751881b6",
+        "build/projects/reed-bed/runs/continuity-20261217-a/piano-to-closing-previous.wav": "ebd3d0fbbb0d48197e9d008aa38b4d24bdc3be0a2a5aa35593e4b1ce5c73d5c8",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/reed-bed-stereo-reference-48k-24bit.wav": "8fa428fe902d5b6c4083e4827ea56eaf644ee6ca693aab69aeb09fc97a9e5fcf",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/reed-bed-3.1-48k-24bit.wav": "a35c1df5a7c879f1fa4c2fcf526f170538fb2ce834773c2987475041ae6d7330",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/card-media/bees.wav": "c346db6542ef019ed986e246222797149197806af448b2d18a8ae5ebe719b5cc",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/card-media/growth-flight.wav": "b2d1d2b1e05bce3ae4cf4478996fa2c23c1f975a4d35e63ef50b1f1008bdb4e3",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/card-media/return.wav": "251639d6fead82d65e6e0f8a69a770fb58b295da2df3e2d0931ab33091c2aec7",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/card-media/storm.wav": "becf82743a50652a4696643a2b83e1ff9cf8551ca09ffa5063f95f8dfb41e037",
+        "build/projects/reed-bed/runs/delivery-3.1-20261218-c/card-media/opening.wav": "c4c2e67963fc9ce05a9f1b1376b21ba359196b67a28042df3bbf0741934565b4",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/media/bees.wav": "c346db6542ef019ed986e246222797149197806af448b2d18a8ae5ebe719b5cc",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/media/growth-flight.wav": "b2d1d2b1e05bce3ae4cf4478996fa2c23c1f975a4d35e63ef50b1f1008bdb4e3",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/media/return.wav": "251639d6fead82d65e6e0f8a69a770fb58b295da2df3e2d0931ab33091c2aec7",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/media/storm.wav": "becf82743a50652a4696643a2b83e1ff9cf8551ca09ffa5063f95f8dfb41e037",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/media/opening.wav": "c4c2e67963fc9ce05a9f1b1376b21ba359196b67a28042df3bbf0741934565b4",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/card/assets/reed-bed/bees.wav": "c346db6542ef019ed986e246222797149197806af448b2d18a8ae5ebe719b5cc",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/card/assets/reed-bed/growth-flight.wav": "b2d1d2b1e05bce3ae4cf4478996fa2c23c1f975a4d35e63ef50b1f1008bdb4e3",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/card/assets/reed-bed/return.wav": "251639d6fead82d65e6e0f8a69a770fb58b295da2df3e2d0931ab33091c2aec7",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/card/assets/reed-bed/storm.wav": "becf82743a50652a4696643a2b83e1ff9cf8551ca09ffa5063f95f8dfb41e037",
+        "build/projects/reed-bed/runs/card-closeout-20261218-b/card/assets/reed-bed/opening.wav": "c4c2e67963fc9ce05a9f1b1376b21ba359196b67a28042df3bbf0741934565b4"
+      }
+    }
+  ]
+}

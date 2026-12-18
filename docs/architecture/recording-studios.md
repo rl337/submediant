@@ -339,3 +339,8 @@ Diagram geometry has its own identity; combined mastering metadata and the movie
 comment record it alongside the authored relationships. Sound performance IDs and
 PCM remain unchanged by this layout-only field. Compound views currently reject
 nonempty tensions rather than ignoring them.
+
+
+For boundaryless direct capture, see the [open-space capture guide](../guides/open-space-capture.md).
+For geometry compilation over verified saved mono emissions, see
+[retained emission capture](../guides/retained-emission-room-capture.md).
