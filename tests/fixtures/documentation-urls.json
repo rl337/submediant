@@ -822,5 +822,14 @@
   ],
   "luthier-inventory.html": [
     "luthier-declaration-inventory"
+  ],
+  "production-cards/reed-bed.html": [
+    "reed-bed-production-card",
+    "production",
+    "auditions",
+    "experiments",
+    "measurements",
+    "delivery",
+    "credits"
   ]
 }

@@ -12,6 +12,10 @@ The card documents a production; it does not redistribute its private session.
    :maxdepth: 1
 
    riverbed-resonance
+   reed-bed
 
 **Riverbed Resonance** — 3:36 of procedural glass, tins, wind and wet-sand rain,
 with sound that follows the film camera across an open riverbed.
+
+**Reed Bed** — an accepted working score for a macro-view plant and bee film:
+airy synth bookends, playful piano, ensemble strings and a separately mastered storm.

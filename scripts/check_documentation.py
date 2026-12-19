@@ -160,9 +160,13 @@ def main():
     cards = runpy.run_path(str(ROOT / 'scripts/build_production_card_assets.py'))
     card_media = cards['prepare']()
     cards['prepare_project_card'](card_media)
+    reed_bed = runpy.run_path(str(ROOT / 'scripts/build_reed_bed_card_assets.py'))
+    reed_bed_card = reed_bed['prepare']()
     subprocess.run([sys.executable, '-m', 'sphinx', '-E', '-a', '-W', '--keep-going',
                     '-b', 'html', 'docs/sphinx', str(HTML)], check=True, cwd=ROOT)
     cards['publish'](card_media, HTML)
+    reed_bed['publish'](reed_bed_card, HTML)
+    reed_bed['check_published'](HTML)
     check_production_cards()
     check_urls()
     for entry in manifest:

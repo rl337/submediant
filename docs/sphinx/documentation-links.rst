@@ -31,6 +31,7 @@ Python examples
 
 * `Production cards <https://rl337.org/submediant/production-cards/index.html>`_
 * `Riverbed Resonance production card <https://rl337.org/submediant/production-cards/riverbed-resonance.html>`_
+* `Reed Bed production card <https://rl337.org/submediant/production-cards/reed-bed.html>`_
 
 API reference
 -------------
