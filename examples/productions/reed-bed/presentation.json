@@ -1,0 +1,32 @@
+{
+  "productionId": "reed-bed",
+  "edition": "score-closeout-card-publication-v1",
+  "clips": [
+    {
+      "id": "opening",
+      "startSeconds": 0,
+      "durationSeconds": 20
+    },
+    {
+      "id": "storm",
+      "startSeconds": 14,
+      "durationSeconds": 20
+    },
+    {
+      "id": "growth-flight",
+      "startSeconds": 78,
+      "durationSeconds": 24
+    },
+    {
+      "id": "bees",
+      "startSeconds": 128,
+      "durationSeconds": 20
+    },
+    {
+      "id": "return",
+      "startSeconds": 198,
+      "durationSeconds": 24
+    }
+  ],
+  "comparisons": []
+}

@@ -1,0 +1,36 @@
+name: Publish reviewed production media
+
+on:
+  workflow_dispatch:
+    inputs:
+      chunks:
+        description: JSON list of bounded uncommitted blob IDs for the pinned Reed Bed bundle
+        required: true
+        type: string
+
+permissions: {}
+
+jobs:
+  publish:
+    if: github.repository == 'rl337/submediant' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    concurrency:
+      group: reed-bed-reviewed-media-publication
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - name: Verify and publish only the reviewed media asset
+        run: python3 scripts/publish_reed_bed_media.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          CARD_TRANSPORT_CHUNKS: ${{ inputs.chunks }}
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: reed-bed-media-publication-proof
+          path: build/publication/reed-bed/report.json

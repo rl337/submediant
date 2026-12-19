@@ -1,0 +1,202 @@
+{
+  "schema": "submediant.production-project/1",
+  "id": "reed-bed",
+  "title": "Reed Bed",
+  "kind": "foley",
+  "edition": "score-closeout-card-publication-v1",
+  "status": "complete",
+  "author": "Richard Lee",
+  "licenses": {
+    "software": "MIT (website integration code)",
+    "artwork": "Copyright Richard Lee; selected production-card publication authorized"
+  },
+  "layout": "legacy",
+  "paths": {
+    "notes": "README.md",
+    "source": "presentation.json",
+    "assets": "media-release.json"
+  },
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5b9b6cedd849de37c4b0d157495dba17bdb36799e323123fdbf59ee317797cc2",
+      "role": "notes",
+      "license": "Copyright Richard Lee; selected production-card publication authorized; no additional licence grant"
+    },
+    {
+      "path": "media-release.json",
+      "sha256": "b022a5120d79e783b0211fb1fa9b992c27ce26c29b7d1fb260060124376367b7",
+      "role": "source",
+      "license": "Copyright Richard Lee; selected production-card publication authorized; no additional licence grant"
+    },
+    {
+      "path": "presentation.json",
+      "sha256": "d8a0c028a4f168e81d3230d230c6faaef9c3d22a81e4fae424b46f3cb08ca369",
+      "role": "source",
+      "license": "Copyright Richard Lee; selected production-card publication authorized; no additional licence grant"
+    }
+  ],
+  "artifacts": [],
+  "handoffs": [],
+  "dependencies": [],
+  "card": {
+    "permalink": "https://rl337.org/submediant/production-cards/reed-bed.html",
+    "summary": "Reed Bed \u00b7 music and storm delivery, accepted working-score edition continuity-v9.",
+    "sections": [
+      {
+        "id": "production",
+        "title": "Working score and storm delivery closed",
+        "text": [
+          "Richard Lee composed and produced this score for Waxworks Reed Bed: a macro-view plant-growth and bee animation, moving between real time, a passing storm and days of growth in seconds. The accepted working-score edition is continuity-v9. This milestone closes its music and storm delivery; final picture assembly and further bee, plant and seed Foley remain separate work.",
+          "Airy harmonic sweeps open the piece. A hopeful synthetic choir rises beneath rain and thunder; a high single right-hand piano develops the D\u2013F\u2013E\u2013A pitch-class idea through growth and pollination. Native strings support the later ensemble. Short synth answers pass the theme between scenes and prepare the closing release. The piano uses an octave-displaced final theme note."
+        ],
+        "kind": "text"
+      },
+      {
+        "id": "auditions",
+        "title": "Selected moments from the accepted piece",
+        "text": [
+          "These excerpts come from the complete accepted228-second rendered state, with the same1.3480609334814746 playback gain and20ms edge fades. No per-clip normalization, resynthesis or scene retiming. Weather and music remain separately mastered."
+        ],
+        "kind": "text"
+      },
+      {
+        "id": "experiments",
+        "title": "What we tried",
+        "text": [],
+        "kind": "experiments"
+      },
+      {
+        "id": "measurements",
+        "title": "Arrangement and measurements",
+        "text": [
+          "The energy chart measures one-second stereo RMS windows; it is not a calibrated sound-pressure plot or a loudness measurement. The shaded sections are picture narrative regions, not musical bar boundaries. Existing48/72/108/144BPM drum levels remain."
+        ],
+        "kind": "text"
+      },
+      {
+        "id": "delivery",
+        "title": "1080p audio handoff",
+        "text": [
+          "A228-second,48kHz24-bit FL/FR/FC/LFE PCM master and640kb/s AC-3 Dolby Digital3.1 M4A are prepared. This is a matrix adaptation of the accepted stereo mix, not native spatial capture, Atmos or a certified Dolby encoder claim. Center extraction preserves the specified stereo downmix. LFE is reserved and silent; full-range bass remains in the front channels.",
+          "The native24k masters are rate-converted to48k. Actual AC-3 header, channel identities, beginning/middle/end timing and terminal material passed. The exact228-second1080p24 diagnostic mux and programme stream-copy decode passed. Actual picture render assembly remains pending: verify1920\u00d71080,24fps,5472frames, origin0 and final sync. Use the validated M4A or PCM; raw AC-3 does not carry the same timing correction."
+        ],
+        "kind": "text"
+      },
+      {
+        "id": "credits",
+        "title": "Credits and model limits",
+        "text": [
+          "Music, sound design and production: Richard Lee. Synthesis/rendering: Submediant. Picture project: Waxworks Reed Bed. The synthetic airy/choir and drum voices are authored models; the native piano and bowed models are not recordings of live musicians. The Abbey Road Studio Two setting is an authored acoustic approximation, not a measured or endorsed studio impulse response. Music-room spill and reflected drum return are separate from weather processing.",
+          "Rain and designed thunder bodies use Joseph SARDIN recordings Rain and Thunder #2 and Rain on Puddle, published by BigSoundBank / LaSonotheque as reusable weather sound effects under CC0 at acquisition: https://bigsoundbank.com/rain-and-storm-2-s0740.html and https://bigsoundbank.com/rain-on-puddle-s1290.html . Originals, source intervals and rights evidence are retained. No added reflections is not a claim that field recordings contain none.",
+          "This card publishes selected presentation materials from the accepted working score. The complete production remains private. Numerical delivery checks do not establish calibrated multichannel listening or final synchronization to the forthcoming picture render."
+        ],
+        "kind": "text"
+      }
+    ],
+    "experiments": [
+      {
+        "title": "Airy bookends",
+        "attempted": "Exposed bowed trio at the opening and close.",
+        "outcome": "Replaced with airy synth harmony; bowed strings retained in ensemble beneath piano.",
+        "qualification": "A timbral choice from user listening, not evidence that the bowed model is a natural solo recording."
+      },
+      {
+        "title": "Storm weight and two environments",
+        "attempted": "Synthetic rain and lighter thunder.",
+        "outcome": "Reference-derived deluge and roaring strikes, with rising/receding wind; weather kept separate from Studio Two musical capture.",
+        "qualification": "Official spotted storm arrivals retained. Recorded acoustics are unknown; dry summing adds no new reflections."
+      },
+      {
+        "title": "One groove at different time scales",
+        "attempted": "Minimal hats and then syncopated transition patterns.",
+        "outcome": "A complete main-beat kick/snare groove, ringing slow hats and straight fills, faster and denser with time lapse.",
+        "qualification": "The accepted tempo choices remain; intensity is an authored mapping rather than exact logarithmic scaling."
+      },
+      {
+        "title": "Whole-piece continuity",
+        "attempted": "Separately built sections with repeated harmonic resets.",
+        "outcome": "Shared motif, piano preview, harmonic phrases crossing cuts and restrained synth handovers; user accepted continuity-v9 as the working piece.",
+        "qualification": "Accepted working baseline, with later picture and Foley integration still available. No extra composition changes in this delivery."
+      },
+      {
+        "title": "AC-3 timing qualification",
+        "attempted": "Default AC-3 export at an exact codec-block boundary.",
+        "outcome": "Detected tail loss, retained failed runs and qualified explicit leading block padding/edit-list handling through the full228-second MP4 mux path.",
+        "qualification": "Specific pinned encoder/container procedure; other players, editors or a changed render still need verification."
+      }
+    ],
+    "media": [
+      {
+        "id": "opening",
+        "kind": "audio",
+        "asset": "opening.wav",
+        "label": "Airy opening \u00b70\u201320s",
+        "caption": "Accepted full-state stereo excerpt; common playback gain,20ms edge fades.",
+        "section": "auditions"
+      },
+      {
+        "id": "storm",
+        "kind": "audio",
+        "asset": "storm.wav",
+        "label": "Deluge, thunder and score \u00b714\u201334s",
+        "caption": "Accepted full-state stereo excerpt; common playback gain,20ms edge fades.",
+        "section": "auditions"
+      },
+      {
+        "id": "growth-flight",
+        "kind": "audio",
+        "asset": "growth-flight.wav",
+        "label": "Growth into flight \u00b778\u2013102s",
+        "caption": "Accepted full-state stereo excerpt; common playback gain,20ms edge fades.",
+        "section": "auditions"
+      },
+      {
+        "id": "bees",
+        "kind": "audio",
+        "asset": "bees.wav",
+        "label": "Piano and string ensemble \u00b7128\u2013148s",
+        "caption": "Accepted full-state stereo excerpt; common playback gain,20ms edge fades.",
+        "section": "auditions"
+      },
+      {
+        "id": "return",
+        "kind": "audio",
+        "asset": "return.wav",
+        "label": "Closing thematic return \u00b7198\u2013222s",
+        "caption": "Accepted full-state stereo excerpt; common playback gain,20ms edge fades.",
+        "section": "auditions"
+      },
+      {
+        "id": "energy",
+        "kind": "image",
+        "asset": "score-energy.png",
+        "label": "Accepted music/weather energy and picture narrative map",
+        "caption": "One-second stereo RMS, fixed gain, derived from retained separate float masters.",
+        "section": "measurements"
+      },
+      {
+        "id": "delivery-summary",
+        "kind": "download",
+        "asset": "delivery-summary.json",
+        "label": "Delivery clocks, channel policy and checks",
+        "caption": "Source-bound local delivery evidence; final picture mux review pending.",
+        "section": "delivery"
+      }
+    ],
+    "presentation_spec": "presentation.json"
+  },
+  "publication": {
+    "reviewed": true,
+    "notes": "User requested website publication. Reviewed card text and selected media only; private sources, paths, commands and complete artifact graph excluded. Origin pinned by media release.",
+    "files": [
+      "README.md",
+      "media-release.json",
+      "presentation.json"
+    ]
+  },
+  "relocation": {
+    "ready": true,
+    "notes": "Presentation-only declaration and pinned external media are portable; original private project retained unchanged."
+  }
+}

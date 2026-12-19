@@ -1,0 +1,46 @@
+{
+  "schema": "submediant.published-card-media/1",
+  "productionId": "reed-bed",
+  "edition": "score-closeout-card-publication-v1",
+  "url": "https://github.com/rl337/submediant/releases/download/media-reed-bed-card-v1/reed-bed-card-ca3920195097762baefa9509.zip",
+  "sha256": "ca3920195097762baefa95096e9e30426ccfc2ae694cefe4aa24193799fa6db8",
+  "bytes": 8250738,
+  "sourceProjectSha256": "0ec84e5a4dc90221080083c9c71561f9b682af21ea84dceaab2b0e4af6cc7092",
+  "sourcePreparedCardSha256": "6d1370ee172c1e753818687989f2460b66a45da991ce72f2e2e3a87d93f283eb",
+  "acceptedScoreEdition": "continuity-v9",
+  "scope": "Selected card publication only; not the complete source project or artifact graph.",
+  "files": {
+    "RIGHTS.txt": {
+      "sha256": "18b468a2eca60e6ec67e37f4530ae1849fc3f4e0a021ba4237356a6eadbffdd2",
+      "bytes": 750
+    },
+    "bees.wav": {
+      "sha256": "c346db6542ef019ed986e246222797149197806af448b2d18a8ae5ebe719b5cc",
+      "bytes": 1920044
+    },
+    "delivery-summary.json": {
+      "sha256": "87c3161756cec55edeb80211d3f3ab3cd16da649d3d1fe42c370284be6c856b8",
+      "bytes": 6986
+    },
+    "growth-flight.wav": {
+      "sha256": "b2d1d2b1e05bce3ae4cf4478996fa2c23c1f975a4d35e63ef50b1f1008bdb4e3",
+      "bytes": 2304044
+    },
+    "opening.wav": {
+      "sha256": "c4c2e67963fc9ce05a9f1b1376b21ba359196b67a28042df3bbf0741934565b4",
+      "bytes": 1920044
+    },
+    "return.wav": {
+      "sha256": "251639d6fead82d65e6e0f8a69a770fb58b295da2df3e2d0931ab33091c2aec7",
+      "bytes": 2304044
+    },
+    "score-energy.png": {
+      "sha256": "77a7af575f895df5bd71190a7b9551cba52d02a0fd08551e27126707d9819bb1",
+      "bytes": 106392
+    },
+    "storm.wav": {
+      "sha256": "becf82743a50652a4696643a2b83e1ff9cf8551ca09ffa5063f95f8dfb41e037",
+      "bytes": 1920044
+    }
+  }
+}
