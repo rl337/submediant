@@ -2,7 +2,7 @@
 
 Resume on `exploration/luthier2`. Start with **STR01, HIT01 and AIR01 below** in independent workspaces. Use these planning IDs in assignments and link the eventual L2 experiment numbers back to them.
 
-[Ranked trials](#ranked-trials) · [Wind comparisons](#wind-comparisons) · [Shared work](#shared-work) · [Reference investigations](#reference-investigations) · [Family follow-ups](#family-follow-ups) · [Project gaps](#project-gaps)
+[Player technique](#player-technique) · [Ranked trials](#ranked-trials) · [Wind comparisons](#wind-comparisons) · [Shared work](#shared-work) · [Reference investigations](#reference-investigations) · [Family follow-ups](#family-follow-ups) · [Project gaps](#project-gaps)
 
 ## Parallel investigation workflow
 
@@ -77,6 +77,51 @@ The number matches the row within each linked table. The tables contain the comp
 - [ ] BODY02 Compare equal-area apertures with different effective neck lengths.
 - [ ] BODY03 Follow a moving surface defect through changes in speed, stops and reversals.
 - [ ] BODY04 Test directional cancellation and addition from signed delayed surface sources.
+
+## Player technique
+
+See [player motion and contact](luthier2-technique.md) for the measurement design and [comparison table](luthier2-technique.md#technique-comparisons) for each row. Dispatch MOVE01 limb assignment, MOVE10 pedal evidence and MOVE14 pick motion independently. Share only the event clock and frozen inputs. Use the results to extend STR01, HIT01, HIT08 and the wind trials.
+
+### Drummer hands and feet
+
+- [ ] MOVE01 **Four-limb assignment** — Assign simultaneous hand and foot actions on a declared kit.
+- [ ] MOVE02 **Reach and recovery** — Move a tom while keeping the strike sequence fixed.
+- [ ] MOVE03 **Sticking and preparation** — Compare greedy sticking with planning through the next accent.
+- [ ] MOVE04 **Stick path and posture** — Compare crossed and open-handed approaches to the same hat and snare.
+- [ ] MOVE05 **Grip and rebound** — Repeat a stroke with a free or checked rebound.
+- [ ] MOVE06 **Impact geometry** — Move the tip from center toward rim and then change stick angle separately.
+- [ ] MOVE07 **Rolls and flams** — Separate independent grace strokes from rebounds and buzz rolls.
+- [ ] MOVE08 **Hand damping** — Reserve a hand for a choke or a held finger on a drum head.
+- [ ] MOVE09 **Kick technique** — Compare heel-up and heel-down trajectories, then buried and released beaters.
+- [ ] MOVE10 **Hat foot** — Separate silent closure, foot chick and rapid-release splash.
+- [ ] MOVE11 **Shared feet** — Check double kick, hat pressure and pedal transfers.
+- [ ] MOVE12 **Hand and foot timing** — Sweep the stick strike through pedal closure and reopening.
+
+### String players
+
+- [ ] MOVE13 **Picking hand** — Move the pick along the string between attacks.
+- [ ] MOVE14 **Strum motion** — Carry one compliant pick across multiple courses.
+- [ ] MOVE15 **Fretting hand** — Compare held fingers, substitution, shifts and barre reach.
+- [ ] MOVE16 **Legato and muting** — Separate slide, bend, hammer-on, pull-off and palm mute.
+- [ ] MOVE17 **Bow travel** — Budget finite hair length through slurs and reversals.
+- [ ] MOVE18 **Bow coordination** — Coordinate both hands during string crossings and double stops.
+- [ ] MOVE19 **Bouncing and plucking** — Compare off-string bounce and a switch from arco to pizzicato.
+
+### Keyboard and mallet players
+
+- [ ] MOVE20 **Keyboard hand** — Plan finger substitution, span, key travel and repeated notes.
+- [ ] MOVE21 **Keyboard feet** — Track sustain, sostenuto and soft-pedal travel against key release.
+- [ ] MOVE22 **Mallet grip** — Test two-mallet travel and four-mallet span changes in a separate study.
+
+### Wind players
+
+- [ ] MOVE23 **Wind fingers** — Stagger hole or valve movements at constant breath.
+- [ ] MOVE24 **Brass and breath** — Coordinate slide or valve travel with tongue and lip timing.
+
+### Whole-player coordination
+
+- [ ] MOVE25 **Coordination** — Change the sticking while both pedal tasks stay fixed.
+- [ ] MOVE26 **Effort and recovery** — Repeat matched movement patterns before and after a rest.
 
 ## Wind comparisons
 

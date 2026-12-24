@@ -46,6 +46,7 @@ class InvestigationPlanTests(unittest.TestCase):
             ("HIT", "review-struck", "Ranked experiments"),
             ("AIR", "review-air", "Ranked experiments"),
             ("BODY", "review", "Shared mechanics and capture"),
+            ("MOVE", "technique", "Technique comparisons"),
             ("WIND", "review-air", "First comparisons for brass and woodwinds"),
         ):
             with self.subTest(heading=heading, document=document):
