@@ -172,7 +172,7 @@ room_capture_dsp.py outside mechanical fitting.
 separates tuning, excitation, loss, noise and structure. A seed and component
 key localize a defect. [Organ mappings](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/organ.rs#L665)
 apply different perturbations to wheels and individual notes. Zero wear parity
-and smooth changes are upstream design goals. We tested only static loss.
+and smooth changes are upstream design goals. F01 tested static loss. W01 tests scheduled changes.
 [The bowed engine](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bowed_string.rs#L625)
 uses force and torsional admittance to estimate slip, updates thermal memory
 from frictional power and cools during lift. Our bowed_physics.py prescribes
@@ -192,7 +192,7 @@ rate control and explicit decimation. Piano felt already has its own exponent,
 ## Integration and validation inventory
 
 A working component and a verified hypothesis are separate milestones.
-H01, F01, B01, C01, S02, RB01 and P01 have paired verdicts. The other entries describe
+H01, F01, B01, C01, S02, RB01, P01 and W01 have paired verdicts. The other entries describe
 integration and regression coverage, with the broader hypotheses still open.
 
 | Rank | Feature and source | Hypothesis and deciding measurement | State |
@@ -209,7 +209,7 @@ integration and regression coverage, with the broader hypotheses still open.
 | 10 | Bow surface memory, PMS | Rest duration changes slip onset. Ablate torsion and heat independently, measure work and recovery. | S02 onset and recovery verified on prescribed drive |
 | 11 | Multi-contact ribbon, FrankenSim | Shared compliance redistributes force. Check nonnegative loads, lift and force balance. | RB01 static load and lift verified, double-stop playback tested |
 | 12 | Panel, ribs and cavity, Resonant Grand | Changing rib stiffness moves bridge mobility peaks. Compare existing plate network with and without localized reinforcement. | P01 finite width and fixed-mass peak shifts verified |
-| 13 | Component faults, PMS | Tuning, excitation, noise and structural changes remain independently controllable. Test seed replay and live transition discontinuities. | Static controls, live transitions open |
+| 13 | Component faults, PMS | Tuning, excitation, noise and structural changes remain independently controllable. Test seed replay and live transition discontinuities. | W01 scheduled fade refuted, seed replay verified |
 | 14 | Room selection, Pajupilli | Varying capture changes early arrivals while dry mechanics remain identical. Check dry hashes and directional delays. | Room authoring, dry chain separate |
 
 ## Reproduction and observed results
@@ -453,3 +453,36 @@ The strongest peak can switch between modes. These shifts do not track
 an individual mode. Layouts also vary in station and height, so the rows
 do not isolate width alone. Agreement with quadrature establishes the
 integral within this model. Validation against a measured soundboard is open.
+
+## L2-W01 — switching component faults
+
+**Hypothesis.** A 480-frame transition must reduce the maximum switch-induced
+step by 90% in every trial, with monotone weights, exact endpoints, seed
+replay and mint parity. The [measurement](../../src/submediant/luthier_fault_study.py)
+froze the existing static family guitar renders. The baseline splices them
+at frame 601 because the bank had no live switch. Each isolated open-string
+probe uses one fault at severity .8 and all others at zero. Baseline SHA-256
+`7ebf8152c8f03a413dfd305c7a243f6d59e7ed6c6f61d81511f89a64959b0feb`.
+
+For endpoint signals A and B, score the peak absolute value of
+`(w[t]-w[t-1]) * (B[t]-A[t])` in full-scale units. This isolates the
+weight change from the underlying waveform motion. The [candidate](../../src/submediant/luthier_fault_trial.py)
+runs both banks from frame zero and uses a 20 ms raised cosine after
+pickup filtering. Tests reproduce the measured hashes through actual
+candidate playback and verify partition independence.
+
+| Fault | Step reduction, string 1 seed 17 | Step reduction, string 4 seed 41 |
+|---|---:|---:|
+| Tuning | 64.18% | −1084.12% |
+| Loss | 99.29% | 99.31% |
+| Exciter | 88.87% | 88.40% |
+| Noise | 99.14% | 97.99% |
+| Structure | 98.29% | 99.46% |
+
+**Refuted.** Six of ten passed. All replay and endpoint checks passed.
+On string 4 the two tuning renders nearly coincided at the splice.
+The switch contribution peaked at 3.90e-6 for the splice and 4.61e-5 for
+the fade. Noise and structure splice peaks were below 1e-9. Ratios on
+such small signals do not establish audibility. A follow-up should
+preregister multiple switch phases and an absolute threshold. Keep this
+candidate experimental.

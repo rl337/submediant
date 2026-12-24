@@ -253,3 +253,30 @@ candidate and the original bridge assembler for the comparator.
 python scripts/instrument_study.py luthier panel-study --output build/p01-before.json
 python scripts/instrument_study.py luthier panel-study --baseline build/p01-before.json --output build/p01-after.json
 ```
+
+## Scheduled component faults
+
+[PMS wear](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/wear.rs)
+inspired separate, seeded tuning, loss, exciter, rattle and structural
+controls. W01 exposes a single absolute-frame transition between two
+`InstrumentCondition` values on the family guitar candidate. The
+[90% reduction hypothesis failed](../inspiration/luthier2-experiments.md).
+The default factory is unchanged. Two endpoint banks cost extra work
+and preserve separate histories. A change can bring in a previously
+excited tail. This is an observation crossfade, with no continuous change
+of an individual mechanical state or extension to Cedar equipment.
+
+```python
+from submediant.luthier_fault_trial import FaultCandidateConfig, FaultChange
+from submediant.luthier_strings import InstrumentCondition
+
+
+class WearStudy(FaultCandidateConfig):
+    def get_fault_change(self):
+        return FaultChange(InstrumentCondition(seed=17, loss=.8), start=601, duration=480)
+```
+
+Use the initial condition in `get_guitar_assembly` and the target above.
+Both configs expose `get_fault_switch_class`. To replay the experiment use
+`python scripts/instrument_study.py luthier fault-study --output build/w01-before.json`
+and repeat with `--baseline build/w01-before.json --output build/w01-after.json`.
