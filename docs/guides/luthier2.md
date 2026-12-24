@@ -280,3 +280,32 @@ Use the initial condition in `get_guitar_assembly` and the target above.
 Both configs expose `get_fault_switch_class`. To replay the experiment use
 `python scripts/instrument_study.py luthier fault-study --output build/w01-before.json`
 and repeat with `--baseline build/w01-before.json --output build/w01-after.json`.
+
+## Room selection with grouped attacks
+
+[Pajupilli's band room](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/bandroom.cc#L86)
+uses performance clues to blend room presets. Submediant's `GroupedRoom`
+keeps the existing two authored acoustic treatments and changes only
+the onset list used to interpolate them. It groups distinct voices within
+30 ms of the first onset. When fewer than two groups remain it falls
+back to the original selector. The original requirement for at least two
+distinct audible onset times still applies. This heuristic can group
+separate rapid events. Select it explicitly through the capture config.
+
+```python
+from submediant.luthier_equipment import PerformanceRoomConfig
+from submediant.luthier_room_trial import GroupedRoom
+
+
+class SpreadAttackRoom(PerformanceRoomConfig):
+    def get_performance_room_class(self):
+        return GroupedRoom
+```
+
+For the paired comparison, `LuthierConfig.get_grouped_room_class` selects
+the intervention. Use fresh report paths for each run.
+
+```sh
+python scripts/instrument_study.py luthier room-study --output build/a01-before.json
+python scripts/instrument_study.py luthier room-study --baseline build/a01-before.json --output build/a01-after.json
+```

@@ -26,6 +26,10 @@ from .luthier_panel_study import PanelMeasurement
 from .luthier_fault_trial import FaultTrial, SmoothSwitch
 from .luthier_fault_study import FaultEndpoints, FaultMeasurement
 from .guitar_candidate import GuitarCandidateOptions
+from .luthier_equipment import PerformanceRoom
+from .room_capture import RoomCaptureCompiler
+from .luthier_room_trial import GroupedRoom, RoomTrial
+from .luthier_room_study import RoomMeasurement
 from .reference_energy_bands import ReferenceBandAnalyzer, ReferenceBandConfig
 
 
@@ -211,6 +215,11 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
     def get_fault_trial_class(self): return FaultTrial
     def get_fault_switch_class(self): return SmoothSwitch
     def get_fault_measurement_class(self): return FaultMeasurement
+    def get_performance_room_class(self): return PerformanceRoom
+    def get_room_compiler_class(self): return RoomCaptureCompiler
+    def get_room_trial_class(self): return RoomTrial
+    def get_grouped_room_class(self): return GroupedRoom
+    def get_room_measurement_class(self): return RoomMeasurement
     def get_rosin_trial_class(self): return RosinTrial
     def get_rosin_design_class(self): return RosinDesign
     def get_rosin_measurement_class(self): return RosinGrid
@@ -239,6 +248,11 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
         self.register(SmoothSwitch,self.get_fault_switch_class(),singleton=True)
         self.register(FaultTrial,self.get_fault_trial_class(),singleton=True)
         self.register(FaultMeasurement,self.get_fault_measurement_class(),singleton=True)
+        self.register(RoomCaptureCompiler,self.get_room_compiler_class(),singleton=True)
+        self.register(PerformanceRoom,self.get_performance_room_class(),singleton=True)
+        self.register(GroupedRoom,self.get_grouped_room_class(),singleton=True)
+        self.register(RoomTrial,self.get_room_trial_class(),singleton=True)
+        self.register(RoomMeasurement,self.get_room_measurement_class(),singleton=True)
         self.register(RosinDesign,self.get_rosin_design_class(),singleton=True)
         self.register(RosinTrial,self.get_rosin_trial_class(),singleton=True)
         self.register(RosinMeasurement,self.get_rosin_measurement_class(),singleton=True)

@@ -192,7 +192,7 @@ rate control and explicit decimation. Piano felt already has its own exponent,
 ## Integration and validation inventory
 
 A working component and a verified hypothesis are separate milestones.
-H01, F01, B01, C01, S02, RB01, P01 and W01 have paired verdicts. The other entries describe
+H01, F01, B01, C01, S02, RB01, P01, W01 and A01 have paired verdicts. The other entries describe
 integration and regression coverage, with the broader hypotheses still open.
 
 | Rank | Feature and source | Hypothesis and deciding measurement | State |
@@ -210,7 +210,7 @@ integration and regression coverage, with the broader hypotheses still open.
 | 11 | Multi-contact ribbon, FrankenSim | Shared compliance redistributes force. Check nonnegative loads, lift and force balance. | RB01 static load and lift verified, double-stop playback tested |
 | 12 | Panel, ribs and cavity, Resonant Grand | Changing rib stiffness moves bridge mobility peaks. Compare existing plate network with and without localized reinforcement. | P01 finite width and fixed-mass peak shifts verified |
 | 13 | Component faults, PMS | Tuning, excitation, noise and structural changes remain independently controllable. Test seed replay and live transition discontinuities. | W01 scheduled fade refuted, seed replay verified |
-| 14 | Room selection, Pajupilli | Varying capture changes early arrivals while dry mechanics remain identical. Check dry hashes and directional delays. | Room authoring, dry chain separate |
+| 14 | Room selection, Pajupilli | Varying capture changes early arrivals while dry mechanics remain identical. Check dry hashes and directional delays. | A01 grouped onsets and dry isolation verified |
 
 ## Reproduction and observed results
 
@@ -486,3 +486,39 @@ the fade. Noise and structure splice peaks were below 1e-9. Ratios on
 such small signals do not establish audibility. A follow-up should
 preregister multiple switch phases and an absolute threshold. Keep this
 candidate experimental.
+
+## L2-A01 — room selection with spread attacks
+
+**Hypothesis.** For repeated groups of attacks lasting at most 28 ms,
+recover the early response selected from one onset per group. Reduce
+every nonzero relative error by at least 90%, stay within 1e-10 relative
+L2, preserve exact matches, retain directivity and dry hashes, and keep
+delay changes within 1e-10 frame. The fastest and slowest groups must
+still produce distinct treatments.
+
+**Baseline.** The [study](../../src/submediant/luthier_room_study.py)
+froze the existing median-onset selector against its own single-onset
+controls. Five groups use offsets of [0], [0,6,16] or [0,12,28] ms on
+distinct voices. Selection metadata stays separate from a unit impulse.
+Compare the first 40 ms of two co-located, oppositely oriented cardioid
+responses in an 8 × 12 × 6 m scene. Include source directivity and all
+first-order image delays. One image falls beyond the waveform window.
+Baseline SHA-256 `20b9f63fee8ef5943a24fd9a28365b4a74476b97058964791b0b636689eb917b`.
+
+**Intervention.** [GroupedRoom](../../src/submediant/luthier_room_trial.py)
+counts distinct voices within 30 ms of the first attack as one onset.
+It starts a new group for a repeated voice. The two spread patterns
+gave the same error at each spacing.
+
+| Group spacing | Original early response error | Grouped error |
+|---:|---:|---:|
+| 100 ms | 0% | 0% |
+| 280 ms | 2.28% | 0% |
+| 550 ms | 4.96% | 0% |
+| 1000 ms | 8.47% | 0% |
+
+Verified in all twelve cases. All delays and directional controls stayed
+fixed. A separate recording-session regression checks that changing
+capture leaves dry device samples identical and changes stereo output.
+This is a robustness check against a specified grouping convention.
+It does not infer artistic intent or rank the sound of different rooms.
