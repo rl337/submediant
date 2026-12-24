@@ -129,6 +129,11 @@ No seeded defect is a measured material property.
 
 ## Credit and implementation boundaries
 
+Consult the [project and reference register](../inspiration/luthier2-sources.md)
+for project revisions, findings, gaps and reference data. The
+[family review](../inspiration/luthier2-review.md) ranks proposed experiments.
+The table below covers mechanisms already explored in Submediant.
+
 The implementations use Submediant types and independently written numerical
 code. No upstream source, assets, recordings or binary dependencies are bundled.
 The links pin the reviewed revisions and credit the ideas used.

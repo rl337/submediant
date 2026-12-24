@@ -1,5 +1,7 @@
 # Which physical mechanisms reach the candidate?
 
+See the [instrument family review](luthier2-review.md) for the next proposed comparisons and their upstream sources.
+
 The [offline modeler](../../src/submediant/physical_modeler.py) dispatches
 family hypotheses. The critical question is whether changing a physical
 parameter affects the candidate after export. A successful Luthier probe

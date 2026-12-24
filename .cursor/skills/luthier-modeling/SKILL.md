@@ -56,6 +56,11 @@ external sample for absolute agreement, or both for improvement toward a target.
 Preserve provenance, rights, units, preparation, hashes and uncertainty. Report
 paired deltas, failures and a scoped verdict. Keep exploratory probes separate.
 
+For Luthier2 research, update the [project and reference register](../../../docs/inspiration/luthier2-sources.md)
+with each discovery. Keep the pinned source, description, findings, each
+Submediant gap and its test in the relevant project block. Record new reference
+data and limitations there and include the update in the study commit.
+
 Apply LUT-11 when adopting external ideas. Record project, revision, mechanism,
 local owner and limits in docs/guides/luthier2.md. Use Submediant types and
 typed constructor dependencies through the owning Config. Test replacement

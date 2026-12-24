@@ -4,6 +4,9 @@
 
 **Scope:** Guidance for producing playable, modular instrument *families* (bowed, plucked/guitar, piano/struck-string, bar/mallet, and shared body systems) on top of the existing Luthier analysis pipeline. Complements the earlier [physics-guided instrument compiler](physics-guided-instrument-compiler.md) work.
 
+Continue with the [project and reference register](luthier2-sources.md) and
+[ranked family studies](luthier2-review.md).
+
 ## Intent
 
 Move from offline candidate generation and reference-matching toward reusable instrument families that can be:
