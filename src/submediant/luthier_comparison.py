@@ -21,6 +21,8 @@ from .luthier_rosin_trial import RosinDesign, RosinTrial
 from .luthier_equipment import RibbonCompliance, RibbonLoad
 from .luthier_ribbon_trial import FlexibleRibbon, RibbonTrial
 from .luthier_ribbon_study import RibbonMeasurement
+from .luthier_panel_trial import FiniteWidthBridge, PanelTrial
+from .luthier_panel_study import PanelMeasurement
 from .reference_energy_bands import ReferenceBandAnalyzer, ReferenceBandConfig
 
 
@@ -198,6 +200,9 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
     def get_ribbon_load_class(self): return FlexibleRibbon
     def get_ribbon_compliance(self): return RibbonCompliance()
     def get_ribbon_measurement_class(self): return RibbonMeasurement
+    def get_panel_trial_class(self): return PanelTrial
+    def get_finite_width_bridge_class(self): return FiniteWidthBridge
+    def get_panel_measurement_class(self): return PanelMeasurement
     def get_rosin_trial_class(self): return RosinTrial
     def get_rosin_design_class(self): return RosinDesign
     def get_rosin_measurement_class(self): return RosinGrid
@@ -218,6 +223,9 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
         self.register(RibbonLoad,self.get_ribbon_load_class(),singleton=True)
         self.register(RibbonTrial,self.get_ribbon_trial_class(),singleton=True)
         self.register(RibbonMeasurement,self.get_ribbon_measurement_class(),singleton=True)
+        self.register(FiniteWidthBridge,self.get_finite_width_bridge_class(),singleton=True)
+        self.register(PanelTrial,self.get_panel_trial_class(),singleton=True)
+        self.register(PanelMeasurement,self.get_panel_measurement_class(),singleton=True)
         self.register(RosinDesign,self.get_rosin_design_class(),singleton=True)
         self.register(RosinTrial,self.get_rosin_trial_class(),singleton=True)
         self.register(RosinMeasurement,self.get_rosin_measurement_class(),singleton=True)

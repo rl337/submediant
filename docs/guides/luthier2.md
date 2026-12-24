@@ -236,3 +236,20 @@ load, treating unit pressure as 1 N. Playback assumes equal gaps on
 adjacent double stops and keeps the single-string path. Larger groups and
 nonzero clearances are mechanical studies only. The default equipment
 retains the existing pressure treatment.
+
+## Finite-width reinforcement
+
+[Resonant Grand](https://github.com/cyrcule/ResonantGand/tree/1f0ba8f7daed7e1bf708101642479e5c3047859d)
+motivated localized soundboard reinforcement. Submediant's
+`FiniteWidthBridge` integrates the width of a single uniform longitudinal
+rib in the existing plate basis. A nonzero rib must fit inside the panel.
+To select it in Cedar, override `FamilyEquipmentConfig.get_bridge_assembler_class`
+to return `FiniteWidthBridge` from `submediant.luthier_panel_trial`.
+This selection retains the standard pin masses and interpolation.
+The study uses `LuthierConfig.get_finite_width_bridge_class` for the
+candidate and the original bridge assembler for the comparator.
+
+```sh
+python scripts/instrument_study.py luthier panel-study --output build/p01-before.json
+python scripts/instrument_study.py luthier panel-study --baseline build/p01-before.json --output build/p01-after.json
+```

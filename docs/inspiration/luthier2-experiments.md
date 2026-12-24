@@ -192,7 +192,7 @@ rate control and explicit decimation. Piano felt already has its own exponent,
 ## Integration and validation inventory
 
 A working component and a verified hypothesis are separate milestones.
-H01, F01, B01, C01, S02 and RB01 have paired verdicts. The other entries describe
+H01, F01, B01, C01, S02, RB01 and P01 have paired verdicts. The other entries describe
 integration and regression coverage, with the broader hypotheses still open.
 
 | Rank | Feature and source | Hypothesis and deciding measurement | State |
@@ -208,7 +208,7 @@ integration and regression coverage, with the broader hypotheses still open.
 | 9 | Anti-alias filtering, DustyTable | Filtering reduces folded force energy at equal latency. Check group delay, impulse and tail beyond the contact budget. | C01 rejection verified above 14 kHz, perceptual testing open |
 | 10 | Bow surface memory, PMS | Rest duration changes slip onset. Ablate torsion and heat independently, measure work and recovery. | S02 onset and recovery verified on prescribed drive |
 | 11 | Multi-contact ribbon, FrankenSim | Shared compliance redistributes force. Check nonnegative loads, lift and force balance. | RB01 static load and lift verified, double-stop playback tested |
-| 12 | Panel, ribs and cavity, Resonant Grand | Changing rib stiffness moves bridge mobility peaks. Compare existing plate network with and without localized reinforcement. | Ribbed plate and air, geometry sensitivity tested |
+| 12 | Panel, ribs and cavity, Resonant Grand | Changing rib stiffness moves bridge mobility peaks. Compare existing plate network with and without localized reinforcement. | P01 finite width and fixed-mass peak shifts verified |
 | 13 | Component faults, PMS | Tuning, excitation, noise and structural changes remain independently controllable. Test seed replay and live transition discontinuities. | Static controls, live transitions open |
 | 14 | Room selection, Pajupilli | Varying capture changes early arrivals while dry mechanics remain identical. Check dry hashes and directional delays. | Room authoring, dry chain separate |
 
@@ -416,3 +416,40 @@ carried .06591 N instead of remaining unloaded.
 Verified for the specified static spring model. This is a numerical
 comparison with an independent solution of the same equations. It does
 not measure real hair stiffness, bow dynamics or tone.
+
+## L2-P01 — finite-width panel reinforcement
+
+**Hypothesis.** Integrating rib mass and bending stiffness over their
+footprint should halve relative complex mobility error on each reinforced
+panel. Require strongest-peak error ≤.25 Hz and bare-panel error ≤1e-12.
+At fixed mass, bending stiffness must shift the strongest peak by at least
+1 Hz for at least two reinforced panels.
+
+**Frozen comparison.** The [study](../../src/submediant/luthier_panel_study.py)
+measured a normal point force and collocated velocity at bridge pin three
+of nine, with two attached strings and a vented cavity. The grid runs
+from 60 to 900 Hz in .25 Hz steps. The reference averages the existing
+line-rib mass and stiffness matrices at 24 Gauss–Legendre stations
+across the width before solving the frequency response. Repeating with
+12 stations changed the complex response by less than 2.4e-14 relative
+L2 and selected the same peak. Baseline SHA-256
+`4407c3d1b5e286330a0d641d6af902fdff2ac8a9d5982e0bd7bdc7644302e591`.
+
+**Intervention.** [FiniteWidthBridge](../../src/submediant/luthier_panel_trial.py)
+integrates products of transverse sine modes analytically. The original
+centerline approximation misses contributions from modes with a node at
+the rib center. For the stiffness control, retain the candidate mass,
+damping and ports and substitute the bare stiffness matrix.
+
+| Rib width × height (mm) | Centerline error | Integrated error | Mass-only peak | Reinforced peak |
+|---|---:|---:|---:|---:|
+| Bare | 2.48e-15 | 2.48e-15 | 74.75 Hz | 74.75 Hz |
+| 9 × 7 | .00282 | 1.93e-15 | 72.50 Hz | 74.50 Hz |
+| 30 × 14 | .312 | 8.70e-15 | 85.75 Hz | 104 Hz |
+| 50 × 18 | 1.219 | 1.28e-14 | 67.75 Hz | 165 Hz |
+
+Verified on this six-mode plate. Errors are dimensionless L2 ratios.
+The strongest peak can switch between modes. These shifts do not track
+an individual mode. Layouts also vary in station and height, so the rows
+do not isolate width alone. Agreement with quadrature establishes the
+integral within this model. Validation against a measured soundboard is open.

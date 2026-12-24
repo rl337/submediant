@@ -159,6 +159,10 @@ class BridgeAssembler:
         a = min(int(t),len(pins)-2)
         return pins[a]+(t-a)*(pins[a+1]-pins[a])
 
+    def rib_weight(self, board, n, k):
+        rib = np.sin(n*np.pi*board.rib_station)
+        return board.length_m*.5*rib*np.sin(k*np.pi*board.rib_station)*board.rib_width_m
+
     def assemble(self, board: Soundboard, strings: tuple[BridgeString,...]):
         require(type(board) is Soundboard and isinstance(strings, tuple) and 1 <= len(strings) <= 24
                 and all(type(s) is BridgeString for s in strings), 'Invalid string assembly')
@@ -185,11 +189,10 @@ class BridgeAssembler:
         for i,(m,n) in enumerate(indices):
             if m%2 and n%2:
                 volume[i] = 4*length*width/(m*n*np.pi**2)
-            rib = np.sin(n*np.pi*board.rib_station)
             for j,(other,k) in enumerate(indices):
                 if m != other:
                     continue
-                weight = length*.5*rib*np.sin(k*np.pi*board.rib_station)*board.rib_width_m
+                weight = self.rib_weight(board,n,k)
                 mass[i,j] += weight*plate.density_kg_m3*board.rib_height_m
                 stiffness[i,j] += weight*plate.longitudinal_pa*board.rib_height_m**3/12*(m*np.pi/length)**4
         stiffness += 1.2*343**2/board.cavity_m3*np.outer(volume, volume)
