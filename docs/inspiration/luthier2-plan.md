@@ -1,17 +1,10 @@
 # Luthier2 investigation plan
 
-Resume on `exploration/luthier2`. Start with **STR01, HIT01 and AIR01 below** in independent workspaces. Use these planning IDs in assignments and link the eventual L2 experiment numbers back to them.
+Resume on `exploration/luthier2`. Run `python scripts/luthier2_queue.py` and take the highest-ranked independent questions in [dependency order](#dependency-order). Use the planning IDs for assignments and evidence.
 
 [Player technique](#player-technique) · [Ranked trials](#ranked-trials) · [Wind comparisons](#wind-comparisons) · [Shared work](#shared-work) · [Reference investigations](#reference-investigations) · [Family follow-ups](#family-follow-ups) · [Project gaps](#project-gaps)
 
 ## Parallel investigation workflow
-
-| Dispatch | Independent subagent assignments | Integration decision |
-|---|---|---|
-| First | STR01 stationary hand, HIT01 second strike, AIR01 passive pipe | Compare units, independent references and baseline coverage. Each can finish independently. |
-| Next | STR03 signed bridge, STR04 closed bow, HIT03 tom head | Pin the common work convention first. Each uses its own fixture and solver. |
-| Once passive pipes pass | WIND03 brass travel, WIND04 vents, WIND05 jets | Reuse the frozen bore description. Keep player feedback off while checking the passive path. |
-| After those controls | HIT04 unisons after STR03, STR06 ribbon after STR04, HIT07 wire bed after HIT03, WIND06 double reeds after WIND01 | Review each dependency against its evidence. Do not merge simultaneous physics changes into one trial. |
 
 Keep available subagents busy with independent questions. For a single hard trial, split the unchanged measurement, independent reference and adversarial controls across investigators. Have one integrator own the shared protocol, register and checklist. Assign each agent a base commit, one question, file ownership and a unique output directory under `build/luthier2/<id>/`. Use separate worktrees for changes to shared files or alternate implementations. Run read-only comparisons against the same commit. Keep candidate changes out of baseline and reference workspaces.
 
@@ -19,11 +12,7 @@ Record active assignments here before a long run. Include the owner, base SHA, s
 
 ### Active assignments
 
-No implementation trials claimed at plan creation. The three independent family audits are incorporated below.
-
-| ID | Owner and scope | Base commit | Evidence and next step |
-|---|---|---|---|
-| — | Available | — | Start with the first dispatch |
+No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. Their records include the scope and replay instructions.
 
 ### Closing a checkbox
 
@@ -33,15 +22,70 @@ Mark a trial complete when a linked record supports a **verified** or **refuted*
 
 Run `python -m unittest discover -s tests -p test_luthier2_plan.py` to check IDs and coverage after updating the register or ranking tables.
 
+## Dependency order
+
+Run `python scripts/luthier2_queue.py` to list the ready investigations, including their number of unfinished downstream tasks. Prioritize the most reused foundations, then independent follow-ups, then leaf checks. Use plan order to break ties. An investigation with several prerequisites waits for all of them. The count measures downstream scope, not how many trials become immediately ready.
+
+These are proposed reuse relationships, not restrictions on independent research. The left side provides an observable, fixture or control used on the right. Each row lists only immediate downstream IDs. An omitted edge means no planned dependency. Add edges as evidence reveals them. A checked box records a verdict. Review any refutation before relying on the mechanism and revise the edge if only the negative control survives.
+
+| Foundation | Direct follow-ups | Reuse |
+|---|---|---|
+| WIND01 | AIR01 WIND02 WIND03 WIND08 REF01 REF02 XA02 XA04 P12a P14a P42a P42b P56a P57a P58a P60a P62a P76a P77a | Complex pressure and volume flow, area and length controls |
+| AIR01 | AIR02 AIR03 AIR04 AIR05 AIR06 WIND04 WIND05 WIND06 MOVE23 XA01 XA12 P25a P65a P66a P66b P70a P70b | Matched pitch and explicit branches |
+| AIR02 | XA03 P40a P40b P67a P67b P68a P68b P69a P69b | Jet onset |
+| AIR03 | XA05 P43a P43b P71a P71b P74a P74b P75a P75b | Reed closure and pressure return |
+| AIR04 | XA08 MOVE24 P13a P54a P54b P61a | Valve states |
+| AIR05 | XA06 XA10 XA11 | Shared air supply |
+| AIR06 | WIND07 XA09 P72a P72b | Through-plate motion |
+| AIR07 | XA13 XA14 XA15 P39a P39b | Oral and nasal pressure |
+| AIR08 | XA16 XA17 P23a P26a | Rotor and wheel timing |
+| AIR09 | XA18 P27a P28a | Feedback and key state |
+| WIND02 | XA07 P41a P41b P55a P63a P73a P73b | Growth versus attack |
+| WIND03 | MOVE24 P59a | Travel and amplitude |
+| WIND04 | MOVE23 P64a | Finger transitions |
+| MOVE01 | MOVE02 MOVE08 MOVE11 MOVE12 MOVE25 | Assignment and occupancy |
+| MOVE02 | MOVE03 MOVE04 MOVE05 MOVE09 MOVE22 MOVE26 | Reach and recovery |
+| MOVE03 | MOVE07 MOVE25 | Sticking alternatives |
+| MOVE05 | MOVE06 MOVE07 | Rebound |
+| MOVE09 | XK19 | Beater return |
+| MOVE10 | MOVE12 HIT08 P46a P46b | Pedal force and residual state |
+| STR01 | STR02 MOVE13 MOVE14 XS01 XS03 XS06 XS10 P04a | Hand geometry and pickup separation |
+| STR02 | STR05 MOVE16 XS04 XS05 XS15 P03c P09a P49a | Force driven contact and release |
+| STR03 | STR04 HIT04 XS07 XS08 XS09 XS19 XS20 CORE01 P01a P32a P32b P51a | Signed bridge transfer and work |
+| STR04 | STR06 MOVE17 XS11 XS12 XS13 XS14 CORE04 P03a P06a P07a P29a P29b P33a P33b | Closed bow velocity |
+| STR05 | P08a P30a P30b | Unilateral contact |
+| STR06 | MOVE18 MOVE19 P04b | Finite bow contact |
+| STR07 | XS16 XS17 XS18 P31a P31b | Persistent courses |
+| MOVE15 | MOVE16 MOVE18 | Hand position and occupied fingers |
+| HIT01 | HIT04 HIT05 MOVE20 XK01 XK02 XK03 XK05 P02a P34a P34b P44b | Impulse and moving-wire state |
+| HIT02 | HIT06 MOVE22 XK11 XK12 XK13 P38a P38b | Contact footprint and force |
+| HIT03 | HIT07 HIT08 HIT09 MOVE06 XK18 XK23 XK24 XK29 P15a P44a P45a P45b P50a | Spatial head modes |
+| HIT04 | XK01 XK03 | Unison loading |
+| HIT05 | MOVE21 XK06 | Partial damping |
+| HIT06 | XK14 XK15 XK26 | Tube or cavity loading |
+| HIT07 | XK20 P03d | Snare bed |
+| HIT08 | XK22 | Hat contacts |
+| HIT09 | XK17 XK21 P21a | Plate transfer |
+| BODY01 | P19a P20a P35a P47a | Mode correspondence |
+| BODY02 | P48a | Aperture controls |
+| BODY03 | P05b XK28 | Spatial defect events |
+| BODY04 | P04e P16a | Directional observation |
+| CORE01 | CORE08 CORE09 CORE10 | Preview basis |
+| CORE07 | CORE08 CORE09 CORE10 CORE11 P01b | Replay provenance |
+| REF07 | WIND06 | Probe calibration |
+| REF09 | XK04 P02c | Wire material references |
+| REF13 | REF14 | Archive identity |
+| REF15 | REF16 | Eligible references |
+
 ## Ranked trials
 
-The number matches the row within each linked table. The tables contain the comparison cases and proposed gates. The [first six priorities](luthier2-review.md#first-six-comparisons-across-families) determine overall order. Supporting checks below may run earlier.
+The number matches the row within each linked table. The tables contain the comparison cases and proposed gates. The [first six priorities](luthier2-review.md#first-six-comparisons-across-families) describe the original ranking before dependency analysis.
 
 ### [Strings](luthier2-review-strings.md#ranked-experiments)
 
-- [ ] STR01 Test a saddle-fixed hand across six courses and four frets. Inspect signed pluck nulls before pickup weighting.
+- [x] STR01 Test a saddle-fixed hand across six courses and four frets. Inspect signed pluck nulls before pickup weighting. [Verified](luthier2-hand.md)
 - [ ] STR02 Measure old motion removed at finger landing, then finite pull and release.
-- [ ] STR03 Measure signed transfer to an idle string and loading of the donor against G02.
+- [x] STR03 Measure signed transfer to an idle string and loading of the donor against G02. [Verified](luthier2-transfer.md)
 - [ ] STR04 Close the single-string bow loop and map onset and loss of stable slip.
 - [ ] STR05 Locate the bass board collision threshold and measure decay.
 - [ ] STR06 Measure hair shear along the contact with RB01 normal load held fixed.
@@ -49,9 +93,9 @@ The number matches the row within each linked table. The tables contain the comp
 
 ### [Struck instruments](luthier2-review-struck.md#ranked-experiments)
 
-- [ ] HIT01 Compare second hammer impulses at opposite wire velocities and equal displacement.
+- [x] HIT01 Compare second hammer impulses at opposite wire velocities and equal displacement. [Verified](luthier2-contact-results.md#hit01--second-hammer-impulse)
 - [ ] HIT02 Test moving mallet contact against fitted pulses over tip hardness and speed.
-- [ ] HIT03 Predict tom nodes with a finite spatial force before adding shell or air.
+- [x] HIT03 Predict tom nodes with a finite spatial force before adding shell or air. [Verified](luthier2-contact-results.md#hit03--finite-tom-strike)
 - [ ] HIT04 Separate common and differential decay of two bridge-coupled wires.
 - [ ] HIT05 Measure partial-specific damping at fractional pedal positions.
 - [ ] HIT06 Sweep tube tuning and compare one-way and reciprocal bar mobility.
@@ -61,7 +105,7 @@ The number matches the row within each linked table. The tables contain the comp
 
 ### [Air, voice and electronics](luthier2-review-air.md#ranked-experiments)
 
-- [ ] AIR01 Match the first resonance and predict held-out peaks with explicit tone holes.
+- [x] AIR01 Match the first resonance and predict held-out peaks with explicit tone holes. [Verified](luthier2-holes.md)
 - [ ] AIR02 Compare jet travel time and prescribed onset under breath ramps.
 - [ ] AIR03 Vary reed contact progressively at fixed bore and pressure.
 - [ ] AIR04 Compare valve crossfades and power-normalized return through partial openings.
@@ -80,12 +124,12 @@ The number matches the row within each linked table. The tables contain the comp
 
 ## Player technique
 
-See [player motion and contact](luthier2-technique.md) for the measurement design and [comparison table](luthier2-technique.md#technique-comparisons) for each row. Dispatch MOVE01 limb assignment, MOVE10 pedal evidence and MOVE14 pick motion independently. Share only the event clock and frozen inputs. Use the results to extend STR01, HIT01, HIT08 and the wind trials.
+See [player motion and contact](luthier2-technique.md) for the measurement design and [comparison table](luthier2-technique.md#technique-comparisons) for each row. Reuse the MOVE01 and MOVE02 controls for follow-ups. Share only the event clock and frozen inputs. Use the results to extend STR01, HIT01, HIT08 and the wind trials.
 
 ### Drummer hands and feet
 
-- [ ] MOVE01 **Four-limb assignment** — Assign simultaneous hand and foot actions on a declared kit.
-- [ ] MOVE02 **Reach and recovery** — Move a tom while keeping the strike sequence fixed.
+- [x] MOVE01 **Four-limb assignment** — Assign simultaneous hand and foot actions on a declared kit. [Verified](luthier2-limb.md)
+- [x] MOVE02 **Reach and recovery** — Move a tom while keeping the strike sequence fixed. [Verified](luthier2-reach.md)
 - [ ] MOVE03 **Sticking and preparation** — Compare greedy sticking with planning through the next accent.
 - [ ] MOVE04 **Stick path and posture** — Compare crossed and open-handed approaches to the same hat and snare.
 - [ ] MOVE05 **Grip and rebound** — Repeat a stroke with a free or checked rebound.
@@ -127,7 +171,7 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 
 Use the [eight comparison designs](luthier2-review-air.md#first-comparisons-for-brass-and-woodwinds) as cross-checks for the A trials. Keep the same pressure plane, sign and flow units throughout.
 
-- [ ] WIND01 Distinguish area errors from length errors and qualify the complex impedance reader.
+- [x] WIND01 Distinguish area errors from length errors and qualify the complex impedance reader. [Verified](luthier2-bore.md)
 - [ ] WIND02 Compare growth thresholds, register errors and failed attacks in lip and reed models.
 - [ ] WIND03 Account for valve storage, losses and moving-boundary work in slide reversals.
 - [ ] WIND04 Separate vent suppression, cone geometry and reed changes under cross fingering.

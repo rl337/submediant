@@ -2,7 +2,7 @@
 
 A drummer can reach a ride and a floor tom separately but have too little time to move one stick between them. An alternate sticking may meet both deadlines. Even when both stickings work, their rebound and available preparation height can change the second impact. Luthier should investigate **which contacts are possible, when they happen and what they do to the instrument** as separate questions.
 
-This is a research proposal at `1aeb242`. Track work in the [investigation plan](luthier2-plan.md#player-technique). The first comparisons use declared synthetic limits. Human performance claims need synchronized observations and held-out players.
+This is a research proposal at `1aeb242`. Track work in the [investigation plan](luthier2-plan.md#player-technique). The [limb assignment](luthier2-limb.md) and [reach](luthier2-reach.md) studies passed under declared synthetic limits. Human performance claims need synchronized observations and held-out players.
 
 ## Current boundaries
 

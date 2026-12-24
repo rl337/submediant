@@ -75,7 +75,7 @@ class SaddlePickup:
         loss = 1+condition.loss*(.1+.4*condition.variation(part,'loss'))
         softness = condition.exciter*condition.variation(part,'exciter')
         omega0 = 2*math.pi*base[0].frequency_hz*ratio
-        p = model.pluck_fraction
+        p = model.pluck_position(fret)
         result = []
         for mode in base:
             n, hz = mode.harmonic, mode.frequency_hz*ratio

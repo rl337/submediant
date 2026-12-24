@@ -61,6 +61,7 @@ class GuitarPhysicsModel:
     qualification: str='Authored normalized pluck and finite-aperture magnetic velocity observation. Positions are fractions of EACH speaking length, not fixed hardware coordinates. Dimensions, string assignment, bridge/body coupling and electrical construction unknown.'
     bridge_load: BridgeLoad | None = field(default=None,metadata={'identity_omit_none':True})
     scale: GuitarScale | None = field(default=None,metadata={'identity_omit_none':True})
+    pluck_anchor: str | None = field(default=None,metadata={'identity_omit_none':True})
     def __post_init__(self):
         for name,lo,hi in (('pluck_fraction',.05,.45),('pickup_fraction',.03,.45),('pickup_width',.002,.08),
             ('fundamental_t60_seconds',.3,6),('damping_slope',0,.08),('electrical_tau_seconds',.000005,.0005),('output_scale',.001,.05)):
@@ -69,6 +70,10 @@ class GuitarPhysicsModel:
         if self.bridge_load is not None:
             require(type(self.bridge_load) is BridgeLoad and self.scale is not None,
                     'Bridge loading requires a dimensional string scale')
+        if self.pluck_anchor is not None:
+            require(self.pluck_anchor == 'saddle' and self.scale is not None,
+                    'Saddle pluck requires a dimensional string scale')
+            require(self.pluck_fraction < .25,'Pluck must lie inside speaking length at fret 24')
         if self.scale is not None:
             require(type(self.scale) is GuitarScale,'Expected typed guitar scale')
             self.scale.validate(TUNING)
@@ -85,8 +90,17 @@ class GuitarPhysicsModel:
     def tuning(self):return TUNING
     @property
     def frets(self):return 24
+    def pluck_position(self, fret):
+        """Position from saddle, normalized to the current speaking length.
+
+        Inspired by PMS home_beta. A stationary hand preserves the distance
+        pluck_fraction * open length. Reject unreachable positions at setup.
+        """
+        return self.pluck_fraction*2**(fret/12) if self.pluck_anchor else self.pluck_fraction
+
     def payload(self):
         data=asdict(self)
+        if self.pluck_anchor is None:del data['pluck_anchor']
         if self.handling is None:del data['handling']
         if self.bridge_load is None:del data['bridge_load']
         else:data['bridge_load']['modes']=[dict(row,shape=list(row['shape'])) for row in data['bridge_load']['modes']]
@@ -96,7 +110,8 @@ class GuitarPhysicsModel:
     @classmethod
     def parse(cls,d):
         require(isinstance(d,dict),'Expected guitar physics object')
-        expected=tuple(k for k in cls.__dataclass_fields__ if k not in ('handling','scale','bridge_load') or k in d)
+        if 'pluck_anchor' in d:require(d['pluck_anchor']=='saddle','Unsupported pluck anchor')
+        expected=tuple(k for k in cls.__dataclass_fields__ if k not in ('handling','scale','bridge_load','pluck_anchor') or k in d)
         fields(d,expected,'guitar physics model')
         return cls(**dict(d,bridge_load=BridgeLoad.parse(d['bridge_load']) if 'bridge_load' in d else None,
                           scale=GuitarScale.parse(d['scale']) if 'scale' in d else None,
@@ -140,7 +155,8 @@ class GuitarPhysicsCompiler:
     def implementation_for(self, model):
         if model.scale is None:
             return self.implementation_id
-        return self.implementation_id+'+pinned-scale-v1'+('+bridge-load-v1' if model.bridge_load else '')
+        return (self.implementation_id+'+pinned-scale-v1'+('+bridge-load-v1' if model.bridge_load else '')
+                +('+saddle-pluck-v1' if model.pluck_anchor else ''))
 
     def modes(self,model,pitch):
         require(model.scale is None,'Dimensional guitar requires a string assignment')
@@ -157,6 +173,7 @@ class GuitarPhysicsCompiler:
 
     def _modes(self,model,pitch,course,fret,index):
         f0=440*2**((pitch-69)/12);omega0=2*math.pi*f0;modes=[]
+        p = model.pluck_position(fret)
         q,width = model.pickup_fraction,model.pickup_width
         if course is not None:
             open_hz = 440*2**((pitch-fret-69)/12)
@@ -173,7 +190,7 @@ class GuitarPhysicsCompiler:
                 gamma += loading
             # Triangle initial displacement, zero initial velocity. Mean over a
             # rectangular aperture centered at q; n*pi*width/2 -> np.sinc(n*width/2).
-            a=2*math.sin(n*math.pi*model.pluck_fraction)/(math.pi**2*n*n*model.pluck_fraction*(1-model.pluck_fraction))
+            a=2*math.sin(n*math.pi*p)/(math.pi**2*n*n*p*(1-p))
             a*=math.sin(n*math.pi*q)*float(np.sinc(n*width/2))
             # Exact derivative of exp(-gamma*t)*(cos(omega*t)+gamma/omega*sin(omega*t)).
             # Divide by omega0: declared normalized velocity gain, NOT volts/metre.

@@ -212,3 +212,7 @@ Use `modeler derive` to add either complete versioned extension. Replace
 an entire courses or modes array to edit it. Keep evidence and qualification
 consistent with the replacement. The [source comparison and G01/G02
 measurements](../inspiration/luthier2-modeler.md) detail limits and credits.
+
+## Saddle-fixed picking hand
+
+For a dimensional guitar scale, set `pluck_anchor` to `"saddle"` and express `pluck_fraction` as a fraction of open length. Keep it below 0.25 so the pick stays inside the speaking length at fret 24. Omitting the anchor preserves the original fraction of the fretted length. See [STR01](../inspiration/luthier2-hand.md) for the predicted harmonic nulls.

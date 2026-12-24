@@ -1,0 +1,39 @@
+"""List ready Luthier2 investigations by remaining downstream reach."""
+from graphlib import TopologicalSorter
+from pathlib import Path
+import re
+
+
+def ready(plan: str):
+    tasks = re.findall(r"^- \[([ xX])\] (\S+) (.+)$", plan, re.MULTILINE)
+    descriptions = {key: label for _, key, label in tasks}
+    if not tasks or len(tasks) != len(descriptions):
+        raise ValueError("Missing or duplicate task IDs")
+    done = {key for mark, key, _ in tasks if mark.lower() == "x"}
+    parents = {key: set() for key in descriptions}
+    children = {key: set() for key in descriptions}
+    table = plan.split("## Dependency order\n", 1)[1].split("\n## ", 1)[0]
+    for row in table.splitlines():
+        if not row.startswith("| ") or row.startswith("| Foundation |"):
+            continue
+        _, source, targets, _, _ = row.split("|")
+        source = source.strip()
+        for target in targets.split():
+            if source not in parents or target not in parents:
+                raise ValueError(f"Unknown dependency {source} -> {target}")
+            parents[target].add(source)
+            children[source].add(target)
+    downstream = {}
+    for key in reversed(tuple(TopologicalSorter(parents).static_order())):
+        downstream[key] = children[key] - done
+        for child in children[key]:
+            downstream[key].update(downstream[child])
+    available = [(key, len(downstream[key]), label) for key, label in descriptions.items()
+                 if key not in done and parents[key] <= done]
+    return sorted(available, key=lambda item: -item[1])
+
+
+if __name__ == "__main__":
+    path = Path(__file__).resolve().parents[1] / "docs/inspiration/luthier2-plan.md"
+    for key, count, label in ready(path.read_text(encoding="utf-8")):
+        print(f"{key:8} {count:3}  {label}")

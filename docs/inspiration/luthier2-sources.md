@@ -41,6 +41,8 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 * B01 and P01 test specific reductions. A reduced board can pass a global error target while missing a weak high-register resonance. Test pin density separately from retained modes.
 * A wire scale alone cannot account for amplitude-dependent longitudinal motion, wound-wire stiffness uncertainty or fractional pedal loading at individual damper locations.
 
+**Local evidence.** [HIT01](luthier2-contact-results.md) tests wire motion at contact through first separation.
+
 **Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
 
 ### PMS
@@ -57,6 +59,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 * Our kit hits lack an interacting wire bed and two contacting hat rims. A mallet pulse with a fixed shape cannot distinguish a change in contact duration from a change in the bar.
 * We lack native jet transit, bore-specific reed reflection, returning valve paths, free-reed clearance, wind-driven drones and a nasal junction. Output-level breath wander and a pressure change inside a feedback loop need different controls.
 
+**Local evidence.** [STR01](luthier2-hand.md) isolates saddle distance. [STR03](luthier2-transfer.md) measures receiver loading.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -72,6 +76,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 * The native struck paths need separate tests of mallet restrikes, off-centre torsion, resonator loading, reed and tine pickups, pedal transitions and longitudinal motion.
 * There is no equivalent construction path for side holes, pad clearance, lip swept flow, upstream tract, through-plate tongue flow, shared organ chest or singer cycle variation. Each needs a distinct control.
 * A01 checks onset grouping. It leaves the source’s moving radiation pattern and directional cancellation untested.
+
+**Local evidence.** [STR03](luthier2-transfer.md) checks signed transfer and [HIT03](luthier2-contact-results.md) checks finite membrane excitation.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -609,6 +615,8 @@ This hand drum instrument maps strike position and velocity to an excitation, af
 * Our [drum events](../../src/submediant/percussion_events.py#L23-L58) can identify articulation and cymbal zone. They cannot hold one finger at a moving location while the other hand strikes the drum.
 * Changing convolution and force together makes a brighter slap ambiguous.
 
+**Local evidence.** Our [assignment](luthier2-limb.md) and [travel](luthier2-reach.md) studies test synthetic player constraints independently of drum sound.
+
 **Next check.** Cross two impact footprints with two return filters, retaining dry head motion. Then press at a modal node and an antinode between hits. Reject a purely mechanical explanation if only the filtered trace changes.
 
 ### Los Platos
@@ -762,6 +770,8 @@ A trombone position tool solves the Webster equation using logarithmic area slop
 **Submediant gaps**
 
 * The existing [equipment path](../../src/submediant/equipment_model.py) cannot infer slide position from the combination of partial index, bell shape and bore length. Ideal Webster frequencies alone also cannot identify the absolute bore area.
+
+**Local evidence.** [WIND01](luthier2-bore.md) separates area and length on ideal cylinders.
 
 **Next check.** Multiply all areas by four with the same ideal terminations. The logarithmic slope and frequencies should stay fixed while the characteristic pressure-to-volume-flow impedance falls fourfold. Then vary flare alone and track the same partial.
 
@@ -929,6 +939,8 @@ Gary Scavone's MATLAB toolkit at McGill compares frequency-domain transfer matri
 
 * Our [modeler requests](../../src/submediant/physical_modeler.py#L87-L143) have no branch geometry or fingering. Closing a pad changes the acoustic load along the bore and which openings interact through the exterior.
 * The [family pole test](../../src/submediant/luthier_family_measurement.py#L25-L30) measures frequency displacement. A bore test also needs impedance phase and the depths of minima between peaks to distinguish external coupling from a retuned length.
+
+**Local evidence.** [AIR01](luthier2-holes.md) validates ideal branch calculations against a nodal solve.
 
 **Next check.** Hold geometry and losses fixed. Compare independent holes with external coupling against measured complex impedance for adjacent and separated open pairs. Reject coupling if held-out phase and peak frequency errors fail to improve. With no open side holes the mutual terms must vanish.
 

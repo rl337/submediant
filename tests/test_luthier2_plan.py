@@ -57,3 +57,28 @@ class InvestigationPlanTests(unittest.TestCase):
                     [key for key, _ in self.tasks if key.startswith(prefix)],
                     [f"{prefix}{int(number):02}" for number in rows],
                 )
+
+    def test_dependency_order(self):
+        from graphlib import CycleError
+        from scripts.luthier2_queue import ready
+
+        plan = research("plan")
+        queue = ready(plan)
+        self.assertEqual(bool(queue), "- [ ] " in plan)
+        self.assertEqual([r[1] for r in queue], sorted((r[1] for r in queue), reverse=True))
+        fixture = """## Dependency order
+| A | B C | first |
+| B | D | next |
+| C | D | shared |
+## Tasks
+- [ ] A a
+- [ ] B b
+- [ ] C c
+- [ ] D d
+"""
+        self.assertEqual(ready(fixture), [('A', 3, 'a')])
+        self.assertEqual(ready(fixture.replace('[ ] A', '[x] A')), [('B', 1, 'b'), ('C', 1, 'c')])
+        with self.assertRaises(CycleError):
+            ready(fixture.replace('| C | D', '| C | A'))
+        with self.assertRaisesRegex(ValueError, 'Unknown dependency'):
+            ready(fixture.replace('| C | D', '| C | E'))

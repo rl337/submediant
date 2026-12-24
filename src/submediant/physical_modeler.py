@@ -47,12 +47,15 @@ def resolve_overrides(base,overrides):
         extension=StringHandlingProfile.parse(profile['handling'])
         base=parse_json(canonical_json(base));base['hypothesis']['profile']['handling']=extension.payload()
     if (base['hypothesis']['family']=='physical-guitar' and isinstance(profile,dict)
-        and ('scale' in profile or 'bridge_load' in profile)):
+        and ('scale' in profile or 'bridge_load' in profile or 'pluck_anchor' in profile)):
         from .guitar_scale import GuitarScale, BridgeLoad
         base=parse_json(canonical_json(base))
         overrides=parse_json(canonical_json(overrides))
         original=base['hypothesis']['profile']
         changes=overrides['hypothesis']['profile']
+        if 'pluck_anchor' in changes:
+            require(changes['pluck_anchor']=='saddle','Unsupported pluck anchor')
+            original['pluck_anchor']=changes.pop('pluck_anchor')
         for name,kind in (('scale',GuitarScale),('bridge_load',BridgeLoad)):
             if name in changes and name not in original:
                 # A new extension includes a validated version, never a version patch.

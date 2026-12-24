@@ -13,6 +13,16 @@ from .guitar_candidate import GuitarPhysicsCompiler
 from .luthier_family_measurement import FamilyMeasurement
 from .luthier_family_config import FamilyBindings
 from .luthier_family_trial import FamilyTrial
+from .luthier_restrike_trial import MovingWireContact, RestrikeTrial
+from .luthier_head_trial import HeadProjection, HeadTrial
+from .luthier_head_study import HeadMeasurement
+from .luthier_restrike_study import CrossingReference, RestrikeMeasurement
+from .luthier_bore_study import BoreStudyConfig
+from .luthier_hand_study import HandStudyConfig
+from .luthier_limb_study import LimbStudyConfig
+from .luthier_holes_study import HolesStudyConfig
+from .luthier_reach_study import ReachStudyConfig
+from .luthier_transfer_study import TransferStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
 from .luthier_rosin_study import RosinMeasurement
@@ -189,7 +199,7 @@ class LuthierComparison:
         return result
 
 
-class LuthierConfig(FamilyBindings, ReferenceBandConfig):
+class LuthierConfig(TransferStudyConfig, ReachStudyConfig, HolesStudyConfig, LimbStudyConfig, HandStudyConfig, BoreStudyConfig, FamilyBindings, ReferenceBandConfig):
     """Compose injected, report-only comparison of explicitly prepared clips (lut-07).
 
     Subclass the owning get_* hooks to replace implementations or options.
@@ -237,12 +247,25 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
     def get_family_trial_class(self): return FamilyTrial
     def get_family_measurement_class(self): return FamilyMeasurement
     def get_measurement_compiler_class(self): return GuitarPhysicsCompiler
+    def get_moving_wire_contact_class(self): return MovingWireContact
+    def get_restrike_trial_class(self): return RestrikeTrial
+    def get_head_projection_class(self): return HeadProjection
+    def get_head_trial_class(self): return HeadTrial
+    def get_head_measurement_class(self): return HeadMeasurement
+    def get_crossing_reference_class(self): return CrossingReference
+    def get_restrike_measurement_class(self): return RestrikeMeasurement
     def get_hammer_trial_class(self): return HammerTrial
     def get_hammer_study_class(self): return HammerStudy
     def get_comparison_class(self): return LuthierComparison
     def get_comparison_options(self): return ComparisonOptions()
     def configure(self):
         super().configure()
+        self.configure_transfer()
+        self.configure_reach()
+        self.configure_holes()
+        self.configure_limb()
+        self.configure_hand()
+        self.configure_bore()
         self.register_instance(ComparisonOptions, self.get_comparison_options())
         self.register(LuthierComparison, self.get_comparison_class(), singleton=True)
         self.register(GuitarPhysicsCompiler, self.get_measurement_compiler_class(), singleton=True)
@@ -274,5 +297,12 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
         self.register(RosinTrial,self.get_rosin_trial_class(),singleton=True)
         self.register(RosinMeasurement,self.get_rosin_measurement_class(),singleton=True)
         self.register(FamilyTrial, self.get_family_trial_class(), singleton=True)
+        self.register(MovingWireContact, self.get_moving_wire_contact_class(), singleton=True)
+        self.register(RestrikeTrial, self.get_restrike_trial_class(), singleton=True)
+        self.register(HeadProjection, self.get_head_projection_class(), singleton=True)
+        self.register(HeadTrial, self.get_head_trial_class(), singleton=True)
+        self.register(HeadMeasurement, self.get_head_measurement_class(), singleton=True)
+        self.register(CrossingReference, self.get_crossing_reference_class(), singleton=True)
+        self.register(RestrikeMeasurement, self.get_restrike_measurement_class(), singleton=True)
         self.register(HammerStudy, self.get_hammer_study_class(), singleton=True)
         self.register(HammerTrial, self.get_hammer_trial_class(), singleton=True)

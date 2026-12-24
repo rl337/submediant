@@ -57,6 +57,11 @@ class GuitarModelingAdapter:
             report['equations'] += (' EI=E*pi*d^4/64. T=mu*(2*L*f_open)^2-EI*(pi/L)^2. '
                 'k=n*pi*2^(fret/12)/L. omega^2=(T*k^2+EI*k^4)/mu. '
                 'Add gamma_bend=omega*loss_tangent*EI*k^2/(2*(T+EI*k^2)).')
+            if model.pluck_anchor == 'saddle':
+                report['positions'] = ('Pluck distance, pickup distance and aperture width are fractions '
+                                       'of open length from the saddle. p=pluck_fraction*2^(fret/12).')
+                for row,course in zip(courses,model.scale.courses,strict=True):
+                    row['pluck_distance_m'] = model.pluck_fraction*course.length_m
         if model.bridge_load is not None:
             # Preflight the load bound across the whole playable range before export.
             for i,pitch in enumerate(TUNING,1):
@@ -118,7 +123,8 @@ class GuitarModelingAdapter:
                     if isinstance(model,GuitarPhysicsModel):
                         values={n:round(float(min(hi,max(lo,v))),d) for v,(n,lo,hi,d) in zip(proposed,parameters)}
                         q,w=values['pickup_fraction'],values['pickup_width']
-                        if q-w/2<0 or q+w/2>(.25 if model.scale is not None else 1):
+                        if (q-w/2<0 or q+w/2>(.25 if model.scale is not None else 1)
+                            or model.pluck_anchor == 'saddle' and values['pluck_fraction'] >= .25):
                             rejected_geometry+=1;continue
                     candidate=unpack(proposed)
                     if np.array_equal(vector(candidate),current):continue

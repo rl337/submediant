@@ -314,3 +314,25 @@ the intervention. Use fresh report paths for each run.
 python scripts/instrument_study.py luthier room-study --output build/a01-before.json
 python scripts/instrument_study.py luthier room-study --baseline build/a01-before.json --output build/a01-after.json
 ```
+
+## Foundation studies
+
+Run each command through `python scripts/instrument_study.py luthier`. Use a fresh output path for each report. For example, to replay the reach comparison in the current directory run
+
+```sh
+python scripts/instrument_study.py luthier reach-study --output before.json
+python scripts/instrument_study.py luthier reach-study --baseline before.json --output after.json
+```
+
+| Record | Command | Tested scope |
+|---|---|---|
+| [STR01](../inspiration/luthier2-hand.md) | `hand-study` | Saddle distance and signed pluck coefficients |
+| [STR03](../inspiration/luthier2-transfer.md) | `transfer-study` | Two partials coupled through one body mode |
+| [HIT01](../inspiration/luthier2-contact-results.md#hit01--second-hammer-impulse) | `restrike-study` | First separation on a moving wire |
+| [HIT03](../inspiration/luthier2-contact-results.md#hit03--finite-tom-strike) | `head-study` | Circular patch on an ideal membrane |
+| [MOVE01](../inspiration/luthier2-limb.md) | `limb-study` | Four-limb assignment on synthetic layouts |
+| [MOVE02](../inspiration/luthier2-reach.md) | `reach-study` | Straight-line travel and recovery |
+| [WIND01](../inspiration/luthier2-bore.md) | `bore-study` | Passive cylinders and complex impedance |
+| [AIR01](../inspiration/luthier2-holes.md) | `holes-study` | Ideal side tubes and held-out resonances |
+
+The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

@@ -1,6 +1,6 @@
 # Luthier2 feature inventory and experiment log
 
-Use the [investigation plan](luthier2-plan.md) for open questions and parallel assignments.
+Use the [investigation plan](luthier2-plan.md) for open questions and parallel assignments. The [foundation study index](../guides/luthier2.md#foundation-studies) links eight paired records with replay commands and verdicts.
 
 Research on Submediant 2fd3380 following the [family proposal](luthier2-physical-modeling-families.md).
 See [native components and upstream credits](../guides/luthier2.md) for the
