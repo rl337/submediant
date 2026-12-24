@@ -1,0 +1,148 @@
+# Luthier2 family components
+
+Use these opt-in components to compare physical mechanisms under the
+[LUT-10 protocol](../requirements/luthier.md#lut-10--luthier2-experiments).
+The standard equipment and candidate configs retain their original bindings.
+The [research log](../inspiration/luthier2-experiments.md) records the source
+reviews, hypotheses, measurements, limitations and negative findings.
+
+## Which config to use
+
+| Purpose | Composition root | Resolved types |
+|---|---|---|
+| Mechanical comparison | LuthierConfig | FamilyMeasurement, FamilyTrial, HammerStudy, HammerTrial |
+| Guitar calibration | FamilyModelerConfig in luthier_family_modeler | PhysicalModeler, GuitarModelingAdapter |
+| Physical guitar or portable bar model | FamilyCandidateConfig | GuitarCandidateFactory, FamilyDesigner |
+| Piano, Cedar and bowed studio sessions | FamilyEquipmentConfig | PianoFactory, CedarFactory, ContactNoiseFactory |
+| Room authoring | PerformanceRoomConfig | PerformanceRoom, RoomCaptureCompiler |
+
+Each config owns pyiv bindings. Override a typed hook on a subclass and create
+a fresh config per session. Keep the injector at the composition boundary.
+Designs are immutable. Playback state belongs to each invocation.
+
+## Run the paired studies
+
+Use a clean output directory. Replaying the commands recreates development
+evidence. A new intervention needs its own preregistered baseline.
+
+```sh
+luthier family-study --output build/family-run/native.json
+luthier family-study --baseline build/family-run/native.json --output build/family-run/paired.json
+luthier hammer-study --output build/hammer-run/native.json
+luthier hammer-study --baseline build/hammer-run/native.json --output build/hammer-run/paired.json
+```
+
+From a checkout replace `luthier` with `python scripts/instrument_study.py luthier`.
+Both commands refuse to replace existing reports. The paired run checks saved
+evidence against an exact native replay. A changed reference, implementation
+or numerical environment can make the evidence incompatible. The family
+report separates the registered verdicts from additional exploratory measurements.
+
+## Configure a studio
+
+```python
+from submediant import EquipmentStudio
+from submediant.luthier_contact import ContactResolution
+from submediant.luthier_equipment import FamilyEquipmentConfig
+from submediant.luthier_strings import GuitarAssembly, InstrumentCondition
+
+
+class Workshop(FamilyEquipmentConfig):
+    def get_guitar_assembly(self):
+        return GuitarAssembly(preview_modes=12,
+                              condition=InstrumentCondition(seed=17, loss=.5))
+
+    def get_contact_resolution(self):
+        return ContactResolution(factor=4, lowpass=False)
+
+
+def session(studio, song, binding):
+    return EquipmentStudio(studio, Workshop).session(song, binding)
+```
+
+- **Cedar** uses the existing SixStringCedarElectricDefinition. Saddle position
+  and width stay fixed in open-length units. An aperture beyond the stopped
+  string is rejected. Ordinary plucks and discrete fret changes are supported.
+  Bends and slides still use the default studio. The shared network adds a
+  velocity observation to the existing sympathetic channel. The calibrated
+  dry partials remain independent. The bridge accepts at most 128 plucks and
+  12 seconds including tails. Its pluck scale and pickup gain are hypotheses.
+- **Piano** uses PianoHammer, register scaling, unison impedance and the
+  existing action. Explicit midpoint operates at 2, 4, 8 or 16 times the
+  native 24 kHz rate. The optional causal FIR adds eight output frames of
+  group delay and retains sixteen additional force bins. Reflected contact
+  stays on the native solver. H01 covers only unshifted reflection-free
+  default felt, fourfold integration and no FIR.
+- **Bowed strings** retain the original harmonic generator. RosinContact
+  modulates the contact channel using a bristle displacement, an effective
+  torsional admittance and cooling between contacts. Stroke siblings can
+  share a normal load through RibbonLoad. Pressure and speed are authored
+  proxies. This is a contact texture experiment, not a solved bow/string
+  stick-slip oscillator. Override get_bow_surface, get_rosin_contact_class
+  or get_ribbon_load_class to isolate each mechanism.
+- **Room selection** is a separate authoring operation. Resolve PerformanceRoom
+  from PerformanceRoomConfig and call `compile(template, scene, notes, lively)`
+  with two compatible RoomAcoustics treatments. Median spacing of distinct
+  nonzero onsets interpolates between them over 0.1–1 s. RoomCaptureCompiler
+  then owns propagation. Dry instrument definitions remain unchanged.
+
+## Measure a mechanical assembly
+
+```python
+from pyiv import get_injector
+from submediant.luthier_bridge import BridgeString, Soundboard
+from submediant.luthier_design import FamilyDesigner
+from submediant.luthier_family_config import FamilyCandidateConfig
+from submediant.luthier_geometry_body import CoupledBodyGeometry
+from submediant.piano_equipment import load_piano_profile
+
+designer = get_injector(FamilyCandidateConfig()).inject(FamilyDesigner)
+scale = load_piano_profile().action.string_scale
+design = designer.piano(scale, (40, 60, 90), Soundboard(), preview_modes=8)
+mobility = design.system.mobility(262.)
+body = designer.bowed(CoupledBodyGeometry(),
+                      (BridgeString(196., .2), BridgeString(294., .8)))
+```
+
+BridgeAssembler couples two transverse string directions to a ribbed
+orthotropic plate and vented air mass. Physical pin interpolation and mode
+reduction are independent controls. The exact linear transition assumes
+piecewise constant force. Fret changes alter stiffness at fixed coordinates
+and can perform work. The preview keeps its initial mass-orthonormal basis
+throughout a performance. An initially omitted resonance can become important.
+Compare full and reduced designs at each relevant frequency.
+
+Piano assembly uses one effective wire per key and optional longitudinal
+coordinates estimated from axial wave speed. Omitted frequencies above 10 kHz
+are reported by key. The supplied Soundboard is a design hypothesis. Bowed
+assembly uses the native geometry's top, back, post and aperture coordinates.
+Its final port is volume flow per applied force for the string-drive columns.
+Both assemblies are mechanical measurement paths. Studio piano and bowed
+playback retain their existing radiation models.
+
+For mallets, `designer.bars(model, condition, preview_modes=3)` derives a
+portable SonicModel. The request hash survives and the qualification records
+the parent identity. The preview ranks modes by squared amplitude times T60.
+An unchanged full model is returned by identity. Tuning, loss, contact time
+and structural shifts are deterministic. Noise requires a separate observer.
+No seeded defect is a measured material property.
+
+## Credit and implementation boundaries
+
+The implementations use Submediant types and independently written numerical
+code. No upstream source, assets, recordings or binary dependencies are bundled.
+The links pin the reviewed revisions and credit the ideas used.
+
+| Upstream project | Ideas used here | Local owner |
+|---|---|---|
+| [FrankenSim, Jeffrey Emanuel](https://github.com/Dicklesworthstone/frankensim/tree/f6740452b0c1927cbb09e7e4bc737a95286c3ca8) | Shared unplayed strings, support loading, component provenance | MechanicalSystem, RibbonLoad, BridgeDesign |
+| [Resonant Grand, cyrcule / Nefoxya](https://github.com/cyrcule/ResonantGand/tree/1f0ba8f7daed7e1bf708101642479e5c3047859d) | Sparse bridge ports, rib reinforcement, axial motion, reduced fidelity | BridgeAssembler, FamilyDesigner |
+| [PMS, xirtus](https://github.com/xirtus/pms/tree/e788369a3627d0229de073af0173968975e3efc7) | Seeded condition domains and friction history | InstrumentCondition, RosinContact |
+| [Pajupilli, jyrkialakuijala](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) | Directional motion, fixed hardware, contextual rooms | GuitarBridge, SaddlePickup, PerformanceRoom |
+| [DustyTable, aike](https://github.com/aike/DustyTable/tree/95db756f1563b50ee120641cd7686458130ffbd2) | Local mechanical oversampling and decimation | HammerContact |
+
+At these revisions DustyTable and Resonant Grand have MIT notices and
+Pajupilli has an Apache 2.0 notice. FrankenSim has an additional restrictive
+rider. No top-level LICENSE file was found for PMS. Attribution is not
+permission to import implementations. Review exact reuse terms before any
+future transfer of code, data or assets.

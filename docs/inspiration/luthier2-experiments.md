@@ -1,0 +1,291 @@
+# Luthier2 feature inventory and experiment log
+
+Research on Submediant 2fd3380 following the [family proposal](luthier2-physical-modeling-families.md).
+See [native components and upstream credits](../guides/luthier2.md) for the
+opt-in paths. The results below establish bounded numerical properties.
+Calibration and independent real-world evaluation remain separate work.
+
+## What counts as an experiment
+
+Follow [LUT-10](../requirements/luthier.md#lut-10--luthier2-experiments).
+The six earlier mechanism studies below are exploratory probes. They did
+not freeze a baseline and decision rule before implementing the intervention.
+
+| Claim | Freeze before implementation | Decision |
+|---|---|---|
+| Behavior changes | Current implementation's measurements | Paired change crosses the declared threshold |
+| Model matches an external target | Qualified real-world or third-party measurements | Absolute discrepancy falls within declared tolerances |
+| Model gets closer to the target | Same external reference and current model's errors | Paired errors improve without violating regression limits |
+
+For example, a measured bridge mobility curve can replace an old model sample
+when testing agreement with a physical bridge. Record excitation, port, axis,
+load, frequency grid, units, uncertainty, source, license and content hash.
+For external recordings, use `luthier compare` on aligned, equal-support clips
+with frozen controls. Keep dry and captured observables distinct. That command
+reports metrics. The experiment protocol supplies the acceptance rule.
+
+## L2-H01 — midpoint hammer contact
+
+**Hypothesis.** At 96 kHz, explicit midpoint integration halves relative force
+error in every case while keeping absolute relative impulse error ≤0.0001.
+All eight cases must pass. The scope is the default unshifted, reflection-free
+PianoHammer. This is a numerical improvement claim.
+
+**Measurement.** Before implementing midpoint, the new `luthier hammer-study`
+command measured the unchanged PianoHammer at 2fd3380. The independent
+numerical reference integrates the same continuous equations with DOP853 and
+differences accumulated impulse over 342 complete 24 kHz bins (14.25 ms).
+Tightening the solver tolerance tenfold must change both metrics by less than
+1e-7. Force error is the L2 norm of the difference divided by the reference
+norm. Impulse error is the absolute relative difference of summed bin forces.
+Both exclude the partial final bin. No recording or measured piano was used.
+
+**Intervention.** An isolated candidate evaluates force and velocity at the
+estimated midpoint of each substep. Rate, material law, initialization and
+observation bins stay fixed. The candidate needs an additional force evaluation
+per substep. Cost and audibility were outside this hypothesis.
+
+**Decision.** Verified for all eight cases. The largest candidate impulse
+error was below 0.000006%. Each row reports relative force error as a percentage.
+
+| Hz | Velocity | Current | Midpoint | Reduction |
+|---:|---:|---:|---:|---:|
+| 130 | 0.3 | 0.59822% | 0.02059% | 96.56% |
+| 130 | 0.8 | 0.74834% | 0.04215% | 94.37% |
+| 330 | 0.3 | 0.64219% | 0.02296% | 96.42% |
+| 330 | 0.8 | 0.80082% | 0.04701% | 94.13% |
+| 880 | 0.3 | 0.70790% | 0.02646% | 96.26% |
+| 880 | 0.8 | 0.87938% | 0.05410% | 93.85% |
+| 1560 | 0.3 | 0.76145% | 0.02931% | 96.15% |
+| 1560 | 0.8 | 0.94359% | 0.05981% | 93.66% |
+
+The saved baseline SHA-256 is
+`3384b9b6571247de40bc2ffc3309292623d17d25d87b726cc1045c577daa7793`.
+The paired report is
+`36a1ad69eeed33c739f18a3e7253a61ae5b5faca57d948da607c5055f679f277`.
+The original reports live under build/luthier2/h01-{before,after}.json.
+Replay in a fresh directory with NumPy 2.5.5 and SciPy 1.18.1.
+
+```sh
+python scripts/instrument_study.py luthier hammer-study --output build/h01-replay/native.json
+python scripts/instrument_study.py luthier hammer-study --baseline build/h01-replay/native.json --output build/h01-replay/paired.json
+```
+
+The paired command checks exact native replay before comparing. A different
+numerical environment can invalidate this check. Keep original evidence intact.
+The production hammer is unchanged.
+
+## L2-F01 — shared bridge, pickup placement and loss
+
+The [measurement](../../src/submediant/luthier_family_measurement.py) and
+unchanged comparator preceded the [candidate](../../src/submediant/luthier_family_trial.py).
+The controls were six strings at frets 0, 5 and 12, seed 17, a 24 kHz clock,
+and the earlier midpoint network with strings at 220 and 800 Hz. The baseline
+contains the original compiler and measurement source hashes. The midpoint
+comparison uses the earlier probe's equations. It is not a production piano.
+
+| Hypothesis | Baseline | Injected result | Scoped verdict |
+|---|---|---|---|
+| Fixed hardware preserves open coefficients and gets fretted RMS error below 1e-10 | Worst fretted RMS 0.004572 | Worst fretted RMS 1.22e-18, open parity exact | Verified against 24-point aperture quadrature |
+| Half loss wear reduces fundamental T60 on every string with mint parity | 2.5 s | 2.016–2.342 s | Verified for the declared seed and authored law |
+| Exact linear transition retains reciprocity with pole error below 1e-7 Hz | Maximum shift 2.912111 Hz | 2.74e-11 Hz | Verified on the mixed-register fixture |
+
+The initial reciprocity check examined the analytical network. An additional
+check of the discrete input-to-velocity transfer at 220, 360 and 800 Hz gave
+a maximum off-diagonal mismatch of 2.13e-17 m/s/N. This is a diagnostic
+strengthening of the same comparison. The piano preview and bowed cavity
+sweeps in the extended report are exploratory.
+
+- Frozen baseline `build/luthier2/f01-before.json` SHA-256
+  `6bcea15f4e8b4435d7844b81d96fd398fcc7ce57fffefa298b71abf6da11cdde`
+- Initial paired report `build/luthier2/f01-after.json` SHA-256
+  `97aa021972fe3cc8f63e6b3d7e95ae96d89f45d4f51d10bf33b58f867eaceb81`
+- Extended diagnostic `build/luthier2/f01-ports.json` SHA-256
+  `e78b66d816e26290cec002fa06012d1e07b90d1b56edb01dea3edb1783f7120a`
+- Final replay `build/luthier2/f01-final.json` SHA-256
+  `aee712a85327c4c9e53fb3ee43522d37a72d8eb7d830203c5ccc6cd8e8594e6e`
+
+The v2 bridge projects changed stiffness onto one fixed basis for successive
+frets. Compared with the first extended diagnostic, the exploratory eigenvalues
+changed by less than 1e-10 Hz and the implementation identity changed. All
+registered results matched exactly. Two v2 runs produced identical JSON.
+
+## What the five implementations actually do
+
+Source inspection only. Links pin the revisions examined. No upstream code was
+executed or imported. Gaps apply to the named local paths.
+
+### FrankenSim
+
+[Bank assembly](https://github.com/Dicklesworthstone/frankensim/blob/f6740452b0c1927cbb09e7e4bc737a95286c3ca8/crates/fs-couple/src/bowed_string/runtime/reciprocal/bank.rs#L646)
+ties material strings to shared bodies at interior stations. A bow selects one
+string, while unplayed members remain in the mechanical system. The assembly
+checks card, connection and bow alignment before building the friction system.
+The [normal load solver interface](https://github.com/Dicklesworthstone/frankensim/blob/f6740452b0c1927cbb09e7e4bc737a95286c3ca8/crates/fs-couple/src/bowed_string/runtime/reciprocal/bank/multiple/contact_load.rs)
+pairs normal stops with tangential contacts and permits a compliant ribbon across
+several supports. One gesture can redistribute normal force when a contact lifts.
+
+Locally, [CouplingCompiler](../../src/submediant/luthier_coupling.py) already builds
+passive plate, post and air networks and measures mobility. Its compiled outputs
+are observation filters. [Sympathetic receivers](../../src/submediant/sympathetic_resonance.py)
+explicitly omit return force. Preserve that path as a control. Extend the mechanical
+coordinates upstream of observation. Record attachment station, direction,
+units, material assumptions and active contacts so a sign error is diagnosable.
+
+### Resonant Grand
+
+[Board exchange](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/src/board.cpp#L183)
+projects two neighboring pin velocities onto a bridge, computes an impulse,
+updates the other ports immediately and returns displacement. The accumulated
+plate update can then be batched. [Piano stepping](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/src/piano.cpp#L1139)
+includes local compliance before hammer updates. Compact mode samples fewer
+physical pins. The detailed build also selects a different coefficient include.
+These are separate ways to control cost.
+
+Our [hammer](../../src/submediant/piano_hammer.py) can include delayed string
+returns and our [panel](../../src/submediant/piano_panel_radiation.py) models
+radiation. A shared live bridge would allow one string's load to alter another
+during contact. Test sparse ports separately from modal pruning. The experiment
+below tests only pruning.
+
+### Pajupilli
+
+[The guitar loop](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1407)
+sums two components of string pull. Each body mode takes its own projection,
+radiates through separate output weights and contributes to bridge velocity.
+Differenced velocity drives two rotated polarizations per string. This keeps
+radiation gain distinct from mechanical feedback. The same file specifies
+pickup distances from the saddle and per-string gaps. Our [guitar compiler](../../src/submediant/guitar_candidate.py)
+uses a fraction of each speaking length and a finite aperture. Fretting changes
+the implied hardware location. The batch path in batch_trial_models.py also
+uses that convention. Both need explicit versioning if the convention changes.
+
+[Band room](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/bandroom.cc#L86)
+blends room presets using performance clues. [Room propagation](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/room.cc#L236)
+uses directional early reflections. This supports a separate capture experiment.
+It does not establish room pressure feeding back into a string. Keep existing
+room_capture_dsp.py outside mechanical fitting.
+
+### PMS
+
+[Wear](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/wear.rs)
+separates tuning, excitation, loss, noise and structure. A seed and component
+key localize a defect. [Organ mappings](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/organ.rs#L665)
+apply different perturbations to wheels and individual notes. Zero wear parity
+and smooth changes are upstream design goals. We tested only static loss.
+[The bowed engine](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bowed_string.rs#L625)
+uses force and torsional admittance to estimate slip, updates thermal memory
+from frictional power and cools during lift. Our bowed_physics.py prescribes
+drive and bowed_pressure.py supplies an effective response. A repeated stroke
+after varying idle time can isolate history dependence from pressure.
+
+### DustyTable
+
+[Contact and filtering](https://github.com/aike/DustyTable/blob/95db756f1563b50ee120641cd7686458130ffbd2/Source/dsp/VinylEngine.cpp#L69)
+choose an integer factor targeting 352.8 kHz, capped at 16. Positive penetration
+produces a three-halves power force. Within the high-rate loop, the stylus sees
+interpolated support motion and surface events. Equalization and cascaded
+low-pass sections run before output sampling. The transferable idea is local
+rate control and explicit decimation. Piano felt already has its own exponent,
+96 kHz integration and force averaging. Keep its law fixed for convergence tests.
+
+## Integration and validation inventory
+
+A working component and a verified hypothesis are separate milestones.
+Only H01 and F01 above have paired verdicts. The other entries describe
+integration and regression coverage, with the broader hypotheses still open.
+
+| Rank | Feature and source | Hypothesis and deciding measurement | State |
+|---|---|---|---|
+| 1 | Reciprocal bridge, FrankenSim and Pajupilli | Damping an idle string changes drive mobility. Compare disconnected and shared coordinates, reciprocity and passivity. | Cedar and candidate, F01 |
+| 2 | Reduced preview, Resonant Grand inspiration | A small mode budget can preserve transfer across registers. Measure local and global error. | Shared preview, local errors still matter |
+| 3 | Fixed pickup geometry, Pajupilli | Fretting shifts modal nulls. Check open parity and signed coefficients. | Cedar and candidate, F01 |
+| 4 | Local contact rate, DustyTable | Higher rates reduce binned force error. Check impulse and release separately. | Piano equipment, H01 at 4× |
+| 5 | Stable condition, PMS | A defect follows a component across event order. Check zero parity and T60. | Seeded guitar and bar parameters, F01 guitar loss |
+| 6 | Shared time-domain bridge, FrankenSim | Energy returns after drive stops. Compare work, stored energy, loss and analytic mobility under identical forcing. | Exact shared step, F01 |
+| 7 | Two bridge directions, Pajupilli | Rotated attachments change decay splitting. Compare both axes and zero rotation. | Cedar and mechanical adapter, cross-axis test |
+| 8 | Sparse bridge pins, Resonant Grand | Interpolation preserves cross-port phase. Sweep held-out pins, simultaneous loads, processing time and peak memory. | Interpolated ports, phase and timing study open |
+| 9 | Anti-alias filtering, DustyTable | Filtering reduces folded force energy at equal latency. Check group delay, impulse and tail beyond the contact budget. | Piano optional FIR, impulse and tail tested |
+| 10 | Bow surface memory, PMS | Rest duration changes slip onset. Ablate torsion and heat independently, measure work and recovery. | Bowed contact channel, cooling tested |
+| 11 | Multi-contact ribbon, FrankenSim | Shared compliance redistributes force. Check nonnegative loads, lift and force balance. | Compliant support allocation, lift tested |
+| 12 | Panel, ribs and cavity, Resonant Grand | Changing rib stiffness moves bridge mobility peaks. Compare existing plate network with and without localized reinforcement. | Ribbed plate and air, geometry sensitivity tested |
+| 13 | Component faults, PMS | Tuning, excitation, noise and structural changes remain independently controllable. Test seed replay and live transition discontinuities. | Static controls, live transitions open |
+| 14 | Room selection, Pajupilli | Varying capture changes early arrivals while dry mechanics remain identical. Check dry hashes and directional delays. | Room authoring, dry chain separate |
+
+## Reproduction and observed results
+
+From the checkout with project dependencies installed, use the numerical versions
+in ci/numerical-constraints.txt. Run the [probe](../../scripts/luthier2_probe.py)
+and [tests](../../tests/test_luthier2_probe.py) with the following commands.
+
+```sh
+mkdir -p build/luthier2
+PYTHONPATH=src python scripts/luthier2_probe.py > build/luthier2/probe.json
+PYTHONPATH=src:tests:. python -m unittest test_luthier2_probe test_luthier_coupling test_piano_hammer test_sympathetic_resonance test_guitar_candidate
+```
+
+Protocol luthier2-mechanics-v2 uses synthetic parameters, no corpus and no fit.
+All errors below use the L2 norm of the difference divided by the reference
+norm unless otherwise specified. These are exploratory comparisons. The added
+register sweep followed inspection of the first results.
+
+1. **Return force.** Two 3 g string coordinates at 220 Hz share a bridge with
+   225, 360 and 800 Hz modes via 120 N/m springs. Solve the complex dynamic
+   stiffness at 0.25 Hz spacing. Over 190–900 Hz, increasing receiver loss from
+   6 to 120 per second changed drive mobility by 1.42%. Detuning the receiver to
+   250 Hz changed it by 1.51%. Disconnecting both springs eliminated cross transfer
+   and loss sensitivity. Reciprocity residual stayed below 1.4e-14 and the real
+   mobility matrix was positive on the grid. This is a reduced mechanical example.
+2. **Preview.** Keeping the lowest two modes gave 0.54% overall cross-transfer
+   error, yet 100.21% around 780–820 Hz. That band peaked 133.46 dB below the
+   maximum. Retuning both strings together made the omitted mode consequential.
+
+   | String frequency | Lowest two modes | Nearest two modes |
+   |---|---:|---:|
+   | 220 Hz | 0.54% | 0.54% |
+   | 360 Hz | 0.85% | 0.85% |
+   | 800 Hz | 99.75% | 0.95% |
+
+   Each row covers ±20 Hz. Test a shared basis over simultaneous strings next.
+   Switching the retained modes mid-decay could destroy stored energy.
+3. **Pickup.** Hold aperture and distance fixed relative to open length by
+   multiplying both fractions by 2^(fret/12). Signed velocity coefficient changes
+   were 0%, 41.67% and 91.58% at frets 0, 5 and 12 on the lowest string.
+   This measures sensitivity. It cannot establish which model matches a recording.
+4. **Hammer.** For 110, 440 and 1760 Hz at velocities 0.25 and 0.9, compare to
+   64× integration averaged into 24 kHz bins. The 4× implementation agrees with
+   native unshifted, reflection-free contact. Worst force errors at 1×, 4×, 8×,
+   16× and 32× were 5.65%, 0.92%, 0.41%, 0.17% and 0.058%. Worst 4× impulse
+   error was 0.0043%. Both lower frequencies reached the roughly 14 ms budget
+   before release at every rate. Their final native bins retained up to 0.224%
+   of peak force. Measure extended tails before changing rates. No alias or
+   perceptual improvement has been established.
+5. **Condition.** A deterministic loss multiplier keyed by seed 17 and string
+   index at half strength shortened the 2.5 s nominal fundamental T60 to
+   2.066–2.282 s. Compiler-derived decay constants reproduced across ordering.
+   Zero bypasses the intervention. The law is authored and applies only to this
+   baseline. No measured aging data supports the magnitudes.
+
+6. **Shared bridge in time.** The implicit midpoint stepper applied two pairs
+   of simultaneous forces at steps 0 and 32 over 100 ms at 24 kHz. It tracked
+   external work, quadratic stored energy and integrated viscous loss at each
+   step. The largest absolute balance residual was below 1.6e-19 J, including
+   disconnected and lossless controls. Grouping steps in blocks of 37 or 64
+   produced identical summaries. These are internal loops, not studio callbacks.
+
+   The discrete transfer matrix computed from the update agreed with the
+   bilinear frequency mapping to relative error below 7e-12. At actual
+   frequencies, over ±20 Hz, full two-port errors were 8.54%, 36.04% and
+   134.90% at 220, 360 and 800 Hz. Narrow resonances amplify small shifts.
+   Dividing the mapped frequency by the center's warp ratio predicted errors
+   of 0.18%, 0.31% and 0.85%. This last calculation is a diagnostic, not a
+   corrected runtime. Energy conservation alone would have missed the error.
+
+## Remaining numerical checks
+
+F01 checked mixed-register poles. Next compare midpoint, substepping and
+the exact transition on identical paired force histories. Measure
+physical peak shifts, work balance, phase and cost per frame. Reject unexplained
+energy gain, nonfinite state and block-dependent results. Keep both string
+registers in one body basis throughout the decay. Measure directional coupling
+with these frequency controls. No production change is implied.

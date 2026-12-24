@@ -104,7 +104,54 @@ or fitted artifact is present. Adapters MUST preserve argument and exit behavior
 Configuration failure MUST prevent execution; command cleanup MUST run once.
 The existing `instrument_study.py luthier` entry point MUST remain compatible.
 
+### LUT-10 — Luthier2 experiments
+
+Each experiment MUST follow this order.
+
+1. State a falsifiable hypothesis. Freeze inputs, controls, metrics, thresholds,
+   regression limits and the decision rule before observing results.
+2. Build the measurement into Luthier and check its units and reference.
+3. Freeze comparison evidence before implementing the intervention. Choose
+   the comparison that answers the stated question.
+   - **Change from current behavior** requires a saved measurement from
+     unchanged code with per-case inputs, implementation identity and metrics.
+   - **Agreement with an external target** may substitute a real-world sample,
+     published measurement or independent simulation for the previous sample.
+     Freeze the reference, units, uncertainty, alignment, preparation and
+     absolute tolerance. This design alone cannot establish improvement.
+   - **Improvement toward a target** requires both. Score the unchanged code
+     against the frozen target and preserve its measurements.
+4. Implement the intervention in isolation and repeat the same measurement.
+5. Pair every case with its frozen comparator, report deltas and apply the
+   declared rule. Verify or refute the hypothesis for the declared scope.
+   Missing, incompatible or invalid evidence leaves the experiment inconclusive.
+
+External sources MUST retain origin, rights, role and content hash. Match
+observables and operating conditions. A microphone recording cannot directly
+verify contact force. Document any transformation and its uncertainty.
+
+Retain failures. Changed criteria require a new protocol and baseline.
+Exploratory probes MUST remain labeled as such. Verification alone does not
+promote a candidate to production.
+
+### LUT-11 — Native family integration and attribution
+
+Each adopted mechanism MUST use Submediant domain types, typed constructor
+injection and owning Config hooks. Keep alternate implementations opt-in and
+identify resolved algorithms and parameters. State MUST be local to a session
+or component. Document upstream project, revision, idea, local owner and scope.
+Distinguish analytical studies, preview models and equipment playback. Credit
+alone MUST NOT be treated as a license for code or data reuse.
+
 ## Acceptance anchors
+
+`tests/test_luthier_families.py` exercises injected replacements, native family
+types, preview behavior, conditional wear, isolated capture and block replay.
+See [family components and credit](../guides/luthier2.md).
+
+
+`tests/test_luthier_hammer_study.py` covers LUT-10 paired evidence, invalid
+inputs and both verdicts. See the [experiment log](../inspiration/luthier2-experiments.md).
 
 `tests/test_luthier_commands.py` exercises LUT-07/09 through the actual command
 entry point, analyzer/comparison replacements, default isolation and lifecycle.

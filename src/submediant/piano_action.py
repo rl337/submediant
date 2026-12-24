@@ -90,6 +90,9 @@ class PedalStruckStringKeyboard(CoupledStruckStringKeyboard):
             return fftconvolve(dry, kernel)
         return super()._radiate(dry, kernel)
 
+    def _contact_force(self, hammer, hz, velocity, shifted, **parameters):
+        return hammer.contact_force_newtons(hz, velocity, shifted, **parameters)
+
     def _wire_bridge(self, note, frames, shifted, hz, strike, t60):
         p = self.profile
         scale = p.action.string_scale
@@ -108,7 +111,7 @@ class PedalStruckStringKeyboard(CoupledStruckStringKeyboard):
             wires.append((hz*ratio,wire_tension,stiffness*tension/wire_tension,
                           math.sqrt(wire_tension*density)))
         impedance = sum(wire[-1] for wire in wires)
-        force = hammer.contact_force_newtons(hz,note.velocity,shifted,impedance=impedance,
+        force = self._contact_force(hammer,hz,note.velocity,shifted,impedance=impedance,
                                             reflected_strike=strike if scale.reflected_contact else None,
                                             reflection_t60=t60,pitch=note.pitch)
         dry = np.zeros(frames)
@@ -138,7 +141,7 @@ class PedalStruckStringKeyboard(CoupledStruckStringKeyboard):
         t60 = p.bass_t60_seconds*(p.treble_t60_seconds/p.bass_t60_seconds)**frac
         scale = p.action.string_scale
         if scale is None:
-            force = hammer.contact_force_newtons(hz,note.velocity,shifted)
+            force = self._contact_force(hammer,hz,note.velocity,shifted)
             dry = string_bridge_force(hammer,force,hz,stiffness,strike,t60,p.partial_damping,len(age),p.partials)
         else:
             dry = self._wire_bridge(note,len(age),shifted,hz,strike,t60)

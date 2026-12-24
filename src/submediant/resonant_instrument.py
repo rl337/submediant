@@ -36,6 +36,7 @@ class ResonanceDrive:
         for voice in self.voices:
             part=dict(state)
             if self.stage=='guitar-pre-electrical':
+                part['drive_voice']=voice
                 part['entries']=tuple(e for e in state['entries'] if e[0].voice==voice)
                 if 'handling_events' in part:part['handling_events']=tuple(e for e in part['handling_events'] if e.voice==voice)
                 outputs[voice]=self.bank.source_window(part,first,last)

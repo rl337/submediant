@@ -48,3 +48,17 @@ instrument-family requirements before designing a study. Use the repository's
   Put generated artifacts under a new build/ path. No automatic promotion.
 
 See `docs/guides/luthier.md` for implemented commands and pending experiments.
+
+For Luthier2 follow LUT-10 in order. Register the hypothesis, controls and
+verdict rule, build the measurement and freeze the comparator before implementing
+the intervention. Use the current implementation for change, a qualified
+external sample for absolute agreement, or both for improvement toward a target.
+Preserve provenance, rights, units, preparation, hashes and uncertainty. Report
+paired deltas, failures and a scoped verdict. Keep exploratory probes separate.
+
+Apply LUT-11 when adopting external ideas. Record project, revision, mechanism,
+local owner and limits in docs/guides/luthier2.md. Use Submediant types and
+typed constructor dependencies through the owning Config. Test replacement
+through real execution, fresh state and unchanged defaults. Run family-study
+and hammer-study with --help first. Distinguish measurement-only paths from
+studio implementations and preserve the exact saved comparator.

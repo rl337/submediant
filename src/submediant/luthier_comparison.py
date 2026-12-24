@@ -9,6 +9,12 @@ import stat
 import wave
 import numpy as np
 from .component_model import integer
+from .guitar_candidate import GuitarPhysicsCompiler
+from .luthier_family_measurement import FamilyMeasurement
+from .luthier_family_config import FamilyBindings
+from .luthier_family_trial import FamilyTrial
+from .luthier_hammer_study import HammerStudy
+from .luthier_hammer_trial import HammerTrial
 from .reference_energy_bands import ReferenceBandAnalyzer, ReferenceBandConfig
 
 
@@ -163,7 +169,7 @@ class LuthierComparison:
         return result
 
 
-class LuthierConfig(ReferenceBandConfig):
+class LuthierConfig(FamilyBindings, ReferenceBandConfig):
     """Compose injected, report-only comparison of explicitly prepared clips (lut-07).
 
     Subclass the owning get_* hooks to replace implementations or options.
@@ -173,6 +179,7 @@ class LuthierConfig(ReferenceBandConfig):
     dependencies, not this Config or its injector.
 
     Extension hooks and default providers:
+        * ``get_hammer_study_class()`` and ``get_hammer_trial_class()`` own L2-H01.
         * ``get_comparison_class()``: ``LuthierComparison``.
         * ``get_comparison_options()``: ``ComparisonOptions()``.
 
@@ -181,9 +188,19 @@ class LuthierConfig(ReferenceBandConfig):
         >>> type(config.get_comparison_options()).__name__
         'ComparisonOptions'
     """
+    def get_family_trial_class(self): return FamilyTrial
+    def get_family_measurement_class(self): return FamilyMeasurement
+    def get_measurement_compiler_class(self): return GuitarPhysicsCompiler
+    def get_hammer_trial_class(self): return HammerTrial
+    def get_hammer_study_class(self): return HammerStudy
     def get_comparison_class(self): return LuthierComparison
     def get_comparison_options(self): return ComparisonOptions()
     def configure(self):
         super().configure()
         self.register_instance(ComparisonOptions, self.get_comparison_options())
         self.register(LuthierComparison, self.get_comparison_class(), singleton=True)
+        self.register(GuitarPhysicsCompiler, self.get_measurement_compiler_class(), singleton=True)
+        self.register(FamilyMeasurement, self.get_family_measurement_class(), singleton=True)
+        self.register(FamilyTrial, self.get_family_trial_class(), singleton=True)
+        self.register(HammerStudy, self.get_hammer_study_class(), singleton=True)
+        self.register(HammerTrial, self.get_hammer_trial_class(), singleton=True)
