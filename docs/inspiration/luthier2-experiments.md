@@ -192,7 +192,7 @@ rate control and explicit decimation. Piano felt already has its own exponent,
 ## Integration and validation inventory
 
 A working component and a verified hypothesis are separate milestones.
-H01, F01, B01 and C01 have paired verdicts. The other entries describe
+H01, F01, B01, C01 and S02 have paired verdicts. The other entries describe
 integration and regression coverage, with the broader hypotheses still open.
 
 | Rank | Feature and source | Hypothesis and deciding measurement | State |
@@ -206,7 +206,7 @@ integration and regression coverage, with the broader hypotheses still open.
 | 7 | Two bridge directions, Pajupilli | Rotated attachments change decay splitting. Compare both axes and zero rotation. | Cedar and mechanical adapter, cross-axis test |
 | 8 | Sparse bridge pins, Resonant Grand | Interpolation preserves cross-port phase. Sweep held-out pins, simultaneous loads, processing time and peak memory. | B01 transfer and phase verified, timing and memory open |
 | 9 | Anti-alias filtering, DustyTable | Filtering reduces folded force energy at equal latency. Check group delay, impulse and tail beyond the contact budget. | C01 rejection verified above 14 kHz, perceptual testing open |
-| 10 | Bow surface memory, PMS | Rest duration changes slip onset. Ablate torsion and heat independently, measure work and recovery. | Bowed contact channel, cooling tested |
+| 10 | Bow surface memory, PMS | Rest duration changes slip onset. Ablate torsion and heat independently, measure work and recovery. | S02 onset and recovery verified on prescribed drive |
 | 11 | Multi-contact ribbon, FrankenSim | Shared compliance redistributes force. Check nonnegative loads, lift and force balance. | Compliant support allocation, lift tested |
 | 12 | Panel, ribs and cavity, Resonant Grand | Changing rib stiffness moves bridge mobility peaks. Compare existing plate network with and without localized reinforcement. | Ribbed plate and air, geometry sensitivity tested |
 | 13 | Component faults, PMS | Tuning, excitation, noise and structural changes remain independently controllable. Test seed replay and live transition discontinuities. | Static controls, live transitions open |
@@ -341,3 +341,50 @@ The frozen baseline SHA-256 is
 The [guide](../guides/luthier2.md) describes exact replay and opt-in
 equipment integration. Tests inject unchanged controls to prove both
 hypotheses are refuted when the intervention is absent.
+
+## L2-S01 and S02 — rosin memory and slip onset
+
+S01 froze the [native contact measurement](../../src/submediant/luthier_rosin_study.py)
+at reverse speeds of .09 and .14 m/s. All eight cases with torsional
+admittance already hit the reference frame. The reduction hypothesis was
+inconclusive at that resolution. The zero-admittance .14 m/s cold case
+also landed on a frame boundary. We kept S01 separate and froze a
+[wider grid](../../src/submediant/luthier_rosin_grid.py) before writing
+the candidate. Both grids are development data.
+
+S02 required halving summed absolute onset error in frames with torsional
+admittance .08, preserving onset with zero admittance, and keeping each
+error within one frame. Drive work could change by at most 2% per case.
+Cooling error had to stay within 1e-10 normalized units. The longer rest
+had to delay onset by at least one frame with heat and leave it unchanged
+with heating disabled.
+
+At 24 kHz, drive at .6 m/s for 400 ms under 1 N, lift for 10 or 480 ms,
+then reverse for 20 ms at .061, .067, .073, .081, .097 or .123 m/s.
+Integrate force times prescribed speed over the reverse stroke for work
+in joules. Each model starts its reference from its own recovered heat.
+Solve for the crossing of the continuous sticking force and cooling
+friction cap, then round up to a frame end. This isolates integration
+error from differences in warmup. The nearest crossing was more than
+.01 frame from an edge, well beyond the 1e-12 s solver allowance.
+
+The [candidate](../../src/submediant/luthier_rosin_trial.py) advances
+sticking force exponentially under constant velocity. It retains a
+frame-based sliding and heating estimate. Results cover 12 cases per row.
+
+| Admittance | Heating gain | Total error before → after (frames) | Extra frames after long rest |
+|---:|---:|---:|---:|
+| 0 | 0 | 0 → 0 | 0 |
+| 0 | 6 | 0 → 0 | 2–4 |
+| .08 | 0 | 10 → 0 | 0 |
+| .08 | 6 | 8 → 0 | 3–29 |
+
+Verified for S02. Maximum absolute work change was 0.086% and maximum
+cooling error was below 3e-15. Thermal memory already existed. This checks
+numerical timing under prescribed motion. It cannot establish real rosin
+parameters, string feedback, or acoustic fidelity.
+
+Frozen baseline SHA-256 values
+
+- S01 `3d3161ca50534abf29a9d68db05873d01b193c1bbe34f4d82bc05c8ad694403b`
+- S02 `083a6e9005a1db32f02ac0ac9bf3fe7c69dd8af4e4300c39676e1ef14d847a89`

@@ -15,6 +15,9 @@ from .luthier_family_config import FamilyBindings
 from .luthier_family_trial import FamilyTrial
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
+from .luthier_rosin_study import RosinMeasurement
+from .luthier_rosin_grid import RosinGrid
+from .luthier_rosin_trial import RosinDesign, RosinTrial
 from .reference_energy_bands import ReferenceBandAnalyzer, ReferenceBandConfig
 
 
@@ -188,6 +191,9 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
         >>> type(config.get_comparison_options()).__name__
         'ComparisonOptions'
     """
+    def get_rosin_trial_class(self): return RosinTrial
+    def get_rosin_design_class(self): return RosinDesign
+    def get_rosin_measurement_class(self): return RosinGrid
     def get_family_trial_class(self): return FamilyTrial
     def get_family_measurement_class(self): return FamilyMeasurement
     def get_measurement_compiler_class(self): return GuitarPhysicsCompiler
@@ -201,6 +207,9 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
         self.register(LuthierComparison, self.get_comparison_class(), singleton=True)
         self.register(GuitarPhysicsCompiler, self.get_measurement_compiler_class(), singleton=True)
         self.register(FamilyMeasurement, self.get_family_measurement_class(), singleton=True)
+        self.register(RosinDesign,self.get_rosin_design_class(),singleton=True)
+        self.register(RosinTrial,self.get_rosin_trial_class(),singleton=True)
+        self.register(RosinMeasurement,self.get_rosin_measurement_class(),singleton=True)
         self.register(FamilyTrial, self.get_family_trial_class(), singleton=True)
         self.register(HammerStudy, self.get_hammer_study_class(), singleton=True)
         self.register(HammerTrial, self.get_hammer_trial_class(), singleton=True)

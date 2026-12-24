@@ -104,6 +104,13 @@ class RosinContact:
         self.surface = surface
         self.cooling = math.exp(-1/(RATE*surface.cooling_s))
 
+    def _response(self, displacement, speed_m_s, limit):
+        s = self.surface
+        trial = s.stiffness_n_m*(displacement+speed_m_s/RATE)
+        force = min(limit,max(-limit,trial/(1+s.stiffness_n_m*s.torsional_admittance/RATE)))
+        slip = speed_m_s-s.torsional_admittance*force
+        return force, slip-(force/s.stiffness_n_m-displacement)*RATE
+
     def advance(self, state: SurfaceState, normal_n, speed_m_s):
         s = self.surface
         state.temperature *= self.cooling
@@ -111,10 +118,7 @@ class RosinContact:
             state.displacement = 0.
             return 0.
         limit = normal_n*(.25+.45/(1+state.temperature))
-        trial = s.stiffness_n_m*(state.displacement+speed_m_s/RATE)
-        force = min(limit,max(-limit,trial/(1+s.stiffness_n_m*s.torsional_admittance/RATE)))
-        slip = speed_m_s-s.torsional_admittance*force
-        sliding = slip-(force/s.stiffness_n_m-state.displacement)*RATE
+        force, sliding = self._response(state.displacement,speed_m_s,limit)
         state.temperature += s.heat_gain*abs(force*sliding)/RATE
         state.displacement = force/s.stiffness_n_m
         return force

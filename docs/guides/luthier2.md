@@ -190,3 +190,31 @@ band begins at 14 kHz, and the transition includes the 12 kHz output
 Nyquist frequency. C01 makes no assertion about the transition band.
 
 [See the paired results and limits](../inspiration/luthier2-experiments.md).
+
+## Bow surface memory
+
+[PMS bowed string](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bowed_string.rs#L625)
+inspired frictional heating and cooling during lift. Submediant's
+`ExponentialRosin` integrates sticking force under prescribed motion
+in the existing contact noise channel. It leaves the tonal source alone.
+The [study log](../inspiration/luthier2-experiments.md) explains the
+first grid's resolution limit and the S02 decision rule.
+
+```sh
+python scripts/instrument_study.py luthier rosin-study --output build/s02-before.json
+python scripts/instrument_study.py luthier rosin-study --baseline build/s02-before.json --output build/s02-after.json
+```
+
+Use fresh paths for each pair. The trial resolves the design through
+`LuthierConfig.get_rosin_design_class`. To audition the solver in an
+opt-in equipment session, select it through the equipment config.
+
+```python
+from submediant.luthier_equipment import FamilyEquipmentConfig
+from submediant.luthier_rosin_trial import ExponentialRosin
+
+
+class BowWorkshop(FamilyEquipmentConfig):
+    def get_rosin_contact_class(self):
+        return ExponentialRosin
+```
