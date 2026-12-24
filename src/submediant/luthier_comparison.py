@@ -18,6 +18,9 @@ from .luthier_hammer_trial import HammerTrial
 from .luthier_rosin_study import RosinMeasurement
 from .luthier_rosin_grid import RosinGrid
 from .luthier_rosin_trial import RosinDesign, RosinTrial
+from .luthier_equipment import RibbonCompliance, RibbonLoad
+from .luthier_ribbon_trial import FlexibleRibbon, RibbonTrial
+from .luthier_ribbon_study import RibbonMeasurement
 from .reference_energy_bands import ReferenceBandAnalyzer, ReferenceBandConfig
 
 
@@ -191,6 +194,10 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
         >>> type(config.get_comparison_options()).__name__
         'ComparisonOptions'
     """
+    def get_ribbon_trial_class(self): return RibbonTrial
+    def get_ribbon_load_class(self): return FlexibleRibbon
+    def get_ribbon_compliance(self): return RibbonCompliance()
+    def get_ribbon_measurement_class(self): return RibbonMeasurement
     def get_rosin_trial_class(self): return RosinTrial
     def get_rosin_design_class(self): return RosinDesign
     def get_rosin_measurement_class(self): return RosinGrid
@@ -207,6 +214,10 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
         self.register(LuthierComparison, self.get_comparison_class(), singleton=True)
         self.register(GuitarPhysicsCompiler, self.get_measurement_compiler_class(), singleton=True)
         self.register(FamilyMeasurement, self.get_family_measurement_class(), singleton=True)
+        self.register_instance(RibbonCompliance,self.get_ribbon_compliance())
+        self.register(RibbonLoad,self.get_ribbon_load_class(),singleton=True)
+        self.register(RibbonTrial,self.get_ribbon_trial_class(),singleton=True)
+        self.register(RibbonMeasurement,self.get_ribbon_measurement_class(),singleton=True)
         self.register(RosinDesign,self.get_rosin_design_class(),singleton=True)
         self.register(RosinTrial,self.get_rosin_trial_class(),singleton=True)
         self.register(RosinMeasurement,self.get_rosin_measurement_class(),singleton=True)

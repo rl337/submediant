@@ -64,16 +64,33 @@ class BowSurface:
         number(self.heat_gain,0,20,'friction heating')
 
 
+@dataclass(frozen=True)
+class RibbonCompliance:
+    local_n_m: float = 2000.
+    neighbor_n_m: float = 750.
+
+    def __post_init__(self):
+        number(self.local_n_m,1.,1e6,'ribbon support stiffness')
+        number(self.neighbor_n_m,0.,1e6,'ribbon transverse stiffness')
+
+
 class RibbonLoad:
     """Distribute total force among parallel compliant unilateral supports."""
     implementation_id = 'submediant.ribbon-load-v1'
 
-    def distribute(self, total_n, gaps_m, stiffness_n_m):
+    def stroke_pressure(self, current, active, frames, definition):
+        return current
+
+    def _supports(self, total_n, gaps_m, stiffness_n_m):
         number(total_n,0,20,'normal force')
         gaps, k = np.asarray(gaps_m,float), np.asarray(stiffness_n_m,float)
         require(gaps.shape == k.shape and gaps.ndim == 1 and 0 < len(k) <= 32
                 and np.isfinite(gaps).all() and np.isfinite(k).all() and min(k)>0,
                 'Invalid ribbon supports')
+        return gaps, k
+
+    def distribute(self, total_n, gaps_m, stiffness_n_m):
+        gaps, k = self._supports(total_n,gaps_m,stiffness_n_m)
         active = np.ones(len(k),dtype=bool)
         while active.any():
             height = (total_n+k[active]@gaps[active])/k[active].sum()
@@ -154,7 +171,10 @@ class SurfaceContactNoise(BowContactNoise):
                     if len(active)>1 and note in active:
                         stiffness = [1000.+2000.*n.bow.pressure.as_dsp_float() for n in active]
                         weights = self.ribbon.distribute(1.,np.zeros(len(active)),stiffness)
-                        pressure[lo-span.frames[0]:hi-span.frames[0]] *= weights[active.index(note)]
+                        section = slice(lo-span.frames[0],hi-span.frames[0])
+                        total = self.ribbon.stroke_pressure(pressure[section],active,
+                                                            span.frames[section],self.definition)
+                        pressure[section] = total*weights[active.index(note)]
             load[span.indices] = pressure
             speed[span.indices] = (.05+.6*note.velocity)*(-1 if note.gesture and note.gesture.direction=='up' else 1)
         for i,(force,velocity) in enumerate(zip(load,speed)):
@@ -183,12 +203,14 @@ class FamilyEquipmentConfig(FamilyBindings, EquipmentStudioConfig):
     def get_bowed_contact_factory_class(self): return SurfaceContactFactory
     def get_bow_surface(self): return BowSurface()
     def get_rosin_contact_class(self): return RosinContact
+    def get_ribbon_compliance(self): return RibbonCompliance()
     def get_ribbon_load_class(self): return RibbonLoad
 
     def configure(self):
         super().configure()
         self.register_instance(BowSurface,self.get_bow_surface())
         self.register(RosinContact,self.get_rosin_contact_class(),singleton=True)
+        self.register_instance(RibbonCompliance,self.get_ribbon_compliance())
         self.register(RibbonLoad,self.get_ribbon_load_class(),singleton=True)
 
 

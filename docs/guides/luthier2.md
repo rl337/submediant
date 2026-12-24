@@ -218,3 +218,21 @@ class BowWorkshop(FamilyEquipmentConfig):
     def get_rosin_contact_class(self):
         return ExponentialRosin
 ```
+
+## Flexible ribbon
+
+The [FrankenSim multi-contact concept](../inspiration/luthier2-experiments.md)
+motivated shared bow loading. RB01 uses an independently formulated
+Submediant spring network. No upstream solver or data is required.
+Run `luthier ribbon-study --output build/rb01-before.json` then
+`luthier ribbon-study --baseline build/rb01-before.json --output build/rb01-after.json`
+via `python scripts/instrument_study.py`.
+
+For equipment, override `FamilyEquipmentConfig.get_ribbon_load_class` to
+return `FlexibleRibbon` from `submediant.luthier_ribbon_trial`. Override
+`get_ribbon_compliance` to supply a `RibbonCompliance` value. The contact
+channel uses the mean of the two clipped pressure curves as the shared
+load, treating unit pressure as 1 N. Playback assumes equal gaps on
+adjacent double stops and keeps the single-string path. Larger groups and
+nonzero clearances are mechanical studies only. The default equipment
+retains the existing pressure treatment.

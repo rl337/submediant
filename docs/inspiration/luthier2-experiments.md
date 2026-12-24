@@ -192,7 +192,7 @@ rate control and explicit decimation. Piano felt already has its own exponent,
 ## Integration and validation inventory
 
 A working component and a verified hypothesis are separate milestones.
-H01, F01, B01, C01 and S02 have paired verdicts. The other entries describe
+H01, F01, B01, C01, S02 and RB01 have paired verdicts. The other entries describe
 integration and regression coverage, with the broader hypotheses still open.
 
 | Rank | Feature and source | Hypothesis and deciding measurement | State |
@@ -207,7 +207,7 @@ integration and regression coverage, with the broader hypotheses still open.
 | 8 | Sparse bridge pins, Resonant Grand | Interpolation preserves cross-port phase. Sweep held-out pins, simultaneous loads, processing time and peak memory. | B01 transfer and phase verified, timing and memory open |
 | 9 | Anti-alias filtering, DustyTable | Filtering reduces folded force energy at equal latency. Check group delay, impulse and tail beyond the contact budget. | C01 rejection verified above 14 kHz, perceptual testing open |
 | 10 | Bow surface memory, PMS | Rest duration changes slip onset. Ablate torsion and heat independently, measure work and recovery. | S02 onset and recovery verified on prescribed drive |
-| 11 | Multi-contact ribbon, FrankenSim | Shared compliance redistributes force. Check nonnegative loads, lift and force balance. | Compliant support allocation, lift tested |
+| 11 | Multi-contact ribbon, FrankenSim | Shared compliance redistributes force. Check nonnegative loads, lift and force balance. | RB01 static load and lift verified, double-stop playback tested |
 | 12 | Panel, ribs and cavity, Resonant Grand | Changing rib stiffness moves bridge mobility peaks. Compare existing plate network with and without localized reinforcement. | Ribbed plate and air, geometry sensitivity tested |
 | 13 | Component faults, PMS | Tuning, excitation, noise and structural changes remain independently controllable. Test seed replay and live transition discontinuities. | Static controls, live transitions open |
 | 14 | Room selection, Pajupilli | Varying capture changes early arrivals while dry mechanics remain identical. Check dry hashes and directional delays. | Room authoring, dry chain separate |
@@ -388,3 +388,31 @@ Frozen baseline SHA-256 values
 
 - S01 `3d3161ca50534abf29a9d68db05873d01b193c1bbe34f4d82bc05c8ad694403b`
 - S02 `083a6e9005a1db32f02ac0ac9bf3fe7c69dd8af4e4300c39676e1ef14d847a89`
+
+## L2-RB01 — shared ribbon compliance
+
+**Hypothesis.** Adding local and neighboring ribbon springs should reduce the
+sum of per-case maximum force errors by at least 90% against the discrete
+flexible-ribbon equilibrium. Every case must match the loaded contacts
+(above 1e-9 N), keep force error within 1e-9 N, avoid negative forces
+and conserve the applied load within 1e-11 N.
+
+**Frozen comparison.** The [study](../../src/submediant/luthier_ribbon_study.py)
+measured the rigid head over compliant supports at 0, .15, .45, 1 and 2 N.
+Four ordered layouts cover equal gaps, tilted contact and uneven groups of
+three and four strings. The reference enumerates loaded subsets, solves
+head travel and local deflections, then checks compression and clearance.
+It uses 2000 N/m local springs and 750 N/m between adjacent sections.
+Baseline SHA-256 `e45d5436f0141c34c2593f3d147e453cf78ab6ab021e79868344cc2682ac849b`.
+
+**Intervention and result.** [FlexibleRibbon](../../src/submediant/luthier_ribbon_trial.py)
+eliminates local deflections and solves for contact forces, removing
+tensile contacts and checking lifted supports. Across 20 cases the maximum
+force error fell from .28543 N to 3.34e-16 N or less. Four incorrect
+contact decisions fell to zero. Maximum load imbalance was 4.45e-16 N
+or less. For example, with .25 mm clearance at .45 N the second string
+carried .06591 N instead of remaining unloaded.
+
+Verified for the specified static spring model. This is a numerical
+comparison with an independent solution of the same equations. It does
+not measure real hair stiffness, bow dynamics or tone.
