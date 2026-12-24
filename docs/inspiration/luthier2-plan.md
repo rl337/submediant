@@ -12,7 +12,7 @@ Record active assignments here before a long run. Include the owner, base SHA, s
 
 ### Active assignments
 
-No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. Their records include the scope and replay instructions.
+No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. Their records include the scope and replay instructions.
 
 ### Closing a checkbox
 
@@ -32,7 +32,7 @@ These are proposed reuse relationships, not restrictions on independent research
 |---|---|---|
 | WIND01 | AIR01 WIND02 WIND03 WIND08 REF01 REF02 XA02 XA04 P12a P14a P42a P42b P56a P57a P58a P60a P62a P76a P77a | Complex pressure and volume flow, area and length controls |
 | AIR01 | AIR02 AIR03 AIR04 AIR05 AIR06 WIND04 WIND05 WIND06 MOVE23 XA01 XA12 P25a P65a P66a P66b P70a P70b | Matched pitch and explicit branches |
-| AIR02 | XA03 P40a P40b P67a P67b P68a P68b P69a P69b | Jet onset |
+| AIR02 | XA03 P40a P40b P67a P67b P68a P68b P69a P69b | Jet onset measurements and fixed timing control. AIR02 refuted the transit correction. |
 | AIR03 | XA05 P43a P43b P71a P71b P74a P74b P75a P75b | Reed closure and pressure return |
 | AIR04 | XA08 MOVE24 P13a P54a P54b P61a | Valve states |
 | AIR05 | XA06 XA10 XA11 | Shared air supply |
@@ -84,9 +84,9 @@ The number matches the row within each linked table. The tables contain the comp
 ### [Strings](luthier2-review-strings.md#ranked-experiments)
 
 - [x] STR01 Test a saddle-fixed hand across six courses and four frets. Inspect signed pluck nulls before pickup weighting. [Verified](luthier2-hand.md)
-- [ ] STR02 Measure old motion removed at finger landing, then finite pull and release.
+- [x] STR02 Measure old motion removed at finger landing, then finite pull and release. [Verified](luthier2-landing.md)
 - [x] STR03 Measure signed transfer to an idle string and loading of the donor against G02. [Verified](luthier2-transfer.md)
-- [ ] STR04 Close the single-string bow loop and map onset and loss of stable slip.
+- [x] STR04 Close the single-string bow loop and map onset and loss of stable slip. [Verified](luthier2-slip.md)
 - [ ] STR05 Locate the bass board collision threshold and measure decay.
 - [ ] STR06 Measure hair shear along the contact with RB01 normal load held fixed.
 - [ ] STR07 Validate paired-course beating, then pedal retuning of a ringing harp string.
@@ -94,7 +94,7 @@ The number matches the row within each linked table. The tables contain the comp
 ### [Struck instruments](luthier2-review-struck.md#ranked-experiments)
 
 - [x] HIT01 Compare second hammer impulses at opposite wire velocities and equal displacement. [Verified](luthier2-contact-results.md#hit01--second-hammer-impulse)
-- [ ] HIT02 Test moving mallet contact against fitted pulses over tip hardness and speed.
+- [x] HIT02 Test moving mallet contact against fitted pulses over tip hardness and speed. [Verified](luthier2-mallet.md)
 - [x] HIT03 Predict tom nodes with a finite spatial force before adding shell or air. [Verified](luthier2-contact-results.md#hit03--finite-tom-strike)
 - [ ] HIT04 Separate common and differential decay of two bridge-coupled wires.
 - [ ] HIT05 Measure partial-specific damping at fractional pedal positions.
@@ -106,7 +106,7 @@ The number matches the row within each linked table. The tables contain the comp
 ### [Air, voice and electronics](luthier2-review-air.md#ranked-experiments)
 
 - [x] AIR01 Match the first resonance and predict held-out peaks with explicit tone holes. [Verified](luthier2-holes.md)
-- [ ] AIR02 Compare jet travel time and prescribed onset under breath ramps.
+- [x] AIR02 Compare jet travel time and prescribed onset under breath ramps. [Refuted](luthier2-jet.md)
 - [ ] AIR03 Vary reed contact progressively at fixed bore and pressure.
 - [ ] AIR04 Compare valve crossfades and power-normalized return through partial openings.
 - [ ] AIR05 Measure demand on a sounding pipe or drone through a shared air supply.

@@ -334,5 +334,9 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [MOVE02](../inspiration/luthier2-reach.md) | `reach-study` | Straight-line travel and recovery |
 | [WIND01](../inspiration/luthier2-bore.md) | `bore-study` | Passive cylinders and complex impedance |
 | [AIR01](../inspiration/luthier2-holes.md) | `holes-study` | Ideal side tubes and held-out resonances |
+| [STR02](../inspiration/luthier2-landing.md) | `landing-study` | One ringing partial and a separate spring pick from rest |
+| [STR04](../inspiration/luthier2-slip.md) | `slip-study` | Reflected velocity and a point bow on a lossless string |
+| [HIT02](../inspiration/luthier2-mallet.md) | `mallet-study` | Moving contact on a four-mode bar |
+| [AIR02](../inspiration/luthier2-jet.md) | `jet-study` | Attack clocks against Pajupilli. Travel correction refuted |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

@@ -59,7 +59,7 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 * Our kit hits lack an interacting wire bed and two contacting hat rims. A mallet pulse with a fixed shape cannot distinguish a change in contact duration from a change in the bar.
 * We lack native jet transit, bore-specific reed reflection, returning valve paths, free-reed clearance, wind-driven drones and a nasal junction. Output-level breath wander and a pressure change inside a feedback loop need different controls.
 
-**Local evidence.** [STR01](luthier2-hand.md) isolates saddle distance. [STR03](luthier2-transfer.md) measures receiver loading.
+**Local evidence.** [STR01](luthier2-hand.md) isolates saddle distance. [STR03](luthier2-transfer.md) measures receiver loading. [STR02](luthier2-landing.md) tests selective damping and release separately. [STR04](luthier2-slip.md) recovers slip regimes with two velocity returns. [HIT02](luthier2-mallet.md) compares a moving contact with the fitted pulse.
 
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
@@ -77,7 +77,7 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 * There is no equivalent construction path for side holes, pad clearance, lip swept flow, upstream tract, through-plate tongue flow, shared organ chest or singer cycle variation. Each needs a distinct control.
 * A01 checks onset grouping. It leaves the source’s moving radiation pattern and directional cancellation untested.
 
-**Local evidence.** [STR03](luthier2-transfer.md) checks signed transfer and [HIT03](luthier2-contact-results.md) checks finite membrane excitation.
+**Local evidence.** [STR03](luthier2-transfer.md) checks signed transfer and [HIT03](luthier2-contact-results.md) checks finite membrane excitation. [STR02](luthier2-landing.md) tests a compliant pick and [HIT02](luthier2-mallet.md) a moving mallet. In [AIR02](luthier2-jet.md) we ran the pinned flute directly. At all three ramp speeds, the longer jet gave earlier attack, opposite the isolated travel correction. Retain the fixed clock for [WIND05](luthier2-plan.md#wind-comparisons) and separate growth from transit.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 

@@ -23,6 +23,10 @@ from .luthier_limb_study import LimbStudyConfig
 from .luthier_holes_study import HolesStudyConfig
 from .luthier_reach_study import ReachStudyConfig
 from .luthier_transfer_study import TransferStudyConfig
+from .luthier_slip_study import SlipStudyConfig
+from .luthier_landing_study import LandingStudyConfig
+from .luthier_mallet_study import MalletStudyConfig
+from .luthier_jet_trial import JetStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
 from .luthier_rosin_study import RosinMeasurement
@@ -199,7 +203,11 @@ class LuthierComparison:
         return result
 
 
-class LuthierConfig(TransferStudyConfig, ReachStudyConfig, HolesStudyConfig, LimbStudyConfig, HandStudyConfig, BoreStudyConfig, FamilyBindings, ReferenceBandConfig):
+class LuthierConfig(
+    JetStudyConfig, MalletStudyConfig, LandingStudyConfig, SlipStudyConfig,
+    TransferStudyConfig, ReachStudyConfig, HolesStudyConfig, LimbStudyConfig,
+    HandStudyConfig, BoreStudyConfig, FamilyBindings, ReferenceBandConfig,
+):
     """Compose injected, report-only comparison of explicitly prepared clips (lut-07).
 
     Subclass the owning get_* hooks to replace implementations or options.
@@ -260,6 +268,10 @@ class LuthierConfig(TransferStudyConfig, ReachStudyConfig, HolesStudyConfig, Lim
     def get_comparison_options(self): return ComparisonOptions()
     def configure(self):
         super().configure()
+        self.configure_jet()
+        self.configure_mallet()
+        self.configure_landing()
+        self.configure_slip()
         self.configure_transfer()
         self.configure_reach()
         self.configure_holes()
