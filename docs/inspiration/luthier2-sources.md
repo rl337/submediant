@@ -1,10 +1,12 @@
 # Luthier2 project and reference register
 
-Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers five original projects, 23 earlier additions and 25 [GitHub search studies](#github-instrument-search), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
+Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 77 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
 
 **How to update this record.** When a study uncovers a project, add a block under its name with a description, repository revision, source location, referring citation, finding and evidence status. For each gap describe the difference on the affected Submediant path, why it matters and how to test it. Link the resulting experiment and verdict back here. Keep earlier revisions and failed results when the finding changes. For a dataset add origin, version, rights, units, controls, preparation, hashes, storage or recovery instructions and limitations. Commit and push the update to `exploration/luthier2` with that study so it survives the session.
 
 **Evidence key.** “Source” means the linked implementation was inspected. “Lead” means the item still needs confirmation. “R01” refers to a prior single-example calibration. Gaps identify capabilities or comparisons missing from a particular path. Only a paired experiment can establish improvement. License notes are starting points for review. Consult the pinned source before reuse.
+
+For the latest studies jump to [brass](#brass-players-bores-and-measurement), [flutes](#flutes-and-pipes), [clarinet and free reeds](#single-reeds-free-reeds-and-air-columns), [oboe and bassoon](#double-reeds-and-narrow-bores) or the [wind comparison plan](luthier2-review-air.md#first-comparisons-for-brass-and-woodwinds).
 
 Jump to the [original projects](#original-projects), [strings and keyboards](#string-keyboard-and-contact-models), [bores](#bores-and-controls), [modes and estimation](#mode-shapes-estimation-and-propagation), [plate and circuit references](#second-round-from-jaxdiffmodal-and-chowdsp_wdf) or [additional air and electronic sources](#additional-air-and-electronic-sources).
 
@@ -704,7 +706,373 @@ An embedded drum module combines a phase accumulator with phase modulation. Its 
 
 **Next check.** Hold the carrier increment fixed while changing modulation depth, then sweep increment alone. Compare the estimator with the logged carrier. Reject it as a tension diagnostic if sideband motion mimics a glide.
 
+## Brass and woodwind search
+
+These 24 additional studies cover instrument algorithms, measurement tools, geometry and negative controls. The [wind comparison plan](luthier2-review-air.md#first-comparisons-for-brass-and-woodwinds) connects them to the original air studies. Go directly to [brass](#brass-players-bores-and-measurement), [shared wind designs](#shared-wind-designs), [flutes](#flutes-and-pipes), [single and free reeds](#single-reeds-free-reeds-and-air-columns), [double reeds](#double-reeds-and-narrow-bores), [brass data](#brass-geometry-and-response-data) or [woodwind data](#woodwind-geometry-controls-and-reed-references).
+
+GitHub discovery used repository descriptions and README searches, followed by source and bibliography checks. Search phrases included `"brass" "waveguide"`, `"input impedance" trumpet in:readme`, `"brass instrument" in:readme impedance`, `"brass" "Webster" in:readme acoustics`, `"lip reed" in:readme synthesis`, `"physical modeling" clarinet`, `"physical modelling" flute`, `"physical modeling" saxophone`, `"tonehole" impedance in:readme`, `"double reed" in:readme synthesis oboe` and `"bassoon" "physical modelling" in:readme`. Search terms do not establish instrument type. A vocal tract can appear under “trombone” and a physical model can be disabled in a preset.
+
+## Brass players, bores and measurement
+
+### Chimera Brass
+
+[Repository](https://github.com/Alchemist-Aloha/Chimera-Brass/tree/bae38435424bce955c88c377db1a4185c93597cd) · [Source](https://github.com/Alchemist-Aloha/Chimera-Brass/blob/bae38435424bce955c88c377db1a4185c93597cd/src/dsp/bore.js#L64-L86) · MIT code, assets separately licensed
+
+A browser trumpet and trombone laboratory. The trumpet closes the current ports before switching paths. An unused valve loop stays sealed and advances its stored waves. The [slide](https://github.com/Alchemist-Aloha/Chimera-Brass/blob/bae38435424bce955c88c377db1a4185c93597cd/src/dsp/slide-bore.js#L29-L48) adds twice the hand travel to the bore and rate-limits playing and tuning slides separately.
+
+**Submediant gaps**
+
+* Our [brass proposal](luthier2-review-air.md#brass-and-lip-driven-drones) needs an alternative to lossless scattering during constriction. At equal impedances the matrix has eigenvalues 1 and 2r−1. At r = ½ it eliminates the differential wave. A passive valve can therefore lose energy even without a leak.
+* A pitch curve alone has no memory of air trapped in a bypass. Clearing the unused path will alter a rapid second press.
+
+**Next check.** Drive common and differential pulses separately. Account for incident, returned, stored and dissipated energy at both ports. Reopen a preloaded loop after two waits. Check the first return against a sealed-delay control. For trombone, 10 mm of hand travel must add 20 mm of acoustic path before end corrections.
+
+### Margaret Hopkins’ trumpet continuation examples
+
+[Repository](https://github.com/MargaretHopkins/MA_thesis_2023/tree/31da66f5a3c714c486ee81b625f183cfb5529a81) · [Source](https://github.com/MargaretHopkins/MA_thesis_2023/blob/31da66f5a3c714c486ee81b625f183cfb5529a81/annotated_example_bifurcation/equations.m#L68-L85) · No top-level license located
+
+The [2023 thesis examples](https://github.com/MargaretHopkins/MA_thesis_2023/blob/31da66f5a3c714c486ee81b625f183cfb5529a81/README.md#L1-L13) use Manlab to follow equilibrium as mouth pressure changes, locate a Hopf bifurcation and initialize continuation of a periodic solution. The bore uses complex modal coordinates.
+
+**Submediant gaps**
+
+* A detector that waits for an audible attack mixes growth time, noise floor and ramp speed with the pressure where an oscillation first becomes unstable. These are distinct observables for lip and reed models.
+
+**Next check.** Compare the sign of small perturbation growth on either side of a continued threshold. Reduce ramp speed and seed amplitude separately. Report the stable register as well as threshold pressure and distinguish hysteresis from finite attack delay.
+
+### PeakPickingTools
+
+[Repository](https://github.com/FredericAblitzer/PeakPickingTools/tree/89485c46ae5287f5248b9983a706f129877a24b0) · [Source](https://github.com/FredericAblitzer/PeakPickingTools/blob/89485c46ae5287f5248b9983a706f129877a24b0/PeakPickingTools.m#L855-L875) · MIT, check example data separately
+
+Frédéric Ablitzer’s MATLAB identification toolbox uses real and imaginary response components together to fit modal amplitudes. The [input contract](https://github.com/FredericAblitzer/PeakPickingTools/blob/89485c46ae5287f5248b9983a706f129877a24b0/README.md#L19-L23) expects frequency and a Cartesian response pair.
+
+**Submediant gaps**
+
+* The [air study](luthier2-review-air.md#ranked-experiments) needs complex residues and losses before a peak list can drive a feedback bore. A magnitude-only fit can get the phase at a reed or lip wrong.
+
+**Next check.** Recover two deliberately overlapping modes with known damping and complex residues. Hold out the intervening notch. Compare residuals on real and imaginary parts separately. Reject improvements confined to the fitted maxima.
+
+### SlideGuide
+
+[Repository](https://github.com/dwiddows/slideguide/tree/9bed57cab850e547f79215e1fd3a8e15780355b0) · [Source](https://github.com/dwiddows/slideguide/blob/9bed57cab850e547f79215e1fd3a8e15780355b0/horn-equation.js#L33-L82) · MIT
+
+A trombone position tool solves the Webster equation using logarithmic area slope and a rigid inlet with a pressure-release outlet. It can isolate a bell flare’s effect on resonance spacing before a radiation load is introduced.
+
+**Submediant gaps**
+
+* The existing [equipment path](../../src/submediant/equipment_model.py) cannot infer slide position from the combination of partial index, bell shape and bore length. Ideal Webster frequencies alone also cannot identify the absolute bore area.
+
+**Next check.** Multiply all areas by four with the same ideal terminations. The logarithmic slope and frequencies should stay fixed while the characteristic pressure-to-volume-flow impedance falls fourfold. Then vary flare alone and track the same partial.
+
+### Gabriel’s Horn
+
+[Repository](https://github.com/MichaelMcCulloch/Gabriels-Trombone/tree/fba660ed673d1959098d148ce9327e9d3c2f7abf) · [Source](https://github.com/MichaelMcCulloch/Gabriels-Trombone/blob/fba660ed673d1959098d148ce9327e9d3c2f7abf/src/exterior.rs#L332-L358) · MIT
+
+This Rust horn solver forms an exterior impedance matrix, checks reciprocity, then tests the smallest eigenvalue of its Hermitian part without repairing the matrix. It also [checks the boundary residual](https://github.com/MichaelMcCulloch/Gabriels-Trombone/blob/fba660ed673d1959098d148ce9327e9d3c2f7abf/src/exterior.rs#L305-L319).
+
+**Submediant gaps**
+
+* Our [spatial body study](../../src/submediant/luthier_spatial_body.py) observes radiation at points. A multimode bell also needs a load returning to the bore. Positive diagonal resistance alone can hide a combination of aperture modes that creates power.
+
+**Next check.** Inject a two-mode test impedance with positive diagonals and excessive mutual resistance. Require rejection on the negative-power eigenvector. Refine panels and frequency spacing before accepting a real bell load. Treat listener position separately.
+
+### Brazz
+
+[Repository](https://github.com/GreasyCratez/Brazz/tree/5c122f1f166f64498f68c04e12d691ee62b506aa) · [Source](https://github.com/GreasyCratez/Brazz/blob/5c122f1f166f64498f68c04e12d691ee62b506aa/src/br_engine.h#L754-L774) · MIT
+
+A hybrid synthesizer approximates brass brightness with a modulated delay, sample gradient and asymmetric saturation. This is a useful inexpensive comparator for nonlinear propagation.
+
+**Submediant gaps**
+
+* Our [instrument requests](../../src/submediant/physical_modeler.py#L101) have no way to separate brightness generated at the lips from amplitude-dependent travel inside a long bore. A final spectrum cannot localize the effect.
+
+**Next check.** Use the same entrance pulse at multiple amplitudes and lengths. Measure crest arrival relative to a low-amplitude control and harmonic buildup at intermediate stations. Reject an output-only effect as a propagation model if it fails the distance trend.
+
+### Simplified Trumpet Lab
+
+[Repository](https://github.com/drewsday/Simplified_Trumpet_Lab/tree/17bdf78055933df1a04ff564e603d651a76b98af) · [Source](https://github.com/drewsday/Simplified_Trumpet_Lab/blob/17bdf78055933df1a04ff564e603d651a76b98af/hose-o-phone.txt#L1-L7) · No top-level license located
+
+An OpenWInD teaching example pairs a mouthpiece spline and segmented hose with a [calculated impedance table](https://github.com/drewsday/Simplified_Trumpet_Lab/blob/17bdf78055933df1a04ff564e603d651a76b98af/hose-o-phone-calculated-impedance.csv#L1-L5). Its adjacent segment radii include steps. See the reference audit below before using the columns.
+
+**Submediant gaps**
+
+* An importer that merges equal axial coordinates can silently remove a radius jump. Confusing radius and diameter preserves some pitch ratios while corrupting the load felt by a player.
+
+**Next check.** Round-trip both radii at each junction. Compare stepped and smoothed profiles against an independently specified transfer matrix. Withhold absolute comparison until solver version, normalization and column meanings are confirmed.
+
+### calcimp-python
+
+[Repository](https://github.com/Yoshinobu-Ishizaki/calcimp-python/tree/2f31dd9bf51315858ff46847012564eece89e164) · [Source](https://github.com/Yoshinobu-Ishizaki/calcimp-python/blob/2f31dd9bf51315858ff46847012564eece89e164/calcimp/calcimp_wrapper.py#L12-L45) · No top-level license located
+
+A Python front end for a C wind impedance engine. Its [valve fixture](https://github.com/Yoshinobu-Ishizaki/calcimp-python/blob/2f31dd9bf51315858ff46847012564eece89e164/sample/trumpet_valve.xmen#L1-L32) uses named split and merge points, millimetres and bore diameters. The file illustrates intended routing. Successful parsing was not tested.
+
+**Submediant gaps**
+
+* A series of lengths cannot express an alternate route that rejoins the main line. Threading an extra length into every valve state can double-count the bypass.
+
+**Next check.** Verify the graph and dimensions first. Compare fully selected paths against separately assembled tubes with equivalent terminations. Report unsupported syntax instead of silently replacing a branch with a straight pipe.
+
+### calcimp-R
+
+[Repository](https://github.com/Yoshinobu-Ishizaki/calcimp-R/tree/8d4b96f608fa0f7f54fd5e22381f1fccdfd2d8ae) · [Source](https://github.com/Yoshinobu-Ishizaki/calcimp-R/blob/8d4b96f608fa0f7f54fd5e22381f1fccdfd2d8ae/R/calcimp.R#L144-L155) · MIT
+
+This related R package distinguishes simple open, unflanged and infinitely baffled pipe boundaries. Its [published validation](https://github.com/Yoshinobu-Ishizaki/calcimp-R/blob/8d4b96f608fa0f7f54fd5e22381f1fccdfd2d8ae/VALIDATION_RESULTS.md#L1-L14) compares components against an expected file. The Python and R packages share ancestry.
+
+**Submediant gaps**
+
+* A single length correction cannot validate the frequency-dependent magnitude and phase of a reflection across different bell surroundings. Agreement between ports alone does not validate the boundary physics.
+
+**Next check.** For the same cylinder compare input impedance and reflected pulse under each load. Check the ideal low-frequency limit and passive reflected power. Use a separate radiation calculation to decide between the two physical terminations.
+
+### Virtual Trumpet
+
+[Repository](https://github.com/t012093/virtual-trumpet/tree/8695404f51371b31fe4d9337cf2ccfd7ab9ecb81) · [Source](https://github.com/t012093/virtual-trumpet/blob/8695404f51371b31fe4d9337cf2ccfd7ab9ecb81/Source/Core/SynthEngine.cpp#L33-L49) · No top-level license located
+
+A design repository with an [annotated brass bibliography](https://github.com/t012093/virtual-trumpet/blob/8695404f51371b31fe4d9337cf2ccfd7ab9ecb81/11_references_and_open_questions.md#L3-L28). The inspected engine scales a sine by breath. The proposed physical solver is a literature lead only.
+
+**Submediant gaps**
+
+* An amplitude envelope can satisfy a note-on test while missing register selection, lip closure and bore feedback. Our first brass acceptance test needs to discriminate these paths.
+
+**Next check.** Hold commanded pitch fixed and vary bore length and lip resonance independently. Use the sine as a negative control. Do not score gain variation as pitch locking.
+
+## Shared wind designs
+
+### Woodwind and Brass Physical Modelling Synthesizer
+
+[Repository](https://github.com/RaulPulsarOrtiz/Woodwind-and-Brass-Physical-Modelling-Synthesizer-Plugin/tree/f9734fe18603bf36a300106e13f47312456003a4) · [Source](https://github.com/RaulPulsarOrtiz/Woodwind-and-Brass-Physical-Modelling-Synthesizer-Plugin/blob/f9734fe18603bf36a300106e13f47312456003a4/src/SynthNote.cpp#L74-L128) · No top-level license located
+
+Raul Pulsar Ortiz’s plugin independently selects breath, mouthpiece and resonator from flute, trumpet, clarinet and bassoon paths. This makes exchange of individual stages explicit. Routing alone does not establish a reciprocal pressure connection.
+
+**Submediant gaps**
+
+* Our [modeler](../../src/submediant/physical_modeler.py#L101) lacks independently injectable player and bore definitions. Changing a complete preset obscures which stage caused a shifted register.
+
+**Next check.** Cross two reeds with cylindrical and conical bores at fixed pressure. Then perturb the bell load. Require a delayed change at the reed before calling the implementation bidirectional. A serial filter should fail the return test.
+
+### Trombolese
+
+[Repository](https://github.com/KallumS/Trombolese/tree/f57b50fae1978e51c3e68b4cbf617171c89c1fdd) · [Source](https://github.com/KallumS/Trombolese/blob/f57b50fae1978e51c3e68b4cbf617171c89c1fdd/tests/test_vent.py#L34-L93) · GPLv3 license file
+
+An experimental trombone and oboe hybrid. Its [reed model](https://github.com/KallumS/Trombolese/blob/f57b50fae1978e51c3e68b4cbf617171c89c1fdd/src/trombolese/reed.py#L1-L35) distinguishes inward and outward striking. Its register vent tests separate suppression of the low resonance from preservation of the intended upper one.
+
+**Submediant gaps**
+
+* An open vent might appear to improve upper-register attacks simply by detuning the target. Our [proposed fingering comparison](luthier2-review-air.md#ranked-experiments) needs mode tracking through opening, including a nearly invisible shut vent.
+
+**Next check.** Track the original upper pole continuously as the vent opens. Require suppression of the unwanted pole and bounded cents drift of the target. Check the reciprocal shunt determinant independently. A passing determinant does not guarantee low loss.
+
+## Flutes and pipes
+
+### Flute Physical Modelling
+
+[Repository](https://github.com/nbrochec/flute-physical-modelling/tree/d0fbe3c1f94357483367db5eca5dc0fa8d461049) · [Source](https://github.com/nbrochec/flute-physical-modelling/blob/d0fbe3c1f94357483367db5eca5dc0fa8d461049/python/main_valimaki93.ipynb#L132-L184) · [Hole definitions](https://github.com/nbrochec/flute-physical-modelling/blob/d0fbe3c1f94357483367db5eca5dc0fa8d461049/python/main_valimaki93.ipynb#L53-L57)
+
+Nicolas Brochec’s Python and Max studies, found through GitHub search. The Välimäki notebook separates embouchure delay, cubic jet response, wall losses and reflection. Both hole functions simply return their inputs. Their sum reaches the observation and the returning wave, but neither hole distance determines the arrival time. Useful as a control for two identical taps. [MIT scope and third-party exclusions](https://github.com/nbrochec/flute-physical-modelling/blob/d0fbe3c1f94357483367db5eca5dc0fa8d461049/README.md#L89-L95).
+
+**Submediant gaps**
+
+* A [construction request](../../src/submediant/physical_modeler.py#L87-L143) needs ordered bore segments, side branches and fingerings to distinguish a position change from a gain change.
+* A [studio recording](../../src/submediant/studio_instruments.py#L14-L46) cannot tell us whether a side opening returned pressure to the main tube. Record pressure and flow at the branch alongside radiated output.
+
+**Next check.** Move one isolated open branch 10 cm down a uniform bore at 343 m/s. Its first return to the input should arrive 0.583 ms later within one sample. Keep the second branch disconnected. Repeat with coincident taps as the zero-shift control.
+
+### Flute_DigitalWaveguide
+
+[Repository](https://github.com/mariusono/Flute_DigitalWaveguide/tree/5818e83915a22215bbff7f0884866c8efc2317a9) · [Source](https://github.com/mariusono/Flute_DigitalWaveguide/blob/5818e83915a22215bbff7f0884866c8efc2317a9/Source/flute.cpp#L217-L266) · [Controls](https://github.com/mariusono/Flute_DigitalWaveguide/blob/5818e83915a22215bbff7f0884866c8efc2317a9/Source/MainComponent.cpp#L18-L48)
+
+A JUCE flute by mariusono, found through GitHub search. The bore return enters both before and after the cubic nonlinearity. Breath and vibrato change the effective period as well as the drive. The embouchure delay tracks half that period, and both reads round down to whole samples. A separate envelope shapes the output. [GPL v3 license text](https://github.com/mariusono/Flute_DigitalWaveguide/blob/5818e83915a22215bbff7f0884866c8efc2317a9/LICENSE#L1-L6).
+
+**Submediant gaps**
+
+* [Note pitch and bends](../../src/submediant/performance_model.py#L34-L66) cannot establish whether changing breath altered jet travel, the bore period or just the radiated level. Sweep those independently.
+* [Downstream equipment](../../src/submediant/equipment_model.py#L439-L538) cannot reproduce a pressure return that bypasses the nonlinear drive. Give each return path its own gain in the test fixture.
+
+**Next check.** Hold the passive bore fixed and sweep breath across an integer delay boundary. Compare whole-sample and fractional jet delays with the same input ramp. Reject the fractional-delay change if it fails to reduce the largest first-arrival timing error against continuous transit time. Report register jumps independently.
+
+### ts-flute
+
+[Repository](https://github.com/geon/ts-flute/tree/a3358fc5ed93980121ff45d34cca152da4c5a831) · [Source](https://github.com/geon/ts-flute/blob/a3358fc5ed93980121ff45d34cca152da4c5a831/src/synths/pan-flute/processor.ts#L14-L47) · [Whistle](https://github.com/geon/ts-flute/blob/a3358fc5ed93980121ff45d34cca152da4c5a831/src/ChamberlinOscillator.ts#L8-L25) · [Pipe length](https://github.com/geon/ts-flute/blob/a3358fc5ed93980121ff45d34cca152da4c5a831/src/utils.ts#L7-L18)
+
+A TypeScript pan flute by geon, found through GitHub search. The requested pitch sets both a Chamberlin oscillator and a nominal full period of travel in [each of two delay lines](https://github.com/geon/ts-flute/blob/a3358fc5ed93980121ff45d34cca152da4c5a831/src/PipeSection.ts#L3-L16). Head pressure feeds the oscillator before a volume-dependent clamp. A correct sounding pitch could come from the oscillator even with a mistuned passive pipe. Reuse license unconfirmed. Source inspection only.
+
+**Submediant gaps**
+
+* The [chip renderer](../../src/submediant/chip_music_studio.py#L142-L215) supplies a useful commanded-pitch comparison. The [panpipe proposal](luthier2-review-air.md#flutes-recorders-stopped-pipes-and-vessels) needs a separate measurement of the unforced stopped pipe.
+* Noise inside the whistle can change onset. Inject a repeatable noise source and keep its realization identical while varying the return gain.
+
+**Next check.** With ideal open and rigid ends, remove the driver and measure the first three passive resonances. Require ratios 1, 3 and 5 within 1% and a fundamental near the sound speed divided by four times the physical length. Restore the driver and detune it alone by 5%. Report whether motion follows the driver or the pipe.
+
+### FlutePhysicalModel
+
+[Repository](https://github.com/joshprewer/FlutePhysicalModel/tree/7dda205a7796a7e5fd679e133a98abdec45c4eec) · [Source](https://github.com/joshprewer/FlutePhysicalModel/blob/7dda205a7796a7e5fd679e133a98abdec45c4eec/patchers/fluteModel~.maxpat#L242-L352) · [Feedback paths](https://github.com/joshprewer/FlutePhysicalModel/blob/7dda205a7796a7e5fd679e133a98abdec45c4eec/patchers/fluteModel~.maxpat#L530-L621) · [Voice](https://github.com/joshprewer/FlutePhysicalModel/blob/7dda205a7796a7e5fd679e133a98abdec45c4eec/patchers/fluteVoice.maxpat#L152-L220)
+
+A Max instrument by joshprewer, found through GitHub search. The patch builds a 512-point, centered sigmoid table and routes a delayed signal through it. A separate delayed return passes through an allpass stage. The voice derives delay and filter cutoff from the same note frequency. Changing pitch therefore changes more than the travel time. Reuse license unconfirmed. Source inspection only.
+
+**Submediant gaps**
+
+* The [air model proposal](luthier2-review-air.md#flutes-recorders-stopped-pipes-and-vessels) needs a symmetric jet control to separate edge offset from saturation. A bounded sigmoid and a cubic jet law diverge even with identical slope at rest.
+* A [candidate description](../../src/submediant/instrument_candidate.py#L76-L83) should preserve the law, input scale, offset and loop filter separately. A single brightness value hides whether the filter changed the returning wave.
+
+**Next check.** Disable feedback and noise. Apply equal positive and negative deflections to each matched-slope jet law. Require odd symmetry within 1e-6 of peak at zero offset. Reverse a nonzero offset and verify that the signed even component reverses. Then close the loop while holding filter cutoff fixed across pitches.
+
+## Single reeds, free reeds and air columns
+
+### Air Column Modeling Toolkit (ACMT)
+
+[Repository](https://github.com/garyscavone/acmt/tree/1224538478969a7bbeef4eaecedde9d5e517f770) · [Hole interactions](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/tmmi.m#L167-L182) · [End interaction](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/tmmi.m#L258-L267) · [Waveguide example](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/examples/dwgex6.m#L1-L21)
+
+Gary Scavone's MATLAB toolkit at McGill compares frequency-domain transfer matrices and time-domain waveguides. The interacting model includes propagation phase between open holes. At equal separation its hole-to-hole mutual impedance coefficient is twice the hole-to-end coefficient. The clarinet demonstration starts with a simple pipe. No project-wide license confirmed in the reviewed files.
+
+**Submediant gaps**
+
+* Our [modeler requests](../../src/submediant/physical_modeler.py#L87-L143) have no branch geometry or fingering. Closing a pad changes the acoustic load along the bore and which openings interact through the exterior.
+* The [family pole test](../../src/submediant/luthier_family_measurement.py#L25-L30) measures frequency displacement. A bore test also needs impedance phase and the depths of minima between peaks to distinguish external coupling from a retuned length.
+
+**Next check.** Hold geometry and losses fixed. Compare independent holes with external coupling against measured complex impedance for adjacent and separated open pairs. Reject coupling if held-out phase and peak frequency errors fail to improve. With no open side holes the mutual terms must vanish.
+
+### ClarinetModelling
+
+[Repository](https://github.com/5aola/ClarinetModelling/tree/77c634017adbe9672aa712fada831639f0147c2c) · [Reed and flow](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/clarinet_reed_models/Chatziioannou/calc_chatziioannou.m#L96-L117) · [Contact solver](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/clarinet_reed_models/Chatziioannou/calc_harmonic_osc_with_collision_newmark.m#L23-L69) · [Research trail](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/README.md#L5-L20)
+
+5aola's MATLAB study models tongue and mouthpiece contact on opposite sides of reed travel. One path subtracts the reed's swept volume flow from the slit flow using its displacement convention. In optional adaptive mode the Newmark solver retries a step from saved state when its endpoint is in contact. The output named colldetect receives a substep count. No project-wide license confirmed in the reviewed files.
+
+**Submediant gaps**
+
+* [Performance notes](../../src/submediant/performance_model.py#L34-L66) cannot specify sustained mouth pressure during tongue release. Add separate controls and measure the first reed reopening and bore pressure rise.
+* [Mechanical trial targets](../../src/submediant/luthier_family_measurement.py#L12-L22) need separate observables for contact duration, impulse and integration cost. A step can enter and leave contact before its endpoint.
+
+**Next check.** Compare fixed and adaptive steps against a converged fine-step trajectory for a grazing tongue release and a hard lay impact. Reject refinement if it misses a contact or fails to reduce impulse error at equal cost. Then isolate swept flow with the contact solver held fixed.
+
+### Sheng free-reed simulator
+
+[Repository](https://github.com/zuyuchen/acmt-sheng/tree/f4885093cca8c24914446ea7688aca0808565cc2) · [Reed loop](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/simulate_reed.m#L23-L44) · [Slot radiation](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/tuning_slot.m#L14-L26) · [ACMT dependency](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/README.md#L9-L14)
+
+Zuyu Chen compares sheng and shō pipe variants with a common free reed. The side clearance depends on rest offset as well as instantaneous tip displacement. Motion contributes flow even when the pressure-driven term is small. For the tuning slot the code chooses a pressure-reflection convention giving low radiation impedance as reflection approaches minus one. No project-wide license confirmed in the reviewed files.
+
+**Submediant gaps**
+
+* A [native request](../../src/submediant/physical_modeler.py#L87-L143) needs independent rest offset, tip gap and swept area. Clamping flow at zero displacement would erase clearance in a through-going tongue.
+* [Sustained harmonics](../../src/submediant/luthier_harmonic_detail.py#L1-L20) cannot tell whether brightness arose in the reed or at the slot. Log inlet flow, pipe pressure and slot radiation before comparing spectra.
+
+**Next check.** Check the open-slot low-frequency limit first. At matched first impedance peak and fixed pressure ramp compare tip-only and side-clearance laws across held-out rest offsets. Reject the extra law if it fails to reduce harmonic onset-time error against a separate measurement. Keep assumed slot dimensions in the uncertainty sweep.
+
+### Dynamics of a cylindrical reed instrument
+
+[Repository](https://github.com/fedetamburlin/Dynamical-System-Clarinet/tree/2f3501b1d0d1080cf18d94e6a4fa381641d4d6d7) · [Report, printed pp. 9–11](https://github.com/fedetamburlin/Dynamical-System-Clarinet/blob/2f3501b1d0d1080cf18d94e6a4fa381641d4d6d7/Tamburlin%20Federico_DS_project.pdf#page=10) · [Limitations, p. 17](https://github.com/fedetamburlin/Dynamical-System-Clarinet/blob/2f3501b1d0d1080cf18d94e6a4fa381641d4d6d7/Tamburlin%20Federico_DS_project.pdf#page=18)
+
+Federico Tamburlin's University of Padova project reduces a cylindrical reed instrument to one impedance mode and a polynomial flow relation. In equation 32 the small-signal damping changes sign when the linear flow slope crosses the minimum admittance. The author discusses reed resonance and additional bore modes as extensions. Paper only. No software or data reuse terms confirmed.
+
+**Submediant gaps**
+
+* Our [pole comparison](../../src/submediant/luthier_family_measurement.py#L25-L30) tracks oscillation frequency. A reed can remain close to that frequency while the real part of the pole crosses zero and a disturbance begins to grow.
+* A [sustained spectrum](../../src/submediant/luthier_harmonic_detail.py#L1-L20) omits trajectories that never start. Preserve the initial perturbation, growth rate and failed trials.
+
+**Next check.** Seed two small nonzero perturbations on each side of the predicted threshold. Fit early log-amplitude slopes before saturation. Reject the implementation if signs disagree with the linearization or the crossing fails to converge under step halving. This tests onset in the reduction only.
+
+## Double reeds and narrow bores
+
+### Oscilla physical oboe
+
+[Repository](https://github.com/Oscilla-Sound/Oscilla/tree/10a1536a099b9601a8738211aa1c56ee79a46e5b) · [Source](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/physical/doublereed.ts#L512) · [Apache 2.0](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/LICENSE#L1)
+
+The [physical wind table](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/instruments/winds_phys.ts#L137) includes the oboe and the [registry](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/index.ts#L39) applies it after the additive winds, despite an earlier [preview comment](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/instruments/oboe_phys.ts#L2). A second-order reed responds to the previous pressure drop. Smooth progressive closure limits the opening. A separate staple head-loss term reduces effective area from A to A/√(1 + ψA²). **The preset sets [ψ to zero](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/instruments/oboe_phys.ts#L76).** The [missing cone tip](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/physical/doublereed.ts#L424) still contributes compliance. The model differentiates radiated flow from holes and bell.
+
+**Submediant gaps**
+
+* The [modeler request](../../src/submediant/physical_modeler.py#L87) lacks distinct controls for blade motion, reed cavity volume, staple pressure loss and vent geometry. Matching pitch with a length correction could hide an erroneous pressure–flow curve.
+* A single effective reed coordinate cannot establish separate blade motion or a collision force between blades. Smooth saturation approaches closure gradually. Test leakage before treating it as hard contact.
+
+**Next check.** With noise off, fix the opening and impose equal positive and negative pressure drops. Compare flow with an independent solution of the two pressure losses in series. Require recovery of the zero-loss law at ψ = 0 and equal magnitude on flow reversal. Then hold cone geometry fixed and compare pressure–flow error on withheld openings with and without loss. Keep the mouthpiece compliance unchanged.
+
+### Breathz
+
+[Repository](https://github.com/GreasyCratez/Breathz/tree/669972be48e3e12126bcf7a1333180e7420f772e) · [Source](https://github.com/GreasyCratez/Breathz/blob/669972be48e3e12126bcf7a1333180e7420f772e/src/bz_engine.h#L568) · [MIT](https://github.com/GreasyCratez/Breathz/blob/669972be48e3e12126bcf7a1333180e7420f772e/LICENSE#L1)
+
+The [preset bank](https://github.com/GreasyCratez/Breathz/blob/669972be48e3e12126bcf7a1333180e7420f772e/src/bz_bank.h#L112) includes oboe, cor anglais and bassoon. Single and double reeds share a clipped reflection law in the feedback loop. The [double-reed output](https://github.com/GreasyCratez/Breathz/blob/669972be48e3e12126bcf7a1333180e7420f772e/src/bz_engine.h#L691) adds nonlinear products and a [resonance controlled by embouchure](https://github.com/GreasyCratez/Breathz/blob/669972be48e3e12126bcf7a1333180e7420f772e/src/bz_engine.h#L494). A nasal spectral peak alone provides little evidence about the valve.
+
+**Submediant gaps**
+
+* Our [electronic voice](../../src/submediant/chip_music_studio.py#L142) can vary a spectrum without a pressure port. A wind implementation should expose the returning bore wave before coloration so we can distinguish a different exciter from downstream timbre shaping.
+* Lowering the pitch of a conical model does not supply a bassoon bocal, changing bore profile, boot joint or long tone-hole chimneys. Keep those geometry changes independent of the common driver.
+
+**Next check.** Freeze feedback, drive and noise, then toggle only the output resonance. Require an identical pressure trace and a changed radiated spectral envelope. If pressure changes, the test has failed to isolate the output stage.
+
+### Yvhann bassoon and clarinet acoustics
+
+[Repository](https://github.com/Yvhann/bassoon-clarinet-acoustics/tree/7e579adbf5c55b74067926f7f6b4572d0fec7568) · [Source](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/src/tmm_simulation.py#L166) · [MIT](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/LICENSE#L1)
+
+Found by searching GitHub for bassoon impedance. A transfer matrix for a truncated cone uses distances from the virtual apex separately from the physical radii. A [low-frequency unflanged load](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/src/tmm_simulation.py#L218) terminates the bore. The project compares it with a cylinder, checks [reciprocity and the cylindrical limit](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/src/tmm_simulation.py#L493), and reconstructs [internal fields](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/src/tmm_simulation.py#L399). This is an idealized bore comparison. A real bassoon's bends, bocal and fingerings remain separate questions.
+
+**Submediant gaps**
+
+* The [candidate families](../../src/submediant/instrument_candidate.py#L76) lack a passive bore with pressure and volume-flow observations at specified cross sections. Octave overblowing alone cannot establish that the spatial field or the reed model is correct.
+
+**Next check.** Compare a stepped-cylinder bore against the continuous conical solution using the same end load. Double the segment count twice. Reject convergence if error in the first three peak frequencies or normalized internal pressure over a fixed spatial grid fails to shrink beyond numerical uncertainty. Verify the zero-flare cylinder separately.
+
+### ImpedanceCalculation
+
+[Repository](https://github.com/eti-hfmdetmold/ImpedanceCalculation/tree/aeb4f10df492661f664f979a2aee26a737cca5a2) · [Source](https://github.com/eti-hfmdetmold/ImpedanceCalculation/blob/aeb4f10df492661f664f979a2aee26a737cca5a2/dickens_nmics_mcals.m#L43) · [Method](https://github.com/eti-hfmdetmold/ImpedanceCalculation/blob/aeb4f10df492661f664f979a2aee26a737cca5a2/README.md#L3)
+
+Found by searching GitHub for bassoon impedance. This Detmold project estimates a frequency-dependent microphone calibration matrix from several loads, then [solves for pressure and scaled volume flow](https://github.com/eti-hfmdetmold/ImpedanceCalculation/blob/aeb4f10df492661f664f979a2aee26a737cca5a2/dickens_nmics_mcals.m#L85) at the probe reference plane. The code sets the normalization impedance to one. Check the calibration inputs' units before treating the result as absolute impedance. No license file appears in the pinned tree. Reference only.
+
+**Submediant gaps**
+
+* [LUT-10](../requirements/luthier.md#lut-10--luthier2-experiments) needs a comparable observable. A microphone spectrum cannot replace complex input impedance. Narrow input adapters and the distance from probe to reed seat can shift the apparent resonance before the simulated instrument enters the comparison.
+
+**Next check.** Inject synthetic microphone observations for known calibration loads and withhold a closed tube. Recover complex pressure divided by volume flow at the specified plane. Reject the calibration if the recovered curve misses its propagated uncertainty or an intentionally rank-deficient calibration passes unflagged.
+
 ## Reference data
+
+### Brass geometry and response data
+
+These are candidate inputs from GitHub. Retrieve the pinned file and compare the SHA-256 of its original bytes before interpretation. The calculations below read numbers directly. No upstream solver was executed. Redistribution terms for these data require separate review.
+
+| Source | SHA-256 | Use and limits |
+|---|---|---|
+| [Hose geometry](https://github.com/drewsday/Simplified_Trumpet_Lab/blob/17bdf78055933df1a04ff564e603d651a76b98af/hose-o-phone.txt) | `2c78b326acea581fa0c8420a59880778ec16a68fc3ac728d5e41b2deb0e3ff58` | Six sections. Preserve the step from radius 0.00425 to 0.00582 at axial coordinate 0.088. Confirm metre convention on import. |
+| [OpenWInD notebook](https://github.com/drewsday/Simplified_Trumpet_Lab/blob/17bdf78055933df1a04ff564e603d651a76b98af/Simplified%20Trumpet%20Impedance%20Calculations%20-%20for%20class%20use.ipynb) | `9978cffc755a11271814ae0f0d89834546c15c00e27382ec1acdcfce0aa9b426` | Reports a default of 25 °C. No exact solver version established. Inspect the write and read cells separately. |
+| [Calculated response](https://github.com/drewsday/Simplified_Trumpet_Lab/blob/17bdf78055933df1a04ff564e603d651a76b98af/hose-o-phone-calculated-impedance.csv) | `e285cd38066639be8ac201716eff479cfc9219512902764e3f303d8862999798` | 1,980 whitespace-separated rows, 20 through 1,999 Hz. Simulated. Column ambiguity below precludes calibration. |
+| [Ablitzer cylinder example](https://github.com/FredericAblitzer/PeakPickingTools/blob/89485c46ae5287f5248b9983a706f129877a24b0/data/cylinder_holes_01.dat) | `3425f6027e94d5ba47fb9f48713d79cd365be299260061bcbfd1b6a5225656b9` | 5,981 Cartesian response rows with frequency 20 through 6,000 in steps of one. No calibrated units or physical provenance assumed. Useful for rejecting naive peak counters. |
+| [Valve description](https://github.com/Yoshinobu-Ishizaki/calcimp-python/blob/2f31dd9bf51315858ff46847012564eece89e164/sample/trumpet_valve.xmen) | `895e2c9665e7d146c5b5fc176131d73b497ed1f2428b4bb83b71e5ab597e1cdd` | Example with 11.5 mm bore diameter and 300 mm branch. Confirm connectivity before using it for a valve comparison. |
+
+**Column audit.** The teaching notebook names the columns frequency, impedance and phase. The inspected OpenWInD 0.12.4 writer in `openwind/impedance_computation.py` describes frequency, real and imaginary components. Even the requested delimiter differs from the stored file. For columns f, b, c, count only interior values strictly above both neighbors without smoothing. The first eight maxima of |b| are 59, 180, 299, 415, 520, 607, 686 and 767 Hz. With √(b²+c²) they are 59, 180, 299, 414, 520, 608, 688 and 771 Hz. Matching the first three peaks would miss this ambiguity. Regenerate with an explicit format and verify complex values before using the table. The same Cartesian magnitude rule on Ablitzer’s example yields 541 local maxima. These counts measure the behavior of the detector, not the number of physical resonances.
+
+### Brass literature to verify
+
+* [SlideGuide’s bibliography](https://github.com/dwiddows/slideguide/blob/9bed57cab850e547f79215e1fd3a8e15780355b0/README.md#L133-L142) points to [Benade on trumpet acoustics](https://ccrma.stanford.edu/marl/Benade/documents/Benade-Trumpet-1973.pdf) for flare shape and [Braden on bore optimisation](https://www.acoustics.ed.ac.uk/wp-content/uploads/Theses/Braden_Alistair__PhDThesis_UniversityOfEdinburgh_2006.pdf) for fitted profiles. Check the coordinate origin and whether each dimension is a radius or diameter.
+* [Chimera Brass](https://github.com/Alchemist-Aloha/Chimera-Brass/blob/bae38435424bce955c88c377db1a4185c93597cd/README.md#L227-L233) cites [Silva et al.](https://doi.org/10.1016/j.jsv.2008.11.008) on cylindrical radiation. Establish the simple pipe limit before applying a bell correction.
+* [Virtual Trumpet’s reading list](https://github.com/t012093/virtual-trumpet/blob/8695404f51371b31fe4d9337cf2ccfd7ab9ecb81/11_references_and_open_questions.md#L3-L28) connects [Berjamin et al.](https://arxiv.org/abs/1511.04247) to nonlinear transport and viscothermal losses, [Harrison, Bilbao and Perry](https://www.dafx.de/paper-archive/2015/DAFx-15_submission_55.pdf) to valves and [embouchure interaction](https://vbn.aau.dk/ws/files/335384955/SMCCIM_2020_paper_63.pdf) to the player boundary. Test each against a separate control.
+* [Ablitzer’s identification method](https://doi.org/10.1051/aacus/2021046) accompanies [PeakPickingTools](https://github.com/FredericAblitzer/PeakPickingTools/blob/89485c46ae5287f5248b9983a706f129877a24b0/README.md#L49-L51). Verify the fitted range and residual model before treating fitted poles as observations.
+
+### Woodwind geometry, controls and reed references
+
+These are reproducible source inputs and paper leads. No measured pressure series was acquired. Recover each file from the pinned revision and verify SHA-256 on the original bytes before conversion. Reuse rights remain unconfirmed.
+
+| Input | SHA-256 | Interpretation and checks |
+| --- | --- | --- |
+| [ACMT stepped tube](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/geometries/sevenCylinders.m#L1-L9) | `45f53c012a8dd0c1d5d8f3edd4b7c4cb74f9e2a4e70401f23e58f7257bd94771` | The comment says six cylinders. The array contains seven 100 mm sections with radii scaled to metres. Preserve duplicate axial positions at abrupt radius changes. For actual side holes follow the [solver schema](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/tmmi.m#L33-L41), where protrusion precedes state. |
+| [Clarinet dimensions](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/clarinet_parameters/get_clarinet_geometry.m#L5-L110) | `8f6b5977a432a8bb90b4bda2505bd70a586036318277f362a46cee16362adf81` | Rows alternate by type between bore segments and side holes. Convert millimetres once. Accumulate lengths only for bore rows. Verify the meaning of hole width before treating it as chimney height. |
+| [Clarinet fingerings](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/clarinet_parameters/get_clarinet_configurations.m#L5-L57) | `b1cf75f27c66abf4126919e32f2d9a403f6e0529d4893c23d6952a4cc457b7ff` | Match 24 positions to the geometry. Confirm open/closed encoding and sounding pitch independently. The first written E3 has a D♯3 comment. Preserve the original label and record the frequency used separately. |
+| [Sheng parameters](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/sheng_constants.m#L9-L38) | `c2d7a00dd53ec4dcdeab5fbe9745fdebd29ac5bb0fea55fccbfe707ad974a6c3` | 20 °C, 48 kHz, 470 Hz reed, 353 Hz target pipe peak. Chen attributes reed parameters to Hikichi et al. and marks finger hole, slot dimensions and upper extension as assumptions. See [paper citations](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/README.md#L75-L78). |
+| [Tamburlin report](https://github.com/fedetamburlin/Dynamical-System-Clarinet/blob/2f3501b1d0d1080cf18d94e6a4fa381641d4d6d7/Tamburlin%20Federico_DS_project.pdf) | `99f8bb16729a971a403204cbbe7e0422fa7a81edccf9b69da84500cfe38e0275` | Printed pp. 10 and 13 give a one-mode reduction and phase portrait setup. Use dimensionless stability checks. The plots cannot establish a calibrated real-world mouth pressure threshold. |
+
+**Version sensitivity.** Chen's [dependency note](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/README.md#L55-L61) describes an argument-order mismatch. In [ACMT 2a12c94](https://github.com/garyscavone/acmt/tree/2a12c94ebde6e71737bea5469ec938abe68b187d) the [call site](https://github.com/garyscavone/acmt/blob/2a12c94ebde6e71737bea5469ec938abe68b187d/tmm.m#L150) area occupies the [pressure argument](https://github.com/garyscavone/acmt/blob/2a12c94ebde6e71737bea5469ec938abe68b187d/sectionLosses.m#L1). The [reviewed revision](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/tmm.m#L150) supplies an empty pressure argument before area, consistent with its [signature](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/sectionLosses.m#L1). Record which version produced each reference curve. The reported percentage difference belongs to the earlier comparison.
+
+**Paper leads.** ACMT cites [Lefebvre, Scavone and Kergomard on external interactions](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/tmmi.m#L46-L54). ClarinetModelling points to [Pámies-Vilá's articulation thesis](https://www.researchgate.net/publication/349216745_Expressive_performance_on_single-reed_woodwind_instruments_an_experimental_characterisation_of_articulatory_actions), [Chatziioannou et al. on artificial blowing](https://www.researchgate.net/publication/334513705_Investigating_Clarinet_Articulation_Using_a_Physical_Model_and_an_Artificial_Blowing_Machine) and [Schumacher on clarinet oscillation](https://www.ingentaconnect.com/contentone/dav/aaua/1981/00000048/00000002/art00003). These links come from the [project bibliography](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/README.md#L5-L20). Check instrument geometry, test pressures, tongue timing and measurement availability in the primary papers before using them as numerical targets.
+
+### Flute references
+
+[Brochec’s bibliography](https://github.com/nbrochec/flute-physical-modelling/blob/d0fbe3c1f94357483367db5eca5dc0fa8d461049/README.md#L19-L25) connects Julius O. Smith’s *Physical Modeling Using Digital Waveguides* (1992) with Välimäki and colleagues’ *A Real-Time DSP Implementation of a Flute Model* (1992) and Välimäki, Karjalainen and Laakso’s *Modeling of Woodwind Bores with Finger Holes* (1993). Use the last paper to check how a side branch returns pressure. The linked notebook’s two pass-through functions cannot establish that behavior. These are secondary citations pending primary review.
+
+[Flute_DigitalWaveguide’s README](https://github.com/mariusono/Flute_DigitalWaveguide/blob/5818e83915a22215bbff7f0884866c8efc2317a9/README.md#L1-L2) credits a [Csound modeling chapter](https://www.eumus.edu.uy/eme/ensenanza/electivas/csound/materiales/book_chapters/19mathmodels/19math_models.htm). [ts-flute’s whistle](https://github.com/geon/ts-flute/blob/a3358fc5ed93980121ff45d34cca152da4c5a831/src/ChamberlinOscillator.ts#L1-L11) cites [EarLevel’s digital state-variable filter note](https://www.earlevel.com/main/2003/03/02/the-digital-state-variable-filter/). Follow these leads to check delay compensation and oscillator tuning separately before attributing a pitch shift to jet dynamics. Neither citation supplies a measured flute response.
+
+### Double reed references
+
+**Double-reed pressure and flow.** [Oscilla's source notes](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/physical/doublereed.ts#L12) cite Vergez, Almeida, Caussé and Rodet on aerodynamic losses between reed and bore (*Acta Acustica united with Acustica* 89, 2003) and Almeida, Vergez and Caussé, *Quasistatic nonlinear characteristics of double-reed instruments* (JASA 121, 2007). The latter citation is flagged for verification upstream. [UNSW's double-reed acoustics page](https://newt.phys.unsw.edu.au/jw/double-reed-acoustics.html) comes from [Oscilla's bibliography](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/docs/research/winds.md#L18). These are secondary leads. Verify the originals before assigning a coefficient. For oboe and bassoon separately, seek opening area in m² and flow in m³/s against pressure difference in Pa, with pressure taps identified on both sides of the staple or bocal. Keep opening and closing sweeps separate to detect hysteresis. A static curve alone cannot identify a reed resonance.
+
+**Narrow-bore measurement.** Dustin Eddy's [DAGA 2016 poster](https://github.com/eti-hfmdetmold/ImpedanceCalculation/blob/aeb4f10df492661f664f979a2aee26a737cca5a2/Eddy2016_poster.pdf) on an acoustic impedance probe for oboes and bassoons describes four microphones and four calibrations. The inspected poster uses a closed tube of diameter 4 mm and length 1 m for validation and shows oboe measurements for the longest and shortest air columns. Its [bibliography](https://github.com/eti-hfmdetmold/ImpedanceCalculation/blob/aeb4f10df492661f664f979a2aee26a737cca5a2/README.md#L7) leads to [Dickens, Smith and Wolfe on calibration loads and error distribution](https://doi.org/10.1121/1.2434764) and the [DAGA proceedings paper](https://pub.dega-akustik.de/DAGA_2016/data/articles/000484.pdf). The plots are measurement leads. Recover raw complex data, pressure reference plane, adapter geometry, temperature, uncertainty and reuse rights before adopting a baseline.
+
+**Bassoon register control.** [Yvhann's data description](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/README.md#L122) identifies four Oscar Adler bassoon observations, F2 and G2 in ordinary and overblown playing. [The analysis](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/src/audio_analysis.py#L68) takes the median voiced pYIN frequency in the central 30–70% of each event. Report each ratio and its deviation from an octave in cents. The FFT displays the spectrum separately. The playing pressure, exact fingerings and probe impedance are unknown. No recordings were retrieved or evaluated. Confirm rights and freeze file hashes before use.
 
 ### R01 internal calibration
 

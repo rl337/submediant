@@ -13,7 +13,9 @@ This review covers Submediant at `30d8696`. It proposes **29 experiments**. The 
 | [Air, voice and electronics](luthier2-review-air.md) | Chip synthesis, Wiggle, studio graphs, recordings and effects | Bores, jets, single and double reeds, brass, organ wind, free reeds, voice, tonewheels and FM | 9 |
 | [Shared mechanics and capture](#shared-mechanics-and-capture) | Geometry and cavity studies, board reinforcement, component faults, microphones and rooms | Mode tracking, aperture loading, wear in motion and directional capture | 4 |
 
-The [project register](luthier2-sources.md) follows 23 projects beyond the [original five](luthier2-physical-modeling-families.md), including six reached through jaxdiffmodal and chowdsp_wdf. The [air and electronics review](luthier2-review-air.md#following-the-references) explains four of the additions through Pajupilli and Dexed — flute-thesis, setBfree, Dexed and Google's Music Synthesizer for Android. These 23 additions include solvers, analysis tools, effects and a front end. Count the NESS interface and NESS solver as one simulation path. The [existing access note](../guides/luthier2.md) still applies to FrankenSim.
+The [project register](luthier2-sources.md) now covers 77 projects. Beyond the [original five](luthier2-physical-modeling-families.md), the first citation search added 23 projects. Subsequent GitHub searches added [25 instrument studies](luthier2-sources.md#github-instrument-search) and [24 brass and woodwind studies](luthier2-sources.md#brass-and-woodwind-search). The 29 ranked experiments above are the original queue. Each new project has its own follow-up check. See the [wind comparison plan](luthier2-review-air.md#first-comparisons-for-brass-and-woodwinds) for the recommended order.
+
+The register distinguishes solvers, analysis tools, effects, teaching examples and paper leads. Count the NESS interface and NESS solver as one simulation path. The [existing access note](../guides/luthier2.md) still applies to FrankenSim.
 
 ### What reaches a player?
 
