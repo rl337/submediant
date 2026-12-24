@@ -62,7 +62,7 @@ class BatchTrialModel:
         for n,lo,hi,d in BOUNDS[self.mechanism]:number(p[n],lo,hi,n)
         b=parse_json(self.baseline_json)
         if self.mechanism=='magnetic-pluck':
-            model=GuitarPhysicsModel.parse(b);require(model.mode_count==64 and model.handling is None,'Bass prior needs explicit 64 modes, no six-string handling')
+            model=GuitarPhysicsModel.parse(b);require(model.mode_count==64 and model.handling is None and model.scale is None,'Bass prior needs 64 normalized modes without six-string extensions')
             replace(model,**p)
         elif self.mechanism=='native-bass':
             fields(b,('voicing','neck_volume','neck_tone','bridge_volume','bridge_tone'),'bass baseline')

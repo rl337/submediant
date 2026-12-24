@@ -37,7 +37,7 @@ def merge_overrides(base, overrides):
 
 
 def resolve_overrides(base,overrides):
-    # The sole optional guitar extension can be introduced only as a complete,
+    # Each optional guitar extension can be introduced only as a complete,
     # independently validated profile. Do not make arbitrary new keys mergeable.
     patch=overrides.get('hypothesis',{}) if isinstance(overrides,dict) else {}
     profile=patch.get('profile',{}) if isinstance(patch,dict) else {}
@@ -46,9 +46,23 @@ def resolve_overrides(base,overrides):
         from .string_handling import StringHandlingProfile
         extension=StringHandlingProfile.parse(profile['handling'])
         base=parse_json(canonical_json(base));base['hypothesis']['profile']['handling']=extension.payload()
+    if (base['hypothesis']['family']=='physical-guitar' and isinstance(profile,dict)
+        and ('scale' in profile or 'bridge_load' in profile)):
+        from .guitar_scale import GuitarScale, BridgeLoad
+        base=parse_json(canonical_json(base))
+        overrides=parse_json(canonical_json(overrides))
+        original=base['hypothesis']['profile']
+        changes=overrides['hypothesis']['profile']
+        for name,kind in (('scale',GuitarScale),('bridge_load',BridgeLoad)):
+            if name in changes and name not in original:
+                # A new extension includes a validated version, never a version patch.
+                kind.parse(changes[name])
+                original[name]=changes.pop(name)
     if isinstance(overrides,dict) and 'resonance' in overrides and 'resonance' not in base:
         base=parse_json(canonical_json(base));base['resonance']=ResonanceProfile.parse(overrides['resonance']).payload()
     result=merge_overrides(base,overrides)
+    if result['hypothesis']['family']=='physical-guitar' and 'scale' in result['hypothesis']['profile']:
+        result['hypothesis']['profile']=GuitarPhysicsModel.parse(result['hypothesis']['profile']).payload()
     if result['hypothesis']['family']=='effective-struck-bar':
         model=result['hypothesis']['model']
         model['identity']=digest({k:v for k,v in model.items() if k!='identity'})

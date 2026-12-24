@@ -63,8 +63,8 @@ class SaddlePickup:
         validate_guitar_notes(model, (note,), note.end_frame)
         index = int(note.voice.split('-')[1])-1
         fret = note.pitch-model.tuning[index]
-        base = self.compiler.modes(model, note.pitch)
-        if not fret and not (condition.loss or condition.tuning or condition.exciter):
+        base = self.compiler.string_modes(model,note.pitch,note.voice)
+        if (not fret or model.scale is not None) and not (condition.loss or condition.tuning or condition.exciter):
             return base
         scale = 2**(fret/12)
         q, w = model.pickup_fraction*scale, model.pickup_width*scale
@@ -222,7 +222,7 @@ class FamilyGuitarFactory(GuitarCandidateFactory):
     def implementation_identity(self, model):
         if not isinstance(model, GuitarPhysicsModel):
             return super().implementation_identity(model)
-        return (self.implementation_id, self.compiler.implementation_id, self.hardware.implementation_id,
+        return (self.implementation_id, self.compiler.implementation_for(model), self.hardware.implementation_id,
                 self.hardware.pickup.implementation_id,
                 self.bridge.implementation_id, self.bridge.assembler.implementation_id,
                 self.bridge.solver.implementation_id, FamilyGuitarBank.implementation_id,

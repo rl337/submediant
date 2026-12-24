@@ -5,6 +5,10 @@ See [native components and upstream credits](../guides/luthier2.md) for the
 opt-in paths. The results below establish bounded numerical properties.
 Calibration and independent real-world evaluation remain separate work.
 
+The [physical modeler studies](luthier2-modeler.md) trace the upstream
+mechanisms through candidate export and playback. G01 tests dimensional
+string modes and fixed pickups. G02 tests bridge power loss.
+
 ## What counts as an experiment
 
 Follow [LUT-10](../requirements/luthier.md#lut-10--luthier2-experiments).
@@ -156,9 +160,8 @@ radiates through separate output weights and contributes to bridge velocity.
 Differenced velocity drives two rotated polarizations per string. This keeps
 radiation gain distinct from mechanical feedback. The same file specifies
 pickup distances from the saddle and per-string gaps. Our [guitar compiler](../../src/submediant/guitar_candidate.py)
-uses a fraction of each speaking length and a finite aperture. Fretting changes
-the implied hardware location. The batch path in batch_trial_models.py also
-uses that convention. Both need explicit versioning if the convention changes.
+retains the normalized aperture in the original model. G01 adds a versioned
+scale with fixed hardware, while the separate batch bass prior stays normalized.
 
 [Band room](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/bandroom.cc#L86)
 blends room presets using performance clues. [Room propagation](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/room.cc#L236)

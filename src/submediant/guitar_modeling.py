@@ -31,23 +31,57 @@ class GuitarModelingAdapter:
             return model,dict(kind='native-Cedar-calibration',equations='Existing StringGenerators recipe at ratios 1,2,.5,3,4,.25, native attack/decay/pluck/harmonic envelopes, pressure, lift and pickup-tone graph. No physical reconstruction.',
                 frequencies='Equal tempered plus existing authored pressure, never reference retuned',parameters=model.payload(),
                 implementation=self.factory.implementation_identity(model),omitted=['measured wood/body response','physical pickup location','physical string geometry'])
-        return model,dict(kind='new-normalized-string-velocity-pickup',
+        report = dict(kind='new-normalized-string-velocity-pickup',
             equations='A_n=2*sin(n*pi*p)/(pi^2*n^2*p*(1-p)); displacement=A_n*exp(-gamma*t)*(cos(omega*t)+gamma/omega*sin(omega*t)); induced-voltage proxy is exact derivative divided by omega_fundamental, observed with sin(n*pi*q)*sinc(n*width/2). gamma=ln(1000)*(1+slope*(n*n-1))/T60_1. Electrical response is 128 taps of (1-alpha)*alpha^k, alpha=exp(-1/(sampleRate*tau)).',
-            modes={str(p):[m.__dict__ for m in self.factory.compiler.modes(model,p)] for p in TUNING},
+            modes={str(p):[m.__dict__ for m in self.factory.compiler.string_modes(model,p,f'string-{i}')]
+                   for i,p in enumerate(TUNING,1)},
             handling=None if model.handling is None else dict(profile=model.handling.payload(),implementation=self.factory.handling.implementation_id,
                 equations='Authored finite contact/rattle observations and recent same-string fretted-change movement. Fixed SplitMix64 counter noise, finite coloring and envelopes, added before electrical response. No friction solve or sympathetic coupling.'),
             positions='p,q,width are normalized separately to each note speaking length; NOT fixed hardware coordinates. String/fret assignment is a declared hypothesis.',
             frequency_policy='Equal-tempered damped frequencies; unknown length/tension/density, no dimensional prediction.',
             implementation=self.factory.implementation_identity(model),omitted=['two-way string/bridge/body coupling','stiffness','measured pickup construction','wood identification','nonlinear dynamics'])
+        if model.scale is not None:
+            courses = []
+            for i,(pitch,course) in enumerate(zip(TUNING,model.scale.courses,strict=True),1):
+                tension = course.tension_n(440*2**((pitch-69)/12))
+                courses.append(dict(voice=f'string-{i}',opening=pitch,tension_n=tension,
+                    rigidity_nm2=course.rigidity_nm2,pickup_distance_m=model.pickup_fraction*course.length_m,
+                    pickup_width_m=model.pickup_width*course.length_m,
+                    open_inharmonicity=math.pi**2*course.rigidity_nm2/(tension*course.length_m**2)))
+            report.update(kind='pinned-stiff-guitar-v1',courses=courses,
+                positions='Pluck follows speaking length. Pickup distance and width are fractions of open length from saddle.',
+                frequency_policy='Tension inferred at open tuning. Fret shortens length at fixed tension. '
+                                 'Use modal frequencies as damped oscillation frequencies.',
+                omitted=['bridge feedback','winding stiffness beyond effective core','fretting stretch',
+                         'measured pickup construction','nonlinear contact'])
+            report['equations'] += (' EI=E*pi*d^4/64. T=mu*(2*L*f_open)^2-EI*(pi/L)^2. '
+                'k=n*pi*2^(fret/12)/L. omega^2=(T*k^2+EI*k^4)/mu. '
+                'Add gamma_bend=omega*loss_tangent*EI*k^2/(2*(T+EI*k^2)).')
+        if model.bridge_load is not None:
+            # Preflight the load bound across the whole playable range before export.
+            for i,pitch in enumerate(TUNING,1):
+                for fret in range(1,model.frets+1):
+                    self.factory.compiler.string_modes(model,pitch+fret,f'string-{i}')
+            report['bridge_load'] = model.payload()['bridge_load']
+            report['load_limit_fraction_of_angular_frequency'] = .05
+            report['equations'] += (' Bridge conductance G=sum(shape_i^2*R/(R^2+X^2)), '
+                'R=m*omega_body/Q, X=m*(omega-omega_body^2/omega). '
+                'Add gamma_bridge=G*mu*(omega/k)^2/L_speaking. Weak loading only.')
+            report['omitted'] += ['reactive detuning','off-diagonal transfer','radiated pressure']
+        return model,report
+
     def measure(self,model,entry,samples):
         native=self.factory.render_note(model,entry.pitch,entry.voice)
         reference=self.features.measure(samples,entry.fundamental_hz);predicted=self.features.measure(native,entry.fundamental_hz)
+        nominal=440*2**((entry.pitch-69)/12)
+        if isinstance(model,GuitarPhysicsModel) and model.scale is not None:
+            nominal=self.factory.compiler.string_modes(model,entry.pitch,entry.voice)[0].frequency_hz
         residual=predicted['vector']-reference['vector']
         def portable(row):return {k:v.tolist() if isinstance(v,np.ndarray) else v for k,v in row.items() if k!='vector'}
         # Harmonic neighborhoods are common across paths. Cedar subharmonics are
         # visible in full spectra/coverage; unresolved low bands are not invented.
         return dict(loss=float(residual@residual),rms_error_db=predicted['rms_db']-reference['rms_db'],
-            nominal_minus_reference_cents=float(1200*math.log2((440*2**((entry.pitch-69)/12))/entry.fundamental_hz)),
+            nominal_minus_reference_cents=float(1200*math.log2(nominal/entry.fundamental_hz)),
             native_peak=float(abs(native).max()),reference=portable(reference),predicted=portable(predicted),
             timbre=self.timbre.compare(samples,native,sample_rate=24000,fundamental_hz=entry.fundamental_hz,
                 partial_ratios=tuple(range(1,13)),anchor_source='Measured reference anchor; common harmonic diagnostic hypothesis; candidate tuning unchanged'))
@@ -84,7 +118,7 @@ class GuitarModelingAdapter:
                     if isinstance(model,GuitarPhysicsModel):
                         values={n:round(float(min(hi,max(lo,v))),d) for v,(n,lo,hi,d) in zip(proposed,parameters)}
                         q,w=values['pickup_fraction'],values['pickup_width']
-                        if q-w/2<0 or q+w/2>1:
+                        if q-w/2<0 or q+w/2>(.25 if model.scale is not None else 1):
                             rejected_geometry+=1;continue
                     candidate=unpack(proposed)
                     if np.array_equal(vector(candidate),current):continue

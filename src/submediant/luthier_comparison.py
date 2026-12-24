@@ -30,6 +30,11 @@ from .luthier_equipment import PerformanceRoom
 from .room_capture import RoomCaptureCompiler
 from .luthier_room_trial import GroupedRoom, RoomTrial
 from .luthier_room_study import RoomMeasurement
+from .guitar_scale import BridgeLoad, GuitarScale
+from .luthier_scale_trial import ScaleTrial, study_scale
+from .luthier_scale_study import ScaleMeasurement
+from .luthier_loading_trial import LoadingTrial, study_load
+from .luthier_loading_study import LoadingMeasurement
 from .reference_energy_bands import ReferenceBandAnalyzer, ReferenceBandConfig
 
 
@@ -220,6 +225,12 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
     def get_room_trial_class(self): return RoomTrial
     def get_grouped_room_class(self): return GroupedRoom
     def get_room_measurement_class(self): return RoomMeasurement
+    def get_scale_trial_class(self): return ScaleTrial
+    def get_study_scale(self): return study_scale()
+    def get_scale_measurement_class(self): return ScaleMeasurement
+    def get_loading_trial_class(self): return LoadingTrial
+    def get_study_load(self): return study_load()
+    def get_loading_measurement_class(self): return LoadingMeasurement
     def get_rosin_trial_class(self): return RosinTrial
     def get_rosin_design_class(self): return RosinDesign
     def get_rosin_measurement_class(self): return RosinGrid
@@ -253,6 +264,12 @@ class LuthierConfig(FamilyBindings, ReferenceBandConfig):
         self.register(GroupedRoom,self.get_grouped_room_class(),singleton=True)
         self.register(RoomTrial,self.get_room_trial_class(),singleton=True)
         self.register(RoomMeasurement,self.get_room_measurement_class(),singleton=True)
+        self.register_instance(GuitarScale,self.get_study_scale())
+        self.register(ScaleTrial,self.get_scale_trial_class(),singleton=True)
+        self.register(ScaleMeasurement,self.get_scale_measurement_class(),singleton=True)
+        self.register_instance(BridgeLoad,self.get_study_load())
+        self.register(LoadingTrial,self.get_loading_trial_class(),singleton=True)
+        self.register(LoadingMeasurement,self.get_loading_measurement_class(),singleton=True)
         self.register(RosinDesign,self.get_rosin_design_class(),singleton=True)
         self.register(RosinTrial,self.get_rosin_trial_class(),singleton=True)
         self.register(RosinMeasurement,self.get_rosin_measurement_class(),singleton=True)

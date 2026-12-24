@@ -1,0 +1,119 @@
+{
+  "format": "submediant.physical-modeling-request",
+  "version": 1,
+  "id": "steel-six",
+  "description": "Illustrative six-string scale and passive bridge for G01 and G02",
+  "hypothesis": {
+    "family": "physical-guitar",
+    "profile": {
+      "pluck_fraction": 0.2,
+      "pickup_fraction": 0.18,
+      "pickup_width": 0.025,
+      "fundamental_t60_seconds": 2.5,
+      "damping_slope": 0.008,
+      "electrical_tau_seconds": 4e-05,
+      "output_scale": 0.025,
+      "mode_count": 48,
+      "release_frames": 2400,
+      "qualification": "Synthetic pinned strings and three weakly coupled passive body modes. No measured instrument.",
+      "bridge_load": {
+        "modes": [
+          {
+            "hz": 110.0,
+            "mass_kg": 0.16,
+            "q": 8.0,
+            "shape": [
+              0.62,
+              0.8,
+              0.7,
+              0.5,
+              0.3,
+              0.1
+            ]
+          },
+          {
+            "hz": 330.0,
+            "mass_kg": 0.09,
+            "q": 14.0,
+            "shape": [
+              -0.2,
+              -0.4,
+              -0.58,
+              -0.42,
+              0.1,
+              0.7
+            ]
+          },
+          {
+            "hz": 720.0,
+            "mass_kg": 0.06,
+            "q": 11.0,
+            "shape": [
+              0.45,
+              0.1,
+              -0.3,
+              -0.5,
+              -0.2,
+              0.4
+            ]
+          }
+        ],
+        "version": 1
+      },
+      "scale": {
+        "courses": [
+          {
+            "length_m": 0.648,
+            "linear_density_kg_m": 0.0068,
+            "core_diameter_m": 0.00047999999999999996,
+            "young_pa": 200000000000.0,
+            "loss_tangent": 0.002
+          },
+          {
+            "length_m": 0.648,
+            "linear_density_kg_m": 0.00435,
+            "core_diameter_m": 0.00044,
+            "young_pa": 200000000000.0,
+            "loss_tangent": 0.002
+          },
+          {
+            "length_m": 0.648,
+            "linear_density_kg_m": 0.00275,
+            "core_diameter_m": 0.0004,
+            "young_pa": 200000000000.0,
+            "loss_tangent": 0.002
+          },
+          {
+            "length_m": 0.648,
+            "linear_density_kg_m": 0.0010400000000000001,
+            "core_diameter_m": 0.000406,
+            "young_pa": 200000000000.0,
+            "loss_tangent": 0.002
+          },
+          {
+            "length_m": 0.648,
+            "linear_density_kg_m": 0.00069,
+            "core_diameter_m": 0.00033,
+            "young_pa": 200000000000.0,
+            "loss_tangent": 0.002
+          },
+          {
+            "length_m": 0.648,
+            "linear_density_kg_m": 0.00041,
+            "core_diameter_m": 0.000254,
+            "young_pa": 200000000000.0,
+            "loss_tangent": 0.002
+          }
+        ],
+        "version": 1
+      }
+    }
+  },
+  "physical_evidence": "Synthetic SI parameters. Equivalent solid cores with total linear mass. No measured specimen.",
+  "calibration": {
+    "method": "none",
+    "observation": "identity",
+    "max_evaluations": 40
+  },
+  "derivation": null
+}

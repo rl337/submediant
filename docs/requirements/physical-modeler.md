@@ -288,3 +288,19 @@ prior/fitted comparisons, per-target failures, per-group weighting and detailed
 shared diagnostics. Unpitched sources MUST NOT receive invented fundamentals.
 Completion MUST NOT imply native replacement or validation of performance states
 absent from the corpus. See the multi-family trial guide and batch adapter tests.
+
+## PMO-15 — Dimensional guitar hypotheses
+
+A physical guitar MAY carry a versioned six-course scale. With a scale,
+both modeling and candidate playback MUST use the declared physical
+string and fret, pin tension to open tuning and keep pickup dimensions
+fixed relative to the saddle. Reports MUST distinguish authored material
+parameters, inferred tension and observed output. Without the extension,
+the normalized guitar MUST retain its original identity and behavior.
+
+Optional modal bridge loading MUST require a scale, preserve zero-load
+parity and add only nonnegative decay. A weak-load estimate MUST NOT
+claim bidirectional coupling, measured radiation or acoustic validation.
+See [workflow](../../.cursor/skills/luthier-modeling/SKILL.md),
+[modeler guide](../guides/physical-modeler.md) and
+[acceptance tests](../../tests/test_luthier_scale.py).

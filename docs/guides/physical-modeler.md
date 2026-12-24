@@ -25,7 +25,7 @@ request is needed to change normalized geometry; a compiled sound cannot recover
 
 The initial description language is strict JSON. Family schemas describe actual
 implemented behavior. Labels and prose record intent but do not infer physics.
-Length/tension/density predictions for strings are not implemented: declaring
+The effective ukulele still leaves length, tension and density unknown. Declaring
 known dimensions in that schema fails rather than silently ignoring them.
 
 ## Derive through explicit overrides
@@ -167,3 +167,48 @@ physical guitar, uke endpoint and concrete-bar observations. Availability contro
 are separate performance data. See [sympathetic resonance](sympathetic-resonance.md)
 for strict topology, muting/fretting rules, cross-family probes and the limits of
 this one-way approximation. Interaction-corpus fitting is not yet supported.
+
+## Dimensional six-string guitar
+
+The [example request](../../examples/instruments/modeler-stiff-guitar.json)
+uses the ordinary physical modeler and standalone candidate factory.
+No alternative config or recording corpus is necessary.
+
+```sh
+python scripts/instrument_study.py modeler build examples/instruments/modeler-stiff-guitar.json build/steel-six
+python scripts/instrument_study.py modeler audit build/steel-six
+python tests/runtime_instrument_candidate_probe.py build/steel-six/candidate.json
+```
+
+Under `hypothesis.profile`, the optional `scale` supplies six courses
+from low E to high E. Each has an open length in metres, total linear mass
+in kg/m, effective bending core diameter in metres, Young's modulus in
+pascals and a dimensionless bending loss tangent. A winding can add
+moving mass independently of core stiffness. These are synthetic
+parameters in the example. The compiler infers tension from open tuning.
+The saddle and fret act as pinned ends. Fret 12 halves speaking length
+at constant tension, increasing the relative effect of bending.
+
+With a scale, pickup center and width are fractions of the **open**
+length, measured from the saddle. They stay fixed on each physical string.
+The entire aperture must fit at fret 24. Pluck location still follows the
+speaking length. Without a scale, both pickup and pluck retain their
+original normalized behavior. Compare `physics.courses` and
+`physics.modes` in the analysis report. The modes table covers open strings.
+The same injected compiler resolves fretted notes during fitting and playback.
+
+The optional `bridge_load` describes up to 32 passive resonances. Each
+has frequency in Hz, effective mass in kg, quality factor and six signed
+mode-shape values at the saddles. Each contact samples its own squared
+mode shape. This approximation uses average power loss. It discards
+the reactive part of the response and cannot excite a neighboring string.
+The modeler checks all frets and rejects added decay above 5% of angular
+frequency, a conservative model bound. Removing the load isolates the
+material and effective damping terms. The existing fitting grid changes
+effective controls only. It does not identify geometry or estimate
+bridge modes from a recording.
+
+Use `modeler derive` to add either complete versioned extension. Replace
+an entire courses or modes array to edit it. Keep evidence and qualification
+consistent with the replacement. The [source comparison and G01/G02
+measurements](../inspiration/luthier2-modeler.md) detail limits and credits.

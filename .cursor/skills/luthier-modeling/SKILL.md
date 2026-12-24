@@ -62,3 +62,11 @@ typed constructor dependencies through the owning Config. Test replacement
 through real execution, fresh state and unchanged defaults. Run family-study
 and hammer-study with --help first. Distinguish measurement-only paths from
 studio implementations and preserve the exact saved comparator.
+
+For dimensional physical-guitar requests (PMO-15), start from
+`examples/instruments/modeler-stiff-guitar.json`. Keep the six courses in
+string order. Check equal pitches across different voices, open tension,
+fixed pickup extent and a zero-shape bridge control. Run `scale-study`
+and `loading-study` with fresh output files. Verify modeler build, audit
+and fresh candidate playback. Distinguish bending loss and local energy
+transfer from body radiation. See [PMO-15](../../../docs/requirements/physical-modeler.md).
