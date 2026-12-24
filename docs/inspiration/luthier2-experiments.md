@@ -192,7 +192,7 @@ rate control and explicit decimation. Piano felt already has its own exponent,
 ## Integration and validation inventory
 
 A working component and a verified hypothesis are separate milestones.
-Only H01 and F01 above have paired verdicts. The other entries describe
+H01, F01, B01 and C01 have paired verdicts. The other entries describe
 integration and regression coverage, with the broader hypotheses still open.
 
 | Rank | Feature and source | Hypothesis and deciding measurement | State |
@@ -204,8 +204,8 @@ integration and regression coverage, with the broader hypotheses still open.
 | 5 | Stable condition, PMS | A defect follows a component across event order. Check zero parity and T60. | Seeded guitar and bar parameters, F01 guitar loss |
 | 6 | Shared time-domain bridge, FrankenSim | Energy returns after drive stops. Compare work, stored energy, loss and analytic mobility under identical forcing. | Exact shared step, F01 |
 | 7 | Two bridge directions, Pajupilli | Rotated attachments change decay splitting. Compare both axes and zero rotation. | Cedar and mechanical adapter, cross-axis test |
-| 8 | Sparse bridge pins, Resonant Grand | Interpolation preserves cross-port phase. Sweep held-out pins, simultaneous loads, processing time and peak memory. | Interpolated ports, phase and timing study open |
-| 9 | Anti-alias filtering, DustyTable | Filtering reduces folded force energy at equal latency. Check group delay, impulse and tail beyond the contact budget. | Piano optional FIR, impulse and tail tested |
+| 8 | Sparse bridge pins, Resonant Grand | Interpolation preserves cross-port phase. Sweep held-out pins, simultaneous loads, processing time and peak memory. | B01 transfer and phase verified, timing and memory open |
+| 9 | Anti-alias filtering, DustyTable | Filtering reduces folded force energy at equal latency. Check group delay, impulse and tail beyond the contact budget. | C01 rejection verified above 14 kHz, perceptual testing open |
 | 10 | Bow surface memory, PMS | Rest duration changes slip onset. Ablate torsion and heat independently, measure work and recovery. | Bowed contact channel, cooling tested |
 | 11 | Multi-contact ribbon, FrankenSim | Shared compliance redistributes force. Check nonnegative loads, lift and force balance. | Compliant support allocation, lift tested |
 | 12 | Panel, ribs and cavity, Resonant Grand | Changing rib stiffness moves bridge mobility peaks. Compare existing plate network with and without localized reinforcement. | Ribbed plate and air, geometry sensitivity tested |
@@ -289,3 +289,55 @@ physical peak shifts, work balance, phase and cost per frame. Reject unexplained
 energy gain, nonfinite state and block-dependent results. Keep both string
 registers in one body basis throughout the decay. Measure directional coupling
 with these frequency controls. No production change is implied.
+
+## L2-B01 — sparse bridge transfer
+
+The [measurement](../../src/submediant/luthier_pin_study.py) froze nine
+uniformly weighted linear pins against 64 pins before implementation.
+Two simultaneous forces in quadrature drive different strings. The receiver
+is a third string observed on both axes. The grid spans 60–960 Hz in 2 Hz
+steps. Phase error uses reference energy weights above a relative amplitude
+floor of 1e-5. Complex relative L2 error includes the full grid.
+
+The [candidate](../../src/submediant/luthier_sparse_bridge.py) combines
+moment-matched masses and cubic interpolation. The hypothesis required both
+errors to halve in every placement and phase RMS to stay below one degree.
+
+| Stations | Current transfer error | Candidate transfer error | Current phase RMS | Candidate phase RMS |
+|---|---:|---:|---:|---:|
+| .07, .36, .91 | 8.700% | 0.155% | 3.582° | 0.048° |
+| .18, .43, .72 | 16.476% | 0.205% | 6.547° | 0.092° |
+| .09, .51, .84 | 10.554% | 0.116% | 4.443° | 0.049° |
+
+Verified on three synthetic placements. The test does not separate the
+two changes, establish a speedup or validate against a measured bridge.
+The frozen baseline SHA-256 is
+`eee348187894d791cef41ca5354a700c245e8abfffe2ee7f9b1ee4fb306e3934`.
+
+## L2-C01 — high-rate contact rejection
+
+The [measurement](../../src/submediant/luthier_contact_study.py) froze
+the original windowed lowpass at each supported rate. The [candidate](../../src/submediant/luthier_decimation.py)
+uses a 16-to-1 stopband weighting in a minimax design with the same tap
+count. Measure the largest combined FIR and bin-average response from
+14 kHz through internal Nyquist on a 10 Hz grid. The rule requires at
+least 6 dB improvement, FIR deviation no greater than 0.30 dB through
+8 kHz, eight output frames of FIR delay, sixteen extra bins and relative
+impulse error no greater than 1e-12 at 110, 440 and 1760 Hz, velocity .8.
+
+| Rate | Worst original response | Rejection improvement | Candidate passband deviation |
+|---|---:|---:|---:|
+| 2× | −60.19 dB | 27.49 dB | 0.019 dB |
+| 4× | −61.93 dB | 26.82 dB | 0.012 dB |
+| 8× | −61.61 dB | 26.66 dB | 0.020 dB |
+| 16× | −61.37 dB | 26.79 dB | 0.020 dB |
+
+Verified for all four rates and twelve force cases. This bounds linear
+filter leakage on the measured grid. It does not quantify all folded
+energy in a nonlinear render or establish audible improvement.
+The frozen baseline SHA-256 is
+`c827b64fa3255493baa1c1c22de8bce2f2e49e70149ddba8cec6a70dfea362d8`.
+
+The [guide](../guides/luthier2.md) describes exact replay and opt-in
+equipment integration. Tests inject unchanged controls to prove both
+hypotheses are refuted when the intervention is absent.

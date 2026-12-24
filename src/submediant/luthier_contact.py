@@ -27,6 +27,11 @@ class HammerContact:
     def implementation_identity(self):
         return self.implementation_id, identity(self.resolution)
 
+    def coefficients(self):
+        """Symmetric pre-decimation filter used when lowpass is enabled."""
+        factor = self.resolution.factor
+        return firwin(16*factor+1,.9/factor)
+
     def force(self, hammer: PianoHammer, hz, velocity, shifted=False, *, impedance=None,
               pitch=None, reflected_strike=None, reflection_t60=1.):
         number(hz, 10, 8000, 'hammer frequency')
@@ -54,6 +59,6 @@ class HammerContact:
                 break
         if self.resolution.lowpass:
             # Preserve the entire FIR tail and its eight output-frame delay.
-            forces = np.convolve(forces, firwin(16*factor+1,.9/factor))
+            forces = np.convolve(forces, self.coefficients())
         require(np.isfinite(forces).all() and forces.sum() > 0, 'Invalid hammer impulse')
         return np.pad(forces,(0,-len(forces)%factor)).reshape(-1,factor).mean(axis=1)

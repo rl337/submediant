@@ -143,6 +143,50 @@ The links pin the reviewed revisions and credit the ideas used.
 
 At these revisions DustyTable and Resonant Grand have MIT notices and
 Pajupilli has an Apache 2.0 notice. FrankenSim has an additional restrictive
-rider. No top-level LICENSE file was found for PMS. Attribution is not
+rider. PMS declares MIT OR Apache-2.0 in its Cargo.toml. Attribution is not
 permission to import implementations. Review exact reuse terms before any
 future transfer of code, data or assets.
+
+## Run the bridge and decimation experiments
+
+The two commands use the same capture and replay sequence as the hammer
+study. Run them with the default LuthierConfig to preserve the control.
+
+```sh
+luthier pin-study --output build/bridge-run/native.json
+luthier pin-study --baseline build/bridge-run/native.json --output build/bridge-run/paired.json
+luthier contact-study --output build/contact-run/native.json
+luthier contact-study --baseline build/contact-run/native.json --output build/contact-run/paired.json
+```
+
+To use the experimental implementations in a session, override their typed
+factory hooks. The normal configuration still selects uniform pin masses,
+linear interpolation and the original contact path.
+
+```python
+from submediant.luthier_contact import ContactResolution
+from submediant.luthier_decimation import EquirippleContact
+from submediant.luthier_equipment import FamilyEquipmentConfig
+from submediant.luthier_sparse_bridge import MomentBridge
+
+
+class SparseWorkshop(FamilyEquipmentConfig):
+    def get_bridge_assembler_class(self):
+        return MomentBridge
+
+    def get_hammer_contact_class(self):
+        return EquirippleContact
+
+    def get_contact_resolution(self):
+        return ContactResolution(factor=4, lowpass=True)
+```
+
+MomentBridge approximates the first six spatial moments and total mass of
+the dense 64-pin distribution when enough pins are present. Local cubic
+interpolation uses four neighboring stations. Two or three pins retain
+linear interpolation. EquirippleContact uses a symmetric FIR before the
+existing force average. Its protected band ends at 8 kHz, its rejection
+band begins at 14 kHz, and the transition includes the 12 kHz output
+Nyquist frequency. C01 makes no assertion about the transition band.
+
+[See the paired results and limits](../inspiration/luthier2-experiments.md).

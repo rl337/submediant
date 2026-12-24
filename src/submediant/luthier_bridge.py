@@ -151,6 +151,14 @@ class BridgeSolver:
 class BridgeAssembler:
     implementation_id = 'submediant.ribbed-bridge-v1'
 
+    def pin_masses(self, board):
+        return (board.bridge_kg/board.pins,)*board.pins
+
+    def attachment(self, pins, position):
+        t = position*(len(pins)-1)
+        a = min(int(t),len(pins)-2)
+        return pins[a]+(t-a)*(pins[a+1]-pins[a])
+
     def assemble(self, board: Soundboard, strings: tuple[BridgeString,...]):
         require(type(board) is Soundboard and isinstance(strings, tuple) and 1 <= len(strings) <= 24
                 and all(type(s) is BridgeString for s in strings), 'Invalid string assembly')
@@ -192,13 +200,11 @@ class BridgeAssembler:
             pins[:,0,i] = shape*np.sin(n*np.pi*grid)
             # Effective rocking arm converts transverse slope to lateral motion.
             pins[:,1,i] = .012*shape*n*np.pi/width*np.cos(n*np.pi*grid)
-        for pin in pins:
-            mass += board.bridge_kg/board.pins*pin.T@pin
+        for pin, kg in zip(pins,self.pin_masses(board),strict=True):
+            mass += kg*pin.T@pin
         ports = np.zeros((size, 2*len(strings)))
         for j,(string, start) in enumerate(zip(strings, offsets)):
-            t = string.position*(board.pins-1)
-            a = min(int(t), board.pins-2)
-            attachment = pins[a]+(t-a)*(pins[a+1]-pins[a])
+            attachment = self.attachment(pins,string.position)
             c, s = np.cos(string.angle_rad), np.sin(string.angle_rad)
             axes = np.array([[c,s],[-s,c]])@attachment
             for direction in range(2+int(string.axial_hz is not None)):
