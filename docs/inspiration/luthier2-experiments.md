@@ -1,5 +1,7 @@
 # Luthier2 feature inventory and experiment log
 
+Use the [investigation plan](luthier2-plan.md) for open questions and parallel assignments.
+
 Research on Submediant 2fd3380 following the [family proposal](luthier2-physical-modeling-families.md).
 See [native components and upstream credits](../guides/luthier2.md) for the
 opt-in paths. The results below establish bounded numerical properties.

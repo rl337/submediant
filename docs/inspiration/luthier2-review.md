@@ -1,5 +1,7 @@
 # Luthier2 instrument family review
 
+Use the [investigation plan](luthier2-plan.md) to claim independent trials and record completion.
+
 **Start with the picking hand, then the second piano strike.** The first tests a spatial prediction with a known answer on an existing exported instrument. The second tests whether a contact responds to motion already in the instrument. That same question comes up when a player replucks a string, reverses a bow, rolls on a drum or closes a hi-hat.
 
 This review covers Submediant at `30d8696`. It proposes **29 experiments**. The [experiment log](luthier2-experiments.md) and [physical guitar studies](luthier2-modeler.md) record earlier results. No proposal below has a verdict.

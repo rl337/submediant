@@ -1,5 +1,7 @@
 # Luthier2 project and reference register
 
+Track each finding in the [investigation plan](luthier2-plan.md#project-gaps). Add its checkbox in the same commit as the gap.
+
 Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 77 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
 
 **How to update this record.** When a study uncovers a project, add a block under its name with a description, repository revision, source location, referring citation, finding and evidence status. For each gap describe the difference on the affected Submediant path, why it matters and how to test it. Link the resulting experiment and verdict back here. Keep earlier revisions and failed results when the finding changes. For a dataset add origin, version, rights, units, controls, preparation, hashes, storage or recovery instructions and limitations. Commit and push the update to `exploration/luthier2` with that study so it survives the session.

@@ -1,0 +1,58 @@
+"""Guard the hand-maintained Luthier2 queue against omissions during research."""
+from collections import Counter
+from pathlib import Path
+import re
+import unittest
+
+
+def research(name):
+    folder = Path(__file__).resolve().parents[1] / "docs" / "inspiration"
+    return (folder / f"luthier2-{name}.md").read_text(encoding="utf-8")
+
+
+class InvestigationPlanTests(unittest.TestCase):
+    def setUp(self):
+        self.tasks = re.findall(
+            r"^- \[[ xX]\] (\S+) (.+)$", research("plan"), re.MULTILINE
+        )
+
+    def test_unique_task_ids(self):
+        ids = [key for key, _ in self.tasks]
+        self.assertTrue(ids)
+        self.assertCountEqual(ids, set(ids))
+
+    def test_each_registered_gap_has_a_linked_task(self):
+        projects = research("sources").split("## Reference data")[0]
+        expected = Counter()
+        for section in projects.split("\n### ")[1:]:
+            title = section.splitlines()[0]
+            anchor = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+            gaps = section.split("**Submediant gaps**")[1].split("**Next check.**")[0]
+            count = gaps.count("\n* ")
+            self.assertGreater(count, 0, title)
+            expected[anchor] += count
+        self.assertTrue(expected)
+        actual = Counter()
+        for key, task in self.tasks:
+            if re.fullmatch(r"P\d+[a-z]+", key):
+                link = re.search(r"\(luthier2-sources\.md#([^)]+)\)", task)
+                self.assertIsNotNone(link, key)
+                actual[link[1]] += 1
+        self.assertEqual(actual, expected)
+
+    def test_ranked_trials_and_wind_comparisons_are_tracked(self):
+        for prefix, document, heading in (
+            ("STR", "review-strings", "Ranked experiments"),
+            ("HIT", "review-struck", "Ranked experiments"),
+            ("AIR", "review-air", "Ranked experiments"),
+            ("BODY", "review", "Shared mechanics and capture"),
+            ("WIND", "review-air", "First comparisons for brass and woodwinds"),
+        ):
+            with self.subTest(heading=heading, document=document):
+                section = research(document).split("## " + heading)[1].split("\n## ")[0]
+                rows = re.findall(r"^\| (\d+)[. ]", section, re.MULTILINE)
+                self.assertTrue(rows)
+                self.assertCountEqual(
+                    [key for key, _ in self.tasks if key.startswith(prefix)],
+                    [f"{prefix}{int(number):02}" for number in rows],
+                )

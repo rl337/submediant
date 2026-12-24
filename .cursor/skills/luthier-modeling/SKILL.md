@@ -56,6 +56,13 @@ external sample for absolute agreement, or both for improvement toward a target.
 Preserve provenance, rights, units, preparation, hashes and uncertainty. Report
 paired deltas, failures and a scoped verdict. Keep exploratory probes separate.
 
+Start Luthier2 work from the [investigation plan](../../../docs/inspiration/luthier2-plan.md).
+When authorized, dispatch independent subagents early for related investigations.
+Give each a separate question, fixed base and isolated workspace or file scope.
+Keep references and baselines independent of candidate edits. One integrator
+owns shared files and links each completed checkbox to the evidence.
+Add a matching plan item for each new gap or ranked trial.
+
 For Luthier2 research, update the [project and reference register](../../../docs/inspiration/luthier2-sources.md)
 with each discovery. Keep the pinned source, description, findings, each
 Submediant gap and its test in the relevant project block. Record new reference
