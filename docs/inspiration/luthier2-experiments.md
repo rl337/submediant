@@ -349,6 +349,8 @@ hypotheses are refuted when the intervention is absent.
 
 ## L2-S01 and S02 — rosin memory and slip onset
 
+[CORE04](luthier2-cold.md) revisits S01 at subframe resolution with matched thermal states. The original timing comparison remains inconclusive.
+
 S01 froze the [native contact measurement](../../src/submediant/luthier_rosin_study.py)
 at reverse speeds of .09 and .14 m/s. All eight cases with torsional
 admittance already hit the reference frame. The reduction hypothesis was
@@ -460,6 +462,8 @@ do not isolate width alone. Agreement with quadrature establishes the
 integral within this model. Validation against a measured soundboard is open.
 
 ## L2-W01 — switching component faults
+
+[CORE05](luthier2-fade.md) measures an absolute limit at multiple phases. The original relative rule remains refuted.
 
 **Hypothesis.** A 480-frame transition must reduce the maximum switch-induced
 step by 90% in every trial, with monotone weights, exact endpoints, seed

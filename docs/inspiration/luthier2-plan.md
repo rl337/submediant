@@ -12,7 +12,7 @@ Record active assignments here before a long run. Include the owner, base SHA, s
 
 ### Active assignments
 
-No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The records include scope and replay instructions.
+No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). The records include scope and replay instructions.
 
 ### Closing a checkbox
 
@@ -86,12 +86,12 @@ These are proposed reuse relationships, not restrictions on independent research
 
 Run `python scripts/luthier2_queue.py --retests` to see pending retests and their remaining prerequisites. Review this list after each batch. A prerequisite's verdict prompts review of its evidence. A refuted prerequisite may leave the capability unavailable. Check that the named control works before proceeding and update the dependency if necessary.
 
-For each refuted or inconclusive trial record a linked follow-up here or mark a reason to retire it. Separate evidence of a missing mechanism from measurement limits, insufficient data and a prediction that failed despite adequate tools. Keep the original result, rerun its controls, and freeze a new version before implementing a change. Record what became possible since the first trial. A changed question cannot reverse an earlier verdict. Avoid selecting cases based on which ones the new method wins.
+For each refuted or inconclusive trial, add a linked checkbox starting with Revisit and the original ID in backticks. Add dependencies for the needed controls in the table above. For a retired question record Retired, its ID in backticks and the reason. Separate evidence of a missing mechanism from measurement limits, insufficient data and a prediction that failed despite adequate tools. Keep the original result, rerun its controls, and freeze a new version before implementing a change. Record what became possible since the first trial. A changed question cannot reverse an earlier verdict. Avoid selecting cases based on which ones the new method wins.
 
 - [ ] RE01 Revisit `AIR02` ([jet arrival](luthier2-jet.md)) after WIND05 and P67b. Compare transit alone with feedback growth plus transit at matched geometry. Retain the reversed edge ordering, both hiss conditions, silence and wrong registers. Validate on new ramps.
 - [ ] RE02 Revisit `AIR03` ([reed contact](luthier2-reed.md)) after P71b and P74b. The original 0.0988 dB error made the 0.25 dB improvement impossible. Establish a resolution budget on calibration cases, freeze a feasible absolute accuracy target and hold out a fresh sweep including grazing, leakage and hard closure.
 - [x] RE03 Revisit `AIR04` ([valve peak ties](luthier2-valve.md)) with a plateau-aware estimator, independent endpoint frequencies and an injected bias. [Verified](luthier2-peak.md)
-- Existing CORE04 revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. CORE05 revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
+- [CORE04](luthier2-cold.md) revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. [CORE05](luthier2-fade.md) revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
 ## Ranked trials
 
@@ -115,9 +115,9 @@ The number matches the row within each linked table. The tables contain the comp
 - [x] HIT04 Separate common and differential decay of two bridge-coupled wires. [Verified](luthier2-unison.md)
 - [x] HIT05 Measure partial-specific damping at fractional pedal positions. [Verified](luthier2-damper.md)
 - [x] HIT06 Sweep tube tuning and compare one-way and reciprocal bar mobility. [Verified](luthier2-resonator.md)
-- [ ] HIT07 Drive an isolated tom and measure snare-wire motion only through connected paths.
+- [x] HIT07 Drive an isolated tom and measure snare-wire motion only through connected paths. [Verified](luthier2-snare.md)
 - [x] HIT08 Test pedal-only contact between two moving hat rims. [Verified](luthier2-hats.md)
-- [ ] HIT09 Test delayed high-frequency transfer after a strong crash against a converged plate solution.
+- [x] HIT09 Test delayed high-frequency transfer after a strong crash against a converged plate solution. [Verified](luthier2-crash.md)
 
 ### [Air, voice and electronics](luthier2-review-air.md#ranked-experiments)
 
@@ -161,7 +161,7 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 
 - [ ] MOVE13 **Picking hand** — Move the pick along the string between attacks.
 - [ ] MOVE14 **Strum motion** — Carry one compliant pick across multiple courses.
-- [ ] MOVE15 **Fretting hand** — Compare held fingers, substitution, shifts and barre reach.
+- [x] MOVE15 **Fretting hand** — Compare held fingers, substitution, shifts and barre reach. [Verified](luthier2-fretting.md)
 - [ ] MOVE16 **Legato and muting** — Separate slide, bend, hammer-on, pull-off and palm mute.
 - [ ] MOVE17 **Bow travel** — Budget finite hair length through slurs and reversals.
 - [ ] MOVE18 **Bow coordination** — Coordinate both hands during string crossings and double stops.
@@ -203,8 +203,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] CORE01 Compare a shared preview basis with register-specific pruning during overlapping decays. Score quiet bands and state continuity. [Verified](luthier2-preview.md)
 - [ ] CORE02 Benchmark L2-B01 sparse pins against dense ports for simultaneous loads, runtime and peak memory.
 - [ ] CORE03 Test L2-C01 filtering beyond the contact budget, including tail and group delay. Evaluate audibility separately from rejection.
-- [ ] CORE04 Revisit `L2-S01` — repeat the inconclusive cold case at finer resolution and isolate torsion from heating after STR04.
-- [ ] CORE05 Revisit `L2-W01` — test the refuted fade at multiple switch phases with a frozen absolute limit. Keep the original failed result.
+- [x] CORE04 Revisit `L2-S01` — repeat the inconclusive cold case at finer resolution and isolate torsion from heating after STR04. [Verified](luthier2-cold.md)
+- [x] CORE05 Revisit `L2-W01` — test the refuted fade at multiple switch phases with a frozen absolute limit. Keep the original failed result. [Verified](luthier2-fade.md)
 - [ ] CORE06 Test fault identity across reordered events, severity sweeps and zero-wear parity for guitar and bars.
 - [x] CORE07 Validate component provenance through assembly, request serialization, export, equipment selection and replay. [Verified](luthier2-lineage.md)
 - [ ] CORE08 Pair detailed and playable guitar models. Time construction changes through studio playback against the original one-to-two-second target.

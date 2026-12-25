@@ -363,5 +363,10 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [HIT04](../inspiration/luthier2-unison.md) | `unison-study` | A shared loss port transferred energy between unison and detuned wires |
 | [HIT05](../inspiration/luthier2-damper.md) | `damper-study` | Pad placement and fractional pedal pressure selected which partials decayed |
 | [MOVE05](../inspiration/luthier2-rebound.md) | `rebound-study` | Checking a rebound changed the second strike impulse and return time |
+| [HIT09](../inspiration/luthier2-crash.md) | `crash-study` | A three-mode numerical plate reproduced delayed transfer under time refinement |
+| [HIT07](../inspiration/luthier2-snare.md) | `snare-study` | Snare wires responded to tom excitation only through a connected path |
+| [MOVE15](../inspiration/luthier2-fretting.md) | `fretting-study` | Five of eleven otherwise valid schedules exceeded synthetic hand limits |
+| [CORE04](../inspiration/luthier2-cold.md) | `cold-study` | Subframe resolution isolated torsional delay at matched thermal state on S01 |
+| [CORE05](../inspiration/luthier2-fade.md) | `fade-study` | Multi-phase switching met the absolute bound but retained relative failures |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

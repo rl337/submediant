@@ -1,5 +1,7 @@
 # AIR03 — Does progressive reed closure preserve the upper spectrum?
 
+The [retest queue](luthier2-plan.md#retests) tracks RE02 and its prerequisites. Keep the AIR03 verdict when comparing future measurements.
+
 ## Prediction frozen before comparison
 
 Against a distributed contact reference, progressively engaging the lay should reduce mean absolute error by more than 0.25 dB for the combined power in harmonics 6–10 relative to the fundamental. Compare with a single contact spring at the mean engagement position. Hold out normalized mouth pressures 0.55, 0.65, 0.75 and 0.85 on both sweep directions. No additional silent or squealing responses at any active reference plateau and no increase in absolute error of onset or extinction pressure are allowed. Missing a held-out spectrum that the target sustains refutes the prediction. Retain all failures. Require at least two sustained held-out pressures on each leg. Reference refinement must preserve activity and register labels everywhere and alter scored ratios by at most 0.25 dB. Otherwise the comparison is inconclusive.

@@ -83,6 +83,12 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 [HIT04](luthier2-unison.md) — A shared loss port transferred energy between unison and detuned wires.
 
+[HIT07](luthier2-snare.md) — Snare wires responded to tom excitation only through a connected path.
+
+[CORE04](luthier2-cold.md) — Subframe resolution isolated torsional delay at matched thermal state on S01.
+
+[CORE05](luthier2-fade.md) — Multi-phase switching met the absolute bound but retained relative failures.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -122,6 +128,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 [HIT04](luthier2-unison.md) — A shared loss port transferred energy between unison and detuned wires.
 
 [HIT05](luthier2-damper.md) — Pad placement and fractional pedal pressure selected which partials decayed.
+
+[HIT07](luthier2-snare.md) — Snare wires responded to tom excitation only through a connected path.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -175,6 +183,8 @@ Edinburgh’s network simulator resolves spatial finger, fret and board collisio
 **Submediant gaps**
 
 * Bass playback lacks a moving obstacle solve. A separate bowed contact cannot validate both polarizations. Our reduced plate and kit paths need an independent comparison for air loading and amplitude-dependent transfer.
+
+[HIT09](luthier2-crash.md) — A three-mode numerical plate reproduced delayed transfer under time refinement.
 
 **Next check.** Separate finger motion, fret and backboard collisions. Check interpenetration and work as the active contact set changes.
 

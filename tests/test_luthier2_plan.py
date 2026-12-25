@@ -88,7 +88,9 @@ class InvestigationPlanTests(unittest.TestCase):
         plan = research("plan")
         for key, label in self.tasks:
             if '[Refuted]' in label or '[Inconclusive]' in label:
-                self.assertIn(f'Revisit `{key}`', plan)
+                self.assertTrue(any(other != key and description.startswith(f'Revisit `{key}`')
+                                    for other, description in self.tasks) or
+                                f'Retired `{key}`' in plan, key)
         fixture = """## Dependency order
 | A | B | measurement |
 | C | B | independent control |
