@@ -3,7 +3,7 @@
   "archive": "luthier2_reference_control",
   "persona": "taloneth",
   "title": "Identify the first return from the bridge",
-  "description": "Taloneth moves the bow twice as far from the bridge. He repeats the stroke at three pressure settings and checks when the first reflected wave changes the signal.",
+  "description": "Taloneth is evaluating whether a virtual bowed string responds to where a musician places the bow. Each stroke sends a wave to the bridge, the support that carries the vibration into the instrument body. If the wave returns too soon, the bow can react to the string at the wrong moment. He doubles the bow’s distance from the bridge at three pressures and checks when the wave arrives and when its reflection first changes the signal.",
   "implementation": "SplitBow.render measures the incident bridge wave for a 240 Hz string at 24 kHz. Each short render starts with fresh state.",
   "control": "The 96-frame delay splits at one eighth or one quarter. The first change follows two short trips and one tick. First amplitudes use exact rational evaluation of the STK bow table at speed 0.13.",
   "validation": "Require arrivals at frames 12 and 24, first changes at 25 and 49, first velocity within 1e−13 and an identical 500-frame prefix. This verifies the IR06 timing and initial conditions only. The original complete STK captures remain private.",

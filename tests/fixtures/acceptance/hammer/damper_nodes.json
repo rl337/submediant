@@ -3,7 +3,7 @@
   "archive": "luthier2_damper",
   "persona": "taloneth",
   "title": "Hear which partials escape a stationary damper",
-  "description": "Taloneth launches each partial alone and changes both pad location and pressure. He checks whether a pad at a node leaves that partial ringing.",
+  "description": "Taloneth wants to find out why one overtone might keep ringing after a pianist releases a key. A pad that stops the string can miss a particular vibration if it touches a point that stays still as the rest of the string moves. He starts each vibration separately and varies pad position and pressure to see which tones fade faster and which escape the pad.",
   "implementation": "MechanicalSystem models four three-gram modes with a shared velocity port. BridgeSolver.compile advances the passive system over 1,200 frames with each prescribed contact resistance.",
   "sources": [
     "src/submediant/luthier_bridge.py"

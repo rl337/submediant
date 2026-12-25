@@ -3,7 +3,7 @@
   "archive": "luthier2_resonator",
   "persona": "taloneth",
   "title": "Follow a split bar resonance as a tube is tuned",
-  "description": "Taloneth sweeps a resonator through the pitch of a struck bar. He wants to distinguish two coupled peaks from a receiver that leaves the bar unchanged.",
+  "description": "Taloneth is evaluating a model of a struck bar with a tuned tube beneath it. He wants to know whether the air in the tube can push back on the bar, because that would change how he tunes the pair. He moves the tube’s tuning through the bar’s pitch and checks where the bar responds most strongly and how fast it settles. He disconnects the tube to see whether the two peaks return to one.",
   "implementation": "MechanicalSystem.mobility measures the driving point on a 0.125 Hz grid. BridgeSolver.compile gives the two amplitude decay rates from the sampled poles in ascending frequency order.",
   "control": "Eliminate the tube coordinate analytically for complex mobility. Use the HIT06 sampled peaks and rounded quartic decay rates as independent targets. Disconnect the tube to restore the single 440 Hz peak.",
   "validation": "Require the exact peak count and bins, decay errors below 0.001 per second and relative complex error under 1e-9 for five tunings and the disconnected bar. These are synthetic impedances.",

@@ -3,7 +3,7 @@
   "archive": "luthier2_reference_control",
   "persona": "taloneth",
   "title": "Preserve constant gain while removing narrow peaks",
-  "description": "Taloneth starts with flat and boosted responses. He adds narrow errors to both and checks that the gain survives even at the band edges.",
+  "description": "Taloneth is checking a tool that estimates how much louder one recording is than another across the range of pitches. A few strong overtones could fool the tool into recommending an unnecessary volume correction. He adds narrow peaks and dips to two known examples, one unchanged and one six decibels louder. The tool should remove those distractions while recovering each original level, even at the lowest and highest frequencies.",
   "implementation": "StationaryEnvelope.estimate processes a copy of the calibration ratio at 5 Hz spacing from DC through 12 kHz.",
   "control": "Use the known 0 and +6 dB targets before adding ±12 dB lines at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.",
   "validation": "Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 1e−10 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.",

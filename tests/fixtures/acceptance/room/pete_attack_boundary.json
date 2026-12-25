@@ -3,7 +3,7 @@
   "archive": "luthier2_room",
   "persona": "pete",
   "title": "Tell a repeated note from a spread chord",
-  "description": "Pete plays a second note on a different string exactly at the grouping limit, then later or on the same string. He wants a repeated attack to start its own group.",
+  "description": "Pete is setting up a virtual recording room that absorbs more reflected sound during fast passages. If the system counts the strings of one chord as separate beats, it can make a slow performance sound unexpectedly dry. He plays two strings 30 milliseconds apart, then widens the gap slightly or repeats the same string. Only the first pair should count as one chord, and the timing of the room echoes should stay fixed.",
   "implementation": "GroupedRoom and PerformanceRoom select absorption from a dry and lively pair. RoomCaptureCompiler compiles the direct and six reflected paths for a fixed omni microphone.",
   "control": "At one-second intervals the chord selects 0.2 absorption. Separate attacks with a short median interval select 0.65.",
   "validation": "Require grouping at 30 ms on distinct strings. At 31 ms or on one repeated string require the early band gains to differ from the grouped treatment while propagation delays stay fixed.",

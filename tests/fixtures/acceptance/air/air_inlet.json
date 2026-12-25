@@ -3,7 +3,7 @@
   "archive": "luthier2_vent",
   "persona": "taloneth",
   "title": "Locate the effect of inlet compliance",
-  "description": "Taloneth adds air storage at the inlet without moving a finger. He compares each peak and dip against the unloaded tube, first with a shut vent and then with an open vent.",
+  "description": "Taloneth is investigating why a virtual wind instrument responds differently after a mouthpiece change. A small pocket of air at the entrance can compress and expand, changing which frequencies the tube favors even when the player keeps the same fingering. He compares the strongest and weakest responses with and without that pocket, repeating the comparison with a small vent open and closed so he can separate the two effects.",
   "implementation": "BoreSolver.impedance joins five cylinders and four chimney branches. ReedSolver.admittance supplies passive inlet loading with zero blade compliance.",
   "sources": [
     "src/submediant/wind_acoustics.py"

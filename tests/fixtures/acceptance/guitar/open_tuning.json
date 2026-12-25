@@ -3,7 +3,7 @@
   "archive": "luthier2_scale",
   "persona": "taloneth",
   "title": "Keep the six open strings in tune",
-  "description": "Taloneth checks each open string on the steel guitar before comparing different fingerings. He wants to know that allowing a stiff core to bend has preserved the intended tuning.",
+  "description": "Taloneth is checking a virtual guitar that accounts for the stiffness of its steel strings. Stiffness can shift pitch, and a tuning error would undermine his comparisons of different fingerings. Before pressing any frets, he checks the main vibration frequency of all six open strings against standard guitar tuning and verifies that the pickup can sense each one.",
   "implementation": "ModelingRequest reads the synthetic steel-six example. GuitarPhysicsCompiler.string_modes compiles the first partial without a bridge load, using the physical course assigned to each note.",
   "control": "Use the fixed MIDI pitches 40, 45, 50, 55, 59 and 64 with A4 at 440 Hz. Equal temperament supplies each target independently of wire dimensions.",
   "validation": "Round each frequency to the nearest millihertz and require all six reference pitches in physical order. Each pickup response must be nonzero. This checks modeled tuning before note release.",

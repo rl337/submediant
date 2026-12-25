@@ -3,7 +3,7 @@
   "archive": "luthier2_panel",
   "persona": "taloneth",
   "title": "Separate reinforcement from added weight",
-  "description": "Taloneth pushes on a bare panel and repeats the sweep with three different ribs. He keeps the weight of each rib in place while removing its bending resistance, then checks how far the strongest resonance moves.",
+  "description": "Taloneth is evaluating a soundboard model for comparing different reinforcing strips. Each strip adds weight and makes the board harder to bend. If weight alone predicts the wrong pitch, a builder could choose the wrong strip. He compares a bare panel with three reinforced versions, then keeps each strip’s weight while removing its stiffness and checks where the strongest vibration falls against an independent prediction.",
   "implementation": "FiniteWidthBridge integrates the rib across its width. MechanicalSystem.mobility observes a collocated normal force and velocity at the third of nine bridge pins on a six-mode plate.",
   "validation": "Repeat P01 at 0.25 Hz spacing. Require stable reference peaks and relative quadrature change below 1e-10. Match the bare response within 1e-12. For each rib, halve complex error and keep the strongest peak within 0.25 Hz. Check each archived mass-only and stiff peak separately.",
   "control": "Average the mass and stiffness matrices from the centerline model at 12 and 24 independent Gauss stations. For the mass-only comparison substitute the bare stiffness at fixed reinforced mass.",

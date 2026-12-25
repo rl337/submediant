@@ -3,7 +3,7 @@
   "archive": "luthier2_hand",
   "persona": "taloneth",
   "title": "Hold the pick still while moving up an octave",
-  "description": "Taloneth picks each open string 64.8 mm from the saddle, then plays the octave. He compares leaving his hand in place with moving it halfway toward the saddle.",
+  "description": "Taloneth is evaluating how a virtual guitarist's picking hand shapes the tone when the player moves up the neck. Playing an octave higher halves the length of string that vibrates, so a stationary hand can land on a quiet point for an overtone. He picks each open string 64.8 millimetres from its bridge support and repeats at the octave, keeping the hand still or halving that distance. He checks whether the fifth harmonic disappears only with the stationary hand.",
   "implementation": "GuitarPhysicsCompiler.string_modes compares the saddle and fractional pluck anchors on the six steel-six courses loaded by ModelingRequest. Both retain the same pickup and omit bridge loading.",
   "control": "Open strings must agree exactly. At fret twelve, the stationary pick lies one fifth of the way along the speaking length, a node of the fifth harmonic. The moving pick still sits one tenth of the way along.",
   "validation": "Require unchanged frequency and decay for every compiled mode. The fractional fifth pickup magnitude must exceed 1e-6. The stationary magnitude must exceed 1e-6 when open and fall below 1e-12 at the octave. These are normalized velocity coefficients before electronics.",

@@ -3,7 +3,7 @@
   "archive": "luthier2_minimax",
   "persona": "taloneth",
   "title": "Check whether a switch has enough lookahead",
-  "description": "Taloneth gathers both recordings before choosing a switch time. He totals the weight that could move while staying under the step limit, then shortens the available window until a full transition is impossible.",
+  "description": "Taloneth is assessing whether a guitar recording can blend into a version with a fault while the same note keeps ringing. If the two recordings differ sharply, forcing a quick blend can create a sudden jump. Before choosing a switch time, he examines the upcoming samples of both recordings to see whether a complete blend can fit within a limit on each step. He shortens the window until the available time is insufficient.",
   "implementation": "StringSessions resolves fresh family and fault guitar candidate factories. Apply SmoothSwitch weights offline at each absolute start to two independent filtered recordings. This measures the envelope separately from scheduled playback. For each upcoming sample divide one tenth of the abrupt contribution by the absolute history difference and cap at 1/120. A zero difference admits the full cap.",
   "control": "With only 119 samples even a free transition has capacity below one. Check the incumbent cosine against the independently archived CORE05 relative counts.",
   "validation": "Require capacity above one at all 320 RE06 positions with 480 frames of lookahead and below one on the short control. This checks offline feasibility on live histories only. The optimizer and its achieved peak remain archived.",

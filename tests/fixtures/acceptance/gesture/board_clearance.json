@@ -3,7 +3,7 @@
   "archive": "luthier2_collision",
   "persona": "taloneth",
   "title": "Check whether a released bass string reaches the board",
-  "description": "Taloneth releases a bass string at increasing distances and checks where its free swing would first meet a stationary board. He repeats with the board moving away.",
+  "description": "Taloneth is evaluating a bass model for passages where a hard pluck might make the string strike the fingerboard. He needs to know when there is room for the string to swing freely before he can decide which notes need an impact sound. He pulls the string back by increasing amounts, releases it and checks when it would first reach the board, both with the board still and with it moving away.",
   "implementation": "Advance a single damped MechanicalSystem with BridgeSolver and compare its free displacement to a moving clearance line on the first positive lobe.",
   "sources": [
     "src/submediant/luthier_bridge.py"

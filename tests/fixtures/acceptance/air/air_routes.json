@@ -3,7 +3,7 @@
   "archive": "luthier2_valve",
   "persona": "taloneth",
   "title": "Check a valve at both fully seated positions",
-  "description": "Taloneth switches between the short bypass and the long slide. He checks the complete complex response against one straight pipe of the same total length.",
+  "description": "Taloneth is checking a virtual instrument whose valve sends air along a short route or through a longer slide. If the joins between sections add an unintended echo, he could blame a tuning error on the length of the slide. He selects each route fully and compares the strength and timing of the returning pressure wave with those of a single straight tube of the same length. Each pair should agree.",
   "implementation": "BoreSolver.impedance traverses three cylinders in order. Their common 6 mm radius removes any area mismatch at the joins.",
   "sources": [
     "src/submediant/wind_acoustics.py"

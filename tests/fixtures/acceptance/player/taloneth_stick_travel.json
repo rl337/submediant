@@ -3,7 +3,7 @@
   "archive": "luthier2_reach",
   "persona": "taloneth",
   "title": "Find the earliest return of a drumstick",
-  "description": "Taloneth asks each hand to repeat a snare stroke or reach a floor tom in four different positions. He checks the last impossible frame and the first possible frame for each distance.",
+  "description": "Taloneth is evaluating whether a fast drum pattern stays playable when the floor tom moves farther from the snare. A stick needs time to recover even for a repeated hit, and reaching another drum takes longer. He checks both hands on mirrored kits, comparing a snare repeat with four tom positions. For each distance he tests the earliest allowed second hit and one instant before it.",
   "implementation": "LimbPlanner uses the injected StraightReach policy from submediant.player_reach with 480 recovery frames and 3000 mm/s straight travel at 24 kHz.",
   "validation": "Require minimum gaps of 480, 1680, 2880, 4080 and 1866 frames for the repeat, near, control, far and diagonal layouts. A premature second strike must fail. Use the frozen MOVE02 hand pairs for both mirrored layouts across widths 1, 127 and 4096. Preserve authored inputs. This tests scheduling arithmetic only.",
   "sources": ["src/submediant/player_reach.py"],

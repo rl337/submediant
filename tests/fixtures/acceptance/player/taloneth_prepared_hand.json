@@ -3,7 +3,7 @@
   "archive": "luthier2_limb",
   "persona": "taloneth",
   "title": "Reserve the right hand for the ride",
-  "description": "Taloneth places a snare before a ride that only the right hand can reach. He checks each hand choice, then tests a forced tom strike and a layout without reach information.",
+  "description": "Taloneth is evaluating how a drum planner chooses which hand plays a note. A snare hit looks easy with either hand, but only the right hand can reach the ride cymbal that follows. He tries both assignments and checks that saving the right hand makes the passage possible. He also checks that the planner distinguishes a tom beyond reach from a kit whose distances are unknown.",
   "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
   "validation": "The left hand must play the snare. Forcing the right hand blocks the ride. An unreachable hand must fail while missing reach information must yield an unknown result. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
   "sources": ["src/submediant/player_reach.py"],

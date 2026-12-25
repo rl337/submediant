@@ -3,7 +3,7 @@
   "archive": "luthier2_slide",
   "persona": "taloneth",
   "title": "Distinguish a bend from a moving finger",
-  "description": "Taloneth travels five semitones up and down a string in one slide and in five linked steps. He repeats the same pitches by bending and checks whether finger movement is still scheduled.",
+  "description": "Taloneth is checking how a virtual electric guitar plans finger movement. A player can reach the same pitch by sliding along the string or bending it sideways, but only the slide should schedule travel along the frets. He compares a five-semitone slide with five joined steps and a bend in each direction. He checks when the pitch changes and when the model schedules finger travel so he can spot misplaced handling sounds.",
   "implementation": "ExpressiveCedarBank builds Cedar release pitch knots and handling events. The observer samples pitch_phase and counts the first frame beyond each half-semitone threshold.",
   "control": "The matched bend passes all five pitch thresholds but must schedule no movement. Freeze the native movement times separately from pitch thresholds.",
   "validation": "After the 480-frame lead, require P30 threshold frames 75, 225, 375, 525 and 675. The original single slide schedules movement once at entry and the linked slide at 150-frame intervals. This measures native handling only. The archived interior loss pulses are outside the check.",

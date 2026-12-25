@@ -3,7 +3,7 @@
   "archive": "luthier2_room",
   "persona": "pete",
   "title": "Keep a rolled chord in the same room",
-  "description": "Pete repeats five chords at four tempos. He spreads each attack across three strings and checks that the room still follows the time between chords.",
+  "description": "Pete is preparing a recording in a virtual room that adjusts its echoes to the pace of the music. A guitarist can sound the strings of a chord one after another without changing the tempo. Pete wants that gesture to leave the room sound consistent. He plays five chords at four tempos, comparing three staggered string attacks with one simultaneous attack per chord. The reflected sound should follow the spacing between chords in both versions.",
   "implementation": "GroupedRoom and PerformanceRoom select absorption from a dry and lively pair. RoomCaptureCompiler compiles the direct and six reflected paths for a fixed omni microphone.",
   "control": "Compare with a single onset per chord. Counting individual attacks should give different wall gains above 100 ms. Single-onset controls must agree in both selectors.",
   "validation": "For all twelve A01 patterns require the selected absorption to nine decimals, maximum band gain deviation below 1e−12 and delays within 1e−10 frame. This checks propagation data before microphone filtering.",

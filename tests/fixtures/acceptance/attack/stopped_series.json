@@ -3,7 +3,7 @@
   "archive": "luthier2_excitation",
   "persona": "taloneth",
   "title": "Separate pipe peaks from an imposed whistle pitch",
-  "description": "Taloneth compares two stopped pipes before adding a driver tuned five percent sharp. He checks whether the passive peaks follow tube length or the proposed driver.",
+  "description": "Taloneth is investigating why a virtual pipe might play sharp. He needs to distinguish a pipe cut to the wrong length from a source of vibration that drives it above its natural pitch. Before applying that source, he measures which frequencies two pipes closed at one end reinforce most strongly. He compares these peaks with the pitches predicted from pipe length and with a deliberately sharp source, giving him a reference for diagnosing the sounding instrument.",
   "implementation": "BoreSolver.impedance sweeps a cylinder with a small resistive foot load on a 2.5 Hz grid. Lengths correspond to 40 and 48 one-way frames at 48 kHz and 344 m/s.",
   "sources": [
     "src/submediant/wind_acoustics.py"

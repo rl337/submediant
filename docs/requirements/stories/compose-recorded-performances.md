@@ -7,9 +7,13 @@ Story ID: `recorded_performance_remaster`
 
 Persona: [Pete](../../personas.md#pete--studio-engineer) — mastering engineer.
 
-I can give the mastering rack a saved performance, choose its recorded output and
-make another master without performing or recording it again. I can distinguish a
-selected stereo mix from editable microphone and instrument tracks.
+A client wants a different final sound from a performance they already
+approved. If I ask the musicians to play again, even a small change in timing
+will make it hard to judge what my mastering did. I want to start from the
+exact output they heard. I would select the approved stereo mix from the saved
+performance and check that the mastering equipment uses that mix rather than
+individual microphone or instrument tracks. I could then compare two finished
+versions of the same take.
 
 Acceptance: typed immutable performance input, verified selected bus and recording
 provenance; original runtime/tracks may be absent when bus bytes remain valid.
@@ -25,9 +29,12 @@ Story ID: `recorded_performance_composite_rooms`
 
 Persona: [Bob](../../personas.md#bob--listener-and-remixer) — producer.
 
-I can combine a booth-recorded part with performances captured in other rooms,
-place them together in time and set their contribution before mastering the
-whole. Each part keeps the room sound it already has and its original history.
+The players I am producing recorded their parts in different places. I want to
+assemble one song without losing the distinct sound of each room or suggesting
+that a microphone in one room heard a musician in another. I would line up a
+part recorded in an isolated booth with the other takes and balance their
+levels. I would check that I could still trace each sound to its original room
+before finishing the combined mix.
 
 Acceptance: authored timing/gains/channel mapping, retained tails, common clock,
 explicit algorithmic padding and preserved physical delay. Every contributing
@@ -42,8 +49,12 @@ Story ID: `recorded_performance_repeated_placement`
 
 Persona: [Bob](../../personas.md#bob--listener-and-remixer) — composer.
 
-I can reuse a recorded phrase several times in one arrangement, with explicit
-positions and levels, while keeping one immutable source recording.
+I am building a refrain around one recorded phrase. A new take on each repeat
+could change its timing and spoil the groove, but I still need to move each
+occurrence independently as I edit the arrangement. I would place the same
+recording at several points and set each level independently. When I moved one
+repeat, I would check that the other placements and the original recording
+stayed intact.
 
 Acceptance: repeated source references work, genuine cycles fail, member order does
 not imply timing, and recomposition uses deterministic arithmetic. The saved
@@ -57,9 +68,12 @@ Story ID: `recorded_performance_padded_booth`
 
 Persona: [Pete](../../personas.md#pete--studio-engineer) — recordist.
 
-I can record an isolated part in a small padded booth, reuse that recording and
-combine it with another room's performance. I can see which treatment and
-placements were authored and what the model actually simulates.
+I need a clean part that a producer can put into several different scenes.
+Strong reflections from the room where I record it would follow the musician
+into every scene and compete with the new surroundings. I can already capture
+a part in a padded booth. I would like to combine that take with a performance
+recorded in another room and check which booth treatments and microphone
+positions the simulation actually used.
 
 Acceptance: padded and hard-boundary captures reuse the same emitted sound and
 direct geometry; reflected-path gains differ. Other-room sources do not enter the

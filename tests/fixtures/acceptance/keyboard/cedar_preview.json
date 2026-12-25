@@ -3,7 +3,7 @@
   "archive": "luthier2_playback_budget",
   "persona": "taloneth",
   "title": "Spot a lost rib edit in a reduced preview",
-  "description": "Taloneth raises a Cedar rib from 7 to 12 mm and compares the same pluck with and without mode reduction. He checks the tiny edit separately from the complete sound.",
+  "description": "Taloneth is deciding whether builders can use a simplified guitar preview to choose the height of a reinforcing strip inside the instrument. Two versions can sound nearly identical overall even when the preview hides the small change a builder needs to hear. He raises the strip from 7 to 12 millimetres and repeats the same pluck in the full and simplified models. He compares the change in each recording to find out whether this decision requires the full model.",
   "implementation": "Render four fresh EquipmentStudio sessions with FamilyEquipmentConfig, 4800-frame notes and velocity 0.45. Observe the dimension passed to BridgeSolver.compile while plucking MIDI 45 on string one.",
   "control": "Use full-state PCM16 at both settings as independent references for the reduced paths. Compare the two difference vectors too. Check the prepared dimension and require an active edit on each path.",
   "validation": "Require 19 and 16 coordinates, 64927 frames and at least one changed PCM sample in each path. Preserve the CORE08 failure with whole-signal relative L2 below 5% yet relative edit error above 25%. The historical comparison found three versus two changed samples, allowing quantization to dominate this small edit. No wall-clock claim.",

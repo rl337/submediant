@@ -3,7 +3,7 @@
   "archive": "luthier2_peak",
   "persona": "taloneth",
   "title": "Resolve resonances between two equal bins",
-  "description": "Taloneth switches from a bypass to a longer slide. He wants to find the first three resonances even when a peak falls exactly between two frequency samples.",
+  "description": "Taloneth is checking the tuning of a brass instrument whose valve sends air through a longer tube. A resonance can fall midway between two measured frequencies, making two equally strong readings look like two notes or shifting the apparent pitch. He estimates the first three peaks on both routes using neighboring readings and compares them with the pitches predicted from tube length. This helps him decide whether a small tuning discrepancy comes from the instrument or the measurement.",
   "implementation": "BoreSolver.impedance sweeps the two isolated routes with foot resistance one ninth of the tube impedance. The observer retains each maximum once and interpolates the neighboring magnitudes with a parabola.",
   "control": "At 344 m/s a single route resonates at odd multiples of 86 divided by its length in metres. Shift the estimates by 0.02 Hz to check that the same limit catches a biased readout.",
   "validation": "Require worst error below 0.005 Hz before bias and above 0.015 Hz with bias. Require raw error above 0.24 Hz, normalized peaks above 8.9 and three or one adjacent ties within 1e−10. This revisits RE03 endpoints only. AIR04 remains refuted.",

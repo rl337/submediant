@@ -239,3 +239,23 @@ Reviewed [user stories](../../.cursor/skills/user-stories/SKILL.md),
 [DI ownership](../../.cursor/skills/di-config-ownership/SKILL.md).
 Added navigation to the new control examples. The existing procedures
 cover the new provider hooks, evidence limits and independent comparisons.
+
+## Standalone narrative review
+
+[STORY-05](../requirements/story-narratives.md) applies across suites. The
+rewrite from `9e65092` changes only the descriptions in 113 executable
+fixtures and the persona paragraphs in 101 archive entries. Existing tests
+check the executable contracts. Read each narrative in isolation to judge
+whether it explains the decision the person needs to make.
+
+Two fresh reviews identified missing context. The revisions distinguish
+planned signal routing and video capabilities from available prototypes,
+describe the guitar slide in terms of what the player hears, identify the
+start of the flute tone as the timing target and explain the two phase
+readings. The drum kit story now carries its own warning about the unchanged
+block size. The second review caught a distance described as a duration
+in RE09 and an outdated milestone for static video. It also clarified that
+the author chooses each equipment view and the air simulation uses
+synthetic samples. These were corrected.
+All findings were accepted. Links from the authoring and acceptance skills
+lead to the shared review procedure.

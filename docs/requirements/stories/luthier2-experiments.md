@@ -21,7 +21,7 @@ Run the record’s commands there with fresh destinations. For the early studies
 
 ## H01 — Keep a short hammer impact stable
 
-As a piano builder, I want to improve the hammer force estimate at 96 kHz while preserving impulse.
+As a piano builder, I need a virtual hammer to deliver the right push to a piano string during an impact that lasts only a fraction of a note. Even at 96,000 calculations per second, measuring force at the start of each step can miss its rapid rise and fall. I compare a halfway measurement with a much finer calculation across eight strikes. I can adopt the change only if it improves the force curve while preserving the total push.
 
 **Acceptance** — Across all eight impacts, require midpoint integration to halve relative L2 error in binned force and keep relative impulse error at or below 0.0001 against the refined reference. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -29,7 +29,7 @@ As a piano builder, I want to improve the hammer force estimate at 96 kHz while 
 
 ## F01 — Trace a construction change through the instrument
 
-As an instrument designer, I want to distinguish coupling, pickup placement and damping.
+As an instrument designer, I need to know what to change when a tone goes weak in a virtual stringed instrument. Energy can flow into another string through the bridge, a pickup can sit where the string barely moves, or the vibration itself can die away. I swap the driving and receiving points, move the pickup and measure decay separately so I can tell which part of the design deserves attention.
 
 **Acceptance** — Check reciprocal bridge response, signed pickup nulls and decay separately across all cases. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -37,7 +37,7 @@ As an instrument designer, I want to distinguish coupling, pickup placement and 
 
 ## B01 — Reduce bridge attachment cost
 
-As a piano builder, I want to use fewer support points without losing local response.
+As a piano builder, I need a practical way to calculate how vibration travels through a piano bridge from one string to another. Representing every attachment in detail takes time, but leaving too many out could change how the receiving string moves. I compare fewer attachment points with a closely spaced set at the same total mass, checking both the size and timing of the response before deciding whether to use the simpler model.
 
 **Acceptance** — Compare complex mobility against dense pins at the same total mass and retain phase errors. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -45,7 +45,7 @@ As a piano builder, I want to use fewer support points without losing local resp
 
 ## C01 — Reject contact aliasing
 
-As a piano builder, I want to reduce folded high-frequency energy without shifting contact time.
+As a piano builder, I need to turn a finely sampled hammer impact into playable piano audio. Vibrations too fast for the playback rate can reappear as false lower tones, and a filter that delays the impact can change the timing of the note. I compare filters with equal delay at each supported rate, checking how much unwanted energy gets through and how evenly the wanted tones survive before choosing a filter.
 
 **Acceptance** — Match delay and compare passband ripple and stopband attenuation at each rate. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -53,7 +53,7 @@ As a piano builder, I want to reduce folded high-frequency energy without shifti
 
 ## S01/S02 — Repeat a stroke after lifting the bow
 
-As a string player, I want to hear how slip and cooling change the next attack.
+As a string player, I want a virtual bow to reflect the difference between reversing immediately and pausing before the next stroke. The coating on the hair warms as I play and cools when I lift, which can change how long the hair grips the string. I vary the pause and return speed, measure the heat left at the contact and check when slipping begins. If the recording cannot separate two slip times, I leave that difference unresolved when judging the next attack.
 
 **Acceptance** — Measure slip onset and residual heat separately. Preserve unresolved timing differences. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -61,7 +61,7 @@ As a string player, I want to hear how slip and cooling change the next attack.
 
 ## RB01 — Share bow load during a double stop
 
-As a string player, I want to vary string clearance without applying the full hand force twice.
+As a string player, I want to bring a second string into a bowed chord by changing the angle and pressure of my hand. If a virtual bow gives each string my entire push, the two notes can receive more force than I applied. I vary the gaps under the hair, compare the force on each string with an independent spring calculation and lift away from one string to check that the remaining string takes the load.
 
 **Acceptance** — Check equilibrium, lifted contacts and the single-string limit against an independent spring balance. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -69,7 +69,7 @@ As a string player, I want to vary string clearance without applying the full ha
 
 ## P01 — Model the full width of a rib
 
-As a piano builder, I want to separate the effects of rib stiffness and added mass.
+As a piano builder, I need to decide how wide to make a wooden rib that reinforces a piano soundboard. A wider rib adds weight and resists bending, and either effect can move the pitch where the board responds most strongly. I compare a narrow line representation with one that covers the full width, check both against a detailed calculation and hold mass fixed to see which shifts I can attribute to stiffness.
 
 **Acceptance** — Compare centerline and finite-width bridge mobility with numerical quadrature. Check the bare panel and measure the strongest peak shift at fixed mass. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -77,7 +77,7 @@ As a piano builder, I want to separate the effects of rib stiffness and added ma
 
 ## W01 — Change a component mid-note
 
-As an instrument designer, I want to switch condition without an artificial click.
+As an instrument designer, I want to hear how a fault such as tuning drift changes a guitar note while it rings. An abrupt change in the simulated component can add a click of its own and make the fault seem worse. I compare an immediate switch with a gradual blend, measure the largest jump and check the rest of the ringing note. That tells me whether the blend reduces the disturbance enough to trust this comparison.
 
 **Acceptance** — Measure the worst step over the transition and retain ringing tails and the abrupt control. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -85,7 +85,7 @@ As an instrument designer, I want to switch condition without an artificial clic
 
 ## A01 — Choose a room for a spread chord
 
-As a recording engineer, I want to keep a rolled chord from counting as many separate attacks.
+As a recording engineer, I need a virtual room to suit the pace of a performance. A player can roll a chord by sounding its notes a few milliseconds apart, and counting each note as a new beat could make the room selection change just because of that gesture. I compare rolled and simultaneous chords with nearby starts grouped together, checking the early echoes, the original sound and its arrival at each microphone before trusting the room choice.
 
 **Acceptance** — Compare grouped and simultaneous attacks, preserve dry samples and check microphone arrivals. [Protocol and evidence](../../inspiration/luthier2-experiments.md)
 
@@ -93,7 +93,7 @@ As a recording engineer, I want to keep a rolled chord from counting as many sep
 
 ## G01 — Distinguish strings playing the same pitch
 
-As a guitar builder, I want to hear the effect of wire stiffness and fret position.
+As a guitar builder, I want to compare how the same guitar note sounds on wires of different thickness and stiffness. Pressing a lower string at a fret can give the same main pitch as an open string while shifting the higher tones. I check the open tuning of all six strings, measure those higher tones and what the pickup senses across its width, then replay the saved instrument to see whether I can rely on the comparison after export.
 
 **Acceptance** — Verify open tuning, partial stretch, aperture and export replay for every course. [Protocol and evidence](../../inspiration/luthier2-modeler.md)
 
@@ -101,7 +101,7 @@ As a guitar builder, I want to hear the effect of wire stiffness and fret positi
 
 ## G02 — Hear saddle losses near a resonance
 
-As a guitar builder, I want to change decay without accidentally retuning a string.
+As a guitar builder, I want to understand why one part of a guitar note fades faster when its vibration matches a resonance of the bridge. The saddle supports the string and can carry energy into the body, but a change in pitch would complicate that comparison. I connect and disconnect the bridge in the model, measure how long each tone lasts and check that no tone gains energy or changes frequency before attributing the shorter ring to the saddle.
 
 **Acceptance** — Compare partial lifetimes with zero coupling and check nonnegative loss and frequency invariance. [Protocol and evidence](../../inspiration/luthier2-modeler.md)
 
@@ -109,7 +109,7 @@ As a guitar builder, I want to change decay without accidentally retuning a stri
 
 ## STR01 — Keep the picking hand near the saddle
 
-As a guitarist, I want to hold physical pluck distance fixed while fretting.
+As a guitarist, I often keep my picking hand near the saddle, where the string rests on the bridge, while my other hand moves up the neck. Fretting shortens the vibrating length, so the same picking spot can silence an overtone on one note and bring it back on another. I compare a fixed hand position with one that follows the changing length across six strings and four frets, checking which overtones vanish or reverse direction before the pickup senses them.
 
 **Acceptance** — Check the signed harmonic nulls on six courses and four frets before pickup weighting. [Protocol and evidence](../../inspiration/luthier2-hand.md)
 
@@ -117,7 +117,7 @@ As a guitarist, I want to hold physical pluck distance fixed while fretting.
 
 ## STR03 — Trace vibration into a silent string
 
-As a guitar builder, I want to tell a returning force from one-way coloration.
+As a guitar builder, I want to know whether an unplayed guitar string actually draws energy through the bridge when I pluck its neighbour. Adding a little of the first string's sound to the second could imitate ringing without changing the note I played. I measure both strings, reverse which one I pluck and disconnect the shared path. I look for a change in the plucked string as well as motion in the other before treating the response as a two-way interaction.
 
 **Acceptance** — Measure signed transfer, donor loading and reversal with disconnected and isolated controls. [Protocol and evidence](../../inspiration/luthier2-transfer.md)
 
@@ -125,7 +125,7 @@ As a guitar builder, I want to tell a returning force from one-way coloration.
 
 ## HIT01 — Strike a moving wire again
 
-As a pianist, I want to know when a returning hammer changes the next attack.
+As a pianist, I want repeated notes on a virtual piano to reflect how the wire is moving when the hammer returns. A wire moving toward the hammer can receive a different push from one moving away, even when I play equally hard. I repeat the same strike with opposite wire motions and follow the hammer and wire until they part. I compare the total push to decide when the previous note's motion matters to the next attack.
 
 **Acceptance** — Compare motion and impulse through first separation for opposite wire velocities. [Protocol and evidence](../../inspiration/luthier2-contact-results.md#hit01--second-hammer-impulse)
 
@@ -133,7 +133,7 @@ As a pianist, I want to know when a returning hammer changes the next attack.
 
 ## HIT03 — Vary the footprint of a strike
 
-As a drummer, I want to distinguish a broad tom strike from a point impact.
+As a drummer, I want to know whether a broad strike on a virtual tom excites a different mix of tones from a strike concentrated at one point. A wide tip can span parts of the drumhead moving in opposite directions, weakening some vibrations. I vary the size and position of the strike and compare the predicted motion with an independent calculation across the whole contact patch. I check the point limit too, so I can judge when tip width matters.
 
 **Acceptance** — Compare circular patch averages with an independent membrane integral and the point limit. [Protocol and evidence](../../inspiration/luthier2-contact-results.md#hit03--finite-tom-strike)
 
@@ -141,7 +141,7 @@ As a drummer, I want to distinguish a broad tom strike from a point impact.
 
 ## MOVE01 — Assign four limbs to simultaneous hits
 
-As a drummer, I want to identify passages requiring an occupied hand or foot.
+As a drummer, I need to know whether I can play a drum arrangement that asks for several hits at once. A score can sound convincing in playback even when the same foot would have to work two pedals. I list which hands and feet can reach each part and compare the suggested assignments with every possible combination. If none keeps each limb free for its own job, I know which passage needs rearranging.
 
 **Acceptance** — Compare assignments to exhaustive feasible layouts, including impossible combinations. [Protocol and evidence](../../inspiration/luthier2-limb.md)
 
@@ -149,7 +149,7 @@ As a drummer, I want to identify passages requiring an occupied hand or foot.
 
 ## MOVE02 — Allow time to reach the next drum
 
-As a drummer, I want to recognize transitions that exceed travel and recovery time.
+As a drummer, I need to decide when to alternate hands in a fast drum fill. A hand that just struck one drum needs time to recover and travel to the next, even when the notes occupy different beats. I vary the distance and the gap between hits, check the earliest repeat each hand can manage and try having the other hand ready. I use the feasible assignments to choose a sticking pattern or allow more time.
 
 **Acceptance** — Sweep distances and frame gaps for both hands. Check the earliest same-hand strike and all feasible assignments with and without a prepared alternate. [Protocol and evidence](../../inspiration/luthier2-reach.md)
 
@@ -157,7 +157,7 @@ As a drummer, I want to recognize transitions that exceed travel and recovery ti
 
 ## WIND01 — Validate a passive tube
 
-As a wind instrument maker, I want to trust the units and phase of a measured impedance.
+As a wind instrument maker, I need to trust a tube measurement before using it to change a wind instrument's dimensions. The relationship between pressure and airflow depends on the bore area and on how far the pressure leads or lags the flow. I compare that relationship and its resonance peaks with a known tube, change the area and try data with unrecognized units. I use the results to decide which measurements are safe to compare.
 
 **Acceptance** — Compare real and imaginary components, area scaling, peaks and rejection of unknown units. [Protocol and evidence](../../inspiration/luthier2-bore.md)
 
@@ -165,7 +165,7 @@ As a wind instrument maker, I want to trust the units and phase of a measured im
 
 ## AIR01 — Change fingering without rescaling the tube
 
-As a woodwind maker, I want to predict the shift caused by an open side hole.
+As a woodwind maker, I want to choose a tone-hole layout for a woodwind without changing the length of the main tube to fit every fingering. Opening a side hole gives air another route and shifts the frequencies that resonate. I compare closed and open holes with an independent calculation of the connected tubes, including resonances I kept aside. Their shifts tell me whether the model can guide changes to the hole itself.
 
 **Acceptance** — Withhold resonances and compare closed and open branches against independent networks. [Protocol and evidence](../../inspiration/luthier2-holes.md)
 
@@ -173,7 +173,7 @@ As a woodwind maker, I want to predict the shift caused by an open side hole.
 
 ## STR02 — Land a finger on a ringing string
 
-As a guitarist, I want to separate muting from the energy of a new pull.
+As a guitarist, I want a virtual guitar to capture what happens when my finger lands on a string that is already ringing and then pulls it again. The touch can quiet the old note while the pull adds energy for the next one. I vary where and when I touch the string, measure the motion lost and the work done during contact, and compare release with a string that started at rest. That helps me judge the muting and the new attack separately.
 
 **Acceptance** — Measure removed motion, contact work and release against a string starting at rest. [Protocol and evidence](../../inspiration/luthier2-landing.md)
 
@@ -181,7 +181,7 @@ As a guitarist, I want to separate muting from the energy of a new pull.
 
 ## STR04 — Feel the string return under the bow
 
-As a string player, I want to distinguish sticking from sliding after a reflection.
+As a string player, I want to know why a steady bow stroke can stop producing a regular tone. A wave travels down the string and back, changing whether the hair grips the string or slides across it. I vary bow speed, pressure and position on an ideal string that loses no energy, then compare the direction and speed of the hair and string with the force between them. I use the pattern of releases to identify strokes that sustain a regular cycle.
 
 **Acceptance** — Check differential velocity, direction and contact force on a lossless string. [Protocol and evidence](../../inspiration/luthier2-slip.md)
 
@@ -189,7 +189,7 @@ As a string player, I want to distinguish sticking from sliding after a reflecti
 
 ## HIT02 — Change the hardness of a mallet
 
-As a percussionist, I want to hear an impact with finite contact time.
+As a percussionist, I want to choose a mallet for a virtual percussion bar based on how it changes the balance of bright and low tones. A soft tip may stay against the moving bar longer than a hard one, and a preset burst of force can miss that interaction. I compare strikes with different tip hardness against a finer calculation of four bar vibrations. I check when the tip leaves, the total push and the energy in each vibration before judging the change in tone.
 
 **Acceptance** — Score separation, impulse and modal work against a refined four-mode bar. [Protocol and evidence](../../inspiration/luthier2-mallet.md)
 
@@ -197,7 +197,7 @@ As a percussionist, I want to hear an impact with finite contact time.
 
 ## AIR02 — Predict the first sound after a breath
 
-As a flutist, I want to know whether jet travel alone explains delay.
+As a flutist, I need a virtual flute to enter on time when I start a phrase with a quick or gradual breath. Air takes time to reach the blowing edge, but the note may take longer to build or fail to start. I vary the distance to the edge and how quickly I raise pressure, then compare the predicted travel delay with the first sustained sound. I keep failed starts in the comparison to decide whether travel time alone can guide my entry.
 
 **Acceptance** — Retain both edge lengths, pressure ramps and failed starts when comparing timing. [Protocol and evidence](../../inspiration/luthier2-jet.md)
 
@@ -205,7 +205,7 @@ As a flutist, I want to know whether jet travel alone explains delay.
 
 ## AIR03 — Separate reed closure from leakage
 
-As a woodwind maker, I want to tell when a smoother closure materially improves the fit.
+As a woodwind maker, I need to decide how much detail a virtual woodwind needs when its reed presses against the mouthpiece. A reed that closes gradually and a small leak that remains open can both affect the higher tones. I vary leakage and pressure, check when the reed makes contact and compare abrupt and gradual closure against the same reference. I use the improvement in the higher tones to decide whether the extra detail is worthwhile.
 
 **Acceptance** — Compare contact activity and harmonic error against the predeclared improvement threshold. [Protocol and evidence](../../inspiration/luthier2-reed.md)
 
@@ -213,7 +213,7 @@ As a woodwind maker, I want to tell when a smoother closure materially improves 
 
 ## WIND02 — Recognize a failed attack
 
-As a wind player, I want to distinguish late speech from silence and a wrong register.
+As a wind player, I need to tell why a virtual wind instrument misses the opening note of a phrase. A note that starts late may need an earlier breath, while silence or a stable note in the wrong pitch range calls for a different adjustment. I vary the starting conditions around the point where a small vibration can grow, then check when a tone appears and where its pitch settles before deciding which starts succeeded.
 
 **Acceptance** — Check the stability boundary and classify all starts, including wrong-register locks. [Protocol and evidence](../../inspiration/luthier2-onset.md)
 
@@ -221,7 +221,7 @@ As a wind player, I want to distinguish late speech from silence and a wrong reg
 
 ## AIR04 — Follow a valve through a transition
 
-As a brass player, I want to avoid unexplained energy gain when a path splits.
+As a brass player, I want to know whether a virtual brass valve can move between its short and long air paths without adding a false surge to the note. While the valve is partly open, returning waves from the two routes can reinforce or oppose each other. I compare the energy entering and leaving each junction at different valve positions and check both end positions for resonances, including peaks split evenly between two readings. These checks tell me which parts of the transition I can trust.
 
 **Acceptance** — Check signed power at junctions and preserve peak ties at both endpoints. [Protocol and evidence](../../inspiration/luthier2-valve.md)
 
@@ -229,7 +229,7 @@ As a brass player, I want to avoid unexplained energy gain when a path splits.
 
 ## STR07 — Retune one ringing string
 
-As a harpist, I want to hear a pitch change without restarting nearby strings.
+As a harpist, I want a virtual harp to let me retune one ringing string while nearby notes continue through a chord. Restarting the other strings could interrupt the gentle pulsing that occurs when two pitches are close together. I track where each string is in its vibration, how much energy it carries and how quickly the pair pulses before and after the pitch change. That tells me whether the pedal gesture preserves the untouched notes.
 
 **Acceptance** — Measure phase, beating and energy for changed and untouched strings. [Protocol and evidence](../../inspiration/luthier2-harp.md)
 
@@ -237,7 +237,7 @@ As a harpist, I want to hear a pitch change without restarting nearby strings.
 
 ## CORE07 — Know which model reached playback
 
-As an instrument designer, I want to detect stale equipment after a candidate changes.
+As an instrument designer, I need to know which version of a virtual ukulele I am hearing when I compare design changes. Several versions can occupy the same studio slot, and a description edit can leave the sound unchanged, so the slot name and recording alone can hide an outdated selection. I trace three requests through the saved instruments, the settings selected for playback and the resulting recordings. I use those links to decide whether each result belongs to the intended design.
 
 **Acceptance** — Trace request, selected parameters and rendered identity through three ukulele assemblies. [Protocol and evidence](../../inspiration/luthier2-lineage.md)
 
@@ -245,7 +245,7 @@ As an instrument designer, I want to detect stale equipment after a candidate ch
 
 ## AIR07 — Separate duct coupling from a pitch change
 
-As a wind player, I want to locate the notch caused by a nasal branch.
+As a wind player, I want to understand why a narrow band of sound weakens when I change the shape of my vocal tract while playing. A side passage into the nose can cancel some frequencies and make a tone sound different even if the played pitch stays steady. I compare three ideal air passages with the side connection present and removed. I check where the dip occurs and how deep it is before attributing the change to that connection.
 
 **Acceptance** — Compare notch frequency and depth across three ideal ducts and disconnected controls. [Protocol and evidence](../../inspiration/luthier2-tract.md)
 
@@ -253,7 +253,7 @@ As a wind player, I want to locate the notch caused by a nasal branch.
 
 ## AIR08 — Share rotating tone sources
 
-As an organist, I want to keep phase continuous as keys enter and leave.
+As an organist, I want a virtual organ to sound as though its tone wheels keep turning while I lift and press keys. Several keys can draw from one wheel, so restarting it for each note would disturb notes already sounding. I stagger the keys, check reused high notes, faint leakage and release against a shared rotation clock, then compare speed changes affecting a whole shaft with changes on one wheel. I use the timing relationships to decide which notes should move together.
 
 **Acceptance** — Check staggered gates, foldback, leakage and release against a common wheel clock. With leakage off, compare phase-error correlation for shaft-wide and wheel-local speed variations. [Protocol and evidence](../../inspiration/luthier2-wheel.md)
 
@@ -261,7 +261,7 @@ As an organist, I want to keep phase continuous as keys enter and leave.
 
 ## MOVE10 — Control hi-hat closure and release
 
-As a drummer, I want to control how much the hats ring after release and avoid chatter as my grip changes.
+As a drummer, I want to control how long a pair of hi-hat cymbals rings when I press and release the pedal. Small fluctuations in foot pressure near closure could make a virtual pedal chatter and create extra attacks. I vary closing speed, pressure and reopening time, listen for the sharp strike and the longer wash of sound, and check how much vibration remains. I also try uneven pressure and silent movement to see whether each deliberate close and release registers only once.
 
 **Acceptance** — Vary closure speed, grip and reopening time. Check impulse, wash and ping decay, residual energy and silent motion. Verify one switch each way on noisy grip ramps with separate closing and opening thresholds. [Protocol and evidence](../../inspiration/luthier2-pedal.md)
 
@@ -269,7 +269,7 @@ As a drummer, I want to control how much the hats ring after release and avoid c
 
 ## HIT08 — Let two cymbal rims collide
 
-As a drummer, I want to distinguish a closing impact from motion without contact.
+As a drummer, I need a virtual hi-hat to sound a pedal strike only when the two cymbal rims meet. The lower cymbal can also be moving, so using the upper cymbal's position alone could trigger a hit too early or during a silent gesture. I compare five closing impacts and two motions that should stay silent, checking the time and total push of each collision before trusting the pedal response.
 
 **Acceptance** — Check five impact events and two silent controls for timing and impulse. [Protocol and evidence](../../inspiration/luthier2-hats.md)
 
@@ -277,7 +277,7 @@ As a drummer, I want to distinguish a closing impact from motion without contact
 
 ## AIR06 — Account for flow around a reed
 
-As a free-reed maker, I want to see how side gaps affect starting and bending.
+As a free-reed maker, I need to choose the clearance around a vibrating metal tongue in a free-reed instrument. Air can pass along the sides as well as around the tip, changing the breath pressure needed to start a note and how far the player can bend its pitch. I vary the gaps and test airflow in both directions, comparing the starting pressure and pitch range with a tip-only calculation to decide when side flow matters.
 
 **Acceptance** — Vary clearance in both directions and measure threshold and bend limits. [Protocol and evidence](../../inspiration/luthier2-clearance.md)
 
@@ -285,7 +285,7 @@ As a free-reed maker, I want to see how side gaps affect starting and bending.
 
 ## AIR09 — Keep feedback stable across audio blocks
 
-As a keyboard player, I want to hear the same attack regardless of buffer size.
+As a keyboard player, I want a virtual keyboard note to start the same way on playback systems that process different numbers of samples at once. When two tone generators feed sound back into the calculation, losing the previous signal at a block boundary can change the attack. I compare their internal signals and output across block sizes, check gradual level changes and repeat after unequal rests with the generators running or restarting. That helps me separate deliberate changes in the starting wave from playback errors.
 
 **Acceptance** — Compare two-operator feedback histories and output across block partitions. Isolate gain interpolation and check free-running and reset phases after unequal silent intervals. [Protocol and evidence](../../inspiration/luthier2-feedback.md)
 
@@ -293,7 +293,7 @@ As a keyboard player, I want to hear the same attack regardless of buffer size.
 
 ## BODY01 — Follow the same vibration mode after an edit
 
-As an instrument designer, I want to avoid confusing a mode crossing with a sudden timbre change.
+As an instrument designer, I adjust the reinforcing ribs on a soundboard to shape its tone. Two patterns of vibration can trade places in pitch as I change a rib, so a list sorted by frequency can make a gradual change look sudden. I follow the shape of each vibration through two series of rib adjustments and flag uncertain matches before deciding whether to redesign the board.
 
 **Acceptance** — Track mass-weighted shapes through two rib sweeps and report ambiguous matches. [Protocol and evidence](../../inspiration/luthier2-tracking.md)
 
@@ -301,7 +301,7 @@ As an instrument designer, I want to avoid confusing a mode crossing with a sudd
 
 ## BODY02 — Tune a cavity by changing neck length
 
-As an instrument maker, I want to predict both resonances at a fixed opening.
+As an instrument maker, I want to tune a hollow body without enlarging its opening. The air in the short passage through the opening moves against the air inside, and the surrounding plate can vibrate with it. I vary the passage length while keeping the opening area and cavity volume fixed. Tracking both resonances tells me whether I can lower the air resonance without moving the plate resonance too far.
 
 **Acceptance** — Hold area and volume fixed and compare both poles against an independent solution. [Protocol and evidence](../../inspiration/luthier2-aperture.md)
 
@@ -309,7 +309,7 @@ As an instrument maker, I want to predict both resonances at a fixed opening.
 
 ## BODY03 — Tie surface defects to distance
 
-As a turntable designer, I want to make a defect stop and reverse with the surface.
+As a turntable designer, I need a virtual stylus to click when it actually crosses a mark on a record. A click that repeats on a timer would continue when a performer stops the platter and lose its place when the record turns backward. I follow the marks as the surface speeds up, stops and reverses, checking that each click belongs to a crossing before trusting the model for scratching.
 
 **Acceptance** — Compare event positions during motion, rest and direction reversal. [Protocol and evidence](../../inspiration/luthier2-defect.md)
 
@@ -317,7 +317,7 @@ As a turntable designer, I want to make a defect stop and reverse with the surfa
 
 ## BODY04 — Identify directional cancellation
 
-As a recording engineer, I want to predict how signed radiating patches combine at a microphone.
+As a recording engineer, I want to avoid placing a microphone where vibrations from different parts of an instrument cancel each other. Two areas can push air in opposite directions, and the farther one takes longer to reach the microphone. I compare their combined signal at different distances, including a pair moving in opposite directions at equal distance. That tells me when I need to represent the areas separately to predict a weak recording.
 
 **Acceptance** — Compare phase and arrival delays against co-located and opposite-sign controls. [Protocol and evidence](../../inspiration/luthier2-direction.md)
 
@@ -325,7 +325,7 @@ As a recording engineer, I want to predict how signed radiating patches combine 
 
 ## AIR05 — Share a finite air supply
 
-As a wind instrument maker, I want to predict pressure sag when more voices start.
+As a wind instrument maker, I need to know whether a sustained voice will lose air when another voice starts. A shared air supply can fall in pressure as the demand rises, making a chord behave differently from isolated notes. I compare how far pressure drops and how quickly it recovers for an air chest, a bag and bellows against a supply held at constant pressure. This helps me decide when the shared supply needs to be part of the instrument model.
 
 **Acceptance** — Compare loading and recovery for chest, bag and bellows against fixed pressure. [Protocol and evidence](../../inspiration/luthier2-supply.md)
 
@@ -333,7 +333,7 @@ As a wind instrument maker, I want to predict pressure sag when more voices star
 
 ## RE03 — Resolve equal-height peaks
 
-As a brass maker, I want to avoid arbitrary endpoint failures in a valve sweep.
+As a brass maker, I use the resonances of the short and long air paths to check whether a valve gives the intended tuning at both ends of its travel. A resonance halfway between two measured frequencies can give two equally strong readings and make a good valve appear mistuned. I estimate one peak from each pair and deliberately shift the readings to check that the test still catches a real tuning error.
 
 **Acceptance** — Apply a plateau-aware estimate to endpoint frequencies and retain an injected bias control. [Protocol and evidence](../../inspiration/luthier2-peak.md)
 
@@ -341,7 +341,7 @@ As a brass maker, I want to avoid arbitrary endpoint failures in a valve sweep.
 
 ## STR05 — Control fretboard contact
 
-As a bass player, I want to separate clearance from finger withdrawal.
+As a bass player, I want to control the brief rattle and loss of sustain when a released string strikes the fingerboard. A small gap and a slow withdrawal of my finger can both bring the string into contact. I change the clearance and the retreat speed separately and compare when the string first hits and how quickly its vibration fades. That helps me decide whether to adjust my release or the setup of the instrument.
 
 **Acceptance** — Measure first contact and decay while varying each factor independently. [Protocol and evidence](../../inspiration/luthier2-collision.md)
 
@@ -349,7 +349,7 @@ As a bass player, I want to separate clearance from finger withdrawal.
 
 ## STR06 — Distinguish slip along the bow ribbon
 
-As a string player, I want to see whether edge hairs move before the center.
+As a string player, I want to understand why a bow stroke can begin slipping at one edge while other hairs still grip the string. During a stroke, one side of the ribbon of hair can travel faster than the other. I keep the total pressure steady, vary the speed across the hairs and compare the order in which they let go with a model that treats the whole bow as one contact. This tells me whether that simplification hides a part of the stroke I can control.
 
 **Acceptance** — Hold total load fixed and compare distributed and point contact. [Protocol and evidence](../../inspiration/luthier2-shear.md)
 
@@ -357,7 +357,7 @@ As a string player, I want to see whether edge hairs move before the center.
 
 ## HIT06 — Hear a tube feed energy back into the bar
 
-As a marimba builder, I want to distinguish two-way coupling from a filtered output.
+As a marimba builder, I tune the tube beneath a bar to reinforce its sound. If the vibrating air pushes back on the bar, changing the tube can alter the vibration of the bar itself. I tune the tube through the bar’s pitch and look for a single peak splitting into two, then repeat with the returning force disabled. The comparison tells me whether shaping the outgoing sound alone can represent the effect of the tube.
 
 **Acceptance** — Measure peak splitting around tuning and repeat without returning force. [Protocol and evidence](../../inspiration/luthier2-resonator.md)
 
@@ -365,7 +365,7 @@ As a marimba builder, I want to distinguish two-way coupling from a filtered out
 
 ## CORE01 — Preview overlapping bridge responses
 
-As an instrument designer, I want to keep two active ports in a common reduced model.
+As an instrument designer, I use a simplified preview to judge soundboard edits before calculating every vibration in detail. When a low string and a high string ring together, a preview tuned to the stronger one can miss the motion reaching the quieter one through the bridge. I compare two ways of choosing the same number of vibration patterns and check the response at both string connections. I need the preview to preserve their interaction before I rely on it for chords.
 
 **Acceptance** — Compare overlap transfer and port error at the same retained mode count. [Protocol and evidence](../../inspiration/luthier2-preview.md)
 
@@ -373,7 +373,7 @@ As an instrument designer, I want to keep two active ports in a common reduced m
 
 ## MOVE03 — Prepare for an accent
 
-As a drummer, I want to choose sticking that leaves time for the accented hit.
+As a drummer, I need one hand free early enough to lift the stick for a strong accent in a fast pattern. Choosing whichever hand is nearest for each tap can leave the wrong hand busy just before the loud note. I try different assignments of left and right hands at the same tempo and count where the preparation time runs short. That tells me which sequence lets me play the accent on time.
 
 **Acceptance** — Compare preparation conflicts with a local assignment at identical tempo. [Protocol and evidence](../../inspiration/luthier2-sticking.md)
 
@@ -381,7 +381,7 @@ As a drummer, I want to choose sticking that leaves time for the accented hit.
 
 ## HIT04 — Trace energy between paired wires
 
-As a piano builder, I want to separate sympathetic motion from simple beating.
+As a piano builder, I need to know whether two wires for the same note exchange energy through their shared bridge. A pulsing sound alone is inconclusive because slightly different pitches can create that effect even when the wires vibrate independently. I start only one wire moving and measure the energy reaching the other with the bridge connection present and absent, both in tune and slightly apart. That tells me whether the model needs to let one wire set another in motion.
 
 **Acceptance** — Measure transfer through a shared loss port with matched and detuned wires. [Protocol and evidence](../../inspiration/luthier2-unison.md)
 
@@ -389,7 +389,7 @@ As a piano builder, I want to separate sympathetic motion from simple beating.
 
 ## HIT05 — Control which partials survive damping
 
-As a pianist, I want to distinguish damper position from partial pedal depth.
+As a pianist, I use a partly lifted damper to let some of a note’s overtones ring after I release the key. The felt can also touch a part of the string that barely moves for a particular overtone, letting it survive even under pressure. I vary the contact position and the pressure separately and compare how much of each overtone remains. I can then judge which changes in tone I can achieve with the pedal alone.
 
 **Acceptance** — Cross pad position and pressure and measure each partial’s remaining energy. [Protocol and evidence](../../inspiration/luthier2-damper.md)
 
@@ -397,7 +397,7 @@ As a pianist, I want to distinguish damper position from partial pedal depth.
 
 ## MOVE05 — Check the stick after the first hit
 
-As a drummer, I want to control a second strike through rebound.
+As a drummer, I want the second tap of a double stroke to land at the right time and strength. Letting the stick bounce freely and checking its rise with my hand can produce different returns even when the first hit is identical. I compare how long the stick takes to come back and how much momentum it delivers on the next contact. This tells me how changing my grip after the first hit can shape the second.
 
 **Acceptance** — Measure return time and second impulse against free rebound. [Protocol and evidence](../../inspiration/luthier2-rebound.md)
 
@@ -405,7 +405,7 @@ As a drummer, I want to control a second strike through rebound.
 
 ## HIT09 — Distinguish delayed modal transfer from numerical drift
 
-As a cymbal maker, I want to trust the timing of a crash response.
+As a cymbal maker, I want to know whether the delayed rise of high vibrations after a crash reflects energy moving through the metal. A simulation that accumulates small calculation errors can also make a vibration grow. I follow the energy in three vibration patterns after a strike and repeat the calculation in smaller time steps. I look for the same timing and exchange of energy before treating the rise as a feature of the cymbal.
 
 **Acceptance** — Refine the integration step and compare energy exchange among three modes. [Protocol and evidence](../../inspiration/luthier2-crash.md)
 
@@ -413,7 +413,7 @@ As a cymbal maker, I want to trust the timing of a crash response.
 
 ## HIT07 — Hear a snare respond to a nearby tom
 
-As a drummer, I want to verify that sympathetic buzz requires a physical path.
+As a drummer, I need to know why the wires under my snare buzz when I hit a nearby tom. If a virtual kit adds the same buzz to every tom strike, adjusting how strongly the drums interact will have no effect. I strike the tom with the path carrying its vibration to the snare connected and disconnected, then compare the wire motion. That shows whether changing the connection can control the unwanted buzz.
 
 **Acceptance** — Compare wire response with the transfer path connected and disconnected. [Protocol and evidence](../../inspiration/luthier2-snare.md)
 
@@ -421,7 +421,7 @@ As a drummer, I want to verify that sympathetic buzz requires a physical path.
 
 ## MOVE15 — Spot unplayable fingerings
 
-As a guitarist, I want to tell whether fingers can reach an otherwise valid chord sequence.
+As a guitarist, I need a sequence of chord shapes that my hand can actually play at the written tempo. Each chord may fit on the strings by itself while the change between chords asks a finger to hold one note and move to another too soon. I compare eleven fingering schedules for stretch, occupied fingers and travel time so I can choose a playable sequence or change the arrangement.
 
 **Acceptance** — Check span, occupancy and travel across all eleven schedules. [Protocol and evidence](../../inspiration/luthier2-fretting.md)
 
@@ -429,7 +429,7 @@ As a guitarist, I want to tell whether fingers can reach an otherwise valid chor
 
 ## CORE04 — Separate frictional heating from torsion
 
-As a string player, I want to measure a small slip delay after a cold start.
+As a string player, I want to understand why the bow takes slightly longer to slip at the start of a cold stroke. Rubbing warms the contact, and the string can also twist under the bow. I compare strokes at the same temperature while changing how freely the string twists, measuring the instant of release even when it falls between recorded samples. This lets me judge how much of the delay I can attribute to twisting before changing my bow technique.
 
 **Acceptance** — Resolve subframe onset at matched thermal state and vary torsion independently. [Protocol and evidence](../../inspiration/luthier2-cold.md)
 
@@ -437,7 +437,7 @@ As a string player, I want to measure a small slip delay after a cold start.
 
 ## CORE05 — Identify clicks hidden by a single switch time
 
-As an instrument designer, I want to know whether a fade works at different waveform phases.
+As an instrument designer, I want to switch between two versions of a guitar sound without introducing a click. A fade that seems smooth when the wave passes through zero might still jump near a crest. I try the switch at many points in the wave and measure both the jump itself and its size relative to an abrupt switch. I use the worst cases to decide whether the fade is dependable throughout a note.
 
 **Acceptance** — Measure absolute and relative discontinuity across the full phase grid. [Protocol and evidence](../../inspiration/luthier2-fade.md)
 
@@ -445,7 +445,7 @@ As an instrument designer, I want to know whether a fade works at different wave
 
 ## WIND04, P14a, P66a/b — Separate register vents from reed and taper effects
 
-As a woodwind maker, I want to trace a suppressed resonance to the correct mechanism.
+As a woodwind maker, I need to decide why one of the resonances that helps a note speak has weakened. A small vent used to reach higher notes, a widening tube and a flexible reed can all change the pressure response. I keep the air path the same length and vary each feature separately, comparing which peaks weaken or move. This helps me choose which part to adjust before altering the fingering or the length of the instrument.
 
 **Acceptance** — Hold path length fixed and vary vent, taper and compliance separately. [Protocol and evidence](../../inspiration/luthier2-vent.md)
 
@@ -453,7 +453,7 @@ As a woodwind maker, I want to trace a suppressed resonance to the correct mecha
 
 ## WIND05, P67a/b, RE01 — Estimate the growth time of an attack
 
-As a flutist, I want to test whether feedback explains delays beyond jet travel.
+As a flutist, I need to know how early to start blowing for a note to arrive on the beat. After the air reaches the blowing edge, returning sound waves may need several trips to build a steady tone. I compare predictions that allow for this buildup with fresh breaths that rise at different speeds over two distances to the edge. I include silent attempts and notes that speak in the wrong register so I can see when a timing prediction would mislead me.
 
 **Acceptance** — Compare fresh ramps on both edges, including silence and incorrect registers. [Protocol and evidence](../../inspiration/luthier2-jet-growth.md)
 
@@ -461,7 +461,7 @@ As a flutist, I want to test whether feedback explains delays beyond jet travel.
 
 ## P71b, P74b, RE02 — Resolve progressive reed contact
 
-As a woodwind maker, I want to distinguish closure shape from solver resolution.
+As a woodwind maker, I want to tell whether a gradual closing of the reed against the mouthpiece changes the brightness of a note. A calculation that skips over brief contacts could create a similar change in the upper tones. I shorten the time between calculations and compare contact and overtones at two levels of leakage, including a reed that barely touches. I need the effect to persist before changing the shape of the mouthpiece.
 
 **Acceptance** — Check contact and harmonics under refinement at two leakage levels and grazing closure. [Protocol and evidence](../../inspiration/luthier2-reed-resolution.md)
 
@@ -469,7 +469,7 @@ As a woodwind maker, I want to distinguish closure shape from solver resolution.
 
 ## P30a/b — Hear each crossed fret once
 
-As a guitarist, I want to preserve a continuous slide across phrase boundaries.
+As a guitarist, I want a finger sliding along a string to make one brief sound as it passes each fret, even when the score divides the gesture between phrases. Restarting the motion at the join could add a second scrape or skip one. I compare the same slide written in one piece and in sections, then bend the pitch without crossing a fret. That lets me check whether I can edit phrase boundaries without changing the performance.
 
 **Acceptance** — Compare split and unsplit travel and exclude pitch bends from fret events. [Protocol and evidence](../../inspiration/luthier2-slide.md)
 
@@ -477,7 +477,7 @@ As a guitarist, I want to preserve a continuous slide across phrase boundaries.
 
 ## P68a/b — Identify what selects the sounding pitch
 
-As a flutist, I want to separate an imposed drive from pipe resonance.
+As a flutist, I want to know whether the pitch of a simulated note follows the pipe or simply repeats a frequency supplied by the test. If the test dictates the pitch, I cannot use it to judge a change in the tube. I vary the tube independently of the sound exciting it, using the same noise and then controlled tones. I compare which pitches follow the tube’s resonances and which follow the imposed tone.
 
 **Acceptance** — Cross fixed noise and forced frequency with independent bore changes. [Protocol and evidence](../../inspiration/luthier2-excitation.md)
 
@@ -485,7 +485,7 @@ As a flutist, I want to separate an imposed drive from pipe resonance.
 
 ## P69a/b — Measure jet aim independently
 
-As a flutist, I want to separate aim from nonlinear symmetry and filter history.
+As a flutist, I want to tell whether I am aiming my breath above or below the blowing edge. Unequal responses to opposite nudges can come from the shape of the airflow response or from the way earlier signals affect the measurement. I test known aim positions with equal nudges in both directions, then change the delay and the filter that removes a steady offset separately. I check whether the reading still tells me which way to adjust my breath.
 
 **Acceptance** — Recover signed offset at known scale and vary the delay and blocker independently. [Protocol and evidence](../../inspiration/luthier2-offset.md)
 
@@ -493,7 +493,7 @@ As a flutist, I want to separate aim from nonlinear symmetry and filter history.
 
 ## RE04 — Use early pressure to forecast onset
 
-As a flutist, I want to know if the improvement holds at the short edge.
+As a flutist, I want to know whether measuring the first pressure changes near the blowing edge helps predict when a note will sound. An improvement averaged over several setups could hide worse timing when my lips are close to the edge. I compare the prediction errors at short and long distances separately as well as together. I need to see the short-distance result before relying on that cue to time an entrance.
 
 **Acceptance** — Compare both edge lengths and retain per-edge regressions alongside pooled medians. [Protocol and evidence](../../inspiration/luthier2-envelope.md)
 
@@ -501,7 +501,7 @@ As a flutist, I want to know if the improvement holds at the short edge.
 
 ## WIND03, P13a, P54b, XA08 — Move a slide through a pressure transient
 
-As a brass player, I want to account for stored air and work during a reversal.
+As a brass player, I want a virtual slide to respond naturally when I reverse direction while a pressure wave is still traveling through the instrument. The moving slide can store or release compressed air and exchange energy with my hand. I track airflow and the direction of energy transfer through changes in tube width and at the moving end. I check that the energy balances before treating a surge at the turn as a real playing effect.
 
 **Acceptance** — Check flow, signed power and storage at area steps and moving boundaries. [Protocol and evidence](../../inspiration/luthier2-trombone.md)
 
@@ -509,7 +509,7 @@ As a brass player, I want to account for stored air and work during a reversal.
 
 ## P63a, P64a — Find the source of pitch locking
 
-As a brass player, I want to distinguish lip feedback from a prescribed frequency.
+As a brass player, I want to know whether the pressure wave returning from the instrument helps my lips settle on a steady pitch. A test that forces the lips to vibrate at a chosen rate can make a note appear stable even without that interaction. I repeat the same imposed lip motion with the returning pressure enabled and disabled. Comparing the pitches tells me whether the simulation can show how the instrument helps me hold a note.
 
 **Acceptance** — Compare pressure return enabled and disabled at the same imposed drive. [Protocol and evidence](../../inspiration/luthier2-locking.md)
 
@@ -517,7 +517,7 @@ As a brass player, I want to distinguish lip feedback from a prescribed frequenc
 
 ## MOVE09 — Control a second bass drum hit
 
-As a drummer, I want to separate beater restraint from pedal return.
+As a drummer, I want to play a quick second bass drum hit without losing power. Holding the beater against the head after the first hit and waiting for the pedal to come back can each delay the next stroke. I vary those constraints independently and compare when the beater hits again and how much momentum it delivers. That helps me decide whether to change my foot technique or the pedal return.
 
 **Acceptance** — Measure second contact timing and impulse with each constraint varied independently. [Protocol and evidence](../../inspiration/luthier2-kick.md)
 
@@ -525,7 +525,7 @@ As a drummer, I want to separate beater restraint from pedal return.
 
 ## MOVE08 MOVE11 MOVE25 P45a — Damp one drum while playing another
 
-As a drummer, I want to reserve a hand and keep pedal actions feasible.
+As a drummer, I want to stop one drum ringing with my hand while keeping the rest of the pattern going. A plan that gives that hand another hit too soon, or asks a foot to reach two pedals at once, can sound convincing on playback but be impossible to perform. I compare assignments for both hands and feet, allowing for the damping hold, pedal changes and the intended timing between hits. I use the conflicts to choose which limb to free in advance.
 
 **Acceptance** — Compare four-limb schedules with damping, pedal transfers and fixed offsets. [Protocol and evidence](../../inspiration/luthier2-coordination.md)
 
@@ -533,7 +533,7 @@ As a drummer, I want to reserve a hand and keep pedal actions feasible.
 
 ## MOVE17 MOVE18 MOVE19 — Plan a bow change before plucking
 
-As a string player, I want to leave enough bow length and time for both hands.
+As a string player, I want to move from a bowed phrase to a plucked note without cutting the phrase short or arriving late. I can run out of bow before the last note, and both hands need time to leave their previous positions. I track where the bow touches the string, how much hair remains in the stroke and when each hand is free before the pluck. That helps me decide where to reverse the bow or release a note earlier.
 
 **Acceptance** — Track contact position, remaining hair and release before each pluck. [Protocol and evidence](../../inspiration/luthier2-bow-travel.md)
 
@@ -541,7 +541,7 @@ As a string player, I want to leave enough bow length and time for both hands.
 
 ## MOVE13 MOVE14 — Separate pick position from pick recovery
 
-As a guitarist, I want to hear how my hand position shapes a pluck and how pick bend carries into the next string.
+As a guitarist, I want to control the color of a strum and the strength of the second note. Picking at certain points can silence an overtone, while a pick still bent from the first string can change how hard it strikes the next. I compare four picking positions with the same energy put in, then change the first string’s tension and let the pick keep or lose its bend. I use the differences to decide whether moving my hand or allowing more recovery time will help.
 
 **Acceptance** — Check harmonic nulls at four hand positions with equal work. Separately, change the first course’s tension and compare the second impulse with pick bend retained or reset. [Protocol and evidence](../../inspiration/luthier2-strum.md)
 
@@ -549,7 +549,7 @@ As a guitarist, I want to hear how my hand position shapes a pluck and how pick 
 
 ## RE05 — Predict onset on an unseen breath ramp
 
-As a flutist, I want to avoid improvements that only fit one edge length.
+As a flutist, I need a timing prediction that works when I build up my breath at a speed I have never tried before. A rule fitted to one distance between my lips and the blowing edge could put my entrance late at another distance. I try new breath patterns and fresh samples of breath noise at both distances, comparing the predicted start with the first measured sound and a prediction based on earlier recordings. This shows whether I can trust the rule when I change my playing position.
 
 **Acceptance** — Test fresh seeds and ramps against matched output timing at each edge. [Protocol and evidence](../../inspiration/luthier2-curvature.md)
 
@@ -557,7 +557,7 @@ As a flutist, I want to avoid improvements that only fit one edge length.
 
 ## RE06 — Bound the largest switch artifact offline
 
-As an instrument designer, I want to know how much lookahead a smoother transition needs.
+As an instrument designer, I want to remove clicks when switching guitar sounds in a prepared recording. A smoother transition can use upcoming samples to find a gentler path, but waiting for those samples adds delay. I try switches at different points in the wave and compare the largest jump introduced by the changing mix with the jump from an abrupt switch at the same point. I use the smallest reduction and the delay together to decide how much advance audio the transition needs.
 
 **Acceptance** — Retain every switch phase and report latency and the relative step bound. [Protocol and evidence](../../inspiration/luthier2-minimax.md)
 
@@ -565,7 +565,7 @@ As an instrument designer, I want to know how much lookahead a smoother transiti
 
 ## MOVE04 MOVE06 MOVE07 — Check clearance along an entire stroke
 
-As a drummer, I want to detect unintended rim or shaft contact.
+As a drummer, I need to know whether two sticks can actually follow the paths a simulated passage asks me to play. The tips might reach the right drums on time while the sticks knock together or scrape a rim on the way. I follow both sticks through each stroke and count every contact, including repeated touches, so I can tell which strokes need a different approach.
 
 **Acceptance** — Track the full path and retain repeated contacts as separate events. [Protocol and evidence](../../inspiration/luthier2-stroke.md)
 
@@ -573,7 +573,7 @@ As a drummer, I want to detect unintended rim or shaft contact.
 
 ## MOVE20 MOVE21 XK06 — Coordinate hand movement with pedal release
 
-As a pianist, I want to hear undamped strings respond without unexplained energy.
+As a pianist, I use the pedals to let selected strings keep ringing while my hands move to new notes. Other strings can pick up some of that vibration through the soundboard, but the instrument should never create extra energy. I check that my hands can reach the notes and track where the energy goes as the dampers return. Repeating the calculation in smaller steps helps me decide whether to trust the simulated ringing.
 
 **Acceptance** — Check hand schedules, pad work and board energy before and after step refinement. [Protocol and evidence](../../inspiration/luthier2-keyboard.md)
 
@@ -581,7 +581,7 @@ As a pianist, I want to hear undamped strings respond without unexplained energy
 
 ## MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath
 
-As a wind player, I want to distinguish a transient fingering from an interrupted attack.
+As a wind player, I need to know why I hear an extra pitch or a gap between notes. My fingers may briefly leave a different set of holes open, a slide may arrive late, or the air column may have to start vibrating again. I keep the destination pitch fixed and vary the order of my fingers, the slide timing and the return of air to the pipe. The differences tell me whether to adjust the movement or the breath.
 
 **Acceptance** — Vary finger order, slide timing and pipe re-entry at fixed destination pitch. [Protocol and evidence](../../inspiration/luthier2-wind-gesture.md)
 
@@ -589,7 +589,7 @@ As a wind player, I want to distinguish a transient fingering from an interrupte
 
 ## XA20 — Measure the lag between pressure and output crossings
 
-As a flutist, I want to distinguish direct air noise from internal pressure.
+As a flutist, I want to know whether pressure inside the flute tells me when its sound will begin. Air passing the edge can make a hiss before the note settles, so the first recorded sound may have a different source. I compare when internal pressure and recorded sound reach three chosen levels, with and without the hiss, and shift the measuring intervals to see how precisely I can judge that delay.
 
 **Acceptance** — Compare pressure and output crossing brackets at three RMS thresholds across all window phases, with and without direct hiss. [Protocol and evidence](../../inspiration/luthier2-lag.md)
 
@@ -597,7 +597,7 @@ As a flutist, I want to distinguish direct air noise from internal pressure.
 
 ## RE07 — Allow the pressure-to-sound lag to vary
 
-As a flutist, I want to know which short attacks remain inaccurate.
+As a flutist, I need the start of a short note to line up with the beat. A fixed delay between pressure rising inside the flute and sound emerging might work for a slow breath but miss a quick one. I compare a changing delay with a simpler prediction on fresh attacks near both ends of the breath range. I keep how early or late each prediction was so I know which entrances still need a timing correction.
 
 **Acceptance** — Compare new matched pairs at each edge and keep sign and size of misses. [Protocol and evidence](../../inspiration/luthier2-lag-curve.md)
 
@@ -605,7 +605,7 @@ As a flutist, I want to know which short attacks remain inaccurate.
 
 ## MOVE12 MOVE26 — Recover between repeated strokes
 
-As a drummer, I want to separate pedal contact timing from accumulating hand effort.
+As a drummer, I need to understand why a fast passage sounds uneven before I change how I play it. A hi-hat keeps ringing until the cymbals meet, while repeated strokes can tire one hand more than the other. I check when the pedal actually silences its cymbals and whether another pair keeps ringing. I then compare each hand’s reach, timing, rebound and strength before and after rests to decide whether pedal timing or hand recovery deserves attention.
 
 **Acceptance** — Check that physical contact sets the hi-hat choke time and leaves the other hat unchanged. Compare reach, lateness, rebound and impulse before and after rests with separate effort histories for each hand. [Protocol and evidence](../../inspiration/luthier2-recovery.md)
 
@@ -613,7 +613,7 @@ As a drummer, I want to separate pedal contact timing from accumulating hand eff
 
 ## MOVE16 XS05 — Join notes without repicking
 
-As a guitarist, I want to distinguish finger release, muting and string stretch.
+As a guitarist, I want to join notes on one string without striking it a second time. Lifting a finger can let the string ring or stop it, and a wide vibration can briefly pull the pitch sharp by stretching the string. I compare contact with the frets and the vibration left after different releases and touches. I also double the starting displacement to see how the pitch changes, so I can distinguish a muting problem from a tuning effect.
 
 **Acceptance** — Compare fret events and remaining energy across finger actions and mute locations. Separately, test whether doubling displacement nearly quadruples the initial pitch shift. [Protocol and evidence](../../inspiration/luthier2-legato.md)
 
@@ -621,7 +621,7 @@ As a guitarist, I want to distinguish finger release, muting and string stretch.
 
 ## WIND08 P58a P62a P75a — Separate a bell load from microphone placement
 
-As a wind instrument maker, I want to tell which change affects the bore.
+As a wind instrument maker, I need to know whether a change in recorded tone means the instrument itself needs work. Changing how air leaves the bell can affect the air vibrating inside the tube, while moving the microphone can change what I record from the same instrument. I compare three conditions at the open end, then move the microphone separately. A simple case with a known response helps me decide which changes really reach back into the tube.
 
 **Acceptance** — Compare three terminations, move the receiver separately and retain the analytic zero-reactance check. [Protocol and evidence](../../inspiration/luthier2-bell-load.md)
 
@@ -629,7 +629,7 @@ As a wind instrument maker, I want to tell which change affects the bore.
 
 ## XA21 — Explain a noisy onset
 
-As a flutist, I want to measure how dry output and direct air noise interfere.
+As a flutist, I want to explain why a breathy note seems to start earlier or later than its tone alone would suggest. The hiss and tone can reinforce or cancel each other when they overlap. I combine the two sound waves with their original directions of motion and compare the result with adding their strengths separately. I check where the methods disagree about the start of the note to decide whether a simpler loudness estimate is trustworthy.
 
 **Acceptance** — Recombine signed contributions and report windows misclassified by separate powers. [Protocol and evidence](../../inspiration/luthier2-residual.md)
 
@@ -637,7 +637,7 @@ As a flutist, I want to measure how dry output and direct air noise interfere.
 
 ## RE09 — Forecast hiss on new attacks
 
-As a flutist, I want to know whether interference improves onset prediction.
+As a flutist, I need to predict whether breath noise will shift the start of a quick note enough to affect my timing. Hiss can add to the flute tone or partly cancel it. I try a forecast that accounts for this interaction alongside one that adds their strengths separately, using the same loudness levels on fresh attacks. I keep every miss at the shorter distance from my lips to the blowing edge so I can judge whether the added detail earns a place in the forecast.
 
 **Acceptance** — Keep matched thresholds, the separate-power control and all fresh short-edge misses. [Protocol and evidence](../../inspiration/luthier2-hiss.md)
 
@@ -645,7 +645,7 @@ As a flutist, I want to know whether interference improves onset prediction.
 
 ## REF09 XK04 XK05 P02c — Explain a change in piano decay
 
-As a piano builder, I want to separate stiffness, axial motion and damper placement.
+As a piano builder, I need to know why one note fades differently from its neighbours before I change the wire or the damper. A thicker steel core resists bending, a string can also vibrate along its length, and a felt pad can miss parts of the vibration. I check the evidence behind each explanation and vary those three features separately to see which can account for the change in ringing.
 
 **Acceptance** — Check the five source leads and vary core diameter, longitudinal work and pad location separately. [Protocol and evidence](../../inspiration/luthier2-piano-evidence.md)
 
@@ -653,7 +653,7 @@ As a piano builder, I want to separate stiffness, axial motion and damper placem
 
 ## MOVE22 XK12 P38a — Play several mallets without impossible hand motion
 
-As a percussionist, I want to separate grip limits from the bar’s response.
+As a percussionist, I need to know whether a missing tone in a multi-mallet passage means I cannot reach the strike or the bar barely responds at that spot. I check how far my hands must travel and how widely I must open each grip. Then I move the strike and the sensor around points where a particular vibration stays still. That tells me whether to change the grip, the striking position or where I measure the sound.
 
 **Acceptance** — Check span and travel, then vary lateral impact and sensor position at known nodes. [Protocol and evidence](../../inspiration/luthier2-grip.md)
 
@@ -661,7 +661,7 @@ As a percussionist, I want to separate grip limits from the bar’s response.
 
 ## XS06 XS07 XS10 — Explain why a partial disappears
 
-As a string player, I want to distinguish pickup cancellation from lost energy.
+As a string player, I want to know why a particular overtone disappears from the amplified sound. A pickup can combine opposite movements of the string so they cancel even while the string is still vibrating. I put the same energy into each stroke and compare the string’s motion with the direction and strength of the pickup signal. That helps me decide whether to change the way I excite the string or how I capture it.
 
 **Acceptance** — Hold launch work fixed and compare mechanical motion with signed receiver output. [Protocol and evidence](../../inspiration/luthier2-polarization.md)
 
@@ -669,7 +669,7 @@ As a string player, I want to distinguish pickup cancellation from lost energy.
 
 ## XA22 — Forecast a clean onset before adding hiss
 
-As a flutist, I want to check both jet aims independently.
+As a flutist, I need a reliable prediction of when the flute tone begins before I can tell how much breath noise changes the timing. I leave out direct hiss and aim the air stream first at the edge and then slightly to one side. For each aim I compare a prediction based on pressure and delay with the start measured in the sound itself. Keeping the off-centre misses visible tells me where the prediction breaks down.
 
 **Acceptance** — Compare pressure and lag predictions against direct output and retain the displaced-aim failure. [Protocol and evidence](../../inspiration/luthier2-dry-onset.md)
 
@@ -677,7 +677,7 @@ As a flutist, I want to check both jet aims independently.
 
 ## RE12 — Avoid fitting the noise seed
 
-As a flutist, I want to see whether balanced offsets improve timing.
+As a flutist, I want to know how long after I start blowing the note will sound, so I can enter on the beat even when my breath varies. A correction learned from one set of disturbances could simply repeat their quirks. I balance the timing corrections across several training takes and test them on new attacks with the air stream centred and slightly off-centre. I use the errors for each aim to decide whether to keep the correction.
 
 **Acceptance** — Fit offsets on training seeds and compare both aims on disjoint attacks. [Protocol and evidence](../../inspiration/luthier2-dry-onset.md)
 
@@ -685,7 +685,7 @@ As a flutist, I want to see whether balanced offsets improve timing.
 
 ## RE13 — Check whether an onset result repeats
 
-As a flutist, I want to avoid relying on one set of attacks.
+As a flutist, I need to start blowing early enough for the note to sound on the beat. A prediction that works for one familiar breath could leave me late when I build pressure more slowly. I compare the predicted and measured starts of the flute tone with fresh patterns of air disturbance and different rates of pressure rise. I check those attempts alone and then together with the earlier ones to see whether the improvement holds for new entrances.
 
 **Acceptance** — Repeat with new seeds and ramps and report fresh and pooled gates separately. [Protocol and evidence](../../inspiration/luthier2-dry-onset.md)
 
@@ -693,7 +693,7 @@ As a flutist, I want to avoid relying on one set of attacks.
 
 ## REF13 and REF15 — Establish the identity of a reference
 
-As a researcher, I want to tell an exact recapture from a replacement.
+As a researcher, I need to know whether I can reproduce an instrument comparison with the original reference material. A replacement recording can have the same name, and rebuilding a piano sound can change the numerical tables used to produce it. I check every archived file against its recorded fingerprint, repeat the preparation and record any table differences separately. This tells me which comparisons qualify as exact replays and which depend on changed inputs.
 
 **Acceptance** — Verify archive members, preparation and hashes. Record generated piano table differences separately. [Protocol and evidence](../../inspiration/luthier2-archive.md)
 
@@ -701,7 +701,7 @@ As a researcher, I want to tell an exact recapture from a replacement.
 
 ## XA23 — Observe turbulence before onset
 
-As a flutist, I want to avoid leaking the answer into a timing forecast.
+As a flutist, I want to predict when a note will start while I am still beginning the breath. A forecast that uses air motion from later in the note could appear accurate by reading the answer. I measure only the first six milliseconds of turbulent air, check the result against a direct calculation and swap the measurements between takes. I can then tell whether the early signal contains information specific to the breath I am trying to predict.
 
 **Acceptance** — Check a fixed six-millisecond prefix against direct integration and shuffled seeds. [Protocol and evidence](../../inspiration/luthier2-turbulence.md)
 
@@ -709,7 +709,7 @@ As a flutist, I want to avoid leaking the answer into a timing forecast.
 
 ## XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument
 
-As an instrument designer, I want to hear the intended physical edit after loading it again.
+As an instrument designer, I need a saved instrument to reproduce the change I made when I load it in another session. Leftover vibration from a previous note or a difference in how the player processes chunks of sound could imitate or hide the edit. I reload both versions into fresh players and compare complete notes at two chunk sizes. I check fine numerical differences separately from the rounded audio samples to decide whether the edit survives export.
 
 **Acceptance** — Check fresh state, two block sizes, completion, numerical error and exact PCM separately. [Protocol and evidence](../../inspiration/luthier2-playback-coverage.md)
 
@@ -717,7 +717,7 @@ As an instrument designer, I want to hear the intended physical edit after loadi
 
 ## REF14 REF16 — Test a correction away from its calibration note
 
-As an instrument designer, I want to know whether a close match survives a different playing control.
+As an instrument designer, I want to know whether a correction that makes a simulated instrument sound closer to a recording works beyond the note used to set it up. It might simply copy the distinctive colouring of that one take. I first reproduce four known examples, then compare fourteen new changes of pitch, playing strength, string choice or speed separately. The failures show me where I can safely reuse the correction and where I need new evidence.
 
 **Acceptance** — Reproduce four anchors first. Score all fourteen unseen pitch, velocity, course and speed controls separately. [Protocol and evidence](../../inspiration/luthier2-holdouts.md)
 
@@ -725,7 +725,7 @@ As an instrument designer, I want to know whether a close match survives a diffe
 
 ## RE14 RE15 — Predict onset from early air motion
 
-As a flutist, I want to tell whether the actual noise history adds useful information.
+As a flutist, I want to know why two breaths with the same rise in pressure can start notes at different times. The strength and changing shape of the first air disturbance might explain the difference. I test both clues with the air stream aimed at the edge and slightly to one side. I compare predictions with simpler estimates and with the wrong take’s air history to decide whether observing the actual breath helps.
 
 **Acceptance** — Compare strength and contour against unchanged, interpolated and shuffled predictions at both aims. [Protocol and evidence](../../inspiration/luthier2-jet-forecast.md)
 
@@ -733,7 +733,7 @@ As a flutist, I want to tell whether the actual noise history adds useful inform
 
 ## CORE08 CORE09 — Preview a construction edit quickly
 
-As an instrument designer, I want to hear the difference a detailed render predicts.
+As an instrument designer, I want to try construction changes quickly without losing the small difference I am listening for. A simplified preview can sound very close to the detailed version while hiding the effect of a new guitar brace or a retuned cello body. I time fresh previews and detailed renders, then compare both the complete sounds and the changes caused by each edit. That tells me which previews I can trust for design decisions.
 
 **Acceptance** — Time fresh guitar and cello sessions and score both the full signal and the edit vector. [Protocol and evidence](../../inspiration/luthier2-playback-budget.md)
 
@@ -741,7 +741,7 @@ As an instrument designer, I want to hear the difference a detailed render predi
 
 ## P74a P75b P84a — Separate reed motion from bore geometry
 
-As a double-reed maker, I want to tell blade compliance from missing volume and static pressure recovery.
+As a double-reed maker, I need to know whether an unexpected response comes from the flexibility of the two reed blades, an omitted air space in the instrument or the place where I measure pressure. Air slowing down past a narrow opening can raise the local pressure again. I compare upper resonances, flow in both directions and pressure at several locations against cases with known answers so I can decide which part of the model needs correction.
 
 **Acceptance** — Check upper resonances, signed flow and total pressure across tap locations with independent synthetic controls. [Protocol and evidence](../../inspiration/luthier2-reed-geometry.md)
 
@@ -749,7 +749,7 @@ As a double-reed maker, I want to tell blade compliance from missing volume and 
 
 ## REF20 IR06 NF56 NF62 — Check each reference at its physical observation point
 
-As an acoustics researcher, I want to separate observation error from instrument mechanics.
+As an acoustics researcher, I need to know whether a mismatch with a published result comes from the instrument or from observing a different part of it. A measurement at the bridge can differ from one taken farther along a string or pipe. I match each reference’s observation point and check bridge motion, the contributions of nearby resonances, returning waves and steady changes in level separately. This guides whether I revise the mechanics or the measurement.
 
 **Acceptance** — Check three bridge traces, doublet residues, nine reflections and stationary gain against their independent limits. [Protocol and evidence](../../inspiration/luthier2-reference-controls.md)
 
@@ -757,7 +757,7 @@ As an acoustics researcher, I want to separate observation error from instrument
 
 ## RE21 RE22 — Remove note-specific peaks from a correction
 
-As an instrument designer, I want to know whether smoothing helps on fresh keys and courses.
+As an instrument designer, I want to reuse a sound correction across piano keys and string groups. A filter learned from one note can imprint that note’s strongest frequencies on others. I smooth those narrow peaks and compare the result on fresh notes with both the uncorrected instrument and the original filter. I keep the smoother correction only if it brings every tested sound closer to its reference without losing ground to the original.
 
 **Acceptance** — Require at least 15% less shape error than dry and no regression against the original filter on every control. [Protocol and evidence](../../inspiration/luthier2-smooth-transfer.md)
 
@@ -765,7 +765,7 @@ As an instrument designer, I want to know whether smoothing helps on fresh keys 
 
 ## RE20 CORE10 CORE11 — See edits hidden by sample rounding
 
-As an instrument designer, I want to distinguish a mechanical error from quantization and slow playback.
+As an instrument designer, I need to know why a small construction edit vanishes from a preview before I spend time making the model more detailed. Rounding to a limited set of sample values can hide a real change. I trace the change from the bridge to the sound output before rounding and compare several recording precisions. I also time playback and reload the equipment so I can distinguish a missing physical response from a storage or performance problem. The drum kit kept its usual processing block size even when I requested smaller blocks, so that timing comparison cannot tell me what the smaller blocks would change.
 
 **Acceptance** — Trace floating bridge and output changes, sweep bit depth, time each family and replay decoded equipment. [Protocol and evidence](../../inspiration/luthier2-playback-fidelity.md)
 
@@ -773,7 +773,7 @@ As an instrument designer, I want to distinguish a mechanical error from quantiz
 
 ## P78a P79a P82a — Validate a wound string design
 
-As a piano builder, I want to spot inconsistent units and account for winding placement.
+As a piano builder, I need to know whether the dimensions of a wound bass string give sensible tuning and force at the bridge. A unit error can look plausible, and the places where the outer winding starts and stops change how the string bends. I check mass and tension independently, set aside keys near the change from wound to plain strings, and compare the two winding ends and bridge force at fixed pitch. I use those checks to judge whether the design is consistent.
 
 **Acceptance** — Check mass and tension, withhold scale-break keys and measure both joins and bridge force at fixed pitch. [Protocol and evidence](../../inspiration/luthier2-piano-wire.md)
 
@@ -781,7 +781,7 @@ As a piano builder, I want to spot inconsistent units and account for winding pl
 
 ## XA24 XA02 XA03 — Separate flute tuning from articulation
 
-As a flutist, I want to tell aperture changes from jet offset and cavity loading.
+As a flutist, I need to tell a change in tuning from a change in how I begin a note. The size of the opening, the aim of the air stream and air trapped in a cavity can affect the response in different ways. I check the timing of the first air vibrations, test whether the effective length at the far end was adjusted twice and compare the direction of the even overtones. This helps me decide whether to revisit the air stream or the tube model.
 
 **Acceptance** — Verify prefix phase, recover the foot correction, detect duplicate correction and compare signed even harmonics. [Protocol and evidence](../../inspiration/luthier2-flute-boundary.md)
 
@@ -789,7 +789,7 @@ As a flutist, I want to tell aperture changes from jet offset and cavity loading
 
 ## RE18 RE19 — Use jet phase to forecast an attack
 
-As a flutist, I want to know whether early motion beats a simpler timing estimate.
+As a flutist, I want to know whether the exact point in an air vibration’s cycle helps predict when a note starts. Two breaths can have similar strength but move in opposite directions at the same instant. I compare forecasts using that early motion with a simpler timing estimate and with measurements swapped between breaths. I check both air-stream aims on new attacks and on all attacks together to decide whether the extra measurement is useful.
 
 **Acceptance** — Preserve fresh and pooled thresholds at both aims, shuffled controls and the incumbent forecast. [Protocol and evidence](../../inspiration/luthier2-jet-phase.md)
 
@@ -797,7 +797,7 @@ As a flutist, I want to know whether early motion beats a simpler timing estimat
 
 ## RE08 — Check energy at a finer clock
 
-As a pianist, I want to tell a time-step artifact from a pedal effect.
+As a pianist, I need to know whether a change in ringing as I release the pedal comes from the dampers touching the strings or from the simulation taking steps that are too large. I repeat the same pedal movements from the original comparison using several smaller calculation steps in place of each old one. I keep the energy limits fixed so I can see whether the apparent change survives finer timing.
 
 **Acceptance** — Start from the original paired report. Keep pedal timing and every energy limit fixed while subdividing each step. [Protocol and evidence](../../inspiration/luthier2-keyboard.md#replay)
 
@@ -805,7 +805,7 @@ As a pianist, I want to tell a time-step artifact from a pedal effect.
 
 ## RE10 — Resolve a near-zero load
 
-As a brass maker, I want to avoid a verdict decided by roundoff.
+As a brass maker, I need to know whether the bell model adds a real effect or just a tiny numerical error. For an ideal opening, the part of the air resistance that stores and returns energy should be zero, making ratios of tiny errors misleading. I repeat the original comparison against that known limit and measure the smallest difference the calculation can resolve. That tells me whether there is enough evidence to change the bell model.
 
 **Acceptance** — Carry the original paired report forward. Check the analytical zero-reactance limit against the numerical floor. [Protocol and evidence](../../inspiration/luthier2-bell-load.md#replay)
 
@@ -813,7 +813,7 @@ As a brass maker, I want to avoid a verdict decided by roundoff.
 
 ## REF12 — Qualify an older comparison
 
-As a researcher, I want to know when an apparent holdout has been seen before.
+As a researcher, I need to know whether an older instrument comparison used genuinely unfamiliar recordings. A second microphone or a different excerpt can disguise a performance already used to tune the model. I verify file fingerprints and the original training and test groups, rescore the cello excerpts, pair the drum microphones, check corrections to the violin records and trace reused bar strikes. I use that history to decide which results can count as independent evidence.
 
 **Acceptance** — Verify source hashes and original splits. Rescore cello windows, pair drum microphones, check violin errata and trace bar reuse. [Protocol and evidence](../../inspiration/luthier2-legacy-evidence.md)
 
@@ -821,7 +821,7 @@ As a researcher, I want to know when an apparent holdout has been seen before.
 
 ## Exploratory mechanics — Find mechanical effects worth testing
 
-As an instrument designer, I want to trace a physical change before declaring a decision rule.
+As an instrument designer, I want to know which physical effects deserve a controlled test before deciding how to judge a model. I check whether vibration passes equally well both ways, how much a preview changes the response, and what happens when I move a pickup or change how often hammer motion is calculated. I also repeat losses with the same random inputs and follow energy over time. These observations help me choose future comparisons without treating exploratory results as proof.
 
 **Acceptance** — Check reciprocity, preview error, pickup location, hammer rate, seeded loss and time-domain energy. Label these six checks exploratory. [Protocol and evidence](../../inspiration/luthier2-experiments.md#reproduction-and-observed-results)
 

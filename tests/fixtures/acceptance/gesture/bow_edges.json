@@ -3,7 +3,7 @@
   "archive": "luthier2_shear",
   "persona": "taloneth",
   "title": "Compare the traction limit at two bow speeds",
-  "description": "Taloneth spans two strings and checks the first string under slow, uniform and fast local motion. He increases the bow load and checks whether faster hair still slides first.",
+  "description": "Taloneth is checking whether a virtual bow can represent a player drawing its hair unevenly across two strings. The hair grips each string until it begins to slide, so assuming one speed across the bow could hide differences in when the strings start to slip. He compares slow, uniform and fast motion at the first string under two loads and checks whether faster hair slips sooner at each load.",
   "implementation": "Resolve the first string share with FlexibleRibbon on two level supports. Probe RosinContact independently at each prescribed edge or centre speed with heating and torsion disabled.",
   "sources": [
     "src/submediant/luthier_ribbon.py",

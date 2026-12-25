@@ -3,7 +3,7 @@
   "archive": "luthier2_pin",
   "persona": "taloneth",
   "title": "Preserve vibration timing with fewer bridge supports",
-  "description": "Taloneth drives two strings a quarter cycle apart and watches a third string move in both directions. He moves the strings to three different layouts to check whether nine support points can follow a denser bridge.",
+  "description": "Taloneth wants to simplify the model of an instrument’s bridge without losing how the strings it supports drive one another. An error in timing can make two vibrations cancel when they should reinforce each other. He drives two strings a quarter cycle apart and compares the strength and timing of a third string’s motion in two directions. He tests nine support points against a denser bridge in three layouts.",
   "implementation": "MomentBridge fits support masses and interpolates attachments. MechanicalSystem.mobility measures the resulting complex transfer from the first normal and second lateral drives into both receiver axes.",
   "validation": "For each B01 layout from 60 through 960 Hz in 2 Hz steps, halve both relative complex error and energy-weighted phase RMS. Keep phase RMS below one degree and preserve total bridge mass within 1e-12 kg. The relative amplitude floor for phase is 1e-5. No runtime claim.",
   "control": "Use 64 uniform supports as the reference and nine uniform, linearly interpolated supports as the competing reduction. Require both control errors to be nonzero.",

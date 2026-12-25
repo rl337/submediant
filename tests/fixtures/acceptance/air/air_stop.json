@@ -3,7 +3,7 @@
   "archive": "luthier2_reed_resolution",
   "persona": "taloneth",
   "title": "Detect leakage at the reed stop",
-  "description": "Taloneth holds the reed shut and applies two pressures at and above the stop. He adds a small bypass and checks whether flow resumes without lifting the blade.",
+  "description": "Taloneth wants to know why air can still pass through a virtual mouthpiece when a player blows hard enough to press the reed shut. To separate a leaking seal from a reed that never closes, he holds the blade firmly against its stop and tests two pressures. A complete seal should block all flow. Adding a small passage around the blade should restore only the flow that fits through that passage.",
   "implementation": "ReedSolver.flow evaluates the main opening, a parallel path and the combined area independently at imposed pressure.",
   "sources": [
     "src/submediant/wind_acoustics.py"

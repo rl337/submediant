@@ -3,7 +3,7 @@
   "archive": "luthier2_coordination",
   "persona": "taloneth",
   "title": "Reserve a foot during a four-limb passage",
-  "description": "Taloneth holds a hat shut while tapping the snare with both hands and striking the kick with his right foot. He tries the next kick with his left foot on linked and separate pedals.",
+  "description": "Taloneth is checking whether a drummer can fit in a second bass drum hit while both hands play the snare and the right foot is busy. The left foot must first finish holding the hi-hat cymbals shut. He compares a linked pedal that needs no sideways movement with a separate pedal and checks how much later the second hit becomes possible when the foot must travel.",
   "implementation": "The injected LimbPlanner checks authored LimbDemand reservations at 24 kHz across block widths 1, 127, 512 and 8192. StraightReach adds travel for the 90 mm transfer at 3000 mm/s after 720 frames of pressure. The linked pedal has zero separation.",
   "validation": "The linked pedal frees at frame 720 and the separate one at 1440. Every valid path must keep both hands and the right foot assigned. This covers MOVE11 scheduling. Modal losses and joint timing estimates remain archived.",
   "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/player_reach.py"],

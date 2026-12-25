@@ -3,7 +3,7 @@
   "archive": "luthier2_kick",
   "persona": "taloneth",
   "title": "Book a second kick after a buried or released stroke",
-  "description": "Taloneth compares heel-up and heel-down kick repeats. He holds the beater for 16 ms or releases it immediately and checks the earliest scheduled repeat.",
+  "description": "Taloneth needs to decide whether a drummer can play two quick bass drum hits with the same foot. Holding the beater against the drum delays its return, and the recovery time depends on how the foot rests on the pedal. He compares heel-up and heel-down timings with an immediate release and a short hold, looking for the earliest allowed second hit in each case.",
   "implementation": "The injected LimbPlanner checks authored LimbDemand reservations at 24 kHz across block widths 1, 127, 512 and 8192. Reservations use 2 ms forward motion, the selected hold, 26 or 40 ms recovery and 24 ms return to the rest plane.",
   "validation": "Expect right-foot reuse at 52, 68, 66 and 82 ms respectively, preserving both events. These are prescribed cycle times. Collision with a moving head and its residual energy remain archived.",
   "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/player_reach.py"],

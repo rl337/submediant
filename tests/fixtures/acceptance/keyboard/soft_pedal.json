@@ -3,7 +3,7 @@
   "archive": "luthier2_keyboard",
   "persona": "taloneth",
   "title": "Engage the soft pedal on the attack frame",
-  "description": "Taloneth plays C4 with the soft pedal crossing just before, on or just after the attack. He also releases the pedal at the attack and checks which takes differ from the unshifted note.",
+  "description": "Taloneth wants a pianist's quiet entrance to survive playback on a virtual piano. The soft pedal shifts the hammer's contact with the strings, making it important whether the pedal is down when the hammer strikes. He plays middle C while pressing or releasing the pedal around the start of the note. Comparing each recording with the ordinary strike tells him which cue changes this note and which arrives too late.",
   "implementation": "Render the same 600-frame strike at velocity 0.3 on fresh C5 actions with sympathetic sends disabled. Compare the complete mono output against an unpedaled take.",
   "control": "The down frame is included and the up frame excluded. Late engagement cannot change a sounding strike. A blanket gain applied to every take with pedal events would change the late and released controls.",
   "validation": "Require 27599 samples and both peaks above 0.01. Peak absolute difference must exceed 0.01 with the pedal held at frame 600 and equal zero otherwise. Only the binary soft shift is tested.",

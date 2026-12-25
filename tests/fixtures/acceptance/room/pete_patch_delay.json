@@ -3,7 +3,7 @@
   "archive": "luthier2_direction",
   "persona": "pete",
   "title": "Follow the null as the source moves off axis",
-  "description": "Pete moves a stationary pair to four positions around the centerline. He checks how the two arrival distances change cancellation at three frequencies.",
+  "description": "Pete is choosing a microphone position for an instrument whose surface vibrates in two places. Sound from the farther spot arrives later, so the two waves can partly cancel at some pitches. He wants to know whether representing both spots by a single source would conceal that effect. He places the pair at four positions relative to the microphone and compares how well each representation predicts the combined signal at three frequencies.",
   "implementation": "RoomCaptureCompiler supplies direct distances, gains and delays with reflections disabled. The adapter sums the two signed phasors at the microphone.",
   "control": "Compare the resolved pair with a single center source driven by the sum of both velocities.",
   "validation": "For the stationary BODY04 geometry require relative complex error below 1e−9 against independent spherical spreading at 137, 681 and 2100 Hz and delay error below 1e−10 frame. Require lower error than the collapsed control at every frequency. Moving-source Doppler remains outside scope.",

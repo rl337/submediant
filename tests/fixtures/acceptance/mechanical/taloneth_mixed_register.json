@@ -3,7 +3,7 @@
   "archive": "luthier2_family",
   "persona": "taloneth",
   "title": "Preserve pitch and reversible coupling across registers",
-  "description": "Taloneth checks for a pitch shift when a low and high string share three body resonances. He swaps the driving and listening ends to check that the vibration travels equally well both ways.",
+  "description": "Taloneth is checking a string instrument model before using it to compare low and high notes. The strings share a vibrating body, and he wants to catch any pitch shift or one-way transfer introduced by the calculation. He checks the vibration frequencies against an independent calculation, then drives each string in turn and compares how strongly the other moves under the same force.",
   "implementation": "BridgeSolver.compile samples the coupled MechanicalSystem at 24 kHz. The transition eigenvalues give sampled pole frequencies. The input and transition matrices yield discrete velocity per applied force.",
   "validation": "For the bridge portion of F01, require pole error under 1e-7 Hz and reciprocal mismatch below 1e-10 m/s/N at 220, 360 and 800 Hz. Require measurable cross response. This covers synthetic mechanical motion only.",
   "control": "Use continuous poles as the reference. A midpoint step at the same rate must shift at least one pole by over 2 Hz, as in the archived control.",

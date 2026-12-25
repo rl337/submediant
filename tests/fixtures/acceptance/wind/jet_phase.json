@@ -3,7 +3,7 @@
   "archive": "luthier2_flute_boundary",
   "persona": "taloneth",
   "title": "Keep the jet phase across short measurement blocks",
-  "description": "Taloneth starts a known oscillation at four different phases. He observes the first six milliseconds in one-millisecond blocks and checks both components against the original wave.",
+  "description": "Taloneth wants to compare the first moments of a flute player’s breath. The air can already be moving in either direction when a recording begins, and a meter that loses track of timing between short recordings could reverse that interpretation. He feeds the meter a known oscillation starting at four points in its cycle and checks that it recovers the correct motion from six consecutive one-millisecond pieces.",
   "implementation": "JetQuadrature.measure in submediant.wind_acoustics projects a known unit cosine onto a single clock across successive velocity blocks.",
   "validation": "Use the XA24 calibration at 1310 Hz and 48 kHz. Require all 288 samples and both coefficient errors at most 1e−10 m/s at each starting phase. This calibrates the meter only. It makes no prediction about a noisy attack.",
   "sources": ["src/submediant/wind_acoustics.py"],

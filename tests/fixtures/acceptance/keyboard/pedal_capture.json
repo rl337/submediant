@@ -3,7 +3,7 @@
   "archive": "luthier2_keyboard",
   "persona": "taloneth",
   "title": "Catch the last held key with sostenuto",
-  "description": "Taloneth releases two neighboring keys one frame apart while playing a high note. He shifts the pedal crossing across the releases, then tries sustaining every key after the first release.",
+  "description": "Taloneth is checking a piano passage where one lower note should keep ringing while its neighbor falls silent. The sostenuto pedal holds only notes already down when the pianist presses it, so a tiny timing change can catch the wrong chord. He moves the pedal press across two closely spaced key releases and compares the result with the ordinary sustain pedal. He checks which strings remain free to ring so he can place the pedal cue accurately.",
   "implementation": "Read the binary pedal intervals and per-key availability from the C5 action created by CandidateFactory. Compare silent keys on both sides of the damper boundary as well as the played keys.",
   "control": "An instantaneous latch sees keys held immediately before the crossing. At 1200 it captures both lower keys, at 1201 only the second, at 1202 neither. The no-pedal case and a later sustain stroke separate selective capture from global opening.",
   "validation": "Match every half-open interval exactly over 2400 frames, including continuous availability from MIDI 91 up. MOVE21 pedal travel, partial depth and foot conflicts are outside this binary action check.",

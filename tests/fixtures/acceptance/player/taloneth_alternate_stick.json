@@ -3,7 +3,7 @@
   "archive": "luthier2_reach",
   "persona": "taloneth",
   "title": "Keep a prepared alternate hand available",
-  "description": "Taloneth repeats the snare and floor tom transitions with the other hand already waiting over the target. He checks which hand can perform the second strike before and after the first hand arrives.",
+  "description": "Taloneth is evaluating a drum part that moves between a snare and a floor tom faster than one hand can travel. Rejecting the passage outright would overlook a drummer who already has the other stick in position. He tries two mirror-image kit layouts and checks that the waiting hand can play the early hit and that either hand can play once the first has recovered and arrived.",
   "implementation": "LimbPlanner uses the injected StraightReach policy from submediant.player_reach with 480 recovery frames and 3000 mm/s straight travel at 24 kHz.",
   "validation": "Only the prepared alternate can hit early. At or after the same-hand recovery and travel boundary, both assignments must remain available. Use the frozen MOVE02 hand pairs for both mirrored layouts across widths 1, 127 and 4096. Preserve authored inputs. This tests scheduling arithmetic only.",
   "sources": ["src/submediant/player_reach.py"],

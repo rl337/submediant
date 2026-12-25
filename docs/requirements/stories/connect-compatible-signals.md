@@ -7,9 +7,13 @@ Story ID: `signal_waveform_requires_amplification`
 
 Persona: [Fangore](../../personas.md#fangore--integration-developer) — studio author.
 
-I cannot accidentally plug an unamplified pickup or generator signal into a port
-expecting amplified audio. I can process that low-level signal first, then route it
-through an explicit amplifier. Quietness or file format does not change its type.
+When I wire a virtual studio, a guitar pickup and a mixer output can both look
+like streams of numbers. The pickup still needs amplification. If the studio
+accepts either signal everywhere, I could finish a session with a missing
+stage and a misleading sound. I want the studio to flag a direct connection
+from the pickup or a raw signal generator to an input that requires amplified
+sound. I would process the weak signal, add the amplifier and check that the
+connection then works regardless of file format or volume.
 
 Acceptance: Waveform-to-Audio and Audio-to-Waveform cables fail before execution;
 an identified amplifier path passes. Unity/zero gain and silence keep their declared
@@ -22,9 +26,12 @@ Story ID: `signal_nested_conversion_is_visible`
 
 Persona: [Fangore](../../personas.md#fangore--integration-developer) — equipment designer.
 
-I can package conversion equipment inside a larger device without losing its
-signal contract. Invalid internal connections are rejected just like external
-cables, and the parent cannot pretend its input has another type.
+I am building a reusable device that turns a weak instrument signal into
+usable audio. Someone tracing a fault needs to find the amplifier even when I
+package it inside a larger piece of equipment. I would try the same
+incompatible cable inside and outside the device. I expect both attempts to
+identify the mismatch and the outer label to tell me what the input really
+accepts.
 
 Acceptance: complete matching contracts through parent/child passthroughs and sums;
 type-changing primitives remain present. A hypothetical microphone-input console
@@ -37,9 +44,12 @@ Story ID: `signal_recorded_type_survives_storage`
 
 Persona: [Bob](../../personas.md#bob--listener-and-remixer) — producer reusing a recording.
 
-Saving low-level signal samples does not let me bypass the equipment they need.
-My reusable recorded performances describe the actual compatible audio they carry,
-and I can still reopen older productions under their original contracts.
+I am reopening a session to finish a mix. A raw pickup take and a finished
+audio track can both be saved as samples, but only one is ready to send
+straight to mastering. I need the saved recording to tell me which path to
+use. I would check that reopening a raw signal still requires the same
+equipment, that a finished mix remains ready to use and that older sessions
+keep their original connections.
 
 Acceptance: raw Waveform retention stays distinct from a mastering-ready Audio bus;
 a recorded wrapper is not a type converter. Old musical-event ports and approved
@@ -56,9 +66,12 @@ Story ID: `signal_logic_controls_without_becoming_sound`
 
 Persona: [Fangore](../../personas.md#fangore--integration-developer) — equipment designer.
 
-I can use a logical gate to control a processor and distinguish its held state from
-a trigger. I can connect explicit logic operators without accidentally summing
-Boolean values as audio or repeating a trigger at every processing block.
+I want a switch to open a processor for exactly as long as I hold it. If a
+held instruction is mistaken for a series of new presses, the effect can
+restart repeatedly. If it reaches a speaker as sound, it can add a click. I
+would hold the switch across several updates, then send a single brief
+trigger. I would check that the processor distinguishes the two and that
+neither instruction gets mixed into the sound.
 
 Acceptance: declared state/trigger semantics, initialization, timing, reset and
 operator collision policy. Controlled equipment exposes distinct control/signal
@@ -71,9 +84,12 @@ Story ID: `signal_music_has_outputs_and_inputs`
 
 Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — composer building a reusable instrument rig.
 
-I can connect a sequencer's music output to an instrument and place a transposer
-between them. A trigger can create a note through a configured sequencer, while
-the resulting music stays distinct from sound and from a saved recording.
+I want to try a melody in a different key without rewriting its notes. The
+equipment between my score and my instrument must carry the pitches and timing
+of the notes, since a simple start signal cannot tell the instrument what to
+play. I would put a pitch changer between the device that plays my score and
+the instrument. I would check that the notes change key and that a simple
+trigger only produces a note when a device is set up to translate it into one.
 
 Acceptance: real produced events, compatible schemas/time bases, explicit raw-to-
 resolved interpretation, deliberate merge behavior and valid parent boundaries.

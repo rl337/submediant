@@ -3,7 +3,7 @@
   "archive": "luthier2_polarization",
   "persona": "taloneth",
   "title": "Distinguish a pickup node from a weak pluck",
-  "description": "Taloneth keeps the pluck fixed and moves a pickup between opposite lobes of the fourth harmonic. He then widens a pickup over a shorter wavelength and checks that the fundamental retains a measurable signal.",
+  "description": "Taloneth is investigating a missing overtone in a virtual electric guitar. The pickup senses motion across a strip of string, so opposing movements within that strip can cancel even when the player excites the overtone. To decide whether pickup placement explains the loss, he keeps the pluck fixed, moves the pickup across a point where the fourth harmonic reverses direction and widens it over a shorter wave. He checks for cancellation while the main pitch remains present.",
   "implementation": "Read normalized signed coefficients from GuitarPhysicsCompiler for a single string, changing only aperture position or width within each sweep.",
   "sources": [
     "src/submediant/guitar_candidate.py"

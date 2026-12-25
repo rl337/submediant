@@ -3,7 +3,7 @@
   "archive": "luthier2_slip",
   "persona": "taloneth",
   "title": "Find the first slip and check a clean lift",
-  "description": "Taloneth changes bow speed and pressure on a resting string. He reverses the stroke in a fresh take and lifts while the bow is still moving.",
+  "description": "Taloneth is evaluating how a virtual bow starts and ends a stroke. If the hair keeps pulling after the player lifts it, the next stroke can inherit force from the previous one. He varies speed and pressure on a resting string, reverses direction in a fresh take and lifts while still moving. He checks when the grip first gives way, which way the bow pulls and whether the pull and stored stretch disappear on lift.",
   "implementation": "Advance RosinContact with heat gain and torsional admittance disabled. Locate the first flat interval in the force trace and continue driving without load.",
   "sources": [
     "src/submediant/luthier_equipment.py",

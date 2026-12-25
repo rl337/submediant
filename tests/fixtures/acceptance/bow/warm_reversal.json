@@ -3,7 +3,7 @@
   "archive": "luthier2_rosin",
   "persona": "taloneth",
   "title": "Delay slip after a cooling interval",
-  "description": "Taloneth warms the contact, lifts the bow for 10 or 480 milliseconds, then reverses at six speeds. He checks that a longer rest delays slipping even when the string can twist.",
+  "description": "Taloneth is testing whether a virtual bowed string responds differently to a brief lift and a longer pause between strokes. The contact warms as the bow moves, and cooling during a pause can change how long the hair grips on the return stroke. He warms the contact, lifts for 10 or 480 milliseconds and reverses at six speeds. He checks whether the longer pause delays slipping even when the string can twist.",
   "implementation": "BowSessions resolves RosinContact and ExponentialRosin through independent FamilyEquipmentConfig instances. Both advance fresh surface states at 24 kHz.",
   "sources": [
     "src/submediant/luthier_equipment.py",

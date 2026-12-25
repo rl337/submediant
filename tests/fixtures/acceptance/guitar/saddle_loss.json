@@ -3,7 +3,7 @@
   "archive": "luthier2_loading",
   "persona": "taloneth",
   "title": "Shorten a resonant A without retuning the wire",
-  "description": "Taloneth plays open A with the bridge disconnected and then connected. He checks whether the fundamental fades faster than the neighboring partials without the pitch moving.",
+  "description": "Taloneth is investigating why the main pitch of a virtual guitar note might fade while higher tones keep ringing. The bridge supports the strings and can draw energy from some vibrations more quickly than others. He plays the open A string with the bridge connection disabled and enabled, comparing the decay of the three lowest tones and checking that their pitches stay fixed. This helps him decide whether the bridge explains the change in tone.",
   "implementation": "GuitarPhysicsCompiler.string_modes compiles the steel-six request with no bridge, zero participation and the authored BridgeLoad. The observation compares amplitude decay and modal lifetimes.",
   "control": "Set every bridge shape to zero and require exact equality with the unloaded modes. The independent G02 driven-damper comparison supplies the published open A rates.",
   "validation": "Check extra decay rates of 6.318, 0.056 and 1.653 per second rounded to thousandths. Every added rate must be nonnegative, all frequencies unchanged and the fundamental lifetime shorter. This checks local power loss only.",

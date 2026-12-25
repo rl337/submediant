@@ -3,7 +3,7 @@
   "archive": "luthier2_offset",
   "persona": "taloneth",
   "title": "Recover the direction of a displaced air jet",
-  "description": "Taloneth deflects a jet equally to either side of its starting point. He repeats the pair with the jet centered and displaced in either direction, then changes the gain to check whether the inferred aim stays correct.",
+  "description": "Taloneth is evaluating how a virtual flute directs a player’s breath across the blowing edge. He needs to tell an off-center stream of air from a change in how strongly the stream responds. He nudges the stream equally in both directions at several starting positions and repeats the test at a different sensitivity. The paired responses should reveal the original aim, including which side of the edge the stream favored.",
   "implementation": "JetAperture.transfer and JetAperture.offset_from_pair in submediant.wind_acoustics observe static deflections and infer their signed bias at known scale.",
   "validation": "For the P69a hyperbolic tangent response, require zero idle flow, zero even response at center and opposite even signs for opposite offsets. Recover the normalized offset within 1e−12. This excludes filter history and the cubic law.",
   "sources": ["src/submediant/wind_acoustics.py"],

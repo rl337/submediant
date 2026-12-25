@@ -3,7 +3,7 @@
   "archive": "luthier2_wind_gesture",
   "persona": "taloneth",
   "title": "Check the register during a two-finger change",
-  "description": "Taloneth opens the first hole and covers the third. He tries opening first, moving both together and closing first. He checks which of the two lowest resonances lies nearer 600 Hz midway through the change.",
+  "description": "Taloneth is helping a wind player avoid an unwanted pitch between two fingerings. One finger must uncover a hole while another covers a different hole, and the temporary combination can favor a different note. He compares opening first, closing first and moving both together. He checks which of the two lowest natural pitches lies nearer the intended 600 hertz at each intermediate fingering, giving the player a reason to try one order before another.",
   "implementation": "Use BoreSolver.impedance with four binary SidePorts on a 430 mm bore. Supply the three 8 ms snapshots of MOVE23 in that order, then the starting fingering. The together snapshot also represents the common destination.",
   "control": "Independent nodal admittance balance with a foot conductance nine times the bore conductance gives both peak bins. Closing first must make the upper resonance closer to 600 Hz. Jumping immediately to the destination misses both staggered cases.",
   "validation": "Match the first two maxima on the 0.5 Hz grid exactly for all four snapshots. This tests passive fingerings only. Partial motion, breath and played register remain outside this check.",

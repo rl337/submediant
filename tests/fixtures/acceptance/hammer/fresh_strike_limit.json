@@ -3,7 +3,7 @@
   "archive": "luthier2_restrike",
   "persona": "taloneth",
   "title": "Detect when a fresh strike cannot represent a second blow",
-  "description": "Taloneth repeats a blow just as the wire crosses its resting position. He checks whether the resting-wire calculation misses the impulse measured for each direction of travel.",
+  "description": "Taloneth is evaluating whether a piano model can treat each repeated note as a fresh strike. A string passing through its resting position may still be moving toward the hammer or away from it, changing the push it receives. He compares the resting-string prediction with reference blows in both directions to measure how much error that shortcut introduces.",
   "implementation": "HammerContact.force integrates the unshifted resting-wire impact. Summing the binned force and dividing by the sample rate gives impulse in newton seconds.",
   "sources": [
     "src/submediant/piano_hammer.py",

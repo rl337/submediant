@@ -3,7 +3,7 @@
   "archive": "luthier2_reference_holdout",
   "persona": "taloneth",
   "title": "Reproduce each open course",
-  "description": "Taloneth plucks open A and compares it with the five other open strings at the same strength. He repeats both sounds in a fresh session to check that the difference is reproducible.",
+  "description": "Taloneth is preparing comparison recordings for a virtual guitar. He needs a repeatable sound for every open string so that later changes in the instrument can be distinguished from differences between takes. He compares the open A string with each of the other five at equal plucking strength, then starts a fresh session. Each string should have a distinct recording and reproduce its own take exactly.",
   "implementation": "ReferenceVoiceConfig supplies dry ReferenceVoices for the guitar control pair. Compare raw arrays before filtering or level matching.",
   "control": "A repeated identical gesture in a separate session must match sample for sample. Both pitch and course change here. The dry unison stage isolates course choice at fixed pitch.",
   "validation": "Require nonzero finite one-second signals at 24 kHz, identical fresh repeats and relative L2 change above 1e−5. This checks the native REF14/16 inputs only. Private calibration and transfer scores remain outside this test.",

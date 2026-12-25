@@ -3,7 +3,7 @@
   "archive": "luthier2_jet_phase",
   "persona": "taloneth",
   "title": "Retain the sign of a weak jet component in noise",
-  "description": "Taloneth takes a short noisy air sample and reverses its polarity. He checks whether the strength of a selected component stays the same while both signed components follow the reversal.",
+  "description": "Taloneth is choosing what to measure in the first moments of a flute player's breath. Air moving toward the flute's edge and air moving away can be equally strong but have opposite effects on the next vibration. He reverses a short, simulated sample of noisy air velocity by changing its sign. He measures the air motion against two waves a quarter of a cycle apart. Both readings should reverse sign while the overall strength stays the same. He needs that distinction before using these readings to predict when a flute note will start.",
   "implementation": "JetQuadrature.measure fits 1310 Hz over a 288-frame prefix of synthetic Gaussian velocity at 48 kHz. Measure the coefficient vector length and both signed components divided by RMS.",
   "sources": [
     "src/submediant/wind_acoustics.py"

@@ -3,7 +3,7 @@
   "archive": "luthier2_reference_holdout",
   "persona": "taloneth",
   "title": "Separate key and strike changes",
-  "description": "Taloneth strikes middle C, then changes the key or the strike strength one at a time. He repeats both sounds in a fresh session to check that the difference is reproducible.",
+  "description": "Taloneth needs dependable piano recordings to compare revisions of a virtual instrument. He could miss a broken touch response if he changed the note and the force of the strike together. Starting from middle C, he changes either the key or the force, then repeats the same gestures in a fresh session. Each edit should change the sound, and each unchanged gesture should produce the same recording again.",
   "implementation": "ReferenceVoiceConfig supplies dry ReferenceVoices for the piano control pair. Compare raw arrays before filtering or level matching.",
   "control": "A repeated identical gesture in a separate session must match sample for sample. A renderer ignoring the edited control would fail the relative difference test.",
   "validation": "Require nonzero finite one-second signals at 24 kHz, identical fresh repeats and relative L2 change above 1e−5. This checks the native REF14/16 inputs only. Private calibration and transfer scores remain outside this test.",

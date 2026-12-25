@@ -12,7 +12,7 @@ Taloneth · [`taloneth_air_area_step`](../../tests/fixtures/acceptance/air/air_a
 
 ### Description
 
-Taloneth connects a narrow, matching or wide outgoing tube to the same lead and checks the pressure that returns to the player.
+Taloneth is evaluating a virtual wind instrument assembled from sections of tubing. An unexpected echo at a joint could change the pressure a player feels at the mouthpiece. He sends a pressure wave into a narrower, matching or wider section and checks how much passes through and how much returns. A matching joint should send nothing back, and widening the tube should reverse the sign of the returning pulse compared with narrowing it.
 
 ### Implementation
 
@@ -32,7 +32,7 @@ Taloneth · [`taloneth_air_clearance`](../../tests/fixtures/acceptance/air/air_c
 
 ### Description
 
-Taloneth compares flow through the tip alone with flow through both the tip and sides at three prescribed clearances. He reverses the pressure to check the direction.
+Taloneth needs to decide whether a virtual reed instrument can estimate a player’s air use from the gap at the tip of the reed alone. Air can also slip around the sides of the flexible blade. At three fixed openings he compares the tip alone with all three gaps together and reverses the pressure. The extra flow should match the contribution of the side gaps in either direction.
 
 ### Implementation
 
@@ -52,7 +52,7 @@ Taloneth · [`taloneth_air_inlet`](../../tests/fixtures/acceptance/air/air_inlet
 
 ### Description
 
-Taloneth adds air storage at the inlet without moving a finger. He compares each peak and dip against the unloaded tube, first with a shut vent and then with an open vent.
+Taloneth is investigating why a virtual wind instrument responds differently after a mouthpiece change. A small pocket of air at the entrance can compress and expand, changing which frequencies the tube favors even when the player keeps the same fingering. He compares the strongest and weakest responses with and without that pocket, repeating the comparison with a small vent open and closed so he can separate the two effects.
 
 ### Implementation
 
@@ -72,7 +72,7 @@ Taloneth · [`taloneth_air_radiation`](../../tests/fixtures/acceptance/air/air_r
 
 ### Description
 
-Taloneth compares the same tube with an ideal opening, a baffle and a plain end. He checks whether the approximate plain end can meet the intended acoustic length correction.
+Taloneth needs to know how much length to allow when tuning a virtual pipe. Air just beyond the opening also vibrates, making the pipe behave as if it were longer. He compares an ideal opening, an opening set in a large flat plate and a plain pipe end. Measuring the returning wave tells him whether the plain-end approximation gives the length correction he needs or falls short.
 
 ### Implementation
 
@@ -92,7 +92,7 @@ Taloneth · [`taloneth_air_release`](../../tests/fixtures/acceptance/air/air_rel
 
 ### Description
 
-Taloneth measures a pressure release through a short tube. He deliberately adds a tiny reactive bias to see whether the measurement can distinguish it from numerical noise.
+Taloneth is checking the measuring tool he uses to judge how the ends of virtual wind instruments affect tuning. A tiny error introduced by the tool could look like a real change at the opening. He starts with an ideal open tube whose end cannot build up pressure, then adds a small known effect from moving air. He checks that the tool reads zero in the first case and detects the change in the second.
 
 ### Implementation
 
@@ -112,7 +112,7 @@ Taloneth · [`taloneth_air_routes`](../../tests/fixtures/acceptance/air/air_rout
 
 ### Description
 
-Taloneth switches between the short bypass and the long slide. He checks the complete complex response against one straight pipe of the same total length.
+Taloneth is checking a virtual instrument whose valve sends air along a short route or through a longer slide. If the joins between sections add an unintended echo, he could blame a tuning error on the length of the slide. He selects each route fully and compares the strength and timing of the returning pressure wave with those of a single straight tube of the same length. Each pair should agree.
 
 ### Implementation
 
@@ -132,7 +132,7 @@ Taloneth · [`taloneth_air_stop`](../../tests/fixtures/acceptance/air/air_stop.j
 
 ### Description
 
-Taloneth holds the reed shut and applies two pressures at and above the stop. He adds a small bypass and checks whether flow resumes without lifting the blade.
+Taloneth wants to know why air can still pass through a virtual mouthpiece when a player blows hard enough to press the reed shut. To separate a leaking seal from a reed that never closes, he holds the blade firmly against its stop and tests two pressures. A complete seal should block all flow. Adding a small passage around the blade should restore only the flow that fits through that passage.
 
 ### Implementation
 
@@ -152,7 +152,7 @@ Taloneth · [`taloneth_air_storage`](../../tests/fixtures/acceptance/air/air_sto
 
 ### Description
 
-Taloneth pairs equal static volumes of air and blade compliance. He probes either branch alone, both together and neither, then checks the calculated response near blade resonance.
+Taloneth is deciding whether a virtual reed instrument can use a small pocket of air in place of a moving blade. Both yield to steady pressure, but the blade can vibrate strongly near its own natural frequency. He measures how much air moves and when it moves as pressure oscillates, testing the pocket and blade separately and together. Where the responses diverge, the simpler substitute would misrepresent the mouthpiece.
 
 ### Implementation
 
@@ -172,7 +172,7 @@ Taloneth · [`taloneth_air_vent`](../../tests/fixtures/acceptance/air/air_vent.j
 
 ### Description
 
-Taloneth opens a register vent while holding the other fingers still. He repeats the test on a widening tube of the same length and compares the first two peaks and dips.
+Taloneth is evaluating a virtual woodwind whose small register vent helps a player reach higher notes without changing the main fingering. He needs to know which resonances the vent changes before attributing a difference to the player’s breath. He opens and closes it on a straight tube and on a widening tube of the same length, comparing the first two peaks and dips in each pressure response with independent predictions.
 
 ### Implementation
 
@@ -192,7 +192,7 @@ Taloneth · [`taloneth_air_interference`](../../tests/fixtures/acceptance/attack
 
 ### Description
 
-Taloneth mixes a weak air signal with a second noisy stream. At each of two dry levels he compares correlated noise with an orthogonal control and checks whether the combined signal crosses a tenth of a metre per second.
+Taloneth is evaluating how a virtual flute detects the beginning of a note. A little breath noise can push a weak sound over the detection threshold or partly cancel it, so adding the two sound levels separately could mark the wrong start. He mixes weak air movement with noise that reinforces it, opposes it or has no consistent relationship to it. He checks when measuring the actual mixture changes the decision that a note has begun.
 
 ### Implementation
 
@@ -212,7 +212,7 @@ Taloneth · [`taloneth_early_turbulence`](../../tests/fixtures/acceptance/attack
 
 ### Description
 
-Taloneth compares the first six milliseconds of several noisy jets. He checks whether each millisecond retains enough energy information to identify the correct take without looking at a later attack.
+Taloneth wants to predict when a flute note will start using only the air movement available before the note sounds. If a measurement smooths away differences between breaths, a prediction could look just as convincing with the wrong take. He measures the strength of six successive milliseconds of simulated air noise and compares each reading with the original take, another take and an average. He needs the readings to distinguish individual breaths before trusting them in a forecast.
 
 ### Implementation
 
@@ -232,7 +232,7 @@ Taloneth · [`taloneth_jet_features`](../../tests/fixtures/acceptance/attack/jet
 
 ### Description
 
-Taloneth takes a short noisy air sample and reverses its polarity. He checks whether the strength of a selected component stays the same while both signed components follow the reversal.
+Taloneth is choosing what to measure in the first moments of a flute player's breath. Air moving toward the flute's edge and air moving away can be equally strong but have opposite effects on the next vibration. He reverses a short, simulated sample of noisy air velocity by changing its sign. He measures the air motion against two waves a quarter of a cycle apart. Both readings should reverse sign while the overall strength stays the same. He needs that distinction before using these readings to predict when a flute note will start.
 
 ### Implementation
 
@@ -252,7 +252,7 @@ Taloneth · [`taloneth_reed_threshold`](../../tests/fixtures/acceptance/attack/r
 
 ### Description
 
-Taloneth raises mouth pressure in small steps. He checks where the reed can first overcome a specified bore loss before attempting to predict a sounding attack.
+Taloneth is checking why a simulated reed instrument may stay quiet when a player blows softly. A note can build only if the reed supplies enough energy to replace what the tube loses. He raises mouth pressure in small steps and measures how the flow responds to a slight disturbance. The change from a shrinking disturbance to a growing one tells him where to start looking for a playable attack.
 
 ### Implementation
 
@@ -272,7 +272,7 @@ Taloneth · [`taloneth_returned_jet`](../../tests/fixtures/acceptance/attack/ret
 
 ### Description
 
-Taloneth sends two pulse strengths past a centered edge. He compares the return sent straight through with the return deflected by the same edge again, then reverses the pulse.
+Taloneth is deciding how to represent air returning to the edge of a simulated flute. A strong puff can already be deflected nearly as far as the edge allows, so treating its return like a weak puff may exaggerate the feedback that sustains a note. He compares a direct return with one deflected again at the edge, using weak and strong pulses in both directions. He checks how much of each pulse survives the second pass.
 
 ### Implementation
 
@@ -292,7 +292,7 @@ Taloneth · [`taloneth_stopped_series`](../../tests/fixtures/acceptance/attack/s
 
 ### Description
 
-Taloneth compares two stopped pipes before adding a driver tuned five percent sharp. He checks whether the passive peaks follow tube length or the proposed driver.
+Taloneth is investigating why a virtual pipe might play sharp. He needs to distinguish a pipe cut to the wrong length from a source of vibration that drives it above its natural pitch. Before applying that source, he measures which frequencies two pipes closed at one end reinforce most strongly. He compares these peaks with the pitches predicted from pipe length and with a deliberately sharp source, giving him a reference for diagnosing the sounding instrument.
 
 ### Implementation
 
@@ -312,7 +312,7 @@ Taloneth · [`taloneth_bar_nodes`](../../tests/fixtures/acceptance/body/bar_node
 
 ### Description
 
-Taloneth moves a mallet a finger’s breadth to either side of a quiet spot. He expects the missing mode to return on both sides.
+Taloneth is evaluating where a player can strike a simulated xylophone bar to bring out a particular overtone. Each way the bar bends has quiet spots where the bar barely moves. If the overtone is missing everywhere, moving the mallet will never restore it. He checks that striking a quiet spot hardly excites that vibration and that moving just one percent of the bar length to either side brings it back.
 
 ### Implementation
 
@@ -332,7 +332,7 @@ Taloneth · [`taloneth_bridge_reciprocity`](../../tests/fixtures/acceptance/body
 
 ### Description
 
-Taloneth checks whether either of two strings can drive its unison partner through a shared body. He removes the coupling to check for spurious transfer.
+Taloneth is evaluating a model of two strings tuned to the same note. He wants the untouched string to ring because vibration reaches it through the bridge that supports both strings. He applies the same force to each string in turn and checks that its partner responds equally in both directions. Disconnecting the strings should stop the transfer, giving him a way to spot a false response.
 
 ### Implementation
 
@@ -352,7 +352,7 @@ Taloneth · [`taloneth_plate_transfer`](../../tests/fixtures/acceptance/body/pla
 
 ### Description
 
-Taloneth releases a plate at two speeds with only its lowest mode moving. He checks whether a linear model can explain the delayed high band in the NESS reference.
+Taloneth is trying to explain why a reference simulation of a struck plate develops a bright sound after the initial hit. He needs to know whether a model in which each vibration fades independently can explain that delayed rise. He starts only the lowest vibration at two different speeds and looks for energy in the highest one. He starts the highest one directly as a check that he could detect it.
 
 ### Implementation
 
@@ -372,7 +372,7 @@ Taloneth · [`taloneth_pulse_color`](../../tests/fixtures/acceptance/body/pulse_
 
 ### Description
 
-Taloneth holds the mallet pulse fixed and moves the strike toward the middle of a bar. He checks how much energy remains above the fundamental.
+Taloneth is evaluating a struck bar whose tone seems too bright. Before changing the simulated mallet, he wants to know how much of that brightness could come from where the player hits. He keeps the shape and strength of the blow the same, moves the strike toward the middle of the bar and checks whether the higher tones weaken relative to the main note.
 
 ### Implementation
 
@@ -392,7 +392,7 @@ Taloneth · [`taloneth_rib_crossings`](../../tests/fixtures/acceptance/body/rib_
 
 ### Description
 
-Taloneth widens a rib in one-millimetre increments. He wants to know when following the next lowest note would swap two vibration patterns.
+Taloneth is evaluating how a reinforcing strip changes the way a soundboard vibrates. Two vibration patterns can trade places in pitch as the strip gets wider. If he follows pitch order alone, he could credit the strip with a change that belongs to a different pattern. He widens the strip a millimetre at a time and checks how often the shape of the vibration disagrees with its place in pitch order.
 
 ### Implementation
 
@@ -412,7 +412,7 @@ Taloneth · [`taloneth_tube_loading`](../../tests/fixtures/acceptance/body/tube_
 
 ### Description
 
-Taloneth sweeps a resonator through the pitch of a struck bar. He wants to distinguish two coupled peaks from a receiver that leaves the bar unchanged.
+Taloneth is evaluating a model of a struck bar with a tuned tube beneath it. He wants to know whether the air in the tube can push back on the bar, because that would change how he tunes the pair. He moves the tube’s tuning through the bar’s pitch and checks where the bar responds most strongly and how fast it settles. He disconnects the tube to see whether the two peaks return to one.
 
 ### Implementation
 
@@ -432,7 +432,7 @@ Taloneth · [`taloneth_vent_length`](../../tests/fixtures/acceptance/body/vent_l
 
 ### Description
 
-Taloneth doubles the effective length of a vent at each of two opening sizes. He checks whether both resonances move when the plate is allowed to vibrate.
+Taloneth is evaluating how to tune a hollow instrument by changing the length of its air vent. Air moving through the vent can drive the flexible front plate, so a prediction that assumes rigid walls may miss a second pitch that also shifts. He doubles the vent length at two opening sizes and compares the strongest vibration frequencies with the plate fixed and free to move.
 
 ### Implementation
 
@@ -452,7 +452,7 @@ Taloneth · [`taloneth_cold_crossing`](../../tests/fixtures/acceptance/bow/cold_
 
 ### Description
 
-Taloneth reverses at the two original stroke speeds on a cold surface. He checks the exact boundary at fifteen samples and whether string twist changes the timing between samples.
+Taloneth is evaluating whether a string twisting under a virtual bow changes the instant the hair starts to slip after a reversal. Two slips can fall between the same pair of recorded samples, making a real timing difference easy to miss. He keeps the contact cold, reverses at two speeds and estimates when the pulling force reaches the grip limit between samples. He compares the timing with and without twist.
 
 ### Implementation
 
@@ -472,7 +472,7 @@ Taloneth · [`taloneth_double_stop`](../../tests/fixtures/acceptance/bow/double_
 
 ### Description
 
-Taloneth places the bow on two strings, then tilts it to leave a quarter millimetre gap. He increases the force and checks when the second string begins to carry load.
+Taloneth is checking whether a virtual bow can play two strings together without pressing on a string it has yet to reach. He needs that distinction to assess how a player can bring a second note into a sustained stroke. He rests the bow on both strings, then tilts it to leave a quarter millimetre gap over one. As he increases pressure, he checks when the second string starts sharing the force and how much each carries.
 
 ### Implementation
 
@@ -492,7 +492,7 @@ Taloneth · [`taloneth_single_string`](../../tests/fixtures/acceptance/bow/singl
 
 ### Description
 
-Taloneth lowers the bow on one string. He increases the force from zero and checks that the string still carries all the load after switching to a flexible bow.
+Taloneth is considering a more flexible model of bow hair for passages that span several strings. Before using it, he needs to know that it preserves the player's control of pressure on a single string. He compares rigid and flexible bows resting on one string, raises the applied force from zero and checks that the string carries the full load in both cases.
 
 ### Implementation
 
@@ -512,7 +512,7 @@ Taloneth · [`taloneth_tilted_ribbon`](../../tests/fixtures/acceptance/bow/tilte
 
 ### Description
 
-Taloneth starts with one string touching the bow. He increases the load in four steps and checks which higher strings have joined the contact.
+Taloneth is evaluating how a virtual musician can build a three-note chord by pressing a tilted bow into the strings. The bow hair initially touches only one string, and a model that distributes pressure across all three immediately would erase the player's control over when the other strings join. He increases the load in four steps and checks which strings carry force and how the bow shares it at each step.
 
 ### Implementation
 
@@ -532,7 +532,7 @@ Taloneth · [`taloneth_uneven_ribbon`](../../tests/fixtures/acceptance/bow/uneve
 
 ### Description
 
-Taloneth spans four strings at different heights. He checks that the widest gap can stay open even when its neighbours carry load.
+Taloneth is assessing a virtual bow laid across four strings at uneven heights. He wants to know whether a player can leave one string untouched while pressing its neighbours, since assigning pressure to that string could add an unwanted note. He gradually increases the load and compares how rigid and flexible bow hair distribute it, checking whether the widest gap remains open.
 
 ### Implementation
 
@@ -552,7 +552,7 @@ Taloneth · [`taloneth_unheated_reversal`](../../tests/fixtures/acceptance/bow/u
 
 ### Description
 
-Taloneth disables heating and reverses after two different rests. He checks that lifting clears the stored deflection and the extra wait leaves slip timing unchanged.
+Taloneth is testing a virtual bow whose grip can change as the contact warms and cools. He needs to rule out leftover stretch from an earlier stroke before attributing a timing change to heat. He disables heating, lifts the bow for two different rests and reverses direction. He checks that lifting releases the pull and stored stretch and that waiting longer leaves the first slip at the same time.
 
 ### Implementation
 
@@ -572,7 +572,7 @@ Taloneth · [`taloneth_warm_crossing`](../../tests/fixtures/acceptance/bow/warm_
 
 ### Description
 
-Taloneth uses measured residual heat after each lift to set the same external cooling limit for both force traces. He checks when reverse force reaches the cooling limit with and without string twist.
+Taloneth is evaluating how a warm bowed string starts moving after the player reverses direction. Both cooling and string twist can shift the instant the bow loses its grip. To separate those effects, he uses the same remaining heat for each pair of strokes and estimates when the pulling force reaches the grip limit between recorded samples. He compares the timing with and without twist at two speeds.
 
 ### Implementation
 
@@ -592,7 +592,7 @@ Taloneth · [`taloneth_warm_reversal`](../../tests/fixtures/acceptance/bow/warm_
 
 ### Description
 
-Taloneth warms the contact, lifts the bow for 10 or 480 milliseconds, then reverses at six speeds. He checks that a longer rest delays slipping even when the string can twist.
+Taloneth is testing whether a virtual bowed string responds differently to a brief lift and a longer pause between strokes. The contact warms as the bow moves, and cooling during a pause can change how long the hair grips on the return stroke. He warms the contact, lifts for 10 or 480 milliseconds and reverses at six speeds. He checks whether the longer pause delays slipping even when the string can twist.
 
 ### Implementation
 
@@ -612,7 +612,7 @@ Taloneth · [`taloneth_drum_patch`](../../tests/fixtures/acceptance/contact/drum
 
 ### Description
 
-Taloneth strikes a circular head at its center, halfway to the rim and near the edge. He widens the footprint and rotates the strike to see which modes lose strength and which change sign.
+Taloneth is evaluating whether a virtual drum can distinguish a broad mallet from a pointed stick. Both can deliver the same total push, yet a wide tip spreads it across parts of the head that may move in opposite directions. He varies the size and location of the strike and checks which vibration patterns weaken or reverse direction. This tells him whether the model preserves the differences a drummer expects when choosing a mallet.
 
 ### Implementation
 
@@ -632,7 +632,7 @@ Taloneth · [`taloneth_surface_marks`](../../tests/fixtures/acceptance/contact/s
 
 ### Description
 
-Taloneth holds the stylus down as a marked surface speeds up, stops for 1800 frames and reverses. He checks that a mark never fires at rest or twice at a turn.
+Taloneth is checking a virtual record player for clicks that continue after the record stops. A scratch belongs to the moving surface, so a click on a fixed timer would give away the simulation when a DJ changes speed or scratches backwards. He keeps the stylus down while speeding up, stopping and reversing the surface. He checks that each mark triggers only when it passes the stylus, including on the return trip.
 
 ### Implementation
 
@@ -652,7 +652,7 @@ Fangore · [`fangore_capture_identity`](../../tests/fixtures/acceptance/corpus/c
 
 ### Description
 
-Fangore pins a local mono recording, reads it back and replaces one sample under the same filename. He checks whether the replacement can enter a measurement.
+Fangore maintains the recordings used to judge changes to virtual instruments. If a file is replaced under the same name, two measurements can appear to show an improvement when the reference itself changed. He saves a fingerprint of the original recording, reads it back, changes one sample and also tries a recording made at the wrong rate. He checks that only the correctly prepared original can enter this comparison.
 
 ### Implementation
 
@@ -672,7 +672,7 @@ Fangore · [`fangore_reference_split`](../../tests/fixtures/acceptance/corpus/re
 
 ### Description
 
-Fangore gives a training observation a second name. He tries to move the copy into evaluation or reserve and checks the exposure history of an independently changed take.
+Fangore needs to know whether an instrument model works on recordings it has never been tuned against. Renaming a familiar recording could make it appear to be a fresh test and inflate confidence in the model. He gives the same audio two names and tries assigning the copy to evaluation or setting it aside for a later test. He checks that the duplicate is caught across groups and that a genuinely changed file retains its history of prior use.
 
 ### Implementation
 
@@ -692,7 +692,7 @@ Taloneth · [`taloneth_bar_export`](../../tests/fixtures/acceptance/export/talon
 
 ### Description
 
-Taloneth exports a one-mode bar at 440 Hz. He halves the signed pickup weight, then reverses its polarity at full magnitude and checks each waveform.
+Taloneth is testing whether a saved model of a struck bar preserves the way its pickup turns vibration into an electrical signal. Losing the signal direction could cause cancellation when several pickups are mixed. He saves a bar with one vibration at 440 hertz, halves the pickup strength and then reverses its direction at full strength. After reloading each version he checks that the waveform halves or flips as intended, even when playback divides it into short blocks.
 
 ### Implementation
 
@@ -712,7 +712,7 @@ Taloneth · [`taloneth_guitar_export`](../../tests/fixtures/acceptance/export/ta
 
 ### Description
 
-Taloneth exports a guitar twice at a relative pluck position of 0.20, then moves to 0.32. He reloads each snapshot and listens for the edit on the first string.
+Taloneth is preparing a virtual guitar for another evaluator to replay. Where the player plucks a string changes its tone, so a saved instrument that silently reverts to the original picking point would invalidate their comparison. He saves two versions with the pluck at 20 percent of the vibrating length and one at 32 percent. He reloads each, plays the first string and checks that only the edited version changes the recording, even when played in short blocks.
 
 ### Implementation
 
@@ -732,7 +732,7 @@ Taloneth · [`taloneth_ukulele_export`](../../tests/fixtures/acceptance/export/t
 
 ### Description
 
-Taloneth exports a ukulele twice at a relative pluck position of 0.20, then moves to 0.32. He reloads each snapshot and listens for the edit on the first string.
+Taloneth is preparing a virtual ukulele for another evaluator to replay. Where the player plucks a string changes its tone, so a saved instrument that silently reverts to the original picking point would invalidate their comparison. He saves two versions with the pluck at 20 percent of the vibrating length and one at 32 percent. He reloads each, plays the first string and checks that only the edited version changes the recording, even when played in short blocks.
 
 ### Implementation
 
@@ -752,7 +752,7 @@ Taloneth · [`taloneth_ukulele_lineage`](../../tests/fixtures/acceptance/export/
 
 ### Description
 
-Taloneth saves a ukulele twice, edits only its description and then moves the pluck. He wants to tell which request produced each export even when two versions sound identical.
+Taloneth is comparing versions of a virtual ukulele that share the same place in a studio setup. Two versions can sound identical even when their descriptions differ, so he needs a reliable way to trace a recording back to the instrument he asked for. He saves the original twice, changes only the description and then tries a different pluck position. He checks which versions have distinct identities and which changes actually affect playback.
 
 ### Implementation
 
@@ -772,7 +772,7 @@ Taloneth · [`taloneth_alternate_courses`](../../tests/fixtures/acceptance/gestu
 
 ### Description
 
-Taloneth plays a two-note grip at the fifth fret and moves it to the tenth fret on lower strings. He checks that both pitches survive the move and that one string cannot hold both notes at once.
+Taloneth is checking whether a virtual guitar can offer a player another way to hold a two-note chord. Moving the hand can make the next chord easier to reach, but both notes still need a string of their own. He moves the chord from the fifth fret to the tenth on lower strings, checks that the same pitches ring together and tries assigning both notes to one string to see whether the model rejects that grip.
 
 ### Implementation
 
@@ -792,7 +792,7 @@ Taloneth · [`taloneth_board_clearance`](../../tests/fixtures/acceptance/gesture
 
 ### Description
 
-Taloneth releases a bass string at increasing distances and checks where its free swing would first meet a stationary board. He repeats with the board moving away.
+Taloneth is evaluating a bass model for passages where a hard pluck might make the string strike the fingerboard. He needs to know when there is room for the string to swing freely before he can decide which notes need an impact sound. He pulls the string back by increasing amounts, releases it and checks when it would first reach the board, both with the board still and with it moving away.
 
 ### Implementation
 
@@ -812,7 +812,7 @@ Taloneth · [`taloneth_bow_edges`](../../tests/fixtures/acceptance/gesture/bow_e
 
 ### Description
 
-Taloneth spans two strings and checks the first string under slow, uniform and fast local motion. He increases the bow load and checks whether faster hair still slides first.
+Taloneth is checking whether a virtual bow can represent a player drawing its hair unevenly across two strings. The hair grips each string until it begins to slide, so assuming one speed across the bow could hide differences in when the strings start to slip. He compares slow, uniform and fast motion at the first string under two loads and checks whether faster hair slips sooner at each load.
 
 ### Implementation
 
@@ -832,7 +832,7 @@ Taloneth · [`taloneth_bow_release`](../../tests/fixtures/acceptance/gesture/bow
 
 ### Description
 
-Taloneth changes bow speed and pressure on a resting string. He reverses the stroke in a fresh take and lifts while the bow is still moving.
+Taloneth is evaluating how a virtual bow starts and ends a stroke. If the hair keeps pulling after the player lifts it, the next stroke can inherit force from the previous one. He varies speed and pressure on a resting string, reverses direction in a fresh take and lifts while still moving. He checks when the grip first gives way, which way the bow pulls and whether the pull and stored stretch disappear on lift.
 
 ### Implementation
 
@@ -852,7 +852,7 @@ Taloneth · [`taloneth_moving_pick`](../../tests/fixtures/acceptance/gesture/mov
 
 ### Description
 
-Taloneth moves the picking point toward the middle of each sounding length as he raises the pitch. He compares each missing overtone with a take at a fixed fraction.
+Taloneth is investigating why a high overtone disappears in a virtual guitar passage. Plucking at a point that stays still during a particular vibration can prevent that overtone from sounding, so he needs to isolate the picking hand before changing the pickup model. He varies the pluck position along each sounding length at four pitches, then moves away from the predicted quiet points to check that the missing overtones return.
 
 ### Implementation
 
@@ -872,7 +872,7 @@ Taloneth · [`taloneth_paired_courses`](../../tests/fixtures/acceptance/gesture/
 
 ### Description
 
-Taloneth matches two ringing strings and then raises one by two hertz. He checks when their combined motion vanishes and whether they still carry energy.
+Taloneth is evaluating a model of two strings ringing together. A pair tuned slightly apart can seem to fade when the strings move in opposite directions, even as each string keeps vibrating. He needs to distinguish that cancellation from energy loss before adjusting the decay. He compares equal tuning with one string raised by two vibrations per second, checking when the combined motion vanishes and whether the pair retains its energy.
 
 ### Implementation
 
@@ -892,7 +892,7 @@ Taloneth · [`taloneth_pickup_nodes`](../../tests/fixtures/acceptance/gesture/pi
 
 ### Description
 
-Taloneth keeps the pluck fixed and moves a pickup between opposite lobes of the fourth harmonic. He then widens a pickup over a shorter wavelength and checks that the fundamental retains a measurable signal.
+Taloneth is investigating a missing overtone in a virtual electric guitar. The pickup senses motion across a strip of string, so opposing movements within that strip can cancel even when the player excites the overtone. To decide whether pickup placement explains the loss, he keeps the pluck fixed, moves the pickup across a point where the fourth harmonic reverses direction and widens it over a shorter wave. He checks for cancellation while the main pitch remains present.
 
 ### Implementation
 
@@ -912,7 +912,7 @@ Taloneth · [`taloneth_stroke_handoff`](../../tests/fixtures/acceptance/gesture/
 
 ### Description
 
-Taloneth plays two cello notes in a single down stroke, softens the second and then changes strings. He compares those takes with an up stroke and a written rest.
+Taloneth is checking the bow movements planned for a virtual cellist. A player can soften a second note within one long stroke, and an extra bow change could break the intended smooth phrase. He compares two joined notes at different strengths with versions that change strings, reverse direction or include a rest. He checks which notes share a stroke and where the plan calls for a crossing or a fresh stroke.
 
 ### Implementation
 
@@ -932,7 +932,7 @@ Taloneth · [`taloneth_open_tuning`](../../tests/fixtures/acceptance/guitar/open
 
 ### Description
 
-Taloneth checks each open string on the steel guitar before comparing different fingerings. He wants to know that allowing a stiff core to bend has preserved the intended tuning.
+Taloneth is checking a virtual guitar that accounts for the stiffness of its steel strings. Stiffness can shift pitch, and a tuning error would undermine his comparisons of different fingerings. Before pressing any frets, he checks the main vibration frequency of all six open strings against standard guitar tuning and verifies that the pickup can sense each one.
 
 ### Implementation
 
@@ -952,7 +952,7 @@ Taloneth · [`taloneth_saddle_loss`](../../tests/fixtures/acceptance/guitar/sadd
 
 ### Description
 
-Taloneth plays open A with the bridge disconnected and then connected. He checks whether the fundamental fades faster than the neighboring partials without the pitch moving.
+Taloneth is investigating why the main pitch of a virtual guitar note might fade while higher tones keep ringing. The bridge supports the strings and can draw energy from some vibrations more quickly than others. He plays the open A string with the bridge connection disabled and enabled, comparing the decay of the three lowest tones and checking that their pitches stay fixed. This helps him decide whether the bridge explains the change in tone.
 
 ### Implementation
 
@@ -972,7 +972,7 @@ Taloneth · [`taloneth_saddle_pluck`](../../tests/fixtures/acceptance/guitar/sad
 
 ### Description
 
-Taloneth picks each open string 64.8 mm from the saddle, then plays the octave. He compares leaving his hand in place with moving it halfway toward the saddle.
+Taloneth is evaluating how a virtual guitarist's picking hand shapes the tone when the player moves up the neck. Playing an octave higher halves the length of string that vibrates, so a stationary hand can land on a quiet point for an overtone. He picks each open string 64.8 millimetres from its bridge support and repeats at the octave, keeping the hand still or halving that distance. He checks whether the fifth harmonic disappears only with the stationary hand.
 
 ### Implementation
 
@@ -992,7 +992,7 @@ Taloneth · [`taloneth_same_pitch`](../../tests/fixtures/acceptance/guitar/same_
 
 ### Description
 
-Taloneth plays the open A string and then stops the low E string at fret five. He checks that their second partials still reveal which wire he chose.
+Taloneth is checking whether a virtual guitar preserves the player's choice of string for a note. The same A can be played on the open A string or at the fifth fret of the low E string, but the two wires bend differently and can give the note a different colour. He compares the vibration near twice the main pitch and checks whether the pickup can detect a distinct frequency for each fingering.
 
 ### Implementation
 
@@ -1012,7 +1012,7 @@ Taloneth · [`taloneth_contact_rejection`](../../tests/fixtures/acceptance/hamme
 
 ### Description
 
-Taloneth compares the original and alternate filters at each available hammer clock. He checks the lowest and highest frequencies separately and keeps both paths aligned.
+Taloneth is choosing a filter for a piano model that calculates hammer contact more often than it records sound. When those calculations are combined into fewer samples, very high vibrations can reappear as false lower tones. He compares two filters at each calculation rate to see which better suppresses the high frequencies while preserving the lower ones and keeping the timing aligned.
 
 ### Implementation
 
@@ -1032,7 +1032,7 @@ Taloneth · [`taloneth_contact_tail`](../../tests/fixtures/acceptance/hammer/con
 
 ### Description
 
-Taloneth repeats a strong blow at low, middle and high pitches. He compares each filtered trace with the unfiltered blow and checks that no impulse is cut off at release.
+Taloneth is checking a piano model that smooths the calculated hammer force before passing it to the string. Smoothing can spread part of the blow beyond the instant the hammer lifts. Cutting the calculation short would make the strike too weak. He compares strong filtered and unfiltered blows across the keyboard and checks that the force changes shape while the total push delivered to the string stays intact.
 
 ### Implementation
 
@@ -1052,7 +1052,7 @@ Taloneth · [`taloneth_damper_nodes`](../../tests/fixtures/acceptance/hammer/dam
 
 ### Description
 
-Taloneth launches each partial alone and changes both pad location and pressure. He checks whether a pad at a node leaves that partial ringing.
+Taloneth wants to find out why one overtone might keep ringing after a pianist releases a key. A pad that stops the string can miss a particular vibration if it touches a point that stays still as the rest of the string moves. He starts each vibration separately and varies pad position and pressure to see which tones fade faster and which escape the pad.
 
 ### Implementation
 
@@ -1072,7 +1072,7 @@ Taloneth · [`taloneth_felt_impact`](../../tests/fixtures/acceptance/hammer/felt
 
 ### Description
 
-Taloneth strikes four pitches softly and firmly on a resting wire. He changes the integration method at the same clock rate and checks how closely the shape and area of each force trace match a finer calculation.
+Taloneth is choosing how to calculate the brief push of a felt piano hammer against a resting string. An inaccurate blow would give the string the wrong starting motion before its sound is even calculated. He compares soft and firm strikes at four pitches using two methods at the same time resolution. A much finer calculation shows which method better preserves both the force over time and the total push.
 
 ### Implementation
 
@@ -1092,7 +1092,7 @@ Taloneth · [`taloneth_fresh_strike_limit`](../../tests/fixtures/acceptance/hamm
 
 ### Description
 
-Taloneth repeats a blow just as the wire crosses its resting position. He checks whether the resting-wire calculation misses the impulse measured for each direction of travel.
+Taloneth is evaluating whether a piano model can treat each repeated note as a fresh strike. A string passing through its resting position may still be moving toward the hammer or away from it, changing the push it receives. He compares the resting-string prediction with reference blows in both directions to measure how much error that shortcut introduces.
 
 ### Implementation
 
@@ -1112,7 +1112,7 @@ Taloneth · [`taloneth_unison_decay`](../../tests/fixtures/acceptance/hammer/uni
 
 ### Description
 
-Taloneth starts both wires at equal speed. He reverses the second launch and checks whether the same bridge lets the opposing motion ring longer.
+Taloneth is evaluating why two piano wires sounding one note can keep ringing after the initial sound fades. When the wires move together they push on their shared bridge, but opposing movements can cancel much of that push and slow the loss of energy. He starts the wires at equal speeds in matching and opposite directions and compares their decay at identical and slightly different tunings.
 
 ### Implementation
 
@@ -1132,7 +1132,7 @@ Taloneth · [`taloneth_unison_transfer`](../../tests/fixtures/acceptance/hammer/
 
 ### Description
 
-Taloneth starts one wire moving while its neighbor rests. He connects the wires through a loss port and repeats the comparison with a slightly detuned neighbor.
+Taloneth is checking whether a piano model can make a second wire ring when only its neighbour is struck. The wires share a bridge that drains energy, so a weakening first wire alone cannot tell him how much motion reached its partner. He starts one wire moving, measures the second wire’s share of the remaining energy and repeats with a small difference in tuning.
 
 ### Implementation
 
@@ -1152,7 +1152,7 @@ Taloneth · [`taloneth_wire_break`](../../tests/fixtures/acceptance/hammer/wire_
 
 ### Description
 
-Taloneth compares four keys across a synthetic scale break. He tests whether treating the outside diameter as solid steel would overstate the stretch of the wrapped pair.
+Taloneth is evaluating a piano model where the low strings have metal wound around a steel core and the higher strings are plain steel. Treating a wound string as solid steel across its full width could make it too stiff and sharpen its overtones. He checks four keys across the change in construction, comparing how far the eighth tone rises above eight times the main frequency under each assumption.
 
 ### Implementation
 
@@ -1172,7 +1172,7 @@ Taloneth · [`taloneth_wire_core`](../../tests/fixtures/acceptance/hammer/wire_c
 
 ### Description
 
-Taloneth retunes a low A after each core change. He listens for increasing stretch of the eighth partial without a change of mass.
+Taloneth is evaluating how the steel core of a wound piano string affects its tuning. A stiffer core can push upper tones sharp even when the main note stays in tune. To separate that effect from the weight of the string, he keeps the mass per unit length fixed and retunes each version to the same low A. He measures how far the eighth tone rises above eight times the main frequency.
 
 ### Implementation
 
@@ -1192,7 +1192,7 @@ Taloneth · [`taloneth_cedar_preview`](../../tests/fixtures/acceptance/keyboard/
 
 ### Description
 
-Taloneth raises a Cedar rib from 7 to 12 mm and compares the same pluck with and without mode reduction. He checks the tiny edit separately from the complete sound.
+Taloneth is deciding whether builders can use a simplified guitar preview to choose the height of a reinforcing strip inside the instrument. Two versions can sound nearly identical overall even when the preview hides the small change a builder needs to hear. He raises the strip from 7 to 12 millimetres and repeats the same pluck in the full and simplified models. He compares the change in each recording to find out whether this decision requires the full model.
 
 ### Implementation
 
@@ -1212,7 +1212,7 @@ Taloneth · [`taloneth_cello_preview`](../../tests/fixtures/acceptance/keyboard/
 
 ### Description
 
-Taloneth raises the third cello body resonance from 220 to 232 Hz. He repeats the same bow stroke in a reduced preview and compares the change with the full body.
+Taloneth wants to let a cello builder try changes to the body in a simplified preview before committing to a design. Leaving out some vibrations could hide the effect of tuning the body even if the original note still sounds convincing. He raises one body resonance from 220 to 232 hertz and repeats the same bow stroke in both models. He compares how the recordings change to judge whether the preview preserves this particular adjustment.
 
 ### Implementation
 
@@ -1232,7 +1232,7 @@ Taloneth · [`taloneth_key_loss_clock`](../../tests/fixtures/acceptance/keyboard
 
 ### Description
 
-Taloneth releases a piano key as the pedal engages. He shifts the pedal one frame late and repeats the comparison at four times the resolution to see which energy change persists.
+Taloneth is checking a virtual piano that sometimes cuts off a note just as the pianist presses the pedal that holds selected keys ringing. He needs to tell a missed catch from a calculation that loses energy between updates. He moves the pedal one instant later and compares the energy left after release at two calculation speeds. Agreement with the expected decay at both speeds helps him decide whether pedal timing explains the difference.
 
 ### Implementation
 
@@ -1252,7 +1252,7 @@ Taloneth · [`taloneth_key_return`](../../tests/fixtures/acceptance/keyboard/key
 
 ### Description
 
-Taloneth holds C4 against D5 or E5 and schedules a second C4 as the first finger lifts. He checks whether the score allows the repeat a frame before the key could physically reset.
+Taloneth is checking whether a piano score accepted by the software could actually be played. A key may be free on paper the instant a note ends, yet still be moving back into position for the next strike. He holds a higher note and tries to repeat middle C just before release, at release and around the estimated return time. He checks which repeats the score allows so he knows when a player still needs to review the fingering.
 
 ### Implementation
 
@@ -1272,7 +1272,7 @@ Taloneth · [`taloneth_pedal_capture`](../../tests/fixtures/acceptance/keyboard/
 
 ### Description
 
-Taloneth releases two neighboring keys one frame apart while playing a high note. He shifts the pedal crossing across the releases, then tries sustaining every key after the first release.
+Taloneth is checking a piano passage where one lower note should keep ringing while its neighbor falls silent. The sostenuto pedal holds only notes already down when the pianist presses it, so a tiny timing change can catch the wrong chord. He moves the pedal press across two closely spaced key releases and compares the result with the ordinary sustain pedal. He checks which strings remain free to ring so he can place the pedal cue accurately.
 
 ### Implementation
 
@@ -1292,7 +1292,7 @@ Taloneth · [`taloneth_soft_pedal`](../../tests/fixtures/acceptance/keyboard/sof
 
 ### Description
 
-Taloneth plays C4 with the soft pedal crossing just before, on or just after the attack. He also releases the pedal at the attack and checks which takes differ from the unshifted note.
+Taloneth wants a pianist's quiet entrance to survive playback on a virtual piano. The soft pedal shifts the hammer's contact with the strings, making it important whether the pedal is down when the hammer strikes. He plays middle C while pressing or releasing the pedal around the start of the note. Comparing each recording with the ordinary strike tells him which cue changes this note and which arrives too late.
 
 ### Implementation
 
@@ -1312,7 +1312,7 @@ Taloneth · [`taloneth_mixed_register`](../../tests/fixtures/acceptance/mechanic
 
 ### Description
 
-Taloneth checks for a pitch shift when a low and high string share three body resonances. He swaps the driving and listening ends to check that the vibration travels equally well both ways.
+Taloneth is checking a string instrument model before using it to compare low and high notes. The strings share a vibrating body, and he wants to catch any pitch shift or one-way transfer introduced by the calculation. He checks the vibration frequencies against an independent calculation, then drives each string in turn and compares how strongly the other moves under the same force.
 
 ### Implementation
 
@@ -1332,7 +1332,7 @@ Taloneth · [`taloneth_return_force`](../../tests/fixtures/acceptance/mechanical
 
 ### Description
 
-Taloneth excites a string beside a silent partner. He damps the silent string to see whether it affects the first, then reverses the receiving direction and disconnects the partner. He repeats the sweep beyond the original range to include the resonance shifted by the attachment spring.
+Taloneth is deciding whether a string instrument model lets an unplayed string affect the note a player strikes. The two strings share a soundboard, so damping the unplayed string should also change the motion of its neighbour. He measures that change with and without the connection. He extends his search to higher pitches because the attachment can shift the strongest response beyond the original range.
 
 ### Implementation
 
@@ -1352,7 +1352,7 @@ Taloneth · [`taloneth_rib_bending`](../../tests/fixtures/acceptance/mechanical/
 
 ### Description
 
-Taloneth pushes on a bare panel and repeats the sweep with three different ribs. He keeps the weight of each rib in place while removing its bending resistance, then checks how far the strongest resonance moves.
+Taloneth is evaluating a soundboard model for comparing different reinforcing strips. Each strip adds weight and makes the board harder to bend. If weight alone predicts the wrong pitch, a builder could choose the wrong strip. He compares a bare panel with three reinforced versions, then keeps each strip’s weight while removing its stiffness and checks where the strongest vibration falls against an independent prediction.
 
 ### Implementation
 
@@ -1372,7 +1372,7 @@ Taloneth · [`taloneth_shared_preview`](../../tests/fixtures/acceptance/mechanic
 
 ### Description
 
-Taloneth strikes one string hard and then a second string softly. He reverses their order and varies the delay to see whether the simpler preview preserves the first string’s decay when the second note starts.
+Taloneth needs a simplified instrument preview that preserves a ringing note when a player adds a softer one. Switching to a calculation tailored to the new note could interrupt the first string’s motion and make the transition sound abrupt. He compares that switch with a preview that keeps both strings in the calculation throughout. He varies the order and delay between notes to see which preview follows the detailed model’s decay more closely.
 
 ### Implementation
 
@@ -1392,7 +1392,7 @@ Taloneth · [`taloneth_sparse_bridge`](../../tests/fixtures/acceptance/mechanica
 
 ### Description
 
-Taloneth drives two strings a quarter cycle apart and watches a third string move in both directions. He moves the strings to three different layouts to check whether nine support points can follow a denser bridge.
+Taloneth wants to simplify the model of an instrument’s bridge without losing how the strings it supports drive one another. An error in timing can make two vibrations cancel when they should reinforce each other. He drives two strings a quarter cycle apart and compares the strength and timing of a third string’s motion in two directions. He tests nine support points against a denser bridge in three layouts.
 
 ### Implementation
 
@@ -1412,7 +1412,7 @@ Taloneth · [`taloneth_hat_contact`](../../tests/fixtures/acceptance/percussion/
 
 ### Description
 
-Taloneth rings two open hats and compares closing the first at the command frame against closing it when the plates meet. He listens to the second hat for unintended damping.
+Taloneth is checking the timing of a simulated hi-hat, a pair of cymbals that close under foot pressure. If the sound stops when the foot starts moving, a player loses the ringing time before the cymbals touch. He compares closing at the pedal command with two later contact times. He checks that the ringing fades smoothly at the chosen time and that a second open hi-hat keeps ringing unchanged.
 
 ### Implementation
 
@@ -1432,7 +1432,7 @@ Taloneth · [`taloneth_kick_return`](../../tests/fixtures/acceptance/percussion/
 
 ### Description
 
-Taloneth compares heel-up and heel-down kick repeats. He holds the beater for 16 ms or releases it immediately and checks the earliest scheduled repeat.
+Taloneth needs to decide whether a drummer can play two quick bass drum hits with the same foot. Holding the beater against the drum delays its return, and the recovery time depends on how the foot rests on the pedal. He compares heel-up and heel-down timings with an immediate release and a short hold, looking for the earliest allowed second hit in each case.
 
 ### Implementation
 
@@ -1452,7 +1452,7 @@ Taloneth · [`taloneth_pedal_lift`](../../tests/fixtures/acceptance/percussion/t
 
 ### Description
 
-Taloneth closes the hat and lifts the pedal after 5 ms. He adds a stick strike exactly at lift, then postpones the lift by one frame.
+Taloneth is evaluating a drum kit that chooses a different hi-hat sound depending on whether its cymbals are pressed together. A stick strike at the instant the drummer lifts the pedal could sound closed if the kit handles the strike first. He compares a lift at the strike with a lift one instant later and a held pedal. He also checks that pedal motion alone stays silent in this model.
 
 ### Implementation
 
@@ -1472,7 +1472,7 @@ Taloneth · [`taloneth_pedal_transfer`](../../tests/fixtures/acceptance/percussi
 
 ### Description
 
-Taloneth holds a hat shut while tapping the snare with both hands and striking the kick with his right foot. He tries the next kick with his left foot on linked and separate pedals.
+Taloneth is checking whether a drummer can fit in a second bass drum hit while both hands play the snare and the right foot is busy. The left foot must first finish holding the hi-hat cymbals shut. He compares a linked pedal that needs no sideways movement with a separate pedal and checks how much later the second hit becomes possible when the foot must travel.
 
 ### Implementation
 
@@ -1492,7 +1492,7 @@ Taloneth · [`taloneth_prepare_accent`](../../tests/fixtures/acceptance/percussi
 
 ### Description
 
-Taloneth tries eight snare strokes at 75 ms spacing. He first alternates strictly, then lets either hand play the sixth stroke to prepare the last left accent.
+Taloneth is evaluating the hand assignments for a fast snare roll that ends with a strong left-hand accent. The drummer needs extra time to raise the stick for that last blow. He checks whether alternating hands leaves enough time, then gives the sixth stroke to the right hand to free the left earlier. He slows the roll to see when ordinary alternation works again.
 
 ### Implementation
 
@@ -1512,7 +1512,7 @@ Taloneth · [`taloneth_wire_isolation`](../../tests/fixtures/acceptance/percussi
 
 ### Description
 
-Taloneth strikes the high tom while monitoring the snare channel with the wires on and muted. He repeats the comparison with a direct snare strike to verify the wire control.
+Taloneth is checking whether a simulated drum kit can reproduce the buzz that a nearby tom sometimes sets off in the wires under a snare drum. He needs to distinguish a missing connection between the drums from a broken wire sound. He strikes the tom and listens to the isolated snare with its wires active and muted, then strikes the snare directly to check that the wires respond.
 
 ### Implementation
 
@@ -1532,7 +1532,7 @@ Taloneth · [`taloneth_pad_order`](../../tests/fixtures/acceptance/pipe/pad_orde
 
 ### Description
 
-Taloneth opens the first hole and covers the third. He tries opening first, moving both together and closing first. He checks which of the two lowest resonances lies nearer 600 Hz midway through the change.
+Taloneth is helping a wind player avoid an unwanted pitch between two fingerings. One finger must uncover a hole while another covers a different hole, and the temporary combination can favor a different note. He compares opening first, closing first and moving both together. He checks which of the two lowest natural pitches lies nearer the intended 600 hertz at each intermediate fingering, giving the player a reason to try one order before another.
 
 ### Implementation
 
@@ -1552,7 +1552,7 @@ Taloneth · [`taloneth_reed_gate`](../../tests/fixtures/acceptance/pipe/reed_gat
 
 ### Description
 
-Taloneth drives the opening sinusoidally at constant pressure. He lowers the reed until the stop cuts off half of each cycle and then adds a small bypass. He checks whether the leak changes the upper harmonics.
+Taloneth is investigating whether a buzzy reed sound comes from a vibrating reed closing against its seat or from air leaking past it. The two causes would call for different adjustments. He keeps the blowing pressure steady, narrows the moving opening until it closes for half of each cycle and then lets a little air bypass it. He checks whether the leak changes the higher tones or simply raises the flow while the reed is closed.
 
 ### Implementation
 
@@ -1572,7 +1572,7 @@ Taloneth · [`taloneth_side_notch`](../../tests/fixtures/acceptance/pipe/side_no
 
 ### Description
 
-Taloneth keeps a sweep and main duct fixed. He attaches three different capped side tubes in turn and checks where transmission vanishes.
+Taloneth is trying to explain why a particular tone almost disappears in a model wind instrument. A closed side tube can reflect a wave that cancels sound in the main passage, so retuning the whole instrument could miss the cause. He sweeps the same range of tones through the main tube with three different side lengths and with the branch removed. He checks whether the missing tone follows the side tube.
 
 ### Implementation
 
@@ -1592,7 +1592,7 @@ Taloneth · [`taloneth_slide_travel`](../../tests/fixtures/acceptance/pipe/slide
 
 ### Description
 
-Taloneth moves a slide 35 mm in 40 ms. He pauses at five equally spaced marks to check the three lowest resonances before playing the final note.
+Taloneth is checking the tuning of a virtual brass instrument before asking a player to correct a slide gesture. As the slide lengthens the air path, the pitches that the tube naturally reinforces should fall in a predictable way. He checks the three lowest resonances at five positions along a 35 millimetre movement. These stationary readings tell him whether the instrument geometry itself could explain a tuning error.
 
 ### Implementation
 
@@ -1612,7 +1612,7 @@ Taloneth · [`taloneth_supply_drop`](../../tests/fixtures/acceptance/pipe/supply
 
 ### Description
 
-Taloneth keeps one outlet sounding while a second opens. He uses the reported pressure drops for a chest, bag and bellows to estimate how much flow each outlet loses.
+Taloneth wants to know why a held note might weaken when another note begins on an instrument that feeds several pipes from one air supply. Opening a second outlet can lower the pressure available to the first. He uses reported pressure drops for three kinds of air supply and compares the flow through the original opening with a steady-pressure control. The loss tells him when treating the pipes as independent would be misleading.
 
 ### Implementation
 
@@ -1632,7 +1632,7 @@ Taloneth · [`taloneth_valve_peaks`](../../tests/fixtures/acceptance/pipe/valve_
 
 ### Description
 
-Taloneth switches from a bypass to a longer slide. He wants to find the first three resonances even when a peak falls exactly between two frequency samples.
+Taloneth is checking the tuning of a brass instrument whose valve sends air through a longer tube. A resonance can fall midway between two measured frequencies, making two equally strong readings look like two notes or shifting the apparent pitch. He estimates the first three peaks on both routes using neighboring readings and compares them with the pitches predicted from tube length. This helps him decide whether a small tuning discrepancy comes from the instrument or the measurement.
 
 ### Implementation
 
@@ -1652,7 +1652,7 @@ Taloneth · [`taloneth_ride_blocks`](../../tests/fixtures/acceptance/playback/01
 
 ### Description
 
-Taloneth plays a kick followed by a ride at two strengths, first with the normal decay and then with extra damping. He switches to shorter blocks and compares the entire recording, including the tail.
+Taloneth is evaluating a virtual drum kit that prepares cymbal sounds in smaller chunks to limit how much it processes at once. He needs to know whether that change damages the long, fading ring of a ride cymbal. He plays a kick drum followed by the cymbal at two strengths, with and without extra damping. He checks that the shorter chunks were used and that the entire recording, including the fading tail, matches the original exactly.
 
 ### Implementation
 
@@ -1672,7 +1672,7 @@ Taloneth · [`taloneth_ride_control`](../../tests/fixtures/acceptance/playback/0
 
 ### Description
 
-Taloneth plays the same kit twice with the default settings. He checks that matching sound cannot be credited to a reduction when the calculation blocks stayed the same.
+Taloneth is deciding what evidence to require before approving a change to how a virtual drum kit prepares cymbal sounds. Identical recordings could simply mean the kit ignored the new setting. He deliberately plays the same kick drum and ride cymbal twice using the original chunk size. The sound should match, but the unchanged processing records should show why these takes cannot establish that smaller chunks work.
 
 ### Implementation
 
@@ -1692,7 +1692,7 @@ Taloneth · [`taloneth_bar_storage`](../../tests/fixtures/acceptance/playback/03
 
 ### Description
 
-Taloneth plays two bars with hard rubber and rosewood mallets. He switches to compact storage and compares each complete strike against its original recording.
+Taloneth wants a virtual xylophone to store its prepared strike sounds more compactly without losing detail as a note fades. Using fewer bits to store each sample can change quiet sounds through rounding. He plays two bars with hard rubber and rosewood mallets, checks that the compact version really halves the bits per stored sample and compares each complete recording with the original. The delivered samples should match exactly.
 
 ### Implementation
 
@@ -1712,7 +1712,7 @@ Taloneth · [`taloneth_alternate_stick`](../../tests/fixtures/acceptance/player/
 
 ### Description
 
-Taloneth repeats the snare and floor tom transitions with the other hand already waiting over the target. He checks which hand can perform the second strike before and after the first hand arrives.
+Taloneth is evaluating a drum part that moves between a snare and a floor tom faster than one hand can travel. Rejecting the passage outright would overlook a drummer who already has the other stick in position. He tries two mirror-image kit layouts and checks that the waiting hand can play the early hit and that either hand can play once the first has recovered and arrived.
 
 ### Implementation
 
@@ -1732,7 +1732,7 @@ Taloneth · [`taloneth_drum_release`](../../tests/fixtures/acceptance/player/tal
 
 ### Description
 
-Taloneth checks whether a drummer can finish a crash choke in time to strike the snare. He then tries to play a second kick with the foot holding the hi-hat and tries again after a clutch takes over.
+Taloneth wants to catch impossible transitions in a drum part before handing it to a player. A hand gripping a crash cymbal to stop its ring cannot strike the snare, and a foot holding the hi-hat shut cannot play the bass drum. He checks when the snare hit becomes possible and whether a latch that holds the hi-hat closed frees the foot in time.
 
 ### Implementation
 
@@ -1752,7 +1752,7 @@ Taloneth · [`taloneth_prepared_hand`](../../tests/fixtures/acceptance/player/ta
 
 ### Description
 
-Taloneth places a snare before a ride that only the right hand can reach. He checks each hand choice, then tests a forced tom strike and a layout without reach information.
+Taloneth is evaluating how a drum planner chooses which hand plays a note. A snare hit looks easy with either hand, but only the right hand can reach the ride cymbal that follows. He tries both assignments and checks that saving the right hand makes the passage possible. He also checks that the planner distinguishes a tom beyond reach from a kit whose distances are unknown.
 
 ### Implementation
 
@@ -1772,7 +1772,7 @@ Taloneth · [`taloneth_simultaneous_hits`](../../tests/fixtures/acceptance/playe
 
 ### Description
 
-Taloneth lines up a snare, ride, kick and hi-hat closure. He adds a floor tom at the same instant, then makes another drummer available for that strike.
+Taloneth is checking whether a drum arrangement needs a second player. One drummer can strike the snare and ride cymbal while using both feet for the bass drum and hi-hat. He adds a floor tom hit at that same instant and checks that the planner flags the extra demand on the hands. He then assigns the tom to a second drummer to see whether the conflict clears.
 
 ### Implementation
 
@@ -1792,7 +1792,7 @@ Taloneth · [`taloneth_stick_travel`](../../tests/fixtures/acceptance/player/tal
 
 ### Description
 
-Taloneth asks each hand to repeat a snare stroke or reach a floor tom in four different positions. He checks the last impossible frame and the first possible frame for each distance.
+Taloneth is evaluating whether a fast drum pattern stays playable when the floor tom moves farther from the snare. A stick needs time to recover even for a repeated hit, and reaching another drum takes longer. He checks both hands on mirrored kits, comparing a snare repeat with four tom positions. For each distance he tests the earliest allowed second hit and one instant before it.
 
 ### Implementation
 
@@ -1812,7 +1812,7 @@ Taloneth · [`taloneth_bow_travel`](../../tests/fixtures/acceptance/reference/ta
 
 ### Description
 
-Taloneth moves the bow twice as far from the bridge. He repeats the stroke at three pressure settings and checks when the first reflected wave changes the signal.
+Taloneth is evaluating whether a virtual bowed string responds to where a musician places the bow. Each stroke sends a wave to the bridge, the support that carries the vibration into the instrument body. If the wave returns too soon, the bow can react to the string at the wrong moment. He doubles the bow’s distance from the bridge at three pressures and checks when the wave arrives and when its reflection first changes the signal.
 
 ### Implementation
 
@@ -1832,7 +1832,7 @@ Taloneth · [`taloneth_course_controls`](../../tests/fixtures/acceptance/referen
 
 ### Description
 
-Taloneth plucks open A and compares it with the five other open strings at the same strength. He repeats both sounds in a fresh session to check that the difference is reproducible.
+Taloneth is preparing comparison recordings for a virtual guitar. He needs a repeatable sound for every open string so that later changes in the instrument can be distinguished from differences between takes. He compares the open A string with each of the other five at equal plucking strength, then starts a fresh session. Each string should have a distinct recording and reproduce its own take exactly.
 
 ### Implementation
 
@@ -1852,7 +1852,7 @@ Taloneth · [`taloneth_dry_unison`](../../tests/fixtures/acceptance/reference/ta
 
 ### Description
 
-Taloneth stops three guitar strings at the same pitch. He checks whether the unfiltered signals still reveal which string was played, then repeats each pairing.
+Taloneth is deciding whether recordings of the same guitar note can be used interchangeably when evaluating a virtual instrument. A guitarist can reach the same pitch on several strings, each with a different sound. He plays that pitch on three strings at equal strength and compares the unprocessed recordings in pairs. If the differences persist when he repeats each take, he needs to keep track of the string as well as the note.
 
 ### Implementation
 
@@ -1872,7 +1872,7 @@ Taloneth · [`taloneth_speed_controls`](../../tests/fixtures/acceptance/referenc
 
 ### Description
 
-Taloneth changes the platter from 33⅓ to 45 rpm while holding the random seed fixed. He repeats both sounds in a fresh session to check that the difference is reproducible.
+Taloneth is preparing repeatable examples of surface noise from a virtual record player. He needs to know whether the turntable speed changes the stylus signal or whether he is simply hearing a new random pattern of dust. He starts from the same random sequence at 33⅓ and 45 revolutions per minute, then repeats both in a fresh session. The two speeds should give distinct recordings that each repeat exactly.
 
 ### Implementation
 
@@ -1892,7 +1892,7 @@ Taloneth · [`taloneth_stationary_level`](../../tests/fixtures/acceptance/refere
 
 ### Description
 
-Taloneth starts with flat and boosted responses. He adds narrow errors to both and checks that the gain survives even at the band edges.
+Taloneth is checking a tool that estimates how much louder one recording is than another across the range of pitches. A few strong overtones could fool the tool into recommending an unnecessary volume correction. He adds narrow peaks and dips to two known examples, one unchanged and one six decibels louder. The tool should remove those distractions while recovering each original level, even at the lowest and highest frequencies.
 
 ### Implementation
 
@@ -1912,7 +1912,7 @@ Taloneth · [`taloneth_stationary_shape`](../../tests/fixtures/acceptance/refere
 
 ### Description
 
-Taloneth hides a smooth response under alternating peaks and dips. He checks the recovered response across the full spectrum and on a separate harmonic grid.
+Taloneth wants to match the overall tone of a virtual instrument to a recording without copying the individual overtones of one particular note. He creates a smooth, known pattern of louder and quieter frequency ranges and hides it under sharp peaks and dips. He checks how closely the tool recovers the broad pattern across the spectrum and at the overtones of a different note, where a correction tied to the original note could fail.
 
 ### Implementation
 
@@ -1932,7 +1932,7 @@ Taloneth · [`taloneth_stopped_controls`](../../tests/fixtures/acceptance/refere
 
 ### Description
 
-Taloneth keeps the bow on one string and moves up one to four semitones from D. He repeats both sounds in a fresh session to check that the difference is reproducible.
+Taloneth is preparing comparison recordings to judge how a virtual cello responds as a player moves a finger along one string. If the sound changes unpredictably between takes, he cannot tell what the finger movement did. He bows D and four higher notes on the same string, then repeats the comparisons in a fresh session. Each higher note should differ from D and each recording should repeat exactly.
 
 ### Implementation
 
@@ -1952,7 +1952,7 @@ Taloneth · [`taloneth_strike_controls`](../../tests/fixtures/acceptance/referen
 
 ### Description
 
-Taloneth strikes middle C, then changes the key or the strike strength one at a time. He repeats both sounds in a fresh session to check that the difference is reproducible.
+Taloneth needs dependable piano recordings to compare revisions of a virtual instrument. He could miss a broken touch response if he changed the note and the force of the strike together. Starting from middle C, he changes either the key or the force, then repeats the same gestures in a fresh session. Each edit should change the sound, and each unchanged gesture should produce the same recording again.
 
 ### Implementation
 
@@ -1972,7 +1972,7 @@ Pete · [`pete_attack_boundary`](../../tests/fixtures/acceptance/room/pete_attac
 
 ### Description
 
-Pete plays a second note on a different string exactly at the grouping limit, then later or on the same string. He wants a repeated attack to start its own group.
+Pete is setting up a virtual recording room that absorbs more reflected sound during fast passages. If the system counts the strings of one chord as separate beats, it can make a slow performance sound unexpectedly dry. He plays two strings 30 milliseconds apart, then widens the gap slightly or repeats the same string. Only the first pair should count as one chord, and the timing of the room echoes should stay fixed.
 
 ### Implementation
 
@@ -1992,7 +1992,7 @@ Pete · [`pete_patch_delay`](../../tests/fixtures/acceptance/room/pete_patch_del
 
 ### Description
 
-Pete moves a stationary pair to four positions around the centerline. He checks how the two arrival distances change cancellation at three frequencies.
+Pete is choosing a microphone position for an instrument whose surface vibrates in two places. Sound from the farther spot arrives later, so the two waves can partly cancel at some pitches. He wants to know whether representing both spots by a single source would conceal that effect. He places the pair at four positions relative to the microphone and compares how well each representation predicts the combined signal at three frequencies.
 
 ### Implementation
 
@@ -2012,7 +2012,7 @@ Pete · [`pete_patch_null`](../../tests/fixtures/acceptance/room/pete_patch_null
 
 ### Description
 
-Pete places two patches equally far from the microphone. He reverses one and checks for silence, then restores its direction and checks for double amplitude.
+Pete is investigating a weak microphone signal in a virtual studio before he decides to turn up the gain. Two parts of an instrument can push air in opposite directions and cancel each other at the microphone. He puts two equally strong sources at the same distance from it and reverses one. Opposing motion should produce silence, while matching motion should give twice the amplitude of one source.
 
 ### Implementation
 
@@ -2032,7 +2032,7 @@ Pete · [`pete_rolled_chords`](../../tests/fixtures/acceptance/room/pete_rolled_
 
 ### Description
 
-Pete repeats five chords at four tempos. He spreads each attack across three strings and checks that the room still follows the time between chords.
+Pete is preparing a recording in a virtual room that adjusts its echoes to the pace of the music. A guitarist can sound the strings of a chord one after another without changing the tempo. Pete wants that gesture to leave the room sound consistent. He plays five chords at four tempos, comparing three staggered string attacks with one simultaneous attack per chord. The reflected sound should follow the spacing between chords in both versions.
 
 ### Implementation
 
@@ -2052,7 +2052,7 @@ Taloneth · [`taloneth_cedar_linked_attack`](../../tests/fixtures/acceptance/str
 
 ### Description
 
-Taloneth changes the pitch of a stopped string in each direction. He checks that a long slide, shorter linked slides and a bend each carry one attack through to the last frame.
+Taloneth is evaluating a virtual electric guitar for a phrase a player picks just once. The finger then changes pitch while the string keeps ringing. A fresh attack at each written pitch would make a smooth gesture sound like separately picked notes. He compares a long slide, several joined slides and a bend in both directions, checking for one pick contact and continuous vibration all the way to the target pitch.
 
 ### Implementation
 
@@ -2072,7 +2072,7 @@ Taloneth · [`taloneth_cedar_slide_motion`](../../tests/fixtures/acceptance/stri
 
 ### Description
 
-Taloneth travels five semitones up and down a string in one slide and in five linked steps. He repeats the same pitches by bending and checks whether finger movement is still scheduled.
+Taloneth is checking how a virtual electric guitar plans finger movement. A player can reach the same pitch by sliding along the string or bending it sideways, but only the slide should schedule travel along the frets. He compares a five-semitone slide with five joined steps and a bend in each direction. He checks when the pitch changes and when the model schedules finger travel so he can spot misplaced handling sounds.
 
 ### Implementation
 
@@ -2092,7 +2092,7 @@ Taloneth · [`taloneth_ringing_string_reference`](../../tests/fixtures/acceptanc
 
 ### Description
 
-Taloneth releases an open string from rest and listens to the second partial. He measures the energy lost over three milliseconds at four different ages before attributing any extra loss to a landing finger.
+Taloneth wants to measure how much a finger landing on a guitar string quiets it. Some energy disappears naturally while the string rings, and counting that loss against the finger would exaggerate its effect. He pulls an open string aside and lets it go without touching it again. At four points in the vibration he measures how much energy the vibration near twice the main pitch loses over the next three milliseconds to establish a baseline.
 
 ### Implementation
 
@@ -2112,7 +2112,7 @@ Taloneth · [`taloneth_switch_at_rest_of_note`](../../tests/fixtures/acceptance/
 
 ### Description
 
-Taloneth plucks two open strings separately. While each note rings he changes one property at a time, then checks the transition and the tail against independent recordings of both conditions.
+Taloneth is evaluating how a virtual guitar introduces a fault such as tuning drift while a note rings. An abrupt switch can add a jump to the recording that could be mistaken for part of the fault. He plucks two strings separately, changes one property at a time and compares a gradual blend with an immediate switch. He checks how large the jump is and whether the rest of the note matches a guitar already in the changed condition.
 
 ### Implementation
 
@@ -2132,7 +2132,7 @@ Taloneth · [`taloneth_switch_headroom`](../../tests/fixtures/acceptance/strings
 
 ### Description
 
-Taloneth gathers both recordings before choosing a switch time. He totals the weight that could move while staying under the step limit, then shortens the available window until a full transition is impossible.
+Taloneth is assessing whether a guitar recording can blend into a version with a fault while the same note keeps ringing. If the two recordings differ sharply, forcing a quick blend can create a sudden jump. Before choosing a switch time, he examines the upcoming samples of both recordings to see whether a complete blend can fit within a limit on each step. He shortens the window until the available time is insufficient.
 
 ### Implementation
 
@@ -2152,7 +2152,7 @@ Taloneth · [`taloneth_switch_phase_grid`](../../tests/fixtures/acceptance/strin
 
 ### Description
 
-Taloneth tries the same five faults at sixteen phases of each ringing string, early and late in the note. He checks whether a small absolute step can still be larger than the abrupt switch.
+Taloneth is evaluating a gradual way to introduce faults into a virtual guitar while a note rings. Two recordings can happen to match at the instant of a switch, making even an abrupt change look unusually smooth. To avoid recommending a blend on the strength of one lucky start, he tries five faults at sixteen points in the vibration of each string, early and late in the note. He counts when blending reduces the jump and when it makes the jump larger.
 
 ### Implementation
 
@@ -2172,7 +2172,7 @@ Taloneth · [`taloneth_fingered_bore`](../../tests/fixtures/acceptance/wind/fing
 
 ### Description
 
-Taloneth keeps the tube length fixed while opening all three holes, closing them all, then closing only the middle one. He compares the first resonance and four higher resonances against independent predictions for each fingering.
+Taloneth is checking whether a virtual woodwind gives the player distinct tuning choices. Opening a finger hole changes how far a pressure wave travels even though the instrument stays the same length. He tries three holes open, all closed and only the middle one closed. He compares the five lowest resonances in each case with independent predictions so that a plausible lowest note cannot hide a mistake in the higher notes.
 
 ### Implementation
 
@@ -2192,7 +2192,7 @@ Taloneth · [`taloneth_jet_aim`](../../tests/fixtures/acceptance/wind/jet_aim.js
 
 ### Description
 
-Taloneth deflects a jet equally to either side of its starting point. He repeats the pair with the jet centered and displaced in either direction, then changes the gain to check whether the inferred aim stays correct.
+Taloneth is evaluating how a virtual flute directs a player’s breath across the blowing edge. He needs to tell an off-center stream of air from a change in how strongly the stream responds. He nudges the stream equally in both directions at several starting positions and repeats the test at a different sensitivity. The paired responses should reveal the original aim, including which side of the edge the stream favored.
 
 ### Implementation
 
@@ -2212,7 +2212,7 @@ Taloneth · [`taloneth_jet_phase`](../../tests/fixtures/acceptance/wind/jet_phas
 
 ### Description
 
-Taloneth starts a known oscillation at four different phases. He observes the first six milliseconds in one-millisecond blocks and checks both components against the original wave.
+Taloneth wants to compare the first moments of a flute player’s breath. The air can already be moving in either direction when a recording begins, and a meter that loses track of timing between short recordings could reverse that interpretation. He feeds the meter a known oscillation starting at four points in its cycle and checks that it recovers the correct motion from six consecutive one-millisecond pieces.
 
 ### Implementation
 
@@ -2232,7 +2232,7 @@ Taloneth · [`taloneth_signed_reed_flow`](../../tests/fixtures/acceptance/wind/s
 
 ### Description
 
-Taloneth fixes the reed opening and reverses the pressure. He checks whether a series loss slows the flow equally in both directions, then repeats the measurement on a narrower and a wider opening.
+Taloneth is testing how a virtual reed mouthpiece resists airflow. A pressure wave returning toward the player can reverse the flow, and a model that always pushes air forward would give the wrong response. He fixes the opening at several widths, reverses the pressure and adds resistance. The flow should change direction without changing magnitude on reversal, and the resistance should slow it equally both ways.
 
 ### Implementation
 
@@ -2252,7 +2252,7 @@ Taloneth · [`taloneth_tube_dimensions`](../../tests/fixtures/acceptance/wind/tu
 
 ### Description
 
-Taloneth measures three ideal tubes. He doubles the radius of the first tube, then restores it and increases length by a quarter. He checks which edit shifts the resonances and which changes their strength.
+Taloneth needs to choose which dimension to change when tuning a virtual wind instrument. A stronger pressure response can make a resonance more prominent without changing its pitch. He doubles the radius of an ideal tube, then restores the radius and adds a quarter to the length. He checks that the wider tube weakens the pressure peaks while the longer tube moves them to lower frequencies.
 
 ### Implementation
 

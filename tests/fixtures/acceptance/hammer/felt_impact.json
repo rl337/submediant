@@ -3,7 +3,7 @@
   "archive": "luthier2_hammer",
   "persona": "taloneth",
   "title": "Resolve a short felt impact without losing impulse",
-  "description": "Taloneth strikes four pitches softly and firmly on a resting wire. He changes the integration method at the same clock rate and checks how closely the shape and area of each force trace match a finer calculation.",
+  "description": "Taloneth is choosing how to calculate the brief push of a felt piano hammer against a resting string. An inaccurate blow would give the string the wrong starting motion before its sound is even calculated. He compares soft and firm strikes at four pitches using two methods at the same time resolution. A much finer calculation shows which method better preserves both the force over time and the total push.",
   "implementation": "PianoHammer.contact_force_newtons supplies the original force. HammerContact.force returns the midpoint observation. Retain 342 complete bins at 24 kHz and pad silence after separation.",
   "sources": [
     "src/submediant/piano_hammer.py",

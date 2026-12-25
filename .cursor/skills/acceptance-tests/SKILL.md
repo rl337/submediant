@@ -14,6 +14,8 @@ integrity checks separate from executable acceptance.
 
 ## Exercise behavior
 
+[STORY-05 · Self-contained persona motivation and review in isolation for every story](../../../docs/requirements/story-narratives.md)
+
 1. Freeze the comparison and thresholds under [LUT-10](../../../docs/requirements/luthier.md#lut-10--luthier2-experiments).
    Preserve refuted results. Missing private inputs leave a comparison unverified.
 2. Author `tests/fixtures/acceptance/<suite>/<slug>.json` with nonempty `steps`.

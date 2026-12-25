@@ -3,7 +3,7 @@
   "archive": "luthier2_harp",
   "persona": "taloneth",
   "title": "Measure beats without losing string energy",
-  "description": "Taloneth matches two ringing strings and then raises one by two hertz. He checks when their combined motion vanishes and whether they still carry energy.",
+  "description": "Taloneth is evaluating a model of two strings ringing together. A pair tuned slightly apart can seem to fade when the strings move in opposite directions, even as each string keeps vibrating. He needs to distinguish that cancellation from energy loss before adjusting the decay. He compares equal tuning with one string raised by two vibrations per second, checking when the combined motion vanishes and whether the pair retains its energy.",
   "implementation": "Compile two independent coordinates with BridgeSolver. Advance freely from equal displacements for two seconds and measure normalized displacement phasors using velocity for quadrature.",
   "sources": [
     "src/submediant/luthier_bridge.py"

@@ -15,10 +15,13 @@ are mapped in the [V2 observation plan](../../architecture/production-observatio
 
 ## video_instrument_evaluation
 
-Persona: [Taloneth](../../personas.md#taloneth--instrument-model-evaluator) — instrument designer. I want to hear whether one instrument behaves as
-expected and see the evidence relevant to the sound I am evaluating. When I have
-a reference recording, I can compare it with the candidate without confusing which
-one I am hearing or mistaking a louder example for a better match.
+Persona: [Taloneth](../../personas.md#taloneth--instrument-model-evaluator) — instrument designer.
+
+I am deciding whether a change to a virtual instrument brings it closer to the
+sound of the real one. A difference in recording level could fool me into
+keeping the wrong version. I would listen to clearly labeled examples at
+matched loudness and inspect how each note starts and fades before deciding
+which version to keep.
 
 Acceptance:
 
@@ -44,8 +47,13 @@ required samples, and zero-DSP recomposition. No automatic optimizer is implied.
 
 ## video_solo_performance
 
-Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — solo musician. I want to evaluate or publish a one-instrument performance,
-or preserve it as a possible contribution to a later mix.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — solo musician.
+
+I have a solo take that might stand on its own or become a part in a larger
+arrangement. I need to see the playing and hear the complete ending before I
+decide whether to keep it, publish it or record it again. I would watch the
+instrument as I listen through the last fading note, then check that the take
+I choose is the one saved for later use.
 
 Acceptance:
 
@@ -69,9 +77,13 @@ rejection, room lineage, scratch/release coverage and unchanged selected audio.
 
 ## video_small_ensemble
 
-Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — duet/trio performer. I want to see the musical interaction and hear how
-our instruments balance together without a diagnostic dashboard distracting from
-the performance.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — duet/trio performer.
+
+When two or three of us trade a tune, a quiet reply can disappear behind the
+lead. I need to connect the entries I see with what I hear so we can decide
+whether to rebalance the parts. I would follow each player’s entrance on
+screen while listening for the reply. If I can follow the exchange without
+watching a bank of meters, the presentation is doing its job.
 
 Acceptance:
 
@@ -93,9 +105,14 @@ used/unused mixing, readable focus schedule and branch-aware measurements.
 
 ## video_environment_mastering_comparison
 
-Persona: [Pete](../../personas.md#pete--studio-engineer) — recording/mastering engineer. I want a two- or three-instrument experiment
-that makes the effect of a changed environment or mastering method easy to hear
-and explain, with other relevant conditions controlled or disclosed.
+Persona: [Pete](../../personas.md#pete--studio-engineer) — recording/mastering engineer.
+
+I need to recommend a room or a final processing choice for a small group. A
+better performance on the second take could be mistaken for an improvement in
+the room or the processing, so I want to compare the same playing under each
+condition. I would compare recordings of the same two or three parts with only
+the room or the final processing changed. I would want the video to show what
+changed and disclose anything else that might explain what I hear.
 
 Acceptance:
 
@@ -123,9 +140,13 @@ explicit engineering operation.
 
 ## video_medium_release
 
-Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — quartet/quintet producer. I want a release presentation that follows the
-arrangement and gives each instrument a clear identity while explaining the actual
-recording and engineering.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — quartet/quintet producer.
+
+I am preparing a video of four or five players who take turns leading. If the
+picture stays on one player, a listener may miss who picked up the melody. I
+need to check that the focus moves with the music. I would watch the video
+through each handoff and check that I could identify the new lead, then
+inspect how the group was recorded and mixed.
 
 Acceptance:
 
@@ -145,9 +166,14 @@ unequal solos/activity, used-stage changes, coverage/dwell and native-size failu
 
 ## video_large_release
 
-Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — large-production director. I want six or more instruments to form a coherent
-musical presentation, with a discoverable account of each instrument and the full
-production process.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — large-production director.
+
+I am directing a performance with at least six instruments. Showing every
+detail at once would make it hard to follow the tune, yet leaving a section
+out would hide its contribution. I want viewers to follow the group and still
+find each player. I would follow the main performance, then try to find a
+particular player and trace that instrument through recording and mixing
+without losing the rest of the group.
 
 Acceptance:
 
@@ -170,8 +196,14 @@ flat/spherical recomposition. No arbitrary maximum is promised before qualificat
 
 ## video_scratch_to_release
 
-Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — producer iterating on a release. I want a quick diagnostic scratch video,
-then a comprehensive release presentation of the same selected recording.
+Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — producer iterating on a release.
+
+I am checking a performance for mistakes before investing time in a finished
+video. Once I approve the take, a change of sound during final production
+would invalidate that review. I need to compare the audio across both
+versions. I would use a quick draft to catch problems, then compare it with
+the finished presentation to make sure the audience hears the approved
+performance.
 
 Acceptance:
 
@@ -201,8 +233,13 @@ budgets, invalid mode/partial labels, visual-work metrics and no audio execution
 
 ## video_complete_coverage_by_size
 
-Persona: [Jill McCormick](../../personas.md#jill-mccormick--presentation-reviewer) — release video editor. I want video size to determine how we present the
-required material while preserving readable content and the same performance.
+Persona: [Jill McCormick](../../personas.md#jill-mccormick--presentation-reviewer) — release video editor.
+
+I need to deliver one performance for both small screens and large displays.
+Simply shrinking the large layout could make the credits or instrument details
+unreadable. I want to check each version at its intended size before release.
+I would compare how the two layouts distribute the information and check that
+each keeps all the required details and the original performance.
 
 Acceptance:
 

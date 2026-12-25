@@ -3,7 +3,7 @@
   "archive": "luthier2_unison",
   "persona": "taloneth",
   "title": "Separate common decay from lingering opposition",
-  "description": "Taloneth starts both wires at equal speed. He reverses the second launch and checks whether the same bridge lets the opposing motion ring longer.",
+  "description": "Taloneth is evaluating why two piano wires sounding one note can keep ringing after the initial sound fades. When the wires move together they push on their shared bridge, but opposing movements can cancel much of that push and slow the loss of energy. He starts the wires at equal speeds in matching and opposite directions and compares their decay at identical and slightly different tunings.",
   "implementation": "BridgeSolver.compile supplies the passive state transition. MechanicalSystem.energy sets the initial energy for the effective decay measurement.",
   "sources": [
     "src/submediant/luthier_bridge.py"

@@ -3,7 +3,7 @@
   "archive": "luthier2_ribbon",
   "persona": "taloneth",
   "title": "Keep a four-string contact in balance",
-  "description": "Taloneth spans four strings at different heights. He checks that the widest gap can stay open even when its neighbours carry load.",
+  "description": "Taloneth is assessing a virtual bow laid across four strings at uneven heights. He wants to know whether a player can leave one string untouched while pressing its neighbours, since assigning pressure to that string could add an unwanted note. He gradually increases the load and compares how rigid and flexible bow hair distribute it, checking whether the widest gap remains open.",
   "implementation": "BowSessions resolves RibbonLoad and FlexibleRibbon through separate FamilyEquipmentConfig instances. Compare their ordered support loads under the same imposed force.",
   "sources": [
     "src/submediant/luthier_equipment.py",

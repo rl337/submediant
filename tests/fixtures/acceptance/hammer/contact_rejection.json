@@ -3,7 +3,7 @@
   "archive": "luthier2_contact",
   "persona": "taloneth",
   "title": "Suppress high-frequency leakage at equal delay",
-  "description": "Taloneth compares the original and alternate filters at each available hammer clock. He checks the lowest and highest frequencies separately and keeps both paths aligned.",
+  "description": "Taloneth is choosing a filter for a piano model that calculates hammer contact more often than it records sound. When those calculations are combined into fewer samples, very high vibrations can reappear as false lower tones. He compares two filters at each calculation rate to see which better suppresses the high frequencies while preserving the lower ones and keeping the timing aligned.",
   "implementation": "HammerSessions resolves HammerContact and EquirippleContact through fresh configurations. Measure both coefficient sequences with the analytical response of the bin average.",
   "sources": [
     "src/submediant/piano_hammer.py",

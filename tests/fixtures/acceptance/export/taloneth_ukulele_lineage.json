@@ -3,7 +3,7 @@
   "archive": "luthier2_lineage",
   "persona": "taloneth",
   "title": "Track two exports in one ukulele slot",
-  "description": "Taloneth saves a ukulele twice, edits only its description and then moves the pluck. He wants to tell which request produced each export even when two versions sound identical.",
+  "description": "Taloneth is comparing versions of a virtual ukulele that share the same place in a studio setup. Two versions can sound identical even when their descriptions differ, so he needs a reliable way to trace a recording back to the instrument he asked for. He saves the original twice, changes only the description and then tries a different pluck position. He checks which versions have distinct identities and which changes actually affect playback.",
   "implementation": "PhysicalModeler.run reads a round-tripped request. CandidateFactory reloads the resulting snapshot into the same equipment slot. Compare independently specified unity-level equipment and portable MIDI 67 outputs over 5000 frames.",
   "control": "Repeating the original must preserve all identities. A description edit must separate requests and candidates without changing the body profile or samples. A pluck change must separate both.",
   "validation": "Require exact identity comparisons, preserved profiles and identical native and portable samples for each export. This traces CORE07 provenance. The archived selection guard is outside this check.",

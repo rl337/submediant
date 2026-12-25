@@ -3,7 +3,7 @@
   "archive": "luthier2_bell_load",
   "persona": "taloneth",
   "title": "Distinguish a baffled opening from an approximate pipe end",
-  "description": "Taloneth compares the same tube with an ideal opening, a baffle and a plain end. He checks whether the approximate plain end can meet the intended acoustic length correction.",
+  "description": "Taloneth needs to know how much length to allow when tuning a virtual pipe. Air just beyond the opening also vibrates, making the pipe behave as if it were longer. He compares an ideal opening, an opening set in a large flat plate and a plain pipe end. Measuring the returning wave tells him whether the plain-end approximation gives the length correction he needs or falls short.",
   "implementation": "PipeBoundary.reflection supplies the exit load. BoreSolver.impedance propagates through the 430 mm cylinder. Removing the round trip recovers the normalized resistance and reactance scaled by (ka)² and ka respectively.",
   "sources": [
     "src/submediant/wind_acoustics.py",

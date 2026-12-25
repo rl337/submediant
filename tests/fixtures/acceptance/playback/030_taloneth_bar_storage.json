@@ -3,7 +3,7 @@
   "archive": "luthier2_playback_fidelity",
   "persona": "taloneth",
   "title": "Keep each xylophone strike intact with smaller stored responses",
-  "description": "Taloneth plays two bars with hard rubber and rosewood mallets. He switches to compact storage and compares each complete strike against its original recording.",
+  "description": "Taloneth wants a virtual xylophone to store its prepared strike sounds more compactly without losing detail as a note fades. Using fewer bits to store each sample can change quiet sounds through rounding. He plays two bars with hard rubber and rosewood mallets, checks that the compact version really halves the bits per stored sample and compares each complete recording with the original. The delivered samples should match exactly.",
   "implementation": "CompactBarsConfig replaces the XylophoneKernelProvider through EquipmentStudio. PlaybackSessions observes each prepared kernel's sample width before the studio plays it.",
   "validation": "For MIDI 69 and 76 with each mallet at velocity 0.45, require 64 then 32 bits per stored sample, distinct render IDs and exactly equal nonzero PCM. This checks CORE10 storage and sound independently of playback speed.",
   "sources": ["src/submediant/luthier_compact_playback.py", "src/submediant/equipment_studio.py"],

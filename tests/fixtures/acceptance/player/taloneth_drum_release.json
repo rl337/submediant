@@ -3,7 +3,7 @@
   "archive": "luthier2_limb",
   "persona": "taloneth",
   "title": "Release a hand or foot exactly on time",
-  "description": "Taloneth checks whether a drummer can finish a crash choke in time to strike the snare. He then tries to play a second kick with the foot holding the hi-hat and tries again after a clutch takes over.",
+  "description": "Taloneth wants to catch impossible transitions in a drum part before handing it to a player. A hand gripping a crash cymbal to stop its ring cannot strike the snare, and a foot holding the hi-hat shut cannot play the bass drum. He checks when the snare hit becomes possible and whether a latch that holds the hi-hat closed frees the foot in time.",
   "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
   "validation": "Reject the snare at frame 2399 and accept it at 2400. At frame 960 the left foot can play the kick only after the clutch transfer. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
   "sources": ["src/submediant/player_reach.py"],

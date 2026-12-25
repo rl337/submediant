@@ -3,7 +3,7 @@
   "archive": "luthier2_unison",
   "persona": "taloneth",
   "title": "Distinguish wire transfer from beating",
-  "description": "Taloneth starts one wire moving while its neighbor rests. He connects the wires through a loss port and repeats the comparison with a slightly detuned neighbor.",
+  "description": "Taloneth is checking whether a piano model can make a second wire ring when only its neighbour is struck. The wires share a bridge that drains energy, so a weakening first wire alone cannot tell him how much motion reached its partner. He starts one wire moving, measures the second wire’s share of the remaining energy and repeats with a small difference in tuning.",
   "implementation": "MechanicalSystem holds two three-gram oscillators. BridgeSolver.compile advances coupled velocities and displacements at 24 kHz under resistance to the sum of both velocities.",
   "sources": [
     "src/submediant/luthier_bridge.py"

@@ -3,7 +3,7 @@
   "archive": "luthier2_direction",
   "persona": "pete",
   "title": "Cancel two opposing patches on the centerline",
-  "description": "Pete places two patches equally far from the microphone. He reverses one and checks for silence, then restores its direction and checks for double amplitude.",
+  "description": "Pete is investigating a weak microphone signal in a virtual studio before he decides to turn up the gain. Two parts of an instrument can push air in opposite directions and cancel each other at the microphone. He puts two equally strong sources at the same distance from it and reverses one. Opposing motion should produce silence, while matching motion should give twice the amplitude of one source.",
   "implementation": "RoomCaptureCompiler supplies direct distances, gains and delays with reflections disabled. The adapter sums the two signed phasors at the microphone.",
   "control": "Equal distances predict zero or twice one patch by symmetry.",
   "validation": "For the stationary BODY04 geometry require relative complex error below 1e−9 against independent spherical spreading at 137, 681 and 2100 Hz and delay error below 1e−10 frame. Check the normalized amplitude to ten decimals at 2100 Hz.",

@@ -3,7 +3,7 @@
   "archive": "luthier2_fretting",
   "persona": "taloneth",
   "title": "Keep a held pair of pitches on separate strings",
-  "description": "Taloneth plays a two-note grip at the fifth fret and moves it to the tenth fret on lower strings. He checks that both pitches survive the move and that one string cannot hold both notes at once.",
+  "description": "Taloneth is checking whether a virtual guitar can offer a player another way to hold a two-note chord. Moving the hand can make the next chord easier to reach, but both notes still need a string of their own. He moves the chord from the fifth fret to the tenth on lower strings, checks that the same pitches ring together and tries assigning both notes to one string to see whether the model rejects that grip.",
   "implementation": "Submit simultaneous Note pairs to the injected GuitarCandidateFactory bank and inspect the resolved voices and fundamental frequencies in the admitted block.",
   "sources": [
     "src/submediant/guitar_candidate.py",

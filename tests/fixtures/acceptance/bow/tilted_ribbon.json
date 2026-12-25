@@ -3,7 +3,7 @@
   "archive": "luthier2_ribbon",
   "persona": "taloneth",
   "title": "Lift the highest of three strings",
-  "description": "Taloneth starts with one string touching the bow. He increases the load in four steps and checks which higher strings have joined the contact.",
+  "description": "Taloneth is evaluating how a virtual musician can build a three-note chord by pressing a tilted bow into the strings. The bow hair initially touches only one string, and a model that distributes pressure across all three immediately would erase the player's control over when the other strings join. He increases the load in four steps and checks which strings carry force and how the bow shares it at each step.",
   "implementation": "BowSessions resolves RibbonLoad and FlexibleRibbon through separate FamilyEquipmentConfig instances. Compare their ordered support loads under the same imposed force.",
   "sources": [
     "src/submediant/luthier_equipment.py",

@@ -3,7 +3,7 @@
   "archive": "luthier2_cold",
   "persona": "taloneth",
   "title": "Resolve a fractional slip delay at matched residual heat",
-  "description": "Taloneth uses measured residual heat after each lift to set the same external cooling limit for both force traces. He checks when reverse force reaches the cooling limit with and without string twist.",
+  "description": "Taloneth is evaluating how a warm bowed string starts moving after the player reverses direction. Both cooling and string twist can shift the instant the bow loses its grip. To separate those effects, he uses the same remaining heat for each pair of strokes and estimates when the pulling force reaches the grip limit between recorded samples. He compares the timing with and without twist at two speeds.",
   "implementation": "BowSessions resolves RosinContact and ExponentialRosin through independent FamilyEquipmentConfig instances. Both advance fresh surface states at 24 kHz.",
   "sources": [
     "src/submediant/luthier_equipment.py",

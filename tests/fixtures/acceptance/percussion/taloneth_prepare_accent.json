@@ -3,7 +3,7 @@
   "archive": "luthier2_sticking",
   "persona": "taloneth",
   "title": "Free the left hand for the final accent",
-  "description": "Taloneth tries eight snare strokes at 75 ms spacing. He first alternates strictly, then lets either hand play the sixth stroke to prepare the last left accent.",
+  "description": "Taloneth is evaluating the hand assignments for a fast snare roll that ends with a strong left-hand accent. The drummer needs extra time to raise the stick for that last blow. He checks whether alternating hands leaves enough time, then gives the sixth stroke to the right hand to free the left earlier. He slows the roll to see when ordinary alternation works again.",
   "implementation": "The injected LimbPlanner checks authored LimbDemand reservations at 24 kHz across block widths 1, 127, 512 and 8192. StraightReach represents the extra 100 mm of lift and descent as 200 mm of travel at 2 mm/ms after 40 ms recovery and 30 ms ordinary preparation.",
   "validation": "The final hand needs 170 ms. At 75 ms only moving stroke six to the right leaves that much time. At 90 ms strict alternation works. This checks feasibility with supplied distances. Preference optimization and lift height remain archived.",
   "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/player_reach.py"],

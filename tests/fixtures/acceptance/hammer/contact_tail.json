@@ -3,7 +3,7 @@
   "archive": "luthier2_contact",
   "persona": "taloneth",
   "title": "Keep the entire filtered release",
-  "description": "Taloneth repeats a strong blow at low, middle and high pitches. He compares each filtered trace with the unfiltered blow and checks that no impulse is cut off at release.",
+  "description": "Taloneth is checking a piano model that smooths the calculated hammer force before passing it to the string. Smoothing can spread part of the blow beyond the instant the hammer lifts. Cutting the calculation short would make the strike too weak. He compares strong filtered and unfiltered blows across the keyboard and checks that the force changes shape while the total push delivered to the string stays intact.",
   "implementation": "HammerSessions uses the high-rate HammerContact without filtering and the EquirippleContact path with filtering enabled. Both return mean forces at 24 kHz.",
   "sources": [
     "src/submediant/piano_hammer.py",

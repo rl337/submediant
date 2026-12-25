@@ -3,7 +3,7 @@
   "archive": "luthier2_scale",
   "persona": "taloneth",
   "title": "Distinguish two ways of playing the same A",
-  "description": "Taloneth plays the open A string and then stops the low E string at fret five. He checks that their second partials still reveal which wire he chose.",
+  "description": "Taloneth is checking whether a virtual guitar preserves the player's choice of string for a note. The same A can be played on the open A string or at the fifth fret of the low E string, but the two wires bend differently and can give the note a different colour. He compares the vibration near twice the main pitch and checks whether the pickup can detect a distinct frequency for each fingering.",
   "implementation": "GuitarPhysicsCompiler.string_modes uses the steel-six request from ModelingRequest without bridge loading. StringCourse.partial supplies the bending contribution.",
   "control": "Compare the two G01 reference frequencies with the ideal harmonic at 220 Hz. A pitch-only lookup would return the same value for both fingerings.",
   "validation": "Require the open A second partial at 220.032 Hz and the stopped E at 220.106 Hz to the nearest millihertz. Both must reach the pickup. This checks the synthetic scale, without testing exported audio.",

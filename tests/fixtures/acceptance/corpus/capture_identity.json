@@ -3,7 +3,7 @@
   "archive": "luthier2_reference_audit",
   "persona": "fangore",
   "title": "Catch a replaced recording before measurement",
-  "description": "Fangore pins a local mono recording, reads it back and replaces one sample under the same filename. He checks whether the replacement can enter a measurement.",
+  "description": "Fangore maintains the recordings used to judge changes to virtual instruments. If a file is replaced under the same name, two measurements can appear to show an improvement when the reference itself changed. He saves a fingerprint of the original recording, reads it back, changes one sample and also tries a recording made at the wrong rate. He checks that only the correctly prepared original can enter this comparison.",
   "implementation": "CorpusReader.read opens a temporary PCM16 WAV against a CorpusEntry pinned to the original file bytes. Each capture has five samples.",
   "control": "Change one low bit at fixed length and rate. Separately pin a 48 kHz file correctly to distinguish a preparation failure from changed bytes.",
   "validation": "Require exact read-only PCM values scaled by 1/32768 at 24 kHz. Require the specific digest and format rejections for the altered and wrong-rate files. This tests synthetic member identity only. Private archive contents and piano tables remain unverified.",

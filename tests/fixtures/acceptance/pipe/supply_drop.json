@@ -3,7 +3,7 @@
   "archive": "luthier2_supply",
   "persona": "taloneth",
   "title": "Check the loss of flow at a sustained outlet",
-  "description": "Taloneth keeps one outlet sounding while a second opens. He uses the reported pressure drops for a chest, bag and bellows to estimate how much flow each outlet loses.",
+  "description": "Taloneth wants to know why a held note might weaken when another note begins on an instrument that feeds several pipes from one air supply. Opening a second outlet can lower the pressure available to the first. He uses reported pressure drops for three kinds of air supply and compares the flow through the original opening with a steady-pressure control. The loss tells him when treating the pipes as independent would be misleading.",
   "implementation": "ReedSolver.flow measures each aperture and their combined area at a supplied common pressure. Set the original area for 200 mL/s at nominal pressure and the second for 100 or 300 mL/s.",
   "control": "Each flow scales by the square root of the remaining pressure fraction. A fixed regulator must leave the sustained flow unchanged even with full extra demand.",
   "validation": "Require nominal flow to the nearest mL/s, original loss and extra delivery to the nearest µL/s and superposition error under 1e−7 µL/s. AIR05 peak sags are rounded inputs. This does not predict pressure or recovery time.",

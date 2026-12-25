@@ -50,7 +50,7 @@ conflicting audio definitions across views and contaminate saved source identiti
 
 ### visual_component_exposure
 
-Persona: [Wiggle Mouse](../personas.md#wiggle-mouse--producer-and-original-creator) — production author. I can choose how much of each instrument or processor
+Persona: [Wiggle Mouse](../personas.md#wiggle-mouse--producer-and-original-creator) — production author. When I introduce a band, I need listeners to recognize each player before I show them how one instrument works. I can choose how much of each instrument or processor
 is exposed in each view, without changing its sound or losing readability.
 
 Acceptance: one required family per requested component; seven explicit contract
@@ -60,7 +60,7 @@ is allowed only when its representation truthfully describes the component.
 
 ### visual_graph_exposure
 
-Persona: [Wiggle Mouse](../personas.md#wiggle-mouse--producer-and-original-creator) — instrument author. I can expose a graph's connections while independently
+Persona: [Wiggle Mouse](../personas.md#wiggle-mouse--producer-and-original-creator) — instrument author. When I explain one part of a complex instrument, showing every internal wire at once can hide the connection I want the reader to follow. I can expose a graph's connections while independently
 choosing how its internal equipment is represented, so a complex diagram remains
 readable and selected components receive emphasis.
 

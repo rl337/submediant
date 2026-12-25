@@ -3,7 +3,7 @@
   "archive": "luthier2_landing",
   "persona": "taloneth",
   "title": "Measure natural decay before touching the string",
-  "description": "Taloneth releases an open string from rest and listens to the second partial. He measures the energy lost over three milliseconds at four different ages before attributing any extra loss to a landing finger.",
+  "description": "Taloneth wants to measure how much a finger landing on a guitar string quiets it. Some energy disappears naturally while the string rings, and counting that loss against the finger would exaggerate its effect. He pulls an open string aside and lets it go without touching it again. At four points in the vibration he measures how much energy the vibration near twice the main pitch loses over the next three milliseconds to establish a baseline.",
   "implementation": "GuitarPhysicsCompiler supplies frequency and decay for the unloaded steel-six scale from ModelingRequest. A two-state matrix exponential advances the measured mode for the free-decay comparison.",
   "control": "Use the closed-form free response frozen in STR02 at dec7828, with 0.1 mm initial displacement and zero initial speed. Test all four phases to expose a hidden reset to the original displacement.",
   "validation": "Require the compiled frequency rounded to 164853 mHz. Check incoming and final energies at ages 0, 18, 36 and 54 frames to the nearest pJ. This validates the free comparator only. Finger resistance and pick separation remain archived.",

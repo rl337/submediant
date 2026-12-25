@@ -3,7 +3,7 @@
   "archive": "luthier2_playback_fidelity",
   "persona": "taloneth",
   "title": "Detect an unchanged cymbal setup",
-  "description": "Taloneth plays the same kit twice with the default settings. He checks that matching sound cannot be credited to a reduction when the calculation blocks stayed the same.",
+  "description": "Taloneth is deciding what evidence to require before approving a change to how a virtual drum kit prepares cymbal sounds. Identical recordings could simply mean the kit ignored the new setting. He deliberately plays the same kick drum and ride cymbal twice using the original chunk size. The sound should match, but the unchanged processing records should show why these takes cannot establish that smaller chunks work.",
   "implementation": "EquipmentStudio renders a kick and ride in fresh sessions. PlaybackSessions observes the block length inside AcousticPreparation.render when the dense plate is struck. Both sessions use EquipmentStudioConfig.",
   "validation": "Require the same render ID and 2048 frames in both sessions, alongside nonzero identical PCM. These observations violate the shorter-block story even though its audio check would pass.",
   "sources": ["src/submediant/percussion_preparation.py", "src/submediant/equipment_studio.py"],

@@ -3,7 +3,7 @@
   "archive": "luthier2_turbulence",
   "persona": "taloneth",
   "title": "Distinguish short bursts of air with the same nominal strength",
-  "description": "Taloneth compares the first six milliseconds of several noisy jets. He checks whether each millisecond retains enough energy information to identify the correct take without looking at a later attack.",
+  "description": "Taloneth wants to predict when a flute note will start using only the air movement available before the note sounds. If a measurement smooths away differences between breaths, a prediction could look just as convincing with the wrong take. He measures the strength of six successive milliseconds of simulated air noise and compares each reading with the original take, another take and an average. He needs the readings to distinguish individual breaths before trusting them in a forecast.",
   "implementation": "JetQuadrature.measure sees six disjoint 48-frame windows from each synthetic unit-scale Gaussian velocity trace at 48 kHz. Repeat with complete windows and fragmented input. No later samples are generated.",
   "sources": [
     "src/submediant/wind_acoustics.py"

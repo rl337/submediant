@@ -3,7 +3,7 @@
   "archive": "luthier2_residual",
   "persona": "taloneth",
   "title": "Catch a threshold change caused by air noise",
-  "description": "Taloneth mixes a weak air signal with a second noisy stream. At each of two dry levels he compares correlated noise with an orthogonal control and checks whether the combined signal crosses a tenth of a metre per second.",
+  "description": "Taloneth is evaluating how a virtual flute detects the beginning of a note. A little breath noise can push a weak sound over the detection threshold or partly cancel it, so adding the two sound levels separately could mark the wrong start. He mixes weak air movement with noise that reinforces it, opposes it or has no consistent relationship to it. He checks when measuring the actual mixture changes the decision that a note has begun.",
   "implementation": "JetQuadrature.measure returns RMS for the dry velocity, added noise and their sum over 48 frames. Construct synthetic velocity pairs by mixing two orthogonal unit-RMS vectors at 48 kHz.",
   "sources": [
     "src/submediant/wind_acoustics.py"

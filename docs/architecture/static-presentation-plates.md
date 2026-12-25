@@ -75,7 +75,7 @@ from filenames. Titles and chapter locations make related paused plates discover
 
 ### video_static_context_plates
 
-Persona: [Alice](../personas.md#alice--everyday-listener) — listener. I can pause a readable routing view and scrub to the room view
+Persona: [Alice](../personas.md#alice--everyday-listener) — listener. I want to work out which microphone picked up a sound in a performance. I need time to compare the wiring with the positions of the players. I can pause a readable routing view and scrub to the room view
 without having to inspect several tiny diagrams at once.
 
 Acceptance: explicit full-frame plates, exact holds, distinct labels, actual source/
@@ -84,7 +84,7 @@ once and repeated without rerunning audio or analysis on every video frame.
 
 ### video_plate_audio_timeline
 
-Persona: [Wiggle Mouse](../personas.md#wiggle-mouse--producer-and-original-creator) — production author. I can choose trailing context, context during the music, or an explicit
+Persona: [Wiggle Mouse](../personas.md#wiggle-mouse--producer-and-original-creator) — production author. I want to explain a recording setup without interrupting the music or cutting off a fading note. I can choose trailing context, context during the music, or an explicit
 silent introduction while preserving the complete selected recording.
 
 Acceptance: integer clock alignment; exact source PCM after its declared offset;

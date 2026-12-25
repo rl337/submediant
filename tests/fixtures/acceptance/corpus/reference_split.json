@@ -3,7 +3,7 @@
   "archive": "luthier2_legacy_evidence",
   "persona": "fangore",
   "title": "Catch an old recording in a new evaluation split",
-  "description": "Fangore gives a training observation a second name. He tries to move the copy into evaluation or reserve and checks the exposure history of an independently changed take.",
+  "description": "Fangore needs to know whether an instrument model works on recordings it has never been tuned against. Renaming a familiar recording could make it appear to be a fresh test and inflate confidence in the model. He gives the same audio two names and tries assigning the copy to evaluation or setting it aside for a later test. He checks that the duplicate is caught across groups and that a genuinely changed file retains its history of prior use.",
   "implementation": "ModelingCorpus checks the roles attached to complete WAV byte digests and round-trips accepted manifests through JSON. CorpusReader also attempts to open a reserved WAV.",
   "control": "Allow a renamed duplicate inside training. Reversing the samples preserves the amplitude histogram but changes the digest. Its declared prior exposure must survive.",
   "validation": "Reject both cross-role duplicates and the reserved read with the specified errors. Preserve every field on accepted entries. These synthetic checks cannot establish the freshness of historical splits or detect every processed derivative.",

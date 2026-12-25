@@ -3,7 +3,7 @@
   "archive": "luthier2_bore",
   "persona": "taloneth",
   "title": "Distinguish a wider tube from a longer one",
-  "description": "Taloneth measures three ideal tubes. He doubles the radius of the first tube, then restores it and increases length by a quarter. He checks which edit shifts the resonances and which changes their strength.",
+  "description": "Taloneth needs to choose which dimension to change when tuning a virtual wind instrument. A stronger pressure response can make a resonance more prominent without changing its pitch. He doubles the radius of an ideal tube, then restores the radius and adds a quarter to the length. He checks that the wider tube weakens the pressure peaks while the longer tube moves them to lower frequencies.",
   "implementation": "BoreSolver.impedance in submediant.wind_acoustics measures a cylindrical BoreSection with a resistive foot load equal to one ninth of its characteristic impedance.",
   "validation": "WIND01 predicts three strict peaks between 20 and 1100 Hz. Check all peak bins and the first magnitude rounded to the nearest Pa s/m³. Doubling radius quarters the magnitude. Lengthening lowers each frequency by 20%. This stage excludes file import and phase.",
   "sources": ["src/submediant/wind_acoustics.py"],

@@ -3,7 +3,7 @@
   "archive": "luthier2_ribbon",
   "persona": "taloneth",
   "title": "Distribute a shared load over two strings",
-  "description": "Taloneth places the bow on two strings, then tilts it to leave a quarter millimetre gap. He increases the force and checks when the second string begins to carry load.",
+  "description": "Taloneth is checking whether a virtual bow can play two strings together without pressing on a string it has yet to reach. He needs that distinction to assess how a player can bring a second note into a sustained stroke. He rests the bow on both strings, then tilts it to leave a quarter millimetre gap over one. As he increases pressure, he checks when the second string starts sharing the force and how much each carries.",
   "implementation": "BowSessions resolves RibbonLoad and FlexibleRibbon through separate FamilyEquipmentConfig instances. Compare their ordered support loads under the same imposed force.",
   "sources": [
     "src/submediant/luthier_equipment.py",

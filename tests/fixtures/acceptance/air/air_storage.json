@@ -3,7 +3,7 @@
   "archive": "luthier2_reed_geometry",
   "persona": "taloneth",
   "title": "Distinguish trapped air from blade motion",
-  "description": "Taloneth pairs equal static volumes of air and blade compliance. He probes either branch alone, both together and neither, then checks the calculated response near blade resonance.",
+  "description": "Taloneth is deciding whether a virtual reed instrument can use a small pocket of air in place of a moving blade. Both yield to steady pressure, but the blade can vibrate strongly near its own natural frequency. He measures how much air moves and when it moves as pressure oscillates, testing the pocket and blade separately and together. Where the responses diverge, the simpler substitute would misrepresent the mouthpiece.",
   "implementation": "ReedSolver.admittance adds the cone and blade responses. Each frequency also runs with the blade replaced by its equivalent static volume.",
   "sources": [
     "src/submediant/wind_acoustics.py"

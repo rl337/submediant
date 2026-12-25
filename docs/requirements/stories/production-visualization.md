@@ -18,7 +18,7 @@ not executed production observations or completed renderer acceptance. Requireme
 
 **Choose a readable representation** — V1. Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — equipment author.
 
-I can give an instrument or processor an intentionally designed symbol, compact face or detailed graph. When space is limited, the layout selects a suitable representation so labels and controls remain readable.
+I am preparing an equipment diagram for musicians who need to find a control quickly. A full drawing of every device would crowd out the labels, while a generic box could hide the one control they need. I can give an instrument or processor an intentionally designed symbol, compact face or detailed graph. I choose a view that fits the space and check that the labels and controls are readable. If it cannot fit, I need a clear warning so I can change the view or give it more space.
 
 **Acceptance:** All seven independent families have declared applicability and measured minimum/natural bounds, anchors and required data. For a too-small region the author selects another explicit representation/pages, or the renderer fails; it never shrinks below minimum. Unsupported families are explicit.
 
@@ -36,7 +36,7 @@ planned owning services, not a settled public API.
 
 **Read a consistent schematic** — V1. Persona: [Pete](../../personas.md#pete--studio-engineer) — audio engineer.
 
-I can follow the actual signal path using familiar functional symbols, clear labels and distinct kinds of connections. I can distinguish a crossing from a connection without relying on color.
+I am tracing a missing sound through a studio. If two cables simply cross on the page but look connected, I could waste time testing equipment that never received the signal. I can follow the actual signal path using familiar functional symbols, clear labels and distinct kinds of connections. I can distinguish a crossing from a connection without relying on color.
 
 **Acceptance:** Catalogue covers every RPF-08 family; family glyphs inherit with specific text labels. All symbols have vector geometry, stable IDs, typed instance anchors and label clearance. Audio, buses, acoustic, Music and control connections are distinguishable; recorded values are labeled. Dots/bridges follow topology, not geometry. No implied type conversion or unsupported DSP.
 
@@ -54,7 +54,7 @@ planned owning services, not a settled public API.
 
 **Recognize equipment across views** — V1/V3. Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — production author.
 
-I can show the same instrument in a schematic, a physical view and an expanded graph while hearing exactly the same recording.
+I am explaining how an instrument made a particular sound. Listeners need to recognize the same instrument as I move from its place in the room to its wiring and then to its internal parts, or they may attribute the sound to another player. I can show the same instrument in a schematic, a physical view and an expanded graph while hearing exactly the same recording.
 
 **Acceptance:** Distinct visual-instance IDs share semantic equipment and observation IDs. No duplicate execution node is created. A visual edit preserves the selected audio recipe, PCM and package identities.
 
@@ -67,7 +67,7 @@ planned owning services, not a settled public API.
 
 **Recompose without making the sound again** — V2. Persona: [Fangore](../../personas.md#fangore--integration-developer) — rendering developer.
 
-I can reopen a retained production and make new views even when its instruments are no longer running. If data is missing, I learn which view is unavailable before rendering.
+A client wants another view of a finished recording after the studio session has closed. Running the instruments again might produce a different take, and inventing missing meter readings would misrepresent what the musicians played. I would like to reopen a saved session and make new views even when its instruments are no longer running. If data is missing, I should learn which view is unavailable before rendering.
 
 **Acceptance:** A bounded coverage union is registered independently of the first visible layout. Retain required samples, aggregates, settings, events/initial states, clocks, latency, tails and lineage. Missing data uses only a permitted labeled alternative or fails. Ten-millisecond envelopes cannot claim full waveform/FFT coverage. No visual request performs audio execution.
 
@@ -83,7 +83,7 @@ for the revised V2/V3 purpose and observation inputs.
 
 **Choose purpose separately from size** — V3. Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — composer.
 
-I can present any of the six experiment/performance presets in scratch or release mode at a size and projection suited to my audience. Changing the picture does not change the recording.
+I need to show a work in progress on a large screen and later share a polished performance on a phone. Screen size alone cannot tell me whether my audience wants to inspect an experiment or follow the music. I would try each of six views for experiments and performances as both a draft and a finished video at a size and projection suited to my audience. Changing the picture should preserve the recording.
 
 **Acceptance:** All six production presets and scratch/release modes are independent of 854×480, 1920×1080, 3840×2160 and spherical configuration. Each policy declares minimum content/preferences. Insufficient space/duration is explicit. Resolution/projection/layout are injected, absent from audio identity.
 
@@ -96,7 +96,7 @@ planned owning services, not a settled public API.
 
 **Watch one aspect of a production** — V3. Persona: [Alice](../../personas.md#alice--everyday-listener) — curious listener.
 
-I can watch instrument internals, the musical performance, physical acoustics, recording, mixing, mastering, listening analysis or editorial context independently. I can combine the views when there is room.
+I hear a change in tone and want to know whether the musician changed how they played or the engineer changed the sound. Looking at everything at once makes the moment hard to follow, so I want to focus on one part of the process and then compare it with another. I would like to watch instrument internals, the musical performance, physical acoustics, recording, mixing, mastering, listening analysis or editorial context independently. I would combine the views when there is room.
 
 **Acceptance:** Each of eight modes renders without first drawing the main board. Coverage distinguishes shown, abstracted, intentionally omitted and unavailable. Partial scope is labeled; complete purpose requirements cannot silently disappear. No mode fabricates activity.
 
@@ -109,7 +109,7 @@ planned owning services, not a settled public API.
 
 **Show the setup actually used** — V3. Persona: [Pete](../../personas.md#pete--studio-engineer) — recording engineer.
 
-I can show microphone, DI or digital capture truthfully. Mixing, effects and mastering appear when the performance uses them.
+A musician wants to reproduce a sound from one of my recordings. Showing a microphone on a track that went straight from the instrument into the recorder would send them looking for a microphone placement that never existed. I would trace the recording back to a microphone, a direct cable or a digital source. I would expect to see only the mixing, effects and finishing work actually used.
 
 **Acceptance:** Every production identifies instruments, environment, capture and output. No dummy mic, stereo board or rack is required. Used processing retains order/state and provenance even if abstracted. Distance-only captures do not gain invented room positions; composites keep distinct rooms.
 
@@ -122,7 +122,7 @@ planned owning services, not a settled public API.
 
 **Present an isolated recording** — V3. Persona: [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — solo musician.
 
-I can present a solo performance in a padded booth with the actual instrument, musical activity, capture and output visible at useful detail.
+I recorded a solo in a padded booth to hear the instrument with very little sound reflected from the walls. I want listeners to connect each change in tone to the way I played and understand how little the room contributed. I would present a solo performance in a padded booth with the actual instrument, musical activity, capture and output visible at useful detail.
 
 **Acceptance:** A padded booth is an environment choice for the solo-performance preset, independent of resolution or scratch/release mode. Use the authored booth scene; do not claim measured isolation. No compulsory mixer/mastering rack. Real retained source/capture observations animate the view.
 
@@ -135,7 +135,7 @@ planned owning services, not a settled public API.
 
 **See what each processor does** — V4. Persona: [Pete](../../personas.md#pete--studio-engineer) — mastering engineer.
 
-I can see an EQ response, microphone polar pattern or compression transfer and measured reduction where those observations are available. Numeric values and meters use space deliberately.
+I need to diagnose why a finished track sounds dull or loses impact. Knowing a device was present tells me little about which frequencies it emphasized, what direction it picked up or how much it reduced loud passages. I would inspect the available measurements for each device, including which tones the equalizer boosts, where the microphone listens and how much the compressor reduces loud peaks.
 
 **Acceptance:** Static/model curves are labeled separately from measured activity. Read-only numerics and meters have measured footprints; seven-segment styling preserves signs/units. EQ/level/compression plots are not interchangeable. Unavailable observations are explicit; no fake movement.
 
@@ -148,7 +148,7 @@ planned owning services, not a settled public API.
 
 **Give an instrument its own detailed region** — V4/V5. Persona: [Taloneth](../../personas.md#taloneth--instrument-model-evaluator) — instrument designer.
 
-I can explore a full instrument graph in a dedicated region while preserving its place in the overall production.
+I am investigating an unexpected sound inside one virtual instrument in a full ensemble. I need room to trace the parts that create it without losing track of the path it takes into the mix. I would explore the connections inside the instrument in a dedicated region while preserving its place in the overall production.
 
 **Acceptance:** Expanded graphs bind actual nested IDs, ports and events. Declared topology fits readable minimums or uses authored temporal pages/additional views. Abstracted descendants are accounted for; no invented wiring or interactive video controls.
 
@@ -161,7 +161,7 @@ planned owning services, not a settled public API.
 
 **Fill a panorama with meaningful views** — V5. Persona: [Jill McCormick](../../personas.md#jill-mccormick--presentation-reviewer) — production designer.
 
-I can arrange dedicated instrument graphs, physical rooms/materials, microphones, used engineering and liner notes around a comprehensive production, then choose useful flat subsets.
+I am designing a video that lets listeners look all around a recording session. A panorama can hold far more information than a conventional screen, but an audience facing any one direction still needs a coherent view of how the sound was made. I would arrange the instrument diagrams, room surfaces, microphones, processing and credits around the viewer, then check which sections also make sense on a flat screen.
 
 **Acceptance:** Plan has initial orientation, stable regions, finite angular capacity, viewport-size/FOV assumptions and a coverage schedule. Ordinary viewports are readable; seam/pole distortion does not hide essentials. Flat subsets preserve references. Panels do not relocate sounds.
 
@@ -174,7 +174,7 @@ planned owning services, not a settled public API.
 
 **Learn who and what made the recording** — V3/V5. Persona: [Alice](../../personas.md#alice--everyday-listener) — listener reading liner notes.
 
-I can read authored credits, instrument descriptions and recording context alongside the performance or in a separate editorial view.
+I hear an unfamiliar instrument and want to find out who played it and how the session was recorded. Guessing from the picture could give the wrong person credit. I would like to read the production team’s credits, instrument descriptions and recording context alongside the performance or in a separate editorial view.
 
 **Acceptance:** Text has authorship/source and production revision references. Views distinguish editorial claims, physical models and measured facts. Readable dwell/pages support long notes. No album packaging or storefront delivery is required.
 
@@ -187,7 +187,7 @@ planned owning services, not a settled public API.
 
 **Hear sound in a stable world while looking around** — V6. Persona: [Alice](../../personas.md#alice--everyday-listener) — youtube360 listener.
 
-I can turn toward instruments in a spherical production and hear the authored spatial sound remain aligned with the room. The analysis view describes the branch I actually hear.
+I am watching a concert where I can turn my view toward the players. If a sound follows my head instead of staying with its player, I lose the sense of standing in the room and cannot reliably identify the source. I would turn toward a player and check that the sound stays in the same place in the room. I would also check that the sound measurements describe the version I hear as I turn.
 
 **Acceptance:** Spatial branch has explicit source/capture mapping, orientation, channels and mastering provenance independent of stereo reference and panel poses. Target settings are rechecked before implementation. Actual upload processing, rotation and supported-client listening pass; local metadata alone is insufficient. Dolby is deferred.
 
@@ -201,7 +201,7 @@ planned owning services, not a settled public API.
 ## visual_component_exposure
 
 **Persona:** [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — production author. **Title:** choose each component's exposure per view.
-I can show the same equipment as a symbol, a face or an internal graph in different
+I want to teach listeners how one amplifier shapes a guitar without burying the band overview in internal wiring. I need to choose where to reveal the detail so that people can find the amplifier in both views. I can show the same equipment as a symbol, a face or an internal graph in different
 views, while keeping the actual sound and readable labels unchanged.
 
 **Acceptance:** Every root and descendant has all seven declared layout contracts.
@@ -216,4 +216,4 @@ are explicit, including distinct inner/outer occurrences of nested composites.
 
 **Validation:** `tests/test_component_exposure.py`, migrated V1/retained tests,
 `scripts/check_equipment_views.py` and `scripts/check_observation_replay.py`.
-Static plate scheduling/encoding remains the next presentation milestone.
+The [flat-video prototype](../../architecture/static-presentation-plates.md) now supports scheduling and encoding static plates.

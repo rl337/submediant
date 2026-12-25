@@ -3,7 +3,7 @@
   "archive": "luthier2_reed",
   "persona": "taloneth",
   "title": "Separate flow harmonics from a steady leak",
-  "description": "Taloneth drives the opening sinusoidally at constant pressure. He lowers the reed until the stop cuts off half of each cycle and then adds a small bypass. He checks whether the leak changes the upper harmonics.",
+  "description": "Taloneth is investigating whether a buzzy reed sound comes from a vibrating reed closing against its seat or from air leaking past it. The two causes would call for different adjustments. He keeps the blowing pressure steady, narrows the moving opening until it closes for half of each cycle and then lets a little air bypass it. He checks whether the leak changes the higher tones or simply raises the flow while the reed is closed.",
   "implementation": "ReedSolver.flow evaluates the prescribed nonnegative aperture plus leakage at 1500 Pa. Observe the normalized Fourier coefficients of one cycle and the root summed power in harmonics six through ten relative to the fundamental.",
   "control": "An unclipped cosine has no upper harmonics. For a half-wave cosine the mean is 1/π, the first complex coefficient has magnitude 1/4 and even coefficients have magnitude 1/(π(n²−1)). The bypass adds a constant 750000 nL/s.",
   "validation": "Require exact closed sample counts, mean and first coefficient to the nearest nL/s and upper ratio of zero or 43557 ppm. Check both closed-flow floors. This isolates prescribed motion and leakage. AIR03 progressive contact and its refutation remain separate.",

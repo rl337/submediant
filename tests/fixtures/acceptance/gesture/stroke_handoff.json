@@ -3,7 +3,7 @@
   "archive": "luthier2_bow_travel",
   "persona": "taloneth",
   "title": "Keep the bow moving through a quieter note",
-  "description": "Taloneth plays two cello notes in a single down stroke, softens the second and then changes strings. He compares those takes with an up stroke and a written rest.",
+  "description": "Taloneth is checking the bow movements planned for a virtual cellist. A player can soften a second note within one long stroke, and an extra bow change could break the intended smooth phrase. He compares two joined notes at different strengths with versions that change strings, reverse direction or include a rest. He checks which notes share a stroke and where the plan calls for a crossing or a fresh stroke.",
   "implementation": "Inspect the gesture windows, directions and transition schedules from BowedPerformer.resolve_plan for two 4800-frame gates on one logical line.",
   "sources": [
     "src/submediant/bowed_performance.py",

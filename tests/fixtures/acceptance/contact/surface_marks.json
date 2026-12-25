@@ -3,7 +3,7 @@
   "archive": "luthier2_defect",
   "persona": "taloneth",
   "title": "Keep surface marks fixed through a reversal",
-  "description": "Taloneth holds the stylus down as a marked surface speeds up, stops for 1800 frames and reverses. He checks that a mark never fires at rest or twice at a turn.",
+  "description": "Taloneth is checking a virtual record player for clicks that continue after the record stops. A scratch belongs to the moving surface, so a click on a fixed timer would give away the simulation when a DJ changes speed or scratches backwards. He keeps the stylus down while speeding up, stopping and reversing the surface. He checks that each mark triggers only when it passes the stylus, including on the return trip.",
   "implementation": "SurfaceTravel.crossings returns marks in travel order for each span of constant speed. The probe maps the signed distances to the first frame reaching each mark at 24 kHz.",
   "control": "The regular marks are 1200 micrometres apart. Their intervals halve from 1200 to 600 frames at double speed. A separate six-micrometre stride crosses two marks in one frame and returns through zero.",
   "validation": "Require exact frame, coordinate in micrometres and direction for each crossing across all listed partitions. Count arrival and exclude departure. Continuous contact retains the final reverse mark that the archived pressure gate suppresses. This excludes switch and stylus dynamics.",

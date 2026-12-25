@@ -3,7 +3,7 @@
   "archive": "luthier2_clearance",
   "persona": "taloneth",
   "title": "Reverse a free reed with an open side gap",
-  "description": "Taloneth compares flow through the tip alone with flow through both the tip and sides at three prescribed clearances. He reverses the pressure to check the direction.",
+  "description": "Taloneth needs to decide whether a virtual reed instrument can estimate a player’s air use from the gap at the tip of the reed alone. Air can also slip around the sides of the flexible blade. At three fixed openings he compares the tip alone with all three gaps together and reverses the pressure. The extra flow should match the contribution of the side gaps in either direction.",
   "implementation": "ReedSolver.flow evaluates the main opening, a parallel path and the combined area independently at imposed pressure.",
   "sources": [
     "src/submediant/wind_acoustics.py"

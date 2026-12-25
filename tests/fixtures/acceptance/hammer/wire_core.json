@@ -3,7 +3,7 @@
   "archive": "luthier2_piano_scale",
   "persona": "taloneth",
   "title": "Change core stiffness while holding line mass fixed",
-  "description": "Taloneth retunes a low A after each core change. He listens for increasing stretch of the eighth partial without a change of mass.",
+  "description": "Taloneth is evaluating how the steel core of a wound piano string affects its tuning. A stiffer core can push upper tones sharp even when the main note stays in tune. To separate that effect from the weight of the string, he keeps the mass per unit length fixed and retunes each version to the same low A. He measures how far the eighth tone rises above eight times the main frequency.",
   "implementation": "PianoStringScale.properties returns density and bending stiffness. Subtract two string_bridge_force responses to isolate a single undamped partial and infer frequency from successive samples.",
   "sources": [
     "src/submediant/piano_string_scale.py",

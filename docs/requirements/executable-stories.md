@@ -1,7 +1,8 @@
 # Executable user stories
 
 A story explains how a persona completes a task and proves the stated outcome.
-These rules apply to Luthier2. Other suites retain their existing contracts.
+[STORY-05](story-narratives.md) applies to every narrative in every suite.
+STORY-01 through STORY-04 below add the Luthier2 execution contract.
 
 ## STORY-01 — One source per claim
 
@@ -17,8 +18,10 @@ support several stages. Unmigrated entries MUST remain visible in the backlog.
 
 ## STORY-02 — Description, Implementation and Validation
 
-Description MUST walk the persona through the starting situation, action
-and observable outcome. Implementation MUST identify current product operations
+Description MUST explain the starting situation, the persona’s motivation,
+the action and why the observable outcome matters. Apply the
+[standalone reading check](story-narratives.md#review-in-isolation) to this field alone.
+Implementation MUST identify current product operations
 and link the files they exercise through a nonempty, unique list of repository
 paths in `sources`. Validation MUST state the comparison, thresholds, units
 where applicable and scope. The `control` field MUST explain a negative case

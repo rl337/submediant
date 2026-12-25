@@ -3,7 +3,7 @@
   "archive": "luthier2_snare",
   "persona": "taloneth",
   "title": "Check the disconnected tom-to-wire path",
-  "description": "Taloneth strikes the high tom while monitoring the snare channel with the wires on and muted. He repeats the comparison with a direct snare strike to verify the wire control.",
+  "description": "Taloneth is checking whether a simulated drum kit can reproduce the buzz that a nearby tom sometimes sets off in the wires under a snare drum. He needs to distinguish a missing connection between the drums from a broken wire sound. He strikes the tom and listens to the isolated snare with its wires active and muted, then strikes the snare directly to check that the wires respond.",
   "implementation": "The injected PercussionKitFactory renders RockDrumKitDefinition outputs from MusicalPart events at 24 kHz. RockSnareDefinition routes prepared wire excitation and head resonance through SnareContactSum. Wire gain changes from unity to zero with the same event identities and seed.",
   "validation": "A tom alone leaves exact silence on the isolated snare. Directly striking the snare produces two active heads and a wire difference above 1e-6 peak. The active tom stays bit-identical. This preserves the disconnected HIT07 baseline. Passive inter-drum transfer remains archived.",
   "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/percussion_factory.py","src/submediant/percussion_acoustics.py","src/submediant/percussion_preparation.py"],

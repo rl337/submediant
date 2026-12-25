@@ -4,6 +4,9 @@ Story ID: `cluster_recording_equipment`
 
 Persona: [Bob](../../personas.md#bob--listener-and-remixer) — composer reading a recording diagram.
 
+When I trace a guitar part through a crowded band diagram, I need to know
+which amplifier and microphone belong to it. Moving a microphone in the room
+just to tidy the drawing would change the recording.
 I can keep each instrument beside its amp and its microphone nearby, so the
 component view reads as small equipment groups. I can give a shared microphone
 several weighted placement preferences without changing its acoustic placement

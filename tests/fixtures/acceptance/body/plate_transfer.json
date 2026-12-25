@@ -3,7 +3,7 @@
   "archive": "luthier2_crash",
   "persona": "taloneth",
   "title": "Check what an independent plate mode can excite",
-  "description": "Taloneth releases a plate at two speeds with only its lowest mode moving. He checks whether a linear model can explain the delayed high band in the NESS reference.",
+  "description": "Taloneth is trying to explain why a reference simulation of a struck plate develops a bright sound after the initial hit. He needs to know whether a model in which each vibration fades independently can explain that delayed rise. He starts only the lowest vibration at two different speeds and looks for energy in the highest one. He starts the highest one directly as a check that he could detect it.",
   "implementation": "BridgeSolver.compile advances three independent unit-mass coordinates using the angular frequencies and damping from HIT09. MechanicalSystem.energy tracks release for 150 ms and the third coordinate gives the upper energy fraction.",
   "control": "Seed the third mode directly to show that the upper channel responds. Compare remaining energy with the exponential loss envelope and initial energy with half the squared speed.",
   "validation": "Require initial error under 1e-12, no relative gain above 1e-10 per step and final fraction within 0.002 of the envelope. Direct excitation must exceed 99% upper energy. Both low releases must stay below 1e-12, exposing the linear baseline\u2019s inability to explain the NESS rise. This excludes nonlinear transfer.",

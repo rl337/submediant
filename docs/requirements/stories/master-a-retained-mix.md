@@ -4,6 +4,9 @@ Story ID: `master_retained_stereo_mix`
 
 Persona: [Pete](../../personas.md#pete--studio-engineer) — mastering engineer.
 
+I am preparing an approved mix for delivery. A louder version can sound more
+exciting even when processing has damaged the music, so I need a fair
+listening comparison before deciding whether to keep my changes.
 I can take a saved stereo mix, adjust its overall tone and dynamics, set delivery
 headroom and a loudness goal, and retain a reproducible finished file. I can inspect
 what each stage changed and compare it with an unprocessed version at matching

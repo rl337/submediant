@@ -7,6 +7,9 @@ Requirements: [RPF-07/13](../rendering-profiles.md). Implementation and API:
 
 **Persona:** [Alice](../../personas.md#alice--everyday-listener) — listener. **Title:** inspect one readable production view at a time.
 
+I am watching a performance and want to understand how the musicians were
+recorded. A tiny diagram moving past while I follow the music gives me too
+little time to trace a microphone back to its player.
 I can pause a directed signal-path plate, then scrub to the room and microphone
 positions, without comparing several tiny diagrams on one frame. The images have
 clear titles and consistent instrument identities. Each can stay visible for about
@@ -33,6 +36,10 @@ composition is not established by this bounded static-context export.
 
 **Persona:** [Wiggle Mouse](../../personas.md#wiggle-mouse--producer-and-original-creator) — production author. **Title:** preserve the selected recording's timing.
 
+I am preparing a performance video with still diagrams that explain the
+recording. Some audiences need that explanation during the music, while others
+want an uninterrupted performance. I need to place the diagrams without
+cutting off the last note or its echo.
 I can place the context after the complete performance, during the music, or
 explicitly add a silent introduction.
 The export retains the complete selected recording, and its metadata explains when

@@ -3,7 +3,7 @@
   "archive": "luthier2_fade",
   "persona": "taloneth",
   "title": "Find changes hidden by a single switch time",
-  "description": "Taloneth tries the same five faults at sixteen phases of each ringing string, early and late in the note. He checks whether a small absolute step can still be larger than the abrupt switch.",
+  "description": "Taloneth is evaluating a gradual way to introduce faults into a virtual guitar while a note rings. Two recordings can happen to match at the instant of a switch, making even an abrupt change look unusually smooth. To avoid recommending a blend on the strength of one lucky start, he tries five faults at sixteen points in the vibration of each string, early and late in the note. He counts when blending reduces the jump and when it makes the jump larger.",
   "implementation": "StringSessions resolves fresh family and fault guitar candidate factories. Apply SmoothSwitch weights offline at each absolute start to two independent filtered recordings. This measures the envelope separately from scheduled playback. Measure the maximum absolute product of weight increment and simultaneous endpoint difference.",
   "control": "Use the abrupt difference at each start and the per-group counts frozen by the CORE05 comparison at dec7828. A constant endpoint or unchanged abrupt switch cannot improve the worst step.",
   "validation": "At 24 kHz, all 320 cosine transitions must cover both endpoints monotonically and stay within 0.0001 full scale. Require lower worst contribution for each group and the archived counts for both 90% reductions and regressions, totaling 185 and 85 respectively. This excludes underlying waveform motion and perceived clicks.",

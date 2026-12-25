@@ -3,7 +3,7 @@
   "archive": "luthier2_bell_load_study_refine",
   "persona": "taloneth",
   "title": "Reject a false improvement at zero reactance",
-  "description": "Taloneth measures a pressure release through a short tube. He deliberately adds a tiny reactive bias to see whether the measurement can distinguish it from numerical noise.",
+  "description": "Taloneth is checking the measuring tool he uses to judge how the ends of virtual wind instruments affect tuning. A tiny error introduced by the tool could look like a real change at the opening. He starts with an ideal open tube whose end cannot build up pressure, then adds a small known effect from moving air. He checks that the tool reads zero in the first case and detects the change in the second.",
   "implementation": "PipeBoundary.reflection supplies the exit load. BoreSolver.impedance propagates through the 430 mm cylinder. Removing the round trip recovers the normalized resistance and reactance scaled by (ka)² and ka respectively.",
   "sources": [
     "src/submediant/wind_acoustics.py",

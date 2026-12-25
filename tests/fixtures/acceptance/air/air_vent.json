@@ -3,7 +3,7 @@
   "archive": "luthier2_vent",
   "persona": "taloneth",
   "title": "Distinguish a register vent from a flared bore",
-  "description": "Taloneth opens a register vent while holding the other fingers still. He repeats the test on a widening tube of the same length and compares the first two peaks and dips.",
+  "description": "Taloneth is evaluating a virtual woodwind whose small register vent helps a player reach higher notes without changing the main fingering. He needs to know which resonances the vent changes before attributing a difference to the player’s breath. He opens and closes it on a straight tube and on a widening tube of the same length, comparing the first two peaks and dips in each pressure response with independent predictions.",
   "implementation": "BoreSolver.impedance joins five cylinders and four chimney branches. ReedSolver.admittance supplies passive inlet loading with zero blade compliance.",
   "sources": [
     "src/submediant/wind_acoustics.py"

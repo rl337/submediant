@@ -3,7 +3,7 @@
   "archive": "luthier2_trombone",
   "persona": "taloneth",
   "title": "Measure reflection at a sudden bore change",
-  "description": "Taloneth connects a narrow, matching or wide outgoing tube to the same lead and checks the pressure that returns to the player.",
+  "description": "Taloneth is evaluating a virtual wind instrument assembled from sections of tubing. An unexpected echo at a joint could change the pressure a player feels at the mouthpiece. He sends a pressure wave into a narrower, matching or wider section and checks how much passes through and how much returns. A matching joint should send nothing back, and widening the tube should reverse the sign of the returning pulse compared with narrowing it.",
   "implementation": "BoreSolver.impedance propagates through both cylinders with a matched outlet. Removing the round-trip phase in the lead gives reflected and transmitted pressure for a 1 Pa incident wave.",
   "sources": [
     "src/submediant/wind_acoustics.py"

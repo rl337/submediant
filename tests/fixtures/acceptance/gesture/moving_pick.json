@@ -3,7 +3,7 @@
   "archive": "luthier2_strum",
   "persona": "taloneth",
   "title": "Move a missing harmonic with the picking hand",
-  "description": "Taloneth moves the picking point toward the middle of each sounding length as he raises the pitch. He compares each missing overtone with a take at a fixed fraction.",
+  "description": "Taloneth is investigating why a high overtone disappears in a virtual guitar passage. Plucking at a point that stays still during a particular vibration can prevent that overtone from sounding, so he needs to isolate the picking hand before changing the pickup model. He varies the pluck position along each sounding length at four pitches, then moves away from the predicted quiet points to check that the missing overtones return.",
   "implementation": "Inspect signed velocity coefficients from GuitarPhysicsCompiler before filtering, using a normalized pickup at 18 percent of the speaking length and manually varied pluck fractions at MIDI pitches 40, 45, 52 and 64.",
   "sources": [
     "src/submediant/guitar_candidate.py"

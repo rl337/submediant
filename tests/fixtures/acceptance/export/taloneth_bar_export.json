@@ -3,7 +3,7 @@
   "archive": "luthier2_playback_coverage",
   "persona": "taloneth",
   "title": "Keep the sign and scale of a bar pickup",
-  "description": "Taloneth exports a one-mode bar at 440 Hz. He halves the signed pickup weight, then reverses its polarity at full magnitude and checks each waveform.",
+  "description": "Taloneth is testing whether a saved model of a struck bar preserves the way its pickup turns vibration into an electrical signal. Losing the signal direction could cause cancellation when several pickups are mixed. He saves a bar with one vibration at 440 hertz, halves the pickup strength and then reverses its direction at full strength. After reloading each version he checks that the waveform halves or flips as intended, even when playback divides it into short blocks.",
   "implementation": "InstrumentCandidate JSON round trips feed fresh CandidateFactory components. Render MIDI 69 at velocity 0.3 for 480 frames and observe 5000 frames in one call and in 509- and 1021-frame blocks.",
   "control": "The unchanged pair and a fresh replay of the first export must match exactly. Linear scaling predicts half and negative unity sample by sample.",
   "validation": "Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. Bound the scale error by 1e-12. This checks signed effective weight, without identifying physical mass.",

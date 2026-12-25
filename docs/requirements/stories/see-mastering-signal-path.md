@@ -8,6 +8,9 @@ Scope: the existing full-detail technical mastering projection. New selected-sta
 standard presentations are covered by
 [standard recording presentations](standard-recording-presentations.md).
 
+I am learning to finish a stereo mix and hear a loud passage lose its punch.
+Several processors can change the level, so a single meter at the end cannot
+tell me which adjustment to undo.
 I can choose a documented compression strength and see the console's left and
 right outputs pass through a mastering row below the instruments. I can inspect
 both channels at each stage, see actual dynamics reduction and identify the final

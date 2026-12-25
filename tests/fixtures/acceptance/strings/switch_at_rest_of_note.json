@@ -3,7 +3,7 @@
   "archive": "luthier2_fault",
   "persona": "taloneth",
   "title": "Keep both histories through a mid-note change",
-  "description": "Taloneth plucks two open strings separately. While each note rings he changes one property at a time, then checks the transition and the tail against independent recordings of both conditions.",
+  "description": "Taloneth is evaluating how a virtual guitar introduces a fault such as tuning drift while a note rings. An abrupt switch can add a jump to the recording that could be mistaken for part of the fault. He plucks two strings separately, changes one property at a time and compares a gradual blend with an immediate switch. He checks how large the jump is and whether the rest of the note matches a guitar already in the changed condition.",
   "implementation": "StringSessions resolves fresh family and fault guitar candidate factories. FaultBank switches filtered histories while SmoothSwitch supplies the weights.",
   "control": "Splice the two static histories abruptly at frame 601. Compare the scheduled output with a sine-squared envelope and replay it in 337-frame blocks.",
   "validation": "Recover the ten W01 peak step reductions to 0.01 percentage point and match the full envelope within 1e−14 full scale. Require exact tail, block, mint and seed replay. Six of ten met the original 90% target. The refutation stands, including the worsening under tuning drift on string four.",

@@ -3,7 +3,7 @@
   "archive": "luthier2_ribbon",
   "persona": "taloneth",
   "title": "Preserve the full load on a single string",
-  "description": "Taloneth lowers the bow on one string. He increases the force from zero and checks that the string still carries all the load after switching to a flexible bow.",
+  "description": "Taloneth is considering a more flexible model of bow hair for passages that span several strings. Before using it, he needs to know that it preserves the player's control of pressure on a single string. He compares rigid and flexible bows resting on one string, raises the applied force from zero and checks that the string carries the full load in both cases.",
   "implementation": "BowSessions resolves RibbonLoad and FlexibleRibbon through separate FamilyEquipmentConfig instances. Compare their ordered support loads under the same imposed force.",
   "sources": [
     "src/submediant/luthier_equipment.py",

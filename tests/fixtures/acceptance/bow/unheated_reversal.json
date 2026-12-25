@@ -3,7 +3,7 @@
   "archive": "luthier2_rosin",
   "persona": "taloneth",
   "title": "Keep slip timing fixed without heating",
-  "description": "Taloneth disables heating and reverses after two different rests. He checks that lifting clears the stored deflection and the extra wait leaves slip timing unchanged.",
+  "description": "Taloneth is testing a virtual bow whose grip can change as the contact warms and cools. He needs to rule out leftover stretch from an earlier stroke before attributing a timing change to heat. He disables heating, lifts the bow for two different rests and reverses direction. He checks that lifting releases the pull and stored stretch and that waiting longer leaves the first slip at the same time.",
   "implementation": "BowSessions resolves RosinContact and ExponentialRosin through independent FamilyEquipmentConfig instances. Both advance fresh surface states at 24 kHz.",
   "sources": [
     "src/submediant/luthier_equipment.py",

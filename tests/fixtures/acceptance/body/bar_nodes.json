@@ -3,7 +3,7 @@
   "archive": "luthier2_grip",
   "persona": "taloneth",
   "title": "Locate quiet strike positions on a free bar",
-  "description": "Taloneth moves a mallet a finger\u2019s breadth to either side of a quiet spot. He expects the missing mode to return on both sides.",
+  "description": "Taloneth is evaluating where a player can strike a simulated xylophone bar to bring out a particular overtone. Each way the bar bends has quiet spots where the bar barely moves. If the overtone is missing everywhere, moving the mallet will never restore it. He checks that striking a quiet spot hardly excites that vibration and that moving just one percent of the bar length to either side brings it back.",
   "implementation": "The first four bending roots from the xylophone compiler feed the runtime shape_weight function at each node, both flanks and their reflections.",
   "control": "Freeze the fourteen zeros of the independent centered sine or cosine plus hyperbolic beam solution from MOVE22. Offset strikes by one percent of bar length to expose a uniformly silent response.",
   "validation": "Require squared participation below 1e-8 at all nodes and above 0.0005 on both flanks, with reflection mismatch under 1e-8. This covers the nodal part of MOVE22 only.",

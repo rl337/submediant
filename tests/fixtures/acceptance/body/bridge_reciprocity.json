@@ -3,7 +3,7 @@
   "archive": "luthier2_probe",
   "persona": "taloneth",
   "title": "Reverse the drive on a unison bridge",
-  "description": "Taloneth checks whether either of two strings can drive its unison partner through a shared body. He removes the coupling to check for spurious transfer.",
+  "description": "Taloneth is evaluating a model of two strings tuned to the same note. He wants the untouched string to ring because vibration reaches it through the bridge that supports both strings. He applies the same force to each string in turn and checks that its partner responds equally in both directions. Disconnecting the strings should stop the transfer, giving him a way to spot a false response.",
   "implementation": "BridgeSolver.compile samples two string coordinates linked to three body coordinates. The transition and drive matrices give port velocities under unit force in either direction.",
   "control": "Set both springs to zero to isolate the strings. Compare sampled frequencies to the continuous generator independently of the port measurements.",
   "validation": "For the exploratory reciprocity probe require cross mobility above 0.001 m/s/N with springs and below 1e-12 without. Require reciprocity within 1e-10 m/s/N and pole error under 1e-7 Hz. The other exploratory probes remain separate.",

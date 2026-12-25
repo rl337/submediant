@@ -3,7 +3,7 @@
   "archive": "luthier2_wind_gesture",
   "persona": "taloneth",
   "title": "Check tuning along a slide movement",
-  "description": "Taloneth moves a slide 35 mm in 40 ms. He pauses at five equally spaced marks to check the three lowest resonances before playing the final note.",
+  "description": "Taloneth is checking the tuning of a virtual brass instrument before asking a player to correct a slide gesture. As the slide lengthens the air path, the pitches that the tube naturally reinforces should fall in a predictable way. He checks the three lowest resonances at five positions along a 35 millimetre movement. These stationary readings tell him whether the instrument geometry itself could explain a tuning error.",
   "implementation": "Prescribe two equal cylindrical legs to BoreSolver.impedance at each mark, extending each by 8.75 mm per interval. Interpolate local maxima on a 0.5 Hz grid with the same foot resistance as the isolated valve routes.",
   "control": "Odd quarter waves at 344 m/s predict a fundamental moving from 200 to 172 Hz. Substituting the final length at every mark misses all four earlier tunings.",
   "validation": "At each mark require all three frequency estimates within 0.005 Hz and normalized peak magnitudes above 8.9. These MOVE24 snapshots exclude wave travel during motion, lip changes and tongue release.",

@@ -3,7 +3,7 @@
   "archive": "luthier2_cold",
   "persona": "taloneth",
   "title": "Locate slip between samples on a cold surface",
-  "description": "Taloneth reverses at the two original stroke speeds on a cold surface. He checks the exact boundary at fifteen samples and whether string twist changes the timing between samples.",
+  "description": "Taloneth is evaluating whether a string twisting under a virtual bow changes the instant the hair starts to slip after a reversal. Two slips can fall between the same pair of recorded samples, making a real timing difference easy to miss. He keeps the contact cold, reverses at two speeds and estimates when the pulling force reaches the grip limit between samples. He compares the timing with and without twist.",
   "implementation": "BowSessions resolves RosinContact and ExponentialRosin through independent FamilyEquipmentConfig instances. Both advance fresh surface states at 24 kHz.",
   "sources": [
     "src/submediant/luthier_equipment.py",

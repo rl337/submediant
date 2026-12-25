@@ -3,7 +3,7 @@
   "archive": "luthier2_jet_growth",
   "persona": "taloneth",
   "title": "Check how a stronger jet compresses a returning pulse",
-  "description": "Taloneth sends two pulse strengths past a centered edge. He compares the return sent straight through with the return deflected by the same edge again, then reverses the pulse.",
+  "description": "Taloneth is deciding how to represent air returning to the edge of a simulated flute. A strong puff can already be deflected nearly as far as the edge allows, so treating its return like a weak puff may exaggerate the feedback that sustains a note. He compares a direct return with one deflected again at the edge, using weak and strong pulses in both directions. He checks how much of each pulse survives the second pass.",
   "implementation": "Use JetAperture.transfer at unit scale on the incident pulse and on 45 percent of its response. Divide each return by the signed incident response.",
   "sources": [
     "src/submediant/wind_acoustics.py"

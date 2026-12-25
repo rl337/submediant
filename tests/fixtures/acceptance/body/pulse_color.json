@@ -3,7 +3,7 @@
   "archive": "luthier2_mallet",
   "persona": "taloneth",
   "title": "Compare upper modes at two mallet positions",
-  "description": "Taloneth holds the mallet pulse fixed and moves the strike toward the middle of a bar. He checks how much energy remains above the fundamental.",
+  "description": "Taloneth is evaluating a struck bar whose tone seems too bright. Before changing the simulated mallet, he wants to know how much of that brightness could come from where the player hits. He keeps the shape and strength of the blow the same, moves the strike toward the middle of the bar and checks whether the higher tones weaken relative to the main note.",
   "implementation": "Sample contact_pulse at the first four bending frequencies of a 440 Hz bar. Multiply squared spectral magnitudes by runtime shape_weight and compare the summed upper energy to the first mode at equal modal mass.",
   "control": "Use the infinite geometric series for an untapered discrete exponential as a spectral reference. Compare held-out HIT02 positions 0.32 and 0.44 at the archived 1 ms fitted pulse.",
   "validation": "Require 12 ms support, unit impulse within 1e-12 and spectral error below 0.001 dB. Upper energy must exceed \u22123 dB at 0.32 and fall below \u22129 dB at 0.44. This tests the fixed-pulse baseline only. Kernel support gives no contact duration.",

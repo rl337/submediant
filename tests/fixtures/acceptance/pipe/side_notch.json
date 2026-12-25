@@ -3,7 +3,7 @@
   "archive": "luthier2_tract",
   "persona": "taloneth",
   "title": "Move a transmission notch without retuning the source",
-  "description": "Taloneth keeps a sweep and main duct fixed. He attaches three different capped side tubes in turn and checks where transmission vanishes.",
+  "description": "Taloneth is trying to explain why a particular tone almost disappears in a model wind instrument. A closed side tube can reflect a wave that cancels sound in the main passage, so retuning the whole instrument could miss the cause. He sweeps the same range of tones through the main tube with three different side lengths and with the branch removed. He checks whether the missing tone follows the side tube.",
   "implementation": "BoreSolver.impedance loads an 8 mm radius duct with a matched outlet and a closed SidePort of half the radius. Remove the round trip through the lead and use pressure continuity to measure transmitted amplitude.",
   "control": "With no branch the whole band passes. A capped branch shorts the junction at a quarter wave. At 425 Hz continuity predicts gain equal to the reciprocal hypotenuse of one and one eighth of the tangent of branch phase.",
   "validation": "Require nulls at 500, 400 and 250 Hz with gain below 1e−12 and peak gain above 0.99. Check midpoint gain to one part per million and power residual below 1e−12. Require disconnected minimum above 0.999999999999. AIR07 used a different lumped cavity and load.",

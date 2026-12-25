@@ -4,6 +4,9 @@ Story ID: `recording_microphones_to_stereo`
 
 Persona: [Pete](../../personas.md#pete--studio-engineer) — a musician recording a short ensemble.
 
+I am recording a band in one room and want listeners to hear where the players
+sit. A drum can reach the singer’s microphone as well as its own, so turning
+one channel up may move more than one instrument in the stereo image.
 I place microphone captures around the band's sound sources, choose their pickup
 patterns and frequency responses, and hear each microphone through a stereo mixing
 board. One microphone captures the whole drum kit. Each microphone also hears

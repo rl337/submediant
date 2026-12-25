@@ -3,7 +3,7 @@
   "archive": "luthier2_onset",
   "persona": "taloneth",
   "title": "Locate the reed pressure where growth begins",
-  "description": "Taloneth raises mouth pressure in small steps. He checks where the reed can first overcome a specified bore loss before attempting to predict a sounding attack.",
+  "description": "Taloneth is checking why a simulated reed instrument may stay quiet when a player blows softly. A note can build only if the reed supplies enough energy to replace what the tube loses. He raises mouth pressure in small steps and measures how the flow responds to a slight disturbance. The change from a shrinking disturbance to a growing one tells him where to start looking for a playable attack.",
   "implementation": "ReedSolver.flow samples a linearly closing aperture at the test pressure and ±0.03 Pa. Normalize flow by the open area times the 3000 Pa jet speed. Apply the WIND02 incremental drive of −120 times the dimensionless slope, subtract 40 per second and halve for amplitude growth.",
   "sources": [
     "src/submediant/wind_acoustics.py"

@@ -15,6 +15,8 @@ Skip this workflow for internal edits with no behavior change.
 
 ## Authoring
 
+[STORY-05 · Self-contained persona motivation and review in isolation for every story](../../../docs/requirements/story-narratives.md)
+
 For Luthier2 follow [STORY-01 through STORY-04](../../../docs/requirements/executable-stories.md).
 For each new or changed user-visible claim, edit one JSON stage under `tests/fixtures/acceptance/<suite>/`.
 See [a studio example](../../../tests/fixtures/acceptance/playback/010_taloneth_ride_blocks.json).

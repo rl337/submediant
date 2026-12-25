@@ -3,7 +3,7 @@
   "archive": "luthier2_limb",
   "persona": "taloneth",
   "title": "Identify a part that needs a second drummer",
-  "description": "Taloneth lines up a snare, ride, kick and hi-hat closure. He adds a floor tom at the same instant, then makes another drummer available for that strike.",
+  "description": "Taloneth is checking whether a drum arrangement needs a second player. One drummer can strike the snare and ride cymbal while using both feet for the bass drum and hi-hat. He adds a floor tom hit at that same instant and checks that the planner flags the extra demand on the hands. He then assigns the tom to a second drummer to see whether the conflict clears.",
   "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
   "validation": "Expect both hand orders for four contacts, a conflict at the fifth and both orders again with the additional player. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
   "sources": ["src/submediant/player_reach.py"],

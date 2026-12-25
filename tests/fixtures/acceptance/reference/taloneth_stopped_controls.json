@@ -3,7 +3,7 @@
   "archive": "luthier2_reference_holdout",
   "persona": "taloneth",
   "title": "Repeat a stopped cello note",
-  "description": "Taloneth keeps the bow on one string and moves up one to four semitones from D. He repeats both sounds in a fresh session to check that the difference is reproducible.",
+  "description": "Taloneth is preparing comparison recordings to judge how a virtual cello responds as a player moves a finger along one string. If the sound changes unpredictably between takes, he cannot tell what the finger movement did. He bows D and four higher notes on the same string, then repeats the comparisons in a fresh session. Each higher note should differ from D and each recording should repeat exactly.",
   "implementation": "ReferenceVoiceConfig supplies dry ReferenceVoices for the cello control pair. Compare raw arrays before filtering or level matching.",
   "control": "A repeated identical gesture in a separate session must match sample for sample. A renderer ignoring the edited control would fail the relative difference test.",
   "validation": "Require nonzero finite one-second signals at 24 kHz, identical fresh repeats and relative L2 change above 1e−5. This checks the native REF14/16 inputs only. Private calibration and transfer scores remain outside this test.",
