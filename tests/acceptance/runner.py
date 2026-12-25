@@ -5,8 +5,14 @@ import re
 from math import isfinite
 from numbers import Real
 
-from . import (air, body, bow, export, gesture, guitar, hammer, mechanical,
+from . import (air, attack, body, bow, contact, corpus, export, gesture, guitar, hammer,
+               keyboard, mechanical, pipe,
                percussion, playback, player, reference, room, strings, wind)
+from .attack import AttackActions
+from .pipe import PipeActions
+from .contact import ContactActions
+from .corpus import CorpusActions
+from .keyboard import KeyboardActions
 from .body import BodyActions
 from .gesture import GestureActions
 from .percussion import PercussionActions
@@ -37,17 +43,24 @@ def matches(actual, op, target):
 
 class Runner:
     def __init__(self, winds: WindActions, limbs: PlayerActions, studio: PlaybackActions,
-                 bridge: MechanicalActions, guitars: GuitarActions, contact: BowActions,
+                 bridge: MechanicalActions, guitars: GuitarActions, bowing: BowActions,
                  pipes: AirActions, keys: HammerActions, voices: ReferenceActions,
                  space: RoomActions, handling: StringActions, bodies: BodyActions,
-                 gestures: GestureActions, kits: PercussionActions, exports: ExportActions):
+                 gestures: GestureActions, kits: PercussionActions,
+                 attacks: AttackActions, ducts: PipeActions, keyboards: KeyboardActions,
+                 surfaces: ContactActions, recordings: CorpusActions, exports: ExportActions):
         self.domains = ((winds, wind.OBSERVATIONS), (limbs, player.OBSERVATIONS),
                         (studio, playback.OBSERVATIONS), (bridge, mechanical.OBSERVATIONS),
-                        (guitars, guitar.OBSERVATIONS), (contact, bow.OBSERVATIONS),
+                        (guitars, guitar.OBSERVATIONS), (bowing, bow.OBSERVATIONS),
                         (pipes, air.OBSERVATIONS), (keys, hammer.OBSERVATIONS),
                         (voices, reference.OBSERVATIONS), (space, room.OBSERVATIONS),
                         (handling, strings.OBSERVATIONS), (bodies, body.OBSERVATIONS),
                         (gestures, gesture.OBSERVATIONS), (kits, percussion.OBSERVATIONS),
+                        (attacks, attack.OBSERVATIONS),
+                        (ducts, pipe.OBSERVATIONS),
+                        (surfaces, contact.OBSERVATIONS),
+                        (recordings, corpus.OBSERVATIONS),
+                        (keyboards, keyboard.OBSERVATIONS),
                         (exports, export.OBSERVATIONS))
 
     def operation(self, step: Step):

@@ -1,0 +1,87 @@
+{
+  "id": "fangore_capture_identity",
+  "archive": "luthier2_reference_audit",
+  "persona": "fangore",
+  "title": "Catch a replaced recording before measurement",
+  "description": "Fangore pins a local mono recording, reads it back and replaces one sample under the same filename. He checks whether the replacement can enter a measurement.",
+  "implementation": "CorpusReader.read opens a temporary PCM16 WAV against a CorpusEntry pinned to the original file bytes. Each capture has five samples.",
+  "control": "Change one low bit at fixed length and rate. Separately pin a 48 kHz file correctly to distinguish a preparation failure from changed bytes.",
+  "validation": "Require exact read-only PCM values scaled by 1/32768 at 24 kHz. Require the specific digest and format rejections for the altered and wrong-rate files. This tests synthetic member identity only. Private archive contents and piano tables remain unverified.",
+  "sources": [
+    "src/submediant/physical_modeler.py"
+  ],
+  "steps": [
+    {
+      "do": "read_recording",
+      "with": {
+        "samples": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "role": "evaluation",
+        "replacement": [],
+        "rate": 24000
+      },
+      "expect": {
+        "outcome": {
+          "eq": "read"
+        },
+        "exact": {
+          "eq": true
+        },
+        "immutable": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "read_recording",
+      "with": {
+        "samples": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "role": "evaluation",
+        "replacement": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -2
+        ],
+        "rate": 24000
+      },
+      "expect": {
+        "outcome": {
+          "eq": "Corpus byte budget or SHA mismatch"
+        }
+      }
+    },
+    {
+      "do": "read_recording",
+      "with": {
+        "samples": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "role": "evaluation",
+        "replacement": [],
+        "rate": 48000
+      },
+      "expect": {
+        "outcome": {
+          "eq": "Expected onset-aligned mono24k PCM16/32 with declared family observation length"
+        }
+      }
+    }
+  ]
+}

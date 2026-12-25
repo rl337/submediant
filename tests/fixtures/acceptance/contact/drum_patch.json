@@ -1,0 +1,249 @@
+{
+  "id": "taloneth_drum_patch",
+  "archive": "luthier2_head",
+  "persona": "taloneth",
+  "title": "Distinguish a broad strike from a point impulse",
+  "description": "Taloneth strikes a circular head at its center, halfway to the rim and near the edge. He widens the footprint and rotates the strike to see which modes lose strength and which change sign.",
+  "implementation": "MembraneProjection returns mass-normalized sine and cosine weights for a fixed unit disk. Use two radial roots per angular order from zero through three, at 0, 0.7 and 1.4 radians.",
+  "control": "Integrate the normalized modes over the patch with 32 radial and 64 angular samples. The point limit catches a spurious attenuation. Off-axis signed weights expose reversed orientation even when energy agrees.",
+  "validation": "Require absolute signed errors at most 1e−8, pair energy fraction errors at most 0.01 and rotation drift at most 1e−12. At center require angular energy below 1e−6 of axisymmetric energy. This checks HIT03 projection only, outside the kit renderer.",
+  "sources": [
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0,
+        "radius": 0,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        },
+        "angular_ratio": {
+          "lt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0,
+        "radius": 0.05,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        },
+        "angular_ratio": {
+          "lt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0,
+        "radius": 0.15,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        },
+        "angular_ratio": {
+          "lt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0.5,
+        "radius": 0,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0.5,
+        "radius": 0.05,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0.5,
+        "radius": 0.15,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0.85,
+        "radius": 0,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0.85,
+        "radius": 0.05,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "disk_impulse",
+      "with": {
+        "distance": 0.85,
+        "radius": 0.15,
+        "angles": [
+          0.0,
+          0.7,
+          1.4
+        ],
+        "max_order": 3,
+        "radial_count": 2
+      },
+      "expect": {
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "fraction_error": {
+          "lte": 0.01
+        },
+        "rotation_error": {
+          "lte": 1e-12
+        }
+      }
+    }
+  ]
+}

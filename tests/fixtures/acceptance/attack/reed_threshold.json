@@ -1,0 +1,50 @@
+{
+  "id": "taloneth_reed_threshold",
+  "archive": "luthier2_onset",
+  "persona": "taloneth",
+  "title": "Locate the reed pressure where growth begins",
+  "description": "Taloneth raises mouth pressure in small steps. He checks where the reed can first overcome a specified bore loss before attempting to predict a sounding attack.",
+  "implementation": "ReedSolver.flow samples a linearly closing aperture at the test pressure and ±0.03 Pa. Normalize flow by the open area times the 3000 Pa jet speed. Apply the WIND02 incremental drive of −120 times the dimensionless slope, subtract 40 per second and halve for amplitude growth.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "The normalized Bernoulli curve (1−b)√b with b equal to pressure divided by closure pressure has slope (1−3b)/(2√b). The analytical growth zero is 1466.037 Pa. A fixed aperture misses the sign change.",
+  "validation": "Require normalized flow error below 1e−12, slope error below 3e−9 and negative then positive growth across both the 1350–1500 Pa and 1466–1467 Pa brackets. This isolates the inward reed stability boundary. Silence, lip dynamics and register classification remain separate.",
+  "steps": [
+    {
+      "do": "reed_increment",
+      "with": {"pressure_pa": 300, "closure_pa": 3000, "area_m2": 1e-05, "step_pa": 0.03, "loss_per_s": 40},
+      "expect": {"growth_per_s": {"lt": 0}, "slope_error": {"lt": 3e-09}, "flow_error": {"lt": 1e-12}}
+    },
+    {
+      "do": "reed_increment",
+      "with": {"pressure_pa": 900, "closure_pa": 3000, "area_m2": 1e-05, "step_pa": 0.03, "loss_per_s": 40},
+      "expect": {"growth_per_s": {"lt": 0}, "slope_error": {"lt": 3e-09}, "flow_error": {"lt": 1e-12}}
+    },
+    {
+      "do": "reed_increment",
+      "with": {"pressure_pa": 1350, "closure_pa": 3000, "area_m2": 1e-05, "step_pa": 0.03, "loss_per_s": 40},
+      "expect": {"growth_per_s": {"lt": 0}, "slope_error": {"lt": 3e-09}, "flow_error": {"lt": 1e-12}}
+    },
+    {
+      "do": "reed_increment",
+      "with": {"pressure_pa": 1466, "closure_pa": 3000, "area_m2": 1e-05, "step_pa": 0.03, "loss_per_s": 40},
+      "expect": {"growth_per_s": {"lt": 0}, "slope_error": {"lt": 3e-09}, "flow_error": {"lt": 1e-12}}
+    },
+    {
+      "do": "reed_increment",
+      "with": {"pressure_pa": 1467, "closure_pa": 3000, "area_m2": 1e-05, "step_pa": 0.03, "loss_per_s": 40},
+      "expect": {"growth_per_s": {"gt": 0}, "slope_error": {"lt": 3e-09}, "flow_error": {"lt": 1e-12}}
+    },
+    {
+      "do": "reed_increment",
+      "with": {"pressure_pa": 1500, "closure_pa": 3000, "area_m2": 1e-05, "step_pa": 0.03, "loss_per_s": 40},
+      "expect": {"growth_per_s": {"gt": 0}, "slope_error": {"lt": 3e-09}, "flow_error": {"lt": 1e-12}}
+    },
+    {
+      "do": "reed_increment",
+      "with": {"pressure_pa": 2700, "closure_pa": 3000, "area_m2": 1e-05, "step_pa": 0.03, "loss_per_s": 40},
+      "expect": {"growth_per_s": {"gt": 0}, "slope_error": {"lt": 3e-09}, "flow_error": {"lt": 1e-12}}
+    }
+  ]
+}

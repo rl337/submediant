@@ -1,0 +1,22 @@
+{
+  "id": "taloneth_soft_pedal",
+  "archive": "luthier2_keyboard",
+  "persona": "taloneth",
+  "title": "Engage the soft pedal on the attack frame",
+  "description": "Taloneth plays C4 with the soft pedal crossing just before, on or just after the attack. He also releases the pedal at the attack and checks which takes differ from the unshifted note.",
+  "implementation": "Render the same 600-frame strike at velocity 0.3 on fresh C5 actions with sympathetic sends disabled. Compare the complete mono output against an unpedaled take.",
+  "control": "The down frame is included and the up frame excluded. Late engagement cannot change a sounding strike. A blanket gain applied to every take with pedal events would change the late and released controls.",
+  "validation": "Require 27599 samples and both peaks above 0.01. Peak absolute difference must exceed 0.01 with the pedal held at frame 600 and equal zero otherwise. Only the binary soft shift is tested.",
+  "sources": [
+    "src/submediant/piano_action.py",
+    "src/submediant/piano_equipment.py",
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/struck_string_keyboard.py"
+  ],
+  "steps": [
+    {"do": "soft_shift", "with": {"pitch": 60, "start": 600, "duration": 600, "down": 599, "up": 1200}, "expect": {"difference": {"gt": 0.01}, "peak": {"gt": 0.01}, "frames": {"eq": 27599}}},
+    {"do": "soft_shift", "with": {"pitch": 60, "start": 600, "duration": 600, "down": 600, "up": 1200}, "expect": {"difference": {"gt": 0.01}, "peak": {"gt": 0.01}, "frames": {"eq": 27599}}},
+    {"do": "soft_shift", "with": {"pitch": 60, "start": 600, "duration": 600, "down": 601, "up": 1200}, "expect": {"difference": {"eq": 0}, "peak": {"gt": 0.01}, "frames": {"eq": 27599}}},
+    {"do": "soft_shift", "with": {"pitch": 60, "start": 600, "duration": 600, "down": 599, "up": 600}, "expect": {"difference": {"eq": 0}, "peak": {"gt": 0.01}, "frames": {"eq": 27599}}}
+  ]
+}

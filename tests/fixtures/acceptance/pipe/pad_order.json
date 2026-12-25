@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_pad_order",
+  "archive": "luthier2_wind_gesture",
+  "persona": "taloneth",
+  "title": "Check the register during a two-finger change",
+  "description": "Taloneth opens the first hole and covers the third. He tries opening first, moving both together and closing first. He checks which of the two lowest resonances lies nearer 600 Hz midway through the change.",
+  "implementation": "Use BoreSolver.impedance with four binary SidePorts on a 430 mm bore. Supply the three 8 ms snapshots of MOVE23 in that order, then the starting fingering. The together snapshot also represents the common destination.",
+  "control": "Independent nodal admittance balance with a foot conductance nine times the bore conductance gives both peak bins. Closing first must make the upper resonance closer to 600 Hz. Jumping immediately to the destination misses both staggered cases.",
+  "validation": "Match the first two maxima on the 0.5 Hz grid exactly for all four snapshots. This tests passive fingerings only. Partial motion, breath and played register remain outside this check.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "bore_peaks",
+      "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radius_m": 0.008, "opened": [true, true, true, true], "load_fraction": 0.1111111111111111, "start_hz": 50.125, "step_hz": 0.5, "bins": 4700, "chimney_m": 0.015, "hole_radius_m": 0.004},
+      "expect": {"peak_1_hz": {"eq": 590.625}, "peak_2_hz": {"eq": 932.125}}
+    },
+    {
+      "do": "bore_peaks",
+      "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radius_m": 0.008, "opened": [true, true, false, true], "load_fraction": 0.1111111111111111, "start_hz": 50.125, "step_hz": 0.5, "bins": 4700, "chimney_m": 0.015, "hole_radius_m": 0.004},
+      "expect": {"peak_1_hz": {"eq": 570.125}, "peak_2_hz": {"eq": 816.625}}
+    },
+    {
+      "do": "bore_peaks",
+      "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radius_m": 0.008, "opened": [false, true, false, true], "load_fraction": 0.1111111111111111, "start_hz": 50.125, "step_hz": 0.5, "bins": 4700, "chimney_m": 0.015, "hole_radius_m": 0.004},
+      "expect": {"peak_1_hz": {"eq": 319.125}, "peak_2_hz": {"eq": 789.625}}
+    },
+    {
+      "do": "bore_peaks",
+      "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radius_m": 0.008, "opened": [false, true, true, true], "load_fraction": 0.1111111111111111, "start_hz": 50.125, "step_hz": 0.5, "bins": 4700, "chimney_m": 0.015, "hole_radius_m": 0.004},
+      "expect": {"peak_1_hz": {"eq": 329.125}, "peak_2_hz": {"eq": 917.125}}
+    }
+  ]
+}

@@ -9,7 +9,13 @@ from submediant.luthier_sparse_bridge import MomentBridge
 from submediant.luthier_equipment import PerformanceRoomConfig
 from submediant.luthier_room import GroupedRoom
 from submediant.percussion_config import PercussionConfig
+from submediant.physical_modeler import CorpusReader
 from submediant.signal_spool import SpoolOptions
+from .attack import AttackActions
+from .pipe import PipeActions
+from .contact import ContactActions
+from .corpus import CorpusActions
+from .keyboard import KeyboardActions
 from .body import BodyActions
 from .gesture import GestureActions
 from .percussion import PercussionActions
@@ -31,6 +37,12 @@ from .wind import WindActions
 class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
                        PerformanceRoomConfig, PercussionConfig):
     def get_spool_options(self): return SpoolOptions()
+    def get_attack_actions_class(self): return AttackActions
+    def get_pipe_actions_class(self): return PipeActions
+    def get_contact_actions_class(self): return ContactActions
+    def get_corpus_actions_class(self): return CorpusActions
+    def get_corpus_reader_class(self): return CorpusReader
+    def get_keyboard_actions_class(self): return KeyboardActions
     def get_body_actions_class(self): return BodyActions
     def get_gesture_actions_class(self): return GestureActions
     def get_percussion_actions_class(self): return PercussionActions
@@ -60,6 +72,12 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def configure(self):
         super().configure()
         self.register_instance(SpoolOptions, self.get_spool_options())
+        self.register(AttackActions, self.get_attack_actions_class(), singleton=True)
+        self.register(PipeActions, self.get_pipe_actions_class(), singleton=True)
+        self.register(ContactActions, self.get_contact_actions_class(), singleton=True)
+        self.register(CorpusActions, self.get_corpus_actions_class(), singleton=True)
+        self.register(CorpusReader, self.get_corpus_reader_class(), singleton=True)
+        self.register(KeyboardActions, self.get_keyboard_actions_class(), singleton=True)
         self.register(BodyActions, self.get_body_actions_class(), singleton=True)
         self.register(GestureActions, self.get_gesture_actions_class(), singleton=True)
         self.register(PercussionActions, self.get_percussion_actions_class(), singleton=True)

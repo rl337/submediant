@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_valve_peaks",
+  "archive": "luthier2_peak",
+  "persona": "taloneth",
+  "title": "Resolve resonances between two equal bins",
+  "description": "Taloneth switches from a bypass to a longer slide. He wants to find the first three resonances even when a peak falls exactly between two frequency samples.",
+  "implementation": "BoreSolver.impedance sweeps the two isolated routes with foot resistance one ninth of the tube impedance. The observer retains each maximum once and interpolates the neighboring magnitudes with a parabola.",
+  "control": "At 344 m/s a single route resonates at odd multiples of 86 divided by its length in metres. Shift the estimates by 0.02 Hz to check that the same limit catches a biased readout.",
+  "validation": "Require worst error below 0.005 Hz before bias and above 0.015 Hz with bias. Require raw error above 0.24 Hz, normalized peaks above 8.9 and three or one adjacent ties within 1e−10. This revisits RE03 endpoints only. AIR04 remains refuted.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.31, 0.2, 0.49], "radius_m": 0.006, "grid_hz": [20.25, 1000, 0.5], "reference_hz": [86.0, 258.0, 430.0], "offset_hz": 0},
+      "expect": {"error_hz": {"lt": 0.005}, "bin_error_hz": {"gt": 0.24}, "peak_gain": {"gt": 8.9}, "tied_pairs": {"eq": 3}}
+    },
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.31, 0.2, 0.49], "radius_m": 0.006, "grid_hz": [20.25, 1000, 0.5], "reference_hz": [86.0, 258.0, 430.0], "offset_hz": 0.02},
+      "expect": {"error_hz": {"gt": 0.015}, "bin_error_hz": {"gt": 0.24}, "peak_gain": {"gt": 8.9}, "tied_pairs": {"eq": 3}}
+    },
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.31, 0.4, 0.49], "radius_m": 0.006, "grid_hz": [20.25, 1000, 0.5], "reference_hz": [71.66666666666666, 214.99999999999997, 358.33333333333326], "offset_hz": 0},
+      "expect": {"error_hz": {"lt": 0.005}, "bin_error_hz": {"gt": 0.24}, "peak_gain": {"gt": 8.9}, "tied_pairs": {"eq": 1}}
+    },
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.31, 0.4, 0.49], "radius_m": 0.006, "grid_hz": [20.25, 1000, 0.5], "reference_hz": [71.66666666666666, 214.99999999999997, 358.33333333333326], "offset_hz": 0.02},
+      "expect": {"error_hz": {"gt": 0.015}, "bin_error_hz": {"gt": 0.24}, "peak_gain": {"gt": 8.9}, "tied_pairs": {"eq": 1}}
+    }
+  ]
+}

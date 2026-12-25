@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_side_notch",
+  "archive": "luthier2_tract",
+  "persona": "taloneth",
+  "title": "Move a transmission notch without retuning the source",
+  "description": "Taloneth keeps a sweep and main duct fixed. He attaches three different capped side tubes in turn and checks where transmission vanishes.",
+  "implementation": "BoreSolver.impedance loads an 8 mm radius duct with a matched outlet and a closed SidePort of half the radius. Remove the round trip through the lead and use pressure continuity to measure transmitted amplitude.",
+  "control": "With no branch the whole band passes. A capped branch shorts the junction at a quarter wave. At 425 Hz continuity predicts gain equal to the reciprocal hypotenuse of one and one eighth of the tangent of branch phase.",
+  "validation": "Require nulls at 500, 400 and 250 Hz with gain below 1e−12 and peak gain above 0.99. Check midpoint gain to one part per million and power residual below 1e−12. Require disconnected minimum above 0.999999999999. AIR07 used a different lumped cavity and load.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "side_transmission",
+      "with": {"lead_m": 0.08, "outlet_m": 0.09, "radius_m": 0.008, "branch_m": 0, "branch_radius_m": 0.004, "grid_hz": [150, 700.5, 0.5]},
+      "expect": {"peak_gain": {"gt": 0.99}, "power_error": {"lt": 1e-12}, "mid_ppm": {"eq": 1000000}, "minimum_gain": {"gt": 0.999999999999}}
+    },
+    {
+      "do": "side_transmission",
+      "with": {"lead_m": 0.08, "outlet_m": 0.09, "radius_m": 0.008, "branch_m": 0.172, "branch_radius_m": 0.004, "grid_hz": [150, 700.5, 0.5]},
+      "expect": {"peak_gain": {"gt": 0.99}, "power_error": {"lt": 1e-12}, "mid_ppm": {"eq": 886976}, "minimum_hz": {"eq": 500}, "minimum_gain": {"lt": 1e-12}}
+    },
+    {
+      "do": "side_transmission",
+      "with": {"lead_m": 0.08, "outlet_m": 0.09, "radius_m": 0.008, "branch_m": 0.215, "branch_radius_m": 0.004, "grid_hz": [150, 700.5, 0.5]},
+      "expect": {"peak_gain": {"gt": 0.99}, "power_error": {"lt": 1e-12}, "mid_ppm": {"eq": 618898}, "minimum_hz": {"eq": 400}, "minimum_gain": {"lt": 1e-12}}
+    },
+    {
+      "do": "side_transmission",
+      "with": {"lead_m": 0.08, "outlet_m": 0.09, "radius_m": 0.008, "branch_m": 0.344, "branch_radius_m": 0.004, "grid_hz": [150, 700.5, 0.5]},
+      "expect": {"peak_gain": {"gt": 0.99}, "power_error": {"lt": 1e-12}, "mid_ppm": {"eq": 997978}, "minimum_hz": {"eq": 250}, "minimum_gain": {"lt": 1e-12}}
+    }
+  ]
+}

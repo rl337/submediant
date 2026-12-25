@@ -1,0 +1,175 @@
+{
+  "id": "fangore_reference_split",
+  "archive": "luthier2_legacy_evidence",
+  "persona": "fangore",
+  "title": "Catch an old recording in a new evaluation split",
+  "description": "Fangore gives a training observation a second name. He tries to move the copy into evaluation or reserve and checks the exposure history of an independently changed take.",
+  "implementation": "ModelingCorpus checks the roles attached to complete WAV byte digests and round-trips accepted manifests through JSON. CorpusReader also attempts to open a reserved WAV.",
+  "control": "Allow a renamed duplicate inside training. Reversing the samples preserves the amplitude histogram but changes the digest. Its declared prior exposure must survive.",
+  "validation": "Reject both cross-role duplicates and the reserved read with the specified errors. Preserve every field on accepted entries. These synthetic checks cannot establish the freshness of historical splits or detect every processed derivative.",
+  "sources": [
+    "src/submediant/physical_modeler.py"
+  ],
+  "steps": [
+    {
+      "do": "split_recordings",
+      "with": {
+        "first": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "second": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "roles": [
+          "train",
+          "train"
+        ],
+        "exposures": [
+          "known",
+          "reviewed"
+        ]
+      },
+      "expect": {
+        "outcome": {
+          "eq": "accepted"
+        },
+        "roles": {
+          "eq": "train,train"
+        },
+        "exposures": {
+          "eq": "known,reviewed"
+        }
+      }
+    },
+    {
+      "do": "split_recordings",
+      "with": {
+        "first": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "second": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "roles": [
+          "train",
+          "evaluation"
+        ],
+        "exposures": [
+          "known",
+          "reviewed"
+        ]
+      },
+      "expect": {
+        "outcome": {
+          "eq": "Identical recording cannot cross corpus roles"
+        }
+      }
+    },
+    {
+      "do": "split_recordings",
+      "with": {
+        "first": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "second": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "roles": [
+          "train",
+          "reserved"
+        ],
+        "exposures": [
+          "known",
+          "reviewed"
+        ]
+      },
+      "expect": {
+        "outcome": {
+          "eq": "Identical recording cannot cross corpus roles"
+        }
+      }
+    },
+    {
+      "do": "split_recordings",
+      "with": {
+        "first": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "second": [
+          -1,
+          4096,
+          0,
+          -1024,
+          2048
+        ],
+        "roles": [
+          "train",
+          "evaluation"
+        ],
+        "exposures": [
+          "known",
+          "reviewed"
+        ]
+      },
+      "expect": {
+        "outcome": {
+          "eq": "accepted"
+        },
+        "roles": {
+          "eq": "train,evaluation"
+        },
+        "exposures": {
+          "eq": "known,reviewed"
+        }
+      }
+    },
+    {
+      "do": "read_recording",
+      "with": {
+        "samples": [
+          2048,
+          -1024,
+          0,
+          4096,
+          -1
+        ],
+        "role": "reserved",
+        "replacement": [],
+        "rate": 24000
+      },
+      "expect": {
+        "outcome": {
+          "eq": "Reserved recordings cannot be opened by modeling"
+        }
+      }
+    }
+  ]
+}

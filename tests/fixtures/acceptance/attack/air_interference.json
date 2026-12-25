@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_air_interference",
+  "archive": "luthier2_residual",
+  "persona": "taloneth",
+  "title": "Catch a threshold change caused by air noise",
+  "description": "Taloneth mixes a weak air signal with a second noisy stream. At each of two dry levels he compares correlated noise with an orthogonal control and checks whether the combined signal crosses a tenth of a metre per second.",
+  "implementation": "JetQuadrature.measure returns RMS for the dry velocity, added noise and their sum over 48 frames. Construct synthetic velocity pairs by mixing two orthogonal unit-RMS vectors at 48 kHz.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "The signed contribution is twice the mean sample product. At correlation +0.5 the sum of separate powers misses a crossing. At −0.5 the same shortcut predicts a crossing that disappears. Orthogonal streams remove the discrepancy.",
+  "validation": "Verify every mean square and signed contribution to the nearest 1e−6 m²/s² with the threshold at 10000 such units. Require recombination error below 1e−10 m²/s². This isolates XA21 interference on synthetic velocities. External flute output and timing shifts are outside this check.",
+  "steps": [
+    {
+      "do": "velocity_mix",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 48, "seed": 17, "dry_rms": 0.08, "noise_rms": 0.04, "correlation": 0.5},
+      "expect": {"dry_units": {"eq": 6400}, "separate_units": {"eq": 8000}, "combined_units": {"eq": 11200}, "cross_units": {"eq": 3200}, "power_error": {"lt": 1e-10}}
+    },
+    {
+      "do": "velocity_mix",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 48, "seed": 17, "dry_rms": 0.08, "noise_rms": 0.04, "correlation": 0},
+      "expect": {"dry_units": {"eq": 6400}, "separate_units": {"eq": 8000}, "combined_units": {"eq": 8000}, "cross_units": {"eq": 0}, "power_error": {"lt": 1e-10}}
+    },
+    {
+      "do": "velocity_mix",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 48, "seed": 17, "dry_rms": 0.095, "noise_rms": 0.04, "correlation": -0.5},
+      "expect": {"dry_units": {"eq": 9025}, "separate_units": {"eq": 10625}, "combined_units": {"eq": 6825}, "cross_units": {"eq": -3800}, "power_error": {"lt": 1e-10}}
+    },
+    {
+      "do": "velocity_mix",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 48, "seed": 17, "dry_rms": 0.095, "noise_rms": 0.04, "correlation": 0},
+      "expect": {"dry_units": {"eq": 9025}, "separate_units": {"eq": 10625}, "combined_units": {"eq": 10625}, "cross_units": {"eq": 0}, "power_error": {"lt": 1e-10}}
+    }
+  ]
+}

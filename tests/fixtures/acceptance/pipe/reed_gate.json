@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_reed_gate",
+  "archive": "luthier2_reed",
+  "persona": "taloneth",
+  "title": "Separate flow harmonics from a steady leak",
+  "description": "Taloneth drives the opening sinusoidally at constant pressure. He lowers the reed until the stop cuts off half of each cycle and then adds a small bypass. He checks whether the leak changes the upper harmonics.",
+  "implementation": "ReedSolver.flow evaluates the prescribed nonnegative aperture plus leakage at 1500 Pa. Observe the normalized Fourier coefficients of one cycle and the root summed power in harmonics six through ten relative to the fundamental.",
+  "control": "An unclipped cosine has no upper harmonics. For a half-wave cosine the mean is 1/π, the first complex coefficient has magnitude 1/4 and even coefficients have magnitude 1/(π(n²−1)). The bypass adds a constant 750000 nL/s.",
+  "validation": "Require exact closed sample counts, mean and first coefficient to the nearest nL/s and upper ratio of zero or 43557 ppm. Check both closed-flow floors. This isolates prescribed motion and leakage. AIR03 progressive contact and its refutation remain separate.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "gate_spectrum",
+      "with": {"samples": 16384, "excursion_mm2": 1, "rest_mm2": 1, "leak_mm2": 0, "pressure_pa": 1500},
+      "expect": {"closed_count": {"eq": 0}, "mean_nl_s": {"eq": 50000000}, "fundamental_nl_s": {"eq": 25000000}, "upper_ppm": {"eq": 0}}
+    },
+    {
+      "do": "gate_spectrum",
+      "with": {"samples": 16384, "excursion_mm2": 1, "rest_mm2": 0, "leak_mm2": 0, "pressure_pa": 1500},
+      "expect": {"closed_count": {"eq": 8192}, "mean_nl_s": {"eq": 15915494}, "fundamental_nl_s": {"eq": 12500000}, "upper_ppm": {"eq": 43557}, "floor_nl_s": {"eq": 0}}
+    },
+    {
+      "do": "gate_spectrum",
+      "with": {"samples": 16384, "excursion_mm2": 1, "rest_mm2": 0, "leak_mm2": 0.015, "pressure_pa": 1500},
+      "expect": {"closed_count": {"eq": 8192}, "mean_nl_s": {"eq": 16665494}, "fundamental_nl_s": {"eq": 12500000}, "upper_ppm": {"eq": 43557}, "floor_nl_s": {"eq": 750000}}
+    }
+  ]
+}

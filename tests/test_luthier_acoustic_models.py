@@ -6,7 +6,8 @@ from pyiv import get_injector
 
 from submediant.wind_acoustics import AirProperties
 from submediant.luthier_acoustic_models import (
-    AcousticModelConfig, BowProbe, PipeBoundary, SplitBow, StationaryEnvelope)
+    AcousticModelConfig, BowProbe, MembraneProjection, PipeBoundary, SplitBow,
+    StationaryEnvelope, SurfaceMark, SurfaceTravel)
 
 
 class AcousticModelTests(unittest.TestCase):
@@ -62,3 +63,22 @@ class AcousticModelTests(unittest.TestCase):
         np.testing.assert_array_equal(bins,original)
         with self.assertRaisesRegex(ValueError,'finite'):
             smoother.estimate([np.nan])
+
+    def test_head_domain_and_rim_node(self):
+        model = get_injector(AcousticModelConfig()).inject(MembraneProjection)
+        point = dict(distance=1., angle_rad=.2, radius=0., angular_order=2, radial_count=3)
+        np.testing.assert_allclose(model.project(**point), np.zeros((3, 2)), atol=1e-13)
+        for changes in (dict(radius=.01), dict(distance=-.1), dict(angle_rad=np.nan),
+                        dict(radial_count=0), dict(angular_order=-1)):
+            with self.subTest(changes=changes), self.assertRaises(ValueError):
+                model.project(**(point | changes))
+
+    def test_marks_at_block_edges_and_negative_coordinates(self):
+        travel = get_injector(AcousticModelConfig()).inject(SurfaceTravel)
+        mark = SurfaceMark(5, 2)
+        self.assertEqual(list(travel.crossings(mark, -3, 7)), [2, 7])
+        self.assertEqual(list(travel.crossings(mark, 7, 7)), [])
+        self.assertEqual(list(travel.crossings(mark, 7, -3)), [2, -3])
+        for args in ((0, 0), (5, 5), (5, -1)):
+            with self.subTest(args=args), self.assertRaises(ValueError):
+                SurfaceMark(*args)

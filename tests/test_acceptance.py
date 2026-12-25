@@ -214,3 +214,47 @@ class AcceptanceTests(unittest.TestCase):
         for sizes in ((5000,), (1021,) * 4, (1021,) * 4 + (915, 1)):
             with self.subTest(sizes=sizes), self.assertRaises(ValueError):
                 list(checked_blocks(({"out": range(n)} for n in sizes), 1021, 5000))
+
+    def test_spatial_controls_reject_point_strikes_and_clocked_triggers(self):
+        from submediant.luthier_acoustic_models import MembraneProjection, SurfaceTravel
+
+        class PointOnly(MembraneProjection):
+            def project(self, *, radius, **kwargs):
+                return super().project(radius=0., **kwargs)
+
+        class Clocked(SurfaceTravel):
+            def crossings(self, mark, start_um, end_um):
+                return super().crossings(mark, start_um, start_um+1)
+
+        class Control(AcceptanceConfig):
+            def get_membrane_projection_class(self): return PointOnly
+            def get_surface_travel_class(self): return Clocked
+
+        stories = {s.id: s for s in read_stories()}
+        for key, metric in (("taloneth_drum_patch", "signed_error"), ("taloneth_surface_marks", "events")):
+            with self.subTest(story=key), self.assertRaisesRegex(AssertionError, metric):
+                new_runner(Control).run(stories[key])
+
+    def test_signed_jet_and_recording_controls(self):
+        from hashlib import sha256
+        from submediant.physical_modeler import CorpusReader
+        from submediant.wind_acoustics import JetQuadrature
+
+        class Magnitudes(JetQuadrature):
+            def measure(self, *args):
+                result = super().measure(*args)
+                return replace(result, cosine_m_s=abs(result.cosine_m_s), sine_m_s=abs(result.sine_m_s))
+
+        class Repin(CorpusReader):
+            def read(self, entry, root, frames):
+                digest = sha256((Path(root)/entry.path).read_bytes()).hexdigest()
+                return super().read(replace(entry, sha256=digest), root, frames)
+
+        class Control(AcceptanceConfig):
+            def get_jet_quadrature_class(self): return Magnitudes
+            def get_corpus_reader_class(self): return Repin
+
+        stories = {s.id: s for s in read_stories()}
+        for key, metric in (("taloneth_jet_features", "direction_error"), ("fangore_capture_identity", "outcome")):
+            with self.subTest(story=key), self.assertRaisesRegex(AssertionError, metric):
+                new_runner(Control).run(stories[key])

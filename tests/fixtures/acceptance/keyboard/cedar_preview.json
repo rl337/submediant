@@ -1,0 +1,20 @@
+{
+  "id": "taloneth_cedar_preview",
+  "archive": "luthier2_playback_budget",
+  "persona": "taloneth",
+  "title": "Spot a lost rib edit in a reduced preview",
+  "description": "Taloneth raises a Cedar rib from 7 to 12 mm and compares the same pluck with and without mode reduction. He checks the tiny edit separately from the complete sound.",
+  "implementation": "Render four fresh EquipmentStudio sessions with FamilyEquipmentConfig, 4800-frame notes and velocity 0.45. Observe the dimension passed to BridgeSolver.compile while plucking MIDI 45 on string one.",
+  "control": "Use full-state PCM16 at both settings as independent references for the reduced paths. Compare the two difference vectors too. Check the prepared dimension and require an active edit on each path.",
+  "validation": "Require 19 and 16 coordinates, 64927 frames and at least one changed PCM sample in each path. Preserve the CORE08 failure with whole-signal relative L2 below 5% yet relative edit error above 25%. The historical comparison found three versus two changed samples, allowing quantization to dominate this small edit. No wall-clock claim.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_cedar.py",
+    "src/submediant/luthier_strings.py",
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {"do": "preview_edit", "with": {"instrument": "cedar", "first": 0.007, "second": 0.012, "retained": 16, "duration": 4800, "velocity": 0.45, "pitch": 45, "course": 1}, "expect": {"full_count": {"eq": 19}, "preview_count": {"eq": 16}, "frames": {"eq": 64927}, "full_change": {"gt": 0}, "preview_change": {"gt": 0}, "signal_error": {"lt": 0.05}, "edit_error": {"gt": 0.25}}}
+  ]
+}

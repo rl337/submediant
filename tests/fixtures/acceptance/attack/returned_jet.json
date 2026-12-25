@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_returned_jet",
+  "archive": "luthier2_jet_growth",
+  "persona": "taloneth",
+  "title": "Check how a stronger jet compresses a returning pulse",
+  "description": "Taloneth sends two pulse strengths past a centered edge. He compares the return sent straight through with the return deflected by the same edge again, then reverses the pulse.",
+  "implementation": "Use JetAperture.transfer at unit scale on the incident pulse and on 45 percent of its response. Divide each return by the signed incident response.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "The P67b direct bypass retains 0.45 gain. The archived through gains near 0.44882 and 0.43707 distinguish nonlinear compression from that constant bypass. Reversal must preserve each gain.",
+  "validation": "Match signed incident displacement and both normalized gains to the nearest part per million. This tests static deflections only. Jet travel, loop timing and the refuted ramp forecast stay archived.",
+  "steps": [
+    {
+      "do": "edge_return",
+      "with": {"scale": 1, "breath": 0.2, "reflection": 0.45},
+      "expect": {"incident_ppm": {"eq": 197375}, "through_ppm": {"eq": 448820}, "bypass_ppm": {"eq": 450000}}
+    },
+    {
+      "do": "edge_return",
+      "with": {"scale": 1, "breath": -0.2, "reflection": 0.45},
+      "expect": {"incident_ppm": {"eq": -197375}, "through_ppm": {"eq": 448820}, "bypass_ppm": {"eq": 450000}}
+    },
+    {
+      "do": "edge_return",
+      "with": {"scale": 1, "breath": 0.8, "reflection": 0.45},
+      "expect": {"incident_ppm": {"eq": 664037}, "through_ppm": {"eq": 437068}, "bypass_ppm": {"eq": 450000}}
+    },
+    {
+      "do": "edge_return",
+      "with": {"scale": 1, "breath": -0.8, "reflection": 0.45},
+      "expect": {"incident_ppm": {"eq": -664037}, "through_ppm": {"eq": 437068}, "bypass_ppm": {"eq": 450000}}
+    }
+  ]
+}

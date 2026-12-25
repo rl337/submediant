@@ -1,0 +1,25 @@
+{
+  "id": "taloneth_early_turbulence",
+  "archive": "luthier2_turbulence",
+  "persona": "taloneth",
+  "title": "Distinguish short bursts of air with the same nominal strength",
+  "description": "Taloneth compares the first six milliseconds of several noisy jets. He checks whether each millisecond retains enough energy information to identify the correct take without looking at a later attack.",
+  "implementation": "JetQuadrature.measure sees six disjoint 48-frame windows from each synthetic unit-scale Gaussian velocity trace at 48 kHz. Repeat with complete windows and fragmented input. No later samples are generated.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Compare all six RMS values with direct integration of the inputs. Rotate the seed assignments by one and separately average the measured descriptors across seeds.",
+  "validation": "Require 288 frames per trace and maximum RMS error below 1e−10 m/s. Every shifted take must miss by over 1e−6 m/s on at least one window. Summed maximum errors must beat the seed average. This covers the XA23 RMS descriptor on synthetic inputs only. Signed means and Pajupilli onset brackets remain unverified here.",
+  "steps": [
+    {
+      "do": "velocity_windows",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "seeds": [17, 29, 131, 167], "window_frames": 48, "count": 6, "block_frames": 48},
+      "expect": {"frames": {"eq": 288}, "rms_error": {"lt": 1e-10}, "shifted_min_error": {"gt": 1e-06}, "blind_advantage": {"gt": 0}}
+    },
+    {
+      "do": "velocity_windows",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "seeds": [17, 29, 131, 167], "window_frames": 48, "count": 6, "block_frames": 11},
+      "expect": {"frames": {"eq": 288}, "rms_error": {"lt": 1e-10}, "shifted_min_error": {"gt": 1e-06}, "blind_advantage": {"gt": 0}}
+    }
+  ]
+}

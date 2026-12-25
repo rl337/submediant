@@ -1,0 +1,60 @@
+{
+  "id": "taloneth_supply_drop",
+  "archive": "luthier2_supply",
+  "persona": "taloneth",
+  "title": "Check the loss of flow at a sustained outlet",
+  "description": "Taloneth keeps one outlet sounding while a second opens. He uses the reported pressure drops for a chest, bag and bellows to estimate how much flow each outlet loses.",
+  "implementation": "ReedSolver.flow measures each aperture and their combined area at a supplied common pressure. Set the original area for 200 mL/s at nominal pressure and the second for 100 or 300 mL/s.",
+  "control": "Each flow scales by the square root of the remaining pressure fraction. A fixed regulator must leave the sustained flow unchanged even with full extra demand.",
+  "validation": "Require nominal flow to the nearest mL/s, original loss and extra delivery to the nearest µL/s and superposition error under 1e−7 µL/s. AIR05 peak sags are rounded inputs. This does not predict pressure or recovery time.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 800, "sag_pa": 0, "main_mm2": 5.477225575051661, "extra_mm2": 8.215838362577493},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 0}, "extra_ul_s": {"eq": 300000}, "balance_ul_s": {"lt": 1e-07}}
+    },
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 800, "sag_pa": 61.87, "main_mm2": 5.477225575051661, "extra_mm2": 2.7386127875258306},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 7889}, "extra_ul_s": {"eq": 96055}, "balance_ul_s": {"lt": 1e-07}}
+    },
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 800, "sag_pa": 171.97, "main_mm2": 5.477225575051661, "extra_mm2": 8.215838362577493},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 22795}, "extra_ul_s": {"eq": 265807}, "balance_ul_s": {"lt": 1e-07}}
+    },
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 4500, "sag_pa": 0, "main_mm2": 2.309401076758503, "extra_mm2": 3.4641016151377544},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 0}, "extra_ul_s": {"eq": 300000}, "balance_ul_s": {"lt": 1e-07}}
+    },
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 4500, "sag_pa": 48.05, "main_mm2": 2.309401076758503, "extra_mm2": 1.1547005383792515},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 1071}, "extra_ul_s": {"eq": 99465}, "balance_ul_s": {"lt": 1e-07}}
+    },
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 4500, "sag_pa": 142.78, "main_mm2": 2.309401076758503, "extra_mm2": 3.4641016151377544},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 3198}, "extra_ul_s": {"eq": 295202}, "balance_ul_s": {"lt": 1e-07}}
+    },
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 1400, "sag_pa": 0, "main_mm2": 4.140393356054125, "extra_mm2": 6.2105900340811875},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 0}, "extra_ul_s": {"eq": 300000}, "balance_ul_s": {"lt": 1e-07}}
+    },
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 1400, "sag_pa": 64.77, "main_mm2": 4.140393356054125, "extra_mm2": 2.0701966780270626},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 4681}, "extra_ul_s": {"eq": 97659}, "balance_ul_s": {"lt": 1e-07}}
+    },
+    {
+      "do": "outlet_loss",
+      "with": {"pressure_pa": 1400, "sag_pa": 187.27, "main_mm2": 4.140393356054125, "extra_mm2": 6.2105900340811875},
+      "expect": {"baseline_ml_s": {"eq": 200}, "lost_ul_s": {"eq": 13856}, "extra_ul_s": {"eq": 279215}, "balance_ul_s": {"lt": 1e-07}}
+    }
+  ]
+}

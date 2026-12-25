@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-91 executable stages cover specific behaviors from 67 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+113 executable stages cover specific behaviors from 85 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 Run `PYTHONPATH=src:tests python -m acceptance run` to exercise all stages. Append a stage ID to select one.
 
@@ -185,6 +185,126 @@ BoreSolver.impedance joins five cylinders and four chimney branches. ReedSolver.
 Check the first two strict peaks and dips from 50.125 through 2399.625 Hz within one bin and the complex impedance at each within 1e−7 relative. This excludes partial vent opening and active oscillation.
 
 **Control** — Frozen WIND04 nodal flow balance solves six pressures simultaneously on a 0.5 Hz grid. Keep the second and fourth holes open and the third closed.
+
+## Catch a threshold change caused by air noise
+
+Taloneth · [`taloneth_air_interference`](../../tests/fixtures/acceptance/attack/air_interference.json) · [XA21 — Explain a noisy onset](../inspiration/luthier2-residual.md) · `luthier2_residual`
+
+### Description
+
+Taloneth mixes a weak air signal with a second noisy stream. At each of two dry levels he compares correlated noise with an orthogonal control and checks whether the combined signal crosses a tenth of a metre per second.
+
+### Implementation
+
+JetQuadrature.measure returns RMS for the dry velocity, added noise and their sum over 48 frames. Construct synthetic velocity pairs by mixing two orthogonal unit-RMS vectors at 48 kHz.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Verify every mean square and signed contribution to the nearest 1e−6 m²/s² with the threshold at 10000 such units. Require recombination error below 1e−10 m²/s². This isolates XA21 interference on synthetic velocities. External flute output and timing shifts are outside this check.
+
+**Control** — The signed contribution is twice the mean sample product. At correlation +0.5 the sum of separate powers misses a crossing. At −0.5 the same shortcut predicts a crossing that disappears. Orthogonal streams remove the discrepancy.
+
+## Distinguish short bursts of air with the same nominal strength
+
+Taloneth · [`taloneth_early_turbulence`](../../tests/fixtures/acceptance/attack/early_turbulence.json) · [XA23 — Observe turbulence before onset](../inspiration/luthier2-turbulence.md) · `luthier2_turbulence`
+
+### Description
+
+Taloneth compares the first six milliseconds of several noisy jets. He checks whether each millisecond retains enough energy information to identify the correct take without looking at a later attack.
+
+### Implementation
+
+JetQuadrature.measure sees six disjoint 48-frame windows from each synthetic unit-scale Gaussian velocity trace at 48 kHz. Repeat with complete windows and fragmented input. No later samples are generated.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require 288 frames per trace and maximum RMS error below 1e−10 m/s. Every shifted take must miss by over 1e−6 m/s on at least one window. Summed maximum errors must beat the seed average. This covers the XA23 RMS descriptor on synthetic inputs only. Signed means and Pajupilli onset brackets remain unverified here.
+
+**Control** — Compare all six RMS values with direct integration of the inputs. Rotate the seed assignments by one and separately average the measured descriptors across seeds.
+
+## Retain the sign of a weak jet component in noise
+
+Taloneth · [`taloneth_jet_features`](../../tests/fixtures/acceptance/attack/jet_features.json) · [RE18 RE19 — Use jet phase to forecast an attack](../inspiration/luthier2-jet-phase.md) · `luthier2_jet_phase`
+
+### Description
+
+Taloneth takes a short noisy air sample and reverses its polarity. He checks whether the strength of a selected component stays the same while both signed components follow the reversal.
+
+### Implementation
+
+JetQuadrature.measure fits 1310 Hz over a 288-frame prefix of synthetic Gaussian velocity at 48 kHz. Measure the coefficient vector length and both signed components divided by RMS.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require 288 measured frames, amplitude and RMS errors below 1e−10 m/s and normalized signed component errors below 1e−10. This tests the RE18 and RE19 feature inputs. The external timing forecasts and pooled verdicts remain unchanged.
+
+**Control** — Solve the two-column least squares problem independently by matrix factorization. A projection assuming whole cycles must miss a coefficient by over 1e−4 m/s on each fractional-cycle trace.
+
+## Locate the reed pressure where growth begins
+
+Taloneth · [`taloneth_reed_threshold`](../../tests/fixtures/acceptance/attack/reed_threshold.json) · [WIND02 — Recognize a failed attack](../inspiration/luthier2-onset.md) · `luthier2_onset`
+
+### Description
+
+Taloneth raises mouth pressure in small steps. He checks where the reed can first overcome a specified bore loss before attempting to predict a sounding attack.
+
+### Implementation
+
+ReedSolver.flow samples a linearly closing aperture at the test pressure and ±0.03 Pa. Normalize flow by the open area times the 3000 Pa jet speed. Apply the WIND02 incremental drive of −120 times the dimensionless slope, subtract 40 per second and halve for amplitude growth.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require normalized flow error below 1e−12, slope error below 3e−9 and negative then positive growth across both the 1350–1500 Pa and 1466–1467 Pa brackets. This isolates the inward reed stability boundary. Silence, lip dynamics and register classification remain separate.
+
+**Control** — The normalized Bernoulli curve (1−b)√b with b equal to pressure divided by closure pressure has slope (1−3b)/(2√b). The analytical growth zero is 1466.037 Pa. A fixed aperture misses the sign change.
+
+## Check how a stronger jet compresses a returning pulse
+
+Taloneth · [`taloneth_returned_jet`](../../tests/fixtures/acceptance/attack/returned_jet.json) · [WIND05, P67a/b, RE01 — Estimate the growth time of an attack](../inspiration/luthier2-jet-growth.md) · `luthier2_jet_growth`
+
+### Description
+
+Taloneth sends two pulse strengths past a centered edge. He compares the return sent straight through with the return deflected by the same edge again, then reverses the pulse.
+
+### Implementation
+
+Use JetAperture.transfer at unit scale on the incident pulse and on 45 percent of its response. Divide each return by the signed incident response.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Match signed incident displacement and both normalized gains to the nearest part per million. This tests static deflections only. Jet travel, loop timing and the refuted ramp forecast stay archived.
+
+**Control** — The P67b direct bypass retains 0.45 gain. The archived through gains near 0.44882 and 0.43707 distinguish nonlinear compression from that constant bypass. Reversal must preserve each gain.
+
+## Separate pipe peaks from an imposed whistle pitch
+
+Taloneth · [`taloneth_stopped_series`](../../tests/fixtures/acceptance/attack/stopped_series.json) · [P68a/b — Identify what selects the sounding pitch](../inspiration/luthier2-excitation.md) · `luthier2_excitation`
+
+### Description
+
+Taloneth compares two stopped pipes before adding a driver tuned five percent sharp. He checks whether the passive peaks follow tube length or the proposed driver.
+
+### Implementation
+
+BoreSolver.impedance sweeps a cylinder with a small resistive foot load on a 2.5 Hz grid. Lengths correspond to 40 and 48 one-way frames at 48 kHz and 344 m/s.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require exactly three strict maxima between 2.5 and 1650 Hz at the analytical bins for each lightly loaded pipe. This covers the passive series, excluding driven and randomized excitation.
+
+**Control** — Quarter-wave theory predicts odd multiples of 300 and 250 Hz. The P68a imposed pitches of 315 and 262.5 Hz must both miss the first peak.
 
 ## Locate quiet strike positions on a free bar
 
@@ -485,6 +605,86 @@ BowSessions resolves RosinContact and ExponentialRosin through independent Famil
 Cover 24 S02 cases. Require the expected frame exactly, zero force and final displacement on lift, normalized cooling error at most 1e−10 and relative drive work change at most 2%. This checks prescribed motion only.
 
 **Control** — The implicit solver must match the frozen S02 baseline at dec7828. The expected slip frame is the ceiling of the continuous force crossing at the archived recovered heat. Include zero torsional admittance.
+
+## Distinguish a broad strike from a point impulse
+
+Taloneth · [`taloneth_drum_patch`](../../tests/fixtures/acceptance/contact/drum_patch.json) · [HIT03 — Vary the footprint of a strike](../inspiration/luthier2-contact-results.md#hit03--finite-tom-strike) · `luthier2_head`
+
+### Description
+
+Taloneth strikes a circular head at its center, halfway to the rim and near the edge. He widens the footprint and rotates the strike to see which modes lose strength and which change sign.
+
+### Implementation
+
+MembraneProjection returns mass-normalized sine and cosine weights for a fixed unit disk. Use two radial roots per angular order from zero through three, at 0, 0.7 and 1.4 radians.
+
+[`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py)
+
+### Validation
+
+Require absolute signed errors at most 1e−8, pair energy fraction errors at most 0.01 and rotation drift at most 1e−12. At center require angular energy below 1e−6 of axisymmetric energy. This checks HIT03 projection only, outside the kit renderer.
+
+**Control** — Integrate the normalized modes over the patch with 32 radial and 64 angular samples. The point limit catches a spurious attenuation. Off-axis signed weights expose reversed orientation even when energy agrees.
+
+## Keep surface marks fixed through a reversal
+
+Taloneth · [`taloneth_surface_marks`](../../tests/fixtures/acceptance/contact/surface_marks.json) · [BODY03 — Tie surface defects to distance](../inspiration/luthier2-defect.md) · `luthier2_defect`
+
+### Description
+
+Taloneth holds the stylus down as a marked surface speeds up, stops for 1800 frames and reverses. He checks that a mark never fires at rest or twice at a turn.
+
+### Implementation
+
+SurfaceTravel.crossings returns marks in travel order for each span of constant speed. The probe maps the signed distances to the first frame reaching each mark at 24 kHz.
+
+[`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py)
+
+### Validation
+
+Require exact frame, coordinate in micrometres and direction for each crossing across all listed partitions. Count arrival and exclude departure. Continuous contact retains the final reverse mark that the archived pressure gate suppresses. This excludes switch and stylus dynamics.
+
+**Control** — The regular marks are 1200 micrometres apart. Their intervals halve from 1200 to 600 frames at double speed. A separate six-micrometre stride crosses two marks in one frame and returns through zero.
+
+## Catch a replaced recording before measurement
+
+Fangore · [`fangore_capture_identity`](../../tests/fixtures/acceptance/corpus/capture_identity.json) · [REF13 and REF15 — Establish the identity of a reference](../inspiration/luthier2-archive.md) · `luthier2_reference_audit`
+
+### Description
+
+Fangore pins a local mono recording, reads it back and replaces one sample under the same filename. He checks whether the replacement can enter a measurement.
+
+### Implementation
+
+CorpusReader.read opens a temporary PCM16 WAV against a CorpusEntry pinned to the original file bytes. Each capture has five samples.
+
+[`physical_modeler.py`](../../src/submediant/physical_modeler.py)
+
+### Validation
+
+Require exact read-only PCM values scaled by 1/32768 at 24 kHz. Require the specific digest and format rejections for the altered and wrong-rate files. This tests synthetic member identity only. Private archive contents and piano tables remain unverified.
+
+**Control** — Change one low bit at fixed length and rate. Separately pin a 48 kHz file correctly to distinguish a preparation failure from changed bytes.
+
+## Catch an old recording in a new evaluation split
+
+Fangore · [`fangore_reference_split`](../../tests/fixtures/acceptance/corpus/reference_split.json) · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · `luthier2_legacy_evidence`
+
+### Description
+
+Fangore gives a training observation a second name. He tries to move the copy into evaluation or reserve and checks the exposure history of an independently changed take.
+
+### Implementation
+
+ModelingCorpus checks the roles attached to complete WAV byte digests and round-trips accepted manifests through JSON. CorpusReader also attempts to open a reserved WAV.
+
+[`physical_modeler.py`](../../src/submediant/physical_modeler.py)
+
+### Validation
+
+Reject both cross-role duplicates and the reserved read with the specified errors. Preserve every field on accepted entries. These synthetic checks cannot establish the freshness of historical splits or detect every processed derivative.
+
+**Control** — Allow a renamed duplicate inside training. Reversing the samples preserves the amplitude histogram but changes the digest. Its declared prior exposure must survive.
 
 ## Keep the sign and scale of a bar pickup
 
@@ -986,6 +1186,126 @@ Match eighth-partial stretches of 1.545, 4.873 and 11.849 cents rounded to milli
 
 **Control** — Keep line mass at 25 g/m. Use the pinned second-difference dispersion at 131072 cells and the frozen XK04 stretch values at three core diameters.
 
+## Spot a lost rib edit in a reduced preview
+
+Taloneth · [`taloneth_cedar_preview`](../../tests/fixtures/acceptance/keyboard/cedar_preview.json) · [CORE08 CORE09 — Preview a construction edit quickly](../inspiration/luthier2-playback-budget.md) · `luthier2_playback_budget`
+
+### Description
+
+Taloneth raises a Cedar rib from 7 to 12 mm and compares the same pluck with and without mode reduction. He checks the tiny edit separately from the complete sound.
+
+### Implementation
+
+Render four fresh EquipmentStudio sessions with FamilyEquipmentConfig, 4800-frame notes and velocity 0.45. Observe the dimension passed to BridgeSolver.compile while plucking MIDI 45 on string one.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`luthier_equipment.py`](../../src/submediant/luthier_equipment.py) · [`luthier_cedar.py`](../../src/submediant/luthier_cedar.py) · [`luthier_strings.py`](../../src/submediant/luthier_strings.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py)
+
+### Validation
+
+Require 19 and 16 coordinates, 64927 frames and at least one changed PCM sample in each path. Preserve the CORE08 failure with whole-signal relative L2 below 5% yet relative edit error above 25%. The historical comparison found three versus two changed samples, allowing quantization to dominate this small edit. No wall-clock claim.
+
+**Control** — Use full-state PCM16 at both settings as independent references for the reduced paths. Compare the two difference vectors too. Check the prepared dimension and require an active edit on each path.
+
+## Keep the effect of tuning a cello body in preview
+
+Taloneth · [`taloneth_cello_preview`](../../tests/fixtures/acceptance/keyboard/cello_preview.json) · [CORE08 CORE09 — Preview a construction edit quickly](../inspiration/luthier2-playback-budget.md) · `luthier2_playback_budget`
+
+### Description
+
+Taloneth raises the third cello body resonance from 220 to 232 Hz. He repeats the same bow stroke in a reduced preview and compares the change with the full body.
+
+### Implementation
+
+Render four fresh EquipmentStudio sessions with FamilyEquipmentConfig, 4800-frame notes and velocity 0.45. Count prepared passive body filters during MIDI 57 on string four at bow pressure 0.6.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`luthier_equipment.py`](../../src/submediant/luthier_equipment.py) · [`bowed_dsp.py`](../../src/submediant/bowed_dsp.py) · [`bowed_equipment.py`](../../src/submediant/bowed_equipment.py) · [`bowed_performance.py`](../../src/submediant/bowed_performance.py)
+
+### Validation
+
+Require seven and five filters, 48960 frames and over 14000 changed samples per edit. Require whole-signal relative L2 below 5% at both settings and edit error below 25%. This checks CORE09 fidelity for one gesture. No wall-clock claim.
+
+**Control** — Use full-state PCM16 at both settings as independent references for the reduced paths. Compare the two difference vectors too. Check the prepared dimension and require an active edit on each path.
+
+## Separate sustained energy from clock error
+
+Taloneth · [`taloneth_key_loss_clock`](../../tests/fixtures/acceptance/keyboard/key_loss_clock.json) · [RE08 — Check energy at a finer clock](../inspiration/luthier2-keyboard.md#replay) · `luthier2_keyboard_study_refine`
+
+### Description
+
+Taloneth releases a piano key as the pedal engages. He shifts the pedal one frame late and repeats the comparison at four times the resolution to see which energy change persists.
+
+### Implementation
+
+Use C5 sostenuto availability at release with the pedal held through the observation. Represent a single key by a critically damped MechanicalSystem started on its exponential solution. BridgeSolver advances the same decay at both clocks by scaling mass by the square of the subdivision, damping by the subdivision and initial velocity inversely.
+
+[`piano_action.py`](../../src/submediant/piano_action.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py) · [`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`struck_string_keyboard.py`](../../src/submediant/struck_string_keyboard.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py)
+
+### Validation
+
+Check initial energy within 1e−14 J and all 1201 matched samples within 1e−10 J of the exponential at one and four steps per frame. Round final energy to 0.01 microjoules. This checks constant-contact key losses only. RE08 midpoint refinement, changing sustain depth, board and pad work remain archived.
+
+**Control** — With 1 mJ at release the analytical energy is exp(−rate × seconds) mJ. Loss is 4/s when open and 84/s under the pad. A late catch closes C4 while the undamped high key stays open. The target after 50 ms is 818.73 or 15.00 microjoules.
+
+## Check what the score allows on a repeated key
+
+Taloneth · [`taloneth_key_return`](../../tests/fixtures/acceptance/keyboard/key_return.json) · [MOVE20 MOVE21 XK06 — Coordinate hand movement with pedal release](../inspiration/luthier2-keyboard.md) · `luthier2_keyboard`
+
+### Description
+
+Taloneth holds C4 against D5 or E5 and schedules a second C4 as the first finger lifts. He checks whether the score allows the repeat a frame before the key could physically reset.
+
+### Implementation
+
+Submit three named key gates to validate_keyboard_notes, with first release at frame 1200. Keep the upper note held at each repeat onset.
+
+[`struck_string_keyboard.py`](../../src/submediant/struck_string_keyboard.py) · [`performance_model.py`](../../src/submediant/performance_model.py)
+
+### Validation
+
+Reject the overlapping repeat and admit touching gates, both 1559 repeats, reset at 1560 and a later attack. This preserves the MOVE20 event-only limitation. The validator does not infer hand reach, finger substitution or reset travel.
+
+**Control** — At 200 mm/s a 3 mm return takes 360 frames at 24 kHz. A repeat at 1559 is physically premature under that assumption. At 1199 the key is still occupied.
+
+## Catch the last held key with sostenuto
+
+Taloneth · [`taloneth_pedal_capture`](../../tests/fixtures/acceptance/keyboard/pedal_capture.json) · [MOVE20 MOVE21 XK06 — Coordinate hand movement with pedal release](../inspiration/luthier2-keyboard.md) · `luthier2_keyboard`
+
+### Description
+
+Taloneth releases two neighboring keys one frame apart while playing a high note. He shifts the pedal crossing across the releases, then tries sustaining every key after the first release.
+
+### Implementation
+
+Read the binary pedal intervals and per-key availability from the C5 action created by CandidateFactory. Compare silent keys on both sides of the damper boundary as well as the played keys.
+
+[`piano_action.py`](../../src/submediant/piano_action.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py) · [`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`struck_string_keyboard.py`](../../src/submediant/struck_string_keyboard.py)
+
+### Validation
+
+Match every half-open interval exactly over 2400 frames, including continuous availability from MIDI 91 up. MOVE21 pedal travel, partial depth and foot conflicts are outside this binary action check.
+
+**Control** — An instantaneous latch sees keys held immediately before the crossing. At 1200 it captures both lower keys, at 1201 only the second, at 1202 neither. The no-pedal case and a later sustain stroke separate selective capture from global opening.
+
+## Engage the soft pedal on the attack frame
+
+Taloneth · [`taloneth_soft_pedal`](../../tests/fixtures/acceptance/keyboard/soft_pedal.json) · [MOVE20 MOVE21 XK06 — Coordinate hand movement with pedal release](../inspiration/luthier2-keyboard.md) · `luthier2_keyboard`
+
+### Description
+
+Taloneth plays C4 with the soft pedal crossing just before, on or just after the attack. He also releases the pedal at the attack and checks which takes differ from the unshifted note.
+
+### Implementation
+
+Render the same 600-frame strike at velocity 0.3 on fresh C5 actions with sympathetic sends disabled. Compare the complete mono output against an unpedaled take.
+
+[`piano_action.py`](../../src/submediant/piano_action.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py) · [`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`struck_string_keyboard.py`](../../src/submediant/struck_string_keyboard.py)
+
+### Validation
+
+Require 27599 samples and both peaks above 0.01. Peak absolute difference must exceed 0.01 with the pedal held at frame 600 and equal zero otherwise. Only the binary soft shift is tested.
+
+**Control** — The down frame is included and the up frame excluded. Late engagement cannot change a sounding strike. A blanket gain applied to every take with pedal events would change the late and released controls.
+
 ## Preserve pitch and reversible coupling across registers
 
 Taloneth · [`taloneth_mixed_register`](../../tests/fixtures/acceptance/mechanical/taloneth_mixed_register.json) · [F01 — Trace a construction change through the instrument](../inspiration/luthier2-experiments.md) · `luthier2_family`
@@ -1205,6 +1525,126 @@ The injected PercussionKitFactory renders RockDrumKitDefinition outputs from Mus
 A tom alone leaves exact silence on the isolated snare. Directly striking the snare produces two active heads and a wire difference above 1e-6 peak. The active tom stays bit-identical. This preserves the disconnected HIT07 baseline. Passive inter-drum transfer remains archived.
 
 **Control** — A direct snare strike must expose the gain change so a dead wire path cannot pass the isolation test.
+
+## Check the register during a two-finger change
+
+Taloneth · [`taloneth_pad_order`](../../tests/fixtures/acceptance/pipe/pad_order.json) · [MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath](../inspiration/luthier2-wind-gesture.md) · `luthier2_wind_gesture`
+
+### Description
+
+Taloneth opens the first hole and covers the third. He tries opening first, moving both together and closing first. He checks which of the two lowest resonances lies nearer 600 Hz midway through the change.
+
+### Implementation
+
+Use BoreSolver.impedance with four binary SidePorts on a 430 mm bore. Supply the three 8 ms snapshots of MOVE23 in that order, then the starting fingering. The together snapshot also represents the common destination.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Match the first two maxima on the 0.5 Hz grid exactly for all four snapshots. This tests passive fingerings only. Partial motion, breath and played register remain outside this check.
+
+**Control** — Independent nodal admittance balance with a foot conductance nine times the bore conductance gives both peak bins. Closing first must make the upper resonance closer to 600 Hz. Jumping immediately to the destination misses both staggered cases.
+
+## Separate flow harmonics from a steady leak
+
+Taloneth · [`taloneth_reed_gate`](../../tests/fixtures/acceptance/pipe/reed_gate.json) · [AIR03 — Separate reed closure from leakage](../inspiration/luthier2-reed.md) · `luthier2_reed`
+
+### Description
+
+Taloneth drives the opening sinusoidally at constant pressure. He lowers the reed until the stop cuts off half of each cycle and then adds a small bypass. He checks whether the leak changes the upper harmonics.
+
+### Implementation
+
+ReedSolver.flow evaluates the prescribed nonnegative aperture plus leakage at 1500 Pa. Observe the normalized Fourier coefficients of one cycle and the root summed power in harmonics six through ten relative to the fundamental.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require exact closed sample counts, mean and first coefficient to the nearest nL/s and upper ratio of zero or 43557 ppm. Check both closed-flow floors. This isolates prescribed motion and leakage. AIR03 progressive contact and its refutation remain separate.
+
+**Control** — An unclipped cosine has no upper harmonics. For a half-wave cosine the mean is 1/π, the first complex coefficient has magnitude 1/4 and even coefficients have magnitude 1/(π(n²−1)). The bypass adds a constant 750000 nL/s.
+
+## Move a transmission notch without retuning the source
+
+Taloneth · [`taloneth_side_notch`](../../tests/fixtures/acceptance/pipe/side_notch.json) · [AIR07 — Separate duct coupling from a pitch change](../inspiration/luthier2-tract.md) · `luthier2_tract`
+
+### Description
+
+Taloneth keeps a sweep and main duct fixed. He attaches three different capped side tubes in turn and checks where transmission vanishes.
+
+### Implementation
+
+BoreSolver.impedance loads an 8 mm radius duct with a matched outlet and a closed SidePort of half the radius. Remove the round trip through the lead and use pressure continuity to measure transmitted amplitude.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require nulls at 500, 400 and 250 Hz with gain below 1e−12 and peak gain above 0.99. Check midpoint gain to one part per million and power residual below 1e−12. Require disconnected minimum above 0.999999999999. AIR07 used a different lumped cavity and load.
+
+**Control** — With no branch the whole band passes. A capped branch shorts the junction at a quarter wave. At 425 Hz continuity predicts gain equal to the reciprocal hypotenuse of one and one eighth of the tangent of branch phase.
+
+## Check tuning along a slide movement
+
+Taloneth · [`taloneth_slide_travel`](../../tests/fixtures/acceptance/pipe/slide_travel.json) · [MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath](../inspiration/luthier2-wind-gesture.md) · `luthier2_wind_gesture`
+
+### Description
+
+Taloneth moves a slide 35 mm in 40 ms. He pauses at five equally spaced marks to check the three lowest resonances before playing the final note.
+
+### Implementation
+
+Prescribe two equal cylindrical legs to BoreSolver.impedance at each mark, extending each by 8.75 mm per interval. Interpolate local maxima on a 0.5 Hz grid with the same foot resistance as the isolated valve routes.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+At each mark require all three frequency estimates within 0.005 Hz and normalized peak magnitudes above 8.9. These MOVE24 snapshots exclude wave travel during motion, lip changes and tongue release.
+
+**Control** — Odd quarter waves at 344 m/s predict a fundamental moving from 200 to 172 Hz. Substituting the final length at every mark misses all four earlier tunings.
+
+## Check the loss of flow at a sustained outlet
+
+Taloneth · [`taloneth_supply_drop`](../../tests/fixtures/acceptance/pipe/supply_drop.json) · [AIR05 — Share a finite air supply](../inspiration/luthier2-supply.md) · `luthier2_supply`
+
+### Description
+
+Taloneth keeps one outlet sounding while a second opens. He uses the reported pressure drops for a chest, bag and bellows to estimate how much flow each outlet loses.
+
+### Implementation
+
+ReedSolver.flow measures each aperture and their combined area at a supplied common pressure. Set the original area for 200 mL/s at nominal pressure and the second for 100 or 300 mL/s.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require nominal flow to the nearest mL/s, original loss and extra delivery to the nearest µL/s and superposition error under 1e−7 µL/s. AIR05 peak sags are rounded inputs. This does not predict pressure or recovery time.
+
+**Control** — Each flow scales by the square root of the remaining pressure fraction. A fixed regulator must leave the sustained flow unchanged even with full extra demand.
+
+## Resolve resonances between two equal bins
+
+Taloneth · [`taloneth_valve_peaks`](../../tests/fixtures/acceptance/pipe/valve_peaks.json) · [RE03 — Resolve equal-height peaks](../inspiration/luthier2-peak.md) · `luthier2_peak`
+
+### Description
+
+Taloneth switches from a bypass to a longer slide. He wants to find the first three resonances even when a peak falls exactly between two frequency samples.
+
+### Implementation
+
+BoreSolver.impedance sweeps the two isolated routes with foot resistance one ninth of the tube impedance. The observer retains each maximum once and interpolates the neighboring magnitudes with a parabola.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require worst error below 0.005 Hz before bias and above 0.015 Hz with bias. Require raw error above 0.24 Hz, normalized peaks above 8.9 and three or one adjacent ties within 1e−10. This revisits RE03 endpoints only. AIR04 remains refuted.
+
+**Control** — At 344 m/s a single route resonates at odd multiples of 86 divided by its length in metres. Shift the estimates by 0.02 Hz to check that the same limit catches a biased readout.
 
 ## Preserve a cymbal strike with shorter calculation blocks
 
@@ -1828,37 +2268,19 @@ WIND01 predicts three strict peaks between 20 and 1100 Hz. Check all peak bins a
 
 ## Archive entries awaiting a first stage
 
-- [ ] [HIT03 — Vary the footprint of a strike](../inspiration/luthier2-contact-results.md#hit03--finite-tom-strike) · `luthier2_head`
 - [ ] [AIR02 — Predict the first sound after a breath](../inspiration/luthier2-jet.md) · `luthier2_jet`
-- [ ] [AIR03 — Separate reed closure from leakage](../inspiration/luthier2-reed.md) · `luthier2_reed`
-- [ ] [WIND02 — Recognize a failed attack](../inspiration/luthier2-onset.md) · `luthier2_onset`
-- [ ] [AIR07 — Separate duct coupling from a pitch change](../inspiration/luthier2-tract.md) · `luthier2_tract`
 - [ ] [AIR08 — Share rotating tone sources](../inspiration/luthier2-wheel.md) · `luthier2_wheel`
 - [ ] [HIT08 — Let two cymbal rims collide](../inspiration/luthier2-hats.md) · `luthier2_hats`
 - [ ] [AIR09 — Keep feedback stable across audio blocks](../inspiration/luthier2-feedback.md) · `luthier2_feedback`
-- [ ] [BODY03 — Tie surface defects to distance](../inspiration/luthier2-defect.md) · `luthier2_defect`
-- [ ] [AIR05 — Share a finite air supply](../inspiration/luthier2-supply.md) · `luthier2_supply`
-- [ ] [RE03 — Resolve equal-height peaks](../inspiration/luthier2-peak.md) · `luthier2_peak`
 - [ ] [MOVE05 — Check the stick after the first hit](../inspiration/luthier2-rebound.md) · `luthier2_rebound`
-- [ ] [WIND05, P67a/b, RE01 — Estimate the growth time of an attack](../inspiration/luthier2-jet-growth.md) · `luthier2_jet_growth`
-- [ ] [P68a/b — Identify what selects the sounding pitch](../inspiration/luthier2-excitation.md) · `luthier2_excitation`
 - [ ] [RE04 — Use early pressure to forecast onset](../inspiration/luthier2-envelope.md) · `luthier2_envelope`
 - [ ] [P63a, P64a — Find the source of pitch locking](../inspiration/luthier2-locking.md) · `luthier2_locking`
 - [ ] [RE05 — Predict onset on an unseen breath ramp](../inspiration/luthier2-curvature.md) · `luthier2_curvature`
 - [ ] [MOVE04 MOVE06 MOVE07 — Check clearance along an entire stroke](../inspiration/luthier2-stroke.md) · `luthier2_stroke`
-- [ ] [MOVE20 MOVE21 XK06 — Coordinate hand movement with pedal release](../inspiration/luthier2-keyboard.md) · `luthier2_keyboard`
-- [ ] [MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath](../inspiration/luthier2-wind-gesture.md) · `luthier2_wind_gesture`
 - [ ] [XA20 — Measure the lag between pressure and output crossings](../inspiration/luthier2-lag.md) · `luthier2_lag`
 - [ ] [RE07 — Allow the pressure-to-sound lag to vary](../inspiration/luthier2-lag-curve.md) · `luthier2_lag_curve`
-- [ ] [XA21 — Explain a noisy onset](../inspiration/luthier2-residual.md) · `luthier2_residual`
 - [ ] [RE09 — Forecast hiss on new attacks](../inspiration/luthier2-hiss.md) · `luthier2_hiss`
 - [ ] [XA22 — Forecast a clean onset before adding hiss](../inspiration/luthier2-dry-onset.md) · `luthier2_dry_onset`
 - [ ] [RE12 — Avoid fitting the noise seed](../inspiration/luthier2-dry-onset.md) · `luthier2_seed_clock`
 - [ ] [RE13 — Check whether an onset result repeats](../inspiration/luthier2-dry-onset.md) · `luthier2_dry_replication`
-- [ ] [REF13 and REF15 — Establish the identity of a reference](../inspiration/luthier2-archive.md) · `luthier2_reference_audit`
-- [ ] [XA23 — Observe turbulence before onset](../inspiration/luthier2-turbulence.md) · `luthier2_turbulence`
 - [ ] [RE14 RE15 — Predict onset from early air motion](../inspiration/luthier2-jet-forecast.md) · `luthier2_jet_forecast`
-- [ ] [CORE08 CORE09 — Preview a construction edit quickly](../inspiration/luthier2-playback-budget.md) · `luthier2_playback_budget`
-- [ ] [RE18 RE19 — Use jet phase to forecast an attack](../inspiration/luthier2-jet-phase.md) · `luthier2_jet_phase`
-- [ ] [RE08 — Check energy at a finer clock](../inspiration/luthier2-keyboard.md#replay) · `luthier2_keyboard_study_refine`
-- [ ] [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · `luthier2_legacy_evidence`

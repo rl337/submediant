@@ -1,0 +1,24 @@
+{
+  "id": "taloneth_pedal_capture",
+  "archive": "luthier2_keyboard",
+  "persona": "taloneth",
+  "title": "Catch the last held key with sostenuto",
+  "description": "Taloneth releases two neighboring keys one frame apart while playing a high note. He shifts the pedal crossing across the releases, then tries sustaining every key after the first release.",
+  "implementation": "Read the binary pedal intervals and per-key availability from the C5 action created by CandidateFactory. Compare silent keys on both sides of the damper boundary as well as the played keys.",
+  "control": "An instantaneous latch sees keys held immediately before the crossing. At 1200 it captures both lower keys, at 1201 only the second, at 1202 neither. The no-pedal case and a later sustain stroke separate selective capture from global opening.",
+  "validation": "Match every half-open interval exactly over 2400 frames, including continuous availability from MIDI 91 up. MOVE21 pedal travel, partial depth and foot conflicts are outside this binary action check.",
+  "sources": [
+    "src/submediant/piano_action.py",
+    "src/submediant/piano_equipment.py",
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/struck_string_keyboard.py"
+  ],
+  "steps": [
+    {"do": "damper_windows", "with": {"pitches": [60, 61, 96], "releases": [1200, 1201, 1202], "start": 600, "frames": 2400, "pedals": [[1199, "sostenuto", true], [1980, "sostenuto", false]], "inspect": [60, 61, 90, 91, 96]}, "expect": {"intervals": {"eq": "60=600-1980 61=600-1980 90= 91=0-2400 96=0-2400"}, "undamped_from": {"eq": 91}}},
+    {"do": "damper_windows", "with": {"pitches": [60, 61, 96], "releases": [1200, 1201, 1202], "start": 600, "frames": 2400, "pedals": [[1200, "sostenuto", true], [1980, "sostenuto", false]], "inspect": [60, 61, 90, 91, 96]}, "expect": {"intervals": {"eq": "60=600-1980 61=600-1980 90= 91=0-2400 96=0-2400"}, "undamped_from": {"eq": 91}}},
+    {"do": "damper_windows", "with": {"pitches": [60, 61, 96], "releases": [1200, 1201, 1202], "start": 600, "frames": 2400, "pedals": [[1201, "sostenuto", true], [1980, "sostenuto", false]], "inspect": [60, 61, 90, 91, 96]}, "expect": {"intervals": {"eq": "60=600-1200 61=600-1980 90= 91=0-2400 96=0-2400"}, "undamped_from": {"eq": 91}}},
+    {"do": "damper_windows", "with": {"pitches": [60, 61, 96], "releases": [1200, 1201, 1202], "start": 600, "frames": 2400, "pedals": [[1202, "sostenuto", true], [1980, "sostenuto", false]], "inspect": [60, 61, 90, 91, 96]}, "expect": {"intervals": {"eq": "60=600-1200 61=600-1201 90= 91=0-2400 96=0-2400"}, "undamped_from": {"eq": 91}}},
+    {"do": "damper_windows", "with": {"pitches": [60, 61, 96], "releases": [1200, 1201, 1202], "start": 600, "frames": 2400, "pedals": [], "inspect": [60, 61, 90, 91, 96]}, "expect": {"intervals": {"eq": "60=600-1200 61=600-1201 90= 91=0-2400 96=0-2400"}, "undamped_from": {"eq": 91}}},
+    {"do": "damper_windows", "with": {"pitches": [60, 61, 96], "releases": [1200, 1201, 1202], "start": 600, "frames": 2400, "pedals": [[1201, "sostenuto", true], [1980, "sostenuto", false], [1560, "sustain", true], [2040, "sustain", false]], "inspect": [60, 61, 90, 91, 96]}, "expect": {"intervals": {"eq": "60=600-1200,1560-2040 61=600-2040 90=1560-2040 91=0-2400 96=0-2400"}, "undamped_from": {"eq": 91}}}
+  ]
+}

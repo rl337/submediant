@@ -1,0 +1,22 @@
+{
+  "id": "taloneth_key_return",
+  "archive": "luthier2_keyboard",
+  "persona": "taloneth",
+  "title": "Check what the score allows on a repeated key",
+  "description": "Taloneth holds C4 against D5 or E5 and schedules a second C4 as the first finger lifts. He checks whether the score allows the repeat a frame before the key could physically reset.",
+  "implementation": "Submit three named key gates to validate_keyboard_notes, with first release at frame 1200. Keep the upper note held at each repeat onset.",
+  "control": "At 200 mm/s a 3 mm return takes 360 frames at 24 kHz. A repeat at 1559 is physically premature under that assumption. At 1199 the key is still occupied.",
+  "validation": "Reject the overlapping repeat and admit touching gates, both 1559 repeats, reset at 1560 and a later attack. This preserves the MOVE20 event-only limitation. The validator does not infer hand reach, finger substitution or reset travel.",
+  "sources": [
+    "src/submediant/struck_string_keyboard.py",
+    "src/submediant/performance_model.py"
+  ],
+  "steps": [
+    {"do": "repeat_key", "with": {"first": 60, "upper": 74, "release": 1200, "repeat": 1199}, "expect": {"admitted": {"eq": false}}},
+    {"do": "repeat_key", "with": {"first": 60, "upper": 74, "release": 1200, "repeat": 1200}, "expect": {"admitted": {"eq": true}}},
+    {"do": "repeat_key", "with": {"first": 60, "upper": 74, "release": 1200, "repeat": 1559}, "expect": {"admitted": {"eq": true}}},
+    {"do": "repeat_key", "with": {"first": 60, "upper": 74, "release": 1200, "repeat": 1560}, "expect": {"admitted": {"eq": true}}},
+    {"do": "repeat_key", "with": {"first": 60, "upper": 76, "release": 1200, "repeat": 1559}, "expect": {"admitted": {"eq": true}}},
+    {"do": "repeat_key", "with": {"first": 60, "upper": 76, "release": 1200, "repeat": 1680}, "expect": {"admitted": {"eq": true}}}
+  ]
+}

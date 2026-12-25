@@ -8,7 +8,7 @@ from dataclasses import dataclass
 
 import numpy as np
 from scipy.ndimage import gaussian_filter1d, median_filter
-from scipy.special import j1, struve
+from scipy.special import j1, jn_zeros, jv, struve
 
 from .component_model import RATE, integer, number, require
 from .wind_acoustics import AirProperties, WindAcousticsConfig
@@ -98,15 +98,68 @@ class PipeBoundary:
         return (impedance-1)/(impedance+1)
 
 
+class MembraneProjection:
+    """Signed modal weights for a uniform impulse on a fixed unit disk.
+
+    Mass per unit area is one. Each row contains the cosine and sine
+    coefficients for one angular order and one positive radial root.
+    A zero patch radius gives the point limit.
+    """
+    implementation_id = "submediant.circular-membrane-projection-v1"
+
+    def project(self, *, distance: float, angle_rad: float, radius: float,
+                angular_order: int, radial_count: int):
+        number(distance, 0., 1., "strike distance")
+        number(radius, 0., 1., "patch radius")
+        require(distance+radius <= 1, "Strike crosses the rim")
+        number(angle_rad, -2*np.pi, 2*np.pi, "strike angle")
+        integer(angular_order, 0, 64, "angular order")
+        integer(radial_count, 1, 128, "radial count")
+        m = angular_order
+        roots = jn_zeros(m, radial_count)
+        norm = np.sqrt((2 if m else 1)/np.pi)/abs(jv(m+1, roots))
+        weights = norm*jv(m, roots*distance)
+        if radius:
+            x = roots*radius
+            weights *= 2*j1(x)/x
+        return np.outer(weights, [np.cos(m*angle_rad), np.sin(m*angle_rad)])
+
+
+@dataclass(frozen=True)
+class SurfaceMark:
+    """One periodic mark in integral surface coordinates, measured in micrometres."""
+    spacing_um: int
+    offset_um: int
+
+    def __post_init__(self):
+        integer(self.spacing_um, 1, 10**12, "mark spacing")
+        integer(self.offset_um, 0, self.spacing_um-1, "mark offset")
+
+
+class SurfaceTravel:
+    """Positions crossed in travel order, excluding departure and including arrival."""
+    implementation_id = "submediant.periodic-surface-travel-v1"
+
+    def crossings(self, mark: SurfaceMark, start_um: int, end_um: int) -> range:
+        require(type(start_um) is int and type(end_um) is int, "Expected integral travel")
+        step = mark.spacing_um if end_um >= start_um else -mark.spacing_um
+        first = start_um + step - (start_um-mark.offset_um) % step
+        return range(first, end_um + (1 if step > 0 else -1), step)
+
+
 class AcousticModelConfig(WindAcousticsConfig):
     """Bind standalone models without changing equipment playback defaults."""
 
+    def get_membrane_projection_class(self): return MembraneProjection
+    def get_surface_travel_class(self): return SurfaceTravel
     def get_stationary_envelope_class(self): return StationaryEnvelope
     def get_split_bow_class(self): return SplitBow
     def get_pipe_boundary_class(self): return PipeBoundary
 
     def configure(self):
         super().configure()
+        self.register(MembraneProjection, self.get_membrane_projection_class(), singleton=True)
+        self.register(SurfaceTravel, self.get_surface_travel_class(), singleton=True)
         self.register(StationaryEnvelope, self.get_stationary_envelope_class(), singleton=True)
         self.register(SplitBow, self.get_split_bow_class(), singleton=True)
         self.register(PipeBoundary, self.get_pipe_boundary_class(), singleton=True)

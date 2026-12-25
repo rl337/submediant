@@ -1,0 +1,22 @@
+{
+  "id": "taloneth_key_loss_clock",
+  "archive": "luthier2_keyboard_study_refine",
+  "persona": "taloneth",
+  "title": "Separate sustained energy from clock error",
+  "description": "Taloneth releases a piano key as the pedal engages. He shifts the pedal one frame late and repeats the comparison at four times the resolution to see which energy change persists.",
+  "implementation": "Use C5 sostenuto availability at release with the pedal held through the observation. Represent a single key by a critically damped MechanicalSystem started on its exponential solution. BridgeSolver advances the same decay at both clocks by scaling mass by the square of the subdivision, damping by the subdivision and initial velocity inversely.",
+  "control": "With 1 mJ at release the analytical energy is exp(−rate × seconds) mJ. Loss is 4/s when open and 84/s under the pad. A late catch closes C4 while the undamped high key stays open. The target after 50 ms is 818.73 or 15.00 microjoules.",
+  "validation": "Check initial energy within 1e−14 J and all 1201 matched samples within 1e−10 J of the exponential at one and four steps per frame. Round final energy to 0.01 microjoules. This checks constant-contact key losses only. RE08 midpoint refinement, changing sustain depth, board and pad work remain archived.",
+  "sources": [
+    "src/submediant/piano_action.py",
+    "src/submediant/piano_equipment.py",
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/struck_string_keyboard.py",
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {"do": "loss_resolution", "with": {"pitch": 60, "capture": 1200, "release": 1200, "open_rate": 4, "pad_rate": 80, "duration_frames": 1200, "factor": 4, "initial_mj": 1.0}, "expect": {"open": {"eq": true}, "initial_error_j": {"lt": 1e-14}, "base_error_j": {"lt": 1e-10}, "fine_error_j": {"lt": 1e-10}, "fine_steps": {"eq": 4800}, "final_uj": {"eq": 818.73}}},
+    {"do": "loss_resolution", "with": {"pitch": 60, "capture": 1201, "release": 1200, "open_rate": 4, "pad_rate": 80, "duration_frames": 1200, "factor": 4, "initial_mj": 1.0}, "expect": {"open": {"eq": false}, "initial_error_j": {"lt": 1e-14}, "base_error_j": {"lt": 1e-10}, "fine_error_j": {"lt": 1e-10}, "fine_steps": {"eq": 4800}, "final_uj": {"eq": 15.0}}},
+    {"do": "loss_resolution", "with": {"pitch": 96, "capture": 1201, "release": 1200, "open_rate": 4, "pad_rate": 80, "duration_frames": 1200, "factor": 4, "initial_mj": 1.0}, "expect": {"open": {"eq": true}, "initial_error_j": {"lt": 1e-14}, "base_error_j": {"lt": 1e-10}, "fine_error_j": {"lt": 1e-10}, "fine_steps": {"eq": 4800}, "final_uj": {"eq": 818.73}}}
+  ]
+}

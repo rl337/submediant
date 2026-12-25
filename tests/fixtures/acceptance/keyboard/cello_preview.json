@@ -1,0 +1,20 @@
+{
+  "id": "taloneth_cello_preview",
+  "archive": "luthier2_playback_budget",
+  "persona": "taloneth",
+  "title": "Keep the effect of tuning a cello body in preview",
+  "description": "Taloneth raises the third cello body resonance from 220 to 232 Hz. He repeats the same bow stroke in a reduced preview and compares the change with the full body.",
+  "implementation": "Render four fresh EquipmentStudio sessions with FamilyEquipmentConfig, 4800-frame notes and velocity 0.45. Count prepared passive body filters during MIDI 57 on string four at bow pressure 0.6.",
+  "control": "Use full-state PCM16 at both settings as independent references for the reduced paths. Compare the two difference vectors too. Check the prepared dimension and require an active edit on each path.",
+  "validation": "Require seven and five filters, 48960 frames and over 14000 changed samples per edit. Require whole-signal relative L2 below 5% at both settings and edit error below 25%. This checks CORE09 fidelity for one gesture. No wall-clock claim.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/bowed_dsp.py",
+    "src/submediant/bowed_equipment.py",
+    "src/submediant/bowed_performance.py"
+  ],
+  "steps": [
+    {"do": "preview_edit", "with": {"instrument": "cello", "first": 220.0, "second": 232.0, "retained": 5, "duration": 4800, "velocity": 0.45, "pitch": 57, "course": 4}, "expect": {"full_count": {"eq": 7}, "preview_count": {"eq": 5}, "frames": {"eq": 48960}, "full_change": {"gt": 14000}, "preview_change": {"gt": 14000}, "signal_error": {"lt": 0.05}, "edit_error": {"lt": 0.25}}}
+  ]
+}

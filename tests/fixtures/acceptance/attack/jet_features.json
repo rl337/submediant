@@ -1,0 +1,60 @@
+{
+  "id": "taloneth_jet_features",
+  "archive": "luthier2_jet_phase",
+  "persona": "taloneth",
+  "title": "Retain the sign of a weak jet component in noise",
+  "description": "Taloneth takes a short noisy air sample and reverses its polarity. He checks whether the strength of a selected component stays the same while both signed components follow the reversal.",
+  "implementation": "JetQuadrature.measure fits 1310 Hz over a 288-frame prefix of synthetic Gaussian velocity at 48 kHz. Measure the coefficient vector length and both signed components divided by RMS.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Solve the two-column least squares problem independently by matrix factorization. A projection assuming whole cycles must miss a coefficient by over 1e−4 m/s on each fractional-cycle trace.",
+  "validation": "Require 288 measured frames, amplitude and RMS errors below 1e−10 m/s and normalized signed component errors below 1e−10. This tests the RE18 and RE19 feature inputs. The external timing forecasts and pooled verdicts remain unchanged.",
+  "steps": [
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 17, "block_frames": 288, "polarity": 1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    },
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 17, "block_frames": 41, "polarity": 1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    },
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 17, "block_frames": 41, "polarity": -1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    },
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 29, "block_frames": 288, "polarity": 1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    },
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 29, "block_frames": 41, "polarity": 1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    },
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 29, "block_frames": 41, "polarity": -1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    },
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 131, "block_frames": 288, "polarity": 1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    },
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 131, "block_frames": 41, "polarity": 1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    },
+    {
+      "do": "velocity_phase",
+      "with": {"rate_hz": 48000, "frequency_hz": 1310, "frames": 288, "seed": 131, "block_frames": 41, "polarity": -1},
+      "expect": {"frames": {"eq": 288}, "amplitude_error": {"lt": 1e-10}, "direction_error": {"lt": 1e-10}, "rms_error": {"lt": 1e-10}, "naive_error": {"gt": 0.0001}}
+    }
+  ]
+}

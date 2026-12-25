@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_slide_travel",
+  "archive": "luthier2_wind_gesture",
+  "persona": "taloneth",
+  "title": "Check tuning along a slide movement",
+  "description": "Taloneth moves a slide 35 mm in 40 ms. He pauses at five equally spaced marks to check the three lowest resonances before playing the final note.",
+  "implementation": "Prescribe two equal cylindrical legs to BoreSolver.impedance at each mark, extending each by 8.75 mm per interval. Interpolate local maxima on a 0.5 Hz grid with the same foot resistance as the isolated valve routes.",
+  "control": "Odd quarter waves at 344 m/s predict a fundamental moving from 200 to 172 Hz. Substituting the final length at every mark misses all four earlier tunings.",
+  "validation": "At each mark require all three frequency estimates within 0.005 Hz and normalized peak magnitudes above 8.9. These MOVE24 snapshots exclude wave travel during motion, lip changes and tongue release.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.215, 0.215], "radius_m": 0.006, "grid_hz": [20.25, 1100, 0.5], "reference_hz": [200.0, 600.0, 1000.0], "offset_hz": 0},
+      "expect": {"error_hz": {"lt": 0.005}, "peak_gain": {"gt": 8.9}}
+    },
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.22375, 0.22375], "radius_m": 0.006, "grid_hz": [20.25, 1100, 0.5], "reference_hz": [192.17877094972067, 576.536312849162, 960.8938547486033], "offset_hz": 0},
+      "expect": {"error_hz": {"lt": 0.005}, "peak_gain": {"gt": 8.9}}
+    },
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.2325, 0.2325], "radius_m": 0.006, "grid_hz": [20.25, 1100, 0.5], "reference_hz": [184.94623655913978, 554.8387096774194, 924.7311827956989], "offset_hz": 0},
+      "expect": {"error_hz": {"lt": 0.005}, "peak_gain": {"gt": 8.9}}
+    },
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.24125, 0.24125], "radius_m": 0.006, "grid_hz": [20.25, 1100, 0.5], "reference_hz": [178.23834196891193, 534.7150259067357, 891.1917098445596], "offset_hz": 0},
+      "expect": {"error_hz": {"lt": 0.005}, "peak_gain": {"gt": 8.9}}
+    },
+    {
+      "do": "endpoint_modes",
+      "with": {"lengths_m": [0.25, 0.25], "radius_m": 0.006, "grid_hz": [20.25, 1100, 0.5], "reference_hz": [172.0, 516.0, 860.0], "offset_hz": 0},
+      "expect": {"error_hz": {"lt": 0.005}, "peak_gain": {"gt": 8.9}}
+    }
+  ]
+}

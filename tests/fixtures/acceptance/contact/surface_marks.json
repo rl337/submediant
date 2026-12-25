@@ -1,0 +1,126 @@
+{
+  "id": "taloneth_surface_marks",
+  "archive": "luthier2_defect",
+  "persona": "taloneth",
+  "title": "Keep surface marks fixed through a reversal",
+  "description": "Taloneth holds the stylus down as a marked surface speeds up, stops for 1800 frames and reverses. He checks that a mark never fires at rest or twice at a turn.",
+  "implementation": "SurfaceTravel.crossings returns marks in travel order for each span of constant speed. The probe maps the signed distances to the first frame reaching each mark at 24 kHz.",
+  "control": "The regular marks are 1200 micrometres apart. Their intervals halve from 1200 to 600 frames at double speed. A separate six-micrometre stride crosses two marks in one frame and returns through zero.",
+  "validation": "Require exact frame, coordinate in micrometres and direction for each crossing across all listed partitions. Count arrival and exclude departure. Continuous contact retains the final reverse mark that the archived pressure gate suppresses. This excludes switch and stylus dynamics.",
+  "sources": [
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "track_surface",
+      "with": {
+        "spacing_um": 1200,
+        "offset_um": 840,
+        "segments": [
+          [
+            3000,
+            1
+          ],
+          [
+            2400,
+            2
+          ],
+          [
+            1800,
+            0
+          ],
+          [
+            4800,
+            -1
+          ]
+        ],
+        "blocks": [
+          1,
+          127,
+          512,
+          12000
+        ]
+      },
+      "expect": {
+        "events": {
+          "eq": "840@840+,2040@2040+,3120@3240+,3720@4440+,4320@5640+,4920@6840+,8160@6840-,9360@5640-,10560@4440-,11760@3240-"
+        },
+        "partitions_match": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "track_surface",
+      "with": {
+        "spacing_um": 1200,
+        "offset_um": 764,
+        "segments": [
+          [
+            3000,
+            1
+          ],
+          [
+            2400,
+            2
+          ],
+          [
+            1800,
+            0
+          ],
+          [
+            4800,
+            -1
+          ]
+        ],
+        "blocks": [
+          1,
+          127,
+          512,
+          12000
+        ]
+      },
+      "expect": {
+        "events": {
+          "eq": "764@764+,1964@1964+,3082@3164+,3682@4364+,4282@5564+,4882@6764+,8236@6764-,9436@5564-,10636@4364-,11836@3164-"
+        },
+        "partitions_match": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "track_surface",
+      "with": {
+        "spacing_um": 3,
+        "offset_um": 0,
+        "segments": [
+          [
+            1,
+            6
+          ],
+          [
+            1,
+            0
+          ],
+          [
+            2,
+            -6
+          ]
+        ],
+        "blocks": [
+          1,
+          4
+        ]
+      },
+      "expect": {
+        "events": {
+          "eq": "1@3+,1@6+,3@3-,3@0-,4@-3-,4@-6-"
+        },
+        "partitions_match": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

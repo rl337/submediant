@@ -199,3 +199,43 @@ Reviewed [user stories](../../.cursor/skills/user-stories/SKILL.md),
 [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md).
 The existing control and scope requirements apply. Added navigation to
 these examples without changing the workflow or evaluation criteria.
+
+## Fifth migration and skill review
+
+From `028f7bd`, 22 stages add 98 steps across 18 newly represented entries.
+The [guide](../guides/luthier2-acceptance.md) covers specific claims from 85
+entries in 113 stages and 643 steps. Sixteen entries still lack a stage.
+
+| Area | Stages | Steps | Scope and controls |
+|---|---:|---:|---|
+| Contact | 2 | 12 | Compare signed disk averages with direct integration. Trace marks through rest, reversal and several crossings per frame. |
+| Corpus | 2 | 8 | Pin complete WAV bytes. Reject one changed bit, a wrong clock, cross-role reuse and reserved reads. No private files are required or requalified. |
+| Wind attacks | 6 | 28 | Check reed slope, static compression, stopped resonances, interference, early RMS and signed quadrature against synthetic controls. These inputs alone cannot validate an attack forecast. |
+| Pipe and reed | 6 | 29 | Observe passive peaks, fingerings, slide positions, a side branch and flow under supplied aperture and pressure changes. The pressure drop is prescribed. |
+| Keyboard and preview | 6 | 21 | Check repeat gates, binary pedals, soft shift and constant-contact loss. Compare the whole signal and the effect of each construction edit independently. |
+
+Two opt-in [acoustic providers](../../src/submediant/luthier_acoustic_models.py)
+restore reusable calculations from the [HIT03](luthier2-contact-results.md#hit03--finite-tom-strike)
+and [BODY03](luthier2-defect.md) studies. [Pajupilli](luthier2-sources.md#pajupilli)
+at `066976b` and [jaxdiffmodal](luthier2-sources.md#jaxdiffmodal) at
+`6980979` motivated separating strike footprint from coupling.
+`MembraneProjection` handles the fixed disk and its point limit.
+[DustyTable](luthier2-sources.md#dustytable) at `95db756` motivated
+position-based events. `SurfaceTravel` enumerates periodic marks for
+prescribed motion with continuous contact. Neither changes playback defaults.
+The [substitution tests](../../tests/test_acceptance.py) reject point-only
+strikes, fixed forward steps, unsigned phase features and re-pinning a
+replacement recording.
+
+The Cedar preview again missed the edit criterion despite a small total
+signal error. Local relative edit errors were 57.7% for Cedar and 0.55%
+for cello against a 25% limit. Keep the [historical verdicts](luthier2-playback-budget.md).
+Check that both paths change, leaving exact counts of changed PCM samples
+as observations sensitive to quantization. These stages make no timing claim.
+
+Reviewed [user stories](../../.cursor/skills/user-stories/SKILL.md),
+[acceptance tests](../../.cursor/skills/acceptance-tests/SKILL.md),
+[Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md) and
+[DI ownership](../../.cursor/skills/di-config-ownership/SKILL.md).
+Added navigation to the new control examples. The existing procedures
+cover the new provider hooks, evidence limits and independent comparisons.
