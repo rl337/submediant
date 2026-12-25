@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_stopped_controls",
+  "archive": "luthier2_reference_holdout",
+  "persona": "taloneth",
+  "title": "Repeat a stopped cello note",
+  "description": "Taloneth keeps the bow on one string and moves up one to four semitones from D. He repeats both sounds in a fresh session to check that the difference is reproducible.",
+  "implementation": "ReferenceVoiceConfig supplies dry ReferenceVoices for the cello control pair. Compare raw arrays before filtering or level matching.",
+  "control": "A repeated identical gesture in a separate session must match sample for sample. A renderer ignoring the edited control would fail the relative difference test.",
+  "validation": "Require nonzero finite one-second signals at 24 kHz, identical fresh repeats and relative L2 change above 1e−5. This checks the native REF14/16 inputs only. Private calibration and transfer scores remain outside this test.",
+  "sources": [
+    "src/submediant/luthier_reference_voices.py",
+    "src/submediant/luthier_reference_config.py"
+  ],
+  "steps": [
+    {
+      "do": "dry_pair",
+      "with": {"voice": "cello", "first": {"pitch": 50, "velocity": 0.82, "string": 3}, "second": {"pitch": 51, "velocity": 0.82, "string": 3}},
+      "expect": {"frames": {"eq": 24000}, "nonzero": {"eq": true}, "repeatable": {"eq": true}, "different": {"eq": true}, "relative_change": {"gt": 1e-05}}
+    },
+    {
+      "do": "dry_pair",
+      "with": {"voice": "cello", "first": {"pitch": 50, "velocity": 0.82, "string": 3}, "second": {"pitch": 52, "velocity": 0.82, "string": 3}},
+      "expect": {"frames": {"eq": 24000}, "nonzero": {"eq": true}, "repeatable": {"eq": true}, "different": {"eq": true}, "relative_change": {"gt": 1e-05}}
+    },
+    {
+      "do": "dry_pair",
+      "with": {"voice": "cello", "first": {"pitch": 50, "velocity": 0.82, "string": 3}, "second": {"pitch": 53, "velocity": 0.82, "string": 3}},
+      "expect": {"frames": {"eq": 24000}, "nonzero": {"eq": true}, "repeatable": {"eq": true}, "different": {"eq": true}, "relative_change": {"gt": 1e-05}}
+    },
+    {
+      "do": "dry_pair",
+      "with": {"voice": "cello", "first": {"pitch": 50, "velocity": 0.82, "string": 3}, "second": {"pitch": 54, "velocity": 0.82, "string": 3}},
+      "expect": {"frames": {"eq": 24000}, "nonzero": {"eq": true}, "repeatable": {"eq": true}, "different": {"eq": true}, "relative_change": {"gt": 1e-05}}
+    }
+  ]
+}

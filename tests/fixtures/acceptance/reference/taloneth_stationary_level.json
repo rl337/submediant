@@ -1,0 +1,55 @@
+{
+  "id": "taloneth_stationary_level",
+  "archive": "luthier2_reference_control",
+  "persona": "taloneth",
+  "title": "Preserve constant gain while removing narrow peaks",
+  "description": "Taloneth starts with flat and boosted responses. He adds narrow errors to both and checks that the gain survives even at the band edges.",
+  "implementation": "StationaryEnvelope.estimate processes a copy of the calibration ratio at 5 Hz spacing from DC through 12 kHz.",
+  "control": "Use the known 0 and +6 dB targets before adding ±12 dB lines at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.",
+  "validation": "Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 1e−10 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.",
+  "sources": [
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 0, "shaped": false, "spacing_hz": 0},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 0, "shaped": false, "spacing_hz": 120},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 0, "shaped": false, "spacing_hz": 220},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 0, "shaped": false, "spacing_hz": 390},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 6, "shaped": false, "spacing_hz": 0},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 6, "shaped": false, "spacing_hz": 120},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 6, "shaped": false, "spacing_hz": 220},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 6, "shaped": false, "spacing_hz": 390},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    }
+  ]
+}

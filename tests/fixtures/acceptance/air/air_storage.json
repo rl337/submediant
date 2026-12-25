@@ -1,0 +1,95 @@
+{
+  "id": "taloneth_air_storage",
+  "archive": "luthier2_reed_geometry",
+  "persona": "taloneth",
+  "title": "Distinguish trapped air from blade motion",
+  "description": "Taloneth pairs equal static volumes of air and blade compliance. He probes either branch alone, both together and neither, then checks the calculated response near blade resonance.",
+  "implementation": "ReedSolver.admittance adds the cone and blade responses. Each frequency also runs with the blade replaced by its equivalent static volume.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "The P74a reference solves displacement and velocity simultaneously at unit pressure. Normalize by angular frequency times the air compliance of 0.4 cm³. A rigid blade must agree with the static control.",
+  "validation": "Require complex error within 1e−10 on all 16 rows. With blade motion, static error must exceed 0.01 and separation must exceed unity at 900 Hz. This measures admittance only.",
+  "steps": [
+    {
+      "do": "blade_loading",
+      "with": {"hz": 150, "resonance_hz": 900, "damping": 0.12, "tip_m3": 0.0, "blade_m3_pa": 0.0, "reference": [0.0, 0.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"lte": 1e-10}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 150, "resonance_hz": 900, "damping": 0.12, "tip_m3": 0.0, "blade_m3_pa": 2.816837930412836e-12, "reference": [0.04224685463039869, 1.026833272266635], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"gt": 0.01}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 150, "resonance_hz": 900, "damping": 0.12, "tip_m3": 4e-07, "blade_m3_pa": 0.0, "reference": [0.0, 1.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"lte": 1e-10}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 150, "resonance_hz": 900, "damping": 0.12, "tip_m3": 4e-07, "blade_m3_pa": 2.816837930412836e-12, "reference": [0.04224685463039869, 2.026833272266635], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"gt": 0.01}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 650, "resonance_hz": 900, "damping": 0.12, "tip_m3": 0.0, "blade_m3_pa": 0.0, "reference": [0.0, 0.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"lte": 1e-10}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 650, "resonance_hz": 900, "damping": 0.12, "tip_m3": 0.0, "blade_m3_pa": 2.816837930412836e-12, "reference": [0.6694829250476882, 1.8477537995440116], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"gt": 0.01}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 650, "resonance_hz": 900, "damping": 0.12, "tip_m3": 4e-07, "blade_m3_pa": 0.0, "reference": [0.0, 1.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"lte": 1e-10}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 650, "resonance_hz": 900, "damping": 0.12, "tip_m3": 4e-07, "blade_m3_pa": 2.816837930412836e-12, "reference": [0.6694829250476882, 2.8477537995440114], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"gt": 0.01}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 900, "resonance_hz": 900, "damping": 0.12, "tip_m3": 0.0, "blade_m3_pa": 0.0, "reference": [0.0, 0.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"lte": 1e-10}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 900, "resonance_hz": 900, "damping": 0.12, "tip_m3": 0.0, "blade_m3_pa": 2.816837930412836e-12, "reference": [4.166666666666667, 0.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"gt": 0.01}, "separation": {"gt": 1.0}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 900, "resonance_hz": 900, "damping": 0.12, "tip_m3": 4e-07, "blade_m3_pa": 0.0, "reference": [0.0, 1.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"lte": 1e-10}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 900, "resonance_hz": 900, "damping": 0.12, "tip_m3": 4e-07, "blade_m3_pa": 2.816837930412836e-12, "reference": [4.166666666666667, 1.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"gt": 0.01}, "separation": {"gt": 1.0}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 1250, "resonance_hz": 900, "damping": 0.12, "tip_m3": 0.0, "blade_m3_pa": 0.0, "reference": [0.0, 0.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"lte": 1e-10}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 1250, "resonance_hz": 900, "damping": 0.12, "tip_m3": 0.0, "blade_m3_pa": 2.816837930412836e-12, "reference": [0.3421698528333252, -0.9536400528039897], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"gt": 0.01}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 1250, "resonance_hz": 900, "damping": 0.12, "tip_m3": 4e-07, "blade_m3_pa": 0.0, "reference": [0.0, 1.0], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"lte": 1e-10}}
+    },
+    {
+      "do": "blade_loading",
+      "with": {"hz": 1250, "resonance_hz": 900, "damping": 0.12, "tip_m3": 4e-07, "blade_m3_pa": 2.816837930412836e-12, "reference": [0.3421698528333252, 0.04635994719601033], "scale_m3_pa": 2.816837930412836e-12},
+      "expect": {"normalized_error": {"lte": 1e-10}, "static_error": {"gt": 0.01}}
+    }
+  ]
+}

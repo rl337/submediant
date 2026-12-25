@@ -1,0 +1,32 @@
+{
+  "id": "pete_attack_boundary",
+  "archive": "luthier2_room",
+  "persona": "pete",
+  "title": "Tell a repeated note from a spread chord",
+  "description": "Pete plays a second note on a different string exactly at the grouping limit, then later or on the same string. He wants a repeated attack to start its own group.",
+  "implementation": "GroupedRoom and PerformanceRoom select absorption from a dry and lively pair. RoomCaptureCompiler compiles the direct and six reflected paths for a fixed omni microphone.",
+  "control": "At one-second intervals the chord selects 0.2 absorption. Separate attacks with a short median interval select 0.65.",
+  "validation": "Require grouping at 30 ms on distinct strings. At 31 ms or on one repeated string require the early band gains to differ from the grouped treatment while propagation delays stay fixed.",
+  "sources": [
+    "src/submediant/luthier_room.py",
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/room_capture.py"
+  ],
+  "steps": [
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 1000, "offsets_ms": [0, 30], "voices": [1, 2]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.2}, "baseline_error": {"gt": 0.001}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 1000, "offsets_ms": [0, 31], "voices": [1, 2]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.65}, "baseline_error": {"gt": 0.001}, "grouped_error": {"gt": 0.001}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 1000, "offsets_ms": [0, 30], "voices": [1, 1]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.65}, "baseline_error": {"gt": 0.001}, "grouped_error": {"gt": 0.001}}
+    }
+  ]
+}

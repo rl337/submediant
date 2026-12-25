@@ -125,3 +125,43 @@ verify relevance. Python 3.13.18 rejected the invented flag and unknown ID.
 The harness tests exercise a misspelled metric before rendering and a declared
 metric absent at runtime. The planning sample supports adoption for this
 workflow only.
+
+## Third migration and skill review
+
+Base `56e2c58`. The [generated guide](../guides/luthier2-acceptance.md)
+now includes 36 additional stages and 234 additional steps. One of the nine
+air stages extends an already covered archive entry. Count distinct archive
+IDs separately from stage totals. A first stage need not reproduce a whole
+historical experiment.
+
+| Area | Added stages | Steps | Scope and controls |
+|---|---:|---:|---|
+| Hammer and wire | 9 | 80 | Contrast midpoint with continuous integration, preserve the reset limitation and distinguish padded or windowed tails. Include synthetic modal and wire controls. |
+| Strings | 6 | 47 | Exercise scheduled faults and Cedar gesture histories. Sweep switch weights offline. Preserve four W01 misses and the CORE05 phase failures. |
+| Air column | 9 | 48 | Check both sections at an area change, vent extrema, aperture flow and terminal loads. Retain the failed plain-end correction. |
+| Room | 4 | 25 | Check grouped wall gains and delays, then stationary signed patch responses. No moving-source or full microphone rendering claim. |
+| Reference | 8 | 34 | Check synthetic envelopes, first bow arrivals and native dry inputs. Repeat pairs in reverse order in a separate session. No qualification of private transfers. |
+
+Reviewed [user stories](../../.cursor/skills/user-stories/SKILL.md),
+[acceptance tests](../../.cursor/skills/acceptance-tests/SKILL.md) and
+[Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md). The
+existing requirements cover independent comparators, source ownership and
+scoped verdicts. Add navigation to the new adverse controls. Keep the
+procedure and flags unchanged. No material skill rewrite or isolated skill
+evaluation in this batch.
+
+Fresh review found that rendering A then B twice could reward a call counter.
+It also found that a matched outlet alone could bypass the junction, a
+positive arbitrary impulse could pass a lower error bound and a delayed
+unfiltered trace could imitate a filter tail. The revised controls reverse
+the order, propagate through the lead, bound the fresh impulse and test
+waveform distances against both alternatives. The switch sweep now uses
+actual absolute starts and explicitly excludes scheduled rendering from
+its offline claim. [Harness regressions](../../tests/test_acceptance.py)
+inject an omitted lead, a substituted filter, a call counter and an
+ungrouped room selector.
+
+Open work includes progressive reed contact, the moving-wire intervention,
+the switch optimizer and repeatable external calibration. The current
+checks of resting-wire error, transition feasibility and native inputs
+cannot close those questions.

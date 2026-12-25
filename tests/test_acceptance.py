@@ -140,3 +140,42 @@ class AcceptanceTests(unittest.TestCase):
         story = next(s for s in read_stories() if s.id == "taloneth_ride_blocks")
         with self.assertRaisesRegex(AssertionError, "ride_contributes"):
             new_runner(Control).run(story)
+
+    def test_adverse_controls_catch_plausible_substitutions(self):
+        import numpy as np
+        from acceptance.hammer import HammerSessions
+        from acceptance.reference import ReferenceSessions
+        from submediant.luthier_equipment import PerformanceRoom
+        from submediant.wind_acoustics import BoreSolver
+
+        class IgnoreLead(BoreSolver):
+            def impedance(self, sections, hz, load_pa_s_m3):
+                return super().impedance(sections[-1:], hz, load_pa_s_m3)
+
+        class WindowedOnly(HammerSessions):
+            def resolve(self, factor, lowpass, equiripple):
+                return super().resolve(factor, lowpass, False)
+
+        class CountCalls:
+            calls = 0
+
+            def pluck(self, **kwargs):
+                self.calls += 1
+                return np.full(24000, float(self.calls))
+
+        class OrderOnly(ReferenceSessions):
+            def open(self): return CountCalls()
+
+        class Control(AcceptanceConfig):
+            def get_grouped_room_class(self): return PerformanceRoom
+            def get_bore_solver_class(self): return IgnoreLead
+            def get_hammer_sessions_class(self): return WindowedOnly
+            def get_reference_sessions_class(self): return OrderOnly
+
+        stories = {s.id: s for s in read_stories()}
+        for key, metric in (("taloneth_contact_tail", "windowed_difference"),
+                            ("taloneth_dry_unison", "repeatable"),
+                            ("taloneth_air_area_step", "reflection_error"),
+                            ("pete_attack_boundary", "grouped_absorption")):
+            with self.subTest(story=key), self.assertRaisesRegex(AssertionError, metric):
+                new_runner(Control).run(stories[key])

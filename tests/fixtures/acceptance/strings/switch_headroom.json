@@ -1,0 +1,72 @@
+{
+  "id": "taloneth_switch_headroom",
+  "archive": "luthier2_minimax",
+  "persona": "taloneth",
+  "title": "Check whether a switch has enough lookahead",
+  "description": "Taloneth gathers both recordings before choosing a switch time. He totals the weight that could move while staying under the step limit, then shortens the available window until a full transition is impossible.",
+  "implementation": "StringSessions resolves fresh family and fault guitar candidate factories. Apply SmoothSwitch weights offline at each absolute start to two independent filtered recordings. This measures the envelope separately from scheduled playback. For each upcoming sample divide one tenth of the abrupt contribution by the absolute history difference and cap at 1/120. A zero difference admits the full cap.",
+  "control": "With only 119 samples even a free transition has capacity below one. Check the incumbent cosine against the independently archived CORE05 relative counts.",
+  "validation": "Require capacity above one at all 320 RE06 positions with 480 frames of lookahead and below one on the short control. This checks offline feasibility on live histories only. The optimizer and its achieved peak remain archived.",
+  "sources": [
+    "src/submediant/luthier_fault.py",
+    "src/submediant/luthier_strings.py",
+    "src/submediant/luthier_family_config.py"
+  ],
+  "steps": [
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 9}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "loss", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 13}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "exciter", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 5}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "noise", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 32}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "structure", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 30}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 10}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "loss", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 14}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "exciter", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 9}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "noise", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 31}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "structure", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 32}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 119, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "min_capacity": {"lt": 1}}
+    }
+  ]
+}

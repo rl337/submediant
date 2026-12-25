@@ -1,0 +1,195 @@
+{
+  "id": "taloneth_damper_nodes",
+  "archive": "luthier2_damper",
+  "persona": "taloneth",
+  "title": "Hear which partials escape a stationary damper",
+  "description": "Taloneth launches each partial alone and changes both pad location and pressure. He checks whether a pad at a node leaves that partial ringing.",
+  "implementation": "MechanicalSystem models four three-gram modes with a shared velocity port. BridgeSolver.compile advances the passive system over 1,200 frames with each prescribed contact resistance.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "control": "Compare with zero resistance at all three locations. A uniform loss would damp both even modes at mid-string. HIT05 provides independent continuous integration targets.",
+  "validation": "At half, quarter and eighth length, measure the launched mode’s amplitude decay from its energy after 50 ms. Match all four open, half and full contact rates to the published thousandth per second and cap step gain at 1e−10 of initial energy. This covers a steady pad only.",
+  "steps": [
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 1500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 3000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0.03, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 6500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0.03, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0.03, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 7500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0.03, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 3000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0.06, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 11500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0.06, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0.06, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 12498}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [1.0, 0.0, -1.0, -0.0], "resistance": 0.06, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 3000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 1500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 3000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0.03, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 3998}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0.03, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 6998}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0.03, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 4999}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0.03, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 3000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0.06, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 6494}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0.06, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 11992}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0.06, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 7495}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.707106781186547, 1.0, 0.707106781186548, 0.0], "resistance": 0.06, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 3000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 1500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 3000}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0.03, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2232}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0.03, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 4499}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0.03, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 6765}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0.03, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 7998}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0.06, "launch": [1, 0, 0, 0], "frames": 1200, "receiver": 0},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 2963}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0.06, "launch": [0, 1, 0, 0], "frames": 1200, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 6995}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0.06, "launch": [0, 0, 1, 0], "frames": 1200, "receiver": 2},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 11027}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [110, 220, 330, 440], "mass_kg": 0.003, "free_rates": [1.5, 2, 2.5, 3], "weights": [0.38268343236509, 0.707106781186547, 0.923879532511287, 1.0], "resistance": 0.06, "launch": [0, 0, 0, 1], "frames": 1200, "receiver": 3},
+      "expect": {"peak_gain": {"lte": 1e-10}, "receiver_rate_milli_per_s": {"eq": 12991}}
+    }
+  ]
+}

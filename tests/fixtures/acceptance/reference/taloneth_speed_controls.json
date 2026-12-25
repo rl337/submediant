@@ -1,0 +1,21 @@
+{
+  "id": "taloneth_speed_controls",
+  "archive": "luthier2_reference_holdout",
+  "persona": "taloneth",
+  "title": "Replay a faster turntable",
+  "description": "Taloneth changes the platter from 33⅓ to 45 rpm while holding the random seed fixed. He repeats both sounds in a fresh session to check that the difference is reproducible.",
+  "implementation": "ReferenceVoiceConfig supplies dry ReferenceVoices for the surface control pair. Compare raw arrays before filtering or level matching.",
+  "control": "A repeated identical gesture in a separate session must match sample for sample. A renderer ignoring the edited control would fail the relative difference test.",
+  "validation": "Require nonzero finite one-second signals at 24 kHz, identical fresh repeats and relative L2 change above 1e−5. This checks the native REF14/16 inputs only. Private calibration and transfer scores remain outside this test.",
+  "sources": [
+    "src/submediant/luthier_reference_voices.py",
+    "src/submediant/luthier_reference_config.py"
+  ],
+  "steps": [
+    {
+      "do": "dry_pair",
+      "with": {"voice": "surface", "first": {"rpm": 33.333333333333336, "seed": 17}, "second": {"rpm": 45, "seed": 17}},
+      "expect": {"frames": {"eq": 24000}, "nonzero": {"eq": true}, "repeatable": {"eq": true}, "different": {"eq": true}, "relative_change": {"gt": 1e-05}}
+    }
+  ]
+}

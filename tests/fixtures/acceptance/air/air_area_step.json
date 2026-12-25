@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_air_area_step",
+  "archive": "luthier2_trombone",
+  "persona": "taloneth",
+  "title": "Measure reflection at a sudden bore change",
+  "description": "Taloneth connects a narrow, matching or wide outgoing tube to the same lead and checks the pressure that returns to the player.",
+  "implementation": "BoreSolver.impedance propagates through both cylinders with a matched outlet. Removing the round-trip phase in the lead gives reflected and transmitted pressure for a 1 Pa incident wave.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Independent continuity of pressure and volume flow predicts pressure pairs (0.6, 1.6), (0, 1) and (−0.6, 0.4) at area ratios 0.25, 1 and 4. Equal area must not reflect.",
+  "validation": "At 215 and 860 Hz require both complex pressure errors below 1e−10 Pa and absolute power mismatch below 1e−16 W. This isolates the one-sided stationary XA08 junction. It excludes simultaneous opposing waves and slide motion.",
+  "steps": [
+    {
+      "do": "area_step",
+      "with": {"radius_m": 0.006, "outlet_m": 0.003, "hz": 215, "length_m": 0.4, "reflected": 0.6, "transmitted": 1.6},
+      "expect": {"reflection_error": {"lt": 1e-10}, "transmission_error": {"lt": 1e-10}, "power_error_w": {"lt": 1e-16}}
+    },
+    {
+      "do": "area_step",
+      "with": {"radius_m": 0.006, "outlet_m": 0.003, "hz": 860, "length_m": 0.4, "reflected": 0.6, "transmitted": 1.6},
+      "expect": {"reflection_error": {"lt": 1e-10}, "transmission_error": {"lt": 1e-10}, "power_error_w": {"lt": 1e-16}}
+    },
+    {
+      "do": "area_step",
+      "with": {"radius_m": 0.006, "outlet_m": 0.006, "hz": 215, "length_m": 0.4, "reflected": 0.0, "transmitted": 1.0},
+      "expect": {"reflection_error": {"lt": 1e-10}, "transmission_error": {"lt": 1e-10}, "power_error_w": {"lt": 1e-16}}
+    },
+    {
+      "do": "area_step",
+      "with": {"radius_m": 0.006, "outlet_m": 0.006, "hz": 860, "length_m": 0.4, "reflected": 0.0, "transmitted": 1.0},
+      "expect": {"reflection_error": {"lt": 1e-10}, "transmission_error": {"lt": 1e-10}, "power_error_w": {"lt": 1e-16}}
+    },
+    {
+      "do": "area_step",
+      "with": {"radius_m": 0.006, "outlet_m": 0.012, "hz": 215, "length_m": 0.4, "reflected": -0.6, "transmitted": 0.4},
+      "expect": {"reflection_error": {"lt": 1e-10}, "transmission_error": {"lt": 1e-10}, "power_error_w": {"lt": 1e-16}}
+    },
+    {
+      "do": "area_step",
+      "with": {"radius_m": 0.006, "outlet_m": 0.012, "hz": 860, "length_m": 0.4, "reflected": -0.6, "transmitted": 0.4},
+      "expect": {"reflection_error": {"lt": 1e-10}, "transmission_error": {"lt": 1e-10}, "power_error_w": {"lt": 1e-16}}
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "id": "taloneth_contact_rejection",
+  "archive": "luthier2_contact",
+  "persona": "taloneth",
+  "title": "Suppress high-frequency leakage at equal delay",
+  "description": "Taloneth compares the original and alternate filters at each available hammer clock. He checks the lowest and highest frequencies separately and keeps both paths aligned.",
+  "implementation": "HammerSessions resolves HammerContact and EquirippleContact through fresh configurations. Measure both coefficient sequences with the analytical response of the bin average.",
+  "sources": [
+    "src/submediant/piano_hammer.py",
+    "src/submediant/luthier_contact.py",
+    "src/submediant/luthier_decimation.py"
+  ],
+  "control": "Use the original windowed filter at every rate and require symmetric coefficients on both paths. Returning the original filter on both paths yields no improvement.",
+  "validation": "On the C01 10 Hz grid through internal Nyquist, improve worst combined rejection from 14 kHz by at least 6 dB. Require FIR deviation through 8 kHz at most 0.30 dB and delay of eight output frames on both paths. The transition band and audibility are outside this check.",
+  "steps": [
+    {
+      "do": "contact_spectrum",
+      "with": {"factor": 2, "step_hz": 10, "pass_hz": 8000, "stop_hz": 14000},
+      "expect": {"factor": {"eq": 2}, "linear_phase": {"eq": true}, "delay_frames": {"eq": 8}, "baseline_delay_frames": {"eq": 8}, "improvement_db": {"gte": 6}, "pass_error_db": {"lte": 0.3}}
+    },
+    {
+      "do": "contact_spectrum",
+      "with": {"factor": 4, "step_hz": 10, "pass_hz": 8000, "stop_hz": 14000},
+      "expect": {"factor": {"eq": 4}, "linear_phase": {"eq": true}, "delay_frames": {"eq": 8}, "baseline_delay_frames": {"eq": 8}, "improvement_db": {"gte": 6}, "pass_error_db": {"lte": 0.3}}
+    },
+    {
+      "do": "contact_spectrum",
+      "with": {"factor": 8, "step_hz": 10, "pass_hz": 8000, "stop_hz": 14000},
+      "expect": {"factor": {"eq": 8}, "linear_phase": {"eq": true}, "delay_frames": {"eq": 8}, "baseline_delay_frames": {"eq": 8}, "improvement_db": {"gte": 6}, "pass_error_db": {"lte": 0.3}}
+    },
+    {
+      "do": "contact_spectrum",
+      "with": {"factor": 16, "step_hz": 10, "pass_hz": 8000, "stop_hz": 14000},
+      "expect": {"factor": {"eq": 16}, "linear_phase": {"eq": true}, "delay_frames": {"eq": 8}, "baseline_delay_frames": {"eq": 8}, "improvement_db": {"gte": 6}, "pass_error_db": {"lte": 0.3}}
+    }
+  ]
+}

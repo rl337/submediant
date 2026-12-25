@@ -1,0 +1,26 @@
+{
+  "id": "pete_patch_null",
+  "archive": "luthier2_direction",
+  "persona": "pete",
+  "title": "Cancel two opposing patches on the centerline",
+  "description": "Pete places two patches equally far from the microphone. He reverses one and checks for silence, then restores its direction and checks for double amplitude.",
+  "implementation": "RoomCaptureCompiler supplies direct distances, gains and delays with reflections disabled. The adapter sums the two signed phasors at the microphone.",
+  "control": "Equal distances predict zero or twice one patch by symmetry.",
+  "validation": "For the stationary BODY04 geometry require relative complex error below 1e−9 against independent spherical spreading at 137, 681 and 2100 Hz and delay error below 1e−10 frame. Check the normalized amplitude to ten decimals at 2100 Hz.",
+  "sources": [
+    "src/submediant/room_capture.py",
+    "src/submediant/room_capture_model.py"
+  ],
+  "steps": [
+    {
+      "do": "patch_response",
+      "with": {"center_m": 0.0, "half_span_m": 0.125, "sign": -1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "level_ratio": {"eq": 0}}
+    },
+    {
+      "do": "patch_response",
+      "with": {"center_m": 0.0, "half_span_m": 0.125, "sign": 1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "level_ratio": {"eq": 2}}
+    }
+  ]
+}

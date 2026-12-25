@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_stationary_shape",
+  "archive": "luthier2_reference_control",
+  "persona": "taloneth",
+  "title": "Recover a broad spectral shape between harmonics",
+  "description": "Taloneth hides a smooth response under alternating peaks and dips. He checks the recovered response across the full spectrum and on a separate harmonic grid.",
+  "implementation": "StationaryEnvelope.estimate processes a copy of the calibration ratio at 5 Hz spacing from DC through 12 kHz.",
+  "control": "Use the known two-term sinusoidal curve before adding ±12 dB lines at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.",
+  "validation": "Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 0.25 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.",
+  "sources": [
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 0, "shaped": true, "spacing_hz": 120},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 0.25}, "unseen_rms": {"lte": 0.25}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 0, "shaped": true, "spacing_hz": 220},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 0.25}, "unseen_rms": {"lte": 0.25}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    },
+    {
+      "do": "stationary_gain",
+      "with": {"constant_db": 0, "shaped": true, "spacing_hz": 390},
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 0.25}, "unseen_rms": {"lte": 0.25}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+    }
+  ]
+}

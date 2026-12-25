@@ -1,0 +1,56 @@
+{
+  "id": "pete_patch_delay",
+  "archive": "luthier2_direction",
+  "persona": "pete",
+  "title": "Follow the null as the source moves off axis",
+  "description": "Pete moves a stationary pair to four positions around the centerline. He checks how the two arrival distances change cancellation at three frequencies.",
+  "implementation": "RoomCaptureCompiler supplies direct distances, gains and delays with reflections disabled. The adapter sums the two signed phasors at the microphone.",
+  "control": "Compare the resolved pair with a single center source driven by the sum of both velocities.",
+  "validation": "For the stationary BODY04 geometry require relative complex error below 1e−9 against independent spherical spreading at 137, 681 and 2100 Hz and delay error below 1e−10 frame. Require lower error than the collapsed control at every frequency. Moving-source Doppler remains outside scope.",
+  "sources": [
+    "src/submediant/room_capture.py",
+    "src/submediant/room_capture_model.py"
+  ],
+  "steps": [
+    {
+      "do": "patch_response",
+      "with": {"center_m": -0.5, "half_span_m": 0.125, "sign": -1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "least_improvement": {"gt": 0}}
+    },
+    {
+      "do": "patch_response",
+      "with": {"center_m": -0.5, "half_span_m": 0.125, "sign": 1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "least_improvement": {"gt": 0}}
+    },
+    {
+      "do": "patch_response",
+      "with": {"center_m": -0.25, "half_span_m": 0.125, "sign": -1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "least_improvement": {"gt": 0}}
+    },
+    {
+      "do": "patch_response",
+      "with": {"center_m": -0.25, "half_span_m": 0.125, "sign": 1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "least_improvement": {"gt": 0}}
+    },
+    {
+      "do": "patch_response",
+      "with": {"center_m": 0.25, "half_span_m": 0.125, "sign": -1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "least_improvement": {"gt": 0}}
+    },
+    {
+      "do": "patch_response",
+      "with": {"center_m": 0.25, "half_span_m": 0.125, "sign": 1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "least_improvement": {"gt": 0}}
+    },
+    {
+      "do": "patch_response",
+      "with": {"center_m": 0.5, "half_span_m": 0.125, "sign": -1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "least_improvement": {"gt": 0}}
+    },
+    {
+      "do": "patch_response",
+      "with": {"center_m": 0.5, "half_span_m": 0.125, "sign": 1, "frequencies_hz": [137, 681, 2100]},
+      "expect": {"worst_error": {"lt": 1e-09}, "delay_error": {"lt": 1e-10}, "least_improvement": {"gt": 0}}
+    }
+  ]
+}

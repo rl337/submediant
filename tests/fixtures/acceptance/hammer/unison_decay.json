@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_unison_decay",
+  "archive": "luthier2_unison",
+  "persona": "taloneth",
+  "title": "Separate common decay from lingering opposition",
+  "description": "Taloneth starts both wires at equal speed. He reverses the second launch and checks whether the same bridge lets the opposing motion ring longer.",
+  "implementation": "BridgeSolver.compile supplies the passive state transition. MechanicalSystem.energy sets the initial energy for the effective decay measurement.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "control": "Equal and opposite velocities cancel at the common port for exact unison. Detune by 0.7 Hz to break the cancellation. Use HIT04 analytical targets for both launches.",
+  "validation": "Require 150 ms decay rates of 9.500 and 1.500 per second at unison and 8.813 and 1.631 per second with detuning, rounded to thousandths. Limit step gain to 1e−10 of initial energy.",
+  "steps": [
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [220, 220], "mass_kg": 0.003, "free_rates": [1.5, 1.5], "weights": [1, 1], "resistance": 0.024, "launch": [0.7071067811865475, 0.7071067811865475], "frames": 3600, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "rate_milli_per_s": {"eq": 9500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [220, 220], "mass_kg": 0.003, "free_rates": [1.5, 1.5], "weights": [1, 1], "resistance": 0.024, "launch": [0.7071067811865475, -0.7071067811865475], "frames": 3600, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "rate_milli_per_s": {"eq": 1500}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [220, 220.7], "mass_kg": 0.003, "free_rates": [1.5, 1.5], "weights": [1, 1], "resistance": 0.024, "launch": [0.7071067811865475, 0.7071067811865475], "frames": 3600, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "rate_milli_per_s": {"eq": 8813}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [220, 220.7], "mass_kg": 0.003, "free_rates": [1.5, 1.5], "weights": [1, 1], "resistance": 0.024, "launch": [0.7071067811865475, -0.7071067811865475], "frames": 3600, "receiver": 1},
+      "expect": {"peak_gain": {"lte": 1e-10}, "rate_milli_per_s": {"eq": 1631}}
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_air_clearance",
+  "archive": "luthier2_clearance",
+  "persona": "taloneth",
+  "title": "Reverse a free reed with an open side gap",
+  "description": "Taloneth compares flow through the tip alone with flow through both the tip and sides at three prescribed clearances. He reverses the pressure to check the direction.",
+  "implementation": "ReedSolver.flow evaluates the main opening, a parallel path and the combined area independently at imposed pressure.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Freeze the tip and side areas from the AIR06 closed-form slit integral at 600 Pa for 25, 50 and 100 µm gaps. Each tip-only magnitude must differ from its full-area reference.",
+  "validation": "Check the signed tip and total flow to the nearest nL/s against kinetic pressure balance. Require parallel residual at most 1e−12 m³/s. The supplied areas are inputs. This verifies static flow only and makes no claim for onset or bend.",
+  "steps": [
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": 600, "area_m2": 4.313929067567059e-07, "extra_m2": 2.8363540344412156e-06},
+      "expect": {"flow_nl_s": {"eq": 103335232}, "main_nl_s": {"eq": 13641842}, "parallel_error_m3_s": {"lte": 1e-12}}
+    },
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": -600, "area_m2": 4.313929067567059e-07, "extra_m2": 2.8363540344412156e-06},
+      "expect": {"flow_nl_s": {"eq": -103335232}, "main_nl_s": {"eq": -13641842}, "parallel_error_m3_s": {"lte": 1e-12}}
+    },
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": 600, "area_m2": 4.437339743585113e-07, "extra_m2": 3.19090919931655e-06},
+      "expect": {"flow_nl_s": {"eq": 114937509}, "main_nl_s": {"eq": 14032100}, "parallel_error_m3_s": {"lte": 1e-12}}
+    },
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": -600, "area_m2": 4.437339743585113e-07, "extra_m2": 3.19090919931655e-06},
+      "expect": {"flow_nl_s": {"eq": -114937509}, "main_nl_s": {"eq": -14032100}, "parallel_error_m3_s": {"lte": 1e-12}}
+    },
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": 600, "area_m2": 4.899998367346666e-07, "extra_m2": 4.192290931533525e-06},
+      "expect": {"flow_nl_s": {"eq": 148067035}, "main_nl_s": {"eq": 15495155}, "parallel_error_m3_s": {"lte": 1e-12}}
+    },
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": -600, "area_m2": 4.899998367346666e-07, "extra_m2": 4.192290931533525e-06},
+      "expect": {"flow_nl_s": {"eq": -148067035}, "main_nl_s": {"eq": -15495155}, "parallel_error_m3_s": {"lte": 1e-12}}
+    }
+  ]
+}

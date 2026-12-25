@@ -1,0 +1,77 @@
+{
+  "id": "taloneth_contact_tail",
+  "archive": "luthier2_contact",
+  "persona": "taloneth",
+  "title": "Keep the entire filtered release",
+  "description": "Taloneth repeats a strong blow at low, middle and high pitches. He compares each filtered trace with the unfiltered blow and checks that no impulse is cut off at release.",
+  "implementation": "HammerSessions uses the high-rate HammerContact without filtering and the EquirippleContact path with filtering enabled. Both return mean forces at 24 kHz.",
+  "sources": [
+    "src/submediant/piano_hammer.py",
+    "src/submediant/luthier_contact.py",
+    "src/submediant/luthier_decimation.py"
+  ],
+  "control": "The unfiltered force at the same clock supplies the original impulse. Compare the complete waveform separately with a raw blow padded by eight frames at both ends and the original windowed filter at equal delay.",
+  "validation": "Require relative L2 distance greater than 1e−5 from each control, exactly sixteen additional bins and relative impulse error at most 1e−12 for all twelve C01 blows.",
+  "steps": [
+    {
+      "do": "contact_tail",
+      "with": {"factor": 2, "hz": 110, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 2, "hz": 440, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 2, "hz": 1760, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 4, "hz": 110, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 4, "hz": 440, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 4, "hz": 1760, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 8, "hz": 110, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 8, "hz": 440, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 8, "hz": 1760, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 16, "hz": 110, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 16, "hz": 440, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    },
+    {
+      "do": "contact_tail",
+      "with": {"factor": 16, "hz": 1760, "velocity": 0.8},
+      "expect": {"extra_bins": {"eq": 16}, "impulse_error": {"lte": 1e-12}, "delayed_difference": {"gt": 1e-05}, "windowed_difference": {"gt": 1e-05}}
+    }
+  ]
+}

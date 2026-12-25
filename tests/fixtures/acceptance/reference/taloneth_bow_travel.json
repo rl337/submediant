@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_bow_travel",
+  "archive": "luthier2_reference_control",
+  "persona": "taloneth",
+  "title": "Identify the first return from the bridge",
+  "description": "Taloneth moves the bow twice as far from the bridge. He repeats the stroke at three pressure settings and checks when the first reflected wave changes the signal.",
+  "implementation": "SplitBow.render measures the incident bridge wave for a 240 Hz string at 24 kHz. Each short render starts with fresh state.",
+  "control": "The 96-frame delay splits at one eighth or one quarter. The first change follows two short trips and one tick. First amplitudes use exact rational evaluation of the STK bow table at speed 0.13.",
+  "validation": "Require arrivals at frames 12 and 24, first changes at 25 and 49, first velocity within 1e−13 and an identical 500-frame prefix. This verifies the IR06 timing and initial conditions only. The original complete STK captures remain private.",
+  "sources": [
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "bridge_arrival",
+      "with": {"pressure_cc": 32, "position": 0.125, "first_velocity": 0.049347555062992245},
+      "expect": {"arrival": {"eq": 12}, "return_frame": {"eq": 25}, "first_error": {"lte": 1e-13}, "prefix_repeats": {"eq": true}}
+    },
+    {
+      "do": "bridge_arrival",
+      "with": {"pressure_cc": 32, "position": 0.25, "first_velocity": 0.049347555062992245},
+      "expect": {"arrival": {"eq": 24}, "return_frame": {"eq": 49}, "first_error": {"lte": 1e-13}, "prefix_repeats": {"eq": true}}
+    },
+    {
+      "do": "bridge_arrival",
+      "with": {"pressure_cc": 64, "position": 0.125, "first_velocity": 0.0761655233784479},
+      "expect": {"arrival": {"eq": 12}, "return_frame": {"eq": 25}, "first_error": {"lte": 1e-13}, "prefix_repeats": {"eq": true}}
+    },
+    {
+      "do": "bridge_arrival",
+      "with": {"pressure_cc": 64, "position": 0.25, "first_velocity": 0.0761655233784479},
+      "expect": {"arrival": {"eq": 24}, "return_frame": {"eq": 49}, "first_error": {"lte": 1e-13}, "prefix_repeats": {"eq": true}}
+    },
+    {
+      "do": "bridge_arrival",
+      "with": {"pressure_cc": 96, "position": 0.125, "first_velocity": 0.12394279976936008},
+      "expect": {"arrival": {"eq": 12}, "return_frame": {"eq": 25}, "first_error": {"lte": 1e-13}, "prefix_repeats": {"eq": true}}
+    },
+    {
+      "do": "bridge_arrival",
+      "with": {"pressure_cc": 96, "position": 0.25, "first_velocity": 0.12394279976936008},
+      "expect": {"arrival": {"eq": 24}, "return_frame": {"eq": 49}, "first_error": {"lte": 1e-13}, "prefix_repeats": {"eq": true}}
+    }
+  ]
+}

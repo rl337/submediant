@@ -1,0 +1,31 @@
+{
+  "id": "taloneth_fresh_strike_limit",
+  "archive": "luthier2_restrike",
+  "persona": "taloneth",
+  "title": "Detect when a fresh strike cannot represent a second blow",
+  "description": "Taloneth repeats a blow just as the wire crosses its resting position. He checks whether the resting-wire calculation misses the impulse measured for each direction of travel.",
+  "implementation": "HammerContact.force integrates the unshifted resting-wire impact. Summing the binned force and dividing by the sample rate gives impulse in newton seconds.",
+  "sources": [
+    "src/submediant/piano_hammer.py",
+    "src/submediant/luthier_contact.py"
+  ],
+  "control": "Use the frozen HIT01 continuous moving-wire targets at −0.4 and +0.4 m/s. Compare the same fresh strike with both targets at each pitch.",
+  "validation": "Require fresh impulse within 5e−11 N·s of the published HIT01 resting-wire baseline, more than 2% relative error against every negative-velocity target and more than 1% against each positive-velocity target. This documents the limitation of the reset control. The moving-wire intervention remains archived.",
+  "steps": [
+    {
+      "do": "hammer_reset",
+      "with": {"hz": 110, "velocity": 0.6, "fresh_ns": 0.0277404191, "opposing_ns": 0.0298358058, "following_ns": 0.0282622303},
+      "expect": {"fresh_error_ns": {"lte": 5e-11}, "opposing_error": {"gt": 0.02}, "following_error": {"gt": 0.01}}
+    },
+    {
+      "do": "hammer_reset",
+      "with": {"hz": 220, "velocity": 0.6, "fresh_ns": 0.0243612294, "opposing_ns": 0.0236425404, "following_ns": 0.0248808881},
+      "expect": {"fresh_error_ns": {"lte": 5e-11}, "opposing_error": {"gt": 0.02}, "following_error": {"gt": 0.01}}
+    },
+    {
+      "do": "hammer_reset",
+      "with": {"hz": 440, "velocity": 0.6, "fresh_ns": 0.0209694073, "opposing_ns": 0.0198879531, "following_ns": 0.0187505543},
+      "expect": {"fresh_error_ns": {"lte": 5e-11}, "opposing_error": {"gt": 0.02}, "following_error": {"gt": 0.01}}
+    }
+  ]
+}

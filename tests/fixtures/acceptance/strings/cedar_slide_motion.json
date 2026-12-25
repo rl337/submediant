@@ -1,0 +1,47 @@
+{
+  "id": "taloneth_cedar_slide_motion",
+  "archive": "luthier2_slide",
+  "persona": "taloneth",
+  "title": "Distinguish a bend from a moving finger",
+  "description": "Taloneth travels five semitones up and down a string in one slide and in five linked steps. He repeats the same pitches by bending and checks whether finger movement is still scheduled.",
+  "implementation": "ExpressiveCedarBank builds Cedar release pitch knots and handling events. The observer samples pitch_phase and counts the first frame beyond each half-semitone threshold.",
+  "control": "The matched bend passes all five pitch thresholds but must schedule no movement. Freeze the native movement times separately from pitch thresholds.",
+  "validation": "After the 480-frame lead, require P30 threshold frames 75, 225, 375, 525 and 675. The original single slide schedules movement once at entry and the linked slide at 150-frame intervals. This measures native handling only. The archived interior loss pulses are outside the check.",
+  "sources": [
+    "src/submediant/cedar_native.py",
+    "src/submediant/string_handling.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 45, "end": 50, "lead": 480, "travel": 750, "segments": 1, "velocity": 0.5},
+      "expect": {"pitch_thresholds": {"eq": "75 225 375 525 675"}, "movement_frames": {"eq": "0"}, "final_pitch": {"eq": 50}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 45, "end": 50, "lead": 480, "travel": 750, "segments": 5, "velocity": 0.5},
+      "expect": {"pitch_thresholds": {"eq": "75 225 375 525 675"}, "movement_frames": {"eq": "0 150 300 450 600"}, "final_pitch": {"eq": 50}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 45, "end": 50, "lead": 480, "travel": 750, "segments": 0, "velocity": 0.5},
+      "expect": {"pitch_thresholds": {"eq": "75 225 375 525 675"}, "movement_frames": {"eq": "none"}, "final_pitch": {"eq": 50}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 50, "end": 45, "lead": 480, "travel": 750, "segments": 1, "velocity": 0.5},
+      "expect": {"pitch_thresholds": {"eq": "75 225 375 525 675"}, "movement_frames": {"eq": "0"}, "final_pitch": {"eq": 45}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 50, "end": 45, "lead": 480, "travel": 750, "segments": 5, "velocity": 0.5},
+      "expect": {"pitch_thresholds": {"eq": "75 225 375 525 675"}, "movement_frames": {"eq": "0 150 300 450 600"}, "final_pitch": {"eq": 45}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 50, "end": 45, "lead": 480, "travel": 750, "segments": 0, "velocity": 0.5},
+      "expect": {"pitch_thresholds": {"eq": "75 225 375 525 675"}, "movement_frames": {"eq": "none"}, "final_pitch": {"eq": 45}}
+    }
+  ]
+}

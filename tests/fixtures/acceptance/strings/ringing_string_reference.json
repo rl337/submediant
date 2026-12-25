@@ -1,0 +1,37 @@
+{
+  "id": "taloneth_ringing_string_reference",
+  "archive": "luthier2_landing",
+  "persona": "taloneth",
+  "title": "Measure natural decay before touching the string",
+  "description": "Taloneth releases an open string from rest and listens to the second partial. He measures the energy lost over three milliseconds at four different ages before attributing any extra loss to a landing finger.",
+  "implementation": "GuitarPhysicsCompiler supplies frequency and decay for the unloaded steel-six scale from ModelingRequest. A two-state matrix exponential advances the measured mode for the free-decay comparison.",
+  "control": "Use the closed-form free response frozen in STR02 at dec7828, with 0.1 mm initial displacement and zero initial speed. Test all four phases to expose a hidden reset to the original displacement.",
+  "validation": "Require the compiled frequency rounded to 164853 mHz. Check incoming and final energies at ages 0, 18, 36 and 54 frames to the nearest pJ. This validates the free comparator only. Finger resistance and pick separation remain archived.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py",
+    "src/submediant/physical_modeler.py"
+  ],
+  "steps": [
+    {
+      "do": "free_partial",
+      "with": {"course": 1, "fret": 0, "harmonic": 2, "displacement_mm": 0.1, "age": 0, "interval": 72},
+      "expect": {"frequency_millihz": {"eq": 164853}, "incoming_pj": {"eq": 11818971}, "remaining_pj": {"eq": 11617805}}
+    },
+    {
+      "do": "free_partial",
+      "with": {"course": 1, "fret": 0, "harmonic": 2, "displacement_mm": 0.1, "age": 18, "interval": 72},
+      "expect": {"frequency_millihz": {"eq": 164853}, "incoming_pj": {"eq": 11801142}, "remaining_pj": {"eq": 11602328}}
+    },
+    {
+      "do": "free_partial",
+      "with": {"course": 1, "fret": 0, "harmonic": 2, "displacement_mm": 0.1, "age": 36, "interval": 72},
+      "expect": {"frequency_millihz": {"eq": 164853}, "incoming_pj": {"eq": 11720319}, "remaining_pj": {"eq": 11525130}}
+    },
+    {
+      "do": "free_partial",
+      "with": {"course": 1, "fret": 0, "harmonic": 2, "displacement_mm": 0.1, "age": 54, "interval": 72},
+      "expect": {"frequency_millihz": {"eq": 164853}, "incoming_pj": {"eq": 11637656}, "remaining_pj": {"eq": 11441901}}
+    }
+  ]
+}

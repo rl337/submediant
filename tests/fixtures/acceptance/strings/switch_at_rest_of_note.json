@@ -1,0 +1,67 @@
+{
+  "id": "taloneth_switch_at_rest_of_note",
+  "archive": "luthier2_fault",
+  "persona": "taloneth",
+  "title": "Keep both histories through a mid-note change",
+  "description": "Taloneth plucks two open strings separately. While each note rings he changes one property at a time, then checks the transition and the tail against independent recordings of both conditions.",
+  "implementation": "StringSessions resolves fresh family and fault guitar candidate factories. FaultBank switches filtered histories while SmoothSwitch supplies the weights.",
+  "control": "Splice the two static histories abruptly at frame 601. Compare the scheduled output with a sine-squared envelope and replay it in 337-frame blocks.",
+  "validation": "Recover the ten W01 peak step reductions to 0.01 percentage point and match the full envelope within 1e−14 full scale. Require exact tail, block, mint and seed replay. Six of ten met the original 90% target. The refutation stands, including the worsening under tuning drift on string four.",
+  "sources": [
+    "src/submediant/luthier_fault.py",
+    "src/submediant/luthier_strings.py",
+    "src/submediant/luthier_family_config.py"
+  ],
+  "steps": [
+    {
+      "do": "condition_switch",
+      "with": {"course": 1, "seed": 17, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 64.18}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 1, "seed": 17, "domain": "loss", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 99.29}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 1, "seed": 17, "domain": "exciter", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 88.87}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 1, "seed": 17, "domain": "noise", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 99.14}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 1, "seed": 17, "domain": "structure", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 98.29}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 4, "seed": 41, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": -1084.12}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 4, "seed": 41, "domain": "loss", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 99.31}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 4, "seed": 41, "domain": "exciter", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 88.4}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 4, "seed": 41, "domain": "noise", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 97.99}}
+    },
+    {
+      "do": "condition_switch",
+      "with": {"course": 4, "seed": 41, "domain": "structure", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "start": 601, "span": 480, "block": 337},
+      "expect": {"changed": {"eq": true}, "mint_unchanged": {"eq": true}, "repeatable": {"eq": true}, "partition_error": {"eq": 0}, "mix_error": {"lte": 1e-14}, "tail_matches": {"eq": true}, "step_reduction_percent": {"eq": 99.46}}
+    }
+  ]
+}

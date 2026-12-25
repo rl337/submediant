@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_air_vent",
+  "archive": "luthier2_vent",
+  "persona": "taloneth",
+  "title": "Distinguish a register vent from a flared bore",
+  "description": "Taloneth opens a register vent while holding the other fingers still. He repeats the test on a widening tube of the same length and compares the first two peaks and dips.",
+  "implementation": "BoreSolver.impedance joins five cylinders and four chimney branches. ReedSolver.admittance supplies passive inlet loading with zero blade compliance.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Frozen WIND04 nodal flow balance solves six pressures simultaneously on a 0.5 Hz grid. Keep the second and fourth holes open and the third closed.",
+  "validation": "Check the first two strict peaks and dips from 50.125 through 2399.625 Hz within one bin and the complex impedance at each within 1e−7 relative. This excludes partial vent opening and active oscillation.",
+  "steps": [
+    {
+      "do": "vent_extrema",
+      "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radii_m": [0.008, 0.008, 0.008, 0.008, 0.008], "ports": [false, true, false, true], "chimney_m": 0.015, "hole_radius_m": 0.004, "start_hz": 50.125, "step_hz": 0.5, "bins": 4700, "loading_m3_pa": 0.0, "reference": [[319.125, 868519600.9522052, 116219667.27491462], [789.625, 22255964.226749666, 2356079.629972148], [607.625, 23793.55304795545, -3510.2718517318117], [901.625, 212474.13954863048, 6406.308836890786]]},
+      "expect": {"frequency_error_hz": {"lte": 0.5}, "complex_error": {"lte": 1e-07}}
+    },
+    {
+      "do": "vent_extrema",
+      "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radii_m": [0.008, 0.009000000000000001, 0.01, 0.011, 0.012], "ports": [false, true, false, true], "chimney_m": 0.015, "hole_radius_m": 0.004, "start_hz": 50.125, "step_hz": 0.5, "bins": 4700, "loading_m3_pa": 0.0, "reference": [[330.625, 255203528.44251558, 31254955.498635292], [733.125, 11023184.871128079, 1424432.067297568], [564.625, 67472.129105563, -4825.773056463273], [838.125, 306860.1914221061, 42650.74728772605]]},
+      "expect": {"frequency_error_hz": {"lte": 0.5}, "complex_error": {"lte": 1e-07}}
+    },
+    {
+      "do": "vent_extrema",
+      "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radii_m": [0.008, 0.008, 0.008, 0.008, 0.008], "ports": [true, true, false, true], "chimney_m": 0.015, "hole_radius_m": 0.004, "start_hz": 50.125, "step_hz": 0.5, "bins": 4700, "loading_m3_pa": 0.0, "reference": [[570.125, 326395739.2690745, 67689321.89116168], [816.625, 50714380.75373495, 2617573.418877796], [681.125, 173791.12336550144, -6236.561446685893], [969.125, 337736.8206919989, -10907.576119139485]]},
+      "expect": {"frequency_error_hz": {"lte": 0.5}, "complex_error": {"lte": 1e-07}}
+    },
+    {
+      "do": "vent_extrema",
+      "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radii_m": [0.008, 0.009000000000000001, 0.01, 0.011, 0.012], "ports": [true, true, false, true], "chimney_m": 0.015, "hole_radius_m": 0.004, "start_hz": 50.125, "step_hz": 0.5, "bins": 4700, "loading_m3_pa": 0.0, "reference": [[542.125, 82497518.19620849, 8520109.706034843], [768.625, 27942718.889534377, 1383355.1251500677], [626.625, 419890.02611257473, 7456.592659543323], [907.125, 425023.209301588, 12081.571048013117]]},
+      "expect": {"frequency_error_hz": {"lte": 0.5}, "complex_error": {"lte": 1e-07}}
+    }
+  ]
+}

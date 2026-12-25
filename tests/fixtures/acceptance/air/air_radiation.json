@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_air_radiation",
+  "archive": "luthier2_bell_load",
+  "persona": "taloneth",
+  "title": "Distinguish a baffled opening from an approximate pipe end",
+  "description": "Taloneth compares the same tube with an ideal opening, a baffle and a plain end. He checks whether the approximate plain end can meet the intended acoustic length correction.",
+  "implementation": "PipeBoundary.reflection supplies the exit load. BoreSolver.impedance propagates through the 430 mm cylinder. Removing the round trip recovers the normalized resistance and reactance scaled by (ka)² and ka respectively.",
+  "sources": [
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "control": "The compact piston predicts coefficients 0.5 and 8/(3π). The plain end uses half the resistance and 70 percent of piston reactance. The archived unflanged target of 0.6133 radii is a distinct adverse check.",
+  "validation": "Apply the WIND08 limit of 0.01 to both scaled coefficients across 96 bins. The plain end meets its approximation but misses the archived end correction. Require passive reflection and scaled inversion error at most 1e−9. No microphone comparison or physical bell fit.",
+  "steps": [
+    {
+      "do": "terminal_sweep",
+      "with": {"mode": "NONE", "length_m": 0.43, "radius_m": 0.008, "start_hz": 22.5, "step_hz": 5, "bins": 96, "resistance": 0, "end_correction": 0, "bias": 0.0},
+      "expect": {"inversion_error": {"lte": 1e-09}, "max_reflection": {"lte": 1.0}, "resistance_error": {"lt": 0.01}, "reactance_error": {"lt": 0.01}}
+    },
+    {
+      "do": "terminal_sweep",
+      "with": {"mode": "BUFFLE", "length_m": 0.43, "radius_m": 0.008, "start_hz": 22.5, "step_hz": 5, "bins": 96, "resistance": 0.5, "end_correction": 0.8488263631567752, "bias": 0.0},
+      "expect": {"inversion_error": {"lte": 1e-09}, "max_reflection": {"lte": 1.0}, "resistance_error": {"lt": 0.01}, "reactance_error": {"lt": 0.01}}
+    },
+    {
+      "do": "terminal_sweep",
+      "with": {"mode": "PIPE", "length_m": 0.43, "radius_m": 0.008, "start_hz": 22.5, "step_hz": 5, "bins": 96, "resistance": 0.25, "end_correction": 0.5941784542097426, "bias": 0.0},
+      "expect": {"inversion_error": {"lte": 1e-09}, "max_reflection": {"lte": 1.0}, "resistance_error": {"lt": 0.01}, "reactance_error": {"lt": 0.01}}
+    },
+    {
+      "do": "terminal_sweep",
+      "with": {"mode": "PIPE", "length_m": 0.43, "radius_m": 0.008, "start_hz": 22.5, "step_hz": 5, "bins": 96, "resistance": 0.25, "end_correction": 0.6133, "bias": 0.0},
+      "expect": {"inversion_error": {"lte": 1e-09}, "max_reflection": {"lte": 1.0}, "resistance_error": {"lt": 0.01}, "reactance_error": {"gt": 0.01}}
+    }
+  ]
+}

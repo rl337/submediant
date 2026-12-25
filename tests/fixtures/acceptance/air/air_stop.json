@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_air_stop",
+  "archive": "luthier2_reed_resolution",
+  "persona": "taloneth",
+  "title": "Detect leakage at the reed stop",
+  "description": "Taloneth holds the reed shut and applies two pressures at and above the stop. He adds a small bypass and checks whether flow resumes without lifting the blade.",
+  "implementation": "ReedSolver.flow evaluates the main opening, a parallel path and the combined area independently at imposed pressure.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Compare the sealed path with a bypass of 1.5 percent of a 1 mm² resting aperture. Use the independent kinetic pressure balance at 1.2 kg/m³.",
+  "validation": "At 1.15 and 1.30 times 3000 Pa require zero sealed flow and the predicted bypass flow to the nearest nL/s. Require parallel flow residual at most 1e−12 m³/s. This isolates the P74b stop condition and leaves moving contact and harmonics open.",
+  "steps": [
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": 3450, "area_m2": 0.0, "extra_m2": 0.0},
+      "expect": {"flow_nl_s": {"eq": 0}, "main_nl_s": {"eq": 0}, "parallel_error_m3_s": {"lte": 1e-12}}
+    },
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": 3450, "area_m2": 0.0, "extra_m2": 1.5e-08},
+      "expect": {"flow_nl_s": {"eq": 1137431}, "main_nl_s": {"eq": 0}, "parallel_error_m3_s": {"lte": 1e-12}}
+    },
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": 3900, "area_m2": 0.0, "extra_m2": 0.0},
+      "expect": {"flow_nl_s": {"eq": 0}, "main_nl_s": {"eq": 0}, "parallel_error_m3_s": {"lte": 1e-12}}
+    },
+    {
+      "do": "aperture_flow",
+      "with": {"pressure_pa": 3900, "area_m2": 0.0, "extra_m2": 1.5e-08},
+      "expect": {"flow_nl_s": {"eq": 1209339}, "main_nl_s": {"eq": 0}, "parallel_error_m3_s": {"lte": 1e-12}}
+    }
+  ]
+}

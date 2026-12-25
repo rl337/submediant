@@ -6,6 +6,13 @@ from submediant.player_reach import PlayerReachConfig
 from submediant.luthier_family_config import FamilyCandidateConfig
 from submediant.luthier_panel import FiniteWidthBridge
 from submediant.luthier_sparse_bridge import MomentBridge
+from submediant.luthier_equipment import PerformanceRoomConfig
+from submediant.luthier_room import GroupedRoom
+from .air import AirActions
+from .hammer import HammerActions, HammerSessions
+from .reference import ReferenceActions, ReferenceSessions
+from .room import RoomActions
+from .strings import StringActions, StringSessions
 from .bow import BowActions, BowSessions
 from .guitar import GuitarActions
 from .mechanical import MechanicalActions
@@ -15,7 +22,16 @@ from .runner import Runner
 from .wind import WindActions
 
 
-class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig):
+class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig, PerformanceRoomConfig):
+    def get_air_actions_class(self): return AirActions
+    def get_hammer_actions_class(self): return HammerActions
+    def get_hammer_sessions_class(self): return HammerSessions
+    def get_reference_actions_class(self): return ReferenceActions
+    def get_reference_sessions_class(self): return ReferenceSessions
+    def get_grouped_room_class(self): return GroupedRoom
+    def get_room_actions_class(self): return RoomActions
+    def get_string_actions_class(self): return StringActions
+    def get_string_sessions_class(self): return StringSessions
     def get_bow_actions_class(self): return BowActions
     def get_bow_sessions_class(self): return BowSessions
     def get_guitar_actions_class(self): return GuitarActions
@@ -30,6 +46,15 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
 
     def configure(self):
         super().configure()
+        self.register(AirActions, self.get_air_actions_class(), singleton=True)
+        self.register(HammerActions, self.get_hammer_actions_class(), singleton=True)
+        self.register(HammerSessions, self.get_hammer_sessions_class(), singleton=True)
+        self.register(ReferenceActions, self.get_reference_actions_class(), singleton=True)
+        self.register(ReferenceSessions, self.get_reference_sessions_class(), singleton=True)
+        self.register(GroupedRoom, self.get_grouped_room_class(), singleton=True)
+        self.register(RoomActions, self.get_room_actions_class(), singleton=True)
+        self.register(StringActions, self.get_string_actions_class(), singleton=True)
+        self.register(StringSessions, self.get_string_sessions_class(), singleton=True)
         self.register(BowActions, self.get_bow_actions_class(), singleton=True)
         self.register(BowSessions, self.get_bow_sessions_class(), singleton=True)
         self.register(GuitarActions, self.get_guitar_actions_class(), singleton=True)

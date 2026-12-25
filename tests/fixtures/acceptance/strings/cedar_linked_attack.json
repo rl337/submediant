@@ -1,0 +1,47 @@
+{
+  "id": "taloneth_cedar_linked_attack",
+  "archive": "luthier2_legato",
+  "persona": "taloneth",
+  "title": "Join two pitches without a second pick",
+  "description": "Taloneth changes the pitch of a stopped string in each direction. He checks that a long slide, shorter linked slides and a bend each carry one attack through to the last frame.",
+  "implementation": "ExpressiveCedarBank builds Cedar release pitch knots and handling events. The observer samples pitch_phase and counts the first frame beyond each half-semitone threshold. The observer also reads contact events, terminal age and accumulated phase at every sample.",
+  "control": "Sum instantaneous frequencies independently at 24 kHz. A fresh attack at a segment boundary would reset the age, break phase or add an extra contact.",
+  "validation": "For the native MOVE16 slide and bend controls require one pick contact, age 1230 frames, the requested terminal MIDI pitch and phase mismatch below 1e−9 rad. Hammer-ons, pull-offs and mute-position energy remain separate archived trials.",
+  "sources": [
+    "src/submediant/cedar_native.py",
+    "src/submediant/string_handling.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 45, "end": 50, "lead": 480, "travel": 750, "segments": 1, "velocity": 0.5},
+      "expect": {"separate_contacts": {"eq": 1}, "phase_error_rad": {"lt": 1e-09}, "age_end": {"eq": 1230}, "final_pitch": {"eq": 50}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 45, "end": 50, "lead": 480, "travel": 750, "segments": 5, "velocity": 0.5},
+      "expect": {"separate_contacts": {"eq": 1}, "phase_error_rad": {"lt": 1e-09}, "age_end": {"eq": 1230}, "final_pitch": {"eq": 50}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 45, "end": 50, "lead": 480, "travel": 750, "segments": 0, "velocity": 0.5},
+      "expect": {"separate_contacts": {"eq": 1}, "phase_error_rad": {"lt": 1e-09}, "age_end": {"eq": 1230}, "final_pitch": {"eq": 50}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 50, "end": 45, "lead": 480, "travel": 750, "segments": 1, "velocity": 0.5},
+      "expect": {"separate_contacts": {"eq": 1}, "phase_error_rad": {"lt": 1e-09}, "age_end": {"eq": 1230}, "final_pitch": {"eq": 45}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 50, "end": 45, "lead": 480, "travel": 750, "segments": 5, "velocity": 0.5},
+      "expect": {"separate_contacts": {"eq": 1}, "phase_error_rad": {"lt": 1e-09}, "age_end": {"eq": 1230}, "final_pitch": {"eq": 45}}
+    },
+    {
+      "do": "finger_path",
+      "with": {"course": 1, "start": 50, "end": 45, "lead": 480, "travel": 750, "segments": 0, "velocity": 0.5},
+      "expect": {"separate_contacts": {"eq": 1}, "phase_error_rad": {"lt": 1e-09}, "age_end": {"eq": 1230}, "final_pitch": {"eq": 45}}
+    }
+  ]
+}

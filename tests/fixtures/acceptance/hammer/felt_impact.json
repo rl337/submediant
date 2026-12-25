@@ -1,0 +1,56 @@
+{
+  "id": "taloneth_felt_impact",
+  "archive": "luthier2_hammer",
+  "persona": "taloneth",
+  "title": "Resolve a short felt impact without losing impulse",
+  "description": "Taloneth strikes four pitches softly and firmly on a resting wire. He changes the integration method at the same clock rate and checks how closely the shape and area of each force trace match a finer calculation.",
+  "implementation": "PianoHammer.contact_force_newtons supplies the original force. HammerContact.force returns the midpoint observation. Retain 342 complete bins at 24 kHz and pad silence after separation.",
+  "sources": [
+    "src/submediant/piano_hammer.py",
+    "src/submediant/luthier_contact.py"
+  ],
+  "control": "Integrate compression and accumulated impulse independently with DOP853 at relative tolerances 1e−11 and 1e−12, using frozen mass and impedance. The native force error must exceed 0.5%.",
+  "validation": "For each H01 impact at 96 kHz require relative force L2 error no more than half the original error and relative impulse error at most 0.0001. Both reference errors must stay below 1e−7. Exclude reflections, shifted strokes and audio quality.",
+  "steps": [
+    {
+      "do": "hammer_bins",
+      "with": {"hz": 130, "velocity": 0.3, "bins": 342, "mass_kg": 0.010908954345512006, "impedance_kg_s": 2.1923814685367393},
+      "expect": {"clock_hz": {"eq": 96000}, "baseline_error": {"gt": 0.005}, "force_ratio": {"lte": 0.5}, "impulse_error": {"lte": 0.0001}, "reference_delta": {"lt": 1e-07}}
+    },
+    {
+      "do": "hammer_bins",
+      "with": {"hz": 130, "velocity": 0.8, "bins": 342, "mass_kg": 0.010908954345512006, "impedance_kg_s": 2.1923814685367393},
+      "expect": {"clock_hz": {"eq": 96000}, "baseline_error": {"gt": 0.005}, "force_ratio": {"lte": 0.5}, "impulse_error": {"lte": 0.0001}, "reference_delta": {"lt": 1e-07}}
+    },
+    {
+      "do": "hammer_bins",
+      "with": {"hz": 330, "velocity": 0.3, "bins": 342, "mass_kg": 0.009055224136936338, "impedance_kg_s": 2.0349346904639414},
+      "expect": {"clock_hz": {"eq": 96000}, "baseline_error": {"gt": 0.005}, "force_ratio": {"lte": 0.5}, "impulse_error": {"lte": 0.0001}, "reference_delta": {"lt": 1e-07}}
+    },
+    {
+      "do": "hammer_bins",
+      "with": {"hz": 330, "velocity": 0.8, "bins": 342, "mass_kg": 0.009055224136936338, "impedance_kg_s": 2.0349346904639414},
+      "expect": {"clock_hz": {"eq": 96000}, "baseline_error": {"gt": 0.005}, "force_ratio": {"lte": 0.5}, "impulse_error": {"lte": 0.0001}, "reference_delta": {"lt": 1e-07}}
+    },
+    {
+      "do": "hammer_bins",
+      "with": {"hz": 880, "velocity": 0.3, "bins": 342, "mass_kg": 0.0071034482758620685, "impedance_kg_s": 1.8813646383747646},
+      "expect": {"clock_hz": {"eq": 96000}, "baseline_error": {"gt": 0.005}, "force_ratio": {"lte": 0.5}, "impulse_error": {"lte": 0.0001}, "reference_delta": {"lt": 1e-07}}
+    },
+    {
+      "do": "hammer_bins",
+      "with": {"hz": 880, "velocity": 0.8, "bins": 342, "mass_kg": 0.0071034482758620685, "impedance_kg_s": 1.8813646383747646},
+      "expect": {"clock_hz": {"eq": 96000}, "baseline_error": {"gt": 0.005}, "force_ratio": {"lte": 0.5}, "impulse_error": {"lte": 0.0001}, "reference_delta": {"lt": 1e-07}}
+    },
+    {
+      "do": "hammer_bins",
+      "with": {"hz": 1560, "velocity": 0.3, "bins": 342, "mass_kg": 0.005964178482448344, "impedance_kg_s": 1.79713880883481},
+      "expect": {"clock_hz": {"eq": 96000}, "baseline_error": {"gt": 0.005}, "force_ratio": {"lte": 0.5}, "impulse_error": {"lte": 0.0001}, "reference_delta": {"lt": 1e-07}}
+    },
+    {
+      "do": "hammer_bins",
+      "with": {"hz": 1560, "velocity": 0.8, "bins": 342, "mass_kg": 0.005964178482448344, "impedance_kg_s": 1.79713880883481},
+      "expect": {"clock_hz": {"eq": 96000}, "baseline_error": {"gt": 0.005}, "force_ratio": {"lte": 0.5}, "impulse_error": {"lte": 0.0001}, "reference_delta": {"lt": 1e-07}}
+    }
+  ]
+}

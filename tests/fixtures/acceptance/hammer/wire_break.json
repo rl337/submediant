@@ -1,0 +1,47 @@
+{
+  "id": "taloneth_wire_break",
+  "archive": "luthier2_piano_wire",
+  "persona": "taloneth",
+  "title": "Distinguish the steel core from the winding",
+  "description": "Taloneth compares four keys across a synthetic scale break. He tests whether treating the outside diameter as solid steel would overstate the stretch of the wrapped pair.",
+  "implementation": "PianoWire and PianoStringScale keep tuning and line density fixed for each key. The eighth partial is isolated from successive string_bridge_force responses.",
+  "sources": [
+    "src/submediant/piano_string_scale.py",
+    "src/submediant/piano_physical_observation.py",
+    "src/submediant/piano_hammer.py"
+  ],
+  "control": "The two thicker controls intentionally use the equivalent mass diameter for bending. Use pinned second-difference dispersion for each authored diameter. Plain keys use the physical diameter only.",
+  "validation": "For synthetic P78a require the eighth partial to match the prescribed millicent stretches across keys 38–41, within 0.001 cent of the 65536-cell reference at each diameter. The thicker assumption adds about 13.15 and 11.74 cents on the wrapped pair. Require density errors below 1e−10 kg/m. Exclude empirical validation and winding joins.",
+  "steps": [
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 38, "hz": 73.41619197935188, "length_m": 1.45, "mass_kg_m": 0.012370021073509811, "core_m": 0.0012, "tension_n": 560.6297269678046, "partial": 8, "cells": 65536},
+      "expect": {"mass_error_kg_m": {"lt": 1e-10}, "stretch_millicents": {"eq": 9245}, "pitch_error_cents": {"lt": 0.001}}
+    },
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 38, "hz": 73.41619197935188, "length_m": 1.45, "mass_kg_m": 0.012370021073509811, "core_m": 0.0015, "tension_n": 560.4919822288483, "partial": 8, "cells": 65536},
+      "expect": {"mass_error_kg_m": {"lt": 1e-10}, "stretch_millicents": {"eq": 22398}, "pitch_error_cents": {"lt": 0.001}}
+    },
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 39, "hz": 77.78174593052023, "length_m": 1.45, "mass_kg_m": 0.012370021073509811, "core_m": 0.0012, "tension_n": 629.2972944849902, "partial": 8, "cells": 65536},
+      "expect": {"mass_error_kg_m": {"lt": 1e-10}, "stretch_millicents": {"eq": 8241}, "pitch_error_cents": {"lt": 0.001}}
+    },
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 39, "hz": 77.78174593052023, "length_m": 1.45, "mass_kg_m": 0.012370021073509811, "core_m": 0.0015, "tension_n": 629.1595497460339, "partial": 8, "cells": 65536},
+      "expect": {"mass_error_kg_m": {"lt": 1e-10}, "stretch_millicents": {"eq": 19983}, "pitch_error_cents": {"lt": 0.001}}
+    },
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 40, "hz": 82.4068892282175, "length_m": 1.45, "mass_kg_m": 0.008878140839044753, "core_m": 0.0012, "tension_n": 506.9477585242221, "partial": 8, "cells": 65536},
+      "expect": {"mass_error_kg_m": {"lt": 1e-10}, "stretch_millicents": {"eq": 10217}, "pitch_error_cents": {"lt": 0.001}}
+    },
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 41, "hz": 87.30705785825097, "length_m": 1.45, "mass_kg_m": 0.008878140839044753, "core_m": 0.0012, "tension_n": 569.0413222285272, "partial": 8, "cells": 65536},
+      "expect": {"mass_error_kg_m": {"lt": 1e-10}, "stretch_millicents": {"eq": 9109}, "pitch_error_cents": {"lt": 0.001}}
+    }
+  ]
+}

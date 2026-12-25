@@ -1,0 +1,25 @@
+{
+  "id": "taloneth_air_routes",
+  "archive": "luthier2_valve",
+  "persona": "taloneth",
+  "title": "Check a valve at both fully seated positions",
+  "description": "Taloneth switches between the short bypass and the long slide. He checks the complete complex response against one straight pipe of the same total length.",
+  "implementation": "BoreSolver.impedance traverses three cylinders in order. Their common 6 mm radius removes any area mismatch at the joins.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "A wave making a single round trip with foot reflection −0.8 predicts normalized inlet impedance at every sampled frequency. The two path lengths impose distinct phases.",
+  "validation": "Require relative complex L2 error at most 1e−9 and normalized peak magnitude above 8 on the AIR04 grid from 20.25 through 999.75 Hz. This checks endpoint controls only. The original strict peak-bin refutation and intermediate opening questions remain separate.",
+  "steps": [
+    {
+      "do": "single_route",
+      "with": {"lengths_m": [0.31, 0.2, 0.49], "radius_m": 0.006, "start_hz": 20.25, "bins": 1960, "step_hz": 0.5, "reflection": -0.8, "speed_m_s": 344},
+      "expect": {"relative_error": {"lte": 1e-09}, "peak_magnitude": {"gt": 8}}
+    },
+    {
+      "do": "single_route",
+      "with": {"lengths_m": [0.31, 0.4, 0.49], "radius_m": 0.006, "start_hz": 20.25, "bins": 1960, "step_hz": 0.5, "reflection": -0.8, "speed_m_s": 344},
+      "expect": {"relative_error": {"lte": 1e-09}, "peak_magnitude": {"gt": 8}}
+    }
+  ]
+}

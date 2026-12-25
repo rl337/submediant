@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_unison_transfer",
+  "archive": "luthier2_unison",
+  "persona": "taloneth",
+  "title": "Distinguish wire transfer from beating",
+  "description": "Taloneth starts one wire moving while its neighbor rests. He connects the wires through a loss port and repeats the comparison with a slightly detuned neighbor.",
+  "implementation": "MechanicalSystem holds two three-gram oscillators. BridgeSolver.compile advances coupled velocities and displacements at 24 kHz under resistance to the sum of both velocities.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "control": "Zero shared resistance must leave the receiver silent in both tunings. Compare connected energy fractions to the archived HIT04 analytical solution.",
+  "validation": "From a 1.5 mJ launch, require 22.39% and 21.96% of the remaining energy in the receiver after 150 ms, rounded to basis points. Limit step gain to 1e−10 of initial energy. This is a passive system test, separate from piano playback.",
+  "steps": [
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [220, 220], "mass_kg": 0.003, "free_rates": [1.5, 1.5], "weights": [1, 1], "resistance": 0, "launch": [1, 0], "frames": 3600, "receiver": 1},
+      "expect": {"initial_mj": {"eq": 1.5}, "peak_gain": {"lte": 1e-10}, "receiver_fraction_bp": {"eq": 0}, "receiver_rate_milli_per_s": {"eq": "silent"}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [220, 220], "mass_kg": 0.003, "free_rates": [1.5, 1.5], "weights": [1, 1], "resistance": 0.024, "launch": [1, 0], "frames": 3600, "receiver": 1},
+      "expect": {"initial_mj": {"eq": 1.5}, "peak_gain": {"lte": 1e-10}, "receiver_fraction_bp": {"eq": 2239}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [220, 220.7], "mass_kg": 0.003, "free_rates": [1.5, 1.5], "weights": [1, 1], "resistance": 0, "launch": [1, 0], "frames": 3600, "receiver": 1},
+      "expect": {"initial_mj": {"eq": 1.5}, "peak_gain": {"lte": 1e-10}, "receiver_fraction_bp": {"eq": 0}, "receiver_rate_milli_per_s": {"eq": "silent"}}
+    },
+    {
+      "do": "modal_release",
+      "with": {"frequencies_hz": [220, 220.7], "mass_kg": 0.003, "free_rates": [1.5, 1.5], "weights": [1, 1], "resistance": 0.024, "launch": [1, 0], "frames": 3600, "receiver": 1},
+      "expect": {"initial_mj": {"eq": 1.5}, "peak_gain": {"lte": 1e-10}, "receiver_fraction_bp": {"eq": 2196}}
+    }
+  ]
+}

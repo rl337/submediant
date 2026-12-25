@@ -1,0 +1,32 @@
+{
+  "id": "taloneth_wire_core",
+  "archive": "luthier2_piano_scale",
+  "persona": "taloneth",
+  "title": "Change core stiffness while holding line mass fixed",
+  "description": "Taloneth retunes a low A after each core change. He listens for increasing stretch of the eighth partial without a change of mass.",
+  "implementation": "PianoStringScale.properties returns density and bending stiffness. Subtract two string_bridge_force responses to isolate a single undamped partial and infer frequency from successive samples.",
+  "sources": [
+    "src/submediant/piano_string_scale.py",
+    "src/submediant/piano_physical_observation.py",
+    "src/submediant/piano_hammer.py"
+  ],
+  "control": "Keep line mass at 25 g/m. Use the pinned second-difference dispersion at 131072 cells and the frozen XK04 stretch values at three core diameters.",
+  "validation": "Match eighth-partial stretches of 1.545, 4.873 and 11.849 cents rounded to millicents. Limit pitch error to 0.0001 cent and density error to 1e−12 kg/m. Exclude bending loss, axial transfer and listening judgments.",
+  "steps": [
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 33, "hz": 55, "length_m": 1.65, "mass_kg_m": 0.025, "core_m": 0.0009, "tension_n": 823.5328991986571, "partial": 8, "cells": 131072},
+      "expect": {"mass_error_kg_m": {"lt": 1e-12}, "stretch_millicents": {"eq": 1545}, "pitch_error_cents": {"lt": 0.0001}}
+    },
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 33, "hz": 55, "length_m": 1.65, "mass_kg_m": 0.025, "core_m": 0.0012, "tension_n": 823.4824499364964, "partial": 8, "cells": 131072},
+      "expect": {"mass_error_kg_m": {"lt": 1e-12}, "stretch_millicents": {"eq": 4873}, "pitch_error_cents": {"lt": 0.0001}}
+    },
+    {
+      "do": "wire_stretch",
+      "with": {"pitch": 33, "hz": 55, "length_m": 1.65, "mass_kg_m": 0.025, "core_m": 0.0015, "tension_n": 823.376074063712, "partial": 8, "cells": 131072},
+      "expect": {"mass_error_kg_m": {"lt": 1e-12}, "stretch_millicents": {"eq": 11849}, "pitch_error_cents": {"lt": 0.0001}}
+    }
+  ]
+}

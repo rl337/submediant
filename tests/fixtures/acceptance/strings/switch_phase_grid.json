@@ -1,0 +1,67 @@
+{
+  "id": "taloneth_switch_phase_grid",
+  "archive": "luthier2_fade",
+  "persona": "taloneth",
+  "title": "Find changes hidden by a single switch time",
+  "description": "Taloneth tries the same five faults at sixteen phases of each ringing string, early and late in the note. He checks whether a small absolute step can still be larger than the abrupt switch.",
+  "implementation": "StringSessions resolves fresh family and fault guitar candidate factories. Apply SmoothSwitch weights offline at each absolute start to two independent filtered recordings. This measures the envelope separately from scheduled playback. Measure the maximum absolute product of weight increment and simultaneous endpoint difference.",
+  "control": "Use the abrupt difference at each start and the per-group counts frozen by the CORE05 comparison at dec7828. A constant endpoint or unchanged abrupt switch cannot improve the worst step.",
+  "validation": "At 24 kHz, all 320 cosine transitions must cover both endpoints monotonically and stay within 0.0001 full scale. Require lower worst contribution for each group and the archived counts for both 90% reductions and regressions, totaling 185 and 85 respectively. This excludes underlying waveform motion and perceived clicks.",
+  "sources": [
+    "src/submediant/luthier_fault.py",
+    "src/submediant/luthier_strings.py",
+    "src/submediant/luthier_family_config.py"
+  ],
+  "steps": [
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 9}, "worse_than_splice": {"eq": 21}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "loss", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 13}, "worse_than_splice": {"eq": 10}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "exciter", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 5}, "worse_than_splice": {"eq": 12}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "noise", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 32}, "worse_than_splice": {"eq": 0}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 1, "seed": 17, "domain": "structure", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 30}, "worse_than_splice": {"eq": 0}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 10}, "worse_than_splice": {"eq": 19}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "loss", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 14}, "worse_than_splice": {"eq": 13}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "exciter", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 9}, "worse_than_splice": {"eq": 10}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "noise", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 31}, "worse_than_splice": {"eq": 0}}
+    },
+    {
+      "do": "switch_sweep",
+      "with": {"course": 4, "seed": 41, "domain": "structure", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
+      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "largest_step_fs": {"lte": 0.0001}, "smaller_maximum": {"eq": true}, "relative_passes": {"eq": 32}, "worse_than_splice": {"eq": 0}}
+    }
+  ]
+}

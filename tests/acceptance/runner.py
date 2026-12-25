@@ -5,7 +5,12 @@ import re
 from math import isfinite
 from numbers import Real
 
-from . import bow, guitar, mechanical, playback, player, wind
+from . import air, bow, guitar, hammer, mechanical, playback, player, reference, room, strings, wind
+from .air import AirActions
+from .hammer import HammerActions
+from .reference import ReferenceActions
+from .room import RoomActions
+from .strings import StringActions
 from .bow import BowActions
 from .guitar import GuitarActions
 from .mechanical import MechanicalActions
@@ -27,10 +32,15 @@ def matches(actual, op, target):
 
 class Runner:
     def __init__(self, winds: WindActions, limbs: PlayerActions, studio: PlaybackActions,
-                 bridge: MechanicalActions, strings: GuitarActions, contact: BowActions):
+                 bridge: MechanicalActions, guitars: GuitarActions, contact: BowActions,
+                 pipes: AirActions, keys: HammerActions, voices: ReferenceActions,
+                 space: RoomActions, handling: StringActions):
         self.domains = ((winds, wind.OBSERVATIONS), (limbs, player.OBSERVATIONS),
                         (studio, playback.OBSERVATIONS), (bridge, mechanical.OBSERVATIONS),
-                        (strings, guitar.OBSERVATIONS), (contact, bow.OBSERVATIONS))
+                        (guitars, guitar.OBSERVATIONS), (contact, bow.OBSERVATIONS),
+                        (pipes, air.OBSERVATIONS), (keys, hammer.OBSERVATIONS),
+                        (voices, reference.OBSERVATIONS), (space, room.OBSERVATIONS),
+                        (handling, strings.OBSERVATIONS))
 
     def operation(self, step: Step):
         owners = [(domain, schema[step.verb]) for domain, schema in self.domains if step.verb in schema]

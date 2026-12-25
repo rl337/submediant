@@ -1,0 +1,26 @@
+{
+  "id": "taloneth_air_release",
+  "archive": "luthier2_bell_load_study_refine",
+  "persona": "taloneth",
+  "title": "Reject a false improvement at zero reactance",
+  "description": "Taloneth measures a pressure release through a short tube. He deliberately adds a tiny reactive bias to see whether the measurement can distinguish it from numerical noise.",
+  "implementation": "PipeBoundary.reflection supplies the exit load. BoreSolver.impedance propagates through the 430 mm cylinder. Removing the round trip recovers the normalized resistance and reactance scaled by (ka)² and ka respectively.",
+  "sources": [
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "control": "Compare the ideal response with i tan(kL). Inject an imaginary load of 1e−6 times ka and require a detectable failure of the analytical zero.",
+  "validation": "Across 96 bins from 22.5 to 497.5 Hz require RE10 scaled inversion errors at most 1e−9. Without bias require scaled components below 1e−9 and inlet error below 1e−10 relative. This isolates the release null without replaying the original paired report.",
+  "steps": [
+    {
+      "do": "terminal_sweep",
+      "with": {"mode": "NONE", "length_m": 0.43, "radius_m": 0.008, "start_hz": 22.5, "step_hz": 5, "bins": 96, "resistance": 0, "end_correction": 0, "bias": 0.0},
+      "expect": {"inversion_error": {"lte": 1e-09}, "max_reflection": {"lte": 1.0}, "reactance_error": {"lt": 1e-09}, "resistance_error": {"lt": 1e-09}, "release_error": {"lt": 1e-10}}
+    },
+    {
+      "do": "terminal_sweep",
+      "with": {"mode": "NONE", "length_m": 0.43, "radius_m": 0.008, "start_hz": 22.5, "step_hz": 5, "bins": 96, "resistance": 0, "end_correction": 0, "bias": 1e-06},
+      "expect": {"inversion_error": {"lte": 1e-09}, "max_reflection": {"lte": 1.0}, "reactance_error": {"gt": 9e-07}, "release_error": {"gt": 1e-10}}
+    }
+  ]
+}

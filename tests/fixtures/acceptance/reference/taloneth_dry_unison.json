@@ -1,0 +1,31 @@
+{
+  "id": "taloneth_dry_unison",
+  "archive": "luthier2_smooth_transfer",
+  "persona": "taloneth",
+  "title": "Check the source before comparing filters",
+  "description": "Taloneth stops three guitar strings at the same pitch. He checks whether the unfiltered signals still reveal which string was played, then repeats each pairing.",
+  "implementation": "ReferenceVoices.pluck uses the original family bank at MIDI 52 with equal strength and speaking-length fraction. FamilyGuitarBank resolves each note by voice.",
+  "control": "Pair all three courses. A pitch-only render would be identical. Independently recreated sessions must reproduce each individual waveform.",
+  "validation": "For the RE22 shared-mode assumption, require each pair to differ by more than 1e−5 relative L2 over 24000 samples and identical fresh repetitions per course. This preserves the refuted filter-transfer verdict. No external calibration is performed.",
+  "sources": [
+    "src/submediant/luthier_reference_voices.py",
+    "src/submediant/luthier_strings.py"
+  ],
+  "steps": [
+    {
+      "do": "dry_pair",
+      "with": {"voice": "guitar", "first": {"pitch": 52, "velocity": 0.6, "string": 1}, "second": {"pitch": 52, "velocity": 0.6, "string": 2}},
+      "expect": {"frames": {"eq": 24000}, "nonzero": {"eq": true}, "repeatable": {"eq": true}, "different": {"eq": true}, "relative_change": {"gt": 1e-05}}
+    },
+    {
+      "do": "dry_pair",
+      "with": {"voice": "guitar", "first": {"pitch": 52, "velocity": 0.6, "string": 1}, "second": {"pitch": 52, "velocity": 0.6, "string": 3}},
+      "expect": {"frames": {"eq": 24000}, "nonzero": {"eq": true}, "repeatable": {"eq": true}, "different": {"eq": true}, "relative_change": {"gt": 1e-05}}
+    },
+    {
+      "do": "dry_pair",
+      "with": {"voice": "guitar", "first": {"pitch": 52, "velocity": 0.6, "string": 2}, "second": {"pitch": 52, "velocity": 0.6, "string": 3}},
+      "expect": {"frames": {"eq": 24000}, "nonzero": {"eq": true}, "repeatable": {"eq": true}, "different": {"eq": true}, "relative_change": {"gt": 1e-05}}
+    }
+  ]
+}

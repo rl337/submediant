@@ -1,0 +1,77 @@
+{
+  "id": "pete_rolled_chords",
+  "archive": "luthier2_room",
+  "persona": "pete",
+  "title": "Keep a rolled chord in the same room",
+  "description": "Pete repeats five chords at four tempos. He spreads each attack across three strings and checks that the room still follows the time between chords.",
+  "implementation": "GroupedRoom and PerformanceRoom select absorption from a dry and lively pair. RoomCaptureCompiler compiles the direct and six reflected paths for a fixed omni microphone.",
+  "control": "Compare with a single onset per chord. Counting individual attacks should give different wall gains above 100 ms. Single-onset controls must agree in both selectors.",
+  "validation": "For all twelve A01 patterns require the selected absorption to nine decimals, maximum band gain deviation below 1e−12 and delays within 1e−10 frame. This checks propagation data before microphone filtering.",
+  "sources": [
+    "src/submediant/luthier_room.py",
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/room_capture.py"
+  ],
+  "steps": [
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 100, "offsets_ms": [0], "voices": [1]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.65}, "baseline_error": {"lte": 1e-12}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 100, "offsets_ms": [0, 6, 16], "voices": [1, 2, 3]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.65}, "baseline_error": {"lte": 1e-12}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 100, "offsets_ms": [0, 12, 28], "voices": [1, 2, 3]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.65}, "baseline_error": {"lte": 1e-12}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 280, "offsets_ms": [0], "voices": [1]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.56}, "baseline_error": {"lte": 1e-12}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 280, "offsets_ms": [0, 6, 16], "voices": [1, 2, 3]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.56}, "baseline_error": {"gt": 0.001}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 280, "offsets_ms": [0, 12, 28], "voices": [1, 2, 3]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.56}, "baseline_error": {"gt": 0.001}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 550, "offsets_ms": [0], "voices": [1]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.425}, "baseline_error": {"lte": 1e-12}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 550, "offsets_ms": [0, 6, 16], "voices": [1, 2, 3]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.425}, "baseline_error": {"gt": 0.001}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 550, "offsets_ms": [0, 12, 28], "voices": [1, 2, 3]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.425}, "baseline_error": {"gt": 0.001}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 1000, "offsets_ms": [0], "voices": [1]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.2}, "baseline_error": {"lte": 1e-12}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 1000, "offsets_ms": [0, 6, 16], "voices": [1, 2, 3]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.2}, "baseline_error": {"gt": 0.001}, "grouped_error": {"lte": 1e-12}}
+    },
+    {
+      "do": "attack_spacing",
+      "with": {"spacing_ms": 1000, "offsets_ms": [0, 12, 28], "voices": [1, 2, 3]},
+      "expect": {"paths": {"eq": 7}, "direct_error_frames": {"lte": 1e-10}, "delay_drift": {"lte": 1e-10}, "grouped_absorption": {"eq": 0.2}, "baseline_error": {"gt": 0.001}, "grouped_error": {"lte": 1e-12}}
+    }
+  ]
+}
