@@ -95,6 +95,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 [RE06](luthier2-minimax.md) met the historical fault-step ratio on all 320 phases with offline lookahead. Continuous retuning still needs a moving-state test.
 
+[MOVE12 and MOVE26](luthier2-recovery.md) checked contact-driven choke timing and a local per-hand recovery model. Human effort coefficients remain uncalibrated.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -144,6 +146,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 [RE05](luthier2-curvature.md) added 144 seeded flute observations. Nonlinear pressure interpolation failed the separate edge gates. [MOVE13/14](luthier2-strum.md) measured moving pick position and carryover of pick deflection in local synthetic strums.
 
 [XA20](luthier2-lag.md) added 40 paired pressure and output measurements. [RE07](luthier2-lag-curve.md) measured 84 fresh pairs and retained three short-edge failures. [XK06](luthier2-keyboard.md) checked undamped treble in a local reduced fixture.
+
+[XA21](luthier2-residual.md) restored the signed dry and direct interaction on 200 windows. [RE09](luthier2-hiss.md) failed to predict new short-edge onsets. [XS05](luthier2-legato.md) checked initial geometric stretching on a local string.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -503,6 +507,8 @@ A six-string Rust engine by puchinya, found through GitHub search. During a slid
 * Rounding pitch would also detect some bends. Distinguish finger travel from tension changes before introducing any crossing force.
 
 [P30a/b](luthier2-slide.md) counted five interior crossings across equivalent slide partitions and none during bends. Directional loss remains a research option.
+
+[MOVE16](luthier2-legato.md) separated slides from finger excitation and position-dependent damping on matched Cedar endpoints.
 
 **Next check.** Run the same five-semitone trajectory as a slide and as a bend, then subdivide the slide into linked segments. Require five interior threshold events for either slide representation and zero for the bend. With tap and squeak muted, compare high-partial energy against the loss-disabled control at each crossing.
 
@@ -895,6 +901,8 @@ This Rust horn solver forms an exterior impedance matrix, checks reciprocity, th
 
 * Our [spatial body study](../../src/submediant/luthier_spatial_body.py) observes radiation at points. A multimode bell also needs a load returning to the bore. Positive diagonal resistance alone can hide a combination of aperture modes that creates power.
 
+[P58a](luthier2-bell-load.md) checked joint passivity and convergence in a compact projection. Full bell geometry remains open.
+
 **Next check.** Inject a two-mode test impedance with positive diagonals and excessive mutual resistance. Require rejection on the negative-power eigenvector. Refine panels and frequency spacing before accepting a real bell load. Treat listener position separately.
 
 ### Brazz
@@ -946,6 +954,8 @@ This related R package distinguishes simple open, unflanged and infinitely baffl
 **Submediant gaps**
 
 * A single length correction cannot validate the frequency-dependent magnitude and phase of a reflection across different bell surroundings. Agreement between ports alone does not validate the boundary physics.
+
+[P62a and RE10](luthier2-bell-load.md) compared three terminations. An independent pressure-release check resolved a strict improvement attributable to roundoff.
 
 **Next check.** For the same cylinder compare input impedance and reflected pulse under each load. Check the ideal low-frequency limit and passive reflected power. Use a separate radiation calculation to decide between the two physical terminations.
 
@@ -1142,6 +1152,8 @@ The [preset bank](https://github.com/GreasyCratez/Breathz/blob/669972be48e3e1212
 
 * Our [electronic voice](../../src/submediant/chip_music_studio.py#L142) can vary a spectrum without a pressure port. A wind implementation should expose the returning bore wave before coloration so we can distinguish a different exciter from downstream timbre shaping.
 * Lowering the pitch of a conical model does not supply a bassoon bocal, changing bore profile, boot joint or long tone-hole chimneys. Keep those geometry changes independent of the common driver.
+
+[P75a](luthier2-bell-load.md) varied output resonance independently of bore pressure in the local fixture.
 
 **Next check.** Freeze feedback, drive and noise, then toggle only the output resonance. Require an identical pressure trace and a changed radiated spectral envelope. If pressure changes, the test has failed to isolate the output stage.
 

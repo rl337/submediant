@@ -16,7 +16,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. The records include scope and replay instructions.
+No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. The records include scope and replay instructions.
 
 ### Closing a checkbox
 
@@ -91,6 +91,9 @@ These are proposed reuse relationships, not restrictions on independent research
 | MOVE21 | RE08 | First keyboard energy report |
 | XK06 | RE08b | First key and board report |
 | RE07 | RE09 | Lag comparison by edge |
+| P62a | RE10 | Ideal termination control |
+| RE09 | XA22 RE11 | Fresh short-edge failures |
+| XA22 | RE11 | Independent dry clock validation |
 | XA21 | RE09 | Time-local direct output residual |
 | XA20 | RE07 | Subframe pressure and output lag |
 | RE04 | RE05 | Pressure and output crossings by edge and ramp |
@@ -111,7 +114,9 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [x] RE07 Revisit `RE05` ([pressure curvature](luthier2-curvature.md)) after XA20. Model time-varying output lag on new seeds and ramps. Require per-edge improvement over matched output and retain sign and magnitude errors. [Refuted](luthier2-lag-curve.md)
 - [x] RE08 Revisit `MOVE21` with four energy substeps per frame at fixed pedal timing and tolerance. [Verified](luthier2-keyboard.md)
 - [x] RE08b Revisit `XK06` in the same RE08 run. Retain all key, board and pad work limits. [Verified](luthier2-keyboard.md)
-- [ ] RE09 Revisit `RE07` ([changing lag](luthier2-lag-curve.md)) after XA21. Predict short-edge crossings with a separate direct residual, test on fresh ramps and seeds and preserve every edge, sign and magnitude gate.
+- [x] RE09 Revisit `RE07` ([changing lag](luthier2-lag-curve.md)) after XA21. Predict short-edge crossings with a separate direct residual, test on fresh ramps and seeds and preserve every edge, sign and magnitude gate. [Refuted](luthier2-hiss.md)
+- [x] RE10 Revisit `P62a` with an analytical zero-reactance control and a numerical resolution floor. [Verified](luthier2-bell-load.md)
+- [ ] RE11 Revisit `RE09` after XA22 demonstrates better dry onset prediction. Keep both aims, the separate-power control and all per-edge and lead limits on fresh seeds and ramps.
 - [CORE04](luthier2-cold.md) revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. [CORE05](luthier2-fade.md) revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
 ## Ranked trials
@@ -176,14 +181,14 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 - [x] MOVE09 **Kick technique** — Compare heel-up and heel-down trajectories, then buried and released beaters. [Verified](luthier2-kick.md)
 - [x] MOVE10 **Hat foot** — Separate silent closure, foot chick and rapid-release splash. [Verified](luthier2-pedal.md)
 - [x] MOVE11 **Shared feet** — Check double kick, hat pressure and pedal transfers. [Verified](luthier2-coordination.md)
-- [ ] MOVE12 **Hand and foot timing** — Sweep the stick strike through pedal closure and reopening.
+- [x] MOVE12 **Hand and foot timing** — Sweep the stick strike through pedal closure and reopening. [Verified](luthier2-recovery.md)
 
 ### String players
 
 - [x] MOVE13 **Picking hand** — Move the pick along the string between attacks. [Verified](luthier2-strum.md)
 - [x] MOVE14 **Strum motion** — Carry one compliant pick across multiple courses. [Verified](luthier2-strum.md)
 - [x] MOVE15 **Fretting hand** — Compare held fingers, substitution, shifts and barre reach. [Verified](luthier2-fretting.md)
-- [ ] MOVE16 **Legato and muting** — Separate slide, bend, hammer-on, pull-off and palm mute. [Slide and bend controls](luthier2-slide.md) are ready.
+- [x] MOVE16 **Legato and muting** — Separate slide, bend, hammer-on, pull-off and palm mute. [Slide and bend controls](luthier2-slide.md) are ready. [Verified](luthier2-legato.md)
 - [x] MOVE17 **Bow travel** — Budget finite hair length through slurs and reversals. [Verified](luthier2-bow-travel.md)
 - [x] MOVE18 **Bow coordination** — Coordinate both hands during string crossings and double stops. [Verified](luthier2-bow-travel.md)
 - [x] MOVE19 **Bouncing and plucking** — Compare off-string bounce and a switch from arco to pizzicato. [Verified](luthier2-bow-travel.md)
@@ -202,7 +207,7 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 ### Whole-player coordination
 
 - [x] MOVE25 **Coordination** — Change the sticking while both pedal tasks stay fixed. [Verified](luthier2-coordination.md)
-- [ ] MOVE26 **Effort and recovery** — Repeat matched movement patterns before and after a rest.
+- [x] MOVE26 **Effort and recovery** — Repeat matched movement patterns before and after a rest. [Verified](luthier2-recovery.md)
 
 ## Wind comparisons
 
@@ -215,7 +220,7 @@ Use the [eight comparison designs](luthier2-review-air.md#first-comparisons-for-
 - [x] WIND05 Separate jet travel, passive tuning and membrane feedback. [Verified](luthier2-jet-growth.md)
 - [ ] WIND06 Calibrate a narrow bore and vary staple loss independently of cone geometry.
 - [x] WIND07 Measure free-reed side flow near zero displacement on both sides of the plate. [Verified](luthier2-clearance.md)
-- [ ] WIND08 Distinguish changing bell load from moving the listener.
+- [x] WIND08 Distinguish changing bell load from moving the listener. [Verified](luthier2-bell-load.md)
 
 ## Shared work
 
@@ -263,7 +268,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XS02 [Real string scale](luthier2-modeler.md#g01--which-string-played-the-pitch) — Fit plain and wound courses from measured mass and open partials. Hold out stopped pitches and decay rates to test core rigidity and material loss independently.
 - [ ] XS03 [Reference pluck removal](luthier2-review-strings.md#excitation-rest-contact-and-release) — Remove hand coloration from a measured spectrum, mask nodes and predict a held-out position. Check for residual nulls from the first hand.
 - [ ] XS04 [Release transients](luthier2-modeler.md#what-to-measure-next) — With the force history fixed, isolate board unloading and nail impact. Compare onset centroid and bridge impulse against a held-out attack.
-- [ ] XS05 [Dynamic tension](luthier2-review-strings.md#excitation-rest-contact-and-release) — Double small displacement at fixed fret and test for fourfold initial pitch excursion. Disable bend and pickup nonlinearities.
+- [x] XS05 [Dynamic tension](luthier2-review-strings.md#excitation-rest-contact-and-release) — Double small displacement at fixed fret and test for fourfold initial pitch excursion. Disable bend and pickup nonlinearities. [Verified](luthier2-legato.md)
 - [ ] XS06 [Observation geometry](luthier2-modeler.md#what-to-measure-next) — Read two pickups and a microphone from one state. Move only the microphone and require identical dry traces. Translate pickup and string together to test relative-motion cancellation.
 - [ ] XS07 [Polarization](luthier2-review-strings.md#bridge-pickup-and-body) — Rotate equal-work excitation on one string. Distinguish beating and pickup cancellation from dissipation using both axes and stored energy.
 - [ ] XS08 [Strong bridge loading](luthier2-modeler.md#g02--where-does-the-energy-go) — Sweep a body pole through a string partial and locate where G02 misses pitch shifts or splitting. Check for duplicate scalar loss.
@@ -346,7 +351,9 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 
 - [x] XA20 [Flute pressure lag](luthier2-curvature.md) Measure subframe onset uncertainty and time-varying window-to-output lag under paired excitation. Separate direct hiss from the resonant signal. [Verified](luthier2-lag.md)
 
-- [ ] XA21 [Direct edge hiss](luthier2-lag-curve.md) Measure time-resolved residual energy and its cross term with the paired dry output near the 6 mm threshold. Check on a shifted analysis window.
+- [x] XA21 [Direct edge hiss](luthier2-lag-curve.md) Measure time-resolved residual energy and its cross term with the paired dry output near the 6 mm threshold. Check on a shifted analysis window. [Verified](luthier2-residual.md)
+
+- [ ] XA22 [Dry onset](luthier2-hiss.md) Separate pressure and lag errors by seed and ramp at 6 mm. Compare against observed pressure as a diagnostic. Validate a dry forecast against matched output on independent attacks.
 
 ## Project gaps
 
@@ -455,11 +462,11 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P55a [Margaret Hopkins’ trumpet continuation examples](luthier2-sources.md#margaret-hopkins-trumpet-continuation-examples) — Compare perturbation growth with continuation onset independently of ramp speed.
 - [ ] P56a [PeakPickingTools](luthier2-sources.md#peakpickingtools) — Recover complex residues of overlapping peaks and predict a held-out notch.
 - [ ] P57a [SlideGuide](luthier2-sources.md#slideguide) — Scale absolute area at fixed logarithmic slope before changing flare.
-- [ ] P58a [Gabriel’s Horn](luthier2-sources.md#gabriels-horn) — Check passivity on combinations of aperture modes and converge the exterior load.
+- [x] P58a [Gabriel’s Horn](luthier2-sources.md#gabriels-horn) — Check passivity on combinations of aperture modes and converge the exterior load. [Verified](luthier2-bell-load.md)
 - [ ] P59a [Brazz](luthier2-sources.md#brazz) — Separate lip brightness from distance-dependent crest steepening.
 - [ ] P60a [Simplified Trumpet Lab](luthier2-sources.md#simplified-trumpet-lab) — Preserve radius steps and verify response column conventions before calibration.
 - [x] P61a [calcimp-python](luthier2-sources.md#calcimp-python) — Check explicit split and merge routes against individual assembled tubes. [Verified](luthier2-valve.md#p61a--individual-assembled-tubes)
-- [ ] P62a [calcimp-R](luthier2-sources.md#calcimp-r) — Compare simple, unflanged and baffled terminations with independent radiation limits.
+- [x] P62a [calcimp-R](luthier2-sources.md#calcimp-r) — Compare simple, unflanged and baffled terminations with independent radiation limits. [Strict Linux pass by roundoff, see RE10](luthier2-bell-load.md)
 - [x] P63a [Virtual Trumpet](luthier2-sources.md#virtual-trumpet) — Reject a breath-controlled sine as evidence of pressure locking. [Verified](luthier2-locking.md)
 - [x] P64a [Woodwind and Brass Physical Modelling Synthesizer](luthier2-sources.md#woodwind-and-brass-physical-modelling-synthesizer) — Exchange player and bore independently and require a delayed pressure return. [Verified](luthier2-locking.md)
 - [ ] P65a [Trombolese](luthier2-sources.md#trombolese) — Suppress the unwanted register without shifting the target upper mode.
@@ -484,7 +491,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P73b [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Preserve failed starts and seed-dependent trajectories. [Verified](luthier2-onset.md#growth-and-failed-starts)
 - [ ] P74a [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) — Separate staple loss, reed compliance and missing cone volume.
 - [x] P74b [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) — Distinguish progressive closure from leakage and quasi-static stop contact. XA19 tracks dynamic blade collision. [Verified](luthier2-reed-resolution.md)
-- [ ] P75a [Breathz](luthier2-sources.md#breathz) — Keep bore pressure fixed while changing output resonance.
+- [x] P75a [Breathz](luthier2-sources.md#breathz) — Keep bore pressure fixed while changing output resonance. [Verified](luthier2-bell-load.md)
 - [ ] P75b [Breathz](luthier2-sources.md#breathz) — Model bocal, boot joint and long tone holes independently of transposition.
 - [ ] P76a [Yvhann bassoon and clarinet acoustics](luthier2-sources.md#yvhann-bassoon-and-clarinet-acoustics) — Converge a stepped cone against analytic internal pressure and peak spacing.
 - [ ] P77a [ImpedanceCalculation](luthier2-sources.md#impedancecalculation) — Recover complex input impedance at the stated plane and reject deficient probe calibrations.

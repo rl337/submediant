@@ -1,5 +1,7 @@
 # RE07 — Predicting a changing lag on unseen ramps
 
+[XA21](luthier2-residual.md) measured the missing interaction. [RE09](luthier2-hiss.md) tested the correction on independent attacks and retained the short-edge failure.
+
 ## Frozen after XA20 and before validation capture
 
 Retain the [RE05 refutation](luthier2-curvature.md). Use the [XA20](luthier2-lag.md) first persistent crossing on the full hop-phase scan. Both clocks see the same five calibration ramps at 8, 18, 32, 46 and 60 ms for seeds 17 and 29. In each aim, edge and hiss condition, predict 5%, 10% and 20% output times separately. The comparator interpolates median output onset by ramp using shape-preserving piecewise cubic interpolation (PCHIP). The candidate interpolates median pressure onset and median simultaneous output-minus-pressure lag separately with the same method, then adds the two. This allows lag to vary through the attack and with commanded ramp duration. No measured validation pressure, onset or peak may enter a prediction.

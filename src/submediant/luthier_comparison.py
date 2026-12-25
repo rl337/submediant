@@ -76,6 +76,12 @@ from .luthier_wind_gesture_study import WindGestureStudyConfig
 from .luthier_keyboard_refinement import KeyboardRefinementConfig
 from .luthier_keyboard_study import KeyboardStudyConfig
 from .luthier_lag_curve_study import LagCurveStudyConfig
+from .luthier_residual_study import ResidualStudyConfig
+from .luthier_legato_study import LegatoStudyConfig
+from .luthier_bell_resolution import BellResolutionConfig
+from .luthier_bell_load_study import BellLoadStudyConfig
+from .luthier_recovery_study import RecoveryStudyConfig
+from .luthier_hiss_study import HissStudyConfig
 from .luthier_cold_study import ColdStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
@@ -275,6 +281,12 @@ class LuthierConfig(
     KeyboardStudyConfig,
     KeyboardRefinementConfig,
     LagCurveStudyConfig,
+    ResidualStudyConfig,
+    LegatoStudyConfig,
+    BellLoadStudyConfig,
+    BellResolutionConfig,
+    RecoveryStudyConfig,
+    HissStudyConfig,
     ColdStudyConfig, SnareStudyConfig, FadeStudyConfig, FrettingStudyConfig,
     CrashStudyConfig, StickingStudyConfig, PreviewStudyConfig, ReboundStudyConfig,
     DamperStudyConfig, ShearStudyConfig, UnisonStudyConfig, ResonatorStudyConfig,
@@ -368,6 +380,12 @@ class LuthierConfig(
         self.configure_keyboard()
         self.configure_keyboard_refinement()
         self.configure_lag_curve()
+        self.configure_residual()
+        self.configure_legato()
+        self.configure_bell_load()
+        self.configure_bell_resolution()
+        self.configure_recovery()
+        self.configure_hiss()
         self.configure_cold()
         self.configure_snare()
         self.configure_fade()

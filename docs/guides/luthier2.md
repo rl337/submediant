@@ -389,6 +389,12 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [XA20](../inspiration/luthier2-lag.md) | `lag-study` | Measured crossing uncertainty and separated direct hiss from internal pressure |
 | [RE07](../inspiration/luthier2-lag-curve.md) | `lag-curve-study` | Changing lag helped at 10 mm but missed three short-edge gates |
 | [RE08](../inspiration/luthier2-keyboard.md#replay) | `keyboard-study --refine` | Pass the original paired report as `--baseline` to refine the energy step |
+| [MOVE12 MOVE26](../inspiration/luthier2-recovery.md) | `recovery-study` | Measured pedal contact timing and per-hand effort on synthetic schedules |
+| [MOVE16 XS05](../inspiration/luthier2-legato.md) | `legato-study` | Separated finger actions, mute position and initial geometric pitch shift |
+| [WIND08 P58a P62a P75a](../inspiration/luthier2-bell-load.md) | `bell-load-study` | Compared compact terminal loads and listener changes. See RE10 for the ideal null |
+| [XA21](../inspiration/luthier2-residual.md) | `residual-study` | Restored 13 misclassified energy windows with the signed term |
+| [RE09](../inspiration/luthier2-hiss.md) | `hiss-study` | Direct and cross timing shifts failed on fresh attacks |
+| [RE10](../inspiration/luthier2-bell-load.md#replay) | `bell-load-study --refine` | Supply the paired WIND08 report as `--baseline` |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
 
@@ -413,6 +419,16 @@ Base `0a35645`. Reviewed [Luthier modeling](../../.cursor/skills/luthier-modelin
 * **Test where a mechanism adds information.** At RE07 calibration knots the two-seed pressure and lag medians sum to the output median. Validate between knots and preserve each matched control. A failed subgroup still counts when the pooled score looks favorable.
 
 These are workflow observations from the report replays. No behavioral skill revision or isolated skill evaluation is claimed.
+
+### Batch ten
+
+Reviewed [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md), [equipment studio development](../../.cursor/skills/equipment-studio-development/SKILL.md) and [physics parent extraction](../../.cursor/skills/physics-parent-extraction/SKILL.md) against the five commands added from base `494185c`. All five appeared in the command list. The modeling skill already links here. Keep the evaluation guidance in this guide. The studies introduce no playback settings or shared production parent.
+
+* **Check analytical zeros.** At P62a an apparent gain was smaller than numerical resolution. Preserve the original comparison, derive the null independently and inject a known perturbation. RE10 rejected a missing paired report before writing output.
+* **Test prediction separately from reconstruction.** XA21 uses a measured residual. RE09 must predict it from training pairs alone. Verify disjoint seeds, keep dry and long-edge controls fixed, and compare both with and without the signed term.
+* **Label player assumptions.** Report the actual pedal contact frame alongside the command. For prescribed hand recovery and finger excitation, state the assumed schedule and work before interpreting movement or string energy.
+
+These checks cover study replay. No isolated skill evaluation or behavioral skill change was made.
 
 ### Future skill evaluation cases
 
