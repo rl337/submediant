@@ -1,5 +1,7 @@
 # RE04 — Does internal pressure growth predict a fresh flute attack?
 
+[RE05](luthier2-curvature.md) refuted the follow-up with separate edge limits and an equally calibrated output clock. The original group verdict stands.
+
 ## Frozen question
 
 Keep [RE01](luthier2-jet-growth.md) and AIR02 refuted. Compare the unchanged RE01 pressure-integral proxy with a clock calibrated on the growth of Pajupilli window pressure. Stop after one candidate. Require P68b fixed-noise and P69a offset controls to pass before scoring. Use the same calibration peak for both clocks. Test a timing hypothesis only.

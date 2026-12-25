@@ -57,6 +57,7 @@ Preserve provenance, rights, units, preparation, hashes and uncertainty. Report
 paired deltas, failures and a scoped verdict. Keep exploratory probes separate.
 
 Start Luthier2 work from the [investigation plan](../../../docs/inspiration/luthier2-plan.md).
+See the [native study index](../../../docs/guides/luthier2.md#foundation-studies) and [batch skill reviews](../../../docs/guides/luthier2.md#batch-skill-reviews).
 When authorized, dispatch independent subagents early for related investigations.
 Give each a separate question, fixed base and isolated workspace or file scope.
 Keep references and baselines independent of candidate edits. One integrator

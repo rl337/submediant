@@ -91,6 +91,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 [XA08](luthier2-trombone.md) recovered signed power conservation under unequal area changes in an isolated two-port test.
 
+[RE06](luthier2-minimax.md) met the historical fault-step ratio on all 320 phases with offline lookahead. Continuous retuning still needs a moving-state test.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -136,6 +138,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 [RE01](luthier2-jet-growth.md) used fresh ramp measurements. A pressure-integral clock recovered the longer-edge leads but missed the timing gate.
 
 [RE04](luthier2-envelope.md) recorded internal pressure crossings for 64 seeded external attacks. Aggregate timing improved while short-edge timing regressed. [MOVE09](luthier2-kick.md) separated pedal recovery from beater hold in a local single-mode fixture.
+
+[RE05](luthier2-curvature.md) added 144 seeded flute observations. Nonlinear pressure interpolation failed the separate edge gates. [MOVE13/14](luthier2-strum.md) measured moving pick position and carryover of pick deflection in local synthetic strums.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -698,6 +702,8 @@ This hand drum instrument maps strike position and velocity to an excitation, af
 * Changing convolution and force together makes a brighter slap ambiguous.
 
 **Local evidence.** Our [assignment](luthier2-limb.md) and [travel](luthier2-reach.md) studies test synthetic player constraints independently of drum sound.
+
+[P45a and MOVE08](luthier2-coordination.md) separated the holding finger from the striking hand in an occupancy and modal damping fixture. Human motion and real drum attenuation remain uncalibrated.
 
 **Next check.** Cross two impact footprints with two return filters, retaining dry head motion. Then press at a modal node and an antinode between hits. Reject a purely mechanical explanation if only the filtered trace changes.
 

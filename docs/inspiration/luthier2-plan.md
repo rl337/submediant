@@ -10,9 +10,13 @@ Keep available subagents busy with independent questions. For a single hard tria
 
 Record active assignments here before a long run. Include the owner, base SHA, scope, evidence location and next safe step. Retain durable results in the repository, including numeric summaries and recovery instructions for private evidence. A temporary directory is insufficient for a handoff.
 
+### Review skills after each batch
+
+Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL.md) and relevant family skills with the commands, new mechanisms and failed controls. Record what changes, what stays, and why in the [review log](../guides/luthier2.md#batch-skill-reviews). Check live help and one failure path. Update command references and evaluation guidance alongside the evidence. Follow the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md) for material skill revisions. Keep research results separate from playback instructions.
+
 ### Active assignments
 
-No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. The records include scope and replay instructions.
+No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. The records include scope and replay instructions.
 
 ### Closing a checkbox
 
@@ -82,6 +86,9 @@ These are proposed reuse relationships, not restrictions on independent research
 | P74b | RE02 XA19 | Independent leakage and closure controls |
 | P68b | RE04 | Repeatable excitation for onset comparisons |
 | P69a | RE04 | Offset calibration independent of nonlinear symmetry |
+| CORE05 | RE06 | Matched phases and absolute transition steps |
+| RE05 | RE07 | Matched calibration and lead errors |
+| XA20 | RE07 | Subframe pressure and output lag |
 | RE04 | RE05 | Pressure and output crossings by edge and ramp |
 | AIR04 | RE03 | Original strict peak labels and response hashes |
 
@@ -95,7 +102,9 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [x] RE02 Revisit `AIR03` ([reed contact](luthier2-reed.md)) after P71b and P74b. The original 0.0988 dB error made the 0.25 dB improvement impossible. Establish a resolution budget on calibration cases, freeze a feasible absolute accuracy target and hold out a fresh sweep including grazing, leakage and hard closure. [Verified](luthier2-reed-resolution.md)
 - [x] RE03 Revisit `AIR04` ([valve peak ties](luthier2-valve.md)) with a plateau-aware estimator, independent endpoint frequencies and an injected bias. [Verified](luthier2-peak.md)
 - [x] RE04 Revisit `RE01` ([growth clock](luthier2-jet-growth.md)) after P68b and P69a. Measure feedback growth from pressure envelopes with fixed noise and calibrated jet offset. Compare against the pressure-integral proxy on fresh ramps and retain ties and register misses. [Verified](luthier2-envelope.md)
-- [ ] RE05 Revisit `RE04` ([short-edge error](luthier2-envelope.md)) with a calibration-matched output-only comparator, separate thresholds per edge, nonlinear growth and fresh seeds and ramps. Preserve the 6 mm regression and test the magnitude of the 10 mm lead.
+- [x] RE05 Revisit `RE04` ([short-edge error](luthier2-envelope.md)) with a calibration-matched output-only comparator, separate thresholds per edge, nonlinear growth and fresh seeds and ramps. Preserve the 6 mm regression and test the magnitude of the 10 mm lead. [Refuted](luthier2-curvature.md)
+- [x] RE06 Revisit `L2-W01` with bounded offline weight increments on the full CORE05 phase grid. [Verified](luthier2-minimax.md)
+- [ ] RE07 Revisit `RE05` ([pressure curvature](luthier2-curvature.md)) after XA20. Model time-varying output lag on new seeds and ramps. Require per-edge improvement over matched output and retain sign and magnitude errors.
 - [CORE04](luthier2-cold.md) revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. [CORE05](luthier2-fade.md) revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
 ## Ranked trials
@@ -156,21 +165,21 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 - [x] MOVE05 **Grip and rebound** — Repeat a stroke with a free or checked rebound. [Verified](luthier2-rebound.md)
 - [ ] MOVE06 **Impact geometry** — Move the tip from center toward rim and then change stick angle separately.
 - [ ] MOVE07 **Rolls and flams** — Separate independent grace strokes from rebounds and buzz rolls.
-- [ ] MOVE08 **Hand damping** — Reserve a hand for a choke or a held finger on a drum head.
+- [x] MOVE08 **Hand damping** — Reserve a hand for a choke or a held finger on a drum head. [Verified](luthier2-coordination.md)
 - [x] MOVE09 **Kick technique** — Compare heel-up and heel-down trajectories, then buried and released beaters. [Verified](luthier2-kick.md)
 - [x] MOVE10 **Hat foot** — Separate silent closure, foot chick and rapid-release splash. [Verified](luthier2-pedal.md)
-- [ ] MOVE11 **Shared feet** — Check double kick, hat pressure and pedal transfers.
+- [x] MOVE11 **Shared feet** — Check double kick, hat pressure and pedal transfers. [Verified](luthier2-coordination.md)
 - [ ] MOVE12 **Hand and foot timing** — Sweep the stick strike through pedal closure and reopening.
 
 ### String players
 
-- [ ] MOVE13 **Picking hand** — Move the pick along the string between attacks.
-- [ ] MOVE14 **Strum motion** — Carry one compliant pick across multiple courses.
+- [x] MOVE13 **Picking hand** — Move the pick along the string between attacks. [Verified](luthier2-strum.md)
+- [x] MOVE14 **Strum motion** — Carry one compliant pick across multiple courses. [Verified](luthier2-strum.md)
 - [x] MOVE15 **Fretting hand** — Compare held fingers, substitution, shifts and barre reach. [Verified](luthier2-fretting.md)
 - [ ] MOVE16 **Legato and muting** — Separate slide, bend, hammer-on, pull-off and palm mute. [Slide and bend controls](luthier2-slide.md) are ready.
-- [ ] MOVE17 **Bow travel** — Budget finite hair length through slurs and reversals.
-- [ ] MOVE18 **Bow coordination** — Coordinate both hands during string crossings and double stops.
-- [ ] MOVE19 **Bouncing and plucking** — Compare off-string bounce and a switch from arco to pizzicato.
+- [x] MOVE17 **Bow travel** — Budget finite hair length through slurs and reversals. [Verified](luthier2-bow-travel.md)
+- [x] MOVE18 **Bow coordination** — Coordinate both hands during string crossings and double stops. [Verified](luthier2-bow-travel.md)
+- [x] MOVE19 **Bouncing and plucking** — Compare off-string bounce and a switch from arco to pizzicato. [Verified](luthier2-bow-travel.md)
 
 ### Keyboard and mallet players
 
@@ -185,7 +194,7 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 
 ### Whole-player coordination
 
-- [ ] MOVE25 **Coordination** — Change the sticking while both pedal tasks stay fixed.
+- [x] MOVE25 **Coordination** — Change the sticking while both pedal tasks stay fixed. [Verified](luthier2-coordination.md)
 - [ ] MOVE26 **Effort and recovery** — Repeat matched movement patterns before and after a rest.
 
 ## Wind comparisons
@@ -328,6 +337,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XA18 [FM key synchronization](luthier2-sources.md#dexed) Retrigger a carrier after unequal silent intervals with envelopes fixed and feedback off. Verify elapsed-time phase in free-running mode and identical initial phase in reset mode. [Verified](luthier2-feedback.md)
 - [ ] XA19 [Moving reed blades](luthier2-reed-resolution.md) Extend P74b beyond the quasi-static stop. Match incoming blade speed and residual leak, then measure impact impulse, rebound and energy loss under time refinement.
 
+- [ ] XA20 [Flute pressure lag](luthier2-curvature.md) Measure subframe onset uncertainty and time-varying window-to-output lag under paired excitation. Separate direct hiss from the resonant signal.
+
 ## Project gaps
 
 Each P item follows one bullet in the linked project’s **Submediant gaps** section, in order. Read its **Next check** before starting. Append letters for new gaps and assign a fresh number for a new project. Keep existing IDs stable. Split a bundled question into separately named trials before closing it.
@@ -416,7 +427,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 
 - [ ] P44a [Tao](luthier2-sources.md#tao) — Balance contact and nodal power at interpolated interior and boundary points.
 - [ ] P44b [Tao](luthier2-sources.md#tao) — Count converged recontacts after separation.
-- [ ] P45a [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Hold finger pressure at a separate head position during a strike.
+- [x] P45a [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Hold finger pressure at a separate head position during a strike. [Verified](luthier2-coordination.md)
 - [ ] P45b [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Cross gesture force and convolution independently.
 - [x] P46a [Los Platos](luthier2-sources.md#los-platos) — Measure sustained grip effects on wash and ping decay. [Verified](luthier2-pedal.md)
 - [x] P46b [Los Platos](luthier2-sources.md#los-platos) — Test noisy ramps for chatter and direction-dependent reopening. [Verified](luthier2-pedal.md)

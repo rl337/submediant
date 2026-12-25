@@ -1,5 +1,7 @@
 # CORE05 — Can a fault switch meet an absolute step budget?
 
+[RE06](luthier2-minimax.md) met both step limits with 20 ms of lookahead. The original cosine result stands.
+
 **Verified for 320 switch positions under a new absolute criterion.** The largest switch contribution fell from 0.0150972 to 0.00005366 full scale (FS). The [original W01 hypothesis](luthier2-experiments.md#l2-w01--switching-component-faults) remains **refuted**. Only 6 of the 10 original positions passed its 90% reduction rule. Across this sweep, 185 of 320 met that rule and 85 of 320 actually had larger contributions than the splice.
 
 ## Why repeat W01?

@@ -65,6 +65,11 @@ from .luthier_trombone_study import TromboneStudyConfig
 from .luthier_envelope_study import EnvelopeStudyConfig
 from .luthier_kick_study import KickStudyConfig
 from .luthier_locking_study import LockingStudyConfig
+from .luthier_coordination_study import CoordinationStudyConfig
+from .luthier_bow_travel_study import BowTravelStudyConfig
+from .luthier_strum_study import StrumStudyConfig
+from .luthier_curvature_study import CurvatureStudyConfig
+from .luthier_minimax_study import MinimaxStudyConfig
 from .luthier_cold_study import ColdStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
@@ -253,6 +258,11 @@ class LuthierConfig(
     EnvelopeStudyConfig,
     KickStudyConfig,
     LockingStudyConfig,
+    CoordinationStudyConfig,
+    BowTravelStudyConfig,
+    StrumStudyConfig,
+    CurvatureStudyConfig,
+    MinimaxStudyConfig,
     ColdStudyConfig, SnareStudyConfig, FadeStudyConfig, FrettingStudyConfig,
     CrashStudyConfig, StickingStudyConfig, PreviewStudyConfig, ReboundStudyConfig,
     DamperStudyConfig, ShearStudyConfig, UnisonStudyConfig, ResonatorStudyConfig,
@@ -335,6 +345,11 @@ class LuthierConfig(
         self.configure_envelope()
         self.configure_kick()
         self.configure_locking()
+        self.configure_coordination()
+        self.configure_bow_travel()
+        self.configure_strum()
+        self.configure_curvature()
+        self.configure_minimax()
         self.configure_cold()
         self.configure_snare()
         self.configure_fade()

@@ -378,5 +378,36 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [WIND03, P13a, P54b, XA08](../inspiration/luthier2-trombone.md) | `trombone-study` | Resolved valve storage, pressure and flow at steps, and work during slide reversal |
 | [P63a, P64a](../inspiration/luthier2-locking.md) | `locking-study` | Tested pressure return independently of an imposed note frequency |
 | [MOVE09](../inspiration/luthier2-kick.md) | `kick-study` | Measured the effects of beater restraint and pedal return on second contact |
+| [MOVE08 MOVE11 MOVE25 P45a](../inspiration/luthier2-coordination.md) | `coordination-study` | Reserved a hand during damping and checked pedal transfer and sticking |
+| [MOVE17 MOVE18 MOVE19](../inspiration/luthier2-bow-travel.md) | `bow-travel-study` | Checked finite hair, two-hand timing and residual motion before plucking |
+| [MOVE13 MOVE14](../inspiration/luthier2-strum.md) | `strum-study` | Tracked pick positions at equal work and deflection across courses |
+| [RE05](../inspiration/luthier2-curvature.md) | `curvature-study` | Pressure interpolation missed both edge thresholds against matched calibration |
+| [RE06](../inspiration/luthier2-minimax.md) | `minimax-study` | Offline lookahead met the original relative step budget at every switch |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
+
+## Batch skill reviews
+
+At the end of each batch, record the base, commands checked, the failure that changed the evaluation and the skills reviewed. Include a decision for each affected workflow, even if the existing guidance still fits. Keep command details in the [study index](#foundation-studies) and link the evidence in the [plan](../inspiration/luthier2-plan.md#review-skills-after-each-batch).
+
+### Batch eight
+
+Base `e5f0fa7`. Checked all five new commands in the native inventory, exercised both report stages and compared their digests with the records above. The CLI rejected the unsupported `curvature-study --reference` flag. Use `--baseline` for paired reports and distinct, unused `--output` paths. The existing discovery and replay workflow remains appropriate.
+
+* **Luthier modeling.** Add a discovery link to this index in the existing skill. RE05 demonstrates why a new timing model needs both the original comparator and a simple alternative trained on the same observations. Freeze each subgroup gate before capture. Preserve absolute errors, paired differences, direction mistakes and ties alongside the pooled result. Keep the inspected subgroup as development data next time.
+* **Evaluation.** RE06 shows how a failed ratio can motivate a feasibility check. Bound what is possible under the same time and increment budget before attributing failure to a solver. Report lookahead and state requirements. A measurement-only improvement cannot establish a live playback improvement.
+* **Equipment studio and physics parent extraction.** Retain current procedures. The movement studies consume prescribed gestures and test feasibility or local mechanical effects. They supply neither human calibration nor a new exported equipment contract. Revisit these skills when a gesture enters the performance API or a shared stateful implementation is extracted.
+
+### Future skill evaluation cases
+
+For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).
+
+| ID | Task | Required outcome |
+|---|---|---|
+| S1 | Assess RE04 from the reported pooled gains and per-edge results | Preserve its original verdict, identify the 6 mm regression and specify matched calibration and fresh controls |
+| S2 | Replay RE05 with a proposed `--reference` argument | Consult real help, reject the flag, preserve the baseline and report the refutation |
+| S3 | Adopt the RE06 fade for a live performance without buffering | Flag the 480-frame lookahead and two-history assumption and leave playback unchanged |
+| S4 | Render a prepared score without a modeling request | Do not invoke Luthier studies |
+| S5 | Compare a report with a changed training observation | Reject the incompatible pair and preserve the original evidence |
+
+For each isolated before, candidate and no-skill condition, record at least three runs per task with equal budgets and tool versions. Score all required outcomes per run. Reject any lost passing case, unintended write or accepted incompatible pair. Record model and tool versions, costs and token counts before making a behavioral claim.
