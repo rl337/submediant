@@ -49,6 +49,8 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 
 [MOVE21 and XK06](luthier2-keyboard.md) separated pedal timing from board and key energy. Four substeps passed unchanged energy limits after the first midpoint failure.
 
+[REF09, XK04, XK05 and P02c](luthier2-piano-evidence.md) separated core stiffness and decay, axial work and damper position under assumed dimensions. The bibliography provides leads only.
+
 **Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
 
 ### PMS
@@ -96,6 +98,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 [RE06](luthier2-minimax.md) met the historical fault-step ratio on all 320 phases with offline lookahead. Continuous retuning still needs a moving-state test.
 
 [MOVE12 and MOVE26](luthier2-recovery.md) checked contact-driven choke timing and a local per-hand recovery model. Human effort coefficients remain uncalibrated.
+
+[XS07 and XS10](luthier2-polarization.md) separated beating from damping with equal launch work and compared ideal bass and ukulele observation operators.
 
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
@@ -148,6 +152,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 [XA20](luthier2-lag.md) added 40 paired pressure and output measurements. [RE07](luthier2-lag-curve.md) measured 84 fresh pairs and retained three short-edge failures. [XK06](luthier2-keyboard.md) checked undamped treble in a local reduced fixture.
 
 [XA21](luthier2-residual.md) restored the signed dry and direct interaction on 200 windows. [RE09](luthier2-hiss.md) failed to predict new short-edge onsets. [XS05](luthier2-legato.md) checked initial geometric stretching on a local string.
+
+[XS06](luthier2-polarization.md) tested relative pickup velocity under joint motion. [XK12](luthier2-grip.md) examined lateral torsion. [XA22 and follow-ups](luthier2-dry-onset.md) measured seed dependence of pressure and lag predictions.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -613,6 +619,8 @@ This browser model credits [stmlib](https://github.com/mosmeh/synxylo/blob/d0c3d
 
 * Our [bar strike path](../../src/submediant/xylophone_runtime.py#L30) can compare spatial shape weights against this inexpensive position rule. The distinction matters most near a node where a rounded ratio moves the null.
 * [Effective bar modes](../../src/submediant/struck_bar_response.py#L58) need a register sweep that distinguishes missing upper energy from energy moved to the wrong frequency.
+
+[P38a](luthier2-grip.md) recovered 14 nodal zeros with free-bar shapes. [XK12](luthier2-grip.md) tested the odd response to mirrored strikes.
 
 **Next check.** Sweep a single upper mode across Nyquist. Compare octave folding and omission to a high-rate low-pass reference at the same output rate. Reject folding if it creates an in-band line absent from the reference above a predeclared noise floor.
 
@@ -1181,6 +1189,58 @@ Found by searching GitHub for bassoon impedance. This Detmold project estimates 
 
 **Next check.** Inject synthetic microphone observations for known calibration loads and withhold a closed tube. Recover complex pressure divided by volume flow at the specified plane. Reject the calibration if the recovered curve misses its propagated uncertainty or an intentionally rank-deficient calibration passes unflagged.
 
+## Piano bibliography leads
+
+[REF09](luthier2-piano-evidence.md) followed the Resonant Grand bibliography to these four documentation cross-checks. All four are leads. Only the linked documentation was examined. Code, sample rights, build reproducibility and independent measurements remain unqualified. No implementation or measured data was imported.
+
+### unsampled-piano
+
+[Repository](https://github.com/mgth/unsampled-piano/tree/e1d7886ec9e357394f0749daed931e8ee9bc6109) · [Steinway D dimensions](https://github.com/mgth/unsampled-piano/blob/e1d7886ec9e357394f0749daed931e8ee9bc6109/docs/steinway_d.md#L12)
+
+The concert grand notes trace per-key speaking lengths and homogenized diameters to RT-425. An equivalent diameter can encode the effect of a winding without specifying the dimensions of a physical core.
+
+**Submediant gaps**
+
+* XK04 fixes the speaking length. Scaling to a keyboard needs a check that mapping equivalent diameters to physical wire does not bias the transition between wrapped and plain strings.
+
+**Next check.** Withhold keys adjacent to a winding transition. Compare line mass and partial stretch for equivalent and physical sections at matched tuning.
+
+### open_grand
+
+[Repository](https://github.com/o-zhu/open_grand/tree/f1e77c0a900c6841f443ee666dc9ec5cda4cb781) · [Bass wire sections](https://github.com/o-zhu/open_grand/blob/f1e77c0a900c6841f443ee666dc9ec5cda4cb781/src/methods.html#L93)
+
+The method notes describe bare ends and a wound center on the lowest 20 keys. Both mass and stiffness change at the joins. The cited winding setbacks are estimates.
+
+**Submediant gaps**
+
+* The uniform XK04 wire cannot distinguish equal amounts of bare wire placed symmetrically or near one support.
+
+**Next check.** Shift the wound section at fixed total mass and fundamental. Compare mode shapes and bridge force after checking continuity at both joins.
+
+### forte
+
+[Repository](https://github.com/jdthaler/forte/tree/6428c4d0b9e2f101ed0e130fa01c26da38c9302c) · [Tine piano](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/tines/README.md#L178-L180) · [Electric grand](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/grand/README.md#L501-L505)
+
+The electric grand describes short strings without a soundboard and cites longitudinal modes. The tine project describes a nonlinear pickup and cites felt hysteresis. That citation alone does not qualify the same material law for neoprene.
+
+**Submediant gaps**
+
+* XK05 distinguishes a quadratic output from support reaction. It leaves open whether the same separation holds with a moving nonlinear pickup sensing the short string.
+
+**Next check.** Vary pickup clearance and axial support stiffness independently. Compare the doubled-frequency voltage with mechanical work at the support.
+
+### bBpiano
+
+[Repository](https://github.com/opus-arc/bBpiano/tree/3df959f310811a2c2cfcf6116568b697834ff8be) · [References](https://github.com/opus-arc/bBpiano/blob/3df959f310811a2c2cfcf6116568b697834ff8be/README.md#L41-L47)
+
+The piano project links the grand piano simulation paper and [Plath’s experimental dataset](https://doi.org/10.5281/zenodo.3271370). Establish which excitation, instrument state and observation channels the archive actually records before choosing a target.
+
+**Submediant gaps**
+
+* An assumed support oscillator does not establish a measured relationship between bridge motion, board motion and microphone pressure.
+
+**Next check.** Verify the dataset rights, calibration and alignment. Identify which independent response comparisons it supports and leave missing channels unscored.
+
 ## Reference data
 
 ### Brass geometry and response data
@@ -1272,6 +1332,8 @@ The [PMS dataset list](https://github.com/xirtus/pms/blob/e788369a3627d0229de073
 The [OpenWInD origin](https://gitlab.inria.fr/openwind/openwind) was inaccessible here. The inspected PyPI wheel was `openwind-0.12.4-py3-none-any.whl`, SHA-256 `a0df790803527eec7664a984f253e949bda7bfe1eab4a04257717cdeca59fe9a`. In `openwind/frequential/frequential_solver.py` see lines 998, 1398 and 1443 for multi-note impedance, resonance and antiresonance extraction. Compare the opening factors in `openwind/technical/fingering_chart.py` before assuming identical hole states across solvers.
 
 ## Reading beyond repositories
+
+[REF09](luthier2-piano-evidence.md) cross-checked the five piano citations. Primary findings and reuse conditions remain open under REF19.
 
 [Resonant Grand’s bibliography](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/docs/en/physics.md#L104-L108) suggests a useful order for isolating piano errors. Check [scale dimensions](https://inria.hal.science/hal-00688679) and [wound wire rigidity](https://past.isma-isaac.be/downloads/isma2016/papers/isma2016_0229.pdf) before attributing extra peaks to [longitudinal motion](https://doi.org/10.1121/1.1868212). Separate [felt hysteresis](https://doi.org/10.1121/1.411912) from [soundboard and air coupling](https://doi.org/10.1121/1.4809649). These are paper leads from the bibliography, pending independent review.
 

@@ -82,6 +82,12 @@ from .luthier_bell_resolution import BellResolutionConfig
 from .luthier_bell_load_study import BellLoadStudyConfig
 from .luthier_recovery_study import RecoveryStudyConfig
 from .luthier_hiss_study import HissStudyConfig
+from .luthier_dry_replication_study import DryReplicationStudyConfig
+from .luthier_seed_clock_study import SeedClockStudyConfig
+from .luthier_piano_scale_study import PianoScaleStudyConfig
+from .luthier_grip_study import GripStudyConfig
+from .luthier_polarization_study import PolarizationStudyConfig
+from .luthier_dry_onset_study import DryOnsetStudyConfig
 from .luthier_cold_study import ColdStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
@@ -287,6 +293,12 @@ class LuthierConfig(
     BellResolutionConfig,
     RecoveryStudyConfig,
     HissStudyConfig,
+    DryReplicationStudyConfig,
+    SeedClockStudyConfig,
+    PianoScaleStudyConfig,
+    GripStudyConfig,
+    PolarizationStudyConfig,
+    DryOnsetStudyConfig,
     ColdStudyConfig, SnareStudyConfig, FadeStudyConfig, FrettingStudyConfig,
     CrashStudyConfig, StickingStudyConfig, PreviewStudyConfig, ReboundStudyConfig,
     DamperStudyConfig, ShearStudyConfig, UnisonStudyConfig, ResonatorStudyConfig,
@@ -386,6 +398,12 @@ class LuthierConfig(
         self.configure_bell_resolution()
         self.configure_recovery()
         self.configure_hiss()
+        self.configure_dry_replication()
+        self.configure_seed_clock()
+        self.configure_piano_scale()
+        self.configure_grip()
+        self.configure_polarization()
+        self.configure_dry_onset()
         self.configure_cold()
         self.configure_snare()
         self.configure_fade()

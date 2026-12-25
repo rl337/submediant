@@ -1,5 +1,7 @@
 # RE09 — Does the measured direct residual transfer to new attacks?
 
+[XA22, RE12 and RE13](luthier2-dry-onset.md) tested dry timing across 604 attacks. The predictor failed the independent and pooled checks. RE11 awaits a qualified dry forecast.
+
 ## Frozen after XA21, before fresh capture
 
 Retain the [RE07 failure](luthier2-lag-curve.md). Reuse its XA20 calibration, matched output PCHIP comparator, changing-lag clock and every gate. Require the [XA21 diagnostic](luthier2-residual.md) to pass before prediction. Use fresh seeds 251, 307 and 379 crossed with 12, 20, 26, 30, 36, 44, 52 and 58 ms ramps, 6 and 10 mm edges, 0 and 100 µm aim and paired 0 and 4 edge hiss. Preserve the 500 Pa, 48 kHz protocol and full phase scan at 5%, 10% and 20% RMS.

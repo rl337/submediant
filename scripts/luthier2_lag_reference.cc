@@ -1,4 +1,4 @@
-// XA20, XA21, RE07 and RE09. Scalar measurements from the pinned Pajupilli concert flute.
+// XA20, XA21, XA22, RE07, RE09, RE12 and RE13. Scalar measurements from the pinned Pajupilli concert flute.
 #include "flute.h"
 #include <algorithm>
 #include <array>
@@ -146,7 +146,7 @@ void pair(int aim, int seed, int ramp, int mm, bool validation) {
 int main(int argc, char** argv) {
   if (argc!=2) return 2;
   const std::string mode(argv[1]);
-  if (mode!="XA20" && mode!="RE07" && mode!="XA21" && mode!="RE09") return 2;
+  if (mode!="XA20" && mode!="RE07" && mode!="XA21" && mode!="RE09" && mode!="XA22" && mode!="RE12" && mode!="RE13") return 2;
   bool first=true;
   auto run=[&](auto seeds, auto ramps) {
     for (int aim : {0,100}) for (int seed : seeds) for (int ramp : ramps) for (int mm : {6,10}) {
@@ -160,6 +160,13 @@ int main(int argc, char** argv) {
   std::puts("[");
   if (mode=="XA20" || mode=="XA21") run(std::array{17,29},std::array{8,18,32,46,60});
   else if (mode=="RE07") run(std::array{131,167,211},std::array{10,16,24,34,40,48,56});
+  else if (mode=="XA22") run(std::array{401,443,487,523,569,607},std::array{11,15,21,25,31,37,43,49,55});
+  else if (mode=="RE12") run(std::array{641,683,727,773,811,853,907,953},std::array{9,13,17,23,27,33,39,45,51,57});
+  else if (mode=="RE13") {
+    std::array<int,24> seeds{};
+    for (int i=0;i<24;++i) seeds[i]=1001+i;
+    run(seeds,std::array{14,19,28,35,41,50,54});
+  }
   else run(std::array{251,307,379},std::array{12,20,26,30,36,44,52,58});
   std::puts("\n]");
 }

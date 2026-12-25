@@ -395,6 +395,12 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [XA21](../inspiration/luthier2-residual.md) | `residual-study` | Restored 13 misclassified energy windows with the signed term |
 | [RE09](../inspiration/luthier2-hiss.md) | `hiss-study` | Direct and cross timing shifts failed on fresh attacks |
 | [RE10](../inspiration/luthier2-bell-load.md#replay) | `bell-load-study --refine` | Supply the paired WIND08 report as `--baseline` |
+| [REF09 XK04 XK05 P02c](../inspiration/luthier2-piano-evidence.md) | `piano-scale-study` | Checked five citations and isolated bending, axial coupling and damper position |
+| [MOVE22 XK12 P38a](../inspiration/luthier2-grip.md) | `grip-study` | Compared grip travel, span, torsional polarity and bar nodes |
+| [XS06 XS07 XS10](../inspiration/luthier2-polarization.md) | `polarization-study` | Separated pickup cancellation from dissipation and compared string readouts |
+| [XA22](../inspiration/luthier2-dry-onset.md) | `dry-onset-study` | Affine pressure and lag prediction missed the 100 µm gate |
+| [RE12](../inspiration/luthier2-dry-onset.md) | `seed-clock-study` | Seed-balanced offsets worsened both affine medians |
+| [RE13](../inspiration/luthier2-dry-onset.md) | `dry-replication-study` | Repeated XA22 on new and pooled attacks |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
 
@@ -429,6 +435,15 @@ Reviewed [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md), [eq
 * **Label player assumptions.** Report the actual pedal contact frame alongside the command. For prescribed hand recovery and finger excitation, state the assumed schedule and work before interpreting movement or string energy.
 
 These checks cover study replay. No isolated skill evaluation or behavioral skill change was made.
+
+### Batch eleven
+
+Reviewed [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md), [physics parent extraction](../../.cursor/skills/physics-parent-extraction/SKILL.md) and [equipment studio development](../../.cursor/skills/equipment-studio-development/SKILL.md) against base `134cd57`. All six new commands appeared as native in the installed inventory. Help worked and each paired report reproduced byte for byte. Passing an XA22 baseline to RE13 failed before publication. Keep the existing skill links. These are study procedures with no shared production parent or equipment changes. No behavioral skill revision or isolated skill evaluation was performed.
+
+* **Test the observation separately.** XS07 retains energy through a pickup null. XK05 produces a doubled frequency with or without axial work. Compare the measured channel with energy and reaction forces before inferring a loss or coupling mechanism.
+* **Distinguish documentation from measurements.** REF09 verifies bibliographic leads. Label every coefficient adopted for a synthetic check and keep source rights and primary measurements open until inspected.
+* **Preserve the independent sample.** A model that looks better during a different intervention needs a fresh test. Report historical and new errors separately alongside pooled metrics. For RE13 require both new and pooled success. Observed pressure is reserved for diagnosis.
+* **Check player and instrument geometry separately.** MOVE22 uses prescribed grip limits. XK12 changes the lateral impact and sensor independently. Report infeasible travel separately from the simulated vibration.
 
 ### Future skill evaluation cases
 
