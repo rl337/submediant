@@ -7,6 +7,7 @@ description: >-
 
 # Acceptance tests
 
+Enforce [STORY-01 through STORY-04](../../../docs/requirements/executable-stories.md).
 Use [user stories](../user-stories/SKILL.md) for behavior changes. Skip for
 unrelated internal comments. Keep unit tests for edge cases and archive
 integrity checks separate from executable acceptance.
@@ -16,11 +17,17 @@ integrity checks separate from executable acceptance.
 1. Freeze the comparison and thresholds under [LUT-10](../../../docs/requirements/luthier.md#lut-10--luthier2-experiments).
    Preserve refuted results. Missing private inputs leave a comparison unverified.
 2. Author `tests/fixtures/acceptance/<suite>/<slug>.json` with nonempty `steps`.
+   Link active implementation files in the `sources` array under `src/submediant/`.
+   For example, a ride control links `src/submediant/percussion_preparation.py`.
+   Check that each file belongs to the executed operation.
+   Describe the independent or negative check in `control`. Verify it against the steps.
    Each step has `do` (an exposed verb), `with` (keyword arguments), and
    `expect` (observations with one comparator each, `eq`, `lt`, `lte`, `gt` or `gte`).
    All steps must pass. Use independent expected values. Never generate a
    control from the candidate under test.
 3. Drive the real product through [typed actions](../../../tests/acceptance/).
+   Declare each verb and its metric names in the adapter’s `OBSERVATIONS` mapping.
+   Run `python -m acceptance check` before rendering to reject unknown metrics.
    Extend shared verbs only for new operations. Inject collaborators via
    AcceptanceConfig hooks. Keep IDs, thresholds and per-case programs out of
    production. Start each stage with fresh state.

@@ -6,6 +6,8 @@
   "description": "Taloneth checks whether a drummer can finish a crash choke in time to strike the snare. He then tries to play a second kick with the foot holding the hi-hat and tries again after a clutch takes over.",
   "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
   "validation": "Reject the snare at frame 2399 and accept it at 2400. At frame 960 the left foot can play the kick only after the clutch transfer. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
+  "sources": ["src/submediant/player_reach.py"],
+  "control": "The stroke one frame before release must fail even when a stroke at release succeeds.",
   "steps": [
     {
       "do": "assign_limbs",

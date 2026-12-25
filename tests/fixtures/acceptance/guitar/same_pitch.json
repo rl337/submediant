@@ -1,0 +1,49 @@
+{
+  "id": "taloneth_same_pitch",
+  "archive": "luthier2_scale",
+  "persona": "taloneth",
+  "title": "Distinguish two ways of playing the same A",
+  "description": "Taloneth plays the open A string and then stops the low E string at fret five. He checks that their second partials still reveal which wire he chose.",
+  "implementation": "GuitarPhysicsCompiler.string_modes uses the steel-six request from ModelingRequest without bridge loading. StringCourse.partial supplies the bending contribution.",
+  "control": "Compare the two G01 reference frequencies with the ideal harmonic at 220 Hz. A pitch-only lookup would return the same value for both fingerings.",
+  "validation": "Require the open A second partial at 220.032 Hz and the stopped E at 220.106 Hz to the nearest millihertz. Both must reach the pickup. This checks the synthetic scale, without testing exported audio.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py",
+    "src/submediant/physical_modeler.py"
+  ],
+  "steps": [
+    {
+      "do": "course_partial",
+      "with": {
+        "course": 2,
+        "fret": 0,
+        "harmonic": 2
+      },
+      "expect": {
+        "frequency_millihz": {
+          "eq": 220032
+        },
+        "pickup_magnitude": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "course_partial",
+      "with": {
+        "course": 1,
+        "fret": 5,
+        "harmonic": 2
+      },
+      "expect": {
+        "frequency_millihz": {
+          "eq": 220106
+        },
+        "pickup_magnitude": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

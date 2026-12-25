@@ -13,6 +13,7 @@ their goals, and how they relate to the acceptance stories under `stories/`.
 | [`recording-capture.md`](./recording-capture.md) | Direct microphone arrivals, signed polar patterns, stereo consoles and acoustic diagrams |
 | [`performance-interpretation.md`](./performance-interpretation.md) | Instrument-relative Awkward/GOAT, mode ownership and explicit graph variants |
 | [`luthier.md`](./luthier.md) | Unified modeling, performance preparation, metric migration and revalidation |
+| [Executable stories](executable-stories.md) | Luthier2 persona tasks, controls, source links and CI enforcement |
 | [`spectral-analysis.md`](./spectral-analysis.md) | Reference-percentile energy shares, legacy bands, attack/decay and reproducibility |
 | [`studio-execution.md`](./studio-execution.md) | Typed data, reusable studios, capability checks and pyiv session lifetimes |
 | [`wiggle-interop.md`](./wiggle-interop.md) | Initial Python audio and video interoperability scope |

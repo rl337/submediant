@@ -6,6 +6,8 @@
   "description": "Taloneth lines up a snare, ride, kick and hi-hat closure. He adds a floor tom at the same instant, then makes another drummer available for that strike.",
   "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
   "validation": "Expect both hand orders for four contacts, a conflict at the fifth and both orders again with the additional player. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
+  "sources": ["src/submediant/player_reach.py"],
+  "control": "Exhaust available limbs, then add a player and require both hand orders again.",
   "steps": [
     {
       "do": "assign_limbs",

@@ -4,10 +4,11 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 
 from acceptance.catalog import GUIDE, Step, guide, read_stories
 from acceptance.config import AcceptanceConfig, new_runner
-from acceptance.playback import PlaybackSessions
+from acceptance.playback import PlaybackActions, PlaybackSessions
 from acceptance.runner import matches
 from submediant.equipment_studio import EquipmentStudioConfig
 
@@ -29,7 +30,10 @@ class AcceptanceTests(unittest.TestCase):
             folder.mkdir()
             path = folder / "stage.json"
             for changes in ({"steps": []}, {"persona": "missing"}, {"archive": "missing"},
-                            {"implementation": " "}, {"steps": [dict(row["steps"][0], expect={})]},
+                            {"implementation": " "}, {"control": " "}, {"sources": []},
+                            {"sources": ["src/submediant/missing.py"]},
+                            {"sources": ["src/submediant/../../tests/test_acceptance.py"]},
+                            {"sources": row["sources"] * 2}, {"steps": [dict(row["steps"][0], expect={})]},
                             {"steps": [dict(row["steps"][0], expect={"x": {"approx": 0}})]}):
                 with self.subTest(changes=changes):
                     path.write_text(json.dumps(row | changes), encoding="utf-8")
@@ -39,6 +43,27 @@ class AcceptanceTests(unittest.TestCase):
             (folder / "again.json").write_text(json.dumps(row), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "duplicate story ID"):
                 read_stories(Path(tmp))
+
+    def test_misplaced_stage_is_not_silently_ignored(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder / "loose.json").write_text("{}", encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "suite"):
+                read_stories(folder)
+
+    def test_unknown_observation_fails_before_render(self):
+        story = next(s for s in read_stories() if s.id == "taloneth_ride_blocks")
+        wrong = replace(story.steps[-1], expectations={"missing_metric": {"eq": 1}})
+        with patch.object(PlaybackSessions, "render") as render:
+            with self.assertRaisesRegex(ValueError, "unknown observation"):
+                new_runner().run(replace(story, steps=(story.steps[0], wrong)))
+            render.assert_not_called()
+
+    def test_declared_but_missing_observation_fails(self):
+        story = next(s for s in read_stories() if s.id == "taloneth_ride_blocks")
+        with patch.object(PlaybackActions, "compare_plate", autospec=True, return_value={}):
+            with self.assertRaisesRegex(AssertionError, "observed '<missing>'"):
+                new_runner().run(story)
 
     def test_fail_closed(self):
         runner = new_runner()
@@ -59,3 +84,59 @@ class AcceptanceTests(unittest.TestCase):
         story = next(s for s in read_stories() if s.id == "taloneth_ride_blocks")
         with self.assertRaisesRegex(AssertionError, "candidate_block_frames|distinct_renders"):
             new_runner(Control).run(replace(story, steps=story.steps[:1]))
+
+    def test_new_claim_has_one_current_owner_without_claiming_migration(self):
+        sample = next(s for s in read_stories() if s.archive)
+        row = json.loads(sample.path.read_text(encoding="utf-8"))
+        row["requirement"] = "LUT-11"
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp) / "suite"
+            folder.mkdir()
+            path = folder / "stage.json"
+            path.write_text(json.dumps(row), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "exactly one"):
+                read_stories(Path(tmp))
+            row.pop("archive")
+            path.write_text(json.dumps(row), encoding="utf-8")
+            [stage] = read_stories(Path(tmp))
+            self.assertIsNone(stage.archive)
+            rendered = guide([replace(stage, path=sample.path)])
+            self.assertIn("from 0 of", rendered)
+            self.assertIn("luthier.md#lut-11--native-family-integration-and-attribution", rendered)
+            row["requirement"] = "LUT-99999"
+            path.write_text(json.dumps(row), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "unknown persona, archive or requirement"):
+                read_stories(Path(tmp))
+
+    def test_full_model_cannot_pass_as_reduced_preview(self):
+        from submediant.luthier_bridge import BridgeSolver
+
+        class Unlimited(BridgeSolver):
+            def basis(self, system, centers_hz, count):
+                if len(centers_hz) > 1:
+                    count = len(system.mass)
+                return super().basis(system, centers_hz, count)
+
+        class Control(AcceptanceConfig):
+            def get_bridge_solver_class(self): return Unlimited
+
+        story = next(s for s in read_stories() if s.id == "taloneth_shared_preview")
+        with self.assertRaisesRegex(AssertionError, "reduced dimension"):
+            new_runner(Control).run(story)
+
+    def test_kick_cannot_mask_a_missing_ride(self):
+        import numpy as np
+        from acceptance.playback import Playback
+        from submediant.luthier_compact_playback import ShortPlateConfig
+
+        class KickOnly(PlaybackSessions):
+            def render(self, config, instrument, part, frames):
+                budget = 1024 if config is ShortPlateConfig else 2048
+                return Playback(budget, config.__name__, np.ones(frames))
+
+        class Control(AcceptanceConfig):
+            def get_playback_sessions_class(self): return KickOnly
+
+        story = next(s for s in read_stories() if s.id == "taloneth_ride_blocks")
+        with self.assertRaisesRegex(AssertionError, "ride_contributes"):
+            new_runner(Control).run(story)

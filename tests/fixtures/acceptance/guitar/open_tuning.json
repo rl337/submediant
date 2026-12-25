@@ -1,0 +1,113 @@
+{
+  "id": "taloneth_open_tuning",
+  "archive": "luthier2_scale",
+  "persona": "taloneth",
+  "title": "Keep the six open strings in tune",
+  "description": "Taloneth checks each open string on the steel guitar before comparing different fingerings. He wants to know that allowing a stiff core to bend has preserved the intended tuning.",
+  "implementation": "ModelingRequest reads the synthetic steel-six example. GuitarPhysicsCompiler.string_modes compiles the first partial without a bridge load, using the physical course assigned to each note.",
+  "control": "Use the fixed MIDI pitches 40, 45, 50, 55, 59 and 64 with A4 at 440 Hz. Equal temperament supplies each target independently of wire dimensions.",
+  "validation": "Round each frequency to the nearest millihertz and require all six reference pitches in physical order. Each pickup response must be nonzero. This checks modeled tuning before note release.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py",
+    "src/submediant/physical_modeler.py"
+  ],
+  "steps": [
+    {
+      "do": "course_partial",
+      "with": {
+        "course": 1,
+        "fret": 0,
+        "harmonic": 1
+      },
+      "expect": {
+        "frequency_millihz": {
+          "eq": 82407
+        },
+        "pickup_magnitude": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "course_partial",
+      "with": {
+        "course": 2,
+        "fret": 0,
+        "harmonic": 1
+      },
+      "expect": {
+        "frequency_millihz": {
+          "eq": 110000
+        },
+        "pickup_magnitude": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "course_partial",
+      "with": {
+        "course": 3,
+        "fret": 0,
+        "harmonic": 1
+      },
+      "expect": {
+        "frequency_millihz": {
+          "eq": 146832
+        },
+        "pickup_magnitude": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "course_partial",
+      "with": {
+        "course": 4,
+        "fret": 0,
+        "harmonic": 1
+      },
+      "expect": {
+        "frequency_millihz": {
+          "eq": 195998
+        },
+        "pickup_magnitude": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "course_partial",
+      "with": {
+        "course": 5,
+        "fret": 0,
+        "harmonic": 1
+      },
+      "expect": {
+        "frequency_millihz": {
+          "eq": 246942
+        },
+        "pickup_magnitude": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "course_partial",
+      "with": {
+        "course": 6,
+        "fret": 0,
+        "harmonic": 1
+      },
+      "expect": {
+        "frequency_millihz": {
+          "eq": 329628
+        },
+        "pickup_magnitude": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

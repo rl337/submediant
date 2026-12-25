@@ -1,0 +1,136 @@
+{
+  "id": "taloneth_warm_reversal",
+  "archive": "luthier2_rosin",
+  "persona": "taloneth",
+  "title": "Delay slip after a cooling interval",
+  "description": "Taloneth warms the contact, lifts the bow for 10 or 480 milliseconds, then reverses at six speeds. He checks that a longer rest delays slipping even when the string can twist.",
+  "implementation": "BowSessions resolves RosinContact and ExponentialRosin through independent FamilyEquipmentConfig instances. Both advance fresh surface states at 24 kHz.",
+  "sources": [
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_rosin.py"
+  ],
+  "control": "The implicit solver must match the frozen S02 baseline at dec7828. The expected slip frame is the ceiling of the continuous force crossing at the archived recovered heat. Include zero torsional admittance.",
+  "validation": "Cover 24 S02 cases. Require the expected frame exactly, zero force and final displacement on lift, normalized cooling error at most 1e−10 and relative drive work change at most 2%. This checks prescribed motion only.",
+  "steps": [
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.061, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 31}, "candidate_onset": {"eq": 31}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.061, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 35}, "candidate_onset": {"eq": 35}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.067, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 28}, "candidate_onset": {"eq": 28}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.067, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 32}, "candidate_onset": {"eq": 32}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.073, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 26}, "candidate_onset": {"eq": 26}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.073, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 29}, "candidate_onset": {"eq": 29}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.081, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 23}, "candidate_onset": {"eq": 23}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.081, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 26}, "candidate_onset": {"eq": 26}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.097, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 20}, "candidate_onset": {"eq": 20}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.097, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 22}, "candidate_onset": {"eq": 22}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.123, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 15}, "candidate_onset": {"eq": 15}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.123, "admittance": 0.0, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 18}, "candidate_onset": {"eq": 18}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.061, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 64}, "candidate_onset": {"eq": 64}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.061, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 94}, "candidate_onset": {"eq": 93}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.067, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 52}, "candidate_onset": {"eq": 51}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.067, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 69}, "candidate_onset": {"eq": 68}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.073, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 44}, "candidate_onset": {"eq": 43}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.073, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 56}, "candidate_onset": {"eq": 55}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.081, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 37}, "candidate_onset": {"eq": 36}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.081, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 45}, "candidate_onset": {"eq": 44}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.097, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 28}, "candidate_onset": {"eq": 27}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.097, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 33}, "candidate_onset": {"eq": 33}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.123, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.01, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 20}, "candidate_onset": {"eq": 20}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    },
+    {
+      "do": "bow_reversal",
+      "with": {"reverse_m_s": 0.123, "admittance": 0.08, "heat_gain": 6, "rest_s": 0.48, "warmup_s": 0.4, "warm_m_s": 0.6, "load_n": 1, "duration_s": 0.02},
+      "expect": {"baseline_onset": {"eq": 23}, "candidate_onset": {"eq": 23}, "cooling_error": {"lte": 1e-10}, "lift_force_n": {"eq": 0}, "lift_deflection_m": {"eq": 0}, "relative_work_change": {"lte": 0.02}, "rest_heat": {"gt": 0}}
+    }
+  ]
+}

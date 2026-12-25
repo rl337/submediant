@@ -1,0 +1,66 @@
+{
+  "id": "taloneth_double_stop",
+  "archive": "luthier2_ribbon",
+  "persona": "taloneth",
+  "title": "Distribute a shared load over two strings",
+  "description": "Taloneth places the bow on two strings, then tilts it to leave a quarter millimetre gap. He increases the force and checks when the second string begins to carry load.",
+  "implementation": "BowSessions resolves RibbonLoad and FlexibleRibbon through separate FamilyEquipmentConfig instances. Compare their ordered support loads under the same imposed force.",
+  "sources": [
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_ribbon.py"
+  ],
+  "control": "RB01 at dec7828 enumerates contacting subsets and solves for head travel and local deflections independently. Compare the rigid allocation and include zero load.",
+  "validation": "At 0, 0.15, 0.45, 1 and 2 N require the correct contact mask above 1e−9 N, nonnegative forces, maximum force error at most 1e−9 N and imbalance at most 1e−11 N. Static supports only.",
+  "steps": [
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.0], "stiffness_n_m": [1000.0, 3000.0], "load_n": 0.0, "threshold_n": 1e-09, "reference_n": [0.0, 0.0]},
+      "expect": {"loaded_mask": {"eq": "00"}, "baseline_mask": {"eq": "00"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.0], "stiffness_n_m": [1000.0, 3000.0], "load_n": 0.15, "threshold_n": 1e-09, "reference_n": [0.048749999999999995, 0.10125]},
+      "expect": {"loaded_mask": {"eq": "11"}, "baseline_mask": {"eq": "11"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.011137499999999996}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.0], "stiffness_n_m": [1000.0, 3000.0], "load_n": 0.45, "threshold_n": 1e-09, "reference_n": [0.14624999999999996, 0.30374999999999996]},
+      "expect": {"loaded_mask": {"eq": "11"}, "baseline_mask": {"eq": "11"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.033412500000000005}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.0], "stiffness_n_m": [1000.0, 3000.0], "load_n": 1.0, "threshold_n": 1e-09, "reference_n": [0.325, 0.6749999999999999]},
+      "expect": {"loaded_mask": {"eq": "11"}, "baseline_mask": {"eq": "11"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.07425000000000007}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.0], "stiffness_n_m": [1000.0, 3000.0], "load_n": 2.0, "threshold_n": 1e-09, "reference_n": [0.65, 1.3499999999999999]},
+      "expect": {"loaded_mask": {"eq": "11"}, "baseline_mask": {"eq": "11"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.14850000000000013}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.25], "stiffness_n_m": [2000.0, 2000.0], "load_n": 0.0, "threshold_n": 1e-09, "reference_n": [0.0, 0.0]},
+      "expect": {"loaded_mask": {"eq": "00"}, "baseline_mask": {"eq": "00"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.25], "stiffness_n_m": [2000.0, 2000.0], "load_n": 0.15, "threshold_n": 1e-09, "reference_n": [0.15000000000000002, 0.0]},
+      "expect": {"loaded_mask": {"eq": "10"}, "baseline_mask": {"eq": "10"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.25], "stiffness_n_m": [2000.0, 2000.0], "load_n": 0.45, "threshold_n": 1e-09, "reference_n": [0.38409090909090915, 0.06590909090909086]},
+      "expect": {"loaded_mask": {"eq": "11"}, "baseline_mask": {"eq": "10"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.06524999999999995}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.25], "stiffness_n_m": [2000.0, 2000.0], "load_n": 1.0, "threshold_n": 1e-09, "reference_n": [0.6590909090909092, 0.34090909090909094]},
+      "expect": {"loaded_mask": {"eq": "11"}, "baseline_mask": {"eq": "11"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.09000000000000002}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.25], "stiffness_n_m": [2000.0, 2000.0], "load_n": 2.0, "threshold_n": 1e-09, "reference_n": [1.159090909090909, 0.8409090909090907]},
+      "expect": {"loaded_mask": {"eq": "11"}, "baseline_mask": {"eq": "11"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.09000000000000014}}
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "taloneth_rib_bending",
+  "archive": "luthier2_panel",
+  "persona": "taloneth",
+  "title": "Separate reinforcement from added weight",
+  "description": "Taloneth pushes on a bare panel and repeats the sweep with three different ribs. He keeps the weight of each rib in place while removing its bending resistance, then checks how far the strongest resonance moves.",
+  "implementation": "FiniteWidthBridge integrates the rib across its width. MechanicalSystem.mobility observes a collocated normal force and velocity at the third of nine bridge pins on a six-mode plate.",
+  "validation": "Repeat P01 at 0.25 Hz spacing. Require stable reference peaks and relative quadrature change below 1e-10. Match the bare response within 1e-12. For each rib, halve complex error and keep the strongest peak within 0.25 Hz. Check each archived mass-only and stiff peak separately.",
+  "control": "Average the mass and stiffness matrices from the centerline model at 12 and 24 independent Gauss stations. For the mass-only comparison substitute the bare stiffness at fixed reinforced mass.",
+  "sources": [
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/luthier_panel.py"
+  ],
+  "steps": [
+    {
+      "do": "panel_response",
+      "with": {
+        "station": 0.36,
+        "width_m": 0.009,
+        "height_m": 0,
+        "grid_hz": [
+          60,
+          900,
+          0.25
+        ],
+        "point": [
+          0.61,
+          0.375
+        ],
+        "string_hz": [
+          110,
+          220
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "orders": [
+          12,
+          24
+        ]
+      },
+      "expect": {
+        "stable_peak": {
+          "eq": true
+        },
+        "quadrature_change": {
+          "lt": 1e-10
+        },
+        "peak_error_hz": {
+          "lte": 0.25
+        },
+        "mass_only_peak_hz": {
+          "eq": 74.75
+        },
+        "peak_hz": {
+          "eq": 74.75
+        },
+        "relative_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "panel_response",
+      "with": {
+        "station": 0.36,
+        "width_m": 0.009,
+        "height_m": 0.007,
+        "grid_hz": [
+          60,
+          900,
+          0.25
+        ],
+        "point": [
+          0.61,
+          0.375
+        ],
+        "string_hz": [
+          110,
+          220
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "orders": [
+          12,
+          24
+        ]
+      },
+      "expect": {
+        "stable_peak": {
+          "eq": true
+        },
+        "quadrature_change": {
+          "lt": 1e-10
+        },
+        "peak_error_hz": {
+          "lte": 0.25
+        },
+        "mass_only_peak_hz": {
+          "eq": 72.5
+        },
+        "peak_hz": {
+          "eq": 74.5
+        },
+        "error_ratio": {
+          "lte": 0.5
+        },
+        "center_error": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "panel_response",
+      "with": {
+        "station": 0.25,
+        "width_m": 0.03,
+        "height_m": 0.014,
+        "grid_hz": [
+          60,
+          900,
+          0.25
+        ],
+        "point": [
+          0.61,
+          0.375
+        ],
+        "string_hz": [
+          110,
+          220
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "orders": [
+          12,
+          24
+        ]
+      },
+      "expect": {
+        "stable_peak": {
+          "eq": true
+        },
+        "quadrature_change": {
+          "lt": 1e-10
+        },
+        "peak_error_hz": {
+          "lte": 0.25
+        },
+        "mass_only_peak_hz": {
+          "eq": 85.75
+        },
+        "peak_hz": {
+          "eq": 104
+        },
+        "error_ratio": {
+          "lte": 0.5
+        },
+        "center_error": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "panel_response",
+      "with": {
+        "station": 0.5,
+        "width_m": 0.05,
+        "height_m": 0.018,
+        "grid_hz": [
+          60,
+          900,
+          0.25
+        ],
+        "point": [
+          0.61,
+          0.375
+        ],
+        "string_hz": [
+          110,
+          220
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "orders": [
+          12,
+          24
+        ]
+      },
+      "expect": {
+        "stable_peak": {
+          "eq": true
+        },
+        "quadrature_change": {
+          "lt": 1e-10
+        },
+        "peak_error_hz": {
+          "lte": 0.25
+        },
+        "mass_only_peak_hz": {
+          "eq": 67.75
+        },
+        "peak_hz": {
+          "eq": 165
+        },
+        "error_ratio": {
+          "lte": 0.5
+        },
+        "center_error": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

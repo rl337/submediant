@@ -60,12 +60,15 @@ class Step:
 class Story:
     path: Path
     id: str
-    archive: str
+    archive: str | None
+    requirement: str | None
     persona: str
     title: str
     description: str
     implementation: str
     validation: str
+    sources: tuple[str, ...]
+    control: str
     steps: tuple[Step, ...]
 
 
@@ -84,17 +87,39 @@ def personas():
     return {name.lower().replace(" ", "_"): name for name in re.findall(r"^## (.+?) — ", text, re.M)}
 
 
+def requirements():
+    text = (ROOT / "docs/requirements/luthier.md").read_text(encoding="utf-8")
+    return {key: title for key, title in re.findall(r"^### (LUT-[0-9]+) — (.+)$", text, re.M)}
+
+
 def read_stories(folder=FIXTURES):
     people, entries = personas(), archive_entries()
+    current = requirements()
     stories = []
     ids = set()
-    for path in sorted(folder.glob("*/*.json")):
+    for path in sorted(folder.rglob("*.json")):
         try:
+            if path.parent.parent != folder:
+                raise ValueError("expected <suite>/<stage>.json")
             row = json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_object)
             # Also reject overflow and non-finite numbers inside operation arguments.
             json.dumps(row, allow_nan=False)
-            if not isinstance(row, dict) or set(row) != set(Story.__annotations__) - {"path"}:
+            if not isinstance(row, dict) or len({"archive", "requirement"} & row.keys()) != 1:
+                raise ValueError("expected exactly one archive or requirement ID")
+            owner = "archive" if "archive" in row else "requirement"
+            if set(row) != (set(Story.__annotations__) - {"path", "archive", "requirement"}) | {owner}:
                 raise ValueError("incorrect story fields")
+            sources = row.pop("sources")
+            if not isinstance(sources, list) or not sources:
+                raise ValueError("expected nonempty sources array")
+            for source in sources:
+                if (not isinstance(source, str)
+                        or not re.fullmatch(r"src/submediant/(?:[a-zA-Z0-9_]+/)*[a-zA-Z0-9_]+[.]py", source)
+                        or not (ROOT / source).is_file()
+                        or not (ROOT / source).resolve().is_relative_to(ROOT / "src/submediant")):
+                    raise ValueError(f"invalid product source {source!r}")
+            if len(set(sources)) != len(sources):
+                raise ValueError("duplicate product source")
             steps = row.pop("steps")
             if not isinstance(steps, list) or not steps:
                 raise ValueError("missing steps")
@@ -102,10 +127,12 @@ def read_stories(folder=FIXTURES):
                 raise ValueError("empty story field")
             if not SLUG.fullmatch(row["id"]) or row["id"] in ids:
                 raise ValueError(f"invalid or duplicate story ID {row['id']}")
-            if row["persona"] not in people or row["archive"] not in entries:
-                raise ValueError("unknown persona or archive entry")
+            if row["persona"] not in people or row[owner] not in (entries if owner == "archive" else current):
+                raise ValueError("unknown persona, archive or requirement")
+            row.setdefault("archive", None)
+            row.setdefault("requirement", None)
             ids.add(row["id"])
-            stories.append(Story(path, **row, steps=tuple(map(Step.parse, steps))))
+            stories.append(Story(path, **row, sources=tuple(sources), steps=tuple(map(Step.parse, steps))))
         except ValueError as exc:
             raise ValueError(f"{path}: {exc}") from exc
     if not stories:
@@ -115,7 +142,8 @@ def read_stories(folder=FIXTURES):
 
 def guide(stories):
     people, entries = personas(), archive_entries()
-    linked = {s.archive for s in stories}
+    current = requirements()
+    linked = {s.archive for s in stories if s.archive}
     lines = ["# Luthier2 acceptance stories", "",
              "Generated from [authored stages](../../tests/fixtures/acceptance). "
              "Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.", "",
@@ -125,12 +153,20 @@ def guide(stories):
              "Run `PYTHONPATH=src:tests python -m acceptance run` to exercise all stages. "
              "Append a stage ID to select one.", ""]
     for story in stories:
-        title, evidence = entries[story.archive]
+        if story.archive:
+            title, evidence = entries[story.archive]
+        else:
+            title = current[story.requirement]
+            anchor = re.sub(r"[^a-z0-9 -]", "", f"{story.requirement} — {title}".lower()).replace(" ", "-")
+            evidence = f"../requirements/luthier.md#{anchor}"
         lines.extend([f"## {story.title}", "",
                       f"{people[story.persona]} · [`{story.id}`](../../{story.path.relative_to(ROOT).as_posix()}) "
-                      f"· [{title}]({evidence}) · `{story.archive}`", ""])
+                      f"· [{title}]({evidence}) · `{story.archive or story.requirement}`", ""])
         for label in ("description", "implementation", "validation"):
             lines.extend([f"### {label.title()}", "", getattr(story, label), ""])
+            if label == "implementation":
+                lines.extend([" · ".join(f"[`{Path(src).name}`](../../{src})" for src in story.sources), ""])
+        lines.extend([f"**Control** — {story.control}", ""])
     lines.extend(["## Archive entries awaiting a first stage", ""])
     for key, (title, evidence) in entries.items():
         if key not in linked:

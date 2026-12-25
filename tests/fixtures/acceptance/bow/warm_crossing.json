@@ -1,0 +1,56 @@
+{
+  "id": "taloneth_warm_crossing",
+  "archive": "luthier2_cold",
+  "persona": "taloneth",
+  "title": "Resolve a fractional slip delay at matched residual heat",
+  "description": "Taloneth uses measured residual heat after each lift to set the same external cooling limit for both force traces. He checks when reverse force reaches the cooling limit with and without string twist.",
+  "implementation": "BowSessions resolves RosinContact and ExponentialRosin through independent FamilyEquipmentConfig instances. Both advance fresh surface states at 24 kHz.",
+  "sources": [
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_rosin.py"
+  ],
+  "control": "CORE04 at dec7828 supplied the continuous crossing at frozen zero-admittance heat for both settings. Use the implicit path as a negative control with twist and require unchanged timing without twist.",
+  "validation": "Interpolate the uncapped force against the 1 N cooling friction limit at 0.09 and 0.14 m/s. Require error within 0.01 frame and zero-admittance change within 1e−8 frame. S01 remains inconclusive at whole-frame resolution.",
+  "steps": [
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.09, "admittance": 0.0, "rest_heat": 0.23553906714542766, "load_n": 1, "duration_s": 0.02, "reference_frame": 20.490213154672553},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"lte": 0.01}, "timing_change_frames": {"lte": 1e-08}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.09, "admittance": 0.0, "rest_heat": 0.004688956782331882, "load_n": 1, "duration_s": 0.02, "reference_frame": 23.263887842805303},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"lte": 0.01}, "timing_change_frames": {"lte": 1e-08}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.14, "admittance": 0.0, "rest_heat": 0.23553906714542766, "load_n": 1, "duration_s": 0.02, "reference_frame": 13.168511087704326},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"lte": 0.01}, "timing_change_frames": {"lte": 1e-08}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.14, "admittance": 0.0, "rest_heat": 0.004688956782331882, "load_n": 1, "duration_s": 0.02, "reference_frame": 14.95522808886171},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"lte": 0.01}, "timing_change_frames": {"lte": 1e-08}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.09, "admittance": 0.08, "rest_heat": 0.23553906714542766, "load_n": 1, "duration_s": 0.02, "reference_frame": 29.661867241931873},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"gt": 0.01}, "timing_change_frames": {"gt": 0.01}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.09, "admittance": 0.08, "rest_heat": 0.004688956782331882, "load_n": 1, "duration_s": 0.02, "reference_frame": 36.32178947941432},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"gt": 0.01}, "timing_change_frames": {"gt": 0.01}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.14, "admittance": 0.08, "rest_heat": 0.23553906714542766, "load_n": 1, "duration_s": 0.02, "reference_frame": 16.223784335327124},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"gt": 0.01}, "timing_change_frames": {"gt": 0.01}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.14, "admittance": 0.08, "rest_heat": 0.004688956782331882, "load_n": 1, "duration_s": 0.02, "reference_frame": 19.081521310668002},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"gt": 0.01}, "timing_change_frames": {"gt": 0.01}}
+    }
+  ]
+}

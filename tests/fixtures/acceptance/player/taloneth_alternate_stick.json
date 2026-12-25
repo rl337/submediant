@@ -6,6 +6,8 @@
   "description": "Taloneth repeats the snare and floor tom transitions with the other hand already waiting over the target. He checks which hand can perform the second strike before and after the first hand arrives.",
   "implementation": "LimbPlanner uses the injected StraightReach policy from submediant.player_reach with 480 recovery frames and 3000 mm/s straight travel at 24 kHz.",
   "validation": "Only the prepared alternate can hit early. At or after the same-hand recovery and travel boundary, both assignments must remain available. Use the frozen MOVE02 hand pairs for both mirrored layouts across widths 1, 127 and 4096. Preserve authored inputs. This tests scheduling arithmetic only.",
+  "sources": ["src/submediant/player_reach.py"],
+  "control": "Before the moving hand arrives, only the prepared alternate may strike.",
   "steps": [
     {
       "do": "assign_limbs",

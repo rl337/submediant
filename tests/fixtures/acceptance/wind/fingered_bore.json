@@ -6,6 +6,8 @@
   "description": "Taloneth keeps the tube length fixed while opening all three holes, closing them all, then closing only the middle one. He compares the first resonance and four higher resonances against independent predictions for each fingering.",
   "implementation": "BoreSolver.impedance in submediant.wind_acoustics receives four BoreSection values with SidePort chimneys at 220, 280 and 340 mm.",
   "validation": "Match the first five strict maxima in order on the AIR01 quarter-hertz grid. Targets come from the independent nodal solver in luthier_holes_study.target at dec7828. The comparison covers peak locations only.",
+  "sources": ["src/submediant/wind_acoustics.py"],
+  "control": "Use peak locations frozen from the independent nodal solution across different fingerings.",
   "steps": [
     {
       "do": "bore_peaks",

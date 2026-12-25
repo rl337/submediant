@@ -1,4 +1,5 @@
 """Measure passive wind components, independent of the archived research drivers."""
+import re
 from math import cos, pi, sin, tau
 
 from .catalog import number
@@ -7,7 +8,12 @@ from submediant.wind_acoustics import (
 )
 
 
-VERBS = ("bore_peaks", "reed_flow", "jet_deflection", "jet_projection")
+OBSERVATIONS = {
+    "bore_peaks": ("peak_count", re.compile(r"peak_[1-9][0-9]*_(hz|rounded_pa_s_m3)")),
+    "reed_flow": ("forward_m3_s", "reverse_m3_s", "symmetry_error_m3_s"),
+    "jet_deflection": ("idle", "even", "offset_error"),
+    "jet_projection": ("frames", "cosine_error_m_s", "sine_error_m_s"),
+}
 
 
 class WindActions:

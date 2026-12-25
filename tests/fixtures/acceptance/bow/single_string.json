@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_single_string",
+  "archive": "luthier2_ribbon",
+  "persona": "taloneth",
+  "title": "Preserve the full load on a single string",
+  "description": "Taloneth lowers the bow on one string. He increases the force from zero and checks that the string still carries all the load after switching to a flexible bow.",
+  "implementation": "BowSessions resolves RibbonLoad and FlexibleRibbon through separate FamilyEquipmentConfig instances. Compare their ordered support loads under the same imposed force.",
+  "sources": [
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_ribbon.py"
+  ],
+  "control": "With exactly one support, the vertical balance fixes the force independently of the compliance law. Check both rigid and flexible paths, including an unloaded bow.",
+  "validation": "Extend RB01 to one support at 0, 0.15, 0.45, 1 and 2 N. Require the correct contact mask above 1e−9 N, force error within 1e−9 N and total imbalance within 1e−11 N. This checks static force only.",
+  "steps": [
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.25], "stiffness_n_m": [2000], "load_n": 0, "threshold_n": 1e-09, "reference_n": [0]},
+      "expect": {"loaded_mask": {"eq": "0"}, "baseline_mask": {"eq": "0"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.25], "stiffness_n_m": [2000], "load_n": 0.15, "threshold_n": 1e-09, "reference_n": [0.15]},
+      "expect": {"loaded_mask": {"eq": "1"}, "baseline_mask": {"eq": "1"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.25], "stiffness_n_m": [2000], "load_n": 0.45, "threshold_n": 1e-09, "reference_n": [0.45]},
+      "expect": {"loaded_mask": {"eq": "1"}, "baseline_mask": {"eq": "1"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.25], "stiffness_n_m": [2000], "load_n": 1, "threshold_n": 1e-09, "reference_n": [1]},
+      "expect": {"loaded_mask": {"eq": "1"}, "baseline_mask": {"eq": "1"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.25], "stiffness_n_m": [2000], "load_n": 2, "threshold_n": 1e-09, "reference_n": [2]},
+      "expect": {"loaded_mask": {"eq": "1"}, "baseline_mask": {"eq": "1"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    }
+  ]
+}

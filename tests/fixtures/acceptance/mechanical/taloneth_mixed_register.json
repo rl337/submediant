@@ -1,0 +1,61 @@
+{
+  "id": "taloneth_mixed_register",
+  "archive": "luthier2_family",
+  "persona": "taloneth",
+  "title": "Preserve pitch and reversible coupling across registers",
+  "description": "Taloneth checks for a pitch shift when a low and high string share three body resonances. He swaps the driving and listening ends to check that the vibration travels equally well both ways.",
+  "implementation": "BridgeSolver.compile samples the coupled MechanicalSystem at 24 kHz. The transition eigenvalues give sampled pole frequencies. The input and transition matrices yield discrete velocity per applied force.",
+  "validation": "For the bridge portion of F01, require pole error under 1e-7 Hz and reciprocal mismatch below 1e-10 m/s/N at 220, 360 and 800 Hz. Require measurable cross response. This covers synthetic mechanical motion only.",
+  "control": "Use continuous poles as the reference. A midpoint step at the same rate must shift at least one pole by over 2 Hz, as in the archived control.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "coupled_modes",
+      "with": {
+        "masses_kg": [
+          0.003,
+          0.003,
+          0.04,
+          0.025,
+          0.02
+        ],
+        "natural_hz": [
+          220,
+          800,
+          225,
+          360,
+          800
+        ],
+        "loss_per_s": [
+          6,
+          6,
+          45,
+          65,
+          90
+        ],
+        "spring_n_m": 120,
+        "probe_hz": [
+          220,
+          360,
+          800
+        ]
+      },
+      "expect": {
+        "midpoint_error_hz": {
+          "gt": 2
+        },
+        "pole_error_hz": {
+          "lt": 1e-07
+        },
+        "reciprocity_error": {
+          "lt": 1e-10
+        },
+        "cross_mobility": {
+          "gt": 1e-10
+        }
+      }
+    }
+  ]
+}

@@ -12,12 +12,17 @@ from submediant.performance_model import MusicalPart, MusicalSong, Note, PartAss
 from submediant.xylophone_equipment import XylophoneDefinition
 
 
-VERBS = ("compare_plate", "compare_bars")
+OBSERVATIONS = {
+    "compare_plate": ("baseline_block_frames", "candidate_block_frames", "ride_contributes",
+                      "distinct_renders", "nonzero", "same_pcm"),
+    "compare_bars": ("baseline_kernel_bits", "candidate_kernel_bits",
+                     "distinct_renders", "nonzero", "same_pcm"),
+}
 
 
 @dataclass(frozen=True)
 class Playback:
-    budget: int
+    budget: int | None
     render_id: str
     pcm: np.ndarray
 
@@ -54,25 +59,36 @@ class PlaybackSessions:
         song = MusicalSong("Preparation comparison", frames, (part,))
         session = EquipmentStudio(studio, ObservedStudio).session(song, binding)
         with session.render() as result:
-            if len(observed) != 1:
+            if len(observed) > 1:
                 raise AssertionError(f"Expected one effective preparation setting, saw {observed}")
-            return Playback(observed.pop(), result.render_id, result.pcm.copy())
+            return Playback(next(iter(observed), None), result.render_id, result.pcm.copy())
 
 
 class PlaybackActions:
     def __init__(self, sessions: PlaybackSessions):
         self.sessions = sessions
 
-    def _compare(self, config, instrument, part, frames, unit):
+    def _compare(self, config, instrument, part, frames, unit, control=None):
         baseline = self.sessions.render(EquipmentStudioConfig, instrument, part, frames)
         candidate = self.sessions.render(config, instrument, part, frames)
-        return {
+        if baseline.budget is None or candidate.budget is None:
+            raise AssertionError("Missing preparation observation")
+        observations = {
             f"baseline_{unit}": baseline.budget,
             f"candidate_{unit}": candidate.budget,
             "distinct_renders": baseline.render_id != candidate.render_id,
             "nonzero": bool(baseline.pcm.any() and candidate.pcm.any()),
             "same_pcm": np.array_equal(baseline.pcm, candidate.pcm),
         }
+
+        if control is not None:
+            reference = self.sessions.render(EquipmentStudioConfig, instrument, control, frames)
+            # Tail lengths can differ. Require changed samples in the shared span.
+            def changed(pcm):
+                n = min(len(pcm), len(reference.pcm))
+                return not np.array_equal(pcm[:n], reference.pcm[:n])
+            observations["ride_contributes"] = changed(baseline.pcm) and changed(candidate.pcm)
+        return observations
 
     def compare_plate(self, velocity: float, damping: float, short_blocks: bool,
                       ride_frame: int, frames: int):
@@ -83,7 +99,8 @@ class PlaybackActions:
                   CymbalStrike("second", ride_frame, "ride", velocity))
         part = MusicalPart("drums", kit.family, (), events)
         config = ShortPlateConfig if short_blocks else EquipmentStudioConfig
-        return self._compare(config, kit, part, frames, "block_frames")
+        kick_only = MusicalPart("drums", kit.family, (), events[:1])
+        return self._compare(config, kit, part, frames, "block_frames", kick_only)
 
     def compare_bars(self, pitch: int, velocity: float, mallet: str, frames: int):
         bars = XylophoneDefinition("bars", "Xylophone", mallet=mallet)

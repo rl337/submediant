@@ -1,0 +1,148 @@
+{
+  "id": "taloneth_sparse_bridge",
+  "archive": "luthier2_pin",
+  "persona": "taloneth",
+  "title": "Preserve vibration timing with fewer bridge supports",
+  "description": "Taloneth drives two strings a quarter cycle apart and watches a third string move in both directions. He moves the strings to three different layouts to check whether nine support points can follow a denser bridge.",
+  "implementation": "MomentBridge fits support masses and interpolates attachments. MechanicalSystem.mobility measures the resulting complex transfer from the first normal and second lateral drives into both receiver axes.",
+  "validation": "For each B01 layout from 60 through 960 Hz in 2 Hz steps, halve both relative complex error and energy-weighted phase RMS. Keep phase RMS below one degree and preserve total bridge mass within 1e-12 kg. The relative amplitude floor for phase is 1e-5. No runtime claim.",
+  "control": "Use 64 uniform supports as the reference and nine uniform, linearly interpolated supports as the competing reduction. Require both control errors to be nonzero.",
+  "sources": [
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/luthier_sparse_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "support_transfer",
+      "with": {
+        "positions": [
+          0.07,
+          0.36,
+          0.91
+        ],
+        "string_hz": [
+          110,
+          220,
+          330
+        ],
+        "angle_rad": 0.2,
+        "dense_pins": 64,
+        "reduced_pins": 9,
+        "grid_hz": [
+          60,
+          960,
+          2
+        ],
+        "phase_floor": 1e-05
+      },
+      "expect": {
+        "mass_error_kg": {
+          "lte": 1e-12
+        },
+        "control_error": {
+          "gt": 0
+        },
+        "control_phase_deg": {
+          "gt": 0
+        },
+        "error_ratio": {
+          "lte": 0.5
+        },
+        "phase_ratio": {
+          "lte": 0.5
+        },
+        "phase_rms_deg": {
+          "lt": 1
+        }
+      }
+    },
+    {
+      "do": "support_transfer",
+      "with": {
+        "positions": [
+          0.18,
+          0.43,
+          0.72
+        ],
+        "string_hz": [
+          110,
+          220,
+          330
+        ],
+        "angle_rad": 0.2,
+        "dense_pins": 64,
+        "reduced_pins": 9,
+        "grid_hz": [
+          60,
+          960,
+          2
+        ],
+        "phase_floor": 1e-05
+      },
+      "expect": {
+        "mass_error_kg": {
+          "lte": 1e-12
+        },
+        "control_error": {
+          "gt": 0
+        },
+        "control_phase_deg": {
+          "gt": 0
+        },
+        "error_ratio": {
+          "lte": 0.5
+        },
+        "phase_ratio": {
+          "lte": 0.5
+        },
+        "phase_rms_deg": {
+          "lt": 1
+        }
+      }
+    },
+    {
+      "do": "support_transfer",
+      "with": {
+        "positions": [
+          0.09,
+          0.51,
+          0.84
+        ],
+        "string_hz": [
+          110,
+          220,
+          330
+        ],
+        "angle_rad": 0.2,
+        "dense_pins": 64,
+        "reduced_pins": 9,
+        "grid_hz": [
+          60,
+          960,
+          2
+        ],
+        "phase_floor": 1e-05
+      },
+      "expect": {
+        "mass_error_kg": {
+          "lte": 1e-12
+        },
+        "control_error": {
+          "gt": 0
+        },
+        "control_phase_deg": {
+          "gt": 0
+        },
+        "error_ratio": {
+          "lte": 0.5
+        },
+        "phase_ratio": {
+          "lte": 0.5
+        },
+        "phase_rms_deg": {
+          "lt": 1
+        }
+      }
+    }
+  ]
+}

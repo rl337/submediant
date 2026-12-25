@@ -1,0 +1,293 @@
+{
+  "id": "taloneth_saddle_pluck",
+  "archive": "luthier2_hand",
+  "persona": "taloneth",
+  "title": "Hold the pick still while moving up an octave",
+  "description": "Taloneth picks each open string 64.8 mm from the saddle, then plays the octave. He compares leaving his hand in place with moving it halfway toward the saddle.",
+  "implementation": "GuitarPhysicsCompiler.string_modes compares the saddle and fractional pluck anchors on the six steel-six courses loaded by ModelingRequest. Both retain the same pickup and omit bridge loading.",
+  "control": "Open strings must agree exactly. At fret twelve, the stationary pick lies one fifth of the way along the speaking length, a node of the fifth harmonic. The moving pick still sits one tenth of the way along.",
+  "validation": "Require unchanged frequency and decay for every compiled mode. The fractional fifth pickup magnitude must exceed 1e-6. The stationary magnitude must exceed 1e-6 when open and fall below 1e-12 at the octave. These are normalized velocity coefficients before electronics.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py",
+    "src/submediant/physical_modeler.py"
+  ],
+  "steps": [
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 1,
+        "fret": 0,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": true
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "gt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 1,
+        "fret": 12,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": false
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "lt": 1e-12
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 2,
+        "fret": 0,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": true
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "gt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 2,
+        "fret": 12,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": false
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "lt": 1e-12
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 3,
+        "fret": 0,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": true
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "gt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 3,
+        "fret": 12,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": false
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "lt": 1e-12
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 4,
+        "fret": 0,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": true
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "gt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 4,
+        "fret": 12,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": false
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "lt": 1e-12
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 5,
+        "fret": 0,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": true
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "gt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 5,
+        "fret": 12,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": false
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "lt": 1e-12
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 6,
+        "fret": 0,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": true
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "gt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "pluck_anchor",
+      "with": {
+        "course": 6,
+        "fret": 12,
+        "fraction": 0.1,
+        "harmonic": 5
+      },
+      "expect": {
+        "same_modes": {
+          "eq": false
+        },
+        "same_tuning_and_decay": {
+          "eq": true
+        },
+        "fractional_magnitude": {
+          "gt": 1e-06
+        },
+        "fixed_magnitude": {
+          "lt": 1e-12
+        }
+      }
+    }
+  ]
+}

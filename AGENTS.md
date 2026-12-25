@@ -51,6 +51,7 @@ Transfers preserve originals and releases; Git and deployment remain manual.
 | `procedural-audio` | Event/chip synthesis, authored bends and private production separation |
 | `data-driven-tests` | Fixture matrices instead of clone tests |
 | `user-stories` | Acceptance stories tied to validation |
+| `acceptance-tests` | Enforce [STORY-01 through STORY-04](docs/requirements/executable-stories.md) for Luthier2 stages, source links, controls and guide checks |
 | `write-requirements` | Normative MUST/SHOULD under `docs/requirements/` |
 | `docker-dev-workflow` | Reproducible CLI/tests via Docker |
 | `ub-mode` | `/ub-mode` — Make it Work → Right → Practice (see also `work-right-practice` rule) |

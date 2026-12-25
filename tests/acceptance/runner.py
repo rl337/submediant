@@ -1,10 +1,14 @@
 """Compare observations from explicitly exposed domain operations."""
 import inspect
 import operator
+import re
 from math import isfinite
 from numbers import Real
 
-from . import playback, player, wind
+from . import bow, guitar, mechanical, playback, player, wind
+from .bow import BowActions
+from .guitar import GuitarActions
+from .mechanical import MechanicalActions
 from .catalog import Story, Step, number
 from .playback import PlaybackActions
 from .player import PlayerActions
@@ -22,14 +26,22 @@ def matches(actual, op, target):
 
 
 class Runner:
-    def __init__(self, winds: WindActions, limbs: PlayerActions, studio: PlaybackActions):
-        self.domains = ((winds, wind.VERBS), (limbs, player.VERBS), (studio, playback.VERBS))
+    def __init__(self, winds: WindActions, limbs: PlayerActions, studio: PlaybackActions,
+                 bridge: MechanicalActions, strings: GuitarActions, contact: BowActions):
+        self.domains = ((winds, wind.OBSERVATIONS), (limbs, player.OBSERVATIONS),
+                        (studio, playback.OBSERVATIONS), (bridge, mechanical.OBSERVATIONS),
+                        (strings, guitar.OBSERVATIONS), (contact, bow.OBSERVATIONS))
 
     def operation(self, step: Step):
-        owners = [domain for domain, verbs in self.domains if step.verb in verbs]
+        owners = [(domain, schema[step.verb]) for domain, schema in self.domains if step.verb in schema]
         if len(owners) != 1:
             raise ValueError(f"unknown or ambiguous operation {step.verb}")
-        method = getattr(owners[0], step.verb)
+        [(domain, metrics)] = owners
+        for name in step.expectations:
+            if not any(item.fullmatch(name) if isinstance(item, re.Pattern) else item == name
+                       for item in metrics):
+                raise ValueError(f"unknown observation {step.verb}.{name}")
+        method = getattr(domain, step.verb)
         signature = inspect.signature(method)
         bound = signature.bind(**step.arguments)
         for key, value in bound.arguments.items():
@@ -41,10 +53,12 @@ class Runner:
         return method
 
     def run(self, story: Story):
-        for index, step in enumerate(story.steps, 1):
+        # Validate the entire task before an earlier step can render.
+        operations = [self.operation(step) for step in story.steps]
+        for index, (step, operation) in enumerate(zip(story.steps, operations), 1):
             label = f"{story.id} step {index} {step.verb}"
             try:
-                result = self.operation(step)(**step.arguments)
+                result = operation(**step.arguments)
             except Exception as exc:
                 raise AssertionError(f"{label}: {exc}") from exc
             for metric, rule in step.expectations.items():

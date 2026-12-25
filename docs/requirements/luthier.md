@@ -106,6 +106,8 @@ The existing `instrument_study.py luthier` entry point MUST remain compatible.
 
 ### LUT-10 — Luthier2 experiments
 
+Follow [STORY-01 through STORY-04](executable-stories.md) for current Luthier2 behavior.
+
 Each experiment MUST follow this order.
 
 1. State a falsifiable hypothesis. Freeze inputs, controls, metrics, thresholds,

@@ -6,6 +6,8 @@
   "description": "Taloneth plays the same kit twice with the default settings. He checks that matching sound cannot be credited to a reduction when the calculation blocks stayed the same.",
   "implementation": "EquipmentStudio renders a kick and ride in fresh sessions. PlaybackSessions observes the block length inside AcousticPreparation.render when the dense plate is struck. Both sessions use EquipmentStudioConfig.",
   "validation": "Require the same render ID and 2048 frames in both sessions, alongside nonzero identical PCM. These observations violate the shorter-block story even though its audio check would pass.",
+  "sources": ["src/submediant/percussion_preparation.py", "src/submediant/equipment_studio.py"],
+  "control": "Require a sample difference from a kick-only recording in the shared span. Use the default twice. Matching PCM must coexist with identical render IDs and unchanged block sizes.",
   "steps": [
     {
       "do": "compare_plate",
@@ -29,6 +31,7 @@
         "nonzero": {
           "eq": true
         },
+        "ride_contributes": {"eq": true},
         "same_pcm": {
           "eq": true
         }

@@ -1,0 +1,231 @@
+{
+  "id": "taloneth_shared_preview",
+  "archive": "luthier2_preview",
+  "persona": "taloneth",
+  "title": "Keep the first note ringing when a second note arrives",
+  "description": "Taloneth strikes one string hard and then a second string softly. He reverses their order and varies the delay to see whether the simpler preview preserves the first string’s decay when the second note starts.",
+  "implementation": "BridgeSolver.basis chooses modes near both strings. BridgeSolver.project and compile produce reduced and full velocity traces on a board with two transverse coordinates per string.",
+  "validation": "For all six CORE01 switches compare first-port velocity over the next 200 ms. Require lower relative trace and quiet-band errors than the local switch, quiet-band error below 0.009 and mass-weighted velocity jump below 1e-12. The quiet band uses Hann-windowed complex coefficients within 20 Hz of the second string.",
+  "control": "Compare with the full eleven coordinates. A six-mode control changes its selection from the first register to the second at the switch. The shared preview keeps the same six modes.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "preview_overlap",
+      "with": {
+        "string_hz": [
+          110,
+          440
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "first_string": 0,
+        "delay_frames": 601,
+        "retained": 6,
+        "second_force_n": 0.02,
+        "frames": 4800,
+        "band_hz": 20
+      },
+      "expect": {
+        "control_jump": {
+          "gt": 1e-12
+        },
+        "jump": {
+          "lt": 1e-12
+        },
+        "trace_error_ratio": {
+          "lt": 1
+        },
+        "band_error_ratio": {
+          "lt": 1
+        },
+        "band_error": {
+          "lt": 0.009
+        }
+      }
+    },
+    {
+      "do": "preview_overlap",
+      "with": {
+        "string_hz": [
+          110,
+          440
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "first_string": 0,
+        "delay_frames": 1201,
+        "retained": 6,
+        "second_force_n": 0.02,
+        "frames": 4800,
+        "band_hz": 20
+      },
+      "expect": {
+        "control_jump": {
+          "gt": 1e-12
+        },
+        "jump": {
+          "lt": 1e-12
+        },
+        "trace_error_ratio": {
+          "lt": 1
+        },
+        "band_error_ratio": {
+          "lt": 1
+        },
+        "band_error": {
+          "lt": 0.009
+        }
+      }
+    },
+    {
+      "do": "preview_overlap",
+      "with": {
+        "string_hz": [
+          110,
+          440
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "first_string": 0,
+        "delay_frames": 1801,
+        "retained": 6,
+        "second_force_n": 0.02,
+        "frames": 4800,
+        "band_hz": 20
+      },
+      "expect": {
+        "control_jump": {
+          "gt": 1e-12
+        },
+        "jump": {
+          "lt": 1e-12
+        },
+        "trace_error_ratio": {
+          "lt": 1
+        },
+        "band_error_ratio": {
+          "lt": 1
+        },
+        "band_error": {
+          "lt": 0.009
+        }
+      }
+    },
+    {
+      "do": "preview_overlap",
+      "with": {
+        "string_hz": [
+          110,
+          440
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "first_string": 1,
+        "delay_frames": 601,
+        "retained": 6,
+        "second_force_n": 0.02,
+        "frames": 4800,
+        "band_hz": 20
+      },
+      "expect": {
+        "control_jump": {
+          "gt": 1e-12
+        },
+        "jump": {
+          "lt": 1e-12
+        },
+        "trace_error_ratio": {
+          "lt": 1
+        },
+        "band_error_ratio": {
+          "lt": 1
+        },
+        "band_error": {
+          "lt": 0.009
+        }
+      }
+    },
+    {
+      "do": "preview_overlap",
+      "with": {
+        "string_hz": [
+          110,
+          440
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "first_string": 1,
+        "delay_frames": 1201,
+        "retained": 6,
+        "second_force_n": 0.02,
+        "frames": 4800,
+        "band_hz": 20
+      },
+      "expect": {
+        "control_jump": {
+          "gt": 1e-12
+        },
+        "jump": {
+          "lt": 1e-12
+        },
+        "trace_error_ratio": {
+          "lt": 1
+        },
+        "band_error_ratio": {
+          "lt": 1
+        },
+        "band_error": {
+          "lt": 0.009
+        }
+      }
+    },
+    {
+      "do": "preview_overlap",
+      "with": {
+        "string_hz": [
+          110,
+          440
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "first_string": 1,
+        "delay_frames": 1801,
+        "retained": 6,
+        "second_force_n": 0.02,
+        "frames": 4800,
+        "band_hz": 20
+      },
+      "expect": {
+        "control_jump": {
+          "gt": 1e-12
+        },
+        "jump": {
+          "lt": 1e-12
+        },
+        "trace_error_ratio": {
+          "lt": 1
+        },
+        "band_error_ratio": {
+          "lt": 1
+        },
+        "band_error": {
+          "lt": 0.009
+        }
+      }
+    }
+  ]
+}

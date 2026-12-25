@@ -6,6 +6,8 @@
   "description": "Taloneth fixes the reed opening and reverses the pressure. He checks whether a series loss slows the flow equally in both directions, then repeats the measurement on a narrower and a wider opening.",
   "implementation": "ReedSolver.flow in submediant.wind_acoustics computes volume flow for a signed pressure drop and a quadratic series loss.",
   "validation": "For P74a, bracket the sum of pressure losses at density 1.2 kg/m³. Require exact reversal, so the two signed lower bounds together enforce relative error at most 1e−10. Compare zero and positive losses at each opening. Blade motion and bore loading are outside this check.",
+  "sources": ["src/submediant/wind_acoustics.py"],
+  "control": "Use the signed analytical pressure-loss bounds, including a no-loss reference and reversed pressure.",
   "steps": [
     {
       "do": "reed_flow",

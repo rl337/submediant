@@ -15,18 +15,23 @@ Skip this workflow for internal edits with no behavior change.
 
 ## Authoring
 
-For Luthier2 edit one JSON stage under `tests/fixtures/acceptance/<suite>/`.
+For Luthier2 follow [STORY-01 through STORY-04](../../../docs/requirements/executable-stories.md).
+For each new or changed user-visible claim, edit one JSON stage under `tests/fixtures/acceptance/<suite>/`.
 See [a studio example](../../../tests/fixtures/acceptance/playback/010_taloneth_ride_blocks.json).
 Name a stable lowercase `id`, `persona` slug and a short outcome in `title`.
 Use `archive` for the owning [historical ID](../../../docs/requirements/stories/luthier2-experiments.md).
-One archive entry may need multiple independent stages.
+One archive entry may need multiple independent stages. For new behavior
+without an archive entry, use `requirement` with the applicable LUT ID from
+[the Luthier requirements](../../../docs/requirements/luthier.md). Supply exactly one of the two fields.
 
 - **Description** walks through the starting situation, action and observable
   outcome in plain language. Keep flags, code names and paths out of the narrative.
 - **Implementation** identifies the current operations, modules, injected
-  services and controls that fulfill the claim.
+  services and controls that fulfill the claim. Supply `sources` as a unique
+  array of current product paths, for example `["src/submediant/player_reach.py"]`.
 - **Validation** states the proof, units, tolerances, adverse cases and limits.
   Name any additional fixture or unit checks. Keep executable `steps` alongside it.
+  In `control` explain which independent reference or negative case catches a false pass.
 
 Use the [acceptance tests skill](../acceptance-tests/SKILL.md) to implement
 and run the steps, regenerate the guide and detect drift. Never hand-edit the

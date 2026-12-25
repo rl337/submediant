@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_uneven_ribbon",
+  "archive": "luthier2_ribbon",
+  "persona": "taloneth",
+  "title": "Keep a four-string contact in balance",
+  "description": "Taloneth spans four strings at different heights. He checks that the widest gap can stay open even when its neighbours carry load.",
+  "implementation": "BowSessions resolves RibbonLoad and FlexibleRibbon through separate FamilyEquipmentConfig instances. Compare their ordered support loads under the same imposed force.",
+  "sources": [
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_ribbon.py"
+  ],
+  "control": "RB01 at dec7828 enumerates contacting subsets and solves for head travel and local deflections independently. Compare the rigid allocation and include zero load.",
+  "validation": "At 0, 0.15, 0.45, 1 and 2 N require the correct contact mask above 1e−9 N, nonnegative forces, maximum force error at most 1e−9 N and imbalance at most 1e−11 N. Static supports only.",
+  "steps": [
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.2, 0.6, 0.05], "stiffness_n_m": [3000.0, 1600.0, 2000.0, 1100.0], "load_n": 0.0, "threshold_n": 1e-09, "reference_n": [0.0, 0.0, 0.0, 0.0]},
+      "expect": {"loaded_mask": {"eq": "0000"}, "baseline_mask": {"eq": "0000"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"lte": 1e-09}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.2, 0.6, 0.05], "stiffness_n_m": [3000.0, 1600.0, 2000.0, 1100.0], "load_n": 0.15, "threshold_n": 1e-09, "reference_n": [0.12144069234685219, 0.0, 0.0, 0.028559307653147785]},
+      "expect": {"loaded_mask": {"eq": "1001"}, "baseline_mask": {"eq": "1000"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.028273714576616326}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.2, 0.6, 0.05], "stiffness_n_m": [3000.0, 1600.0, 2000.0, 1100.0], "load_n": 0.45, "threshold_n": 1e-09, "reference_n": [0.31448328525369074, 0.0, 0.0, 0.13551671474630916]},
+      "expect": {"loaded_mask": {"eq": "1001"}, "baseline_mask": {"eq": "1001"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.05447862076957787}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.2, 0.6, 0.05], "stiffness_n_m": [3000.0, 1600.0, 2000.0, 1100.0], "load_n": 1.0, "threshold_n": 1e-09, "reference_n": [0.5529259864183554, 0.17054064211444414, 0.0, 0.27653337146720053]},
+      "expect": {"loaded_mask": {"eq": "1101"}, "baseline_mask": {"eq": "1101"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.16905064186688076}}
+    },
+    {
+      "do": "ribbon_balance",
+      "with": {"gaps_mm": [0.0, 0.2, 0.6, 0.05], "stiffness_n_m": [3000.0, 1600.0, 2000.0, 1100.0], "load_n": 2.0, "threshold_n": 1e-09, "reference_n": [0.9645717546561632, 0.4673835916929834, 0.05057543654875523, 0.5174692171020981]},
+      "expect": {"loaded_mask": {"eq": "1111"}, "baseline_mask": {"eq": "1101"}, "candidate_error_n": {"lte": 1e-09}, "minimum_force_n": {"gte": 0}, "balance_error_n": {"lte": 1e-11}, "baseline_error_n": {"gt": 0.28257396289039843}}
+    }
+  ]
+}

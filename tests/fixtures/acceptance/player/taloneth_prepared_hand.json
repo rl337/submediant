@@ -6,6 +6,8 @@
   "description": "Taloneth places a snare before a ride that only the right hand can reach. He checks each hand choice, then tests a forced tom strike and a layout without reach information.",
   "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
   "validation": "The left hand must play the snare. Forcing the right hand blocks the ride. An unreachable hand must fail while missing reach information must yield an unknown result. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
+  "sources": ["src/submediant/player_reach.py"],
+  "control": "A forced assignment blocks the ride. Compare it with the free assignment and the unknown layout.",
   "steps": [
     {
       "do": "assign_limbs",

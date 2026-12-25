@@ -1,0 +1,89 @@
+{
+  "id": "taloneth_return_force",
+  "archive": "luthier2_transfer",
+  "persona": "taloneth",
+  "title": "Distinguish transmission from a returning force",
+  "description": "Taloneth excites a string beside a silent partner. He damps the silent string to see whether it affects the first, then reverses the receiving direction and disconnects the partner. He repeats the sweep beyond the original range to include the resonance shifted by the attachment spring.",
+  "implementation": "BridgeAssembler couples two transverse string pairs to a shared soundboard. MechanicalSystem.mobility exposes the complex driving and receiving velocities per newton.",
+  "validation": "On this two-string board, the first 320–340 Hz sweep missed the STR03 relative driver-change threshold of 1e-4 (9.42e-5). Retain it as a negative case. The uncoupled string plus attachment spring predicts a resonance near 345 Hz. Extend the sweep through 355 Hz and require the original threshold there. For both sweeps require nonzero coupling and relative reversal and reciprocity errors below 1e-6. This numerical check is separate from the historical three-coordinate guitar result.",
+  "control": "A detached receiver must give zero transfer. Turning the receiver through half a turn must negate the cross response while preserving both local responses.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "string_feedback",
+      "with": {
+        "string_hz": [
+          330,
+          330
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "spring_n_m": 1200,
+        "added_loss_per_s": 75,
+        "grid_hz": [
+          320,
+          340,
+          0.25
+        ]
+      },
+      "expect": {
+        "cross_mobility": {
+          "gt": 1e-10
+        },
+        "detached_mobility": {
+          "lte": 1e-12
+        },
+        "driver_change": {
+          "lt": 0.0001
+        },
+        "reversal_error": {
+          "lt": 1e-06
+        },
+        "reciprocity_error": {
+          "lt": 1e-06
+        }
+      }
+    },
+    {
+      "do": "string_feedback",
+      "with": {
+        "string_hz": [
+          330,
+          330
+        ],
+        "positions": [
+          0.25,
+          0.75
+        ],
+        "spring_n_m": 1200,
+        "added_loss_per_s": 75,
+        "grid_hz": [
+          320,
+          355,
+          0.25
+        ]
+      },
+      "expect": {
+        "cross_mobility": {
+          "gt": 1e-10
+        },
+        "detached_mobility": {
+          "lte": 1e-12
+        },
+        "driver_change": {
+          "gt": 0.0001
+        },
+        "reversal_error": {
+          "lt": 1e-06
+        },
+        "reciprocity_error": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}

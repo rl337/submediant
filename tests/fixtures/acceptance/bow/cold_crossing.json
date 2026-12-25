@@ -1,0 +1,56 @@
+{
+  "id": "taloneth_cold_crossing",
+  "archive": "luthier2_cold",
+  "persona": "taloneth",
+  "title": "Locate slip between samples on a cold surface",
+  "description": "Taloneth reverses at the two original stroke speeds on a cold surface. He checks the exact boundary at fifteen samples and whether string twist changes the timing between samples.",
+  "implementation": "BowSessions resolves RosinContact and ExponentialRosin through independent FamilyEquipmentConfig instances. Both advance fresh surface states at 24 kHz.",
+  "sources": [
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_rosin.py"
+  ],
+  "control": "CORE04 at dec7828 supplied the continuous crossing at frozen zero-admittance heat for both settings. Use the implicit path as a negative control with twist and require unchanged timing without twist.",
+  "validation": "Interpolate the uncapped force against the 1 N cooling friction limit at 0.09 and 0.14 m/s. Require error within 0.01 frame and zero-admittance change within 1e−8 frame. S01 remains inconclusive at whole-frame resolution.",
+  "steps": [
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.09, "admittance": 0.0, "rest_heat": 0.0, "load_n": 1, "duration_s": 0.02, "reference_frame": 23.333333333333332},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"lte": 0.01}, "timing_change_frames": {"lte": 1e-08}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.09, "admittance": 0.0, "rest_heat": 0.0, "load_n": 1, "duration_s": 0.02, "reference_frame": 23.333333333333332},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"lte": 0.01}, "timing_change_frames": {"lte": 1e-08}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.14, "admittance": 0.0, "rest_heat": 0.0, "load_n": 1, "duration_s": 0.02, "reference_frame": 14.999999999999998},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"lte": 0.01}, "timing_change_frames": {"lte": 1e-08}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.14, "admittance": 0.0, "rest_heat": 0.0, "load_n": 1, "duration_s": 0.02, "reference_frame": 14.999999999999998},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"lte": 0.01}, "timing_change_frames": {"lte": 1e-08}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.09, "admittance": 0.08, "rest_heat": 0.0, "load_n": 1, "duration_s": 0.02, "reference_frame": 36.504342964277086},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"gt": 0.01}, "timing_change_frames": {"gt": 0.01}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.09, "admittance": 0.08, "rest_heat": 0.0, "load_n": 1, "duration_s": 0.02, "reference_frame": 36.504342964277086},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"gt": 0.01}, "timing_change_frames": {"gt": 0.01}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.14, "admittance": 0.08, "rest_heat": 0.0, "load_n": 1, "duration_s": 0.02, "reference_frame": 19.15596089127341},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"gt": 0.01}, "timing_change_frames": {"gt": 0.01}}
+    },
+    {
+      "do": "bow_crossing",
+      "with": {"reverse_m_s": 0.14, "admittance": 0.08, "rest_heat": 0.0, "load_n": 1, "duration_s": 0.02, "reference_frame": 19.15596089127341},
+      "expect": {"candidate_error_frames": {"lte": 0.01}, "baseline_error_frames": {"gt": 0.01}, "timing_change_frames": {"gt": 0.01}}
+    }
+  ]
+}

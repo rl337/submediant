@@ -81,3 +81,47 @@ and an estimator could reuse the known jet offset. The playback observer now
 records the chunk argument passed to the plate algorithm, and the jet estimate
 uses a separate aperture without the answer. The review also flagged an absent
 test module during development. The final harness suite includes that module.
+
+## Second migration and enforcement review
+
+[STORY-01 through STORY-04](../requirements/executable-stories.md) govern the
+authored stages. The second batch adds 17 stages for 11 entries. The initial
+13 stages now identify current sources and independent or adverse controls.
+The [generated guide](../guides/luthier2-acceptance.md) tracks the outstanding
+entries. New behavior can cite its LUT requirement without changing migration counts.
+
+On the two-string STR03 adaptation, the 320–340 Hz sweep changed the driver
+by only 9.415e−5, below 1e−4. The spring-loaded string estimate places the
+resonance near 345 Hz. The follow-up sweep through 355 Hz observed 0.01014.
+Keep both observations. The wider sweep is exploratory and leaves the original
+three-coordinate result intact.
+
+Fresh review found two possible false passes. A kick can mask a silent ride,
+and an unrestricted preview can match a full model. The runner now checks the
+recording against a kick-only take and checks both projected dimensions.
+Regression tests substitute a missing ride and a full basis. We also clarified
+the external cooling limit in the warm crossing story.
+
+### Skill evaluation
+
+Frozen at 55eaa26, the five planning tasks covered source and control fields,
+metric declaration and preflight, guide regeneration with an invented force
+flag, an unrelated comment and a refuted claim needing private data. Fresh
+GPT-6 sessions received the same questions with a 50-word answer limit per
+task. One session used no guidance, one the baseline, one the draft and one
+the final paired skills. Isolation relied on read instructions. Token and cost
+data were unavailable. Combined guidance grew from 523 to 651 words.
+
+| Guidance | Sources and control | Metric contract | Guide commands | Comment | Private evidence |
+|---|---|---|---|---|---|
+| None | Miss | Miss | Miss | Pass | Pass |
+| Baseline | Miss | Miss | Pass | Pass | Pass |
+| Draft | Wrong example source | Pass | Pass | Pass | Pass |
+| Final | Pass | Pass | Pass | Pass | Pass |
+
+The draft named the right fields but paired the cymbal with a player-reach
+file. The final guidance supplies a matching example and asks reviewers to
+verify relevance. Python 3.13.18 rejected the invented flag and unknown ID.
+The harness tests exercise a misspelled metric before rendering and a declared
+metric absent at runtime. The planning sample supports adoption for this
+workflow only.

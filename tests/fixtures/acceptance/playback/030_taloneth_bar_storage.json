@@ -6,6 +6,8 @@
   "description": "Taloneth plays two bars with hard rubber and rosewood mallets. He switches to compact storage and compares each complete strike against its original recording.",
   "implementation": "CompactBarsConfig replaces the XylophoneKernelProvider through EquipmentStudio. PlaybackSessions observes each prepared kernel's sample width before the studio plays it.",
   "validation": "For MIDI 69 and 76 with each mallet at velocity 0.45, require 64 then 32 bits per stored sample, distinct render IDs and exactly equal nonzero PCM. This checks CORE10 storage and sound independently of playback speed.",
+  "sources": ["src/submediant/luthier_compact_playback.py", "src/submediant/equipment_studio.py"],
+  "control": "The default preparation stores 64-bit kernels. Require a change in width and render ID even when PCM matches.",
   "steps": [
     {
       "do": "compare_bars",

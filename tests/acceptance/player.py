@@ -8,7 +8,7 @@ from submediant.performance_model import MusicalPart
 from submediant.player_reach import LimbDemand, LimbPlanner
 
 
-VERBS = ('assign_limbs',)
+OBSERVATIONS = {"assign_limbs": ("status", "conflict", "paths", "consistent", "preserved")}
 
 
 def _demand(data: dict) -> LimbDemand:

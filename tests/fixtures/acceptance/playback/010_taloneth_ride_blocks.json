@@ -6,6 +6,8 @@
   "description": "Taloneth plays a kick followed by a ride at two strengths, first with the normal decay and then with extra damping. He switches to shorter blocks and compares the entire recording, including the tail.",
   "implementation": "EquipmentStudio renders a kick and ride in fresh sessions. PlaybackSessions observes the block length inside AcousticPreparation.render when the dense plate is struck. ShortPlateConfig selects the smaller blocks.",
   "validation": "For velocities 0.45 and 0.70 crossed with damping 0 and 4 per second, require 2048 then 1024 frames per block, distinct render IDs and exactly equal nonzero PCM. This checks the CORE10 kit signal only. Timing remains open.",
+  "sources": ["src/submediant/luthier_compact_playback.py", "src/submediant/equipment_studio.py"],
+  "control": "Require a sample difference from a kick-only recording in the shared span. Check the effective chunk argument and distinct render IDs. The unchanged setup in taloneth_ride_control also matches audio.",
   "steps": [
     {
       "do": "compare_plate",
@@ -29,6 +31,7 @@
         "nonzero": {
           "eq": true
         },
+        "ride_contributes": {"eq": true},
         "same_pcm": {
           "eq": true
         }
@@ -56,6 +59,7 @@
         "nonzero": {
           "eq": true
         },
+        "ride_contributes": {"eq": true},
         "same_pcm": {
           "eq": true
         }
@@ -83,6 +87,7 @@
         "nonzero": {
           "eq": true
         },
+        "ride_contributes": {"eq": true},
         "same_pcm": {
           "eq": true
         }
@@ -110,6 +115,7 @@
         "nonzero": {
           "eq": true
         },
+        "ride_contributes": {"eq": true},
         "same_pcm": {
           "eq": true
         }
