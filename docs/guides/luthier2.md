@@ -355,5 +355,13 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [BODY04](../inspiration/luthier2-direction.md) | `direction-study` | Delayed signed patches predicted cancellation at a fixed microphone |
 | [AIR05](../inspiration/luthier2-supply.md) | `supply-study` | Shared supply predicted pressure sag and recovery on a chest, bag and bellows |
 | [RE03](../inspiration/luthier2-peak.md) | `peak-study` | Plateau-aware peak estimation resolved the static AIR04 endpoint ties |
+| [STR05](../inspiration/luthier2-collision.md) | `collision-study` | Clearance and retreat changed first contact and decay for a single bass mode |
+| [STR06](../inspiration/luthier2-shear.md) | `shear-study` | Distributed shear changed edge slip at fixed ribbon loading |
+| [HIT06](../inspiration/luthier2-resonator.md) | `resonator-study` | Returning tube force split the tuned bar peak |
+| [CORE01](../inspiration/luthier2-preview.md) | `preview-study` | A shared six-mode basis retained overlapping bridge motion |
+| [MOVE03](../inspiration/luthier2-sticking.md) | `sticking-study` | Planning through an accent reduced preparation conflicts |
+| [HIT04](../inspiration/luthier2-unison.md) | `unison-study` | A shared loss port transferred energy between unison and detuned wires |
+| [HIT05](../inspiration/luthier2-damper.md) | `damper-study` | Pad placement and fractional pedal pressure selected which partials decayed |
+| [MOVE05](../inspiration/luthier2-rebound.md) | `rebound-study` | Checking a rebound changed the second strike impulse and return time |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

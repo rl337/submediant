@@ -103,8 +103,8 @@ The number matches the row within each linked table. The tables contain the comp
 - [x] STR02 Measure old motion removed at finger landing, then finite pull and release. [Verified](luthier2-landing.md)
 - [x] STR03 Measure signed transfer to an idle string and loading of the donor against G02. [Verified](luthier2-transfer.md)
 - [x] STR04 Close the single-string bow loop and map onset and loss of stable slip. [Verified](luthier2-slip.md)
-- [ ] STR05 Locate the bass board collision threshold and measure decay.
-- [ ] STR06 Measure hair shear along the contact with RB01 normal load held fixed.
+- [x] STR05 Locate the bass board collision threshold and measure decay. [Verified](luthier2-collision.md)
+- [x] STR06 Measure hair shear along the contact with RB01 normal load held fixed. [Verified](luthier2-shear.md)
 - [x] STR07 Validate paired-course beating, then pedal retuning of a ringing harp string. [Verified](luthier2-harp.md)
 
 ### [Struck instruments](luthier2-review-struck.md#ranked-experiments)
@@ -112,9 +112,9 @@ The number matches the row within each linked table. The tables contain the comp
 - [x] HIT01 Compare second hammer impulses at opposite wire velocities and equal displacement. [Verified](luthier2-contact-results.md#hit01--second-hammer-impulse)
 - [x] HIT02 Test moving mallet contact against fitted pulses over tip hardness and speed. [Verified](luthier2-mallet.md)
 - [x] HIT03 Predict tom nodes with a finite spatial force before adding shell or air. [Verified](luthier2-contact-results.md#hit03--finite-tom-strike)
-- [ ] HIT04 Separate common and differential decay of two bridge-coupled wires.
-- [ ] HIT05 Measure partial-specific damping at fractional pedal positions.
-- [ ] HIT06 Sweep tube tuning and compare one-way and reciprocal bar mobility.
+- [x] HIT04 Separate common and differential decay of two bridge-coupled wires. [Verified](luthier2-unison.md)
+- [x] HIT05 Measure partial-specific damping at fractional pedal positions. [Verified](luthier2-damper.md)
+- [x] HIT06 Sweep tube tuning and compare one-way and reciprocal bar mobility. [Verified](luthier2-resonator.md)
 - [ ] HIT07 Drive an isolated tom and measure snare-wire motion only through connected paths.
 - [x] HIT08 Test pedal-only contact between two moving hat rims. [Verified](luthier2-hats.md)
 - [ ] HIT09 Test delayed high-frequency transfer after a strong crash against a converged plate solution.
@@ -146,9 +146,9 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 
 - [x] MOVE01 **Four-limb assignment** — Assign simultaneous hand and foot actions on a declared kit. [Verified](luthier2-limb.md)
 - [x] MOVE02 **Reach and recovery** — Move a tom while keeping the strike sequence fixed. [Verified](luthier2-reach.md)
-- [ ] MOVE03 **Sticking and preparation** — Compare greedy sticking with planning through the next accent.
+- [x] MOVE03 **Sticking and preparation** — Compare greedy sticking with planning through the next accent. [Verified](luthier2-sticking.md)
 - [ ] MOVE04 **Stick path and posture** — Compare crossed and open-handed approaches to the same hat and snare.
-- [ ] MOVE05 **Grip and rebound** — Repeat a stroke with a free or checked rebound.
+- [x] MOVE05 **Grip and rebound** — Repeat a stroke with a free or checked rebound. [Verified](luthier2-rebound.md)
 - [ ] MOVE06 **Impact geometry** — Move the tip from center toward rim and then change stick angle separately.
 - [ ] MOVE07 **Rolls and flams** — Separate independent grace strokes from rebounds and buzz rolls.
 - [ ] MOVE08 **Hand damping** — Reserve a hand for a choke or a held finger on a drum head.
@@ -200,7 +200,7 @@ Use the [eight comparison designs](luthier2-review-air.md#first-comparisons-for-
 
 The [earlier inventory](luthier2-experiments.md#integration-and-validation-inventory) records completed numerical checks. The [spike goals](luthier2-physical-modeling-families.md#success-criteria-for-the-spike) and [modeler gaps](luthier2-modeler.md#what-to-measure-next) still need the following evidence.
 
-- [ ] CORE01 Compare a shared preview basis with register-specific pruning during overlapping decays. Score quiet bands and state continuity.
+- [x] CORE01 Compare a shared preview basis with register-specific pruning during overlapping decays. Score quiet bands and state continuity. [Verified](luthier2-preview.md)
 - [ ] CORE02 Benchmark L2-B01 sparse pins against dense ports for simultaneous loads, runtime and peak memory.
 - [ ] CORE03 Test L2-C01 filtering beyond the contact budget, including tail and group delay. Evaluate audibility separately from rejection.
 - [ ] CORE04 Revisit `L2-S01` — repeat the inconclusive cold case at finer resolution and isolate torsion from heating after STR04.
@@ -339,7 +339,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P03d [PMS](luthier2-sources.md#pms) — Isolate snare wires, rim contact and mallet duration from fitted responses.
 - [ ] P03e [PMS](luthier2-sources.md#pms) — Separate feedback from output expression for jets, reeds, valves, drones and nasal branches.
 - [ ] P04a [Pajupilli](luthier2-sources.md#pajupilli) — Separate pick compliance, tension and pickup gap from signed polarization loading.
-- [ ] P04b [Pajupilli](luthier2-sources.md#pajupilli) — Measure local bow shear and preserve ringing state through harp disc travel separately.
+- [x] P04b [Pajupilli](luthier2-sources.md#pajupilli) — Measure local bow shear and preserve ringing state through harp disc travel separately. [Verified](luthier2-shear.md)
 - [ ] P04c [Pajupilli](luthier2-sources.md#pajupilli) — Test mallet restrike, torsion, tubes, pickups, pedals and longitudinal motion individually.
 - [ ] P04d [Pajupilli](luthier2-sources.md#pajupilli) — Isolate hole, lip, tract, free-reed, organ chest and vocal controls.
 - [x] P04e [Pajupilli](luthier2-sources.md#pajupilli) — Track directional cancellation with a moving source and fixed capture. [Verified](luthier2-direction.md)

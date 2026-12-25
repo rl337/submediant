@@ -43,6 +43,10 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 
 **Local evidence.** [HIT01](luthier2-contact-results.md) tests wire motion at contact through first separation.
 
+[CORE01](luthier2-preview.md) — A shared six-mode basis retained overlapping bridge motion.
+
+[HIT05](luthier2-damper.md) — Pad placement and fractional pedal pressure selected which partials decayed.
+
 **Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
 
 ### PMS
@@ -70,6 +74,14 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 [AIR06](luthier2-clearance.md) — Free-reed side flow affected the reduced onset and bend limits.
 
 [AIR05](luthier2-supply.md) — Shared supply predicted pressure sag and recovery on a chest, bag and bellows.
+
+[STR05](luthier2-collision.md) — Clearance and retreat changed first contact and decay for a single bass mode.
+
+[STR06](luthier2-shear.md) — Distributed shear changed edge slip at fixed ribbon loading.
+
+[HIT06](luthier2-resonator.md) — Returning tube force split the tuned bar peak.
+
+[HIT04](luthier2-unison.md) — A shared loss port transferred energy between unison and detuned wires.
 
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
@@ -102,6 +114,14 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 [BODY04](luthier2-direction.md) — Delayed signed patches predicted cancellation at a fixed microphone.
 
 [AIR05](luthier2-supply.md) — Shared supply predicted pressure sag and recovery on a chest, bag and bellows.
+
+[STR06](luthier2-shear.md) — Distributed shear changed edge slip at fixed ribbon loading.
+
+[HIT06](luthier2-resonator.md) — Returning tube force split the tuned bar peak.
+
+[HIT04](luthier2-unison.md) — A shared loss port transferred energy between unison and detuned wires.
+
+[HIT05](luthier2-damper.md) — Pad placement and fractional pedal pressure selected which partials decayed.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 

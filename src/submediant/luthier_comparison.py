@@ -43,6 +43,14 @@ from .luthier_aperture_trial import ApertureStudyConfig
 from .luthier_defect_study import DefectStudyConfig
 from .luthier_direction_study import DirectionStudyConfig
 from .luthier_peak_trial import PeakStudyConfig
+from .luthier_collision_study import CollisionStudyConfig
+from .luthier_resonator_study import ResonatorStudyConfig
+from .luthier_unison_study import UnisonStudyConfig
+from .luthier_shear_study import ShearStudyConfig
+from .luthier_damper_study import DamperStudyConfig
+from .luthier_rebound_study import ReboundStudyConfig
+from .luthier_preview_trial import PreviewStudyConfig
+from .luthier_sticking_trial import StickingStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
 from .luthier_rosin_study import RosinMeasurement
@@ -220,6 +228,14 @@ class LuthierComparison:
 
 
 class LuthierConfig(
+    StickingStudyConfig,
+    PreviewStudyConfig,
+    ReboundStudyConfig,
+    DamperStudyConfig,
+    ShearStudyConfig,
+    UnisonStudyConfig,
+    ResonatorStudyConfig,
+    CollisionStudyConfig,
     PeakStudyConfig,
     DirectionStudyConfig, DefectStudyConfig, ApertureStudyConfig, TrackingStudyConfig,
     SupplyStudyConfig, FeedbackStudyConfig, ClearanceStudyConfig, HatsStudyConfig,
@@ -289,6 +305,14 @@ class LuthierConfig(
     def get_comparison_options(self): return ComparisonOptions()
     def configure(self):
         super().configure()
+        self.configure_sticking()
+        self.configure_preview()
+        self.configure_rebound()
+        self.configure_damper()
+        self.configure_shear()
+        self.configure_unison()
+        self.configure_resonator()
+        self.configure_collision()
         self.configure_peak()
         self.configure_direction()
         self.configure_defect()
