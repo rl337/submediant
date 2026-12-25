@@ -55,6 +55,10 @@ from .luthier_crash_study import CrashStudyConfig
 from .luthier_fretting_study import FrettingStudyConfig
 from .luthier_fade_study import FadeStudyConfig
 from .luthier_snare_study import SnareStudyConfig
+from .luthier_jet_growth_study import JetGrowthStudyConfig
+from .luthier_vent_study import VentStudyConfig
+from .luthier_slide_study import SlideStudyConfig
+from .luthier_reed_resolution_study import ReedResolutionStudyConfig
 from .luthier_cold_study import ColdStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
@@ -233,6 +237,10 @@ class LuthierComparison:
 
 
 class LuthierConfig(
+    JetGrowthStudyConfig,
+    VentStudyConfig,
+    SlideStudyConfig,
+    ReedResolutionStudyConfig,
     ColdStudyConfig, SnareStudyConfig, FadeStudyConfig, FrettingStudyConfig,
     CrashStudyConfig, StickingStudyConfig, PreviewStudyConfig, ReboundStudyConfig,
     DamperStudyConfig, ShearStudyConfig, UnisonStudyConfig, ResonatorStudyConfig,
@@ -305,6 +313,10 @@ class LuthierConfig(
     def get_comparison_options(self): return ComparisonOptions()
     def configure(self):
         super().configure()
+        self.configure_jet_growth()
+        self.configure_vent()
+        self.configure_slide()
+        self.configure_reed_resolution()
         self.configure_cold()
         self.configure_snare()
         self.configure_fade()

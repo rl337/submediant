@@ -131,6 +131,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 [HIT07](luthier2-snare.md) — Snare wires responded to tom excitation only through a connected path.
 
+[RE01](luthier2-jet-growth.md) used fresh ramp measurements. A pressure-integral clock recovered the longer-edge leads but missed the timing gate.
+
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
 ### DustyTable
@@ -261,6 +263,8 @@ An Inria wind acoustics solver with multi-fingering impedance and separate reson
 * Our modeler has no passive bore comparison across fingerings. Peak frequency alone cannot identify partial openings or a side branch that moves an impedance minimum.
 
 [BODY02](luthier2-aperture.md) — Longer necks shifted both poles at constant aperture area.
+
+[P14a](luthier2-vent.md) recovered two complex maxima and minima under partial opening and cross fingering in a local network.
 
 **Next check.** Inspect input impedance over fingerings. Match dips as well as peaks before adding a reed. See release details below.
 
@@ -482,6 +486,8 @@ A six-string Rust engine by puchinya, found through GitHub search. During a slid
 * [Expressive Cedar](../../src/submediant/cedar_native.py#L79) carries a slide through one attack. [Handling](../../src/submediant/string_handling.py#L32) keys movement to note changes. Intermediate fret crossings can change the sounding string even with the handling layer muted.
 * Rounding pitch would also detect some bends. Distinguish finger travel from tension changes before introducing any crossing force.
 
+[P30a/b](luthier2-slide.md) counted five interior crossings across equivalent slide partitions and none during bends. Directional loss remains a research option.
+
 **Next check.** Run the same five-semitone trajectory as a slide and as a bend, then subdivide the slide into linked segments. Require five interior threshold events for either slide representation and zero for the bend. With tap and squeak muted, compare high-partial energy against the loss-disabled control at each crossing.
 
 ### GayageumSynth
@@ -613,6 +619,8 @@ A bamboo flute model by wrisyours. The jet and bore receive a filtered reflectio
 
 * The [modeler requests](../../src/submediant/physical_modeler.py#L87-L143) lack a flute with distinct reflected and radiated pressure. A membrane in the output path can add buzz without loading the jet.
 * [Sustained harmonic measurements](../../src/submediant/luthier_harmonic_detail.py#L1-L20) alone cannot distinguish an added harmonic from a changed oscillation threshold.
+
+[WIND05](luthier2-jet-growth.md) separated an output-only membrane from a pressure return in an impulse probe. Sustained buzz and startup still need testing.
 
 **Next check.** Sweep membrane tension and breath with the hall bypassed. First verify that changing only the output branch leaves the bore trace unchanged. Then add a compliant side port. Reject that addition if held-out onset pressure and resonance errors against a measured flute fail to improve.
 
@@ -968,6 +976,8 @@ Nicolas Brochec’s Python and Max studies, found through GitHub search. The Vä
 * A [construction request](../../src/submediant/physical_modeler.py#L87-L143) needs ordered bore segments, side branches and fingerings to distinguish a position change from a gain change.
 * A [studio recording](../../src/submediant/studio_instruments.py#L14-L46) cannot tell us whether a side opening returned pressure to the main tube. Record pressure and flow at the branch alongside radiated output.
 
+[P66a/b](luthier2-vent.md) measured a 28-frame return shift when moving a port 100 mm and separate flow changes with area.
+
 **Next check.** Move one isolated open branch 10 cm down a uniform bore at 343 m/s. Its first return to the input should arrive 0.583 ms later within one sample. Keep the second branch disconnected. Repeat with coincident taps as the zero-shift control.
 
 ### Flute_DigitalWaveguide
@@ -980,6 +990,8 @@ A JUCE flute by mariusono, found through GitHub search. The bore return enters b
 
 * [Note pitch and bends](../../src/submediant/performance_model.py#L34-L66) cannot establish whether changing breath altered jet travel, the bore period or just the radiated level. Sweep those independently.
 * [Downstream equipment](../../src/submediant/equipment_model.py#L439-L538) cannot reproduce a pressure return that bypasses the nonlinear drive. Give each return path its own gain in the test fixture.
+
+[P67a/b](luthier2-jet-growth.md) isolated passive return, delayed drive and pressure bypass on independent clocks.
 
 **Next check.** Hold the passive bore fixed and sweep breath across an integer delay boundary. Compare whole-sample and fractional jet delays with the same input ramp. Reject the fractional-delay change if it fails to reduce the largest first-arrival timing error against continuous transit time. Report register jumps independently.
 
@@ -1037,6 +1049,8 @@ Gary Scavone's MATLAB toolkit at McGill compares frequency-domain transfer matri
 * [Performance notes](../../src/submediant/performance_model.py#L34-L66) cannot specify sustained mouth pressure during tongue release. Add separate controls and measure the first reed reopening and bore pressure rise.
 * [Mechanical trial targets](../../src/submediant/luthier_family_measurement.py#L12-L22) need separate observables for contact duration, impulse and integration cost. A step can enter and leave contact before its endpoint.
 
+[P71b](luthier2-reed-resolution.md) resolved grazing stop impulses with adaptive quadrature on prescribed loads.
+
 **Next check.** Compare fixed and adaptive steps against a converged fine-step trajectory for a grazing tongue release and a hard lay impact. Reject refinement if it misses a contact or fails to reduce impulse error at equal cost. Then isolate swept flow with the contact solver held fixed.
 
 ### Sheng free-reed simulator
@@ -1081,6 +1095,8 @@ The [physical wind table](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a
 
 * The [modeler request](../../src/submediant/physical_modeler.py#L87) lacks distinct controls for blade motion, reed cavity volume, staple pressure loss and vent geometry. Matching pitch with a length correction could hide an erroneous pressure–flow curve.
 * A single effective reed coordinate cannot establish separate blade motion or a collision force between blades. Smooth saturation approaches closure gradually. Test leakage before treating it as hard contact.
+
+[P74b](luthier2-reed-resolution.md) separated quasi-static stop reaction from residual slit flow. Dynamic blade impact remains open.
 
 **Next check.** With noise off, fix the opening and impose equal positive and negative pressure drops. Compare flow with an independent solution of the two pressure losses in series. Require recovery of the zero-loss law at ψ = 0 and equal magnitude on flow reversal. Then hold cone geometry fixed and compare pressure–flow error on withheld openings with and without loss. Keep the mouthpiece compliance unchanged.
 

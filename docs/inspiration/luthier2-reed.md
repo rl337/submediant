@@ -1,6 +1,6 @@
 # AIR03 — Does progressive reed closure preserve the upper spectrum?
 
-The [retest queue](luthier2-plan.md#retests) tracks RE02 and its prerequisites. Keep the AIR03 verdict when comparing future measurements.
+[Batch six retest](luthier2-reed-resolution.md) — RE02 met a separately frozen accuracy bound on new pressure and leakage cases. The original refutation stands.
 
 ## Prediction frozen before comparison
 

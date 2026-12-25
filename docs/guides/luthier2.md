@@ -368,5 +368,9 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [MOVE15](../inspiration/luthier2-fretting.md) | `fretting-study` | Five of eleven otherwise valid schedules exceeded synthetic hand limits |
 | [CORE04](../inspiration/luthier2-cold.md) | `cold-study` | Subframe resolution isolated torsional delay at matched thermal state on S01 |
 | [CORE05](../inspiration/luthier2-fade.md) | `fade-study` | Multi-phase switching met the absolute bound but retained relative failures |
+| [WIND04, P14a, P66a/b](../inspiration/luthier2-vent.md) | `vent-study` | Separated vent suppression, stepped taper and reed compliance from port travel |
+| [WIND05, P67a/b, RE01](../inspiration/luthier2-jet-growth.md) | `jet-growth-study` | Feedback controls passed. Growth plus transit missed the timing threshold |
+| [P71b, P74b, RE02](../inspiration/luthier2-reed-resolution.md) | `reed-resolution-study` | Progressive contact matched activity and harmonic ratios across two leaks |
+| [P30a/b](../inspiration/luthier2-slide.md) | `slide-study` | Interior fret crossings survived segmentation and excluded bends |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
