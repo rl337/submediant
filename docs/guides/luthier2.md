@@ -383,6 +383,12 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [MOVE13 MOVE14](../inspiration/luthier2-strum.md) | `strum-study` | Tracked pick positions at equal work and deflection across courses |
 | [RE05](../inspiration/luthier2-curvature.md) | `curvature-study` | Pressure interpolation missed both edge thresholds against matched calibration |
 | [RE06](../inspiration/luthier2-minimax.md) | `minimax-study` | Offline lookahead met the original relative step budget at every switch |
+| [MOVE04 MOVE06 MOVE07](../inspiration/luthier2-stroke.md) | `stroke-study` | Tested shaft clearance, rim geometry and repeated contacts |
+| [MOVE20 MOVE21 XK06](../inspiration/luthier2-keyboard.md) | `keyboard-study` | Hand schedules passed. The pedal and energy studies required RE08 refinement |
+| [MOVE23 MOVE24 P43a P43b](../inspiration/luthier2-wind-gesture.md) | `wind-gesture-study` | Isolated finger order, slide timing and pipe re-entry |
+| [XA20](../inspiration/luthier2-lag.md) | `lag-study` | Measured crossing uncertainty and separated direct hiss from internal pressure |
+| [RE07](../inspiration/luthier2-lag-curve.md) | `lag-curve-study` | Changing lag helped at 10 mm but missed three short-edge gates |
+| [RE08](../inspiration/luthier2-keyboard.md#replay) | `keyboard-study --refine` | Pass the original paired report as `--baseline` to refine the energy step |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
 
@@ -397,6 +403,16 @@ Base `e5f0fa7`. Checked all five new commands in the native inventory, exercised
 * **Luthier modeling.** Add a discovery link to this index in the existing skill. RE05 demonstrates why a new timing model needs both the original comparator and a simple alternative trained on the same observations. Freeze each subgroup gate before capture. Preserve absolute errors, paired differences, direction mistakes and ties alongside the pooled result. Keep the inspected subgroup as development data next time.
 * **Evaluation.** RE06 shows how a failed ratio can motivate a feasibility check. Bound what is possible under the same time and increment budget before attributing failure to a solver. Report lookahead and state requirements. A measurement-only improvement cannot establish a live playback improvement.
 * **Equipment studio and physics parent extraction.** Retain current procedures. The movement studies consume prescribed gestures and test feasibility or local mechanical effects. They supply neither human calibration nor a new exported equipment contract. Revisit these skills when a gesture enters the performance API or a shared stateful implementation is extracted.
+
+### Batch nine
+
+Base `0a35645`. Reviewed [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md), equipment studio and physics parent extraction. The five commands above are discoverable through the existing skill link. Keep the skill entry points and playback guidance unchanged. No reusable parent or playback device was promoted. The following additions belong in the study guide.
+
+* **Follow the evidence chain.** For RE08, preserve the initial keyboard report and its failure. The refinement takes the first paired report as input. The live command rejected `--refine` without `--baseline` and wrote nothing. Never substitute a regenerated report from a different measurement version.
+* **Separate uncertainty sources.** On XA20 an estimate can land inside the sample bracket by construction. Check known analytical crossings as well. Report the range over window phases alongside local precision, and never read a threshold difference as a propagation delay.
+* **Test where a mechanism adds information.** At RE07 calibration knots the two-seed pressure and lag medians sum to the output median. Validate between knots and preserve each matched control. A failed subgroup still counts when the pooled score looks favorable.
+
+These are workflow observations from the report replays. No behavioral skill revision or isolated skill evaluation is claimed.
 
 ### Future skill evaluation cases
 

@@ -70,6 +70,12 @@ from .luthier_bow_travel_study import BowTravelStudyConfig
 from .luthier_strum_study import StrumStudyConfig
 from .luthier_curvature_study import CurvatureStudyConfig
 from .luthier_minimax_study import MinimaxStudyConfig
+from .luthier_lag_study import LagStudyConfig
+from .luthier_stroke_study import StrokeStudyConfig
+from .luthier_wind_gesture_study import WindGestureStudyConfig
+from .luthier_keyboard_refinement import KeyboardRefinementConfig
+from .luthier_keyboard_study import KeyboardStudyConfig
+from .luthier_lag_curve_study import LagCurveStudyConfig
 from .luthier_cold_study import ColdStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
@@ -263,6 +269,12 @@ class LuthierConfig(
     StrumStudyConfig,
     CurvatureStudyConfig,
     MinimaxStudyConfig,
+    LagStudyConfig,
+    StrokeStudyConfig,
+    WindGestureStudyConfig,
+    KeyboardStudyConfig,
+    KeyboardRefinementConfig,
+    LagCurveStudyConfig,
     ColdStudyConfig, SnareStudyConfig, FadeStudyConfig, FrettingStudyConfig,
     CrashStudyConfig, StickingStudyConfig, PreviewStudyConfig, ReboundStudyConfig,
     DamperStudyConfig, ShearStudyConfig, UnisonStudyConfig, ResonatorStudyConfig,
@@ -350,6 +362,12 @@ class LuthierConfig(
         self.configure_strum()
         self.configure_curvature()
         self.configure_minimax()
+        self.configure_lag()
+        self.configure_stroke()
+        self.configure_wind_gesture()
+        self.configure_keyboard()
+        self.configure_keyboard_refinement()
+        self.configure_lag_curve()
         self.configure_cold()
         self.configure_snare()
         self.configure_fade()

@@ -1,5 +1,7 @@
 # RE05 — Can pressure growth improve on equally calibrated output timing?
 
+[XA20](luthier2-lag.md) resolved phase sensitivity. [RE07](luthier2-lag-curve.md) tested changing lag on fresh attacks and missed three short-edge gates. The original RE05 result stands.
+
 ## Protocol before capture
 
 Retain the [RE04 regression](luthier2-envelope.md). Use its same upstream build, noise and signed offset controls, onset meter, peak and register rules. Promote all seed 17 data at 8, 18, 32, 46 and 60 ms to calibration. Compare RE04's original two-point pressure clock with shape-preserving piecewise cubic interpolation (PCHIP) of output onset at those five ramps. The candidate uses the same five attacks to interpolate the early pressure crossing and growth duration separately with PCHIP, then adds the median output minus late pressure crossing from those attacks. No validation pressure or output enters any prediction. Freeze one candidate, no fitting after capture.

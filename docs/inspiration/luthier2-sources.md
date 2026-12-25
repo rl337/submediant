@@ -47,6 +47,8 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 
 [HIT05](luthier2-damper.md) — Pad placement and fractional pedal pressure selected which partials decayed.
 
+[MOVE21 and XK06](luthier2-keyboard.md) separated pedal timing from board and key energy. Four substeps passed unchanged energy limits after the first midpoint failure.
+
 **Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
 
 ### PMS
@@ -140,6 +142,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 [RE04](luthier2-envelope.md) recorded internal pressure crossings for 64 seeded external attacks. Aggregate timing improved while short-edge timing regressed. [MOVE09](luthier2-kick.md) separated pedal recovery from beater hold in a local single-mode fixture.
 
 [RE05](luthier2-curvature.md) added 144 seeded flute observations. Nonlinear pressure interpolation failed the separate edge gates. [MOVE13/14](luthier2-strum.md) measured moving pick position and carryover of pick deflection in local synthetic strums.
+
+[XA20](luthier2-lag.md) added 40 paired pressure and output measurements. [RE07](luthier2-lag-curve.md) measured 84 fresh pairs and retained three short-edge failures. [XK06](luthier2-keyboard.md) checked undamped treble in a local reduced fixture.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -275,6 +279,8 @@ An Inria wind acoustics solver with multi-fingering impedance and separate reson
 [BODY02](luthier2-aperture.md) — Longer necks shifted both poles at constant aperture area.
 
 [P14a](luthier2-vent.md) recovered two complex maxima and minima under partial opening and cross fingering in a local network.
+
+[MOVE23](luthier2-wind-gesture.md) found an intermediate passive peak selection under staggered pad travel.
 
 **Next check.** Inspect input impedance over fingerings. Match dips as well as peaks before adding a reed. See release details below.
 
@@ -673,6 +679,8 @@ Duddex's port of Cody Geary's CV funk wind synthesizer separates fresh attacks f
 * [Chip event rendering](../../src/submediant/chip_music_studio.py#L142-L195) gives a useful independent-note control. A wind player can rearticulate without clearing the prior pressure field.
 * The [note description](../../src/submediant/performance_model.py#L34-L66) needs a separate player control for tongue closure while breath continues. An amplitude ramp alone cannot specify which resonator state survives.
 
+[P43a/b](luthier2-wind-gesture.md) compared cold and ringing starts and distinguished tongue closure from output muting.
+
 **Next check.** Compare unconditional resets, retained state and conditional resets across gaps spanning the measured decay time. Hold fingering and breath constant. Reject conditional resets if they increase onset discontinuity or register errors against continuous propagation. Fully decayed trials must agree with a fresh attack.
 
 ## Percussion and resonators
@@ -832,6 +840,8 @@ A browser trumpet and trombone laboratory. The trumpet closes the current ports 
 [RE03](luthier2-peak.md) — Plateau-aware peak estimation resolved the static AIR04 endpoint ties.
 
 [P54b](luthier2-trombone.md) measured stored return on reopening and double acoustic path change for a slide. Simultaneous continuous motion remains untested.
+
+[MOVE24](luthier2-wind-gesture.md) tested slide timing independently of tongue and lip timing in prescribed envelopes.
 
 **Next check.** Drive common and differential pulses separately. Account for incident, returned, stored and dissipated energy at both ports. Reopen a preloaded loop after two waits. Check the first return against a sealed-delay control. For trombone, 10 mm of hand travel must add 20 mm of acoustic path before end corrections.
 
