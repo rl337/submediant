@@ -82,7 +82,7 @@ For each run retain failures, dry traces and the signed change in each metric. M
 
 ## First comparisons for brass and woodwinds
 
-**Start with a silent tube.** Drive a known volume flow and measure complex input impedance before choosing a player. Trumpet, clarinet, flute and oboe can share this test while retaining independent excitation laws. The [wind register](luthier2-sources.md#brass-and-woodwind-search) covers each source, local gap and proposed control. The following sequence breaks down the earlier ranked studies. No comparison has a verdict.
+**Start with a silent tube.** Drive a known volume flow and measure complex input impedance before choosing a player. Trumpet, clarinet, flute and oboe can share this test while retaining independent excitation laws. The [wind register](luthier2-sources.md#brass-and-woodwind-search) covers each source, local gap and proposed control. The following sequence breaks down the earlier ranked studies. See [WIND01](luthier2-bore.md) for passive measurements and [WIND02](luthier2-onset.md) for growth and register controls.
 
 | Order | Question | Discriminating test |
 |---|---|---|

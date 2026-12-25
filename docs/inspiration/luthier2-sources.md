@@ -61,6 +61,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **Local evidence.** [STR01](luthier2-hand.md) isolates saddle distance. [STR03](luthier2-transfer.md) measures receiver loading. [STR02](luthier2-landing.md) tests selective damping and release separately. [STR04](luthier2-slip.md) recovers slip regimes with two velocity returns. [HIT02](luthier2-mallet.md) compares a moving contact with the fitted pulse.
 
+**Third batch.** [STR07](luthier2-harp.md) verifies ideal paired strings and pedal changes. [AIR04](luthier2-valve.md) verifies junction power but misses two endpoint peak bins.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -78,6 +80,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 * A01 checks onset grouping. It leaves the source’s moving radiation pattern and directional cancellation untested.
 
 **Local evidence.** [STR03](luthier2-transfer.md) checks signed transfer and [HIT03](luthier2-contact-results.md) checks finite membrane excitation. [STR02](luthier2-landing.md) tests a compliant pick and [HIT02](luthier2-mallet.md) a moving mallet. In [AIR02](luthier2-jet.md) we ran the pinned flute directly. At all three ramp speeds, the longer jet gave earlier attack, opposite the isolated travel correction. Retain the fixed clock for [WIND05](luthier2-plan.md#wind-comparisons) and separate growth from transit.
+
+**Third batch.** [AIR03](luthier2-reed.md) reduced upper-band error by less than the predicted 0.25 dB. [STR07](luthier2-harp.md) verifies selective retuning on ideal strings.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -561,6 +565,8 @@ A wind-controller instrument collection by gazillion101 with a useful test for f
 * Our [harmonic detail protocol](../../src/submediant/luthier_harmonic_detail.py#L8-L20) starts its window centers around 285 ms. An instrument can fail during the first 100 ms and recover before that measurement.
 * [FamilyProtocol](../../src/submediant/luthier_family_measurement.py#L12-L22) freezes mechanical targets. A wind study also needs independent labels for silence, unstable start, persistent register error and recovery time.
 
+**Third batch.** [WIND02](luthier2-onset.md#register-controls) resolved all octave and twelfth errors on aligned windows, retaining quiet and unstable controls.
+
 **Next check.** Before building a reed, supply numeric fixtures at the intended period, half and third periods, plus silence, a strong second harmonic and short wrong-register intervals. Compare period-only and multi-lag classification at two sample rates with equal window durations. Require fewer missed register errors without more false alarms on valid attacks.
 
 ### Physical Modeling Saxophone
@@ -735,6 +741,8 @@ A browser trumpet and trombone laboratory. The trumpet closes the current ports 
 * Our [brass proposal](luthier2-review-air.md#brass-and-lip-driven-drones) needs an alternative to lossless scattering during constriction. At equal impedances the matrix has eigenvalues 1 and 2r−1. At r = ½ it eliminates the differential wave. A passive valve can therefore lose energy even without a leak.
 * A pitch curve alone has no memory of air trapped in a bypass. Clearing the unused path will alter a rapid second press.
 
+**Third batch.** [P54a](luthier2-valve.md#p54a--common-and-differential-power) verifies common and differential power at fixed openings. Reopening remains untested.
+
 **Next check.** Drive common and differential pulses separately. Account for incident, returned, stored and dissipated energy at both ports. Reopen a preloaded loop after two waits. Check the first return against a sealed-delay control. For trombone, 10 mm of hand travel must add 20 mm of acoustic path before end corrections.
 
 ### Margaret Hopkins’ trumpet continuation examples
@@ -746,6 +754,8 @@ The [2023 thesis examples](https://github.com/MargaretHopkins/MA_thesis_2023/blo
 **Submediant gaps**
 
 * A detector that waits for an audible attack mixes growth time, noise floor and ramp speed with the pressure where an oscillation first becomes unstable. These are distinct observables for lip and reed models.
+
+**Third batch.** [WIND02](luthier2-onset.md) checks small-signal lip growth against characteristic roots. Full continuation and ramp controls remain open.
 
 **Next check.** Compare the sign of small perturbation growth on either side of a continued threshold. Reduce ramp speed and seed amplitude separately. Report the stable register as well as threshold pressure and distinguish hysteresis from finite attack delay.
 
@@ -820,6 +830,8 @@ A Python front end for a C wind impedance engine. Its [valve fixture](https://gi
 **Submediant gaps**
 
 * A series of lengths cannot express an alternate route that rejoins the main line. Threading an extra length into every valve state can double-count the bypass.
+
+**Third batch.** [P61a](luthier2-valve.md#p61a--individual-assembled-tubes) verified both endpoint impedances against individually assembled cylinders.
 
 **Next check.** Verify the graph and dimensions first. Compare fully selected paths against separately assembled tubes with equivalent terminations. Report unsupported syntax instead of silently replacing a branch with a straight pipe.
 
@@ -980,6 +992,8 @@ Federico Tamburlin's University of Padova project reduces a cylindrical reed ins
 
 * Our [pole comparison](../../src/submediant/luthier_family_measurement.py#L25-L30) tracks oscillation frequency. A reed can remain close to that frequency while the real part of the pole crosses zero and a disturbance begins to grow.
 * A [sustained spectrum](../../src/submediant/luthier_harmonic_detail.py#L1-L20) omits trajectories that never start. Preserve the initial perturbation, growth rate and failed trials.
+
+**Third batch.** [WIND02](luthier2-onset.md#growth-and-failed-starts) recovered the reduced stability crossing within 1.24 Pa and retained missed attacks for two seeds.
 
 **Next check.** Seed two small nonzero perturbations on each side of the predicted threshold. Fit early log-amplitude slopes before saturation. Reject the implementation if signs disagree with the linearization or the crossing fails to converge under step halving. This tests onset in the reduction only.
 

@@ -338,5 +338,9 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [STR04](../inspiration/luthier2-slip.md) | `slip-study` | Reflected velocity and a point bow on a lossless string |
 | [HIT02](../inspiration/luthier2-mallet.md) | `mallet-study` | Moving contact on a four-mode bar |
 | [AIR02](../inspiration/luthier2-jet.md) | `jet-study` | Attack clocks against Pajupilli. Travel correction refuted |
+| [AIR03](../inspiration/luthier2-reed.md) | `reed-study` | Progressive reed closure. Improvement below the predicted magnitude |
+| [WIND02](../inspiration/luthier2-onset.md) | `onset-study` | Linear stability, failed attacks and wrong-register detection |
+| [AIR04](../inspiration/luthier2-valve.md) | `valve-study` | Static split and merge. Power conserved, endpoint peak ties failed |
+| [STR07](../inspiration/luthier2-harp.md) | `harp-study` | Uncoupled beating and selective retuning during free motion |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

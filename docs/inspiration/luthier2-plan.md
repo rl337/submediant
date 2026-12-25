@@ -12,7 +12,7 @@ Record active assignments here before a long run. Include the owner, base SHA, s
 
 ### Active assignments
 
-No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. Their records include the scope and replay instructions.
+No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The records include scope and replay instructions.
 
 ### Closing a checkbox
 
@@ -33,8 +33,8 @@ These are proposed reuse relationships, not restrictions on independent research
 | WIND01 | AIR01 WIND02 WIND03 WIND08 REF01 REF02 XA02 XA04 P12a P14a P42a P42b P56a P57a P58a P60a P62a P76a P77a | Complex pressure and volume flow, area and length controls |
 | AIR01 | AIR02 AIR03 AIR04 AIR05 AIR06 WIND04 WIND05 WIND06 MOVE23 XA01 XA12 P25a P65a P66a P66b P70a P70b | Matched pitch and explicit branches |
 | AIR02 | XA03 P40a P40b P67a P67b P68a P68b P69a P69b | Jet onset measurements and fixed timing control. AIR02 refuted the transit correction. |
-| AIR03 | XA05 P43a P43b P71a P71b P74a P74b P75a P75b | Reed closure and pressure return |
-| AIR04 | XA08 MOVE24 P13a P54a P54b P61a | Valve states |
+| AIR03 | XA05 P43a P43b P71a P71b P74a P74b P75a P75b | Reed closure and pressure return controls. AIR03 missed its effect size. |
+| AIR04 | XA08 MOVE24 P13a P54a P54b P61a | Static valve power and assembled tubes. AIR04 missed exact endpoint bins. |
 | AIR05 | XA06 XA10 XA11 | Shared air supply |
 | AIR06 | WIND07 XA09 P72a P72b | Through-plate motion |
 | AIR07 | XA13 XA14 XA15 P39a P39b | Oral and nasal pressure |
@@ -89,7 +89,7 @@ The number matches the row within each linked table. The tables contain the comp
 - [x] STR04 Close the single-string bow loop and map onset and loss of stable slip. [Verified](luthier2-slip.md)
 - [ ] STR05 Locate the bass board collision threshold and measure decay.
 - [ ] STR06 Measure hair shear along the contact with RB01 normal load held fixed.
-- [ ] STR07 Validate paired-course beating, then pedal retuning of a ringing harp string.
+- [x] STR07 Validate paired-course beating, then pedal retuning of a ringing harp string. [Verified](luthier2-harp.md)
 
 ### [Struck instruments](luthier2-review-struck.md#ranked-experiments)
 
@@ -107,8 +107,8 @@ The number matches the row within each linked table. The tables contain the comp
 
 - [x] AIR01 Match the first resonance and predict held-out peaks with explicit tone holes. [Verified](luthier2-holes.md)
 - [x] AIR02 Compare jet travel time and prescribed onset under breath ramps. [Refuted](luthier2-jet.md)
-- [ ] AIR03 Vary reed contact progressively at fixed bore and pressure.
-- [ ] AIR04 Compare valve crossfades and power-normalized return through partial openings.
+- [x] AIR03 Vary reed contact progressively at fixed bore and pressure. [Refuted](luthier2-reed.md)
+- [x] AIR04 Compare valve crossfades and power-normalized return through partial openings. [Refuted](luthier2-valve.md)
 - [ ] AIR05 Measure demand on a sounding pipe or drone through a shared air supply.
 - [ ] AIR06 Vary free-reed clearance and measure onset and bend limits in both directions.
 - [ ] AIR07 Track tract antiresonances under nasal opening with fixed excitation.
@@ -172,7 +172,7 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 Use the [eight comparison designs](luthier2-review-air.md#first-comparisons-for-brass-and-woodwinds) as cross-checks for the A trials. Keep the same pressure plane, sign and flow units throughout.
 
 - [x] WIND01 Distinguish area errors from length errors and qualify the complex impedance reader. [Verified](luthier2-bore.md)
-- [ ] WIND02 Compare growth thresholds, register errors and failed attacks in lip and reed models.
+- [x] WIND02 Compare growth thresholds, register errors and failed attacks in lip and reed models. [Verified](luthier2-onset.md)
 - [ ] WIND03 Account for valve storage, losses and moving-boundary work in slide reversals.
 - [ ] WIND04 Separate vent suppression, cone geometry and reed changes under cross fingering.
 - [ ] WIND05 Separate jet travel, passive tuning and membrane feedback.
@@ -383,8 +383,8 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P39b [Voc](luthier2-sources.md#voc) — Test vent-dependent release bursts after closure.
 - [ ] P40a [Dizi Modeler](luthier2-sources.md#dizi-modeler) — Compare post-bore membrane buzz with reciprocal loading.
 - [ ] P40b [Dizi Modeler](luthier2-sources.md#dizi-modeler) — Measure threshold and startup separately from sustained harmonic enrichment.
-- [ ] P41a [Openhorn](luthier2-sources.md#openhorn) — Detect brief register errors using several period lags.
-- [ ] P41b [Openhorn](luthier2-sources.md#openhorn) — Classify silence, instability and incorrect registers independently.
+- [x] P41a [Openhorn](luthier2-sources.md#openhorn) — Detect brief register errors using several period lags. [Verified](luthier2-onset.md#register-controls)
+- [x] P41b [Openhorn](luthier2-sources.md#openhorn) — Classify silence, instability and incorrect registers independently. [Verified](luthier2-onset.md#register-controls)
 - [ ] P42a [Physical Modeling Saxophone](luthier2-sources.md#physical-modeling-saxophone) — Separate truncated apex compliance from length adjustment.
 - [ ] P42b [Physical Modeling Saxophone](luthier2-sources.md#physical-modeling-saxophone) — Measure loop phase after changing low-pass correction.
 - [ ] P43a [Aulos](luthier2-sources.md#aulos) — Compare cold starts with re-entry into a ringing pipe.
@@ -408,7 +408,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 
 ### Brass and shared wind designs
 
-- [ ] P54a [Chimera Brass](luthier2-sources.md#chimera-brass) — Check common and differential power during port constriction.
+- [x] P54a [Chimera Brass](luthier2-sources.md#chimera-brass) — Check common and differential power during port constriction. [Verified](luthier2-valve.md#p54a--common-and-differential-power)
 - [ ] P54b [Chimera Brass](luthier2-sources.md#chimera-brass) — Measure stored loop return on reopening and double travel in a separate slide test.
 - [ ] P55a [Margaret Hopkins’ trumpet continuation examples](luthier2-sources.md#margaret-hopkins-trumpet-continuation-examples) — Compare perturbation growth with continuation onset independently of ramp speed.
 - [ ] P56a [PeakPickingTools](luthier2-sources.md#peakpickingtools) — Recover complex residues of overlapping peaks and predict a held-out notch.
@@ -416,7 +416,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P58a [Gabriel’s Horn](luthier2-sources.md#gabriels-horn) — Check passivity on combinations of aperture modes and converge the exterior load.
 - [ ] P59a [Brazz](luthier2-sources.md#brazz) — Separate lip brightness from distance-dependent crest steepening.
 - [ ] P60a [Simplified Trumpet Lab](luthier2-sources.md#simplified-trumpet-lab) — Preserve radius steps and verify response column conventions before calibration.
-- [ ] P61a [calcimp-python](luthier2-sources.md#calcimp-python) — Check explicit split and merge routes against individual assembled tubes.
+- [x] P61a [calcimp-python](luthier2-sources.md#calcimp-python) — Check explicit split and merge routes against individual assembled tubes. [Verified](luthier2-valve.md#p61a--individual-assembled-tubes)
 - [ ] P62a [calcimp-R](luthier2-sources.md#calcimp-r) — Compare simple, unflanged and baffled terminations with independent radiation limits.
 - [ ] P63a [Virtual Trumpet](luthier2-sources.md#virtual-trumpet) — Reject a breath-controlled sine as evidence of pressure locking.
 - [ ] P64a [Woodwind and Brass Physical Modelling Synthesizer](luthier2-sources.md#woodwind-and-brass-physical-modelling-synthesizer) — Exchange player and bore independently and require a delayed pressure return.
@@ -438,8 +438,8 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P71b [ClarinetModelling](luthier2-sources.md#clarinetmodelling) — Compare adaptive and fixed steps on grazing and hard contact for impulse and cost.
 - [ ] P72a [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) — Compare tip-only and side leakage through the plate at varying offsets.
 - [ ] P72b [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) — Observe inlet flow, slot output and pipe pressure independently.
-- [ ] P73a [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Locate the growth-rate sign change against the reduced stability condition.
-- [ ] P73b [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Preserve failed starts and seed-dependent trajectories.
+- [x] P73a [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Locate the growth-rate sign change against the reduced stability condition. [Verified](luthier2-onset.md#growth-and-failed-starts)
+- [x] P73b [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Preserve failed starts and seed-dependent trajectories. [Verified](luthier2-onset.md#growth-and-failed-starts)
 - [ ] P74a [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) — Separate staple loss, reed compliance and missing cone volume.
 - [ ] P74b [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) — Distinguish progressive closure from leakage and blade collision.
 - [ ] P75a [Breathz](luthier2-sources.md#breathz) — Keep bore pressure fixed while changing output resonance.
