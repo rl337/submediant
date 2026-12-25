@@ -345,5 +345,9 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [CORE07](../inspiration/luthier2-lineage.md) | `lineage-study` | Request, candidate and native equipment identity for three ukulele assemblies |
 | [AIR07](../inspiration/luthier2-tract.md) | `tract-study` | Nasal coupling shifted the notch in three ideal ducts |
 | [AIR08](../inspiration/luthier2-wheel.md) | `wheel-study` | Staggered gates preserved shared phase, foldback and leakage on a synthetic wheel bank |
+| [MOVE10](../inspiration/luthier2-pedal.md) | `pedal-study` | Foot release changed residual energy and separate grip thresholds suppressed chatter |
+| [HIT08](../inspiration/luthier2-hats.md) | `hats-study` | Two moving rims matched five ideal impacts and two silent controls |
+| [AIR06](../inspiration/luthier2-clearance.md) | `clearance-study` | Free-reed side flow affected the reduced onset and bend limits |
+| [AIR09](../inspiration/luthier2-feedback.md) | `feedback-study` | Two-operator history matched the Pajupilli control across host partitions |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

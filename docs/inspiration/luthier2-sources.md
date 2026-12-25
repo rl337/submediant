@@ -65,6 +65,10 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 [AIR07](luthier2-tract.md) — Nasal coupling shifted the notch in three ideal ducts.
 
+[MOVE10](luthier2-pedal.md) — Foot release changed residual energy and separate grip thresholds suppressed chatter.
+
+[AIR06](luthier2-clearance.md) — Free-reed side flow affected the reduced onset and bend limits.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -86,6 +90,12 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **Third batch.** [AIR03](luthier2-reed.md) reduced upper-band error by less than the predicted 0.25 dB. [STR07](luthier2-harp.md) verifies selective retuning on ideal strings.
 
 [AIR08](luthier2-wheel.md) — Staggered gates preserved shared phase, foldback and leakage on a synthetic wheel bank.
+
+[HIT08](luthier2-hats.md) — Two moving rims matched five ideal impacts and two silent controls.
+
+[AIR06](luthier2-clearance.md) — Free-reed side flow affected the reduced onset and bend limits.
+
+[AIR09](luthier2-feedback.md) — Two-operator history matched the Pajupilli control across host partitions.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -376,6 +386,8 @@ A digital FM instrument. Its credits trace the synthesis engine to Google’s An
 
 * Our chip path has no equivalent operator graph and envelope timing comparator. Counting Dexed and its ancestor as independent targets would overstate validation.
 
+[AIR09](luthier2-feedback.md) — Two-operator history matched the Pajupilli control across host partitions.
+
 **Next check.** Use one documented algorithm with original numeric settings. Verify envelope timing separately from feedback.
 
 ### music-synthesizer-for-android
@@ -387,6 +399,8 @@ Google’s FM synthesis engine routes operator outputs through buses and maintai
 **Submediant gaps**
 
 * Wiggle’s oscillator behavior cannot serve as an FM feedback reference. A new path needs persistent operator state independent of render block size.
+
+[AIR09](luthier2-feedback.md) — Two-operator history matched the Pajupilli control across host partitions.
 
 **Next check.** Check a two-operator analytic control, enable feedback, then change block partitions without resetting history.
 
@@ -641,6 +655,8 @@ This cymbal model leaves light pressure undamped, damps wash and modes at differ
 
 * Our [cymbal model](../../src/submediant/percussion_models.py#L117-L126) uses a frame-count choke. A timed choke cannot represent continued finger pressure or distinguish ringing wash from a localized ping.
 * A noisy pedal moving near a threshold should not repeatedly switch the hat bank. A single opening value hides direction history.
+
+[MOVE10](luthier2-pedal.md) — Foot release changed residual energy and separate grip thresholds suppressed chatter.
 
 **Next check.** Apply ascending and descending ramps with bounded jitter. Require one transition each way, unchanged open decay under light contact and greater integrated loss at full pressure. Match smoothing time in seconds across rates. Check for a jump at the change of damping law.
 
@@ -985,6 +1001,8 @@ Zuyu Chen compares sheng and shō pipe variants with a common free reed. The sid
 
 * A [native request](../../src/submediant/physical_modeler.py#L87-L143) needs independent rest offset, tip gap and swept area. Clamping flow at zero displacement would erase clearance in a through-going tongue.
 * [Sustained harmonics](../../src/submediant/luthier_harmonic_detail.py#L1-L20) cannot tell whether brightness arose in the reed or at the slot. Log inlet flow, pipe pressure and slot radiation before comparing spectra.
+
+[AIR06](luthier2-clearance.md) — Free-reed side flow affected the reduced onset and bend limits.
 
 **Next check.** Check the open-slot low-frequency limit first. At matched first impedance peak and fixed pressure ramp compare tip-only and side-clearance laws across held-out rest offsets. Reject the extra law if it fails to reduce harmonic onset-time error against a separate measurement. Keep assumed slot dimensions in the uncertainty sweep.
 

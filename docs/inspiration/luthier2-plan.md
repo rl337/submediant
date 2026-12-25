@@ -100,7 +100,7 @@ The number matches the row within each linked table. The tables contain the comp
 - [ ] HIT05 Measure partial-specific damping at fractional pedal positions.
 - [ ] HIT06 Sweep tube tuning and compare one-way and reciprocal bar mobility.
 - [ ] HIT07 Drive an isolated tom and measure snare-wire motion only through connected paths.
-- [ ] HIT08 Test pedal-only contact between two moving hat rims.
+- [x] HIT08 Test pedal-only contact between two moving hat rims. [Verified](luthier2-hats.md)
 - [ ] HIT09 Test delayed high-frequency transfer after a strong crash against a converged plate solution.
 
 ### [Air, voice and electronics](luthier2-review-air.md#ranked-experiments)
@@ -110,10 +110,10 @@ The number matches the row within each linked table. The tables contain the comp
 - [x] AIR03 Vary reed contact progressively at fixed bore and pressure. [Refuted](luthier2-reed.md)
 - [x] AIR04 Compare valve crossfades and power-normalized return through partial openings. [Refuted](luthier2-valve.md)
 - [ ] AIR05 Measure demand on a sounding pipe or drone through a shared air supply.
-- [ ] AIR06 Vary free-reed clearance and measure onset and bend limits in both directions.
+- [x] AIR06 Vary free-reed clearance and measure onset and bend limits in both directions. [Verified](luthier2-clearance.md)
 - [x] AIR07 Track tract antiresonances under nasal opening with fixed excitation. [Verified](luthier2-tract.md)
 - [x] AIR08 Measure coherent leakage across keys sharing tonewheels. [Verified](luthier2-wheel.md)
-- [ ] AIR09 Separate FM feedback history from envelope cadence across block boundaries.
+- [x] AIR09 Separate FM feedback history from envelope cadence across block boundaries. [Verified](luthier2-feedback.md)
 
 ### [Shared bodies and capture](luthier2-review.md#shared-mechanics-and-capture)
 
@@ -137,7 +137,7 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 - [ ] MOVE07 **Rolls and flams** — Separate independent grace strokes from rebounds and buzz rolls.
 - [ ] MOVE08 **Hand damping** — Reserve a hand for a choke or a held finger on a drum head.
 - [ ] MOVE09 **Kick technique** — Compare heel-up and heel-down trajectories, then buried and released beaters.
-- [ ] MOVE10 **Hat foot** — Separate silent closure, foot chick and rapid-release splash.
+- [x] MOVE10 **Hat foot** — Separate silent closure, foot chick and rapid-release splash. [Verified](luthier2-pedal.md)
 - [ ] MOVE11 **Shared feet** — Check double kick, hat pressure and pedal transfers.
 - [ ] MOVE12 **Hand and foot timing** — Sweep the stick strike through pedal closure and reopening.
 
@@ -177,7 +177,7 @@ Use the [eight comparison designs](luthier2-review-air.md#first-comparisons-for-
 - [ ] WIND04 Separate vent suppression, cone geometry and reed changes under cross fingering.
 - [ ] WIND05 Separate jet travel, passive tuning and membrane feedback.
 - [ ] WIND06 Calibrate a narrow bore and vary staple loss independently of cone geometry.
-- [ ] WIND07 Measure free-reed side flow near zero displacement on both sides of the plate.
+- [x] WIND07 Measure free-reed side flow near zero displacement on both sides of the plate. [Verified](luthier2-clearance.md)
 - [ ] WIND08 Distinguish changing bell load from moving the listener.
 
 ## Shared work
@@ -304,7 +304,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XA15 [Choir tuning](luthier2-review-air.md#voice-choir-and-electronic-paths) Compare fixed vowels with range-specific jaw adjustment. Track first resonance relative to fundamental by vowel and section before introducing singer dispersion.
 - [x] XA16 [Tonewheel defects](luthier2-review-air.md#voice-choir-and-electronic-paths) Compare wheel-local eccentricity with shaft-wide speed variation. Measure cross-wheel phase-error coherence on the dry bus with leakage disabled. [Verified](luthier2-wheel.md)
 - [x] XA17 [Foldback](luthier2-sources.md#setbfree) Enumerate edge-key drawbar assignments before mixing. Test which buses reuse physical wheels and whether foldback changes leakage attribution. [Verified](luthier2-wheel.md)
-- [ ] XA18 [FM key synchronization](luthier2-sources.md#dexed) Retrigger a carrier after unequal silent intervals with envelopes fixed and feedback off. Verify elapsed-time phase in free-running mode and identical initial phase in reset mode.
+- [x] XA18 [FM key synchronization](luthier2-sources.md#dexed) Retrigger a carrier after unequal silent intervals with envelopes fixed and feedback off. Verify elapsed-time phase in free-running mode and identical initial phase in reset mode. [Verified](luthier2-feedback.md)
 
 ## Project gaps
 
@@ -353,8 +353,8 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P24a [WaveDigitalFilters](luthier2-sources.md#wavedigitalfilters) — Measure capacitor memory under paired pulses without hat contact.
 - [ ] P25a [flute-thesis](luthier2-sources.md#flute-thesis) — Validate flute geometry units, chimney mass and upper resonances against a second solver.
 - [x] P26a [setBfree](luthier2-sources.md#setbfree) — Track wheel phase, leakage adjacency and foldback through staggered gates. [Verified](luthier2-wheel.md)
-- [ ] P27a [dexed](luthier2-sources.md#dexed) — Isolate operator routing from envelope cadence and shared engine ancestry.
-- [ ] P28a [music-synthesizer-for-android](luthier2-sources.md#music-synthesizer-for-android) — Verify two-operator feedback history across block sizes.
+- [x] P27a [dexed](luthier2-sources.md#dexed) — Isolate operator routing from envelope cadence and shared engine ancestry. [Verified](luthier2-feedback.md)
+- [x] P28a [music-synthesizer-for-android](luthier2-sources.md#music-synthesizer-for-android) — Verify two-operator feedback history across block sizes. [Verified](luthier2-feedback.md)
 
 ### String and keyboard discoveries
 
@@ -396,8 +396,8 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P44b [Tao](luthier2-sources.md#tao) — Count converged recontacts after separation.
 - [ ] P45a [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Hold finger pressure at a separate head position during a strike.
 - [ ] P45b [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Cross gesture force and convolution independently.
-- [ ] P46a [Los Platos](luthier2-sources.md#los-platos) — Measure sustained grip effects on wash and ping decay.
-- [ ] P46b [Los Platos](luthier2-sources.md#los-platos) — Test noisy ramps for chatter and direction-dependent reopening.
+- [x] P46a [Los Platos](luthier2-sources.md#los-platos) — Measure sustained grip effects on wash and ping decay. [Verified](luthier2-pedal.md)
+- [x] P46b [Los Platos](luthier2-sources.md#los-platos) — Test noisy ramps for chatter and direction-dependent reopening. [Verified](luthier2-pedal.md)
 - [ ] P47a [Bell Web](luthier2-sources.md#bell-web) — Measure doublet beat spacing and null depth at fixed summed squared weights.
 - [ ] P48a [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Separate cavity pole shift and muffling under changing aperture with a solid-board control.
 - [ ] P49a [Balatube](luthier2-sources.md#balatube) — Vary burst duration and recover material gains on held-out impacts.
@@ -436,7 +436,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P70b [Air Column Modeling Toolkit (ACMT)](luthier2-sources.md#air-column-modeling-toolkit-acmt) — Test phase and minima against a retuned independent-hole model.
 - [ ] P71a [ClarinetModelling](luthier2-sources.md#clarinetmodelling) — Separate tongue release from continuous mouth pressure and reed displacement flow.
 - [ ] P71b [ClarinetModelling](luthier2-sources.md#clarinetmodelling) — Compare adaptive and fixed steps on grazing and hard contact for impulse and cost.
-- [ ] P72a [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) — Compare tip-only and side leakage through the plate at varying offsets.
+- [x] P72a [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) — Compare tip-only and side leakage through the plate at varying offsets. [Verified](luthier2-clearance.md)
 - [ ] P72b [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) — Observe inlet flow, slot output and pipe pressure independently.
 - [x] P73a [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Locate the growth-rate sign change against the reduced stability condition. [Verified](luthier2-onset.md#growth-and-failed-starts)
 - [x] P73b [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Preserve failed starts and seed-dependent trajectories. [Verified](luthier2-onset.md#growth-and-failed-starts)
