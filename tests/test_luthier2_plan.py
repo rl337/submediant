@@ -104,3 +104,22 @@ class InvestigationPlanTests(unittest.TestCase):
         unlocked = fixture.replace('[ ] C','[x] C')
         self.assertEqual(list(retests(unlocked))[0][1], [])
         self.assertEqual(list(retests(unlocked.replace('[ ] B','[x] B'))), [])
+
+
+class ReferenceCoverageTests(unittest.TestCase):
+    def test_every_project_has_one_pinned_comparison_route(self):
+        sections = research('sources').split('## Reference data')[0].split('\n### ')[1:]
+        inventory = research('comparison-inventory')
+        rows = [line.strip('|').split('|') for line in inventory.splitlines()
+                if re.match(r'^\| P\d+ ', line)]
+        self.assertEqual(len(rows), len(sections))
+        for i, (section, row) in enumerate(zip(sections, rows, strict=True), 1):
+            number, project, pin, route, terms, control = (v.strip() for v in row)
+            title = section.splitlines()[0]
+            self.assertEqual(number, f'P{i:02d}')
+            anchor = re.sub(r"[^\w -]", "", title.lower()).replace(" ", "-")
+            self.assertEqual(project, f'[{title}](luthier2-sources.md#{anchor})')
+            self.assertRegex(pin, r'^`(?:[a-f0-9]{12}|\d+\.\d+\.\d+)`$')
+            self.assertIn('/'+pin.strip('`'), section.split('**Submediant gaps**')[0])
+            self.assertIn(route, ('Replay','Engine','Tool','Hold'))
+            self.assertTrue(terms and control)

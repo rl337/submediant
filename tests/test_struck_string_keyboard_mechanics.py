@@ -6,12 +6,12 @@ import numpy as np
 from pyiv import get_injector
 from scipy.signal import convolve
 
-from submediant.audio_component import AudioBlock
+from submediant.audio_component import AudioBlock, BlockOptions
 from submediant.instrument_candidate import CandidateConfig, CandidateFactory, InstrumentCandidate
 from submediant.performance_model import Note
 from submediant.physical_modeler import ModelingRequest, PhysicalModeler, PhysicalModelerConfig
 from submediant.struck_string_keyboard import (
-    CoupledStruckStringKeyboard, KeyboardMechanics, KeyboardRegister, SoundboardMode, piano_profile,
+    CoupledStruckStringKeyboard, KeyboardMechanics, KeyboardRegister, SoundboardMode, PianoAction, piano_profile,
 )
 
 
@@ -35,6 +35,21 @@ class KeyboardMechanicsTests(unittest.TestCase):
                                   'Illustrative test profile', 'none', 'identity', 1)
         candidate, _ = self.modeler.run(request)
         return InstrumentCandidate.parse(candidate.to_json())
+
+    def test_candidate_stream_cleanup_and_repeat(self):
+        for profile in (piano_profile(), self.profile, replace(self.profile, action=PianoAction())):
+            keyboard = self.factory.create_audio_component(self.candidate(profile))
+            with self.subTest(renderer=type(keyboard).__name__):
+                notes = (self.note,)
+                frames = self.note.end_frame + keyboard.tail_frames(self.note.pitch)
+                expected = keyboard.process(notes, {}, frames).outputs['out']
+                for size in (509, 1021):
+                    parts = [b.outputs['out'] for b in keyboard.audio_blocks(
+                        notes, {}, frames, BlockOptions(size))]
+                    np.testing.assert_array_equal(np.concatenate(parts), expected)
+                state = keyboard.block_state(notes, frames)
+                keyboard.release_block_state(state)
+                self.assertFalse(state)
 
     def test_round_trip_and_exact_polyphonic_blocks(self):
         candidate = self.candidate(self.profile)

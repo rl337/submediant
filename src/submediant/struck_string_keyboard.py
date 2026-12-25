@@ -4,7 +4,7 @@ import math
 
 import numpy as np
 
-from .audio_component import AudioComponent, DeviceAudio
+from .audio_component import AudioComponent, ComponentState, DeviceAudio
 from .component_model import RATE, integer, number, require
 from .instrument_description import fields
 from .performance_model import Note
@@ -267,6 +267,13 @@ def validate_keyboard_notes(notes, low_pitch, high_pitch, max_events):
     return ordered
 
 
+class KeyboardState(list, ComponentState):
+    """Per-render events or prepared channels owned by a portable keyboard."""
+
+    def close(self):
+        self.clear()
+
+
 class StruckStringKeyboard(AudioComponent):
     """Polyphonic key gates with deterministic modal synthesis at absolute note age."""
 
@@ -308,7 +315,7 @@ class StruckStringKeyboard(AudioComponent):
                                        self.options.max_events)
 
     def block_state(self, notes, frames):
-        events = []
+        events = KeyboardState()
         work = 0
         for note in self._validated_notes(notes, frames):
             end = note.end_frame + self.tail_frames(note.pitch)
@@ -469,7 +476,7 @@ class CoupledStruckStringKeyboard(StruckStringKeyboard):
         kernel = self._board_kernel()
         m = self.profile.mechanics
         tail = self.profile.release_frames
-        prepared = []
+        prepared = KeyboardState()
         for note, end, onset, modes in events:
             age = np.arange(note.duration_frames + tail) / RATE
             after = np.maximum(0, age - note.duration_frames / RATE) if note.pitch < m.undamped_from_pitch else None

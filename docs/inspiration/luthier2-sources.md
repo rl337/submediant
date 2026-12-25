@@ -2,7 +2,9 @@
 
 Track each finding in the [investigation plan](luthier2-plan.md#project-gaps). Add its checkbox in the same commit as the gap.
 
-Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 77 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
+Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 85 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), four [piano bibliography leads](#piano-bibliography-leads) and four [additional reference leads](#additional-reference-leads), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
+
+See the [REF15 comparison inventory](luthier2-comparison-inventory.md) for the revision, rights, build status and related engines behind each comparison.
 
 **How to update this record.** When a study uncovers a project, add a block under its name with a description, repository revision, source location, referring citation, finding and evidence status. For each gap describe the difference on the affected Submediant path, why it matters and how to test it. Link the resulting experiment and verdict back here. Keep earlier revisions and failed results when the finding changes. For a dataset add origin, version, rights, units, controls, preparation, hashes, storage or recovery instructions and limitations. Commit and push the update to `exploration/luthier2` with that study so it survives the session.
 
@@ -50,6 +52,8 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 [MOVE21 and XK06](luthier2-keyboard.md) separated pedal timing from board and key energy. Four substeps passed unchanged energy limits after the first midpoint failure.
 
 [REF09, XK04, XK05 and P02c](luthier2-piano-evidence.md) separated core stiffness and decay, axial work and damper position under assumed dimensions. The bibliography provides leads only.
+
+[REF13](luthier2-archive.md) found exact piano replay depends on the generated model table.
 
 **Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
 
@@ -100,6 +104,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 [MOVE12 and MOVE26](luthier2-recovery.md) checked contact-driven choke timing and a local per-hand recovery model. Human effort coefficients remain uncalibrated.
 
 [XS07 and XS10](luthier2-polarization.md) separated beating from damping with equal launch work and compared ideal bass and ukulele observation operators.
+
+[REF13](luthier2-archive.md) verified exact cello source replay.
 
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
@@ -155,6 +161,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 [XS06](luthier2-polarization.md) tested relative pickup velocity under joint motion. [XK12](luthier2-grip.md) examined lateral torsion. [XA22 and follow-ups](luthier2-dry-onset.md) measured seed dependence of pressure and lag predictions.
 
+[XA23](luthier2-turbulence.md) verified early turbulence measurements without observing the crossing. [REF13](luthier2-archive.md) reproduced the R01 pluck.
+
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
 ### DustyTable
@@ -169,6 +177,8 @@ A turntable mechanics model by aike. Stylus penetration runs on a finer clock wi
 * Seeded wear does not locate a defect along a moving surface. Reversals, stops, mechanical inertia and different switch thresholds on press and return can change event timing.
 
 [BODY03](luthier2-defect.md) — Travel-based defects stopped at rest and followed reversals.
+
+[REF13](luthier2-archive.md) verified the empty-groove source independently of the fitted filter.
 
 **Next check.** Compare contact impulse at two time steps and event positions at two speeds in [shared trial 3](luthier2-review.md#shared-mechanics-and-capture).
 
@@ -621,6 +631,8 @@ This browser model credits [stmlib](https://github.com/mosmeh/synxylo/blob/d0c3d
 * [Effective bar modes](../../src/submediant/struck_bar_response.py#L58) need a register sweep that distinguishes missing upper energy from energy moved to the wrong frequency.
 
 [P38a](luthier2-grip.md) recovered 14 nodal zeros with free-bar shapes. [XK12](luthier2-grip.md) tested the odd response to mirrored strikes.
+
+[REF15](luthier2-comparison-inventory.md) verified worklet syntax only. The component origins still need individual clearance.
 
 **Next check.** Sweep a single upper mode across Nyquist. Compare octave folding and omission to a high-rate low-pass reference at the same output rate. Reject folding if it creates an in-band line absent from the reference above a predeclared noise floor.
 
@@ -1241,6 +1253,56 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 
 **Next check.** Verify the dataset rights, calibration and alignment. Identify which independent response comparisons it supports and leave missing channels unscored.
 
+## Additional reference leads
+
+### soundgen
+
+[Repository](https://github.com/blal1/soundgen/tree/4f2723c5537361810bc9f29f0a066acadd210516) · [Scale data](https://github.com/blal1/soundgen/blob/4f2723c5537361810bc9f29f0a066acadd210516/soundgen/physical/piano_data.py#L1-L16)
+
+[REF19](luthier2-reference-qualification.md#ref19--piano-parameters) found this piano scale transcription by searching for the RT-0425 identifier. Its 84 entries pair equivalent diameter and density. The [license](https://github.com/blal1/soundgen/blob/4f2723c5537361810bc9f29f0a066acadd210516/LICENSE) specifies Apache-2.0 with separate Klang terms for parts of the repository. The [third-party notices](https://github.com/blal1/soundgen/blob/4f2723c5537361810bc9f29f0a066acadd210516/THIRD_PARTY_NOTICES.md#L3-L18) identify Klang ancestry. Shared RT-0425 citation with unsampled-piano and Pajupilli makes this a dependent data reference. Original measurement rights remain unverified. No build attempted. Reference only.
+
+**Submediant gaps**
+
+* A scale importer could silently combine a homogenized diameter with bulk steel density. An ordinary range check on length or diameter alone would miss this mismatch.
+
+**Next check.** Create a synthetic mixed-unit scale. Test whether a line-mass and tension consistency check detects density substitution and millimeters interpreted as meters.
+
+### LumiViz
+
+[Repository](https://github.com/PatrikNeunteufel/LumiViz/tree/299866174dbb89b30ca51187b462bc78700ceaf3) · [Reference audit](https://github.com/PatrikNeunteufel/LumiViz/blob/299866174dbb89b30ca51187b462bc78700ceaf3/projects/apps/LumiViz/docs/modellierung/gemeinsam/ic/quellen.md#L20-L22)
+
+[REF07](luthier2-reference-qualification.md) located this instrument modeling bibliography through the double-reed citation. It flags different rights statements on the [anechoic array dataset](https://doi.org/10.14279/depositonce-19858) record and its documentation. It separately lists a directivity paper. The visualizer lists [MIT or Apache-2.0 for its own code](https://github.com/PatrikNeunteufel/LumiViz/blob/299866174dbb89b30ca51187b462bc78700ceaf3/LICENSE), with separate third-party terms and a required proprietary BASS dependency. The shared Almeida citation with cantus-daw is bibliographic evidence only. No build attempted, archive rights verified or recordings retrieved.
+
+**Submediant gaps**
+
+* A single microphone spectrum cannot tell us whether a resonance disappears at other angles. Before using array measurements we need channel geometry and rights for the specific edition.
+
+**Next check.** Verify the archive version, terms and array calibration. If qualified, hold out directions and compare angular nulls at constant source excitation.
+
+### cantus-daw
+
+[Repository](https://github.com/luis314159/cantus-daw/tree/9a0a1cdde5173cf0b9a34ac7ba7b0d210a3e5d01) · [Double-reed notes](https://github.com/luis314159/cantus-daw/blob/9a0a1cdde5173cf0b9a34ac7ba7b0d210a3e5d01/research/instruments-next/winds-design.md#L292-L301)
+
+[REF07](luthier2-reference-qualification.md) found this wind design study while tracing Vergez and Almeida. Its notes distinguish static pressure recovery along the staple from aerodynamic loss. The diffuser interpretation is an abstract-level lead. The DAW [licenses by crate](https://github.com/luis314159/cantus-daw/blob/9a0a1cdde5173cf0b9a34ac7ba7b0d210a3e5d01/LICENSE), including MPL-2.0 engine crates and GPL-3.0-or-later application crates. The citation overlaps LumiViz and Oscilla. No shared code established. No build attempted or measurement rights verified. Concept only.
+
+**Submediant gaps**
+
+* One pressure difference across the entire assembly cannot distinguish pressure recovery from dissipation, even if it reproduces measured flow.
+
+**Next check.** Move the downstream pressure tap through a synthetic diffuser while preserving the same flow. Track static pressure rise and total pressure loss independently.
+
+### flute-lv2
+
+[Repository](https://github.com/timowest/flute-lv2/tree/f9c46c8a4a3836cf8377fa95c5ba6ce33e26d7d9) · [Faust delay paths](https://github.com/timowest/flute-lv2/blob/f9c46c8a4a3836cf8377fa95c5ba6ce33e26d7d9/faust/flutelib.dsp#L59-L97)
+
+[REF06](luthier2-turbulence.md#ref06--flute-equations-and-citation-limits) found separate fractional delays for jet and bore, a compensated lower delay, saturating drive and a DC blocker. The shared 1992 citation with Brochec does not establish independent validation. Documentation and source review only. Build and reuse rights remain unqualified.
+
+**Submediant gaps**
+
+* Matching pitch alone leaves unresolved whether a delay compensates for a feedback tap or hides filter phase in the bore.
+
+**Next check.** Measure the passive round trip with and without tap compensation. Reintroduce the DC blocker and jet delay separately.
+
 ## Reference data
 
 ### Brass geometry and response data
@@ -1282,11 +1344,15 @@ These are reproducible source inputs and paper leads. No measured pressure serie
 
 ### Flute references
 
+[REF06 and XA23](luthier2-turbulence.md) separate bibliographic uncertainty from the measured jet prefix.
+
 [Brochec’s bibliography](https://github.com/nbrochec/flute-physical-modelling/blob/d0fbe3c1f94357483367db5eca5dc0fa8d461049/README.md#L19-L25) connects Julius O. Smith’s *Physical Modeling Using Digital Waveguides* (1992) with Välimäki and colleagues’ *A Real-Time DSP Implementation of a Flute Model* (1992) and Välimäki, Karjalainen and Laakso’s *Modeling of Woodwind Bores with Finger Holes* (1993). Use the last paper to check how a side branch returns pressure. The linked notebook’s two pass-through functions cannot establish that behavior. These are secondary citations pending primary review.
 
 [Flute_DigitalWaveguide’s README](https://github.com/mariusono/Flute_DigitalWaveguide/blob/5818e83915a22215bbff7f0884866c8efc2317a9/README.md#L1-L2) credits a [Csound modeling chapter](https://www.eumus.edu.uy/eme/ensenanza/electivas/csound/materiales/book_chapters/19mathmodels/19math_models.htm). [ts-flute’s whistle](https://github.com/geon/ts-flute/blob/a3358fc5ed93980121ff45d34cca152da4c5a831/src/ChamberlinOscillator.ts#L1-L11) cites [EarLevel’s digital state-variable filter note](https://www.earlevel.com/main/2003/03/02/the-digital-state-variable-filter/). Follow these leads to check delay compensation and oscillator tuning separately before attributing a pitch shift to jet dynamics. Neither citation supplies a measured flute response.
 
 ### Double reed references
+
+[REF07](luthier2-reference-qualification.md) separates reported registers and missing calibration evidence.
 
 **Double-reed pressure and flow.** [Oscilla's source notes](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/physical/doublereed.ts#L12) cite Vergez, Almeida, Caussé and Rodet on aerodynamic losses between reed and bore (*Acta Acustica united with Acustica* 89, 2003) and Almeida, Vergez and Caussé, *Quasistatic nonlinear characteristics of double-reed instruments* (JASA 121, 2007). The latter citation is flagged for verification upstream. [UNSW's double-reed acoustics page](https://newt.phys.unsw.edu.au/jw/double-reed-acoustics.html) comes from [Oscilla's bibliography](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/docs/research/winds.md#L18). These are secondary leads. Verify the originals before assigning a coefficient. For oboe and bassoon separately, seek opening area in m² and flow in m³/s against pressure difference in Pa, with pressure taps identified on both sides of the staple or bocal. Keep opening and closing sweeps separate to detect hysteresis. A static curve alone cannot identify a reed resonance.
 
@@ -1295,6 +1361,8 @@ These are reproducible source inputs and paper leads. No measured pressure serie
 **Bassoon register control.** [Yvhann's data description](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/README.md#L122) identifies four Oscar Adler bassoon observations, F2 and G2 in ordinary and overblown playing. [The analysis](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/src/audio_analysis.py#L68) takes the median voiced pYIN frequency in the central 30–70% of each event. Report each ratio and its deviation from an octave in cents. The FFT displays the spectrum separately. The playing pressure, exact fingerings and probe impedance are unknown. No recordings were retrieved or evaluated. Confirm rights and freeze file hashes before use.
 
 ### R01 internal calibration
+
+[REF13](luthier2-archive.md) verified the private archive and reconstructed the four development sources. Preserve the piano model table fingerprint separately.
 
 Prior direct probes used one development example per instrument. The original private archive is `Luthier2-private-R01.zip`. Its SHA-256 is `232ae98c533e2b2855163d7e6c7b97d50555a36ce744d6142278ff9b4ae567b7`. The numerical record below survives without that archive. The audio and fitted filters are private and are not recoverable from hashes. No distribution rights for the outputs are assumed. No FrankenSim capture exists here.
 
@@ -1333,7 +1401,7 @@ The [OpenWInD origin](https://gitlab.inria.fr/openwind/openwind) was inaccessibl
 
 ## Reading beyond repositories
 
-[REF09](luthier2-piano-evidence.md) cross-checked the five piano citations. Primary findings and reuse conditions remain open under REF19.
+[REF09](luthier2-piano-evidence.md) cross-checked the five piano citations. Primary findings and reuse conditions remain open under [REF19](luthier2-reference-qualification.md).
 
 [Resonant Grand’s bibliography](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/docs/en/physics.md#L104-L108) suggests a useful order for isolating piano errors. Check [scale dimensions](https://inria.hal.science/hal-00688679) and [wound wire rigidity](https://past.isma-isaac.be/downloads/isma2016/papers/isma2016_0229.pdf) before attributing extra peaks to [longitudinal motion](https://doi.org/10.1121/1.1868212). Separate [felt hysteresis](https://doi.org/10.1121/1.411912) from [soundboard and air coupling](https://doi.org/10.1121/1.4809649). These are paper leads from the bibliography, pending independent review.
 

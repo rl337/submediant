@@ -401,8 +401,11 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [XA22](../inspiration/luthier2-dry-onset.md) | `dry-onset-study` | Affine pressure and lag prediction missed the 100 µm gate |
 | [RE12](../inspiration/luthier2-dry-onset.md) | `seed-clock-study` | Seed-balanced offsets worsened both affine medians |
 | [RE13](../inspiration/luthier2-dry-onset.md) | `dry-replication-study` | Repeated XA22 on new and pooled attacks |
+| [REF13 and REF15](../inspiration/luthier2-archive.md) | `reference-audit` | Verify the original R01 archive. Optional `--captures` compares four separate raw files |
+| [XA23](../inspiration/luthier2-turbulence.md) | `turbulence-study` | Check a 6 ms velocity prefix with matched and shuffled excitations |
+| [XS01 XK30 CORE12 RE16 RE17](../inspiration/luthier2-playback-coverage.md) | `playback-coverage-study` | Exercise exported parameters, full stream cleanup and block partitioning |
 
-The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
+The studies use injected implementations in `LuthierConfig` or a command-specific Config for equipment and candidate factories. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
 
 ## Batch skill reviews
 
@@ -444,6 +447,14 @@ Reviewed [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md), [ph
 * **Distinguish documentation from measurements.** REF09 verifies bibliographic leads. Label every coefficient adopted for a synthetic check and keep source rights and primary measurements open until inspected.
 * **Preserve the independent sample.** A model that looks better during a different intervention needs a fresh test. Report historical and new errors separately alongside pooled metrics. For RE13 require both new and pooled success. Observed pressure is reserved for diagnosis.
 * **Check player and instrument geometry separately.** MOVE22 uses prescribed grip limits. XK12 changes the lateral impact and sensor independently. Report infeasible travel separately from the simulated vibration.
+
+### Batch twelve
+
+Reviewed [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md), [equipment studio development](../../.cursor/skills/equipment-studio-development/SKILL.md) and [physics parent extraction](../../.cursor/skills/physics-parent-extraction/SKILL.md) on base `af8e8c6`. Keep the current skill entry points. The existing lifecycle and evidence rules apply. All three new commands were discoverable in the installed wheel, displayed help and reproduced their Linux source reports byte for byte. A wrong ZIP failed before publication. No behavioral skill change or isolated skill evaluation was made.
+
+* **Drain the stream.** Verify completion after the last output, then repeat from fresh state. The keyboard failure occurred during disposal even when all samples had already arrived. Compare whole and partitioned output at two sizes. Report bitwise, absolute and PCM errors separately.
+* **Pin generated inputs.** Rebuilding a host from the same commit can yield a different board table. Hash generated inputs and capture the numerical environment including thread counts. For REF13 keep new raw identities distinct. Only the original private ZIP qualifies as the archived calibration.
+* **Separate observation and forecast.** XA23 validates an internal jet prefix and shuffled controls. Keep the six development grids out of future validation. Report shared code, data and citation ancestry separately when selecting an independent comparison from the [inventory](../inspiration/luthier2-comparison-inventory.md).
 
 ### Future skill evaluation cases
 

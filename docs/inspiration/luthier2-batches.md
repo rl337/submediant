@@ -1,0 +1,72 @@
+# Luthier2 batch schedule
+
+Original allocation against `af8e8c6`. The [investigation plan](luthier2-plan.md) owns status, dependencies and verdicts. This snapshot assigns each of its 168 open IDs once. It does not change their status or approve a model for playback.
+
+## Batch 12 closeout
+
+* REF13 and REF15 passed their evidence checks. The private [R01](luthier2-archive.md) ZIP was present in this workspace at verification and remains outside Git. The [inventory](luthier2-comparison-inventory.md) now covers 85 projects. Start REF16 with the four rebuilt probes and register held-out cases separately under REF14.
+* XS01 and XK30 missed strict floating-point parity. [RE16 and RE17](luthier2-playback-coverage.md) passed after checking owned state, two partitions and exact PCM16. Carry CORE12 forward with the next exported mechanism.
+* [XA23](luthier2-turbulence.md) qualified the observation. Run RE14 and RE15 independently in batch 13. Reserve fresh seeds and ramps. Keep RE11 blocked until RE15 qualifies the forecast.
+* REF06, REF07 and REF19 still need [flute originals](luthier2-turbulence.md) or [physical references](luthier2-reference-qualification.md). Keep WIND06 blocked. For batch 13 run P74a and P75b on synthetic controls and substitute P84a for WIND06 while pursuing REF07. Carry P82a to batch 18, P83a to batch 16 and P85a to batch 17. These new rows supplement the original allocation below.
+
+## Why change the order?
+
+At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.
+
+## How to run a batch
+
+Use one integrator and up to three independent investigators. Each column is a workstream. Share a fixture only where the controls match. Give each hypothesis its own frozen comparator, rejection rule and per-case results. An ID in a batch is a target for investigation. Carry unfinished work forward explicitly. When blocked, pull a ready item from the same family and preserve the original evidence.
+
+* **External comparisons.** Keep the REF15 inventory in sync with every new project block. Record revision, rights, build, shared ancestry, controls and missing data per project. Track partial progress by project. Under REF16 register a task per eligible engine, with an external sample, native instrument, replay and held-out comparison. Use numerical fixtures for tools. Keep restricted references concept-only.
+* **Playback.** Start CORE12 with a substitution and default-parity check on one exported string and one struck instrument. Keep it open until every adopted mechanism is covered. Repeat these checks as mechanisms move from study into playback.
+* **Research.** Give REF18 dedicated time even though it has no downstream edge. Keep Jamaican sources, community, performance context and rights together. Split broad project rows into individual hypotheses as the mechanisms become clear.
+* **Closeout.** Add new leads, unresolved gaps and explicit retry conditions to the register and plan. Review skills, replay from the installed package, test, commit and verify CI. Rebuild the next batch from the current queue after each verdict.
+
+## Decisions before dispatch
+
+| Evidence | Conditional work | If evidence is missing or refuted |
+|---|---|---|
+| XA23 confirms a fixed cutoff and a shuffled-seed control | RE14 and RE15 can run separately | Keep both open and record which control failed |
+| RE15 beats matched output on fresh and pooled attacks at both aims | RE11 can test the wet forecast | Leave RE11 blocked and continue XA02 and XA03 |
+| REF13 locates and verifies R01 hashes | REF14 can test the four original matches | Label any replacement captures separately |
+| REF15 documents build and reuse eligibility | REF16 can schedule reproductions | Retain unqualified engines as leads |
+| REF07 qualifies double-reed evidence | WIND06 can claim calibration | Keep synthetic checks distinct from empirical agreement |
+| REF19 qualifies wire dimensions and reuse | P78a and P79a can use empirical constants | Use synthetic controls only and defer empirical conclusions |
+
+## Sequence
+
+The first three batches set priorities for the next work. Later batches group shared measurements and can move up when a prerequisite stalls. Each row lists four parallel workstreams.
+
+| Batch | Focus | Integrator | Investigator 1 | Investigator 2 | Investigator 3 |
+|---|---|---|---|---|---|
+| 12 | Shared evidence and playback checks | REF15 REF13 | XS01 XK30 CORE12 | XA23 REF06 | REF07 REF19 |
+| 13 | First external matches and independent validation | REF16 REF14 | CORE08 CORE09 | RE14 RE15 | WIND06 P74a P75b |
+| 14 | Reference quality and held-out tests | REF12 REF17 REF18 | CORE10 CORE11 | RE11 XA02 XA03 | P78a P79a P81a |
+| 15 | Shared numerical controls | CORE02 P02b XS09 | CORE03 P38b P17a | CORE06 P03b P01b | P18a P24a P51a |
+| 16 | Brass and calibrated bores | REF01 REF02 P60a | REF03 XA07 P55a | REF08 P77a P56a | P12a P57a P59a P65a |
+| 17 | Woodwind networks | REF04 XA01 P70a P70b | REF05 XA05 P71a XA19 | XA04 P42a P42b P76a | P25a P40a P40b |
+| 18 | Piano contact and support | XK01 P02a P34a | XK02 P34b P44b | XK03 P35a XK07 | XK10 P10a |
+| 19 | Electric and plucked strings | XK08 P36a P36b P37a | XK09 P80a P23a | XS02 XS03 P04a | XS04 P03c P09a |
+| 20 | Bowed strings | REF10 P07a XS11 | P03a XS12 P29b | XS13 P08a P29a | XS14 XS15 P33a P33b |
+| 21 | Loading and coupled strings | XS08 P01a P32a | XS21 P06a P31b P32b | XS16 XS17 XS18 P31a | XS19 XS20 P52a |
+| 22 | Bars and struck resonators | REF11 XK11 P20a | XK13 P04c P49a | XK14 XK15 XK16 P47a | XK17 P21a P15a |
+| 23 | Drums and cymbals | XK18 XK24 XK29 P50a | XK19 P22a XK20 P03d | XK21 XK22 P05a | XK23 P45b P44a |
+| 24 | Hand percussion and contact timing | XK25 XK26 P48a | XK27 XK28 | P16a P53a | P11a P72b XA09 |
+| 25 | Air supply and voice | XA06 XA10 P03e | XA11 XA12 P04d | XA13 P39a P39b | XA14 XA15 |
+
+## What each batch should establish
+
+* **12 · Shared evidence and playback checks.** Start the engine inventory and recover archive hashes. Trace one physical parameter through export and replay per family. Freeze an early jet cutoff and shuffled controls. Keep unavailable papers and datasets explicit.
+* **13 · First external matches and independent validation.** Create individual reproduction tasks for eligible engines. Start with one paired reference and native instrument. Benchmark guitar and bow playback. Run the two flute tests independently. Separate reed loss from bore geometry.
+* **14 · Reference quality and held-out tests.** Preserve original holdouts and pursue Jamaican Jonkonnu with local sources. Compare preview and detailed playback. Run RE11 only on a verified dry clock. Inspect winding transitions and measurement rights.
+* **15 · Shared numerical controls.** Separate numerical cost, aliasing, state changes and fault identity before interpreting family differences.
+* **16 · Brass and calibrated bores.** Resolve dimensions and reference planes before absolute comparisons. Use relative and analytic controls where data remain unavailable.
+* **17 · Woodwind networks.** Test cell transitions, nonlinear closure, environmental losses and membrane feedback on separate fixtures.
+* **18 · Piano contact and support.** Pair hammer contact, wire work and support measurements. Reserve independent keys for decay and drift.
+* **19 · Electric and plucked strings.** Use matched pickup geometry and mechanical histories. Test release and observed color separately.
+* **20 · Bowed strings.** Check references before choosing friction benchmarks. Distinguish torsion, crossed contacts, bridge feedback and finger motion.
+* **21 · Loading and coupled strings.** Track stored energy and bridge work. Include a disconnected return control before attributing sound to feedback.
+* **22 · Bars and struck resonators.** Check geometry, contact and radiation independently. Carry vocal citations from REF11 into the voice batch.
+* **23 · Drums and cymbals.** Use matched impacts and separate membrane energy, air loading, contact and observed sound.
+* **24 · Hand percussion and contact timing.** Test grip, cavity and pulsed contact. Keep the free-reed chamber study independent of percussion.
+* **25 · Air supply and voice.** Compare shared pressure with output expression. Measure tract state across gestures and distinguish source changes from tuning.

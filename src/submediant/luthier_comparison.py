@@ -82,6 +82,8 @@ from .luthier_bell_resolution import BellResolutionConfig
 from .luthier_bell_load_study import BellLoadStudyConfig
 from .luthier_recovery_study import RecoveryStudyConfig
 from .luthier_hiss_study import HissStudyConfig
+from .luthier_turbulence_study import TurbulenceStudyConfig
+from .luthier_reference_archive import ReferenceArchiveConfig
 from .luthier_dry_replication_study import DryReplicationStudyConfig
 from .luthier_seed_clock_study import SeedClockStudyConfig
 from .luthier_piano_scale_study import PianoScaleStudyConfig
@@ -293,6 +295,8 @@ class LuthierConfig(
     BellResolutionConfig,
     RecoveryStudyConfig,
     HissStudyConfig,
+    TurbulenceStudyConfig,
+    ReferenceArchiveConfig,
     DryReplicationStudyConfig,
     SeedClockStudyConfig,
     PianoScaleStudyConfig,
@@ -398,6 +402,8 @@ class LuthierConfig(
         self.configure_bell_resolution()
         self.configure_recovery()
         self.configure_hiss()
+        self.configure_turbulence()
+        self.configure_reference_archive()
         self.configure_dry_replication()
         self.configure_seed_clock()
         self.configure_piano_scale()

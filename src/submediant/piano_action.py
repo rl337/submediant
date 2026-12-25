@@ -11,7 +11,7 @@ from .instrument_description import fields
 from .piano_hammer import forced_mode
 from .piano_physical_observation import string_bridge_force
 from .piano_string_scale import bridge_decay
-from .struck_string_keyboard import CoupledStruckStringKeyboard
+from .struck_string_keyboard import CoupledStruckStringKeyboard, KeyboardState
 
 
 @dataclass(frozen=True)
@@ -351,7 +351,7 @@ class PedalStruckStringKeyboard(CoupledStruckStringKeyboard):
                 sympathetic[start:receiver_end+board_tail] += self._radiate(p.action.sympathy*received,kernel)
             self._key_up(dry, note)
             direct[start:end+board_tail] += self._radiate(dry,kernel)
-        return direct, sympathetic
+        return KeyboardState((direct, sympathetic))
 
     def _window(self, state, first, last):
         direct, sympathy = (signal[first:last] for signal in state)
