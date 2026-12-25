@@ -12,7 +12,7 @@ Record active assignments here before a long run. Include the owner, base SHA, s
 
 ### Active assignments
 
-No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. The records include scope and replay instructions.
+No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. The records include scope and replay instructions.
 
 ### Closing a checkbox
 
@@ -82,6 +82,7 @@ These are proposed reuse relationships, not restrictions on independent research
 | P74b | RE02 XA19 | Independent leakage and closure controls |
 | P68b | RE04 | Repeatable excitation for onset comparisons |
 | P69a | RE04 | Offset calibration independent of nonlinear symmetry |
+| RE04 | RE05 | Pressure and output crossings by edge and ramp |
 | AIR04 | RE03 | Original strict peak labels and response hashes |
 
 ## Retests
@@ -93,7 +94,8 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [x] RE01 Revisit `AIR02` ([jet arrival](luthier2-jet.md)) after WIND05 and P67b. Compare transit alone with a pressure-driven growth proxy plus transit at matched geometry. Retain the reversed edge ordering, both hiss conditions, silence and wrong registers. Validate on new ramps. [Refuted](luthier2-jet-growth.md)
 - [x] RE02 Revisit `AIR03` ([reed contact](luthier2-reed.md)) after P71b and P74b. The original 0.0988 dB error made the 0.25 dB improvement impossible. Establish a resolution budget on calibration cases, freeze a feasible absolute accuracy target and hold out a fresh sweep including grazing, leakage and hard closure. [Verified](luthier2-reed-resolution.md)
 - [x] RE03 Revisit `AIR04` ([valve peak ties](luthier2-valve.md)) with a plateau-aware estimator, independent endpoint frequencies and an injected bias. [Verified](luthier2-peak.md)
-- [ ] RE04 Revisit `RE01` ([growth clock](luthier2-jet-growth.md)) after P68b and P69a. Measure feedback growth from pressure envelopes with fixed noise and calibrated jet offset. Compare against the pressure-integral proxy on fresh ramps and retain ties and register misses.
+- [x] RE04 Revisit `RE01` ([growth clock](luthier2-jet-growth.md)) after P68b and P69a. Measure feedback growth from pressure envelopes with fixed noise and calibrated jet offset. Compare against the pressure-integral proxy on fresh ramps and retain ties and register misses. [Verified](luthier2-envelope.md)
+- [ ] RE05 Revisit `RE04` ([short-edge error](luthier2-envelope.md)) with a calibration-matched output-only comparator, separate thresholds per edge, nonlinear growth and fresh seeds and ramps. Preserve the 6 mm regression and test the magnitude of the 10 mm lead.
 - [CORE04](luthier2-cold.md) revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. [CORE05](luthier2-fade.md) revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
 ## Ranked trials
@@ -155,7 +157,7 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 - [ ] MOVE06 **Impact geometry** — Move the tip from center toward rim and then change stick angle separately.
 - [ ] MOVE07 **Rolls and flams** — Separate independent grace strokes from rebounds and buzz rolls.
 - [ ] MOVE08 **Hand damping** — Reserve a hand for a choke or a held finger on a drum head.
-- [ ] MOVE09 **Kick technique** — Compare heel-up and heel-down trajectories, then buried and released beaters.
+- [x] MOVE09 **Kick technique** — Compare heel-up and heel-down trajectories, then buried and released beaters. [Verified](luthier2-kick.md)
 - [x] MOVE10 **Hat foot** — Separate silent closure, foot chick and rapid-release splash. [Verified](luthier2-pedal.md)
 - [ ] MOVE11 **Shared feet** — Check double kick, hat pressure and pedal transfers.
 - [ ] MOVE12 **Hand and foot timing** — Sweep the stick strike through pedal closure and reopening.
@@ -192,7 +194,7 @@ Use the [eight comparison designs](luthier2-review-air.md#first-comparisons-for-
 
 - [x] WIND01 Distinguish area errors from length errors and qualify the complex impedance reader. [Verified](luthier2-bore.md)
 - [x] WIND02 Compare growth thresholds, register errors and failed attacks in lip and reed models. [Verified](luthier2-onset.md)
-- [ ] WIND03 Account for valve storage, losses and moving-boundary work in slide reversals.
+- [x] WIND03 Account for valve storage, losses and moving-boundary work in slide reversals. [Verified](luthier2-trombone.md)
 - [x] WIND04 Separate vent suppression, cone geometry and reed changes under cross fingering. [Verified](luthier2-vent.md)
 - [x] WIND05 Separate jet travel, passive tuning and membrane feedback. [Verified](luthier2-jet-growth.md)
 - [ ] WIND06 Calibrate a narrow bore and vary staple loss independently of cone geometry.
@@ -313,7 +315,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XA05 [Reed breath](luthier2-review-air.md#clarinet-saxophone-oboe-bassoon-and-bagpipes) Replay identical slow modulation on mouth pressure and output gain. Match level variation and count register flips near threshold. Gain alone must leave reed motion unchanged.
 - [ ] XA06 [Bagpipe ornaments](luthier2-review-air.md#clarinet-saxophone-oboe-bassoon-and-bagpipes) Compare a short chanter cut with a full note retrigger at fixed bag pressure. Track recovery time and residual phase while shortening the cut to zero.
 - [ ] XA07 [Brass lip response](luthier2-review-air.md#brass-and-lip-driven-drones) Vary the displacement and velocity contributions at matched aperture amplitude. Measure pressure–flow phase and onset across cup volumes with swept flow disabled.
-- [ ] XA08 [Valve junctions](luthier2-review-air.md#brass-and-lip-driven-drones) Sweep unequal bore and bypass areas. Compare pressure-normalized and power-normalized scattering against signed acoustic power at both ports. Recover the equal-area result.
+- [x] XA08 [Valve junctions](luthier2-review-air.md#brass-and-lip-driven-drones) Sweep unequal bore and bypass areas. Compare pressure-normalized and power-normalized scattering against signed acoustic power at both ports. Recover the equal-area result. [Verified](luthier2-trombone.md)
 - [ ] XA09 [Free-reed chamber](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Vary cell compliance and air inertance independently at fixed clearance. Compare flow lag and start pressure over fast and slow ramps.
 - [ ] XA10 [Bellows and ranks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Reverse a bellows ramp with one rank, then two detuned ranks. Compare directional onset and beat rate at regulated pressure before restoring common demand.
 - [ ] XA11 [Pipe attacks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Compare an added chiff with a pressure-driven attack across held-out wind ramps. Measure noise onset relative to stable pitch for flue and reed pipes separately.
@@ -359,7 +361,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P10a [ddsp-piano](luthier2-sources.md#ddsp-piano) — Normalize stretch to the measured first partial and hold out drift, decay and noise.
 - [ ] P11a [Moan](luthier2-sources.md#moan) — Compare nonlinear conversion per reed versus after summation using intermodulation products.
 - [ ] P12a [cppBrass](luthier2-sources.md#cppbrass) — Separate a moving-grid pressure discontinuity from true lip motion.
-- [ ] P13a [Ness-Brass-Interface](luthier2-sources.md#ness-brass-interface) — Replay the same valve trajectory across independently specified bore geometries.
+- [x] P13a [Ness-Brass-Interface](luthier2-sources.md#ness-brass-interface) — Replay the same valve trajectory across independently specified bore geometries. [Verified](luthier2-trombone.md)
 - [x] P14a [OpenWInD](luthier2-sources.md#openwind) — Compare complex impedance maxima and minima under partial opening and cross fingering. [Verified](luthier2-vent.md)
 - [ ] P15a [jaxdiffmodal](luthier2-sources.md#jaxdiffmodal) — Vary strike footprint without changing plate geometry or nonlinear coefficients.
 - [ ] P16a [flamo](luthier2-sources.md#flamo) — Check passive decay per second under changes to delay lengths and mixing density.
@@ -429,7 +431,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 ### Brass and shared wind designs
 
 - [x] P54a [Chimera Brass](luthier2-sources.md#chimera-brass) — Check common and differential power during port constriction. [Verified](luthier2-valve.md#p54a--common-and-differential-power)
-- [ ] P54b [Chimera Brass](luthier2-sources.md#chimera-brass) — Measure stored loop return on reopening and double travel in a separate slide test.
+- [x] P54b [Chimera Brass](luthier2-sources.md#chimera-brass) — Measure stored loop return on reopening and double travel in a separate slide test. [Verified](luthier2-trombone.md)
 - [ ] P55a [Margaret Hopkins’ trumpet continuation examples](luthier2-sources.md#margaret-hopkins-trumpet-continuation-examples) — Compare perturbation growth with continuation onset independently of ramp speed.
 - [ ] P56a [PeakPickingTools](luthier2-sources.md#peakpickingtools) — Recover complex residues of overlapping peaks and predict a held-out notch.
 - [ ] P57a [SlideGuide](luthier2-sources.md#slideguide) — Scale absolute area at fixed logarithmic slope before changing flare.
@@ -438,8 +440,8 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P60a [Simplified Trumpet Lab](luthier2-sources.md#simplified-trumpet-lab) — Preserve radius steps and verify response column conventions before calibration.
 - [x] P61a [calcimp-python](luthier2-sources.md#calcimp-python) — Check explicit split and merge routes against individual assembled tubes. [Verified](luthier2-valve.md#p61a--individual-assembled-tubes)
 - [ ] P62a [calcimp-R](luthier2-sources.md#calcimp-r) — Compare simple, unflanged and baffled terminations with independent radiation limits.
-- [ ] P63a [Virtual Trumpet](luthier2-sources.md#virtual-trumpet) — Reject a breath-controlled sine as evidence of pressure locking.
-- [ ] P64a [Woodwind and Brass Physical Modelling Synthesizer](luthier2-sources.md#woodwind-and-brass-physical-modelling-synthesizer) — Exchange player and bore independently and require a delayed pressure return.
+- [x] P63a [Virtual Trumpet](luthier2-sources.md#virtual-trumpet) — Reject a breath-controlled sine as evidence of pressure locking. [Verified](luthier2-locking.md)
+- [x] P64a [Woodwind and Brass Physical Modelling Synthesizer](luthier2-sources.md#woodwind-and-brass-physical-modelling-synthesizer) — Exchange player and bore independently and require a delayed pressure return. [Verified](luthier2-locking.md)
 - [ ] P65a [Trombolese](luthier2-sources.md#trombolese) — Suppress the unwanted register without shifting the target upper mode.
 
 ### Flutes, reeds and measurement
@@ -448,10 +450,10 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P66b [Flute Physical Modelling](luthier2-sources.md#flute-physical-modelling) — Verify nonzero shunt flow and reflected pressure against a pass-through control. [Verified](luthier2-vent.md)
 - [x] P67a [Flute_DigitalWaveguide](luthier2-sources.md#flute_digitalwaveguide) — Change jet travel and bore delay independently of breath level. [Verified](luthier2-jet-growth.md)
 - [x] P67b [Flute_DigitalWaveguide](luthier2-sources.md#flute_digitalwaveguide) — Isolate pressure bypass from feedback through the nonlinear drive. [Verified](luthier2-jet-growth.md)
-- [ ] P68a [ts-flute](luthier2-sources.md#ts-flute) — Disable the auxiliary oscillator before measuring passive pipe tuning.
-- [ ] P68b [ts-flute](luthier2-sources.md#ts-flute) — Repeat onset tests with fixed noise realizations.
-- [ ] P69a [FlutePhysicalModel](luthier2-sources.md#flutephysicalmodel) — Distinguish jet offset from nonlinear transfer symmetry.
-- [ ] P69b [FlutePhysicalModel](luthier2-sources.md#flutephysicalmodel) — Serialize input scale, transfer law, offset and allpass separately.
+- [x] P68a [ts-flute](luthier2-sources.md#ts-flute) — Disable the auxiliary oscillator before measuring passive pipe tuning. [Verified](luthier2-excitation.md)
+- [x] P68b [ts-flute](luthier2-sources.md#ts-flute) — Repeat onset tests with fixed noise realizations. [Verified](luthier2-excitation.md)
+- [x] P69a [FlutePhysicalModel](luthier2-sources.md#flutephysicalmodel) — Distinguish jet offset from nonlinear transfer symmetry. [Verified](luthier2-offset.md)
+- [x] P69b [FlutePhysicalModel](luthier2-sources.md#flutephysicalmodel) — Serialize input scale, transfer law, offset and allpass separately. [Verified](luthier2-offset.md)
 - [ ] P70a [Air Column Modeling Toolkit (ACMT)](luthier2-sources.md#air-column-modeling-toolkit-acmt) — Compare adjacent and distant holes with exterior mutual loading.
 - [ ] P70b [Air Column Modeling Toolkit (ACMT)](luthier2-sources.md#air-column-modeling-toolkit-acmt) — Test phase and minima against a retuned independent-hole model.
 - [ ] P71a [ClarinetModelling](luthier2-sources.md#clarinetmodelling) — Separate tongue release from continuous mouth pressure and reed displacement flow.

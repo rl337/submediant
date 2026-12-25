@@ -59,6 +59,12 @@ from .luthier_jet_growth_study import JetGrowthStudyConfig
 from .luthier_vent_study import VentStudyConfig
 from .luthier_slide_study import SlideStudyConfig
 from .luthier_reed_resolution_study import ReedResolutionStudyConfig
+from .luthier_excitation_study import ExcitationStudyConfig
+from .luthier_offset_study import OffsetStudyConfig
+from .luthier_trombone_study import TromboneStudyConfig
+from .luthier_envelope_study import EnvelopeStudyConfig
+from .luthier_kick_study import KickStudyConfig
+from .luthier_locking_study import LockingStudyConfig
 from .luthier_cold_study import ColdStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
@@ -241,6 +247,12 @@ class LuthierConfig(
     VentStudyConfig,
     SlideStudyConfig,
     ReedResolutionStudyConfig,
+    ExcitationStudyConfig,
+    OffsetStudyConfig,
+    TromboneStudyConfig,
+    EnvelopeStudyConfig,
+    KickStudyConfig,
+    LockingStudyConfig,
     ColdStudyConfig, SnareStudyConfig, FadeStudyConfig, FrettingStudyConfig,
     CrashStudyConfig, StickingStudyConfig, PreviewStudyConfig, ReboundStudyConfig,
     DamperStudyConfig, ShearStudyConfig, UnisonStudyConfig, ResonatorStudyConfig,
@@ -317,6 +329,12 @@ class LuthierConfig(
         self.configure_vent()
         self.configure_slide()
         self.configure_reed_resolution()
+        self.configure_excitation()
+        self.configure_offset()
+        self.configure_trombone()
+        self.configure_envelope()
+        self.configure_kick()
+        self.configure_locking()
         self.configure_cold()
         self.configure_snare()
         self.configure_fade()

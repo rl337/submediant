@@ -89,6 +89,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 [CORE05](luthier2-fade.md) — Multi-phase switching met the absolute bound but retained relative failures.
 
+[XA08](luthier2-trombone.md) recovered signed power conservation under unequal area changes in an isolated two-port test.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -132,6 +134,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 [HIT07](luthier2-snare.md) — Snare wires responded to tom excitation only through a connected path.
 
 [RE01](luthier2-jet-growth.md) used fresh ramp measurements. A pressure-integral clock recovered the longer-edge leads but missed the timing gate.
+
+[RE04](luthier2-envelope.md) recorded internal pressure crossings for 64 seeded external attacks. Aggregate timing improved while short-edge timing regressed. [MOVE09](luthier2-kick.md) separated pedal recovery from beater hold in a local single-mode fixture.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -249,6 +253,8 @@ A control front end that writes NESS instrument and score descriptions, includin
 **Submediant gaps**
 
 * Our request types have no reusable bore plus fingering and valve timeline. A single pitch does not encode slide position, transition timing or the path taken.
+
+[P13a](luthier2-trombone.md) replayed a shared reopening schedule on two tubes. The same exit time could correspond to opposite ends.
 
 **Next check.** Preserve separate geometry and gesture descriptions. This is a NESS front end. Pajupilli warns that the example valve lengths describe a generic demonstration.
 
@@ -819,6 +825,8 @@ A browser trumpet and trombone laboratory. The trumpet closes the current ports 
 
 [RE03](luthier2-peak.md) — Plateau-aware peak estimation resolved the static AIR04 endpoint ties.
 
+[P54b](luthier2-trombone.md) measured stored return on reopening and double acoustic path change for a slide. Simultaneous continuous motion remains untested.
+
 **Next check.** Drive common and differential pulses separately. Account for incident, returned, stored and dissipated energy at both ports. Reopen a preloaded loop after two waits. Check the first return against a sealed-delay control. For trombone, 10 mm of hand travel must add 20 mm of acoustic path before end corrections.
 
 ### Margaret Hopkins’ trumpet continuation examples
@@ -935,6 +943,8 @@ A design repository with an [annotated brass bibliography](https://github.com/t0
 
 * An amplitude envelope can satisfy a note-on test while missing register selection, lip closure and bore feedback. Our first brass acceptance test needs to discriminate these paths.
 
+[P63a](luthier2-locking.md) rejected the pressure-independent sine despite its correct fundamental.
+
 **Next check.** Hold commanded pitch fixed and vary bore length and lip resonance independently. Use the sine as a negative control. Do not score gain variation as pitch locking.
 
 ## Shared wind designs
@@ -948,6 +958,8 @@ Raul Pulsar Ortiz’s plugin independently selects breath, mouthpiece and resona
 **Submediant gaps**
 
 * Our [modeler](../../src/submediant/physical_modeler.py#L101) lacks independently injectable player and bore definitions. Changing a complete preset obscures which stage caused a shifted register.
+
+[P64a](luthier2-locking.md) exchanged players and bore models independently. The measured return followed the bore delay. Sustained locking is still untested.
 
 **Next check.** Cross two reeds with cylindrical and conical bores at fixed pressure. Then perturb the bell load. Require a delayed change at the reed before calling the implementation bidirectional. A serial filter should fail the return test.
 
@@ -1006,6 +1018,8 @@ A TypeScript pan flute by geon, found through GitHub search. The requested pitch
 * The [chip renderer](../../src/submediant/chip_music_studio.py#L142-L215) supplies a useful commanded-pitch comparison. The [panpipe proposal](luthier2-review-air.md#flutes-recorders-stopped-pipes-and-vessels) needs a separate measurement of the unforced stopped pipe.
 * Noise inside the whistle can change onset. Inject a repeatable noise source and keep its realization identical while varying the return gain.
 
+[P68a/b](luthier2-excitation.md) separated driver pitch from passive pipe modes and detected shifts of up to 3 ms from changing the excitation realization.
+
 **Next check.** With ideal open and rigid ends, remove the driver and measure the first three passive resonances. Require ratios 1, 3 and 5 within 1% and a fundamental near the sound speed divided by four times the physical length. Restore the driver and detune it alone by 5%. Report whether motion follows the driver or the pipe.
 
 ### FlutePhysicalModel
@@ -1018,6 +1032,8 @@ A Max instrument by joshprewer, found through GitHub search. The patch builds a 
 
 * The [air model proposal](luthier2-review-air.md#flutes-recorders-stopped-pipes-and-vessels) needs a symmetric jet control to separate edge offset from saturation. A bounded sigmoid and a cubic jet law diverge even with identical slope at rest.
 * A [candidate description](../../src/submediant/instrument_candidate.py#L76-L83) should preserve the law, input scale, offset and loop filter separately. A single brightness value hides whether the filter changed the returning wave.
+
+[P69a/b](luthier2-offset.md) recovered the signed offset at known scale and law, then checked first-return filter memory after serialization.
 
 **Next check.** Disable feedback and noise. Apply equal positive and negative deflections to each matched-slope jet law. Require odd symmetry within 1e-6 of peak at zero offset. Reverse a nonzero offset and verify that the signed even component reverses. Then close the loop while holding filter cutoff fixed across pitches.
 

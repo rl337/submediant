@@ -1,5 +1,7 @@
 # WIND05, P67a, P67b and RE01 — separate jet clocks before predicting attacks
 
+[RE04](luthier2-envelope.md) used fixed excitation, offset probes and fresh external pressure measurements. Its group medians improved while 6 mm error increased. The RE01 verdict stands.
+
 ## Frozen questions
 
 **RE01.** Keep [AIR02](luthier2-jet.md) refuted. Its six reversed edge pairs under two hiss settings informed the design. Use the unchanged 20 ms, 8 mm calibration. Before measuring fresh 12, 35 and 65 ms ramps × 6 and 10 mm × hiss 4 and 0, predict that a pressure-driven growth clock plus AIR02 transit reduces median absolute onset error by more than one 1 ms bin versus AIR02 transit alone in each hiss group, reverses all observed longer-edge-earlier pairs correctly, and adds no half-octave register misses. Count silence or missing attacks as inconclusive. Preserve all misses. Include the original ramps separately as development. Stop after one candidate.

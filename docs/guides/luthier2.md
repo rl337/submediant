@@ -372,5 +372,11 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [WIND05, P67a/b, RE01](../inspiration/luthier2-jet-growth.md) | `jet-growth-study` | Feedback controls passed. Growth plus transit missed the timing threshold |
 | [P71b, P74b, RE02](../inspiration/luthier2-reed-resolution.md) | `reed-resolution-study` | Progressive contact matched activity and harmonic ratios across two leaks |
 | [P30a/b](../inspiration/luthier2-slide.md) | `slide-study` | Interior fret crossings survived segmentation and excluded bends |
+| [P68a/b](../inspiration/luthier2-excitation.md) | `excitation-study` | Separated forced pitch and fixed noise from pipe motion |
+| [P69a/b](../inspiration/luthier2-offset.md) | `offset-study` | Recovered signed jet aim at known scale and tested filter memory |
+| [RE04](../inspiration/luthier2-envelope.md) | `envelope-study` | Pressure calibration improved group medians but the 6 mm result regressed |
+| [WIND03, P13a, P54b, XA08](../inspiration/luthier2-trombone.md) | `trombone-study` | Resolved valve storage, pressure and flow at steps, and work during slide reversal |
+| [P63a, P64a](../inspiration/luthier2-locking.md) | `locking-study` | Tested pressure return independently of an imposed note frequency |
+| [MOVE09](../inspiration/luthier2-kick.md) | `kick-study` | Measured the effects of beater restraint and pedal return on second contact |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

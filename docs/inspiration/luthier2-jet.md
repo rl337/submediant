@@ -1,6 +1,6 @@
 # AIR02 — Does jet travel predict external attack timing?
 
-[Batch six retest](luthier2-jet-growth.md) — RE01 recovered edge ordering but missed the onset gate. RE04 needs independent excitation and offset controls. The original refutation stands.
+[Batch six retest](luthier2-jet-growth.md) — RE01 recovered edge ordering but missed the onset gate. [RE04](luthier2-envelope.md) met its group gates with pressure calibration, but the short-edge error increased. The original refutation stands.
 
 Before observing the target, freeze a prescribed delay from the half-ramp time on a 20 ms, 8 mm calibration. Test at 5, 25 and 50 ms to 500 Pa, crossed with 6 and 10 mm edges, all keys open. Repeat with direct edge hiss off. Fit each hiss condition separately. Predict that substituting distance divided by 0.175 times measured half-ramp jet speed for the constant transit term (keeping the same calibration residual) reduces median absolute onset error by more than one 1 ms bin in **each** group with no extra register misses. Refute if either fails. Missing observations are inconclusive. Both clocks predict the same late dominant frequency as their calibration. Count deviations greater than half an octave as register misses. This is a timing-only comparison. Neither clock simulates register switching.
 
