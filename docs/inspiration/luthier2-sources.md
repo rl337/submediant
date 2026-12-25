@@ -63,6 +63,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **Third batch.** [STR07](luthier2-harp.md) verifies ideal paired strings and pedal changes. [AIR04](luthier2-valve.md) verifies junction power but misses two endpoint peak bins.
 
+[AIR07](luthier2-tract.md) — Nasal coupling shifted the notch in three ideal ducts.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -82,6 +84,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **Local evidence.** [STR03](luthier2-transfer.md) checks signed transfer and [HIT03](luthier2-contact-results.md) checks finite membrane excitation. [STR02](luthier2-landing.md) tests a compliant pick and [HIT02](luthier2-mallet.md) a moving mallet. In [AIR02](luthier2-jet.md) we ran the pinned flute directly. At all three ramp speeds, the longer jet gave earlier attack, opposite the isolated travel correction. Retain the fixed clock for [WIND05](luthier2-plan.md#wind-comparisons) and separate growth from transit.
 
 **Third batch.** [AIR03](luthier2-reed.md) reduced upper-band error by less than the predicted 0.25 dB. [STR07](luthier2-harp.md) verifies selective retuning on ideal strings.
+
+[AIR08](luthier2-wheel.md) — Staggered gates preserved shared phase, foldback and leakage on a synthetic wheel bank.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -357,6 +361,8 @@ A tonewheel organ simulator with explicit leakage locations and foldback.
 **Submediant gaps**
 
 * The chip renderer generates oscillators per event. It does not preserve a common shaft phase, leakage between physical neighbors or reuse of a wheel across folded keys.
+
+[AIR08](luthier2-wheel.md) — Staggered gates preserved shared phase, foldback and leakage on a synthetic wheel bank.
 
 **Next check.** Stagger key gates and compare the phase and leakage spectrum of two keys sharing a wheel.
 

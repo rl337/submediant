@@ -111,8 +111,8 @@ The number matches the row within each linked table. The tables contain the comp
 - [x] AIR04 Compare valve crossfades and power-normalized return through partial openings. [Refuted](luthier2-valve.md)
 - [ ] AIR05 Measure demand on a sounding pipe or drone through a shared air supply.
 - [ ] AIR06 Vary free-reed clearance and measure onset and bend limits in both directions.
-- [ ] AIR07 Track tract antiresonances under nasal opening with fixed excitation.
-- [ ] AIR08 Measure coherent leakage across keys sharing tonewheels.
+- [x] AIR07 Track tract antiresonances under nasal opening with fixed excitation. [Verified](luthier2-tract.md)
+- [x] AIR08 Measure coherent leakage across keys sharing tonewheels. [Verified](luthier2-wheel.md)
 - [ ] AIR09 Separate FM feedback history from envelope cadence across block boundaries.
 
 ### [Shared bodies and capture](luthier2-review.md#shared-mechanics-and-capture)
@@ -190,7 +190,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] CORE04 Repeat the inconclusive L2-S01 cold case at finer resolution and isolate torsion from heating after STR04.
 - [ ] CORE05 Follow up the refuted L2-W01 fade at multiple switch phases with a frozen absolute limit. Keep the original failed result.
 - [ ] CORE06 Test fault identity across reordered events, severity sweeps and zero-wear parity for guitar and bars.
-- [ ] CORE07 Validate component provenance through assembly, request serialization, export, equipment selection and replay.
+- [x] CORE07 Validate component provenance through assembly, request serialization, export, equipment selection and replay. [Verified](luthier2-lineage.md)
 - [ ] CORE08 Pair detailed and playable guitar models. Time construction changes through studio playback against the original one-to-two-second target.
 - [ ] CORE09 Repeat the preview and detailed comparison on bowed playback with identical gesture controls.
 - [ ] CORE10 Repeat on piano, bars and kit separately. Preserve independent state budgets, timing and held-out errors for each.
@@ -302,8 +302,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XA13 [Vocal tract](luthier2-review-air.md#voice-choir-and-electronic-paths) Sweep tract length smoothly across delay boundaries. Measure spurious sidebands and notch depth before and after adding the parallel formant cascade.
 - [ ] XA14 [Glottal source](luthier2-review-air.md#voice-choir-and-electronic-paths) Inject timing jitter, amplitude shimmer and aspiration separately at fixed jaw position. Test whether period, cycle amplitude and residual-noise measures recover the intended changes independently.
 - [ ] XA15 [Choir tuning](luthier2-review-air.md#voice-choir-and-electronic-paths) Compare fixed vowels with range-specific jaw adjustment. Track first resonance relative to fundamental by vowel and section before introducing singer dispersion.
-- [ ] XA16 [Tonewheel defects](luthier2-review-air.md#voice-choir-and-electronic-paths) Compare wheel-local eccentricity with shaft-wide speed variation. Measure cross-wheel phase-error coherence on the dry bus with leakage disabled.
-- [ ] XA17 [Foldback](luthier2-sources.md#setbfree) Enumerate edge-key drawbar assignments before mixing. Test which buses reuse physical wheels and whether foldback changes leakage attribution.
+- [x] XA16 [Tonewheel defects](luthier2-review-air.md#voice-choir-and-electronic-paths) Compare wheel-local eccentricity with shaft-wide speed variation. Measure cross-wheel phase-error coherence on the dry bus with leakage disabled. [Verified](luthier2-wheel.md)
+- [x] XA17 [Foldback](luthier2-sources.md#setbfree) Enumerate edge-key drawbar assignments before mixing. Test which buses reuse physical wheels and whether foldback changes leakage attribution. [Verified](luthier2-wheel.md)
 - [ ] XA18 [FM key synchronization](luthier2-sources.md#dexed) Retrigger a carrier after unequal silent intervals with envelopes fixed and feedback off. Verify elapsed-time phase in free-running mode and identical initial phase in reset mode.
 
 ## Project gaps
@@ -352,7 +352,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P23a [BYOD](luthier2-sources.md#byod) — Separate scanner taps and channel phase from rotor motion.
 - [ ] P24a [WaveDigitalFilters](luthier2-sources.md#wavedigitalfilters) — Measure capacitor memory under paired pulses without hat contact.
 - [ ] P25a [flute-thesis](luthier2-sources.md#flute-thesis) — Validate flute geometry units, chimney mass and upper resonances against a second solver.
-- [ ] P26a [setBfree](luthier2-sources.md#setbfree) — Track wheel phase, leakage adjacency and foldback through staggered gates.
+- [x] P26a [setBfree](luthier2-sources.md#setbfree) — Track wheel phase, leakage adjacency and foldback through staggered gates. [Verified](luthier2-wheel.md)
 - [ ] P27a [dexed](luthier2-sources.md#dexed) — Isolate operator routing from envelope cadence and shared engine ancestry.
 - [ ] P28a [music-synthesizer-for-android](luthier2-sources.md#music-synthesizer-for-android) — Verify two-operator feedback history across block sizes.
 

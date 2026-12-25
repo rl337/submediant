@@ -342,5 +342,8 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [WIND02](../inspiration/luthier2-onset.md) | `onset-study` | Linear stability, failed attacks and wrong-register detection |
 | [AIR04](../inspiration/luthier2-valve.md) | `valve-study` | Static split and merge. Power conserved, endpoint peak ties failed |
 | [STR07](../inspiration/luthier2-harp.md) | `harp-study` | Uncoupled beating and selective retuning during free motion |
+| [CORE07](../inspiration/luthier2-lineage.md) | `lineage-study` | Request, candidate and native equipment identity for three ukulele assemblies |
+| [AIR07](../inspiration/luthier2-tract.md) | `tract-study` | Nasal coupling shifted the notch in three ideal ducts |
+| [AIR08](../inspiration/luthier2-wheel.md) | `wheel-study` | Staggered gates preserved shared phase, foldback and leakage on a synthetic wheel bank |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

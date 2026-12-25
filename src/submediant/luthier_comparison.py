@@ -31,6 +31,8 @@ from .luthier_onset_trial import OnsetStudyConfig
 from .luthier_reed_study import ReedStudyConfig
 from .luthier_valve_study import ValveStudyConfig
 from .luthier_harp_study import HarpStudyConfig
+from .luthier_tract_study import TractStudyConfig
+from .luthier_wheel_study import WheelStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
 from .luthier_rosin_study import RosinMeasurement
@@ -208,6 +210,8 @@ class LuthierComparison:
 
 
 class LuthierConfig(
+    WheelStudyConfig,
+    TractStudyConfig,
     HarpStudyConfig, ValveStudyConfig, ReedStudyConfig, OnsetStudyConfig,
     JetStudyConfig, MalletStudyConfig, LandingStudyConfig, SlipStudyConfig,
     TransferStudyConfig, ReachStudyConfig, HolesStudyConfig, LimbStudyConfig,
@@ -273,6 +277,8 @@ class LuthierConfig(
     def get_comparison_options(self): return ComparisonOptions()
     def configure(self):
         super().configure()
+        self.configure_wheel()
+        self.configure_tract()
         self.configure_harp()
         self.configure_valve()
         self.configure_reed()

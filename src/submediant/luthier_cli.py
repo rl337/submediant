@@ -67,7 +67,7 @@ def main(arguments=None, *, config=None):
     injector=None
     if getattr(cls,'needs_injector',True):
         from .luthier_comparison import LuthierConfig
-        injector=get_injector(config if config is not None else LuthierConfig())
+        injector=get_injector(config if config is not None else getattr(cls, 'default_config', LuthierConfig)())
     # CLICommand.execute owns lifecycle and cleanup exactly once. pyiv 1.1.1's
     # runner also cleans up and suppresses configuration errors, so do not use run().
     return cls(parsed,injector=injector).execute()
