@@ -69,6 +69,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 [AIR06](luthier2-clearance.md) — Free-reed side flow affected the reduced onset and bend limits.
 
+[AIR05](luthier2-supply.md) — Shared supply predicted pressure sag and recovery on a chest, bag and bellows.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -97,6 +99,10 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 [AIR09](luthier2-feedback.md) — Two-operator history matched the Pajupilli control across host partitions.
 
+[BODY04](luthier2-direction.md) — Delayed signed patches predicted cancellation at a fixed microphone.
+
+[AIR05](luthier2-supply.md) — Shared supply predicted pressure sag and recovery on a chest, bag and bellows.
+
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
 ### DustyTable
@@ -109,6 +115,8 @@ A turntable mechanics model by aike. Stylus penetration runs on a finer clock wi
 
 * H01 and C01 address hammer integration and filtering. Other contacts still need their own impact convergence checks. Reusing piano felt parameters for a stylus or hard rim would conflate material and integration error.
 * Seeded wear does not locate a defect along a moving surface. Reversals, stops, mechanical inertia and different switch thresholds on press and return can change event timing.
+
+[BODY03](luthier2-defect.md) — Travel-based defects stopped at rest and followed reversals.
 
 **Next check.** Compare contact impulse at two time steps and event positions at two speeds in [shared trial 3](luthier2-review.md#shared-mechanics-and-capture).
 
@@ -222,6 +230,8 @@ An Inria wind acoustics solver with multi-fingering impedance and separate reson
 
 * Our modeler has no passive bore comparison across fingerings. Peak frequency alone cannot identify partial openings or a side branch that moves an impedance minimum.
 
+[BODY02](luthier2-aperture.md) — Longer necks shifted both poles at constant aperture area.
+
 **Next check.** Inspect input impedance over fingerings. Match dips as well as peaks before adding a reed. See release details below.
 
 ## Mode shapes, estimation and propagation
@@ -285,6 +295,8 @@ A plate modeling toolkit with common-grid eigenvector comparisons and sign align
 **Submediant gaps**
 
 * P01 mobility does not establish which mode moved through a near crossing. Comparing only the loudest peaks can reverse identities.
+
+[BODY01](luthier2-tracking.md) — Mass-weighted shapes preserved mode identity across two rib sweeps.
 
 **Next check.** Compare mode shapes on a common grid using modal assurance. Align sign before comparing signed residues. Match a subspace for a near-degenerate pair.
 
@@ -681,6 +693,8 @@ A kalimba synthesizer models hand coverage by shifting the cavity mode with the 
 **Submediant gaps**
 
 * The [cavity proxy](../../src/submediant/luthier_hollow_body.py) exposes a fixed air frequency. The [feed filter](../../src/submediant/luthier_body_feed.py) can remove treble without moving that pole. Neither supplies a changing hand aperture on a ringing box.
+
+[BODY02](luthier2-aperture.md) — Longer necks shifted both poles at constant aperture area.
 
 **Next check.** Drive the same tine through the model with pole shift only, filtering only and both. At one quarter effective area expect half the air frequency in the ideal fixed-neck limit. Reject the mapping if the no-hole control changes, or if a held-out area sweep disagrees with a coupled reference.
 

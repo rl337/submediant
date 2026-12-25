@@ -37,6 +37,11 @@ from .luthier_wheel_study import WheelStudyConfig
 from .luthier_hats_study import HatsStudyConfig
 from .luthier_clearance_study import ClearanceStudyConfig
 from .luthier_feedback_study import FeedbackStudyConfig
+from .luthier_supply_study import SupplyStudyConfig
+from .luthier_tracking_trial import TrackingStudyConfig
+from .luthier_aperture_trial import ApertureStudyConfig
+from .luthier_defect_study import DefectStudyConfig
+from .luthier_direction_study import DirectionStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
 from .luthier_rosin_study import RosinMeasurement
@@ -214,12 +219,9 @@ class LuthierComparison:
 
 
 class LuthierConfig(
-    FeedbackStudyConfig,
-    ClearanceStudyConfig,
-    HatsStudyConfig,
-    WheelStudyConfig,
-    PedalStudyConfig,
-    TractStudyConfig,
+    DirectionStudyConfig, DefectStudyConfig, ApertureStudyConfig, TrackingStudyConfig,
+    SupplyStudyConfig, FeedbackStudyConfig, ClearanceStudyConfig, HatsStudyConfig,
+    WheelStudyConfig, PedalStudyConfig, TractStudyConfig,
     HarpStudyConfig, ValveStudyConfig, ReedStudyConfig, OnsetStudyConfig,
     JetStudyConfig, MalletStudyConfig, LandingStudyConfig, SlipStudyConfig,
     TransferStudyConfig, ReachStudyConfig, HolesStudyConfig, LimbStudyConfig,
@@ -285,6 +287,11 @@ class LuthierConfig(
     def get_comparison_options(self): return ComparisonOptions()
     def configure(self):
         super().configure()
+        self.configure_direction()
+        self.configure_defect()
+        self.configure_aperture()
+        self.configure_tracking()
+        self.configure_supply()
         self.configure_feedback()
         self.configure_clearance()
         self.configure_hats()

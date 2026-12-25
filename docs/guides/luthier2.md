@@ -349,5 +349,10 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [HIT08](../inspiration/luthier2-hats.md) | `hats-study` | Two moving rims matched five ideal impacts and two silent controls |
 | [AIR06](../inspiration/luthier2-clearance.md) | `clearance-study` | Free-reed side flow affected the reduced onset and bend limits |
 | [AIR09](../inspiration/luthier2-feedback.md) | `feedback-study` | Two-operator history matched the Pajupilli control across host partitions |
+| [BODY01](../inspiration/luthier2-tracking.md) | `tracking-study` | Mass-weighted shapes preserved mode identity across two rib sweeps |
+| [BODY02](../inspiration/luthier2-aperture.md) | `aperture-study` | Longer necks shifted both poles at constant aperture area |
+| [BODY03](../inspiration/luthier2-defect.md) | `defect-study` | Travel-based defects stopped at rest and followed reversals |
+| [BODY04](../inspiration/luthier2-direction.md) | `direction-study` | Delayed signed patches predicted cancellation at a fixed microphone |
+| [AIR05](../inspiration/luthier2-supply.md) | `supply-study` | Shared supply predicted pressure sag and recovery on a chest, bag and bellows |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.

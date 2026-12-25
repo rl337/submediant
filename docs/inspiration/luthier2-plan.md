@@ -12,7 +12,7 @@ Record active assignments here before a long run. Include the owner, base SHA, s
 
 ### Active assignments
 
-No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The records include scope and replay instructions.
+No active assignments. The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The records include scope and replay instructions.
 
 ### Closing a checkbox
 
@@ -109,7 +109,7 @@ The number matches the row within each linked table. The tables contain the comp
 - [x] AIR02 Compare jet travel time and prescribed onset under breath ramps. [Refuted](luthier2-jet.md)
 - [x] AIR03 Vary reed contact progressively at fixed bore and pressure. [Refuted](luthier2-reed.md)
 - [x] AIR04 Compare valve crossfades and power-normalized return through partial openings. [Refuted](luthier2-valve.md)
-- [ ] AIR05 Measure demand on a sounding pipe or drone through a shared air supply.
+- [x] AIR05 Measure demand on a sounding pipe or drone through a shared air supply. [Verified](luthier2-supply.md)
 - [x] AIR06 Vary free-reed clearance and measure onset and bend limits in both directions. [Verified](luthier2-clearance.md)
 - [x] AIR07 Track tract antiresonances under nasal opening with fixed excitation. [Verified](luthier2-tract.md)
 - [x] AIR08 Measure coherent leakage across keys sharing tonewheels. [Verified](luthier2-wheel.md)
@@ -117,10 +117,10 @@ The number matches the row within each linked table. The tables contain the comp
 
 ### [Shared bodies and capture](luthier2-review.md#shared-mechanics-and-capture)
 
-- [ ] BODY01 Prevent mode swaps at crossings using shape overlap and degenerate subspaces.
-- [ ] BODY02 Compare equal-area apertures with different effective neck lengths.
-- [ ] BODY03 Follow a moving surface defect through changes in speed, stops and reversals.
-- [ ] BODY04 Test directional cancellation and addition from signed delayed surface sources.
+- [x] BODY01 Prevent mode swaps at crossings using shape overlap and degenerate subspaces. [Verified](luthier2-tracking.md)
+- [x] BODY02 Compare equal-area apertures with different effective neck lengths. [Verified](luthier2-aperture.md)
+- [x] BODY03 Follow a moving surface defect through changes in speed, stops and reversals. [Verified](luthier2-defect.md)
+- [x] BODY04 Test directional cancellation and addition from signed delayed surface sources. [Verified](luthier2-direction.md)
 
 ## Player technique
 
@@ -326,9 +326,9 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P04b [Pajupilli](luthier2-sources.md#pajupilli) — Measure local bow shear and preserve ringing state through harp disc travel separately.
 - [ ] P04c [Pajupilli](luthier2-sources.md#pajupilli) — Test mallet restrike, torsion, tubes, pickups, pedals and longitudinal motion individually.
 - [ ] P04d [Pajupilli](luthier2-sources.md#pajupilli) — Isolate hole, lip, tract, free-reed, organ chest and vocal controls.
-- [ ] P04e [Pajupilli](luthier2-sources.md#pajupilli) — Track directional cancellation with a moving source and fixed capture.
+- [x] P04e [Pajupilli](luthier2-sources.md#pajupilli) — Track directional cancellation with a moving source and fixed capture. [Verified](luthier2-direction.md)
 - [ ] P05a [DustyTable](luthier2-sources.md#dustytable) — Test impact convergence separately for rim, stylus and felt laws.
-- [ ] P05b [DustyTable](luthier2-sources.md#dustytable) — Drive defects by travel, stopping and reversal with distinct press and release thresholds.
+- [x] P05b [DustyTable](luthier2-sources.md#dustytable) — Drive defects by travel, stopping and reversal with distinct press and release thresholds. [Verified](luthier2-defect.md)
 
 ### First citation search
 
@@ -345,7 +345,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P16a [flamo](luthier2-sources.md#flamo) — Check passive decay per second under changes to delay lengths and mixing density.
 - [ ] P17a [ddsp](luthier2-sources.md#ddsp) — Score attack smearing and quiet tails separately at several window lengths.
 - [ ] P18a [chowdsp_wdf](luthier2-sources.md#chowdsp_wdf) — Permute concurrent impedance changes and detect stale parent states.
-- [ ] P19a [VKPlate](luthier2-sources.md#vkplate) — Track common-grid shape overlap and sign through a crossing.
+- [x] P19a [VKPlate](luthier2-sources.md#vkplate) — Track common-grid shape overlap and sign through a crossing. [Verified](luthier2-tracking.md)
 - [ ] P20a [magpie-python](luthier2-sources.md#magpie-python) — Infer modulus from training modes and predict held-out supports.
 - [ ] P21a [VKGong](luthier2-sources.md#vkgong) — Separate in-plane transfer from strike duration across rates.
 - [ ] P22a [ChowKick](luthier2-sources.md#chowkick) — Vary pulse shape at fixed kick resonance and measure apparent glide.
