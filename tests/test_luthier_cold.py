@@ -6,6 +6,8 @@ import unittest
 from pyiv import get_injector
 
 from submediant.luthier_cli import main
+from submediant.luthier_cold_study import ColdMeasurement
+from submediant.luthier_rosin_study import RosinMeasurement
 from submediant.luthier_cold_trial import ColdTrial
 from submediant.luthier_comparison import LuthierConfig
 from submediant.luthier_equipment import RosinContact
@@ -13,6 +15,26 @@ from submediant.luthier_rosin_trial import RosinDesign
 
 
 class ColdTests(unittest.TestCase):
+    def test_reference_requires_exact_bytes(self):
+        class Modified(ColdMeasurement):
+            def reference_bytes(self):
+                return super().reference_bytes() + b' '
+
+        with self.assertRaisesRegex(ValueError, 'S01 reference drift'):
+            Modified().baseline()
+
+    def test_native_s01_agrees_with_frozen_measurements(self):
+        frozen = ColdMeasurement().baseline()['cases']
+        live = RosinMeasurement().baseline()['cases']
+        for index, (row, current) in enumerate(zip(frozen, live, strict=True)):
+            original = row['original']
+            with self.subTest(case=index):
+                for key in ('rest_s', 'speed_m_s', 'surface', 'reference_frame',
+                            'onset_frame', 'error_frames'):
+                    self.assertEqual(current[key], original[key], key)
+                for key in ('hot', 'recovered', 'cooling_error', 'reference_s', 'drive_work_j'):
+                    self.assertAlmostEqual(current[key], original[key], delta=1e-12, msg=key)
+
     def test_subframe_resolution(self):
         with TemporaryDirectory() as root:
             a, b = Path(root)/'before', Path(root)/'after'

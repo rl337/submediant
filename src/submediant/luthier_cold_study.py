@@ -6,11 +6,12 @@ from pathlib import Path
 
 from .component_model import RATE, require
 from .luthier_equipment import BowSurface, RosinContact
-from .luthier_rosin_study import RosinMeasurement, PROTOCOL as S01, crossing
+from . import luthier_rosin_study
+from .luthier_rosin_study import PROTOCOL as S01, crossing
 
 ORIGINAL = '3d3161ca50534abf29a9d68db05873d01b193c1bbe34f4d82bc05c8ad694403b'
 PROTOCOL = dict(
-    id='CORE04-v1', original_s01=ORIGINAL, reference_tolerance_s=1e-12,
+    id='CORE04-v2', original_s01=ORIGINAL, reference_tolerance_s=1e-12,
     hypothesis='Halve summed torsional onset error independently with heat enabled and disabled '
                'while preserving no-torsion timing on prescribed L2-S01 reversals.',
     reference='Continuous force-cap intersection at frozen S01 recovered heat. '
@@ -41,10 +42,18 @@ def observe(model: RosinContact, heat, speed):
 
 
 class ColdMeasurement:
+    def reference_bytes(self):
+        return Path(__file__).with_name('data').joinpath('luthier', 's01-before.json').read_bytes()
+
     def baseline(self):
-        original = RosinMeasurement().baseline()
-        encoded = (json.dumps(original,indent=2,allow_nan=False)+'\n').encode()
-        require(sha256(encoded).hexdigest()==ORIGINAL, 'Inconclusive. S01 source or numeric drift')
+        # Keep the historical heat, work and trace digests independent of host libm.
+        encoded = self.reference_bytes()
+        require(sha256(encoded).hexdigest()==ORIGINAL, 'Inconclusive. S01 reference drift')
+        original = json.loads(encoded)
+        source = Path(luthier_rosin_study.__file__).read_bytes()
+        require(original['measurement_sha256']==sha256(source).hexdigest() and
+                original['protocol']==S01 and original['implementation']==RosinContact.implementation_id,
+                'Inconclusive. S01 source or protocol drift')
         rows = []
         for row in original['cases']:
             surface = BowSurface(**row['surface'])

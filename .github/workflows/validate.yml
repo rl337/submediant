@@ -45,6 +45,7 @@ jobs:
           available = {row["name"]: row["available"] for row in rows}
           assert available["compare"] and not available["family-body"]
           subprocess.run([*cli, "compare", "--help"], check=True)
+          subprocess.run([*cli, "cold-study", "--output", "build/installed-cold.json"], check=True)
           legacy = subprocess.run([*cli, "family-body", "--help"], capture_output=True, text=True)
           assert legacy.returncode == 2 and "source checkout" in legacy.stderr, legacy
           PYTHON

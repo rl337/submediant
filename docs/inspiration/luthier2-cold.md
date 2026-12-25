@@ -26,8 +26,12 @@ This resolves a clock limitation in a numerical comparison. The next physical te
 ## Replay
 
 ```sh
-python scripts/instrument_study.py luthier cold-study --output build/luthier2/CORE04/before.json
-python scripts/instrument_study.py luthier cold-study --baseline build/luthier2/CORE04/before.json --output build/luthier2/CORE04/after.json
+python scripts/instrument_study.py luthier cold-study --output build/luthier2/CORE04-v2/before.json
+python scripts/instrument_study.py luthier cold-study --baseline build/luthier2/CORE04-v2/before.json --output build/luthier2/CORE04-v2/after.json
 ```
 
-New baseline SHA-256 `1fae004817941e856abdbc25f245c50e26b8552d775334d65e16eb49abcd1340`. Paired SHA-256 `da2ec165824718002b0571654e7ad7a6460d39ed17f09524724c53367e3f0afe`. Exact checks include the native measurement source and floating-point traces. If the historical digest differs, recover the original numerical environment before drawing conclusions.
+Original CORE04-v1 baseline SHA-256 `1fae004817941e856abdbc25f245c50e26b8552d775334d65e16eb49abcd1340`. Paired SHA-256 `da2ec165824718002b0571654e7ad7a6460d39ed17f09524724c53367e3f0afe`. Exact checks include the native measurement source and floating-point traces. If the historical digest differs, recover the original numerical environment before drawing conclusions.
+
+CORE04-v2 uses the [frozen S01 input](../../src/submediant/data/luthier/s01-before.json) because the macOS runner could not regenerate the Linux report byte for byte. The loader verifies the original digest, measurement source, protocol and implementation identity. Live S01 measurements are checked separately against the archive with exact inputs and frame counts and an absolute tolerance of 1e−12 for continuous quantities in their original units. Force trace hashes identify the archived traces only. A successful v2 run does not establish bitwise native S01 replay.
+
+On Linux the v2 baseline was `21ab72bfa4d590bd2fe499b3af9a47216dac4d6f10549afb8cddfcd79fa6249f` and the paired report was `97f84ef24a83f2bec5edf1ab03912b686ff681c23bdf4ef5b15966d05f747812`. All 16 paired measurements, thresholds and the verdict were unchanged. Keep before and after reports from the same protocol and environment together.
