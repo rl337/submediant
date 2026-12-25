@@ -1,0 +1,60 @@
+{
+  "id": "taloneth_rib_crossings",
+  "archive": "luthier2_tracking",
+  "persona": "taloneth",
+  "title": "Spot misleading changes in panel pitch order",
+  "description": "Taloneth widens a rib in one-millimetre increments. He wants to know when following the next lowest note would swap two vibration patterns.",
+  "implementation": "FiniteWidthBridge assembles an unloaded panel at each width. BridgeSolver.basis exposes seven modes in frequency order. The two even longitudinal coordinates distinguish reflection sectors. Each identity combines sector and rank within that sector.",
+  "control": "Compare each slot with its identity at 1 mm. BODY01 independently solved the two symmetry blocks to count errors from frequency sorting.",
+  "validation": "Match 76 and 79 mislabeled slots out of 420 at the two stations, with under 1e-10 of squared shape in the opposite sector. This checks symmetric crossings only and excludes automatic tracking of avoided crossings.",
+  "sources": [
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/luthier_panel.py"
+  ],
+  "steps": [
+    {
+      "do": "panel_sectors",
+      "with": {
+        "station": 0.25,
+        "rib_height_m": 0.022,
+        "widths_mm": [
+          1,
+          61
+        ]
+      },
+      "expect": {
+        "modes": {
+          "eq": 420
+        },
+        "mixed_fraction": {
+          "lt": 1e-10
+        },
+        "rank_changes": {
+          "eq": 76
+        }
+      }
+    },
+    {
+      "do": "panel_sectors",
+      "with": {
+        "station": 0.36,
+        "rib_height_m": 0.022,
+        "widths_mm": [
+          1,
+          61
+        ]
+      },
+      "expect": {
+        "modes": {
+          "eq": 420
+        },
+        "mixed_fraction": {
+          "lt": 1e-10
+        },
+        "rank_changes": {
+          "eq": 79
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,123 @@
+{
+  "id": "taloneth_bar_export",
+  "archive": "luthier2_playback_coverage",
+  "persona": "taloneth",
+  "title": "Keep the sign and scale of a bar pickup",
+  "description": "Taloneth exports a one-mode bar at 440 Hz. He halves the signed pickup weight, then reverses its polarity at full magnitude and checks each waveform.",
+  "implementation": "InstrumentCandidate JSON round trips feed fresh CandidateFactory components. Render MIDI 69 at velocity 0.3 for 480 frames and observe 5000 frames in one call and in 509- and 1021-frame blocks.",
+  "control": "The unchanged pair and a fresh replay of the first export must match exactly. Linear scaling predicts half and negative unity sample by sample.",
+  "validation": "Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. Bound the scale error by 1e-12. This checks signed effective weight, without identifying physical mass.",
+  "sources": [
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/audio_component.py",
+    "src/submediant/struck_bar_response.py",
+    "src/submediant/sonic_model.py"
+  ],
+  "steps": [
+    {
+      "do": "play_exports",
+      "with": {
+        "family": "bar",
+        "pitch": 69,
+        "first": 0.2,
+        "second": 0.2,
+        "frames": 5000,
+        "blocks": [
+          509,
+          1021
+        ],
+        "scale": 1.0
+      },
+      "expect": {
+        "pcm_changed": {
+          "eq": false
+        },
+        "peak_delta": {
+          "eq": 0
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "same_pcm": {
+          "eq": true
+        },
+        "replayed": {
+          "eq": true
+        },
+        "scale_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "play_exports",
+      "with": {
+        "family": "bar",
+        "pitch": 69,
+        "first": 0.2,
+        "second": 0.1,
+        "frames": 5000,
+        "blocks": [
+          509,
+          1021
+        ],
+        "scale": 0.5
+      },
+      "expect": {
+        "pcm_changed": {
+          "eq": true
+        },
+        "peak_delta": {
+          "gt": 1e-08
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "same_pcm": {
+          "eq": true
+        },
+        "replayed": {
+          "eq": true
+        },
+        "scale_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "play_exports",
+      "with": {
+        "family": "bar",
+        "pitch": 69,
+        "first": 0.2,
+        "second": -0.2,
+        "frames": 5000,
+        "blocks": [
+          509,
+          1021
+        ],
+        "scale": -1.0
+      },
+      "expect": {
+        "pcm_changed": {
+          "eq": true
+        },
+        "peak_delta": {
+          "gt": 1e-08
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "same_pcm": {
+          "eq": true
+        },
+        "replayed": {
+          "eq": true
+        },
+        "scale_error": {
+          "lte": 1e-12
+        }
+      }
+    }
+  ]
+}

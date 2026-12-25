@@ -1,0 +1,80 @@
+{
+  "id": "taloneth_pedal_lift",
+  "archive": "luthier2_pedal",
+  "persona": "taloneth",
+  "title": "Distinguish a silent lift from a reopened hat strike",
+  "description": "Taloneth closes the hat and lifts the pedal after 5 ms. He adds a stick strike exactly at lift, then postpones the lift by one frame.",
+  "implementation": "The injected PercussionKitFactory renders RockDrumKitDefinition outputs from MusicalPart events at 24 kHz. MusicalPart orders HatPosition and CymbalStrike events, and selected_profile chooses the voice at impact. The held comparison runs for 60 ms after closure.",
+  "validation": "Pedal motion alone must be silent. A simultaneous lift changes the struck voice by more than 1e-6 peak versus held. Both struck voices exceed 1e-6. The live model exposes discrete positions. Pedal-generated chick, pressure and splash energy remain archived.",
+  "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/percussion_factory.py","src/submediant/percussion_acoustics.py","src/submediant/percussion_preparation.py"],
+  "control": "Lifting one frame late must match the held strike sample for sample, even though the pedal subsequently opens.",
+  "steps": [
+    {
+      "do": "compare_kit",
+      "with": {
+        "first": [
+          {"id": "open0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "open"},
+          {"id": "closed120hi-hat","type": "hat","frame": 120,"piece": "hi-hat","state": "closed"}
+        ],
+        "second": [
+          {"id": "open0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "open"},
+          {"id": "closed120hi-hat","type": "hat","frame": 120,"piece": "hi-hat","state": "closed"},
+          {"id": "open240hi-hat","type": "hat","frame": 240,"piece": "hi-hat","state": "open"}
+        ],
+        "piece": "hi-hat",
+        "other": "spare",
+        "start": 120,
+        "stop": 1560,
+        "unchanged_until": 120,
+        "second_wire_gain": 1
+      },
+      "expect": {"first_peak": {"eq": 0},"second_peak": {"eq": 0},"difference": {"eq": 0},"prefix_difference": {"eq": 0},"other_difference": {"eq": 0},"other_peak": {"eq": 0}}
+    },
+    {
+      "do": "compare_kit",
+      "with": {
+        "first": [
+          {"id": "open0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "open"},
+          {"id": "closed120hi-hat","type": "hat","frame": 120,"piece": "hi-hat","state": "closed"},
+          {"id": "stroke","type": "cymbal","frame": 240,"piece": "hi-hat","velocity": 0.8}
+        ],
+        "second": [
+          {"id": "open0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "open"},
+          {"id": "closed120hi-hat","type": "hat","frame": 120,"piece": "hi-hat","state": "closed"},
+          {"id": "stroke","type": "cymbal","frame": 240,"piece": "hi-hat","velocity": 0.8},
+          {"id": "open240hi-hat","type": "hat","frame": 240,"piece": "hi-hat","state": "open"}
+        ],
+        "piece": "hi-hat",
+        "other": "spare",
+        "start": 240,
+        "stop": 1560,
+        "unchanged_until": 240,
+        "second_wire_gain": 1
+      },
+      "expect": {"first_peak": {"gt": 1e-06},"second_peak": {"gt": 1e-06},"difference": {"gt": 1e-06},"prefix_difference": {"eq": 0},"other_difference": {"eq": 0},"other_peak": {"eq": 0}}
+    },
+    {
+      "do": "compare_kit",
+      "with": {
+        "first": [
+          {"id": "open0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "open"},
+          {"id": "closed120hi-hat","type": "hat","frame": 120,"piece": "hi-hat","state": "closed"},
+          {"id": "stroke","type": "cymbal","frame": 240,"piece": "hi-hat","velocity": 0.8}
+        ],
+        "second": [
+          {"id": "open0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "open"},
+          {"id": "closed120hi-hat","type": "hat","frame": 120,"piece": "hi-hat","state": "closed"},
+          {"id": "stroke","type": "cymbal","frame": 240,"piece": "hi-hat","velocity": 0.8},
+          {"id": "open241hi-hat","type": "hat","frame": 241,"piece": "hi-hat","state": "open"}
+        ],
+        "piece": "hi-hat",
+        "other": "spare",
+        "start": 240,
+        "stop": 1560,
+        "unchanged_until": 240,
+        "second_wire_gain": 1
+      },
+      "expect": {"first_peak": {"gt": 1e-06},"second_peak": {"gt": 1e-06},"difference": {"eq": 0},"prefix_difference": {"eq": 0},"other_difference": {"eq": 0},"other_peak": {"eq": 0}}
+    }
+  ]
+}

@@ -179,3 +179,38 @@ class AcceptanceTests(unittest.TestCase):
                             ("pete_attack_boundary", "grouped_absorption")):
             with self.subTest(story=key), self.assertRaisesRegex(AssertionError, metric):
                 new_runner(Control).run(stories[key])
+
+    def test_ignored_pluck_edits_fail_before_and_after_export(self):
+        from pyiv import get_injector
+        from acceptance.export import ExportSessions
+        from submediant.guitar_candidate import GuitarPhysicsCompiler
+        from submediant.physical_modeler import PhysicalModeler, PhysicalModelerConfig
+
+        class FixedPick(GuitarPhysicsCompiler):
+            def modes(self, model, pitch):
+                return super().modes(replace(model, pluck_fraction=.125), pitch)
+
+            def string_modes(self, model, *args, **kwargs):
+                return super().string_modes(replace(model, pluck_fraction=.125), *args, **kwargs)
+
+        class FixedModeler(PhysicalModelerConfig):
+            def get_guitar_physics_compiler_class(self): return FixedPick
+
+        class FixedExports(ExportSessions):
+            def open(self): return get_injector(FixedModeler()).inject(PhysicalModeler)
+
+        class Control(AcceptanceConfig):
+            def get_export_sessions_class(self): return FixedExports
+            def get_guitar_physics_compiler_class(self): return FixedPick
+
+        stories = {s.id: s for s in read_stories()}
+        for key, metric in (("taloneth_moving_pick", "magnitude"), ("taloneth_guitar_export", "pcm_changed")):
+            with self.subTest(story=key), self.assertRaisesRegex(AssertionError, metric):
+                new_runner(Control).run(stories[key])
+
+    def test_ignored_block_sizes_cannot_pass_on_stream_length_alone(self):
+        from acceptance.export import checked_blocks
+
+        for sizes in ((5000,), (1021,) * 4, (1021,) * 4 + (915, 1)):
+            with self.subTest(sizes=sizes), self.assertRaises(ValueError):
+                list(checked_blocks(({"out": range(n)} for n in sizes), 1021, 5000))

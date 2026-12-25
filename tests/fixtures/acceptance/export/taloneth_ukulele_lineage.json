@@ -1,0 +1,97 @@
+{
+  "id": "taloneth_ukulele_lineage",
+  "archive": "luthier2_lineage",
+  "persona": "taloneth",
+  "title": "Track two exports in one ukulele slot",
+  "description": "Taloneth saves a ukulele twice, edits only its description and then moves the pluck. He wants to tell which request produced each export even when two versions sound identical.",
+  "implementation": "PhysicalModeler.run reads a round-tripped request. CandidateFactory reloads the resulting snapshot into the same equipment slot. Compare independently specified unity-level equipment and portable MIDI 67 outputs over 5000 frames.",
+  "control": "Repeating the original must preserve all identities. A description edit must separate requests and candidates without changing the body profile or samples. A pluck change must separate both.",
+  "validation": "Require exact identity comparisons, preserved profiles and identical native and portable samples for each export. This traces CORE07 provenance. The archived selection guard is outside this check.",
+  "sources": [
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/physical_modeler.py",
+    "src/submediant/ukulele_profile.py",
+    "src/submediant/ukulele_equipment.py",
+    "src/submediant/ukulele_dsp.py"
+  ],
+  "steps": [
+    {
+      "do": "trace_request",
+      "with": {
+        "position": 0.2,
+        "description": "Original",
+        "pitch": 67,
+        "frames": 5000
+      },
+      "expect": {
+        "same_slot": {
+          "eq": true
+        },
+        "same_request": {
+          "eq": true
+        },
+        "same_candidate": {
+          "eq": true
+        },
+        "same_profile": {
+          "eq": true
+        },
+        "same_audio": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "trace_request",
+      "with": {
+        "position": 0.2,
+        "description": "Revised",
+        "pitch": 67,
+        "frames": 5000
+      },
+      "expect": {
+        "same_slot": {
+          "eq": true
+        },
+        "same_request": {
+          "eq": false
+        },
+        "same_candidate": {
+          "eq": false
+        },
+        "same_profile": {
+          "eq": true
+        },
+        "same_audio": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "trace_request",
+      "with": {
+        "position": 0.32,
+        "description": "Original",
+        "pitch": 67,
+        "frames": 5000
+      },
+      "expect": {
+        "same_slot": {
+          "eq": true
+        },
+        "same_request": {
+          "eq": false
+        },
+        "same_candidate": {
+          "eq": false
+        },
+        "same_profile": {
+          "eq": false
+        },
+        "same_audio": {
+          "eq": false
+        }
+      }
+    }
+  ]
+}

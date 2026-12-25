@@ -1,0 +1,60 @@
+{
+  "id": "taloneth_bar_nodes",
+  "archive": "luthier2_grip",
+  "persona": "taloneth",
+  "title": "Locate quiet strike positions on a free bar",
+  "description": "Taloneth moves a mallet a finger\u2019s breadth to either side of a quiet spot. He expects the missing mode to return on both sides.",
+  "implementation": "The first four bending roots from the xylophone compiler feed the runtime shape_weight function at each node, both flanks and their reflections.",
+  "control": "Freeze the fourteen zeros of the independent centered sine or cosine plus hyperbolic beam solution from MOVE22. Offset strikes by one percent of bar length to expose a uniformly silent response.",
+  "validation": "Require squared participation below 1e-8 at all nodes and above 0.0005 on both flanks, with reflection mismatch under 1e-8. This covers the nodal part of MOVE22 only.",
+  "sources": [
+    "src/submediant/xylophone_compiler.py",
+    "src/submediant/xylophone_runtime.py"
+  ],
+  "steps": [
+    {
+      "do": "beam_nodes",
+      "with": {
+        "nodes": [
+          [
+            0.224157522702,
+            0.775842477298
+          ],
+          [
+            0.132107955163,
+            0.5,
+            0.867892044837
+          ],
+          [
+            0.094442843122,
+            0.355803453973,
+            0.644196546027,
+            0.905557156878
+          ],
+          [
+            0.073452763465,
+            0.27678004717,
+            0.5,
+            0.72321995283,
+            0.926547236535
+          ]
+        ],
+        "offset": 0.01
+      },
+      "expect": {
+        "locations": {
+          "eq": 14
+        },
+        "node_weight": {
+          "lt": 1e-08
+        },
+        "weakest_flank": {
+          "gt": 0.0005
+        },
+        "reflection_error": {
+          "lt": 1e-08
+        }
+      }
+    }
+  ]
+}

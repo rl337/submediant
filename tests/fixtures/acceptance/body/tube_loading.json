@@ -1,0 +1,284 @@
+{
+  "id": "taloneth_tube_loading",
+  "archive": "luthier2_resonator",
+  "persona": "taloneth",
+  "title": "Follow a split bar resonance as a tube is tuned",
+  "description": "Taloneth sweeps a resonator through the pitch of a struck bar. He wants to distinguish two coupled peaks from a receiver that leaves the bar unchanged.",
+  "implementation": "MechanicalSystem.mobility measures the driving point on a 0.125 Hz grid. BridgeSolver.compile gives the two amplitude decay rates from the sampled poles in ascending frequency order.",
+  "control": "Eliminate the tube coordinate analytically for complex mobility. Use the HIT06 sampled peaks and rounded quartic decay rates as independent targets. Disconnect the tube to restore the single 440 Hz peak.",
+  "validation": "Require the exact peak count and bins, decay errors below 0.001 per second and relative complex error under 1e-9 for five tunings and the disconnected bar. These are synthetic impedances.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "loaded_response",
+      "with": {
+        "masses_kg": [
+          0.05,
+          0.002
+        ],
+        "natural_hz": [
+          440,
+          470
+        ],
+        "loss_per_s": [
+          12,
+          44
+        ],
+        "coupling": 0,
+        "grid_hz": [
+          370,
+          510,
+          0.125
+        ],
+        "peaks_hz": [
+          440
+        ],
+        "decay_per_s": [
+          6,
+          22
+        ]
+      },
+      "expect": {
+        "peak_count": {
+          "eq": 1
+        },
+        "peak_error_hz": {
+          "eq": 0
+        },
+        "decay_error_per_s": {
+          "lt": 0.001
+        },
+        "relative_error": {
+          "lt": 1e-09
+        }
+      }
+    },
+    {
+      "do": "loaded_response",
+      "with": {
+        "masses_kg": [
+          0.05,
+          0.002
+        ],
+        "natural_hz": [
+          440,
+          410
+        ],
+        "loss_per_s": [
+          12,
+          44
+        ],
+        "coupling": 0.08,
+        "grid_hz": [
+          370,
+          510,
+          0.125
+        ],
+        "peaks_hz": [
+          401.25,
+          447.375
+        ],
+        "decay_per_s": [
+          19.303,
+          8.697
+        ]
+      },
+      "expect": {
+        "peak_count": {
+          "eq": 2
+        },
+        "peak_error_hz": {
+          "eq": 0
+        },
+        "decay_error_per_s": {
+          "lt": 0.001
+        },
+        "relative_error": {
+          "lt": 1e-09
+        }
+      }
+    },
+    {
+      "do": "loaded_response",
+      "with": {
+        "masses_kg": [
+          0.05,
+          0.002
+        ],
+        "natural_hz": [
+          440,
+          425
+        ],
+        "loss_per_s": [
+          12,
+          44
+        ],
+        "coupling": 0.08,
+        "grid_hz": [
+          370,
+          510,
+          0.125
+        ],
+        "peaks_hz": [
+          413,
+          451
+        ],
+        "decay_per_s": [
+          17.191,
+          10.809
+        ]
+      },
+      "expect": {
+        "peak_count": {
+          "eq": 2
+        },
+        "peak_error_hz": {
+          "eq": 0
+        },
+        "decay_error_per_s": {
+          "lt": 0.001
+        },
+        "relative_error": {
+          "lt": 1e-09
+        }
+      }
+    },
+    {
+      "do": "loaded_response",
+      "with": {
+        "masses_kg": [
+          0.05,
+          0.002
+        ],
+        "natural_hz": [
+          440,
+          440
+        ],
+        "loss_per_s": [
+          12,
+          44
+        ],
+        "coupling": 0.08,
+        "grid_hz": [
+          370,
+          510,
+          0.125
+        ],
+        "peaks_hz": [
+          422,
+          457.375
+        ],
+        "decay_per_s": [
+          14.003,
+          13.997
+        ]
+      },
+      "expect": {
+        "peak_count": {
+          "eq": 2
+        },
+        "peak_error_hz": {
+          "eq": 0
+        },
+        "decay_error_per_s": {
+          "lt": 0.001
+        },
+        "relative_error": {
+          "lt": 1e-09
+        }
+      }
+    },
+    {
+      "do": "loaded_response",
+      "with": {
+        "masses_kg": [
+          0.05,
+          0.002
+        ],
+        "natural_hz": [
+          440,
+          455
+        ],
+        "loss_per_s": [
+          12,
+          44
+        ],
+        "coupling": 0.08,
+        "grid_hz": [
+          370,
+          510,
+          0.125
+        ],
+        "peaks_hz": [
+          427.75,
+          466.875
+        ],
+        "decay_per_s": [
+          10.904,
+          17.096
+        ]
+      },
+      "expect": {
+        "peak_count": {
+          "eq": 2
+        },
+        "peak_error_hz": {
+          "eq": 0
+        },
+        "decay_error_per_s": {
+          "lt": 0.001
+        },
+        "relative_error": {
+          "lt": 1e-09
+        }
+      }
+    },
+    {
+      "do": "loaded_response",
+      "with": {
+        "masses_kg": [
+          0.05,
+          0.002
+        ],
+        "natural_hz": [
+          440,
+          470
+        ],
+        "loss_per_s": [
+          12,
+          44
+        ],
+        "coupling": 0.08,
+        "grid_hz": [
+          370,
+          510,
+          0.125
+        ],
+        "peaks_hz": [
+          431,
+          479
+        ],
+        "decay_per_s": [
+          8.906,
+          19.094
+        ]
+      },
+      "expect": {
+        "peak_count": {
+          "eq": 2
+        },
+        "peak_error_hz": {
+          "eq": 0
+        },
+        "decay_error_per_s": {
+          "lt": 0.001
+        },
+        "relative_error": {
+          "lt": 1e-09
+        }
+      }
+    }
+  ]
+}

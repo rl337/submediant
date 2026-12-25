@@ -52,6 +52,7 @@ Check validates bindings and guide freshness. Run executes behavior. Reject
 unknown IDs and flags, including `sync --force`. Report IDs, controls, failures
 and gaps independently of the historical verdict.
 
-See the [adverse substitution tests](../../../tests/test_acceptance.py) and
-[third migration review](../../../docs/inspiration/luthier2-story-acceptance.md#third-migration-and-skill-review)
+See the [adverse substitution tests](../../../tests/test_acceptance.py),
+[third migration review](../../../docs/inspiration/luthier2-story-acceptance.md#third-migration-and-skill-review) and
+[fourth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#fourth-migration-and-skill-review)
 for worked examples of independent controls.

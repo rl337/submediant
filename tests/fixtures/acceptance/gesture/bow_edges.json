@@ -1,0 +1,46 @@
+{
+  "id": "taloneth_bow_edges",
+  "archive": "luthier2_shear",
+  "persona": "taloneth",
+  "title": "Compare the traction limit at two bow speeds",
+  "description": "Taloneth spans two strings and checks the first string under slow, uniform and fast local motion. He increases the bow load and checks whether faster hair still slides first.",
+  "implementation": "Resolve the first string share with FlexibleRibbon on two level supports. Probe RosinContact independently at each prescribed edge or centre speed with heating and torsion disabled.",
+  "sources": [
+    "src/submediant/luthier_ribbon.py",
+    "src/submediant/luthier_equipment.py"
+  ],
+  "control": "STR06 gives first-string shares of 0.14625 and 0.325 N from independent support equilibrium. At each speed divide 70 percent of that share by 2000 N/m and by travel per frame, then round up.",
+  "validation": "Match both loads and limiting forces to the nearest micronewton, every plateau frame exactly and zero force and stretch on lift. These are separate local probes. Coupling between hair bands and the historical 0.8 friction law remain outside this check.",
+  "steps": [
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 0.45, "support_n_m": [1000.0, 3000.0], "speed_m_s": 0.066, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 146250}, "plateau_uN": {"eq": 102375}, "onset_frame": {"eq": 19}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 0.45, "support_n_m": [1000.0, 3000.0], "speed_m_s": 0.11, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 146250}, "plateau_uN": {"eq": 102375}, "onset_frame": {"eq": 12}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 0.45, "support_n_m": [1000.0, 3000.0], "speed_m_s": 0.154, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 146250}, "plateau_uN": {"eq": 102375}, "onset_frame": {"eq": 8}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 1.0, "support_n_m": [1000.0, 3000.0], "speed_m_s": 0.066, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 325000}, "plateau_uN": {"eq": 227500}, "onset_frame": {"eq": 42}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 1.0, "support_n_m": [1000.0, 3000.0], "speed_m_s": 0.11, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 325000}, "plateau_uN": {"eq": 227500}, "onset_frame": {"eq": 25}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 1.0, "support_n_m": [1000.0, 3000.0], "speed_m_s": 0.154, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 325000}, "plateau_uN": {"eq": 227500}, "onset_frame": {"eq": 18}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    }
+  ]
+}

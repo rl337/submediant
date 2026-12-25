@@ -1,0 +1,73 @@
+{
+  "id": "taloneth_pedal_transfer",
+  "archive": "luthier2_coordination",
+  "persona": "taloneth",
+  "title": "Reserve a foot during a four-limb passage",
+  "description": "Taloneth holds a hat shut while tapping the snare with both hands and striking the kick with his right foot. He tries the next kick with his left foot on linked and separate pedals.",
+  "implementation": "The injected LimbPlanner checks authored LimbDemand reservations at 24 kHz across block widths 1, 127, 512 and 8192. StraightReach adds travel for the 90 mm transfer at 3000 mm/s after 720 frames of pressure. The linked pedal has zero separation.",
+  "validation": "The linked pedal frees at frame 720 and the separate one at 1440. Every valid path must keep both hands and the right foot assigned. This covers MOVE11 scheduling. Modal losses and joint timing estimates remain archived.",
+  "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/player_reach.py"],
+  "control": "One frame before each deadline the transfer must fail, even after the pressure hold ends on the separate pedal.",
+  "steps": [
+    {
+      "do": "assign_limbs",
+      "with": {
+        "demands": [
+          {"event": {"id": "closed0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "closed"},"reachable": ["LF"],"occupied_frames": 720,"position_mm": [0,0,0]},
+          {"event": {"id": "tap","type": "drum","frame": 30,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 480,"position_mm": [0,0,0]},
+          {"event": {"id": "accent","type": "drum","frame": 60,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 480,"position_mm": [0,0,0]},
+          {"event": {"id": "bass","type": "drum","frame": 120,"piece": "kick","velocity": 0.8},"reachable": ["RF"],"occupied_frames": 1440,"position_mm": [0,0,0]},
+          {"event": {"id": "transfer","type": "drum","frame": 719,"piece": "kick","velocity": 0.8},"reachable": ["LF"],"occupied_frames": 1,"position_mm": [0,0,0]}
+        ],
+        "blocks": [1,127,512,8192],
+        "speed_mm_s": 3000
+      },
+      "expect": {"status": {"eq": "infeasible"},"paths": {"eq": "none"},"conflict": {"eq": "transfer"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {
+        "demands": [
+          {"event": {"id": "closed0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "closed"},"reachable": ["LF"],"occupied_frames": 720,"position_mm": [0,0,0]},
+          {"event": {"id": "tap","type": "drum","frame": 30,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 480,"position_mm": [0,0,0]},
+          {"event": {"id": "accent","type": "drum","frame": 60,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 480,"position_mm": [0,0,0]},
+          {"event": {"id": "bass","type": "drum","frame": 120,"piece": "kick","velocity": 0.8},"reachable": ["RF"],"occupied_frames": 1440,"position_mm": [0,0,0]},
+          {"event": {"id": "transfer","type": "drum","frame": 720,"piece": "kick","velocity": 0.8},"reachable": ["LF"],"occupied_frames": 1,"position_mm": [0,0,0]}
+        ],
+        "blocks": [1,127,512,8192],
+        "speed_mm_s": 3000
+      },
+      "expect": {"status": {"eq": "feasible"},"paths": {"eq": "LF LH RH RF LF"},"conflict": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {
+        "demands": [
+          {"event": {"id": "closed0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "closed"},"reachable": ["LF"],"occupied_frames": 720,"position_mm": [0,0,0]},
+          {"event": {"id": "tap","type": "drum","frame": 30,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 480,"position_mm": [0,0,0]},
+          {"event": {"id": "accent","type": "drum","frame": 60,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 480,"position_mm": [0,0,0]},
+          {"event": {"id": "bass","type": "drum","frame": 120,"piece": "kick","velocity": 0.8},"reachable": ["RF"],"occupied_frames": 1440,"position_mm": [0,0,0]},
+          {"event": {"id": "transfer","type": "drum","frame": 1439,"piece": "kick","velocity": 0.8},"reachable": ["LF"],"occupied_frames": 1,"position_mm": [90,0,0]}
+        ],
+        "blocks": [1,127,512,8192],
+        "speed_mm_s": 3000
+      },
+      "expect": {"status": {"eq": "infeasible"},"paths": {"eq": "none"},"conflict": {"eq": "transfer"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {
+        "demands": [
+          {"event": {"id": "closed0hi-hat","type": "hat","frame": 0,"piece": "hi-hat","state": "closed"},"reachable": ["LF"],"occupied_frames": 720,"position_mm": [0,0,0]},
+          {"event": {"id": "tap","type": "drum","frame": 30,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 480,"position_mm": [0,0,0]},
+          {"event": {"id": "accent","type": "drum","frame": 60,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 480,"position_mm": [0,0,0]},
+          {"event": {"id": "bass","type": "drum","frame": 120,"piece": "kick","velocity": 0.8},"reachable": ["RF"],"occupied_frames": 1440,"position_mm": [0,0,0]},
+          {"event": {"id": "transfer","type": "drum","frame": 1440,"piece": "kick","velocity": 0.8},"reachable": ["LF"],"occupied_frames": 1,"position_mm": [90,0,0]}
+        ],
+        "blocks": [1,127,512,8192],
+        "speed_mm_s": 3000
+      },
+      "expect": {"status": {"eq": "feasible"},"paths": {"eq": "LF LH RH RF LF"},"conflict": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    }
+  ]
+}

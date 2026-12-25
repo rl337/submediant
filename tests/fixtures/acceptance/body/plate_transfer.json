@@ -1,0 +1,111 @@
+{
+  "id": "taloneth_plate_transfer",
+  "archive": "luthier2_crash",
+  "persona": "taloneth",
+  "title": "Check what an independent plate mode can excite",
+  "description": "Taloneth releases a plate at two speeds with only its lowest mode moving. He checks whether a linear model can explain the delayed high band in the NESS reference.",
+  "implementation": "BridgeSolver.compile advances three independent unit-mass coordinates using the angular frequencies and damping from HIT09. MechanicalSystem.energy tracks release for 150 ms and the third coordinate gives the upper energy fraction.",
+  "control": "Seed the third mode directly to show that the upper channel responds. Compare remaining energy with the exponential loss envelope and initial energy with half the squared speed.",
+  "validation": "Require initial error under 1e-12, no relative gain above 1e-10 per step and final fraction within 0.002 of the envelope. Direct excitation must exceed 99% upper energy. Both low releases must stay below 1e-12, exposing the linear baseline\u2019s inability to explain the NESS rise. This excludes nonlinear transfer.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "plate_release",
+      "with": {
+        "radians_per_s": [
+          837.349282261,
+          1404.48551029,
+          2349.712557
+        ],
+        "loss_per_s": [
+          10,
+          10.29510597,
+          10.6751513154
+        ],
+        "speed": 0.2,
+        "duration_ms": 150,
+        "seeded_mode": 3
+      },
+      "expect": {
+        "initial_error": {
+          "lt": 1e-12
+        },
+        "step_gain": {
+          "lt": 1e-10
+        },
+        "envelope_error": {
+          "lt": 0.002
+        },
+        "upper_fraction": {
+          "gt": 0.99
+        }
+      }
+    },
+    {
+      "do": "plate_release",
+      "with": {
+        "radians_per_s": [
+          837.349282261,
+          1404.48551029,
+          2349.712557
+        ],
+        "loss_per_s": [
+          10,
+          10.29510597,
+          10.6751513154
+        ],
+        "speed": 0.2,
+        "duration_ms": 150,
+        "seeded_mode": 1
+      },
+      "expect": {
+        "initial_error": {
+          "lt": 1e-12
+        },
+        "step_gain": {
+          "lt": 1e-10
+        },
+        "envelope_error": {
+          "lt": 0.002
+        },
+        "upper_fraction": {
+          "lt": 1e-12
+        }
+      }
+    },
+    {
+      "do": "plate_release",
+      "with": {
+        "radians_per_s": [
+          837.349282261,
+          1404.48551029,
+          2349.712557
+        ],
+        "loss_per_s": [
+          10,
+          10.29510597,
+          10.6751513154
+        ],
+        "speed": 0.7,
+        "duration_ms": 150,
+        "seeded_mode": 1
+      },
+      "expect": {
+        "initial_error": {
+          "lt": 1e-12
+        },
+        "step_gain": {
+          "lt": 1e-10
+        },
+        "envelope_error": {
+          "lt": 0.002
+        },
+        "upper_fraction": {
+          "lt": 1e-12
+        }
+      }
+    }
+  ]
+}

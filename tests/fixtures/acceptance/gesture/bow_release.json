@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_bow_release",
+  "archive": "luthier2_slip",
+  "persona": "taloneth",
+  "title": "Find the first slip and check a clean lift",
+  "description": "Taloneth changes bow speed and pressure on a resting string. He reverses the stroke in a fresh take and lifts while the bow is still moving.",
+  "implementation": "Advance RosinContact with heat gain and torsional admittance disabled. Locate the first flat interval in the force trace and continue driving without load.",
+  "sources": [
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_ribbon.py"
+  ],
+  "control": "At 24 kHz the cold bristle stretches by speed divided by 24000 each frame until spring force reaches 70 percent of load. Round the continuous crossing up to the first capped sample. Reversal changes the force sign.",
+  "validation": "Match onset exactly from frame one, signed force and load to the nearest micronewton, then zero force throughout lift and zero stretch throughout lift. This measures first slip under imposed motion. Sustained reflected-wave regimes remain in STR04.",
+  "steps": [
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 0.127, "support_n_m": [1000.0], "speed_m_s": 0.11, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 127000}, "plateau_uN": {"eq": 88900}, "onset_frame": {"eq": 10}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 0.127, "support_n_m": [1000.0], "speed_m_s": 0.23, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 127000}, "plateau_uN": {"eq": 88900}, "onset_frame": {"eq": 5}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 0.413, "support_n_m": [1000.0], "speed_m_s": 0.11, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 413000}, "plateau_uN": {"eq": 289100}, "onset_frame": {"eq": 32}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 0.413, "support_n_m": [1000.0], "speed_m_s": 0.23, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 413000}, "plateau_uN": {"eq": 289100}, "onset_frame": {"eq": 16}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    },
+    {
+      "do": "traction_limit",
+      "with": {"load_n": 0.413, "support_n_m": [1000.0], "speed_m_s": -0.23, "stiffness_n_m": 2000.0, "frames": 192},
+      "expect": {"load_uN": {"eq": 413000}, "plateau_uN": {"eq": -289100}, "onset_frame": {"eq": 16}, "lift_n": {"eq": 0}, "residual_m": {"eq": 0}}
+    }
+  ]
+}

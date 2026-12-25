@@ -1,0 +1,81 @@
+{
+  "id": "taloneth_guitar_export",
+  "archive": "luthier2_playback_coverage",
+  "persona": "taloneth",
+  "title": "Detect a pluck edit after exporting a guitar",
+  "description": "Taloneth exports a guitar twice at a relative pluck position of 0.20, then moves to 0.32. He reloads each snapshot and listens for the edit on the first string.",
+  "implementation": "InstrumentCandidate JSON round trips feed fresh CandidateFactory components. Render MIDI 40 at velocity 0.3 for 480 frames and observe 5000 frames in one call and in 509- and 1021-frame blocks.",
+  "control": "The unchanged pair and a fresh replay of the first export must match exactly. A factory that always uses the original position would erase the edited difference.",
+  "validation": "Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. This covers the portable XS01 path under the revised replay tolerance. The original strict study and legacy equipment matrix remain archived.",
+  "sources": [
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/audio_component.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "play_exports",
+      "with": {
+        "family": "guitar",
+        "pitch": 40,
+        "first": 0.2,
+        "second": 0.2,
+        "frames": 5000,
+        "blocks": [
+          509,
+          1021
+        ],
+        "scale": 1
+      },
+      "expect": {
+        "pcm_changed": {
+          "eq": false
+        },
+        "peak_delta": {
+          "eq": 0
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "same_pcm": {
+          "eq": true
+        },
+        "replayed": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "play_exports",
+      "with": {
+        "family": "guitar",
+        "pitch": 40,
+        "first": 0.2,
+        "second": 0.32,
+        "frames": 5000,
+        "blocks": [
+          509,
+          1021
+        ],
+        "scale": 1
+      },
+      "expect": {
+        "pcm_changed": {
+          "eq": true
+        },
+        "peak_delta": {
+          "gt": 1e-08
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "same_pcm": {
+          "eq": true
+        },
+        "replayed": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

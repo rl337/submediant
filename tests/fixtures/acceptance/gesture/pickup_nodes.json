@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_pickup_nodes",
+  "archive": "luthier2_polarization",
+  "persona": "taloneth",
+  "title": "Distinguish a pickup node from a weak pluck",
+  "description": "Taloneth keeps the pluck fixed and moves a pickup between opposite lobes of the fourth harmonic. He then widens a pickup over a shorter wavelength and checks that the fundamental retains a measurable signal.",
+  "implementation": "Read normalized signed coefficients from GuitarPhysicsCompiler for a single string, changing only aperture position or width within each sweep.",
+  "sources": [
+    "src/submediant/guitar_candidate.py"
+  ],
+  "control": "The fourth harmonic changes sign across one quarter of the length. Symmetric averaging there cancels it. At the 32nd harmonic a width of 1/16 spans a full wavelength even at an antinode, while a width of 1/32 preserves a lobe.",
+  "validation": "Require opposite signed fourth-harmonic gains beyond ±1e−4, an active narrow high harmonic above 1e−5 and both spatial nulls below 1e−12. Keep fundamental magnitude above 1e−4. This covers the XS10 velocity aperture on guitar only.",
+  "steps": [
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 45, "pluck_fraction": 0.2, "pickup_fraction": 0.125, "pickup_width": 0.025, "harmonic": 4},
+      "expect": {"fundamental": {"gt": 0.0001}, "signed_gain": {"lt": -0.0001}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 45, "pluck_fraction": 0.2, "pickup_fraction": 0.25, "pickup_width": 0.025, "harmonic": 4},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"lt": 1e-12}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 45, "pluck_fraction": 0.2, "pickup_fraction": 0.375, "pickup_width": 0.025, "harmonic": 4},
+      "expect": {"fundamental": {"gt": 0.0001}, "signed_gain": {"gt": 0.0001}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 45, "pluck_fraction": 0.2, "pickup_fraction": 0.140625, "pickup_width": 0.03125, "harmonic": 32},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"gt": 1e-05}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 45, "pluck_fraction": 0.2, "pickup_fraction": 0.140625, "pickup_width": 0.0625, "harmonic": 32},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"lt": 1e-12}}
+    }
+  ]
+}

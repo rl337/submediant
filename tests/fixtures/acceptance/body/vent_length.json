@@ -1,0 +1,120 @@
+{
+  "id": "taloneth_vent_length",
+  "archive": "luthier2_aperture",
+  "persona": "taloneth",
+  "title": "Predict how two cavity resonances move",
+  "description": "Taloneth doubles the effective length of a vent at each of two opening sizes. He checks whether both resonances move when the plate is allowed to vibrate.",
+  "implementation": "FiniteWidthBridge supplies the plug mass and cavity stiffness. Scale the first panel mode to the equivalent swept area for a two-coordinate MechanicalSystem. BridgeSolver.compile gives the sampled poles for a moving plate and air plug, the isolated plug and the isolated plate.",
+  "control": "Compare with the rounded BODY02 determinant roots. The fixed short neck would miss the lower root by over 30 Hz for each doubled length. Removing cavity pressure leaves the solid at 260 Hz.",
+  "validation": "Require both coupled roots and the rigid-wall resonance within 0.01 Hz and the solid within 1e-7 Hz. This undamped lumped model excludes radiation and end correction.",
+  "sources": [
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/luthier_panel.py"
+  ],
+  "steps": [
+    {
+      "do": "cavity_modes",
+      "with": {
+        "opening_m2": 0.003,
+        "neck_m": 0.05,
+        "plate_hz": 260,
+        "plate_kg": 0.05,
+        "swept_m2": 0.015,
+        "rigid_hz": 117.278,
+        "coupled_hz": [
+          115.961,
+          262.955
+        ]
+      },
+      "expect": {
+        "rigid_error_hz": {
+          "lt": 0.01
+        },
+        "coupled_error_hz": {
+          "lt": 0.01
+        },
+        "solid_error_hz": {
+          "lt": 1e-07
+        }
+      }
+    },
+    {
+      "do": "cavity_modes",
+      "with": {
+        "opening_m2": 0.003,
+        "neck_m": 0.1,
+        "plate_hz": 260,
+        "plate_kg": 0.05,
+        "swept_m2": 0.015,
+        "rigid_hz": 82.928,
+        "coupled_hz": [
+          82.098,
+          262.631
+        ]
+      },
+      "expect": {
+        "rigid_error_hz": {
+          "lt": 0.01
+        },
+        "coupled_error_hz": {
+          "lt": 0.01
+        },
+        "solid_error_hz": {
+          "lt": 1e-07
+        }
+      }
+    },
+    {
+      "do": "cavity_modes",
+      "with": {
+        "opening_m2": 0.005,
+        "neck_m": 0.05,
+        "plate_hz": 260,
+        "plate_kg": 0.05,
+        "swept_m2": 0.015,
+        "rigid_hz": 151.406,
+        "coupled_hz": [
+          149.378,
+          263.53
+        ]
+      },
+      "expect": {
+        "rigid_error_hz": {
+          "lt": 0.01
+        },
+        "coupled_error_hz": {
+          "lt": 0.01
+        },
+        "solid_error_hz": {
+          "lt": 1e-07
+        }
+      }
+    },
+    {
+      "do": "cavity_modes",
+      "with": {
+        "opening_m2": 0.005,
+        "neck_m": 0.1,
+        "plate_hz": 260,
+        "plate_kg": 0.05,
+        "swept_m2": 0.015,
+        "rigid_hz": 107.06,
+        "coupled_hz": [
+          105.904,
+          262.839
+        ]
+      },
+      "expect": {
+        "rigid_error_hz": {
+          "lt": 0.01
+        },
+        "coupled_error_hz": {
+          "lt": 0.01
+        },
+        "solid_error_hz": {
+          "lt": 1e-07
+        }
+      }
+    }
+  ]
+}

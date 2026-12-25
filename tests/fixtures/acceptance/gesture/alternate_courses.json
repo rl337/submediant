@@ -1,0 +1,32 @@
+{
+  "id": "taloneth_alternate_courses",
+  "archive": "luthier2_fretting",
+  "persona": "taloneth",
+  "title": "Keep a held pair of pitches on separate strings",
+  "description": "Taloneth plays a two-note grip at the fifth fret and moves it to the tenth fret on lower strings. He checks that both pitches survive the move and that one string cannot hold both notes at once.",
+  "implementation": "Submit simultaneous Note pairs to the injected GuitarCandidateFactory bank and inspect the resolved voices and fundamental frequencies in the admitted block.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/luthier_strings.py",
+    "src/submediant/performance_model.py"
+  ],
+  "control": "Open pitches 45 and 50 raised five semitones and pitches 40 and 45 raised ten both give MIDI 50 and 55. Standard equal temperament gives 146832 and 195998 millihertz. Both pitches fit string two separately.",
+  "validation": "Require the exact voice pair and both frequencies rounded to millihertz. Reject simultaneous occupation of string two. MOVE15 finger reach and contact pressure are outside native string validation.",
+  "steps": [
+    {
+      "do": "course_assignment",
+      "with": {"pitches": [50, 55], "courses": [2, 3], "gate_frames": 2400},
+      "expect": {"admitted": {"eq": true}, "frequencies_millihz": {"eq": "146832,195998"}, "courses": {"eq": "string-2,string-3"}}
+    },
+    {
+      "do": "course_assignment",
+      "with": {"pitches": [50, 55], "courses": [1, 2], "gate_frames": 2400},
+      "expect": {"admitted": {"eq": true}, "frequencies_millihz": {"eq": "146832,195998"}, "courses": {"eq": "string-1,string-2"}}
+    },
+    {
+      "do": "course_assignment",
+      "with": {"pitches": [50, 55], "courses": [2, 2], "gate_frames": 2400},
+      "expect": {"admitted": {"eq": false}}
+    }
+  ]
+}

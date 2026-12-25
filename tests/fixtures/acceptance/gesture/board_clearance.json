@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_board_clearance",
+  "archive": "luthier2_collision",
+  "persona": "taloneth",
+  "title": "Check whether a released bass string reaches the board",
+  "description": "Taloneth releases a bass string at increasing distances and checks where its free swing would first meet a stationary board. He repeats with the board moving away.",
+  "implementation": "Advance a single damped MechanicalSystem with BridgeSolver and compare its free displacement to a moving clearance line on the first positive lobe.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "control": "Sample the independent damped solution −A exp(−1.5t) [cos(wt) + 1.5 sin(wt)/w] at 24 kHz with w² = (110π)² − 1.5². Subtract the initial gap and retreat distance. A 1.03 mm release crosses only the stationary line.",
+  "validation": "Require the exact first sample at or above the line (−1 for no crossing) and peak signed excess to the nearest micrometre. This measures clearance before any reaction. STR05 impact impulse and subsequent losses stay archived.",
+  "steps": [
+    {
+      "do": "free_clearance",
+      "with": {"hz": 55.0, "mass_g": 12.0, "decay_per_s": 1.5, "release_mm": 1.0, "gap_mm": 1.0, "retreat_mm_s": 0.0, "frames": 436},
+      "expect": {"first_crossing": {"eq": -1}, "maximum_overlap_um": {"eq": -14}}
+    },
+    {
+      "do": "free_clearance",
+      "with": {"hz": 55.0, "mass_g": 12.0, "decay_per_s": 1.5, "release_mm": 1.03, "gap_mm": 1.0, "retreat_mm_s": 0.0, "frames": 436},
+      "expect": {"first_crossing": {"eq": 206}, "maximum_overlap_um": {"eq": 16}}
+    },
+    {
+      "do": "free_clearance",
+      "with": {"hz": 55.0, "mass_g": 12.0, "decay_per_s": 1.5, "release_mm": 1.03, "gap_mm": 1.0, "retreat_mm_s": 5.0, "frames": 436},
+      "expect": {"first_crossing": {"eq": -1}, "maximum_overlap_um": {"eq": -29}}
+    },
+    {
+      "do": "free_clearance",
+      "with": {"hz": 55.0, "mass_g": 12.0, "decay_per_s": 1.5, "release_mm": 1.12, "gap_mm": 1.0, "retreat_mm_s": 5.0, "frames": 436},
+      "expect": {"first_crossing": {"eq": 195}, "maximum_overlap_um": {"eq": 59}}
+    },
+    {
+      "do": "free_clearance",
+      "with": {"hz": 55.0, "mass_g": 12.0, "decay_per_s": 1.5, "release_mm": 2.0, "gap_mm": 1.0, "retreat_mm_s": 0.0, "frames": 436},
+      "expect": {"first_crossing": {"eq": 147}, "maximum_overlap_um": {"eq": 973}}
+    },
+    {
+      "do": "free_clearance",
+      "with": {"hz": 55.0, "mass_g": 12.0, "decay_per_s": 1.5, "release_mm": 2.0, "gap_mm": 1.0, "retreat_mm_s": 5.0, "frames": 436},
+      "expect": {"first_crossing": {"eq": 148}, "maximum_overlap_um": {"eq": 927}}
+    }
+  ]
+}

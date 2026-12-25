@@ -1,0 +1,67 @@
+{
+  "id": "taloneth_prepare_accent",
+  "archive": "luthier2_sticking",
+  "persona": "taloneth",
+  "title": "Free the left hand for the final accent",
+  "description": "Taloneth tries eight snare strokes at 75 ms spacing. He first alternates strictly, then lets either hand play the sixth stroke to prepare the last left accent.",
+  "implementation": "The injected LimbPlanner checks authored LimbDemand reservations at 24 kHz across block widths 1, 127, 512 and 8192. StraightReach represents the extra 100 mm of lift and descent as 200 mm of travel at 2 mm/ms after 40 ms recovery and 30 ms ordinary preparation.",
+  "validation": "The final hand needs 170 ms. At 75 ms only moving stroke six to the right leaves that much time. At 90 ms strict alternation works. This checks feasibility with supplied distances. Preference optimization and lift height remain archived.",
+  "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/player_reach.py"],
+  "control": "Strict alternation at 75 ms must fail on tap7 with just 150 ms available.",
+  "steps": [
+    {
+      "do": "assign_limbs",
+      "with": {
+        "demands": [
+          {"event": {"id": "tap0","type": "drum","frame": 0,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap1","type": "drum","frame": 1800,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap2","type": "drum","frame": 3600,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap3","type": "drum","frame": 5400,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap4","type": "drum","frame": 7200,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap5","type": "drum","frame": 9000,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap6","type": "drum","frame": 10800,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap7","type": "drum","frame": 12600,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [200,0,0]}
+        ],
+        "blocks": [1,127,512,8192],
+        "speed_mm_s": 2000
+      },
+      "expect": {"status": {"eq": "infeasible"},"paths": {"eq": "none"},"conflict": {"eq": "tap7"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {
+        "demands": [
+          {"event": {"id": "tap0","type": "drum","frame": 0,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap1","type": "drum","frame": 1800,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap2","type": "drum","frame": 3600,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap3","type": "drum","frame": 5400,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap4","type": "drum","frame": 7200,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap5","type": "drum","frame": 9000,"piece": "snare","velocity": 0.8},"reachable": ["LH","RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap6","type": "drum","frame": 10800,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap7","type": "drum","frame": 12600,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [200,0,0]}
+        ],
+        "blocks": [1,127,512,8192],
+        "speed_mm_s": 2000
+      },
+      "expect": {"status": {"eq": "feasible"},"paths": {"eq": "RH LH RH LH RH RH RH LH"},"conflict": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {
+        "demands": [
+          {"event": {"id": "tap0","type": "drum","frame": 0,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap1","type": "drum","frame": 2160,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap2","type": "drum","frame": 4320,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap3","type": "drum","frame": 6480,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap4","type": "drum","frame": 8640,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap5","type": "drum","frame": 10800,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap6","type": "drum","frame": 12960,"piece": "snare","velocity": 0.8},"reachable": ["RH"],"occupied_frames": 1680,"position_mm": [0,0,0]},
+          {"event": {"id": "tap7","type": "drum","frame": 15120,"piece": "snare","velocity": 0.8},"reachable": ["LH"],"occupied_frames": 1680,"position_mm": [200,0,0]}
+        ],
+        "blocks": [1,127,512,8192],
+        "speed_mm_s": 2000
+      },
+      "expect": {"status": {"eq": "feasible"},"paths": {"eq": "RH LH RH LH RH LH RH LH"},"conflict": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    }
+  ]
+}

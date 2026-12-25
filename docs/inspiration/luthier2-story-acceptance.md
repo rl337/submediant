@@ -165,3 +165,37 @@ Open work includes progressive reed contact, the moving-wire intervention,
 the switch optimizer and repeatable external calibration. The current
 checks of resting-wire error, transition feasibility and native inputs
 cannot close those questions.
+
+## Fourth migration and skill review
+
+From base `124973a`, 25 new stages add 94 steps across 23 previously
+unrepresented archive entries. The [guide](../guides/luthier2-acceptance.md)
+now lists 91 stages and 545 steps covering parts of 67 entries. Another 34
+have no executable stage. Keep the original replay links and verdicts for
+claims beyond these measurements.
+
+| Area | Added stages | Steps | Scope and controls |
+|---|---:|---:|---|
+| Body and bars | 7 | 20 | Compare vent roots, reflection sectors, reciprocal mobility and tube loading with independent targets. Test bar nodes, fixed pulse spectra and the absence of transfer between independent modes. |
+| Gesture | 8 | 40 | Check slip, lift, bow plans, clearance, beating, string allocation and pickup or pluck nodes. The normalized pluck positions are supplied by the player. |
+| Percussion | 6 | 24 | Check prescribed limb schedules, pedal and hat events, and a disconnected snare baseline. Compare all 120 fade samples with an open take and check the spare hat. |
+| Export | 4 | 10 | Compare ukulele provenance with an independently specified native device. Exercise guitar, ukulele and signed bar edits across JSON reloads, fresh playback and two block sizes. |
+
+Review found that matching total lengths could hide ignored block sizes,
+a final zero could hide a late bow reset and silence at a deadline could
+hide an abrupt cut. Check the emitted lengths including the last block,
+observe stretch through lift and compare the release envelope. The
+[harness tests](../../tests/test_acceptance.py) also substitute a fixed
+pick position before and after export. Both stages reject it.
+
+On Linux the ukulele partition difference reached about 4 × 10⁻¹⁸ with
+identical PCM16. Retain the original strict failure and the revised
+1e−12 replay threshold. The selection guard, physical impact after
+clearance, passive snare coupling and nonlinear plate transfer remain
+outside these stages.
+
+Reviewed [user stories](../../.cursor/skills/user-stories/SKILL.md),
+[acceptance tests](../../.cursor/skills/acceptance-tests/SKILL.md) and
+[Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md).
+The existing control and scope requirements apply. Added navigation to
+these examples without changing the workflow or evaluation criteria.

@@ -1,0 +1,51 @@
+{
+  "id": "taloneth_wire_isolation",
+  "archive": "luthier2_snare",
+  "persona": "taloneth",
+  "title": "Check the disconnected tom-to-wire path",
+  "description": "Taloneth strikes the high tom while monitoring the snare channel with the wires on and muted. He repeats the comparison with a direct snare strike to verify the wire control.",
+  "implementation": "The injected PercussionKitFactory renders RockDrumKitDefinition outputs from MusicalPart events at 24 kHz. RockSnareDefinition routes prepared wire excitation and head resonance through SnareContactSum. Wire gain changes from unity to zero with the same event identities and seed.",
+  "validation": "A tom alone leaves exact silence on the isolated snare. Directly striking the snare produces two active heads and a wire difference above 1e-6 peak. The active tom stays bit-identical. This preserves the disconnected HIT07 baseline. Passive inter-drum transfer remains archived.",
+  "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/percussion_factory.py","src/submediant/percussion_acoustics.py","src/submediant/percussion_preparation.py"],
+  "control": "A direct snare strike must expose the gain change so a dead wire path cannot pass the isolation test.",
+  "steps": [
+    {
+      "do": "compare_kit",
+      "with": {
+        "first": [
+          {"id": "tom","type": "drum","frame": 120,"piece": "high-tom","velocity": 0.8}
+        ],
+        "second": [
+          {"id": "tom","type": "drum","frame": 120,"piece": "high-tom","velocity": 0.8}
+        ],
+        "piece": "snare",
+        "other": "high-tom",
+        "start": 120,
+        "stop": 1800,
+        "unchanged_until": 120,
+        "second_wire_gain": 0
+      },
+      "expect": {"first_peak": {"eq": 0},"second_peak": {"eq": 0},"difference": {"eq": 0},"prefix_difference": {"eq": 0},"other_difference": {"eq": 0},"other_peak": {"gt": 1e-06}}
+    },
+    {
+      "do": "compare_kit",
+      "with": {
+        "first": [
+          {"id": "tom","type": "drum","frame": 120,"piece": "high-tom","velocity": 0.8},
+          {"id": "direct","type": "drum","frame": 240,"piece": "snare","velocity": 0.8}
+        ],
+        "second": [
+          {"id": "tom","type": "drum","frame": 120,"piece": "high-tom","velocity": 0.8},
+          {"id": "direct","type": "drum","frame": 240,"piece": "snare","velocity": 0.8}
+        ],
+        "piece": "snare",
+        "other": "high-tom",
+        "start": 240,
+        "stop": 1800,
+        "unchanged_until": 240,
+        "second_wire_gain": 0
+      },
+      "expect": {"first_peak": {"gt": 1e-06},"second_peak": {"gt": 1e-06},"difference": {"gt": 1e-06},"prefix_difference": {"eq": 0},"other_difference": {"eq": 0},"other_peak": {"gt": 1e-06}}
+    }
+  ]
+}

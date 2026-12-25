@@ -1,0 +1,25 @@
+{
+  "id": "taloneth_paired_courses",
+  "archive": "luthier2_harp",
+  "persona": "taloneth",
+  "title": "Measure beats without losing string energy",
+  "description": "Taloneth matches two ringing strings and then raises one by two hertz. He checks when their combined motion vanishes and whether they still carry energy.",
+  "implementation": "Compile two independent coordinates with BridgeSolver. Advance freely from equal displacements for two seconds and measure normalized displacement phasors using velocity for quadrature.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "control": "Equal frequencies stay in phase. A two hertz difference puts the pair half a turn apart at 0.25 s and every 0.5 s thereafter. Lossless mechanical energy is constant.",
+  "validation": "Require no minima below half gain and gain above 0.999999999 in unison. Require all four predicted nulls on the exact frames below 1e−7 of launch. Allow 1e−9 relative energy drift throughout. STR07 pedal selection is separate.",
+  "steps": [
+    {
+      "do": "free_pair",
+      "with": {"first_hz": 220.0, "second_hz": 220.0, "mass_g": 3.0, "amplitude_mm": 0.1, "frames": 48000},
+      "expect": {"null_frames": {"eq": "none"}, "energy_drift": {"lte": 1e-09}, "minimum_gain": {"gt": 0.999999999}}
+    },
+    {
+      "do": "free_pair",
+      "with": {"first_hz": 220.0, "second_hz": 222.0, "mass_g": 3.0, "amplitude_mm": 0.1, "frames": 48000},
+      "expect": {"null_frames": {"eq": "6000,18000,30000,42000"}, "energy_drift": {"lte": 1e-09}, "peak_null_gain": {"lt": 1e-07}}
+    }
+  ]
+}

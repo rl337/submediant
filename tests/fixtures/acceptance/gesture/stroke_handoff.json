@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_stroke_handoff",
+  "archive": "luthier2_bow_travel",
+  "persona": "taloneth",
+  "title": "Keep the bow moving through a quieter note",
+  "description": "Taloneth plays two cello notes in a single down stroke, softens the second and then changes strings. He compares those takes with an up stroke and a written rest.",
+  "implementation": "Inspect the gesture windows, directions and transition schedules from BowedPerformer.resolve_plan for two 4800-frame gates on one logical line.",
+  "sources": [
+    "src/submediant/bowed_performance.py",
+    "src/submediant/bowed_plan.py",
+    "src/submediant/bowed_equipment.py"
+  ],
+  "control": "Two touching gates in a slur occupy one 9600-frame window regardless of velocity. A reversal needs two windows. Adjacent strings require a crossing, and a one-frame gap breaks the handoff.",
+  "validation": "Require exact directions, half-open frame intervals and transition kinds. This preserves the native plans behind MOVE17 and MOVE18. Hair length, hand reach and flight time are outside this check.",
+  "steps": [
+    {
+      "do": "stroke_plan",
+      "with": {"gate_frames": 4800, "gap_frames": 0, "next_course": 2, "next_velocity": 0.8, "shared": true, "reverse": false},
+      "expect": {"stroke_windows": {"eq": "0-9600"}, "directions": {"eq": "down"}, "handoff": {"eq": "same-string"}}
+    },
+    {
+      "do": "stroke_plan",
+      "with": {"gate_frames": 4800, "gap_frames": 0, "next_course": 2, "next_velocity": 0.2, "shared": true, "reverse": false},
+      "expect": {"stroke_windows": {"eq": "0-9600"}, "directions": {"eq": "down"}, "handoff": {"eq": "same-string"}}
+    },
+    {
+      "do": "stroke_plan",
+      "with": {"gate_frames": 4800, "gap_frames": 0, "next_course": 3, "next_velocity": 0.2, "shared": true, "reverse": false},
+      "expect": {"stroke_windows": {"eq": "0-9600"}, "directions": {"eq": "down"}, "handoff": {"eq": "cross-string"}}
+    },
+    {
+      "do": "stroke_plan",
+      "with": {"gate_frames": 4800, "gap_frames": 0, "next_course": 2, "next_velocity": 0.2, "shared": false, "reverse": true},
+      "expect": {"stroke_windows": {"eq": "0-4800,4800-9600"}, "directions": {"eq": "down,up"}, "handoff": {"eq": "same-string"}}
+    },
+    {
+      "do": "stroke_plan",
+      "with": {"gate_frames": 4800, "gap_frames": 1, "next_course": 2, "next_velocity": 0.2, "shared": false, "reverse": true},
+      "expect": {"stroke_windows": {"eq": "0-4800,4801-9601"}, "directions": {"eq": "down,up"}, "handoff": {"eq": "none"}}
+    }
+  ]
+}

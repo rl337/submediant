@@ -1,0 +1,103 @@
+{
+  "id": "taloneth_bridge_reciprocity",
+  "archive": "luthier2_probe",
+  "persona": "taloneth",
+  "title": "Reverse the drive on a unison bridge",
+  "description": "Taloneth checks whether either of two strings can drive its unison partner through a shared body. He removes the coupling to check for spurious transfer.",
+  "implementation": "BridgeSolver.compile samples two string coordinates linked to three body coordinates. The transition and drive matrices give port velocities under unit force in either direction.",
+  "control": "Set both springs to zero to isolate the strings. Compare sampled frequencies to the continuous generator independently of the port measurements.",
+  "validation": "For the exploratory reciprocity probe require cross mobility above 0.001 m/s/N with springs and below 1e-12 without. Require reciprocity within 1e-10 m/s/N and pole error under 1e-7 Hz. The other exploratory probes remain separate.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "coupled_modes",
+      "with": {
+        "masses_kg": [
+          0.003,
+          0.003,
+          0.04,
+          0.025,
+          0.02
+        ],
+        "natural_hz": [
+          220,
+          220,
+          225,
+          360,
+          800
+        ],
+        "loss_per_s": [
+          6,
+          6,
+          45,
+          65,
+          90
+        ],
+        "spring_n_m": 0,
+        "probe_hz": [
+          220,
+          225,
+          360,
+          800
+        ]
+      },
+      "expect": {
+        "cross_mobility": {
+          "lt": 1e-12
+        },
+        "reciprocity_error": {
+          "lt": 1e-10
+        },
+        "pole_error_hz": {
+          "lt": 1e-07
+        }
+      }
+    },
+    {
+      "do": "coupled_modes",
+      "with": {
+        "masses_kg": [
+          0.003,
+          0.003,
+          0.04,
+          0.025,
+          0.02
+        ],
+        "natural_hz": [
+          220,
+          220,
+          225,
+          360,
+          800
+        ],
+        "loss_per_s": [
+          6,
+          6,
+          45,
+          65,
+          90
+        ],
+        "spring_n_m": 120,
+        "probe_hz": [
+          220,
+          225,
+          360,
+          800
+        ]
+      },
+      "expect": {
+        "cross_mobility": {
+          "gt": 0.001
+        },
+        "reciprocity_error": {
+          "lt": 1e-10
+        },
+        "pole_error_hz": {
+          "lt": 1e-07
+        }
+      }
+    }
+  ]
+}

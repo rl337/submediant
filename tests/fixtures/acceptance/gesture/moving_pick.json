@@ -1,0 +1,55 @@
+{
+  "id": "taloneth_moving_pick",
+  "archive": "luthier2_strum",
+  "persona": "taloneth",
+  "title": "Move a missing harmonic with the picking hand",
+  "description": "Taloneth moves the picking point toward the middle of each sounding length as he raises the pitch. He compares each missing overtone with a take at a fixed fraction.",
+  "implementation": "Inspect signed velocity coefficients from GuitarPhysicsCompiler before filtering, using a normalized pickup at 18 percent of the speaking length and manually varied pluck fractions at MIDI pitches 40, 45, 52 and 64.",
+  "sources": [
+    "src/submediant/guitar_candidate.py"
+  ],
+  "control": "A triangular pluck at one nth of the length has zero projection on harmonic n. At a fixed eighth only the first target should vanish. The pickup is clear of all four nodes.",
+  "validation": "Require targeted magnitudes below 1e−12 with fundamental above 1e−4. Require a one-fifth pluck above 1e−5 for harmonic eight and fixed-eighth controls above 1e−5 at harmonics six, five and four. This isolates MOVE13 node placement. Equal-work scaling and MOVE14 recovery are separate.",
+  "steps": [
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 40, "pluck_fraction": 0.125, "pickup_fraction": 0.18, "pickup_width": 0.025, "harmonic": 8},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"lt": 1e-12}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 40, "pluck_fraction": 0.2, "pickup_fraction": 0.18, "pickup_width": 0.025, "harmonic": 8},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"gt": 1e-05}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 45, "pluck_fraction": 0.125, "pickup_fraction": 0.18, "pickup_width": 0.025, "harmonic": 6},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"gt": 1e-05}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 45, "pluck_fraction": 0.16666666666666666, "pickup_fraction": 0.18, "pickup_width": 0.025, "harmonic": 6},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"lt": 1e-12}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 52, "pluck_fraction": 0.125, "pickup_fraction": 0.18, "pickup_width": 0.025, "harmonic": 5},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"gt": 1e-05}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 52, "pluck_fraction": 0.2, "pickup_fraction": 0.18, "pickup_width": 0.025, "harmonic": 5},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"lt": 1e-12}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 64, "pluck_fraction": 0.125, "pickup_fraction": 0.18, "pickup_width": 0.025, "harmonic": 4},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"gt": 1e-05}}
+    },
+    {
+      "do": "pluck_spectrum",
+      "with": {"pitch": 64, "pluck_fraction": 0.25, "pickup_fraction": 0.18, "pickup_width": 0.025, "harmonic": 4},
+      "expect": {"fundamental": {"gt": 0.0001}, "magnitude": {"lt": 1e-12}}
+    }
+  ]
+}

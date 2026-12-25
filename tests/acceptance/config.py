@@ -8,6 +8,12 @@ from submediant.luthier_panel import FiniteWidthBridge
 from submediant.luthier_sparse_bridge import MomentBridge
 from submediant.luthier_equipment import PerformanceRoomConfig
 from submediant.luthier_room import GroupedRoom
+from submediant.percussion_config import PercussionConfig
+from submediant.signal_spool import SpoolOptions
+from .body import BodyActions
+from .gesture import GestureActions
+from .percussion import PercussionActions
+from .export import ExportActions, ExportSessions
 from .air import AirActions
 from .hammer import HammerActions, HammerSessions
 from .reference import ReferenceActions, ReferenceSessions
@@ -22,7 +28,14 @@ from .runner import Runner
 from .wind import WindActions
 
 
-class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig, PerformanceRoomConfig):
+class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
+                       PerformanceRoomConfig, PercussionConfig):
+    def get_spool_options(self): return SpoolOptions()
+    def get_body_actions_class(self): return BodyActions
+    def get_gesture_actions_class(self): return GestureActions
+    def get_percussion_actions_class(self): return PercussionActions
+    def get_export_actions_class(self): return ExportActions
+    def get_export_sessions_class(self): return ExportSessions
     def get_air_actions_class(self): return AirActions
     def get_hammer_actions_class(self): return HammerActions
     def get_hammer_sessions_class(self): return HammerSessions
@@ -46,6 +59,12 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
 
     def configure(self):
         super().configure()
+        self.register_instance(SpoolOptions, self.get_spool_options())
+        self.register(BodyActions, self.get_body_actions_class(), singleton=True)
+        self.register(GestureActions, self.get_gesture_actions_class(), singleton=True)
+        self.register(PercussionActions, self.get_percussion_actions_class(), singleton=True)
+        self.register(ExportActions, self.get_export_actions_class(), singleton=True)
+        self.register(ExportSessions, self.get_export_sessions_class(), singleton=True)
         self.register(AirActions, self.get_air_actions_class(), singleton=True)
         self.register(HammerActions, self.get_hammer_actions_class(), singleton=True)
         self.register(HammerSessions, self.get_hammer_sessions_class(), singleton=True)

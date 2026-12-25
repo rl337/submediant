@@ -5,7 +5,12 @@ import re
 from math import isfinite
 from numbers import Real
 
-from . import air, bow, guitar, hammer, mechanical, playback, player, reference, room, strings, wind
+from . import (air, body, bow, export, gesture, guitar, hammer, mechanical,
+               percussion, playback, player, reference, room, strings, wind)
+from .body import BodyActions
+from .gesture import GestureActions
+from .percussion import PercussionActions
+from .export import ExportActions
 from .air import AirActions
 from .hammer import HammerActions
 from .reference import ReferenceActions
@@ -34,13 +39,16 @@ class Runner:
     def __init__(self, winds: WindActions, limbs: PlayerActions, studio: PlaybackActions,
                  bridge: MechanicalActions, guitars: GuitarActions, contact: BowActions,
                  pipes: AirActions, keys: HammerActions, voices: ReferenceActions,
-                 space: RoomActions, handling: StringActions):
+                 space: RoomActions, handling: StringActions, bodies: BodyActions,
+                 gestures: GestureActions, kits: PercussionActions, exports: ExportActions):
         self.domains = ((winds, wind.OBSERVATIONS), (limbs, player.OBSERVATIONS),
                         (studio, playback.OBSERVATIONS), (bridge, mechanical.OBSERVATIONS),
                         (guitars, guitar.OBSERVATIONS), (contact, bow.OBSERVATIONS),
                         (pipes, air.OBSERVATIONS), (keys, hammer.OBSERVATIONS),
                         (voices, reference.OBSERVATIONS), (space, room.OBSERVATIONS),
-                        (handling, strings.OBSERVATIONS))
+                        (handling, strings.OBSERVATIONS), (bodies, body.OBSERVATIONS),
+                        (gestures, gesture.OBSERVATIONS), (kits, percussion.OBSERVATIONS),
+                        (exports, export.OBSERVATIONS))
 
     def operation(self, step: Step):
         owners = [(domain, schema[step.verb]) for domain, schema in self.domains if step.verb in schema]

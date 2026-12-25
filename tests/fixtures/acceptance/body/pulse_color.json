@@ -1,0 +1,61 @@
+{
+  "id": "taloneth_pulse_color",
+  "archive": "luthier2_mallet",
+  "persona": "taloneth",
+  "title": "Compare upper modes at two mallet positions",
+  "description": "Taloneth holds the mallet pulse fixed and moves the strike toward the middle of a bar. He checks how much energy remains above the fundamental.",
+  "implementation": "Sample contact_pulse at the first four bending frequencies of a 440 Hz bar. Multiply squared spectral magnitudes by runtime shape_weight and compare the summed upper energy to the first mode at equal modal mass.",
+  "control": "Use the infinite geometric series for an untapered discrete exponential as a spectral reference. Compare held-out HIT02 positions 0.32 and 0.44 at the archived 1 ms fitted pulse.",
+  "validation": "Require 12 ms support, unit impulse within 1e-12 and spectral error below 0.001 dB. Upper energy must exceed \u22123 dB at 0.32 and fall below \u22129 dB at 0.44. This tests the fixed-pulse baseline only. Kernel support gives no contact duration.",
+  "sources": [
+    "src/submediant/struck_bar_response.py",
+    "src/submediant/xylophone_compiler.py",
+    "src/submediant/xylophone_runtime.py"
+  ],
+  "steps": [
+    {
+      "do": "pulse_spectrum",
+      "with": {
+        "tau_s": 0.001,
+        "position": 0.32,
+        "fundamental_hz": 440
+      },
+      "expect": {
+        "kernel_ms": {
+          "eq": 12
+        },
+        "mass_error": {
+          "lt": 1e-12
+        },
+        "spectrum_error_db": {
+          "lt": 0.001
+        },
+        "upper_ratio_db": {
+          "gt": -3
+        }
+      }
+    },
+    {
+      "do": "pulse_spectrum",
+      "with": {
+        "tau_s": 0.001,
+        "position": 0.44,
+        "fundamental_hz": 440
+      },
+      "expect": {
+        "kernel_ms": {
+          "eq": 12
+        },
+        "mass_error": {
+          "lt": 1e-12
+        },
+        "spectrum_error_db": {
+          "lt": 0.001
+        },
+        "upper_ratio_db": {
+          "lt": -9
+        }
+      }
+    }
+  ]
+}
