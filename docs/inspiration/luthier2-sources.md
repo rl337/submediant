@@ -779,6 +779,8 @@ A browser trumpet and trombone laboratory. The trumpet closes the current ports 
 
 **Third batch.** [P54a](luthier2-valve.md#p54a--common-and-differential-power) verifies common and differential power at fixed openings. Reopening remains untested.
 
+[RE03](luthier2-peak.md) — Plateau-aware peak estimation resolved the static AIR04 endpoint ties.
+
 **Next check.** Drive common and differential pulses separately. Account for incident, returned, stored and dissipated energy at both ports. Reopen a preloaded loop after two waits. Check the first return against a sealed-delay control. For trombone, 10 mm of hand travel must add 20 mm of acoustic path before end corrections.
 
 ### Margaret Hopkins’ trumpet continuation examples
@@ -868,6 +870,8 @@ A Python front end for a C wind impedance engine. Its [valve fixture](https://gi
 * A series of lengths cannot express an alternate route that rejoins the main line. Threading an extra length into every valve state can double-count the bypass.
 
 **Third batch.** [P61a](luthier2-valve.md#p61a--individual-assembled-tubes) verified both endpoint impedances against individually assembled cylinders.
+
+[RE03](luthier2-peak.md) — Plateau-aware peak estimation resolved the static AIR04 endpoint ties.
 
 **Next check.** Verify the graph and dimensions first. Compare fully selected paths against separately assembled tubes with equivalent terminations. Report unsupported syntax instead of silently replacing a branch with a straight pipe.
 

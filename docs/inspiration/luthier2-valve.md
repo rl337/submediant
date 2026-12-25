@@ -1,5 +1,7 @@
 # AIR04 — Where does the missing valve power go?
 
+See [RE03](luthier2-peak.md) for the subsequent detector study on unchanged responses.
+
 ## Frozen hypothesis
 
 A lossless junction that returns differential branch motion will conserve power at every opening. It will also reduce aggregate peak error against an independently solved two-route bore compared with crossfading the two endpoint responses. This compares numerical models of a specified geometry. Submediant has no production trumpet valve to benchmark.

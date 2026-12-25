@@ -2,7 +2,7 @@
 
 Resume on `exploration/luthier2`. Run `python scripts/luthier2_queue.py` and take the highest-ranked independent questions in [dependency order](#dependency-order). Use the planning IDs for assignments and evidence.
 
-[Player technique](#player-technique) · [Ranked trials](#ranked-trials) · [Wind comparisons](#wind-comparisons) · [Shared work](#shared-work) · [Reference investigations](#reference-investigations) · [Family follow-ups](#family-follow-ups) · [Project gaps](#project-gaps)
+[Player technique](#player-technique) · [Retests](#retests) · [Ranked trials](#ranked-trials) · [Wind comparisons](#wind-comparisons) · [Shared work](#shared-work) · [Reference investigations](#reference-investigations) · [Family follow-ups](#family-follow-ups) · [Project gaps](#project-gaps)
 
 ## Parallel investigation workflow
 
@@ -76,6 +76,22 @@ These are proposed reuse relationships, not restrictions on independent research
 | REF09 | XK04 P02c | Wire material references |
 | REF13 | REF14 | Archive identity |
 | REF15 | REF16 | Eligible references |
+| WIND05 | RE01 | Jet transit and passive bore measurements |
+| P67b | RE01 | Isolated drive feedback |
+| P71b | RE02 | Calibrated grazing and hard contact reference |
+| P74b | RE02 | Independent leakage and closure controls |
+| AIR04 | RE03 | Original strict peak labels and response hashes |
+
+## Retests
+
+Run `python scripts/luthier2_queue.py --retests` to see pending retests and their remaining prerequisites. Review this list after each batch. A prerequisite's verdict prompts review of its evidence. A refuted prerequisite may leave the capability unavailable. Check that the named control works before proceeding and update the dependency if necessary.
+
+For each refuted or inconclusive trial record a linked follow-up here or mark a reason to retire it. Separate evidence of a missing mechanism from measurement limits, insufficient data and a prediction that failed despite adequate tools. Keep the original result, rerun its controls, and freeze a new version before implementing a change. Record what became possible since the first trial. A changed question cannot reverse an earlier verdict. Avoid selecting cases based on which ones the new method wins.
+
+- [ ] RE01 Revisit `AIR02` ([jet arrival](luthier2-jet.md)) after WIND05 and P67b. Compare transit alone with feedback growth plus transit at matched geometry. Retain the reversed edge ordering, both hiss conditions, silence and wrong registers. Validate on new ramps.
+- [ ] RE02 Revisit `AIR03` ([reed contact](luthier2-reed.md)) after P71b and P74b. The original 0.0988 dB error made the 0.25 dB improvement impossible. Establish a resolution budget on calibration cases, freeze a feasible absolute accuracy target and hold out a fresh sweep including grazing, leakage and hard closure.
+- [x] RE03 Revisit `AIR04` ([valve peak ties](luthier2-valve.md)) with a plateau-aware estimator, independent endpoint frequencies and an injected bias. [Verified](luthier2-peak.md)
+- Existing CORE04 revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. CORE05 revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
 ## Ranked trials
 
@@ -187,8 +203,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] CORE01 Compare a shared preview basis with register-specific pruning during overlapping decays. Score quiet bands and state continuity.
 - [ ] CORE02 Benchmark L2-B01 sparse pins against dense ports for simultaneous loads, runtime and peak memory.
 - [ ] CORE03 Test L2-C01 filtering beyond the contact budget, including tail and group delay. Evaluate audibility separately from rejection.
-- [ ] CORE04 Repeat the inconclusive L2-S01 cold case at finer resolution and isolate torsion from heating after STR04.
-- [ ] CORE05 Follow up the refuted L2-W01 fade at multiple switch phases with a frozen absolute limit. Keep the original failed result.
+- [ ] CORE04 Revisit `L2-S01` — repeat the inconclusive cold case at finer resolution and isolate torsion from heating after STR04.
+- [ ] CORE05 Revisit `L2-W01` — test the refuted fade at multiple switch phases with a frozen absolute limit. Keep the original failed result.
 - [ ] CORE06 Test fault identity across reordered events, severity sweeps and zero-wear parity for guitar and bars.
 - [x] CORE07 Validate component provenance through assembly, request serialization, export, equipment selection and replay. [Verified](luthier2-lineage.md)
 - [ ] CORE08 Pair detailed and playable guitar models. Time construction changes through studio playback against the original one-to-two-second target.

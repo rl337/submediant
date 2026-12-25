@@ -82,3 +82,23 @@ class InvestigationPlanTests(unittest.TestCase):
             ready(fixture.replace('| C | D', '| C | A'))
         with self.assertRaisesRegex(ValueError, 'Unknown dependency'):
             ready(fixture.replace('| C | D', '| C | E'))
+
+    def test_retests_keep_original_evidence_and_wait_for_prerequisites(self):
+        from scripts.luthier2_queue import ready, retests
+        plan = research("plan")
+        for key, label in self.tasks:
+            if '[Refuted]' in label or '[Inconclusive]' in label:
+                self.assertIn(f'Revisit `{key}`', plan)
+        fixture = """## Dependency order
+| A | B | measurement |
+| C | B | independent control |
+## Tasks
+- [x] A a
+- [ ] C c
+- [ ] B Revisit `A` with new evidence
+"""
+        self.assertEqual([(k, missing) for k,missing,_ in retests(fixture)], [('B',['C'])])
+        self.assertEqual([k for k,_,_ in ready(fixture)], ['C'])
+        unlocked = fixture.replace('[ ] C','[x] C')
+        self.assertEqual(list(retests(unlocked))[0][1], [])
+        self.assertEqual(list(retests(unlocked.replace('[ ] B','[x] B'))), [])

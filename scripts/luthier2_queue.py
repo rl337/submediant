@@ -4,7 +4,7 @@ from pathlib import Path
 import re
 
 
-def ready(plan: str):
+def dependencies(plan: str):
     tasks = re.findall(r"^- \[([ xX])\] (\S+) (.+)$", plan, re.MULTILINE)
     descriptions = {key: label for _, key, label in tasks}
     if not tasks or len(tasks) != len(descriptions):
@@ -23,8 +23,21 @@ def ready(plan: str):
                 raise ValueError(f"Unknown dependency {source} -> {target}")
             parents[target].add(source)
             children[source].add(target)
+    order = tuple(TopologicalSorter(parents).static_order())
+    return descriptions, done, parents, children, order
+
+
+def retests(plan: str):
+    descriptions, done, parents, _, _ = dependencies(plan)
+    for key, label in descriptions.items():
+        if key not in done and label.startswith("Revisit `"):
+            yield key, sorted(parents[key] - done), label
+
+
+def ready(plan: str):
+    descriptions, done, parents, children, order = dependencies(plan)
     downstream = {}
-    for key in reversed(tuple(TopologicalSorter(parents).static_order())):
+    for key in reversed(order):
         downstream[key] = children[key] - done
         for child in children[key]:
             downstream[key].update(downstream[child])
@@ -35,5 +48,13 @@ def ready(plan: str):
 
 if __name__ == "__main__":
     path = Path(__file__).resolve().parents[1] / "docs/inspiration/luthier2-plan.md"
-    for key, count, label in ready(path.read_text(encoding="utf-8")):
-        print(f"{key:8} {count:3}  {label}")
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--retests", action="store_true", help="Include pending retests and missing prerequisites")
+    plan = path.read_text(encoding="utf-8")
+    if parser.parse_args().retests:
+        for key, missing, label in retests(plan):
+            print(key, ", ".join(missing) if missing else "ready for review", label)
+    else:
+        for key, count, label in ready(plan):
+            print(f"{key:8} {count:3}  {label}")

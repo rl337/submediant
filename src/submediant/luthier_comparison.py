@@ -42,6 +42,7 @@ from .luthier_tracking_trial import TrackingStudyConfig
 from .luthier_aperture_trial import ApertureStudyConfig
 from .luthier_defect_study import DefectStudyConfig
 from .luthier_direction_study import DirectionStudyConfig
+from .luthier_peak_trial import PeakStudyConfig
 from .luthier_hammer_study import HammerStudy
 from .luthier_hammer_trial import HammerTrial
 from .luthier_rosin_study import RosinMeasurement
@@ -219,6 +220,7 @@ class LuthierComparison:
 
 
 class LuthierConfig(
+    PeakStudyConfig,
     DirectionStudyConfig, DefectStudyConfig, ApertureStudyConfig, TrackingStudyConfig,
     SupplyStudyConfig, FeedbackStudyConfig, ClearanceStudyConfig, HatsStudyConfig,
     WheelStudyConfig, PedalStudyConfig, TractStudyConfig,
@@ -287,6 +289,7 @@ class LuthierConfig(
     def get_comparison_options(self): return ComparisonOptions()
     def configure(self):
         super().configure()
+        self.configure_peak()
         self.configure_direction()
         self.configure_defect()
         self.configure_aperture()

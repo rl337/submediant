@@ -354,5 +354,6 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [BODY03](../inspiration/luthier2-defect.md) | `defect-study` | Travel-based defects stopped at rest and followed reversals |
 | [BODY04](../inspiration/luthier2-direction.md) | `direction-study` | Delayed signed patches predicted cancellation at a fixed microphone |
 | [AIR05](../inspiration/luthier2-supply.md) | `supply-study` | Shared supply predicted pressure sag and recovery on a chest, bag and bellows |
+| [RE03](../inspiration/luthier2-peak.md) | `peak-study` | Plateau-aware peak estimation resolved the static AIR04 endpoint ties |
 
 The studies use injected implementations in `LuthierConfig`. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
