@@ -1,5 +1,7 @@
 # MOVE02 — How soon can a stick arrive?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for 48 synthetic cases.** The [MOVE01](luthier2-limb.md)
 allocator with a constant 2,880-frame interval accepted four infeasible
 pairs and refused six feasible pairs. Computing that interval from distance
@@ -8,7 +10,7 @@ including every feasible alternative.
 
 ## Hypothesis and controls
 
-[Measurement](../../src/submediant/luthier_reach_study.py) froze a
+[Measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reach_study.py) froze a
 fixed-delay comparison and an independent reference before implementing
 the intervention. We predicted fewer false acceptances and false refusals
 with geometry. Require both reductions, zero error in earliest same-hand
@@ -35,7 +37,7 @@ The [technique control](luthier2-technique.md) specifies 20 ms recovery
 followed by straight travel at up to 3 m/s. At 24 kHz, 300 mm needs
 480 + 2400 frames. The reference counts frames until squared available
 distance covers the offset and constructs allowed hand pairs directly.
-The [intervention](../../src/submediant/luthier_reach_trial.py) uses an
+The [intervention](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reach_trial.py) uses an
 integer square root with upward rounding and passes the resulting occupancy
 to the unchanged MOVE01 planner. The prepared alternate needs no transfer.
 
@@ -45,7 +47,7 @@ a longer phrase with hand-dependent targets or change kit playback.
 
 ## Replay
 
-Use fresh paths. [Tests](../../tests/test_luthier_reach.py) include an
+Use fresh paths. [Tests](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_reach.py) include an
 injected fixed policy that refutes the hypothesis.
 
 ```sh

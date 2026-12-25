@@ -1,16 +1,18 @@
 # STR06 — Where does a finite ribbon slip first?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for monotonic imposed travel.** The faster edge released first. At 16 bands the two edges separated by 11 frames at 0.45 N total load and 25 frames at 1 N. Reversing the speed gradient reversed the order. Uniform velocity gave simultaneous release at every resolution.
 
 ## Frozen measurement
 
-[PMS common contact](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bowed_string.rs#L2599-L2640) and [Pajupilli hair bands](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/bass.cc#L927-L947) suggested the comparison. The mechanical fixture and implementations are local. The [measurement](../../src/submediant/luthier_shear_study.py) runs the native [RB01](../../src/submediant/luthier_ribbon_trial.py) normal solver on two supports with zero gap and stiffnesses 1000 and 3000 N/m. Verify against active-set enumeration before studying shear along the first string. Its shares were 0.14625 and 0.325 N. Preserve these loads and 10 mm ribbon width throughout.
+[PMS common contact](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bowed_string.rs#L2599-L2640) and [Pajupilli hair bands](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/bass.cc#L927-L947) suggested the comparison. The mechanical fixture and implementations are local. The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_shear_study.py) runs the native [RB01](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_ribbon_trial.py) normal solver on two supports with zero gap and stiffnesses 1000 and 3000 N/m. Verify against active-set enumeration before studying shear along the first string. Its shares were 0.14625 and 0.325 N. Preserve these loads and 10 mm ribbon width throughout.
 
 Use [STR04](luthier2-slip.md)'s 0.8 static coefficient and 0.11 m/s mean speed. Run 192 frames at 24 kHz. The one-contact analytical control stretches a 2000 N/m spring until capped by static friction. Slip starts at frames 13 and 29. Vary imposed relative speed linearly across the ribbon, from 60% to 140% of mean, its reverse and a uniform control.
 
 ## P04b — Local shear
 
-The [trial](../../src/submediant/luthier_shear_trial.py) divides axial stiffness and normal load equally over n bands. For band spacing h, multiply axial stiffness per band by (0.5 mm / h)² for each neighboring spring. Add each prescribed increment to the previous extension. Solve coupled extensions on bands that exceed their traction caps, retaining the other extensions. Repeat until no further caps bind. Sliding traction stays at the limiting value. No dynamic drop or rosin memory is assumed.
+The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_shear_trial.py) divides axial stiffness and normal load equally over n bands. For band spacing h, multiply axial stiffness per band by (0.5 mm / h)² for each neighboring spring. Add each prescribed increment to the previous extension. Solve coupled extensions on bands that exceed their traction caps, retaining the other extensions. Repeat until no further caps bind. Sliding traction stays at the limiting value. No dynamic drop or rosin memory is assumed.
 
 Require summed normal force and total tangential reaction against axial stretch within 1e−8 N. Require RMS tangential change below 2% at 8 to 16 bands. For nonzero gradients require the edges to straddle the control slip by at least one frame each, faster edge first. Uniform motion must reproduce the common force within 1e−8 N and timing within one frame.
 

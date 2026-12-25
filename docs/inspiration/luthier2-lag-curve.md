@@ -1,5 +1,7 @@
 # RE07 — Predicting a changing lag on unseen ramps
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 [XA21](luthier2-residual.md) measured the missing interaction. [RE09](luthier2-hiss.md) tested the correction on independent attacks and retained the short-edge failure.
 
 ## Frozen after XA20 and before validation capture
@@ -10,7 +12,7 @@ Cross seeds 131, 167 and 211 with new 10, 16, 24, 34, 40, 48 and 56 ms ramps. Ke
 
 ## Decision
 
-**Refuted.** [XA20](luthier2-lag.md) passed before capture and the [measurement](../../src/submediant/luthier_lag_curve_study.py) rechecks it before every comparison. The [trial](../../src/submediant/luthier_lag_curve_trial.py) uses separate interpolants for pressure and lag. With two training seeds their medians are arithmetic means, so at the knots their sum equals the output median. Between knots the nonlinear slope selection of PCHIP can produce different results. This tests interpolation on a fixed grid. It does not identify a physical propagation law.
+**Refuted.** [XA20](luthier2-lag.md) passed before capture and the [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_lag_curve_study.py) rechecks it before every comparison. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_lag_curve_trial.py) uses separate interpolants for pressure and lag. With two training seeds their medians are arithmetic means, so at the knots their sum equals the output median. Between knots the nonlinear slope selection of PCHIP can produce different results. This tests interpolation on a fixed grid. It does not identify a physical propagation law.
 
 Median absolute errors in ms are shown as matched output → changing lag. Each group contains 21 paired comparisons. Error in lead uses the signed near-minus-far difference before taking absolute error.
 

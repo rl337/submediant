@@ -1,6 +1,8 @@
 # MOVE16 and XS05 — Finger actions and geometric stretching
 
-**Both verified on local synthetic fixtures.** The [measurement](../../src/submediant/luthier_legato_study.py) freezes matched Cedar trajectories, static G01 frequencies, independent targets and acceptance rules. The [trial](../../src/submediant/luthier_legato_trial.py) adds a post-transition string solver and an initial frequency estimate. Cedar playback is unchanged.
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
+**Both verified on local synthetic fixtures.** The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_legato_study.py) freezes matched Cedar trajectories, static G01 frequencies, independent targets and acceptance rules. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_legato_trial.py) adds a post-transition string solver and an initial frequency estimate. Cedar playback is unchanged.
 
 ## MOVE16 — What can change at the same pitch endpoints?
 

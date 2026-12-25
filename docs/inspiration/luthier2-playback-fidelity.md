@@ -1,5 +1,7 @@
 # Playback fidelity, quantization and equipment reconstruction
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen on f83f0a8
 
 Use local synthesis only at 24 kHz. Build fresh EquipmentStudio sessions and render through the mono mixer, including tails. Measure monotonic build plus render time twice per setting, require deterministic waveforms and render identities within each setting, and retain both timings. Pair by resolved gestures and complete support. Use relative L2 error against each detailed signal or the difference between settings for an edit. No shifting, fitting, peak adjustment, best-run selection or playback promotion. Report reference-only energy percentile diagnostics on full-resolution PCM playback alongside time-domain errors. Distinct held-out controls test the same fixed reduction.
@@ -13,7 +15,7 @@ Use local synthesis only at 24 kHz. Build fresh EquipmentStudio sessions and ren
 
 ## Measurement
 
-The [meter](../../src/submediant/luthier_playback_fidelity_study.py) times immutable definition creation through plan completion and the render call separately. The [trial](../../src/submediant/luthier_playback_fidelity_trial.py) reproduces the original untimed evidence before comparison, checks the digest of the two saved timing runs and retains all per-setting deltas. Studio plans are fresh for every repeat. All measurements include the original devices' natural release or ringing. The 4800-frame score has one onset at frame 0 except the additional ride at frame 1200. CORE11 uses a single kick, bass on MIDI 28 and cello on MIDI 57 at bow pressure 0.6, string 4. Each is at velocity 0.45.
+The [meter](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_playback_fidelity_study.py) times immutable definition creation through plan completion and the render call separately. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_playback_fidelity_trial.py) reproduces the original untimed evidence before comparison, checks the digest of the two saved timing runs and retains all per-setting deltas. Studio plans are fresh for every repeat. All measurements include the original devices' natural release or ringing. The 4800-frame score has one onset at frame 0 except the additional ride at frame 1200. CORE11 uses a single kick, bass on MIDI 28 and cello on MIDI 57 at bow pressure 0.6, string 4. Each is at velocity 0.45.
 
 Errors below are percentages. A per-band diagnostic takes the largest static magnitude error across all defined reference-energy bands and both settings, using PCM16 divided by 32768. Timings exclude percentile analysis, evidence hashing by the meter and file publication. These Linux observations depend on system load and the fixed full-first evaluation order. State budgets describe local work or retained storage, without asserting process memory savings.
 
@@ -39,12 +41,14 @@ Each time is median / maximum in milliseconds over four builds and renders (two 
 | Piano 67 | 0.715 | 0.1418 | 20.659 | 2059.04 / 2080.69 | 2123.22 / 2327.27 | Fail |
 | Bars 69 | 0 | 0 | 0 | 112.57 / 133.90 | 109.89 / 112.26 | Pass |
 | Bars 76 | 0 | 0 | 0 | 108.07 / 153.71 | 112.07 / 119.44 | Pass |
-| Kit 0.45 | 0 | 0 | 0 | 738.25 / 1041.38 | 711.15 / 800.24 | Pass |
-| Kit 0.70 | 0 | 0 | 0 | 663.47 / 1087.57 | 662.34 / 704.42 | Pass |
+| Kit 0.45 | 0 | 0 | 0 | 738.25 / 1041.38 | 711.15 / 800.24 | Invalid control |
+| Kit 0.70 | 0 | 0 | 0 | 663.47 / 1087.57 | 662.34 / 704.42 | Invalid control |
 
 All eight reduced piano sessions exceeded two seconds, including 2079–2317 ms for rendering alone. Construction cost at most 13 ms. The partial count concerns available slots. A frequency cutoff may already remove some. Before testing another reduction, measure hammer contact, strings, sympathetic response and radiation separately, then counterbalance full and reduced order on both keys and further held-out gestures.
 
-Bar kernel storage halved, with a small floating difference (edit error below 0.000011%) and identical PCM16. Full preparation and pin checks still ran. Kit work per dense plate chunk halved and the final floating stream matched. Full plate preparation still uses the same number of modes and samples. The tests establish neither reduced total work nor a general speedup.
+Bar kernel storage halved, with a small floating difference (edit error below 0.000011%) and identical PCM16. Full preparation and pin checks still ran. The original kit timings above compare two default renders.
+
+**Kit correction.** In dec7828 the equipment skin configuration interrupted the registration chain. The budget came from a class constant. Observing DensePlateProfile during AcousticPreparation.render showed 2048 frames on both paths. Both render IDs matched in each pair. With cooperative registration and ShortPlateConfig, the same sessions used 2048 versus 1024 frames, with different render IDs and identical WAV bytes within each pair (velocities 0.45 and 0.70 crossed with damping 0 and 4). WAV digest prefixes were `7a743be438`, `e4e787f9ea`, `a62e96f87b` and `9c67a0e982`. This checks audio equality only. Repeat timing with verified settings in RE24. Full plate preparation still uses the same number of modes and samples. The tests establish neither reduced total work nor a general speedup.
 
 ## CORE11 verified for six equipment settings
 

@@ -1,5 +1,4 @@
-"""Native R01 development voices with independent controls for REF14."""
-from dataclasses import dataclass
+"""Dry native voices for isolated one-second reference comparisons at 24 kHz."""
 
 import numpy as np
 from scipy.signal import resample_poly
@@ -7,38 +6,18 @@ from scipy.signal import resample_poly
 from .bowed_dsp import BowedInstrumentFactory
 from .bowed_equipment import CelloDefinition
 from .bowed_performance import BowedNote, BowedPerformer, BowTechnique
-from .component_model import RATE, require
+from .component_model import RATE, integer, number
 from .guitar_candidate import GuitarCandidateFactory, GuitarPhysicsModel
 from .performance_model import Note
 from .phrase_directions import BeatClock
 from .piano_equipment import PianoDefinition, PianoFactory
 
 
-@dataclass(frozen=True)
-class ReferenceEvent:
-    filename: str
-    pitch: int | None = None
-    velocity: float | None = None
-    string: int | None = None
-    rpm: float | None = None
-
-
-# Development anchor first. All other events are scored, including failures.
-EVENTS = {
-    'piano': tuple(ReferenceEvent(f'piano-{pitch}-{strength}.f32', pitch, strength/127)
-                   for pitch, strength in ((60,76),(55,76),(67,76),(60,48),(60,104))),
-    'pluck': tuple(ReferenceEvent(f'pluck-{string}.f32', pitch, .6, string)
-                   for string, pitch in ((2,45),(1,40),(3,50),(4,55),(5,59),(6,64))),
-    'bow': tuple(ReferenceEvent(f'bow-{pitch}.wav', pitch, .82, 3) for pitch in range(50,55)),
-    'surface': (ReferenceEvent('surface-0.f32',rpm=100/3), ReferenceEvent('surface-1.f32',rpm=45.)),
-}
-
-
 class GrooveProbe:
-    """The local R01 dust and compliant stylus model. No upstream samples."""
-    def render(self, rpm):
-        require(25 <= rpm <= 90, 'Invalid speed')
-        rng = np.random.default_rng(17)
+    """Seeded dust impacts on a compliant stylus. No upstream samples."""
+    def render(self, rpm: float, seed: int = 17):
+        number(rpm, 25, 90, 'Groove speed in rpm')
+        rng = np.random.default_rng(seed)
         rate = RATE*8
         speed = 2*np.pi*.14*rpm/60
         surface = np.zeros(rate)
@@ -66,23 +45,27 @@ class ReferenceVoices:
         self.piano, self.guitar, self.bow = piano, guitar, bow
         self.cello, self.groove = cello, groove
 
-    def dry(self, instrument: str, event: ReferenceEvent):
-        require(event in EVENTS[instrument], 'Invalid reference event')
-        if instrument == 'surface':
-            return self.groove.render(event.rpm)
-        if instrument == 'piano':
-            definition = PianoDefinition('piano','Piano')
-            action = self.piano.create(definition)
-            note = Note('strike',0,RATE,event.pitch,event.velocity,f'key-{event.pitch}')
-            return action.process((note,),{},RATE+definition.tail_frames).outputs['out'][:RATE]
-        string = f'string-{event.string}'
-        if instrument == 'pluck':
-            model = GuitarPhysicsModel(pluck_fraction=.2)
-            note = Note('pluck',0,RATE,event.pitch,event.velocity,string)
-            frames = RATE+model.release_frames+127
-            return self.guitar.create(model).process((note,),{},frames).outputs['out'][:RATE]
-        definition = CelloDefinition('c','Cello')
-        stroke = BowedNote('bow',0,RATE,event.pitch,event.velocity,'part',
-                           bow=BowTechnique(string=string,pressure=.48))
-        notes = self.bow.resolve(definition,(stroke,),(),BeatClock(120))
-        return self.cello.create(definition).process(notes,{},RATE+definition.tail_frames).outputs['out'][:RATE]
+    def strike(self, pitch: int, velocity: float):
+        definition = PianoDefinition('piano', 'Piano')
+        action = self.piano.create(definition)
+        note = Note('strike', 0, RATE, pitch, velocity, f'key-{pitch}')
+        return action.process((note,), {}, RATE + definition.tail_frames).outputs['out'][:RATE]
+
+    def pluck(self, pitch: int, velocity: float, string: int, fraction: float = .2):
+        integer(string, 1, 6, 'Guitar course')
+        model = GuitarPhysicsModel(pluck_fraction=fraction)
+        note = Note('pluck', 0, RATE, pitch, velocity, f'string-{string}')
+        frames = RATE + model.release_frames + 127
+        return self.guitar.create(model).process((note,), {}, frames).outputs['out'][:RATE]
+
+    def stroke(self, pitch: int, velocity: float, string: int, pressure: float = .48):
+        integer(string, 1, 4, 'Cello string')
+        definition = CelloDefinition('c', 'Cello')
+        stroke = BowedNote('bow', 0, RATE, pitch, velocity, 'part',
+                           bow=BowTechnique(string=f'string-{string}', pressure=pressure))
+        notes = self.bow.resolve(definition, (stroke,), (), BeatClock(120))
+        return self.cello.create(definition).process(
+            notes, {}, RATE + definition.tail_frames).outputs['out'][:RATE]
+
+    def surface(self, rpm: float, seed: int = 17):
+        return self.groove.render(rpm, seed)

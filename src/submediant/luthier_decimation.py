@@ -1,4 +1,4 @@
-"""Optional equal-delay FIR for Luthier2 high-rate contact. See L2-C01."""
+"""Optional equal-delay FIR for Luthier2 high-rate contact."""
 from scipy.signal import remez
 
 from .component_model import RATE
@@ -20,9 +20,3 @@ class EquirippleContact(HammerContact):
 
     def coefficients(self):
         return self._taps
-
-
-class ContactDesign:
-    """Create a fresh, explicitly filtered contact at the requested rate."""
-    def create(self, factor):
-        return EquirippleContact(ContactResolution(factor,True))

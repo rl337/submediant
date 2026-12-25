@@ -1,5 +1,7 @@
 # Synthetic piano wire sections and measurement rights
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Protocol frozen on f83f0a8
 
 These are local synthetic fixtures. All dimensions and material constants are assumptions. No imported scale, fitting, audio, soundboard or studio changes. Compare once per case with [PianoWire and PianoStringScale](../../src/submediant/piano_string_scale.py), using [XK04](luthier2-piano-evidence.md) for pinned uniform bending. Keep empirical P78a and P79a open pending REF19.
@@ -12,7 +14,7 @@ These are local synthetic fixtures. All dimensions and material constants are as
 
 ## P82a verified on synthetic imports
 
-The [soundgen transcription](https://github.com/blal1/soundgen/blob/4f2723c5537361810bc9f29f0a066acadd210516/soundgen/physical/piano_data.py#L1-L16) motivated a separate density check. The [measurement](../../src/submediant/luthier_piano_wire_study.py) generated 18 inputs. Native constructor bounds rejected all eight mm/m faults but accepted two density substitutions and four tension changes. The [trial](../../src/submediant/luthier_piano_wire_trial.py) compared ρπd²/4 to independent line mass μ and 4μL²f² − EIπ²/L² to reported tension. It rejected all 14 faults and retained all four clean rows. The 1e−8 gate requires exact synthetic inputs. A real importer needs uncertainty and rounding bounds. The constructor has no independent density input.
+The [soundgen transcription](https://github.com/blal1/soundgen/blob/4f2723c5537361810bc9f29f0a066acadd210516/soundgen/physical/piano_data.py#L1-L16) motivated a separate density check. The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_piano_wire_study.py) generated 18 inputs. Native constructor bounds rejected all eight mm/m faults but accepted two density substitutions and four tension changes. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_piano_wire_trial.py) compared ρπd²/4 to independent line mass μ and 4μL²f² − EIπ²/L² to reported tension. It rejected all 14 faults and retained all four clean rows. The 1e−8 gate requires exact synthetic inputs. A real importer needs uncertainty and rounding bounds. The constructor has no independent density input.
 
 ## P78a and P79a synthetic controls verified
 

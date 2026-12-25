@@ -1,10 +1,12 @@
 # WIND02 — Does a growing oscillation guarantee an attack?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for two linearized players and synthetic register controls.** Pressure peaks recovered both growth thresholds within 1.24 Pa. At the smaller seed, every trial missed the attack gate within 160 ms, including all 22 growing cases at each sample rate. A quiet attack alone cannot establish stability.
 
 ## Frozen comparison
 
-The [measurement](../../src/submediant/luthier_onset_study.py) compares independent characteristic roots and labeled pressure windows with the [time-domain trial](../../src/submediant/luthier_onset_trial.py). This is an agreement test. The single-lag classifier is a local analytical control. There was no existing native lip player to benchmark. All parameters and numerical fixtures are local. The source ideas came from [Hopkins](luthier2-sources.md#margaret-hopkins-trumpet-continuation-examples) for equilibrium stability, [Tamburlin](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) for incremental flow versus loss and [Openhorn](luthier2-sources.md#openhorn) for false locks. No upstream code or recordings were used.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_onset_study.py) compares independent characteristic roots and labeled pressure windows with the [time-domain trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_onset_trial.py). This is an agreement test. The single-lag classifier is a local analytical control. There was no existing native lip player to benchmark. All parameters and numerical fixtures are local. The source ideas came from [Hopkins](luthier2-sources.md#margaret-hopkins-trumpet-continuation-examples) for equilibrium stability, [Tamburlin](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) for incremental flow versus loss and [Openhorn](luthier2-sources.md#openhorn) for false locks. No upstream code or recordings were used.
 
 Use the 200 Hz quarter-wave frequency of [WIND01](luthier2-bore.md)'s 430 mm cylinder. Keep only one bore mode. Let p and q be pressure and quadrature in Pa, w = 2π × 200 rad/s and b the mouth pressure divided by 3000 Pa. Sweep 0.10 through 0.90 in 0.05 steps, holding each pressure constant for one independent trial. Start at p = 10 or 100 µPa with other states zero.
 

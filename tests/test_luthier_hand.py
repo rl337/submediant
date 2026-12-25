@@ -1,8 +1,5 @@
-"""STR01 signed displacement through Luthier, modeler and native bank."""
+"""Saddle-relative pluck controls through model export and native playback."""
 from dataclasses import replace
-import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
 from types import SimpleNamespace
 import unittest
 
@@ -11,52 +8,31 @@ from pyiv import get_injector
 
 from submediant.guitar_candidate import GuitarPhysicsCompiler, GuitarPhysicsModel
 from submediant.instrument_candidate import CandidateConfig, CandidateFactory, InstrumentCandidate
-from submediant.luthier_cli import main
-from submediant.luthier_comparison import LuthierConfig
-from submediant.luthier_hand_study import HandMeasurement, triangle
-from submediant.luthier_hand_trial import HandTrial
-from submediant.luthier_scale_trial import study_scale
 from submediant.luthier_strings import InstrumentCondition, SaddlePickup
 from submediant.performance_model import Note
 from submediant.physical_modeler import ModelingRequest, PhysicalModeler, PhysicalModelerConfig
+from submediant.luthier_family_config import FamilyCandidateConfig
+from test_luthier_scale import request as guitar_request
 
 
 class HandTests(unittest.TestCase):
-    def test_signed_observation(self):
-        np.testing.assert_allclose(triangle(.5,32)[:3],[8/np.pi**2,0,-8/(9*np.pi**2)],atol=1e-14)
-        measurement = get_injector(LuthierConfig()).inject(HandMeasurement)
-        with self.assertRaisesRegex(ValueError,'near a node'):
-            measurement.measure(GuitarPhysicsModel(scale=study_scale(),pickup_fraction=.125))
-
-    def test_frozen_cli_and_negative_control(self):
-        class Fractional(GuitarPhysicsCompiler):
-            def string_modes(self,model,pitch,voice):
-                return super().string_modes(replace(model,pluck_anchor=None),pitch,voice)
-
-        class Control(LuthierConfig):
-            def get_measurement_compiler_class(self): return Fractional
-
-        with TemporaryDirectory() as tmp:
-            before,after = Path(tmp)/'before.json',Path(tmp)/'after.json'
-            self.assertEqual(main(['hand-study','--output',str(before)]),0)
-            self.assertEqual(main(['hand-study','--baseline',str(before),'--output',str(after)]),0)
-            result = json.loads(after.read_bytes())
-            self.assertEqual(result['verdict'],'verified')
-            self.assertEqual(len(result['cases']),24)
-            self.assertLess(result['fretted_ratio'],.1)
-            for pair in result['cases']:
-                old,new = pair['before'],pair['after']
-                if new['fret']==0:self.assertEqual(old,new)
-                if new['fret']==12:
-                    self.assertGreater(old['observed'][4],.09)
-                    self.assertLess(abs(new['observed'][4]),1e-8)
-            trial = get_injector(Control()).inject(HandTrial)
-            self.assertEqual(trial.compare(before.read_bytes())['verdict'],'refuted')
-            with self.assertRaisesRegex(ValueError,'replay mismatch'):
-                trial.compare(b'{}')
+    def test_fixed_saddle_distance_preserves_tuning_and_moves_pluck_null(self):
+        compiler = get_injector(CandidateConfig()).inject(GuitarPhysicsCompiler)
+        fractional = replace(guitar_request().hypothesis,pluck_fraction=.1)
+        anchored = replace(fractional,pluck_anchor='saddle')
+        for i, pitch in enumerate(fractional.tuning,1):
+            voice = f'string-{i}'
+            with self.subTest(voice=voice):
+                self.assertEqual(compiler.string_modes(fractional,pitch,voice),
+                                 compiler.string_modes(anchored,pitch,voice))
+                a,b = [compiler.string_modes(m,pitch+12,voice) for m in (fractional,anchored)]
+                self.assertEqual([(m.frequency_hz,m.gamma) for m in a],
+                                 [(m.frequency_hz,m.gamma) for m in b])
+                self.assertGreater(abs(a[4].velocity_coefficient),1e-6)
+                self.assertLess(abs(b[4].velocity_coefficient),1e-12)
 
     def test_geometry(self):
-        old = GuitarPhysicsModel(scale=study_scale())
+        old = GuitarPhysicsModel(scale=guitar_request().hypothesis.scale)
         self.assertNotIn('pluck_anchor',old.payload())
         self.assertEqual(GuitarPhysicsModel.parse(old.payload()),old)
         for value in [None,'unknown',False]:
@@ -69,8 +45,7 @@ class HandTests(unittest.TestCase):
         self.assertEqual(replace(old,pluck_anchor='saddle').pluck_position(24),.8)
 
     def test_export_and_replay(self):
-        path = Path(__file__).resolve().parents[1]/'examples/instruments/modeler-stiff-guitar.json'
-        old = ModelingRequest.parse(path.read_text()).derive({'hypothesis':{'profile':{'pluck_fraction':.1}}})
+        old = guitar_request().derive({'hypothesis':{'profile':{'pluck_fraction':.1}}})
         anchored = old.derive({'hypothesis':{'profile':{'pluck_anchor':'saddle'}}})
         modeler = get_injector(PhysicalModelerConfig()).inject(PhysicalModeler)
         factory = get_injector(CandidateConfig()).inject(CandidateFactory)
@@ -89,12 +64,12 @@ class HandTests(unittest.TestCase):
         self.assertAlmostEqual(report['physics']['courses'][0]['pluck_distance_m'],.0648)
         np.testing.assert_array_equal(traces[0][0],traces[1][0])
         self.assertFalse(np.array_equal(traces[0][1],traces[1][1]))
-        pickup = SaddlePickup(modeler.guitars.factory.compiler)
+        pickup = get_injector(FamilyCandidateConfig()).inject(SaddlePickup)
         modes = pickup.modes(anchored.hypothesis,note,InstrumentCondition(loss=.1))
         self.assertLess(abs(modes[4].velocity_coefficient),1e-12)
 
     def test_grid_skips_unreachable_hand(self):
-        model = GuitarPhysicsModel(scale=study_scale(),pluck_anchor='saddle')
+        model = GuitarPhysicsModel(scale=guitar_request().hypothesis.scale,pluck_anchor='saddle')
         adapter = get_injector(PhysicalModelerConfig()).inject(PhysicalModeler).guitars
         entry = SimpleNamespace(pitch=45,voice='string-2',fundamental_hz=110.)
         samples = adapter.factory.render_note(model,entry.pitch,entry.voice)

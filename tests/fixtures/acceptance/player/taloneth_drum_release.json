@@ -1,0 +1,47 @@
+{
+  "id": "taloneth_drum_release",
+  "archive": "luthier2_limb",
+  "persona": "taloneth",
+  "title": "Release a hand or foot exactly on time",
+  "description": "Taloneth checks whether a drummer can finish a crash choke in time to strike the snare. He then tries to play a second kick with the foot holding the hi-hat and tries again after a clutch takes over.",
+  "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
+  "validation": "Reject the snare at frame 2399 and accept it at 2400. At frame 960 the left foot can play the kick only after the clutch transfer. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
+  "steps": [
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 512, 4096], "demands": [
+        {"event": {"id": "crash","frame": 0,"piece": "crash","velocity": 0.8,"type": "cymbal"},"reachable": ["RH","LH"],"occupied_frames": 480,"required": "RH"},
+        {"event": {"id": "hold","frame": 480,"piece": "crash","type": "choke"},"reachable": ["RH","LH"],"occupied_frames": 1920,"required": "LH"},
+        {"event": {"id": "r","frame": 2399,"piece": "ride","velocity": 0.6,"type": "cymbal"},"reachable": ["RH","LH"],"occupied_frames": 480,"required": "RH"},
+        {"event": {"id": "s","frame": 2399,"piece": "snare","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 480}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "s"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 512, 4096], "demands": [
+        {"event": {"id": "crash","frame": 0,"piece": "crash","velocity": 0.8,"type": "cymbal"},"reachable": ["RH","LH"],"occupied_frames": 480,"required": "RH"},
+        {"event": {"id": "hold","frame": 480,"piece": "crash","type": "choke"},"reachable": ["RH","LH"],"occupied_frames": 1920,"required": "LH"},
+        {"event": {"id": "r","frame": 2400,"piece": "ride","velocity": 0.6,"type": "cymbal"},"reachable": ["RH","LH"],"occupied_frames": 480,"required": "RH"},
+        {"event": {"id": "s","frame": 2400,"piece": "snare","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 480}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "RH LH RH LH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 512, 4096], "demands": [
+        {"event": {"id": "h","frame": 0,"piece": "hi-hat","state": "closed","type": "hat"},"reachable": ["LF"],"occupied_frames": 4800,"required": "LF"},
+        {"event": {"id": "second","frame": 960,"piece": "kick","velocity": 0.6,"type": "drum"},"reachable": ["RF","LF"],"occupied_frames": 480,"required": "LF"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 512, 4096], "demands": [
+        {"event": {"id": "h","frame": 0,"piece": "hi-hat","state": "closed","type": "hat"},"reachable": ["LF"],"occupied_frames": 960,"required": "LF"},
+        {"event": {"id": "second","frame": 960,"piece": "kick","velocity": 0.6,"type": "drum"},"reachable": ["RF","LF"],"occupied_frames": 480,"required": "LF"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LF LF"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    }
+  ]
+}

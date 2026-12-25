@@ -1,20 +1,22 @@
 # WIND08 — Changing a bell load or a listener
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen resolution follow-up
 
-The [P62a initial trial](../../src/submediant/luthier_bell_load_trial.py) met the literal strict rule on Linux. The ideal pressure release and the real constant WIND01 load both have zero analytical reactance. Inverting their measured inlet impedances gave residuals around 1e−14 after normalization. Calling the 5.43e−15 decrease a physical improvement would be unsound. Preserve those observations and the original rule.
+The [P62a initial trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_bell_load_trial.py) met the literal strict rule on Linux. The ideal pressure release and the real constant WIND01 load both have zero analytical reactance. Inverting their measured inlet impedances gave residuals around 1e−14 after normalization. Calling the 5.43e−15 decrease a physical improvement would be unsound. Preserve those observations and the original rule.
 
 Before RE10, freeze the full paired WIND08 report as baseline. Leave every candidate, fixture, frequency and 0.01 limit intact. Predict that the recovered normalized terminal impedance matches the applied one within 1e−9 after scaling real part by (ka)² and imaginary part by ka. Keep the strict decrease for every nonzero baseline error above that floor. Require an error within the floor on the analytically zero reactance control. Test the latter independently by solving the tube at zero terminal pressure with a unit volume flow, which gives i tan(kL) at the inlet after impedance normalization. Require relative complex agreement within 1e−10. Inject a reactive offset to test detection. No fitting or additional samples.
 
 ## WIND08 frozen comparison
 
-On base `494185c`, the [measurement](../../src/submediant/luthier_bell_load_study.py) freezes WIND01's fixed terminal resistance Zc/9 for every condition, with no distance or coloration control. [calcimp-R](luthier2-sources.md#calcimp-r) motivated the termination choices, [Gabriel’s Horn](luthier2-sources.md#gabriels-horn) the joint power test and [Breathz](luthier2-sources.md#breathz) the output-only resonance. All equations, observations and fixtures are local. No upstream code, recordings or measured bore data were used.
+On base `494185c`, the [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_bell_load_study.py) freezes WIND01's fixed terminal resistance Zc/9 for every condition, with no distance or coloration control. [calcimp-R](luthier2-sources.md#calcimp-r) motivated the termination choices, [Gabriel’s Horn](luthier2-sources.md#gabriels-horn) the joint power test and [Breathz](luthier2-sources.md#breathz) the output-only resonance. All equations, observations and fixtures are local. No upstream code, recordings or measured bore data were used.
 
 For a cylinder of length L = 430 mm and radius a = 8 mm, use c = 344 m/s and density ρ = 1.2 kg/m³. Normalize impedance in Pa s/m³ by Zc = ρc/(πa²). Use positive inward volume flow at the inlet, exp(+iωt) and k = ω/c. Excite a unit Pa forward wave at each positive frequency from 22.5 to 497.5 Hz in 5 Hz steps. Use 9600-point real inverse transforms at 24 kHz with zero elsewhere and no smoothing or window. This yields periodic band-limited pulse comparisons. Evaluate every bin. Stop after one implementation per protocol.
 
 ## P62a — Low-frequency limits
 
-The [trial](../../src/submediant/luthier_bell_load_trial.py) reuses AIR01's terminal pressure and flow transfer on a tube with no side holes. Recover the normalized load from the inlet reflection by removing the full round trip. Let x = ka. Compare real part divided by x² and imaginary part divided by x to the compact radiation limits. Require both maximum errors to fall relative to WIND01 and stay within 0.01, and no reflection magnitude above 1 + 1e−12.
+The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_bell_load_trial.py) reuses AIR01's terminal pressure and flow transfer on a tube with no side holes. Recover the normalized load from the inlet reflection by removing the full round trip. Let x = ka. Compare real part divided by x² and imaginary part divided by x to the compact radiation limits. Require both maximum errors to fall relative to WIND01 and stay within 0.01, and no reflection magnitude above 1 + 1e−12.
 
 | Boundary | Resistance coefficient | End correction in radii | Worst resistance error | Worst reactance error |
 |---|---:|---:|---:|---:|
@@ -24,7 +26,7 @@ The [trial](../../src/submediant/luthier_bell_load_trial.py) reuses AIR01's term
 
 For an unflanged tube use reflection −exp(−x²/2 − 2i·0.6133x). Its compact resistance agrees with a full-space monopole. The [end correction](luthier2-review-air.md#flutes-recorders-stopped-pipes-and-vessels) is an assumption, so its recovery checks implementation only. For the infinitely baffled piston use 1−J₁(2x)/x+iH₁(2x)/x with Bessel and Struve functions. Compare its leading real term to a half-space monopole and its imaginary term to the piston inertance limit. These two radiation conditions are distinguishable in the fixture. Neither fits a measured bell.
 
-**P62a passed the literal rule on Linux.** The release null can reverse its strict verdict on another host. The [RE10 refinement](../../src/submediant/luthier_bell_resolution.py) verified the preserved null and physical changes independently. Direct transfer inversion had maximum scaled error 1.69e−14 or less. The ideal inlet matched within 2.23e−16 relative. A [reactive substitute](../../tests/test_luthier_bell_load.py) failed both protocols.
+**P62a passed the literal rule on Linux.** The release null can reverse its strict verdict on another host. The [RE10 refinement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_bell_resolution.py) verified the preserved null and physical changes independently. Direct transfer inversion had maximum scaled error 1.69e−14 or less. The ideal inlet matched within 2.23e−16 relative. A [reactive substitute](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_bell_load.py) failed both protocols.
 
 ## WIND08 and P75a — Mechanics versus observation
 

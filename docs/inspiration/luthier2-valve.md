@@ -1,5 +1,7 @@
 # AIR04 — Where does the missing valve power go?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 See [RE03](luthier2-peak.md) for the subsequent detector study on unchanged responses.
 
 ## Frozen hypothesis
@@ -14,9 +16,9 @@ A lossless junction that returns differential branch motion will conserve power 
 
 [PMS](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/trumpet.rs#L1100-L1116) motivated the power test. [Chimera Brass](https://github.com/Alchemist-Aloha/Chimera-Brass/blob/bae38435424bce955c88c377db1a4185c93597cd/src/dsp/bore.js#L64-L86) prompted separate common and differential inputs. The [calcimp-python example](https://github.com/Yoshinobu-Ishizaki/calcimp-python/blob/2f31dd9bf51315858ff46847012564eece89e164/sample/trumpet_valve.xmen#L1-L32) suggested splitting and rejoining the routes. All dimensions, observations and solvers are local.
 
-The [measurement](../../src/submediant/luthier_valve_study.py) first used the [unchanged cylinder solver](luthier2-bore.md) on each endpoint. We added a control that linearly mixes those impedances by area fraction. At the isolated merge it passes the weighted sum of pressures to the main line and discards the remaining motion. The independent geometry calculation solves all four pressures simultaneously by summing outward volume flow at each node. The inlet convention follows [AIR01](luthier2-holes.md). Both endpoint impedances agreed with the straight cylinder within 1e−9 relative L2.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_valve_study.py) first used the [unchanged cylinder solver](luthier2-bore.md) on each endpoint. We added a control that linearly mixes those impedances by area fraction. At the isolated merge it passes the weighted sum of pressures to the main line and discards the remaining motion. The independent geometry calculation solves all four pressures simultaneously by summing outward volume flow at each node. The inlet convention follows [AIR01](luthier2-holes.md). Both endpoint impedances agreed with the straight cylinder within 1e−9 relative L2.
 
-After freezing these observations the [candidate](../../src/submediant/luthier_valve_trial.py) used traveling waves with pressure divided by the square root of characteristic impedance. Their squared magnitude is power in watts. At each junction let d contain the square roots of the three port areas relative to the main bore. Since their relative areas sum to two, the scattering matrix d dᵀ − I is orthogonal. Propagate waves through both paths and solve for all repeated returns including the foot reflection of −0.8.
+After freezing these observations the [candidate](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_valve_trial.py) used traveling waves with pressure divided by the square root of characteristic impedance. Their squared magnitude is power in watts. At each junction let d contain the square roots of the three port areas relative to the main bore. Since their relative areas sum to two, the scattering matrix d dᵀ − I is orthogonal. Propagate waves through both paths and solve for all repeated returns including the foot reflection of −0.8.
 
 ## Outcome
 
@@ -28,7 +30,7 @@ After freezing these observations the [candidate](../../src/submediant/luthier_v
 | 0.5 | 78.75, 239.25, 371.75 | 78.75, 239.25, 371.75 |
 | 1 | 71.75, 215.25, 358.25 | 71.75, 214.75, 358.25 |
 
-**Exploratory sensitivity check.** The 1 m tube has true maxima at 86, 258 and 430 Hz. The 1.2 m tube has its second maximum at 215 Hz. Each sits exactly between two grid points. A strict maximum detector can choose either bin or skip the peak entirely under floating point rounding. The [grid test](../../tests/test_luthier_valve.py) translated the grid down by 0.125 Hz with both solvers unchanged. All 303 peak bins then matched, including 86.125, 258.125 and 430.125 Hz at zero travel. Worst complex error was below 2.77e−12. This check explains the failure without revising the verdict. A subsequent protocol should explicitly handle tied maxima before testing fixed-valve lip sweeps.
+**Exploratory sensitivity check.** The 1 m tube has true maxima at 86, 258 and 430 Hz. The 1.2 m tube has its second maximum at 215 Hz. Each sits exactly between two grid points. A strict maximum detector can choose either bin or skip the peak entirely under floating point rounding. The [grid test](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_valve.py) translated the grid down by 0.125 Hz with both solvers unchanged. All 303 peak bins then matched, including 86.125, 258.125 and 430.125 Hz at zero travel. Worst complex error was below 2.77e−12. This check explains the failure without revising the verdict. A subsequent protocol should explicitly handle tied maxima before testing fixed-valve lip sweeps.
 
 This comparison excludes loss at real constrictions, air trapped during switching, transient motion and lip feedback. Use the conservation control for follow-ups. Playback is unchanged.
 
@@ -38,7 +40,7 @@ This comparison excludes loss at real constrictions, air trapped during switchin
 
 ## P61a — Individual assembled tubes
 
-**Verified for both route endpoints.** Compare the full complex inlet curve against [WIND01](luthier2-bore.md) on a single cylinder assembled from lead, selected route and tail. At 0% the 1.00 m bypass assembly gave relative L2 errors of 4.78e−15 for the nodal reference and 2.20e−15 for scattering. At 100% the 1.20 m slide assembly gave 8.23e−15 and 7.94e−15 respectively. All meet the 1e−9 endpoint tolerance. The [endpoint test](../../tests/test_luthier_valve.py) additionally compares each complex sample. This addresses connectivity independently of peak detection and does not validate the upstream file parser.
+**Verified for both route endpoints.** Compare the full complex inlet curve against [WIND01](luthier2-bore.md) on a single cylinder assembled from lead, selected route and tail. At 0% the 1.00 m bypass assembly gave relative L2 errors of 4.78e−15 for the nodal reference and 2.20e−15 for scattering. At 100% the 1.20 m slide assembly gave 8.23e−15 and 7.94e−15 respectively. All meet the 1e−9 endpoint tolerance. The [endpoint test](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_valve.py) additionally compares each complex sample. This addresses connectivity independently of peak detection and does not validate the upstream file parser.
 
 ## Replay
 

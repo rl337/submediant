@@ -1,0 +1,46 @@
+---
+name: acceptance-tests
+description: >-
+  Author, run and validate executable persona acceptance tests, Luthier2
+  fixtures, DI action adapters, negative controls and generated story guides.
+---
+
+# Acceptance tests
+
+Use [user stories](../user-stories/SKILL.md) for behavior changes. Skip for
+unrelated internal comments. Keep unit tests for edge cases and archive
+integrity checks separate from executable acceptance.
+
+## Exercise behavior
+
+1. Freeze the comparison and thresholds under [LUT-10](../../../docs/requirements/luthier.md#lut-10--luthier2-experiments).
+   Preserve refuted results. Missing private inputs leave a comparison unverified.
+2. Author `tests/fixtures/acceptance/<suite>/<slug>.json` with nonempty `steps`.
+   Each step has `do` (an exposed verb), `with` (keyword arguments), and
+   `expect` (observations with one comparator each, `eq`, `lt`, `lte`, `gt` or `gte`).
+   All steps must pass. Use independent expected values. Never generate a
+   control from the candidate under test.
+3. Drive the real product through [typed actions](../../../tests/acceptance/).
+   Extend shared verbs only for new operations. Inject collaborators via
+   AcceptanceConfig hooks. Keep IDs, thresholds and per-case programs out of
+   production. Start each stage with fresh state.
+4. Verify the effective settings during execution. For a block reduction,
+   check both observed block sizes and nonzero audio equality. Exercise the
+   default twice as an invalid comparison. Demonstrate that dropping the
+   override fails the positive case even when audio matches.
+
+## Verify from the checkout
+
+```sh
+export PYTHONPATH=src:tests
+python -m acceptance run taloneth_ride_blocks
+python -m acceptance sync
+python -m acceptance check
+python -m acceptance run
+python -m unittest test_acceptance
+```
+
+Sync writes [the generated guide](../../../docs/guides/luthier2-acceptance.md).
+Check validates bindings and guide freshness. Run executes behavior. Reject
+unknown IDs and flags, including `sync --force`. Report IDs, controls, failures
+and gaps independently of the historical verdict.

@@ -1,5 +1,7 @@
 # Double reeds — pressure recovery, compliance and bore geometry
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen on 97972f5
 
 One comparison per question. Synthetic SI fixtures only. Air density 1.2 kg/m³, sound speed 344 m/s, harmonic convention exp(+iωt). No fitting, transposition of a played note, tonal scoring or studio changes. Use separate targets and score every case without choosing a winner. Require valid controls before scoring.
@@ -18,7 +20,7 @@ Measure complex inlet impedance at 20.125–1043.875 Hz by 0.25 Hz. Keep drive a
 
 [Oscilla](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/physical/doublereed.ts#L512) motivated keeping staple loss separate from missing tip loading. Its [oboe preset](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a099b9601a8738211aa1c56ee79a46e5b/src/model/instruments/oboe_phys.ts#L76) sets the loss parameter to zero. Our nonzero value is a stress test.
 
-The [measurement](../../src/submediant/luthier_reed_geometry_study.py) solves Δp = ρ Q |Q| (1/A² + ψ)/2 by a bracketed scalar root. The [trial](../../src/submediant/luthier_reed_geometry_trial.py) uses effective area A/√(1 + ψA²) in the signed Bernoulli law. At 1200 Pa with the imposed staple loss, all three openings show the effect. Error is relative to the bracketed target.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reed_geometry_study.py) solves Δp = ρ Q |Q| (1/A² + ψ)/2 by a bracketed scalar root. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reed_geometry_trial.py) uses effective area A/√(1 + ψA²) in the signed Bernoulli law. At 1200 Pa with the imposed staple loss, all three openings show the effect. Error is relative to the bracketed target.
 
 | Opening mm² | No staple loss cm³/s | With staple loss cm³/s | Initial relative error |
 |---|---:|---:|---:|
@@ -62,7 +64,7 @@ A repeat request for the [Almeida preprint](https://arxiv.org/pdf/physics/060701
 
 ## Replay
 
-Only concepts from the cited projects were used. All fixtures, models and target data are local. No third-party code or audio is packaged. The [tests](../../tests/test_luthier_reed_geometry.py) independently disable staple loss, blade motion, chimney length and total pressure correction through Config hooks. Each substitute refuted only its assigned hypothesis. Changed evidence was rejected.
+Only concepts from the cited projects were used. All fixtures, models and target data are local. No third-party code or audio is packaged. The [tests](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_reed_geometry.py) independently disable staple loss, blade motion, chimney length and total pressure correction through Config hooks. Each substitute refuted only its assigned hypothesis. Changed evidence was rejected.
 
 Use fresh output paths. Reproduce both reports in one environment. The Linux CLI replay matched the original frozen baseline and trial byte for byte.
 

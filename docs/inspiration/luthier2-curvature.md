@@ -1,5 +1,7 @@
 # RE05 — Can pressure growth improve on equally calibrated output timing?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 [XA20](luthier2-lag.md) resolved phase sensitivity. [RE07](luthier2-lag-curve.md) tested changing lag on fresh attacks and missed three short-edge gates. The original RE05 result stands.
 
 ## Protocol before capture
@@ -10,7 +12,7 @@ Use fresh seeds 43, 71 and 101, held ramps 14, 22, 28, 38, 42 and 54 ms, both di
 
 ## Results
 
-**Refuted.** [RE04](luthier2-envelope.md) remains verified for its original pooled gates. The 6 mm improvement against its two-point pressure clock did not carry over to the equally calibrated output comparison under both hiss conditions. The 10 mm edge regressed against both controls. The [measurement](../../src/submediant/luthier_curvature_study.py) reruns P68b and P69a and verifies the original calibration and the new fixture before scoring. The [trial](../../src/submediant/luthier_curvature_trial.py) receives calibration points and commanded ramp duration only through the prediction interface.
+**Refuted.** [RE04](luthier2-envelope.md) remains verified for its original pooled gates. The 6 mm improvement against its two-point pressure clock did not carry over to the equally calibrated output comparison under both hiss conditions. The 10 mm edge regressed against both controls. The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_curvature_study.py) reruns P68b and P69a and verifies the original calibration and the new fixture before scoring. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_curvature_trial.py) receives calibration points and commanded ramp duration only through the prediction interface.
 
 | Hiss | Edge | RE04 error (ms) | Output-only error (ms) | Candidate error (ms) | Limit (ms) |
 |---|---|---|---|---|---|
@@ -25,7 +27,7 @@ The candidate uses an extra pressure observable and a median lag from output. Ma
 
 ## Reproduction
 
-Base `e5f0fa7`. Use [Pajupilli 066976b](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) under Apache-2.0. The [RE04 probe](../../scripts/luthier2_envelope_reference.cc) and its [measurement conventions](luthier2-envelope.md#evidence-and-replay) are unchanged except for seeds and ramps. The [fixture](../../src/submediant/data/luthier/re05-pajupilli.json) contains local scalar observations only. Repeated captures produced identical bytes. Use PJ pointing at that checkout and GCC 14.2 on Linux for the optional regeneration.
+Base `e5f0fa7`. Use [Pajupilli 066976b](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) under Apache-2.0. The [RE04 probe](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_envelope_reference.cc) and its [measurement conventions](luthier2-envelope.md#evidence-and-replay) are unchanged except for seeds and ramps. The [fixture](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/data/luthier/re05-pajupilli.json) contains local scalar observations only. Repeated captures produced identical bytes. Use PJ pointing at that checkout and GCC 14.2 on Linux for the optional regeneration.
 
 ```sh
 mkdir -p build/luthier2/RE05

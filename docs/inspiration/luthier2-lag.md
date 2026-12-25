@@ -1,5 +1,7 @@
 # XA20 — Resolving flute pressure and output lag
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen question
 
 At the [RE04](luthier2-envelope.md) calibration settings, fix seeds 17 and 29 across direct edge hiss 0 and 4. Cross both aim settings with 6 and 10 mm edges and ramps of 8, 18, 32, 46 and 60 ms. Use the same 48 kHz, 500 Pa, 300 ms capture, pressure mean removal, uncentered output and last 100 ms normalization. Keep the 1 ms window and three-window persistence rule. Observe 5%, 10% and 20% RMS crossings.
@@ -8,9 +10,9 @@ Compare start times on the original 48-frame hop to the earliest crossing across
 
 ## Method and result
 
-**Verified for this threshold detector.** On base `0a35645`, the [measurement](../../src/submediant/luthier_lag_study.py) reproduced all 64 original RE04 phase-zero pressure and output crossings at 10%. It froze 40 paired settings with three signals and three levels. The [trial](../../src/submediant/luthier_lag_trial.py) measures the first positive residual across all phases. For a first passing sample n with residuals a ≤ 0 then b > 0, the time in frames is n−1−a/(b−a). Each residual subtracts the squared RMS fraction from the weakest of three consecutive window energies divided by late mean energy.
+**Verified for this threshold detector.** On base `0a35645`, the [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_lag_study.py) reproduced all 64 original RE04 phase-zero pressure and output crossings at 10%. It froze 40 paired settings with three signals and three levels. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_lag_trial.py) measures the first positive residual across all phases. For a first passing sample n with residuals a ≤ 0 then b > 0, the time in frames is n−1−a/(b−a). Each residual subtracts the squared RMS fraction from the weakest of three consecutive window energies divided by late mean energy.
 
-Across 360 observations, summed distance to the one-frame brackets fell from 17,446 frames to zero. Bracket inclusion follows from interpolation. The separate analytical controls had worst error 0.0025 frame. A [rounded control](../../tests/test_luthier_lag.py) also landed inside all brackets but failed the analytical test. Neither result establishes the true onset between samples.
+Across 360 observations, summed distance to the one-frame brackets fell from 17,446 frames to zero. Bracket inclusion follows from interpolation. The separate analytical controls had worst error 0.0025 frame. A [rounded control](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_lag.py) also landed inside all brackets but failed the analytical test. Neither result establishes the true onset between samples.
 
 | Signal at 10% | Median range across hop phases (ms) | Maximum (ms) |
 |---|---:|---:|
@@ -22,7 +24,7 @@ All paired pressure traces were identical. Subtracting the output with direct hi
 
 ## Reproduction
 
-The [local C++ probe](../../scripts/luthier2_lag_reference.cc) calls [Pajupilli 066976b](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) under Apache-2.0. Set PJ to the pinned checkout. These [XA20 measurements](../../src/submediant/data/luthier/xa20-pajupilli.json) and [RE07 observations](../../src/submediant/data/luthier/re07-pajupilli.json) are scalar data generated locally. Each row contains aim in µm, seed, ramp ms, edge mm, maximum absolute paired pressure difference in Pa, RMS of the output difference, and three channel arrays (pressure, dry, with direct hiss). Each channel records phase-zero time, earliest time, latest time in frames, and left and right normalized energy residuals for 5%, 10% and 20%. RE07 appends two dominant output frequencies in Hz measured as in RE04. Each fixture replayed byte-identically twice on Linux with GCC 14.2.
+The [local C++ probe](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_lag_reference.cc) calls [Pajupilli 066976b](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) under Apache-2.0. Set PJ to the pinned checkout. These [XA20 measurements](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/data/luthier/xa20-pajupilli.json) and [RE07 observations](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/data/luthier/re07-pajupilli.json) are scalar data generated locally. Each row contains aim in µm, seed, ramp ms, edge mm, maximum absolute paired pressure difference in Pa, RMS of the output difference, and three channel arrays (pressure, dry, with direct hiss). Each channel records phase-zero time, earliest time, latest time in frames, and left and right normalized energy residuals for 5%, 10% and 20%. RE07 appends two dominant output frequencies in Hz measured as in RE04. Each fixture replayed byte-identically twice on Linux with GCC 14.2.
 
 ```sh
 mkdir -p build/luthier2/XA20 build/luthier2/RE07

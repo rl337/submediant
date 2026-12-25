@@ -1,12 +1,14 @@
 # STR02 — Finger landing and finite pick release
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for one guitar partial.** Three milliseconds of finger contact removed an extra 64.25–66.20% of the incoming energy at the antinode relative to free decay. The same contact at the node left the energy effectively unchanged. In a separate experiment from rest, allowing the string to move with the pick delayed separation and increased the work delivered to the string.
 
 [Strings trial 2](luthier2-review-strings.md#ranked-experiments) follows [PMS's distinction between touch, pull and release](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/plucked.rs#L978-L1155) and [Pajupilli's pick compliance](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1096-L1127). All controls, solutions and data are local. No upstream code, recordings or player measurements were imported.
 
 ## Landing on a ringing string
 
-The [measurement](../../src/submediant/luthier_landing_study.py) froze the [unchanged compiler's](https://github.com/rl337/submediant/blob/3b7a2512771b52bef8c6e315a76e00870a589e01/src/submediant/guitar_candidate.py#L169-L197) free second partial on G01 open string 1 before implementing the [intervention](../../src/submediant/luthier_landing_trial.py). It reconstructs the physical coordinate behind the native velocity observation. The [parity test](../../tests/test_luthier_landing.py) reapplies the pluck shape and pickup aperture and checks the four incoming velocities against the native formula.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_landing_study.py) froze the [unchanged compiler's](https://github.com/rl337/submediant/blob/3b7a2512771b52bef8c6e315a76e00870a589e01/src/submediant/guitar_candidate.py#L169-L197) free second partial on G01 open string 1 before implementing the [intervention](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_landing_trial.py). It reconstructs the physical coordinate behind the native velocity observation. The [parity test](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_landing.py) reapplies the pluck shape and pickup aperture and checks the four incoming velocities against the native formula.
 
 * Start with 0.1 mm displacement, zero speed, modal mass 2.2032 g, damped frequency 164.852818 Hz and loss rate 2.830071/s. Stiffness equals modal mass times the sum of squared damped angular frequency and squared loss rate.
 * At each age apply 0.8 N s/m at 25% or 50% of the speaking length from the saddle for 72 frames at 24 kHz. Freeze an exact damped oscillator solution with added modal resistance equal to the point resistance times the squared mode shape.

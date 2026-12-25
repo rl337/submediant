@@ -1,10 +1,12 @@
 # STR05 — Bass fingerboard clearance and decay
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for one damped mode.** A release of 1.03 mm struck a stationary board but missed one retreating at 5 mm/s. At 2 mm, impact removed an additional 37.17% of the starting energy by 80 ms with the fixed board and 29.51% with retreat. Seven free cases remained free. All seven crossings occurred within 0.176 frame of the analytical prediction.
 
 ## Frozen comparison
 
-[PMS bass](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bass.rs#L1-L20) motivated separating the board from the pickup. [STR02](luthier2-landing.md) supplied the native damped coordinate. The [measurement](../../src/submediant/luthier_collision_study.py) used that unchanged free solution, with local synthetic controls and no recordings. The legacy bass recipe does not expose displacement at a fret.
+[PMS bass](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bass.rs#L1-L20) motivated separating the board from the pickup. [STR02](luthier2-landing.md) supplied the native damped coordinate. The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_collision_study.py) used that unchanged free solution, with local synthetic controls and no recordings. The legacy bass recipe does not expose displacement at a fret.
 
 Release 12 g at rest from the negative side of a 55 Hz mode with amplitude loss 1.5 per second. Sweep 0.50, 0.95, 1, 1.03, 1.12, 1.5 and 2 mm with 1 mm initial clearance. Run each against a fixed gap and a gap increasing by 5 mm/s. On the first positive lobe find the maximum of displacement minus gap, then solve for its first zero. Later lobes cannot exceed this maximum. Record energy and position at 80 ms without an obstacle.
 
@@ -12,7 +14,7 @@ Require first impact within one 24 kHz frame, positive impulse and less final en
 
 ## Intervention
 
-The [trial](../../src/submediant/luthier_collision_trial.py) uses fourth-order Runge–Kutta at 48 and 96 kHz. Repulsion in newtons equals positive penetration in metres to power 1.5 times 10⁶, multiplied by one plus 1.8 s/m times positive relative approach speed. Read the first nonzero force and sum force times step for impulse. The largest refinement change was 1.11e−6 of starting energy. An injected 5 mm gap missed all seven predicted contacts.
+The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_collision_trial.py) uses fourth-order Runge–Kutta at 48 and 96 kHz. Repulsion in newtons equals positive penetration in metres to power 1.5 times 10⁶, multiplied by one plus 1.8 s/m times positive relative approach speed. Read the first nonzero force and sum force times step for impulse. The largest refinement change was 1.11e−6 of starting energy. An injected 5 mm gap missed all seven predicted contacts.
 
 The retreating stop moves normally at one location. Revisit with a spatially resolved two-axis string and measured board relief before interpreting slides, slap or behind-the-stop energy transfer. This does not complete P08a or change playback.
 

@@ -1,8 +1,10 @@
 # MOVE23, MOVE24 and P43 — wind gestures between events
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified in 44 local synthetic cases.** [MOVE23 and MOVE24](luthier2-technique.md#technique-comparisons) motivate independent control trajectories. [OpenWInD](luthier2-sources.md#openwind) inspired following multiple bore peaks. [Chimera Brass](luthier2-sources.md#chimera-brass) suggested separating slide travel from acoustic path change. [Aulos](luthier2-sources.md#aulos) motivated retaining pressure during re-entry. These are concept references only. No upstream code, geometry, recordings or measured player motions entered the study.
 
-On base `0a35645`, the [measurement](../../src/submediant/luthier_wind_gesture_study.py) freezes three explicit event-only controls. The [trial](../../src/submediant/luthier_wind_gesture_trial.py) uses separate motion clocks. Require fewer erroneous rows per question, all observations within tolerance, exact register labels and frames, reproducible pad snapshots and identical envelope measurements with 127-frame and whole-run partitions. Stop after one candidate. All state is per probe. No playback path changed.
+On base `0a35645`, the [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_wind_gesture_study.py) freezes three explicit event-only controls. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_wind_gesture_trial.py) uses separate motion clocks. Require fewer erroneous rows per question, all observations within tolerance, exact register labels and frames, reproducible pad snapshots and identical envelope measurements with 127-frame and whole-run partitions. Stop after one candidate. All state is per probe. No playback path changed.
 
 ## MOVE23 — Pad order
 
@@ -32,7 +34,7 @@ Start from steady 1 Pa mouth and pipe envelopes. Compare gaps of 4, 16 and 160 m
 
 The candidate integrates both envelopes by fourth-order Runge–Kutta at 24 kHz. Compare within 1e−8 Pa against the two-pole step response 1 − (20 exp(−t/20) − 5 exp(−t/5))/15 for time t in ms and superpose the falling and rising steps. At a 16 ms gap, mouth and pipe pressures were respectively 1 and 0.44933 Pa with tongue closure, 0.04076 and 0.58552 Pa under breath interruption, and 1 and 1 Pa under muting with observed pressure zero. At 160 ms of closure the retained pressure was still 0.00033546 Pa. Incorrect tongue rows fell from three to zero, and over all three gestures from nine to zero. The model omits phase and oscillatory reed motion. It cannot predict a real discontinuity or determine an acceptable reset threshold.
 
-The [injected control](../../tests/test_luthier_wind_gesture.py) substitutes final pads, immediate lip timing and output muting. All four questions refute that substitution.
+The [injected control](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_wind_gesture.py) substitutes final pads, immediate lip timing and output muting. All four questions refute that substitution.
 
 ## Replay
 

@@ -1,5 +1,7 @@
 # AIR03 — Does progressive reed closure preserve the upper spectrum?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 [Batch six retest](luthier2-reed-resolution.md) — RE02 met a separately frozen accuracy bound on new pressure and leakage cases. The original refutation stands.
 
 ## Prediction frozen before comparison
@@ -14,7 +16,7 @@ The target distributes a total contact stiffness equal to the free reed stiffnes
 
 [Pajupilli's reed experiment](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/reed.cc#L469-L607) motivates checking stability alongside the spectrum. This study uses local equations and simulated measurements throughout. No external code, samples or data were imported. Submediant had no native reed instrument at `2298a7a`. The comparison is between two analytical controls and makes no claim of improved playback.
 
-The [measurement](../../src/submediant/luthier_reed_study.py) advances bore pressure p and its integral q. With normalized pressure drop d equal to mouth pressure minus p and closure x, the feedback equations are
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reed_study.py) advances bore pressure p and its integral q. With normalized pressure drop d equal to mouth pressure minus p and closure x, the feedback equations are
 
 ```
 q' = p
@@ -23,9 +25,9 @@ p' = 0.4 max(0, 1 − x) d / (d² + 0.0001)^(1/4) − q − p / 22
 
 At each pressure drop the reference counts the engaged springs by looking up the total load at each contact boundary, then solves the local linear balance. The two LSODA runs use absolute and relative tolerances 1e−8 and 1e−10 respectively. The control uses d = x + max(0, x − 0.85). Both this linear contact and the distributed reference close the slit fully at d = 1.15.
 
-The meter finds the strongest peak with a Hann window and 32-fold zero padding. Sum squared magnitudes at six through ten times the peak bin and divide by squared magnitude at the peak. Express as 10 log10 with a ratio floor of 1e−16. Count misses across all 19 plateaus wherever the reference is active. [Tests](../../tests/test_luthier_reed.py) include a known power ratio, a squeal, silence and an injected permanently closed slit.
+The meter finds the strongest peak with a Hann window and 32-fold zero padding. Sum squared magnitudes at six through ten times the peak bin and divide by squared magnitude at the peak. Express as 10 log10 with a ratio floor of 1e−16. Count misses across all 19 plateaus wherever the reference is active. [Tests](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_reed.py) include a known power ratio, a squeal, silence and an injected permanently closed slit.
 
-After freezing the comparator, the [intervention](../../src/submediant/luthier_reed_trial.py) integrates uniform engagement over the continuous lay. Between x = 0.70 and 1 the balance is d = x + (x − 0.70)² / 0.60. Above full engagement every spring acts, giving the same total load as the control. The reference and intervention share this physical hypothesis, with independent finite and continuous solutions.
+After freezing the comparator, the [intervention](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reed_trial.py) integrates uniform engagement over the continuous lay. Between x = 0.70 and 1 the balance is d = x + (x − 0.70)² / 0.60. Above full engagement every spring acts, giving the same total load as the control. The reference and intervention share this physical hypothesis, with independent finite and continuous solutions.
 
 ## Outcome
 

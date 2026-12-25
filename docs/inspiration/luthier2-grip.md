@@ -1,5 +1,7 @@
 # MOVE22, XK12 and P38a — Where can a mallet land, and what does that excite?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen on 134cd57
 
 One paired run per question with no fitting. All fixtures are local analytical or prescribed controls. Preserve [MAL-03](../requirements/mallet-performance.md#mal-03-strike-clock-and-scopes) and production playback. Use exact event labels and frame counts. Compare amplitudes in their stated units. Missing comparisons invalidate the study.
@@ -10,9 +12,9 @@ One paired run per question with no fitting. All fixtures are local analytical o
 
 ## MOVE22 — Verified on prescribed trajectories
 
-The [measurement](../../src/submediant/luthier_grip_study.py) constructs [MalletScore](../../src/submediant/mallet_performance.py) pairs at 60 bpm. All 210 passed the existing simultaneous-strike and bar checks. The comparator assumes immediate readiness, no collision and no extra loss when the score contains no such semantics. These are deliberately simplified controls. The target expands allowed travel frame by frame and tests gaps on a 17 × 17 grid in travel time and projected shaft depth. Only the active hand moves. The opposing inner shafts are closest. Their signed separation is bilinear, so the grid includes every extremal corner.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_grip_study.py) constructs [MalletScore](../../src/submediant/mallet_performance.py) pairs at 60 bpm. All 210 passed the existing simultaneous-strike and bar checks. The comparator assumes immediate readiness, no collision and no extra loss when the score contains no such semantics. These are deliberately simplified controls. The target expands allowed travel frame by frame and tests gaps on a 17 × 17 grid in travel time and projected shaft depth. Only the active hand moves. The opposing inner shafts are closest. Their signed separation is bilinear, so the grid includes every extremal corner.
 
-The [trial](../../src/submediant/luthier_grip_trial.py) uses [MOVE02](luthier2-reach.md) twice, taking the slower of the span and hand clocks. The resting right hand starts recovered. The first strike is at −160 mm with two mallets and −120 mm with four. The second strike ranges from −120 to 120 mm. The trial checks final inner spacing because the initial pose is clear and projected movement is linear. At the seven accepted landings where the moving outer tip aligned with the ringing bar, iterating the damping law for 480 frames left 0.201897 of the otherwise remaining energy. Unaligned and blocked moves preserved full energy.
+The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_grip_trial.py) uses [MOVE02](luthier2-reach.md) twice, taking the slower of the span and hand clocks. The resting right hand starts recovered. The first strike is at −160 mm with two mallets and −120 mm with four. The second strike ranges from −120 to 120 mm. The trial checks final inner spacing because the initial pose is clear and projected movement is linear. At the seven accepted landings where the moving outer tip aligned with the ringing bar, iterating the damping law for 480 frames left 0.201897 of the otherwise remaining energy. Unaligned and blocked moves preserved full energy.
 
 | Mallets | Final span (mm) | Same hand feasible / 21 | Alternating feasible / 21 |
 |---|---:|---:|---:|
@@ -45,7 +47,7 @@ All 14 native nodal weights stayed below 2.12e−22. Rounded weights were at lea
 
 ## Replay
 
-On fresh output paths run the following commands. [Tests](../../tests/test_luthier_grip.py) independently disable readiness, twist and spatial weighting through Config replacement, and reject a changed baseline.
+On fresh output paths run the following commands. [Tests](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_grip.py) independently disable readiness, twist and spatial weighting through Config replacement, and reject a changed baseline.
 
 ```sh
 python scripts/instrument_study.py luthier grip-study --output build/luthier2/MOVE22/before.json

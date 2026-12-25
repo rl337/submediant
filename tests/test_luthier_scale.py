@@ -1,8 +1,6 @@
-"""Dimensional string and bridge load studies through standard modeler and playback."""
+"""Dimensional string and bridge load checks through standard modeler and playback."""
 from dataclasses import replace
-import json
 from pathlib import Path
-from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
@@ -12,10 +10,6 @@ from submediant.audio_component import BlockOptions
 from submediant.guitar_candidate import GuitarPhysicsModel, GuitarPhysicsCompiler
 from submediant.guitar_scale import BridgeLoad
 from submediant.instrument_candidate import CandidateConfig, CandidateFactory, InstrumentCandidate
-from submediant.luthier_cli import main
-from submediant.luthier_comparison import LuthierConfig
-from submediant.luthier_loading_trial import LoadingTrial, study_load
-from submediant.luthier_scale_trial import ScaleTrial, study_scale
 from submediant.performance_model import Note
 from submediant.physical_modeler import ModelingRequest, PhysicalModeler, PhysicalModelerConfig
 
@@ -26,42 +20,13 @@ def request():
 
 
 class ScaleTests(unittest.TestCase):
-    def test_paired_controls(self):
-        class NoStiffness(GuitarPhysicsCompiler):
-            implementation_id = 'test.ideal'
-            def string_modes(self,model,pitch,voice):
-                return self.modes(replace(model,scale=None,bridge_load=None),pitch)
-
-        class Control(LuthierConfig):
-            def get_measurement_compiler_class(self): return NoStiffness
-
-        class ZeroLoad(LuthierConfig):
-            def get_study_load(self):
-                return BridgeLoad(tuple(replace(m,shape=(0.,)*6) for m in study_load().modes))
-
-        for command,count,trial,control in [('scale-study',24,ScaleTrial,Control),
-                                            ('loading-study',18,LoadingTrial,ZeroLoad)]:
-            with self.subTest(command=command), TemporaryDirectory() as tmp:
-                before = Path(tmp)/'before.json'
-                self.assertEqual(main([command,'--output',str(before)]),0)
-                after = Path(tmp)/'after.json'
-                self.assertEqual(main([command,'--baseline',str(before),'--output',str(after)]),0)
-                result = json.loads(after.read_bytes())
-                self.assertEqual(result['verdict'],'verified')
-                self.assertEqual(len(result['cases']),count)
-                negative = get_injector(control()).inject(trial)
-                evidence = json.dumps(negative.measurement.baseline()).encode()
-                self.assertEqual(negative.compare(evidence)['verdict'],'refuted')
-                with self.assertRaisesRegex(ValueError,'replay mismatch'):
-                    negative.compare(b'{}')
-
     def test_normalized_compatibility_and_invalid_geometry(self):
         model = GuitarPhysicsModel()
         self.assertNotIn('scale',model.payload())
         self.assertNotIn('bridge_load',model.payload())
-        scale = study_scale()
+        scale = request().hypothesis.scale
         with self.assertRaises(ValueError):
-            replace(model,bridge_load=study_load())
+            replace(model,bridge_load=request().hypothesis.bridge_load)
         with self.assertRaises(ValueError):
             replace(model,scale=scale,pickup_fraction=.25)
         with self.assertRaises(ValueError):
@@ -114,17 +79,20 @@ class ScaleTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             derived.derive({'hypothesis':{'profile':{'scale':{'version':2}}}})
         modeler = get_injector(PhysicalModelerConfig()).inject(PhysicalModeler)
-        mode = replace(study_load().modes[0],mass_kg=.001,q=500.)
+        mode = replace(request().hypothesis.bridge_load.modes[0],mass_kg=.001,q=500.)
         excessive = replace(derived.hypothesis,bridge_load=BridgeLoad((mode,)))
         with self.assertRaisesRegex(ValueError,'weak-loading'):
             modeler.compile(replace(base,hypothesis=excessive))
 
     def test_loading_changes_decay_without_retuning(self):
-        compiler = GuitarPhysicsCompiler()
-        model = GuitarPhysicsModel(scale=study_scale())
-        loaded = replace(model,bridge_load=study_load())
+        compiler = get_injector(CandidateConfig()).inject(GuitarPhysicsCompiler)
+        loaded = request().hypothesis
+        model = replace(loaded,bridge_load=None)
+        muted = BridgeLoad(tuple(replace(m,shape=(0.,)*6) for m in loaded.bridge_load.modes))
+        uncoupled = replace(loaded,bridge_load=muted)
         a,b = [compiler.string_modes(m,45,'string-2') for m in (model,loaded)]
-        self.assertEqual(a[0].frequency_hz,b[0].frequency_hz)
+        self.assertEqual(a,compiler.string_modes(uncoupled,45,'string-2'))
+        self.assertEqual([m.frequency_hz for m in a],[m.frequency_hz for m in b])
         self.assertLess(b[0].frames,a[0].frames)
         self.assertGreater(b[0].gamma-a[0].gamma,50*(b[1].gamma-a[1].gamma))
         self.assertTrue(all(m.frequency_hz<11760 for m in compiler.string_modes(loaded,88,'string-6')))

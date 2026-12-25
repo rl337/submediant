@@ -1,6 +1,8 @@
 # Luthier2 feature inventory and experiment log
 
-Use the [investigation plan](luthier2-plan.md) for open questions and parallel assignments. The [foundation study index](../guides/luthier2.md#foundation-studies) links paired records with replay commands and verdicts.
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
+Use the [investigation plan](luthier2-plan.md) for open questions and parallel assignments. The [experiment archive](../requirements/stories/luthier2-experiments.md) links paired records with replay commands and verdicts.
 
 Research on Submediant 2fd3380 following the [family proposal](luthier2-physical-modeling-families.md).
 See [native components and upstream credits](../guides/luthier2.md) for the
@@ -83,8 +85,8 @@ The production hammer is unchanged.
 
 ## L2-F01 — shared bridge, pickup placement and loss
 
-The [measurement](../../src/submediant/luthier_family_measurement.py) and
-unchanged comparator preceded the [candidate](../../src/submediant/luthier_family_trial.py).
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_family_measurement.py) and
+unchanged comparator preceded the [candidate](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_family_trial.py).
 The controls were six strings at frets 0, 5 and 12, seed 17, a 24 kHz clock,
 and the earlier midpoint network with strings at 220 and 800 Hz. The baseline
 contains the original compiler and measurement source hashes. The midpoint
@@ -220,8 +222,8 @@ integration and regression coverage, with the broader hypotheses still open.
 ## Reproduction and observed results
 
 From the checkout with project dependencies installed, use the numerical versions
-in ci/numerical-constraints.txt. Run the [probe](../../scripts/luthier2_probe.py)
-and [tests](../../tests/test_luthier2_probe.py) with the following commands.
+in ci/numerical-constraints.txt. Run the [probe](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_probe.py)
+and [tests](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier2_probe.py) with the following commands.
 
 ```sh
 mkdir -p build/luthier2
@@ -297,7 +299,7 @@ with these frequency controls. No production change is implied.
 
 ## L2-B01 — sparse bridge transfer
 
-The [measurement](../../src/submediant/luthier_pin_study.py) froze nine
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_pin_study.py) froze nine
 uniformly weighted linear pins against 64 pins before implementation.
 Two simultaneous forces in quadrature drive different strings. The receiver
 is a third string observed on both axes. The grid spans 60–960 Hz in 2 Hz
@@ -321,7 +323,7 @@ The frozen baseline SHA-256 is
 
 ## L2-C01 — high-rate contact rejection
 
-The [measurement](../../src/submediant/luthier_contact_study.py) froze
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_contact_study.py) froze
 the original windowed lowpass at each supported rate. The [candidate](../../src/submediant/luthier_decimation.py)
 uses a 16-to-1 stopband weighting in a minimax design with the same tap
 count. Measure the largest combined FIR and bin-average response from
@@ -351,12 +353,12 @@ hypotheses are refuted when the intervention is absent.
 
 [CORE04](luthier2-cold.md) revisits S01 at subframe resolution with matched thermal states. The original timing comparison remains inconclusive.
 
-S01 froze the [native contact measurement](../../src/submediant/luthier_rosin_study.py)
+S01 froze the [native contact measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_rosin_study.py)
 at reverse speeds of .09 and .14 m/s. All eight cases with torsional
 admittance already hit the reference frame. The reduction hypothesis was
 inconclusive at that resolution. The zero-admittance .14 m/s cold case
 also landed on a frame boundary. We kept S01 separate and froze a
-[wider grid](../../src/submediant/luthier_rosin_grid.py) before writing
+[wider grid](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_rosin_grid.py) before writing
 the candidate. Both grids are development data.
 
 S02 required halving summed absolute onset error in frames with torsional
@@ -375,7 +377,7 @@ friction cap, then round up to a frame end. This isolates integration
 error from differences in warmup. The nearest crossing was more than
 .01 frame from an edge, well beyond the 1e-12 s solver allowance.
 
-The [candidate](../../src/submediant/luthier_rosin_trial.py) advances
+The [candidate](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_rosin_trial.py) advances
 sticking force exponentially under constant velocity. It retains a
 frame-based sliding and heating estimate. Results cover 12 cases per row.
 
@@ -404,7 +406,7 @@ flexible-ribbon equilibrium. Every case must match the loaded contacts
 (above 1e-9 N), keep force error within 1e-9 N, avoid negative forces
 and conserve the applied load within 1e-11 N.
 
-**Frozen comparison.** The [study](../../src/submediant/luthier_ribbon_study.py)
+**Frozen comparison.** The [study](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_ribbon_study.py)
 measured the rigid head over compliant supports at 0, .15, .45, 1 and 2 N.
 Four ordered layouts cover equal gaps, tilted contact and uneven groups of
 three and four strings. The reference enumerates loaded subsets, solves
@@ -412,7 +414,7 @@ head travel and local deflections, then checks compression and clearance.
 It uses 2000 N/m local springs and 750 N/m between adjacent sections.
 Baseline SHA-256 `e45d5436f0141c34c2593f3d147e453cf78ab6ab021e79868344cc2682ac849b`.
 
-**Intervention and result.** [FlexibleRibbon](../../src/submediant/luthier_ribbon_trial.py)
+**Intervention and result.** [FlexibleRibbon](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_ribbon_trial.py)
 eliminates local deflections and solves for contact forces, removing
 tensile contacts and checking lifted supports. Across 20 cases the maximum
 force error fell from .28543 N to 3.34e-16 N or less. Four incorrect
@@ -432,7 +434,7 @@ panel. Require strongest-peak error ≤.25 Hz and bare-panel error ≤1e-12.
 At fixed mass, bending stiffness must shift the strongest peak by at least
 1 Hz for at least two reinforced panels.
 
-**Frozen comparison.** The [study](../../src/submediant/luthier_panel_study.py)
+**Frozen comparison.** The [study](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_panel_study.py)
 measured a normal point force and collocated velocity at bridge pin three
 of nine, with two attached strings and a vented cavity. The grid runs
 from 60 to 900 Hz in .25 Hz steps. The reference averages the existing
@@ -442,7 +444,7 @@ across the width before solving the frequency response. Repeating with
 L2 and selected the same peak. Baseline SHA-256
 `4407c3d1b5e286330a0d641d6af902fdff2ac8a9d5982e0bd7bdc7644302e591`.
 
-**Intervention.** [FiniteWidthBridge](../../src/submediant/luthier_panel_trial.py)
+**Intervention.** [FiniteWidthBridge](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_panel_trial.py)
 integrates products of transverse sine modes analytically. The original
 centerline approximation misses contributions from modes with a node at
 the rib center. For the stiffness control, retain the candidate mass,
@@ -467,7 +469,7 @@ integral within this model. Validation against a measured soundboard is open.
 
 **Hypothesis.** A 480-frame transition must reduce the maximum switch-induced
 step by 90% in every trial, with monotone weights, exact endpoints, seed
-replay and mint parity. The [measurement](../../src/submediant/luthier_fault_study.py)
+replay and mint parity. The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_fault_study.py)
 froze the existing static family guitar renders. The baseline splices them
 at frame 601 because the bank had no live switch. Each isolated open-string
 probe uses one fault at severity .8 and all others at zero. Baseline SHA-256
@@ -475,7 +477,7 @@ probe uses one fault at severity .8 and all others at zero. Baseline SHA-256
 
 For endpoint signals A and B, score the peak absolute value of
 `(w[t]-w[t-1]) * (B[t]-A[t])` in full-scale units. This isolates the
-weight change from the underlying waveform motion. The [candidate](../../src/submediant/luthier_fault_trial.py)
+weight change from the underlying waveform motion. The [candidate](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_fault_trial.py)
 runs both banks from frame zero and uses a 20 ms raised cosine after
 pickup filtering. Tests reproduce the measured hashes through actual
 candidate playback and verify partition independence.
@@ -505,7 +507,7 @@ L2, preserve exact matches, retain directivity and dry hashes, and keep
 delay changes within 1e-10 frame. The fastest and slowest groups must
 still produce distinct treatments.
 
-**Baseline.** The [study](../../src/submediant/luthier_room_study.py)
+**Baseline.** The [study](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_room_study.py)
 froze the existing median-onset selector against its own single-onset
 controls. Five groups use offsets of [0], [0,6,16] or [0,12,28] ms on
 distinct voices. Selection metadata stays separate from a unit impulse.
@@ -514,7 +516,7 @@ responses in an 8 × 12 × 6 m scene. Include source directivity and all
 first-order image delays. One image falls beyond the waveform window.
 Baseline SHA-256 `20b9f63fee8ef5943a24fd9a28365b4a74476b97058964791b0b636689eb917b`.
 
-**Intervention.** [GroupedRoom](../../src/submediant/luthier_room_trial.py)
+**Intervention.** [GroupedRoom](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_room_trial.py)
 counts distinct voices within 30 ms of the first attack as one onset.
 It starts a new group for a repeated voice. The two spread patterns
 gave the same error at each spacing.

@@ -1,5 +1,7 @@
 # MOVE12 and MOVE26 — When can the next strike land?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Both verified against synthetic schedules.** Delaying hat closure until physical contact corrected all 24 early ring chokes. A separate effort state per hand reproduced all 288 movement targets. These tests check scheduling and numerical agreement. They do not establish human fatigue rates, perceived realism or changes to production playback.
 
 The [technique comparisons](luthier2-technique.md#technique-comparisons) motivate both questions. [PMS](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/drums.rs#L594) motivates damping an already moving voice, via [MOVE10](luthier2-pedal.md). We reuse Submediant's pedal motion, [MOVE02 reach](luthier2-reach.md) and [MOVE05 rebound](luthier2-rebound.md). All movement schedules and effort coefficients are local assumptions. No external data, code or audio was imported.
@@ -28,7 +30,7 @@ Wrong rows fell from 264 to zero. All eight combinations of hand, period and mir
 
 ## Replay
 
-At base `494185c` the [measurement](../../src/submediant/luthier_recovery_study.py) was frozen before implementing the [trial](../../src/submediant/luthier_recovery_trial.py). Native CLI replay matched the frozen bytes. The [injected control](../../tests/test_luthier_recovery.py) removes travel and effort memory, restoring both original error counts and refuting both hypotheses. Altered target evidence is rejected.
+At base `494185c` the [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_recovery_study.py) was frozen before implementing the [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_recovery_trial.py). Native CLI replay matched the frozen bytes. The [injected control](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_recovery.py) removes travel and effort memory, restoring both original error counts and refuting both hypotheses. Altered target evidence is rejected.
 
 ```sh
 d=$(mktemp -d)

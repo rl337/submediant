@@ -1,5 +1,7 @@
 # RE14 and RE15 — Can a six-millisecond jet prefix predict onset?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen protocols on 97972f5
 
 [XA23](luthier2-turbulence.md) enabled a fixed 288-frame observation. Use the same Pajupilli 6 mm flute and both aims, 500 Pa, 48 kHz, 300 ms, three persistent windows and the full phase scan for 5%, 10% and 20% RMS. Stop the predictor input after frame 287. The reference run with direct hiss enabled must reproduce the velocity signature to 1e−10 m/s. Rotate the dry prefixes by one seed within each ramp and aim for the shuffled control, requiring a mismatch above 1e−6 m/s in at least one component per row. Require a strictly positive margin between frame 288 and the left side of every first crossing bracket, including pressure and wet. Treat any failure as incompatible evidence, never drop a row. Keep both retests independent. No new observations influence training or design. One fit per declared group and no tuning.
@@ -12,9 +14,9 @@ For both trials the primary median absolute error at 10% must improve over match
 
 ## Capture and baseline
 
-Credit to the [Pajupilli flute](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/flute.cc#L719-L736) under Apache-2.0. The [probe](../../scripts/luthier2_jet_forecast.cc) captures internal velocity from the same temporary observation point as XA23. It retains only the first 288 callback values during the full 300 ms trace. [Submediant's onset meter](../../scripts/luthier2_lag_reference.cc) then checks the three channels separately. The [packaged scalar fixture](../../src/submediant/data/luthier/re14-re15-pajupilli.json) gives aim in µm, seed, ramp duration in ms, six XA23 bins and XA20 phase brackets in pressure, dry and hiss order. A bin holds dry velocity sum, sum of squares, wet mean and wet RMS. Velocity units are m/s. A second full capture was byte-identical. All 1,408 pairs had identical internal pressures with direct hiss off and on. The smallest fresh margin before a crossing bracket was 198 frames.
+Credit to the [Pajupilli flute](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/flute.cc#L719-L736) under Apache-2.0. The [probe](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_jet_forecast.cc) captures internal velocity from the same temporary observation point as XA23. It retains only the first 288 callback values during the full 300 ms trace. [Submediant's onset meter](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_lag_reference.cc) then checks the three channels separately. The [packaged scalar fixture](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/data/luthier/re14-re15-pajupilli.json) gives aim in µm, seed, ramp duration in ms, six XA23 bins and XA20 phase brackets in pressure, dry and hiss order. A bin holds dry velocity sum, sum of squares, wet mean and wet RMS. Velocity units are m/s. A second full capture was byte-identical. All 1,408 pairs had identical internal pressures with direct hiss off and on. The smallest fresh margin before a crossing bracket was 198 frames.
 
-The [baseline](../../src/submediant/luthier_jet_forecast_study.py) requires the XA23 comparisons and fresh controls to pass. It stores unchanged dry predictions in frames alongside the measured targets and paired and shuffled prefixes. All validation seeds, ramps and pooled exclusions are checked before publication. A paired report measures changes against the same archived rows and never replaces the old forecasts.
+The [baseline](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_jet_forecast_study.py) requires the XA23 comparisons and fresh controls to pass. It stores unchanged dry predictions in frames alongside the measured targets and paired and shuffled prefixes. All validation seeds, ramps and pooled exclusions are checked before publication. A paired report measures changes against the same archived rows and never replaces the old forecasts.
 
 ## Replay
 
@@ -41,7 +43,7 @@ Linux SHA-256
 
 ## RE14 refuted
 
-The [injected solver](../../src/submediant/luthier_jet_forecast_trial.py) fit 99 development attacks per aim. Each primary cell is the median absolute error in ms for 320 independent validation rows per aim. Secondary cells pool the 640 absolute errors at 5% and 20%. The matched column adds the historical seed-balanced offset to output PCHIP. The unchanged column is RE12.
+The [injected solver](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_jet_forecast_trial.py) fit 99 development attacks per aim. Each primary cell is the median absolute error in ms for 320 independent validation rows per aim. Secondary cells pool the 640 absolute errors at 5% and 20%. The matched column adds the historical seed-balanced offset to output PCHIP. The unchanged column is RE12.
 
 | Aim µm | Level | Output | Matched | RE07 | Unchanged | Shuffled | Candidate |
 |---|---|---|---|---|---|---|---|

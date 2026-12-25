@@ -1,0 +1,38 @@
+{
+  "id": "taloneth_ride_control",
+  "archive": "luthier2_playback_fidelity",
+  "persona": "taloneth",
+  "title": "Detect an unchanged cymbal setup",
+  "description": "Taloneth plays the same kit twice with the default settings. He checks that matching sound cannot be credited to a reduction when the calculation blocks stayed the same.",
+  "implementation": "EquipmentStudio renders a kick and ride in fresh sessions. PlaybackSessions observes the block length inside AcousticPreparation.render when the dense plate is struck. Both sessions use EquipmentStudioConfig.",
+  "validation": "Require the same render ID and 2048 frames in both sessions, alongside nonzero identical PCM. These observations violate the shorter-block story even though its audio check would pass.",
+  "steps": [
+    {
+      "do": "compare_plate",
+      "with": {
+        "velocity": 0.45,
+        "damping": 0,
+        "short_blocks": false,
+        "ride_frame": 1200,
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_block_frames": {
+          "eq": 2048
+        },
+        "candidate_block_frames": {
+          "eq": 2048
+        },
+        "distinct_renders": {
+          "eq": false
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

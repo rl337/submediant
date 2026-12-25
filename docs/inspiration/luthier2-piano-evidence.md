@@ -1,5 +1,7 @@
 # REF09 — Piano references and isolated wire experiments
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen before implementation on 134cd57
 
 These local numerical hypotheses use assumed dimensions. No audio, measured tables, calibration or studio changes. Stop after one candidate per question.
@@ -34,7 +36,7 @@ SHA-256 of the inspected files, in the order above
 
 ## XK04 — Verified on the assumed wire
 
-The [measurement](../../src/submediant/luthier_piano_scale_study.py) retunes tension for each radius, checks line density with [PianoStringScale](../../src/submediant/piano_string_scale.py) and evaluates the [native partial law](../../src/submediant/piano_physical_observation.py#L24-L27). The [trial](../../src/submediant/luthier_piano_scale_trial.py) preserves those frequencies and adds half the modal angular frequency times loss tangent times bending fraction. This compares modal rates before rendering.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_piano_scale_study.py) retunes tension for each radius, checks line density with [PianoStringScale](../../src/submediant/piano_string_scale.py) and evaluates the [native partial law](../../src/submediant/piano_physical_observation.py#L24-L27). The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_piano_scale_trial.py) preserves those frequencies and adds half the modal angular frequency times loss tangent times bending fraction. This compares modal rates before rendering.
 
 | Radius mm | Eighth stretch cents | Eighth amplitude decay before → after (/s) |
 |---|---|---|
@@ -58,7 +60,7 @@ Worst relative force error fell from 1 to 1.30e−7 or less. Maximum transverse 
 
 ## P02c — Verified in separate runs
 
-At half pedal the fourth mode decayed at 3.000, 3.000 and 7.998/s in position order. These HIT05 results use its own four modes and damper law. The [injected control](../../tests/test_luthier_piano_scale.py) removed axial return, refuting XK05 and P02c while preserving XK04 and the damper checks. The combined result establishes isolation only. Interactions between the three mechanisms remain open.
+At half pedal the fourth mode decayed at 3.000, 3.000 and 7.998/s in position order. These HIT05 results use its own four modes and damper law. The [injected control](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_piano_scale.py) removed axial return, refuting XK05 and P02c while preserving XK04 and the damper checks. The combined result establishes isolation only. Interactions between the three mechanisms remain open.
 
 ## Replay
 

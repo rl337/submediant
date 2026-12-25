@@ -9,7 +9,7 @@ adapters. Existing script invocation remains supported; see the
 [DI extension guide](luthier-extension.md) before adding a command.
 
 See [Luthier2 family components](luthier2.md) for the opt-in physical models,
-source credits and paired hammer and family studies.
+source credits and [experiment stories](../requirements/stories/luthier2-experiments.md).
 
 The [riverbed Foley production](foley-riverbed-production.md) develops these
 studies into an original, reproducible song and camera-following film mix.

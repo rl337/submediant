@@ -1,5 +1,7 @@
 # RE04 — Does internal pressure growth predict a fresh flute attack?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 [RE05](luthier2-curvature.md) refuted the follow-up with separate edge limits and an equally calibrated output clock. The original group verdict stands.
 
 ## Frozen question
@@ -14,7 +16,7 @@ Validate 18, 32 and 46 ms ramps with paired seeds 17 and 29. Keep every tie and 
 
 ## Decision
 
-**Verified for the declared four groups.** The two [excitation](luthier2-excitation.md) and [offset](luthier2-offset.md) prerequisites passed before the external runs. The [measurement](../../src/submediant/luthier_envelope_study.py) replays both controls, checks the reference digest and recovers the normalized nominal aim within 1.29e−12. The [trial](../../src/submediant/luthier_envelope_trial.py) receives only the two training pressure rises and ramp duration for the selected geometry. It cannot see held output, speed or pressure through its predictor interface.
+**Verified for the declared four groups.** The two [excitation](luthier2-excitation.md) and [offset](luthier2-offset.md) prerequisites passed before the external runs. The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_envelope_study.py) replays both controls, checks the reference digest and recovers the normalized nominal aim within 1.29e−12. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_envelope_trial.py) receives only the two training pressure rises and ramp duration for the selected geometry. It cannot see held output, speed or pressure through its predictor interface.
 
 | Direct hiss | Aim (µm) | RE01 median error (ms) | RE04 median error (ms) | Reduction (ms) | Correct edge orders |
 |---|---|---|---|---|---|
@@ -27,11 +29,11 @@ Neither clock missed a register under the broad half-octave gate. Neither predic
 
 At 6 mm the 1% pressure crossing and growth interval were respectively 5 and 8 ms on the short ramp and 21 and 12 ms on the long ramp. At 10 mm those pairs were 7 and 6 ms and 23 and 6 ms. Interpolating their sum is algebraically equivalent to interpolating the 10% crossing. The experiment does not show that the two components are independently necessary.
 
-**The gain was concentrated at 10 mm.** An exploratory breakdown within each group gives 7.078 → 0.346 ms median absolute error there. At 6 mm it actually rose from 5.494 to 5.577 ms. The 46 ms ramp led by 9–10 ms at the longer edge while the model predicted 2.92 ms. Keep those errors for the next [retest](luthier2-plan.md#retests). Compare against an equally calibrated output-only model and freeze a separate threshold per edge before using new data. The [negative controls](../../tests/test_luthier_envelope.py) refute a clock delayed by 20 ms and reject an unmatched excitation.
+**The gain was concentrated at 10 mm.** An exploratory breakdown within each group gives 7.078 → 0.346 ms median absolute error there. At 6 mm it actually rose from 5.494 to 5.577 ms. The 46 ms ramp led by 9–10 ms at the longer edge while the model predicted 2.92 ms. Keep those errors for the next [retest](luthier2-plan.md#retests). Compare against an equally calibrated output-only model and freeze a separate threshold per edge before using new data. The [negative controls](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_envelope.py) refute a clock delayed by 20 ms and reject an unmatched excitation.
 
 ## Evidence and replay
 
-Base `58ee04c`. We used [Pajupilli at 066976b](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) under Apache-2.0. The [probe](../../scripts/luthier2_envelope_reference.cc) calls the simulator directly. The [fixture](../../src/submediant/data/luthier/re04-pajupilli.json) contains local numerical observations. Each row records direct hiss, aim in µm, seed, ramp ms, edge mm, half-ramp speed m/s, output onset ms, late peak Hz, pressure 1% and 10% crossing ms and the two signed transfer probes. The transfer uses the commanded offset divided by the negative of the nominal width in µm, 320 + 100 times edge in mm. The calibration samples the simulator's transfer function at this setting, without estimating live jet displacement.
+Base `58ee04c`. We used [Pajupilli at 066976b](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) under Apache-2.0. The [probe](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_envelope_reference.cc) calls the simulator directly. The [fixture](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/data/luthier/re04-pajupilli.json) contains local numerical observations. Each row records direct hiss, aim in µm, seed, ramp ms, edge mm, half-ramp speed m/s, output onset ms, late peak Hz, pressure 1% and 10% crossing ms and the two signed transfer probes. The transfer uses the commanded offset divided by the negative of the nominal width in µm, 320 + 100 times edge in mm. The calibration samples the simulator's transfer function at this setting, without estimating live jet displacement.
 
 Rebuild from a pinned checkout at PJ with GCC 14.2 on Linux. Start a new seeded flute for every 300 ms trial. Change the pressure command every 24 frames. Measure the strongest 100–3000 Hz output component on the final 100 ms, in 10 Hz bins. Onsets have 1 ms resolution. The two complete runs produced identical bytes.
 

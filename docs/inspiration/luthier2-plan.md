@@ -10,6 +10,10 @@ Keep available subagents busy with independent questions. For a single hard tria
 
 Record active assignments here before a long run. Include the owner, base SHA, scope, evidence location and next safe step. Retain durable results in the repository, including numeric summaries and recovery instructions for private evidence. A temporary directory is insufficient for a handoff.
 
+Add an [experiment story](../requirements/stories/luthier2-experiments.md) for each new question. Link the ID, acceptance rule, controls, evidence and replay commit. Save baseline or qualified external reference details and record refutations. Verify the resolved dependencies in both runs. Use reusable injected measurements and keep one-off commands out of the live CLI.
+
+See the [MechaHarness acceptance study](luthier2-story-acceptance.md) and [current executable coverage](../guides/luthier2-acceptance.md). Add an authored stage for each supported claim and retain unresolved comparisons in the backlog.
+
 ### Review skills after each batch
 
 Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL.md) and relevant family skills with the commands, new mechanisms and failed controls. Record what changes, what stays, and why in the [review log](../guides/luthier2.md#batch-skill-reviews). Check live help and one failure path. Update command references and evaluation guidance alongside the evidence. Follow the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md) for material skill revisions. Keep research results separate from playback instructions.
@@ -162,7 +166,7 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [x] RE21 Revisit `REF14` on piano with locked smooth correction across unseen registers and strikes separately. [Refuted](luthier2-smooth-transfer.md)
 - [x] RE22 Revisit `REF14` on guitar with matched pitches on different courses and a separate within-course pitch sweep. [Refuted](luthier2-smooth-transfer.md)
 - [ ] RE23 Revisit `REF14` on cello with harmonic rejection during calibration and disjoint stopped pitches and bow speeds.
-- [ ] RE24 Revisit `CORE10` after piano stage profiling. Retain both controls and holdouts, balance run order and preserve the two-second gate.
+- [ ] RE24 Revisit `CORE10` after piano stage profiling. Verify effective kit blocks of 2048 and 1024 during rendering and repeat the kit timings. Retain both controls and holdouts, balance run order and preserve the two-second gate.
 - [ ] RE25 Revisit `RE18` with pre-onset growth ratios and shuffled and ramp-only controls.
 - [ ] RE26 Revisit `RE19` with pressure-relative phase on independent and pooled grids, retaining all gates before RE11.
 - [ ] RE27 Revisit `RE21` with independently measured receiver transfer and disjoint registers and strike velocities.
@@ -288,7 +292,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] CORE07 Validate component provenance through assembly, request serialization, export, equipment selection and replay. [Verified](luthier2-lineage.md)
 - [x] CORE08 Pair detailed and playable guitar models. Time construction changes through studio playback against the original one-to-two-second target. [Refuted](luthier2-playback-budget.md)
 - [x] CORE09 Repeat the preview and detailed comparison on bowed playback with identical gesture controls. [Verified](luthier2-playback-budget.md)
-- [x] CORE10 Repeat on piano, bars and kit separately. Preserve independent state budgets, timing and held-out errors for each. [Refuted](luthier2-playback-fidelity.md)
+- [x] CORE10 Repeat on piano, bars and kit separately. Preserve independent state budgets, timing and held-out errors for each. [Refuted on piano, original kit control invalid](luthier2-playback-fidelity.md)
 - [x] CORE11 Test construction and replay for equipment lacking standalone modeling requests, including cello, bass and drums. [Verified](luthier2-playback-fidelity.md)
 - [ ] CORE12 Verify injected substitutes, fresh state, determinism, block invariance and unchanged legacy defaults for each adopted mechanism. [Partial coverage of 12 cases](luthier2-playback-coverage.md)
 

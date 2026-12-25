@@ -1,10 +1,12 @@
 # MOVE08, MOVE11, MOVE25 and P45a — which contacts need a free limb?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for synthetic actuator schedules and a reduced modal loss law.** Base `e5f0fa7`. [Player technique](luthier2-technique.md) motivates keeping authored frames separate from predicted contacts. [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) inspired independent touch position and pressure. No upstream source, coefficients, recordings or motion capture entered the study. The figures below are local numerical checks. The exercise makes no claim about human limits or a real drum's attenuation.
 
 ## Frozen comparison
 
-The [measurement](../../src/submediant/luthier_coordination_study.py) uses the [MOVE01 planner](luthier2-limb.md) on event-only triggers at 24 kHz. It keeps the initial right-hand cycle in MOVE25. A left tap with a subsequent hold and a pedal closure each occupy just one frame in the comparator. Preserve every requested event and assignment. The independent reference enumerates every allowed combination with pairwise interval tests. The [trial](../../src/submediant/luthier_coordination_trial.py) derives occupied intervals and predicts contact times in a diagnostic copy, then runs the existing planner in blocks of 1, 127, 512 and 8192 frames. No automatic retiming or playback changes.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_coordination_study.py) uses the [MOVE01 planner](luthier2-limb.md) on event-only triggers at 24 kHz. It keeps the initial right-hand cycle in MOVE25. A left tap with a subsequent hold and a pedal closure each occupy just one frame in the comparator. Preserve every requested event and assignment. The independent reference enumerates every allowed combination with pairwise interval tests. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_coordination_trial.py) derives occupied intervals and predicts contact times in a diagnostic copy, then runs the existing planner in blocks of 1, 127, 512 and 8192 frames. No automatic retiming or playback changes.
 
 Predict fewer incorrect feasibility decisions separately for hands, feet and joint timing. Require every assignment and first conflicting ID to agree across blocks. Require exact free frames, overlap and the complete joint timing vector. For P45a reduce incorrect modal rows and meet the absolute 1e−9 energy bound for every partial, including zero pressure. MOVE08 also requires P45a. Run one candidate.
 
@@ -25,7 +27,7 @@ The maximum absolute error was below 3.18e−13. After 75 ms of decay the unload
 
 ## Shared feet
 
-Close the hat at zero with the left foot. Keep pressure for 720 frames. The right foot strikes the first kick at frame 120. The left foot needs 720 additional frames to transfer to an independent secondary kick pedal. A co-located linked control needs zero transfer frames after releasing pressure. This declares the linkage capability without modeling its dynamics. Test secondary strikes at frames 719, 720, 1439 and 1440. The time still required was respectively 721, 720, 1 and 0 frames on separate pedals and 1, 0, 0 and 0 on the linked setup. [Injecting instant transfer](../../tests/test_luthier_coordination.py) refuted only MOVE11.
+Close the hat at zero with the left foot. Keep pressure for 720 frames. The right foot strikes the first kick at frame 120. The left foot needs 720 additional frames to transfer to an independent secondary kick pedal. A co-located linked control needs zero transfer frames after releasing pressure. This declares the linkage capability without modeling its dynamics. Test secondary strikes at frames 719, 720, 1439 and 1440. The time still required was respectively 721, 720, 1 and 0 frames on separate pedals and 1, 0, 0 and 0 on the linked setup. [Injecting instant transfer](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_coordination.py) refuted only MOVE11.
 
 ## Coordinated repetitions
 

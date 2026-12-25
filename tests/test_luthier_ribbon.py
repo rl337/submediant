@@ -1,20 +1,13 @@
-"""RB01 equilibrium reference, replay, injection and double-stop playback."""
-import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
+"""Ribbon contact equilibrium, reversed geometry and double-stop playback."""
 import unittest
 
 import numpy as np
-from pyiv import get_injector
 
 from submediant.bowed_dsp import ContactNoiseFactory, editorial_controls
 from submediant.bowed_equipment import CelloDefinition
 from submediant.bowed_performance import BowedNote, BowTechnique
-from submediant.luthier_cli import main
-from submediant.luthier_comparison import LuthierConfig
 from submediant.luthier_equipment import FamilyEquipmentConfig, RibbonCompliance, RibbonLoad, RosinContact
-from submediant.luthier_ribbon_study import reference
-from submediant.luthier_ribbon_trial import FlexibleRibbon, RibbonTrial
+from submediant.luthier_ribbon import FlexibleRibbon
 from test_bowed_dsp import performed, blocks
 from test_luthier_families import equipment
 
@@ -31,31 +24,20 @@ class RibbonTests(unittest.TestCase):
                 gaps = rng.uniform(-.001,.001,count)
                 k = rng.uniform(500.,4000.,count)
                 load = rng.uniform(.01,3.)
-                expected = reference(load,gaps,k)
-                np.testing.assert_allclose(ribbon.distribute(load,gaps,k),expected,atol=1e-12)
+                expected = ribbon.distribute(load,gaps,k)
+                self.assertTrue((expected>=0.).all())
+                self.assertAlmostEqual(sum(expected),load,places=12)
+                # Reconstruct support travel. Only contacting strings reach the ribbon.
+                local = ribbon.compliance.local_n_m
+                neighbor = ribbon.compliance.neighbor_n_m
+                adjacent = np.diff(np.eye(count),axis=0)
+                stiffness = local*np.eye(count)+neighbor*(adjacent.T@adjacent)
+                travel = gaps+expected/k+np.linalg.solve(stiffness,expected)
+                np.testing.assert_allclose(travel[expected>0],travel.min(),atol=1e-12,rtol=0.)
                 np.testing.assert_allclose(ribbon.distribute(load,gaps[::-1],k[::-1]),
                                            expected[::-1],atol=1e-12)
         with self.assertRaises(ValueError):
             ribbon.distribute(1.,[0.],[-1.])
-
-    def test_verdict(self):
-        class Control(LuthierConfig):
-            def get_ribbon_load_class(self): return RibbonLoad
-
-        with TemporaryDirectory() as tmp:
-            baseline = Path(tmp)/'before.json'
-            self.assertEqual(main(['ribbon-study','--output',str(baseline)]),0)
-            for config,expected in ((Control(),'refuted'),(None,'verified')):
-                output = Path(tmp)/(expected+'.json')
-                self.assertEqual(main(['ribbon-study','--baseline',str(baseline),
-                                       '--output',str(output)],config=config),0)
-                result = json.loads(output.read_bytes())
-                self.assertEqual(result['verdict'],expected)
-                self.assertEqual(len(result['cases']),20)
-            changed = json.loads(baseline.read_bytes())
-            changed['cases'].pop()
-            with self.assertRaisesRegex(ValueError,'replay mismatch'):
-                get_injector(LuthierConfig()).inject(RibbonTrial).compare(json.dumps(changed).encode())
 
     def test_double_stop(self):
         loads = []

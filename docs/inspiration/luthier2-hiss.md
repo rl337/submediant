@@ -1,5 +1,7 @@
 # RE09 — Does the measured direct residual transfer to new attacks?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 [XA22, RE12 and RE13](luthier2-dry-onset.md) tested dry timing across 604 attacks. The predictor failed the independent and pooled checks. RE11 awaits a qualified dry forecast.
 
 ## Frozen after XA21, before fresh capture
@@ -12,7 +14,7 @@ At each aim and hiss, require primary median absolute error improvement over mat
 
 ## Refuted on 96 fresh pairs
 
-The [baseline](../../src/submediant/luthier_hiss_study.py) saves 192 attack measurements and unchanged forecasts. The [trial](../../src/submediant/luthier_hiss_trial.py) uses only training shifts and predicted dry timing. All numbers below are median absolute errors in ms over 24 ramp and seed combinations per row. Each arrow compares matched output interpolation with the candidate. Secondary errors pool both secondary levels.
+The [baseline](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_hiss_study.py) saves 192 attack measurements and unchanged forecasts. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_hiss_trial.py) uses only training shifts and predicted dry timing. All numbers below are median absolute errors in ms over 24 ramp and seed combinations per row. Each arrow compares matched output interpolation with the candidate. Secondary errors pool both secondary levels.
 
 | Aim µm | Hiss | Primary 6 mm | Primary 10 mm | Secondary 6 mm | Secondary 10 mm | Signed lead |
 |---|---|---|---|---|---|---|

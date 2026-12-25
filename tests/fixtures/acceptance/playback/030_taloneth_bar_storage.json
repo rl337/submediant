@@ -1,0 +1,115 @@
+{
+  "id": "taloneth_bar_storage",
+  "archive": "luthier2_playback_fidelity",
+  "persona": "taloneth",
+  "title": "Keep each xylophone strike intact with smaller stored responses",
+  "description": "Taloneth plays two bars with hard rubber and rosewood mallets. He switches to compact storage and compares each complete strike against its original recording.",
+  "implementation": "CompactBarsConfig replaces the XylophoneKernelProvider through EquipmentStudio. PlaybackSessions observes each prepared kernel's sample width before the studio plays it.",
+  "validation": "For MIDI 69 and 76 with each mallet at velocity 0.45, require 64 then 32 bits per stored sample, distinct render IDs and exactly equal nonzero PCM. This checks CORE10 storage and sound independently of playback speed.",
+  "steps": [
+    {
+      "do": "compare_bars",
+      "with": {
+        "pitch": 69,
+        "velocity": 0.45,
+        "mallet": "hardrubber",
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_kernel_bits": {
+          "eq": 64
+        },
+        "candidate_kernel_bits": {
+          "eq": 32
+        },
+        "distinct_renders": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_bars",
+      "with": {
+        "pitch": 69,
+        "velocity": 0.45,
+        "mallet": "rosewood",
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_kernel_bits": {
+          "eq": 64
+        },
+        "candidate_kernel_bits": {
+          "eq": 32
+        },
+        "distinct_renders": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_bars",
+      "with": {
+        "pitch": 76,
+        "velocity": 0.45,
+        "mallet": "hardrubber",
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_kernel_bits": {
+          "eq": 64
+        },
+        "candidate_kernel_bits": {
+          "eq": 32
+        },
+        "distinct_renders": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_bars",
+      "with": {
+        "pitch": 76,
+        "velocity": 0.45,
+        "mallet": "rosewood",
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_kernel_bits": {
+          "eq": 64
+        },
+        "candidate_kernel_bits": {
+          "eq": 32
+        },
+        "distinct_renders": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

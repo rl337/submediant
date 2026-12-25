@@ -164,6 +164,7 @@ def snare(profile,seed,velocity,pitch,ghost,chunk):
 class AcousticPreparation:
     implementation_id='dot-acoustic-preparation-v1'
     """Injected compiler for coherent acoustic algorithm/profile pairs."""
+    render_dense_plate = staticmethod(dense_plate)
     def __init__(self,options: PreparationOptions): self.options=options
     def validate(self,profile):
         require(isinstance(profile,AcousticProfile),'Expected acoustic profile')
@@ -179,7 +180,7 @@ class AcousticPreparation:
         if velocity==0: return ExcitationParts.zeros(profile.frames)
         chunk=self.options.mode_block_frames
         if isinstance(profile,BandProbeProfile): return probe(profile,seed,velocity,brightness,chunk)
-        if isinstance(profile,DensePlateProfile): return dense_plate(profile,seed,velocity,brightness,chunk)
+        if isinstance(profile,DensePlateProfile): return self.render_dense_plate(profile,seed,velocity,brightness,chunk)
         if isinstance(profile,MembraneBandProfile): return membrane(profile,seed,velocity,pitch,chunk)
         if isinstance(profile,KickProfile): return kick(profile,seed,velocity,pitch,chunk)
         if isinstance(profile,SnareProfile): return snare(profile,seed,velocity,pitch,ghost,chunk)

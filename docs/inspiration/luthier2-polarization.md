@@ -1,5 +1,7 @@
 # XS06, XS07 and XS10 — Can pickup cancellation mimic a loss of energy?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen comparison on `134cd57`
 
 Agreement with independent synthetic targets only. On G01 course 2, prescribe two transverse fundamental components at 110 and 112 Hz. Launch 100 µJ kinetic energy at 0°, 45° or 90°. Compare amplitude decay constants 0 and 1/s over half a second at 24 kHz. Freeze the matrix exponential solution at seven instants for each axis before implementing a closed-form solver. Use the same modal mass for both axes. Assume fixed endpoints. No body feedback, pickup nonlinearity or postfilter. Stop after one candidate.
@@ -14,7 +16,7 @@ Tolerance for all channels is 1e−9 absolute after normalizing by launch speed,
 
 The [Pajupilli moving pickup](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1407-L1466) motivates common translation. The [PMS transverse states](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bowed_string.rs#L650-L700) and [bass observations](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/bass.rs#L1-L20) motivate separate energy and pickup measurements. Concept credit only. No external code, recordings or numerical targets were imported. The local [G01 course](../../src/submediant/guitar_scale.py) provides the mass and the [ukulele endpoint convention](../../src/submediant/ukulele_dsp.py) motivates a normalized force.
 
-The [reference](../../src/submediant/luthier_polarization_study.py) propagates each axis with a matrix exponential. For damped angular frequency ω, decay γ and modal coordinate q, use acceleration −(ω² + γ²)q − 2γv. The [trial](../../src/submediant/luthier_polarization_trial.py) evaluates q as initial velocity times exp(−γt) sin(ωt)/ω, then differentiates. Sum the kinetic and potential energies with modal mass μL/2 and stiffness mass × (ω² + γ²). Compare at frames 0, 37, 333, 3000, 6000, 9001 and 12000. Check energy balance on every frame.
+The [reference](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_polarization_study.py) propagates each axis with a matrix exponential. For damped angular frequency ω, decay γ and modal coordinate q, use acceleration −(ω² + γ²)q − 2γv. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_polarization_trial.py) evaluates q as initial velocity times exp(−γt) sin(ωt)/ω, then differentiates. Sum the kinetic and potential energies with modal mass μL/2 and stiffness mass × (ω² + γ²). Compare at frames 0, 37, 333, 3000, 6000, 9001 and 12000. Check energy balance on every frame.
 
 Pickup velocity is the mean over a rectangular aperture projected onto the unit diagonal, minus mount velocity along that direction. Compare a sine times a sinc with adaptive spatial quadrature. The auxiliary microphone reads delayed diagonal velocity scaled by inverse distance. Its fixed delay precision is half a frame per distance. It tests isolation and timing. No pressure, room response or distributed radiation is inferred.
 
@@ -32,7 +34,7 @@ Pickup velocity is the mean over a rectangular aperture projected onto the unit 
 
 **XS10.** For normalized displacement amplitude A, report displacement divided by A, force divided by tension × A/L, and velocity divided by A in s⁻¹. At one quarter length, the point and narrow aperture see a node while the endpoint force coefficient reaches 4π. At three eighths length, the point reaches −1. The aperture of width 1/16 length sees strong velocity a quarter period later. Widening to half the length cancels it. These results held at 1760 and 164.81 Hz. The largest discrepancy came from the one-sided reference slope at 1e−6 length. These are controlled mode observations. Ukulele and bass playback, modal losses, bending, gap-dependent fields and bridge loading remain untested here.
 
-[Injected controls](../../tests/test_luthier_polarization.py) using absolute velocity, suppressing displacement or discarding endpoint force each refuted exactly one task. Neither the analytical agreement nor the controls demonstrate an improvement in production playback.
+[Injected controls](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_polarization.py) using absolute velocity, suppressing displacement or discarding endpoint force each refuted exactly one task. Neither the analytical agreement nor the controls demonstrate an improvement in production playback.
 
 ## Replay
 

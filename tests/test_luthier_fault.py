@@ -1,7 +1,5 @@
-"""W01 failure retention, independent states and absolute-time candidate playback."""
-import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
+"""Absolute-time guitar condition switching and independent endpoint histories."""
+from dataclasses import replace
 import unittest
 
 import numpy as np
@@ -9,51 +7,60 @@ from pyiv import get_injector
 
 from submediant.audio_component import BlockOptions
 from submediant.guitar_candidate import GuitarCandidateFactory, GuitarPhysicsModel
-from submediant.luthier_cli import main
-from submediant.luthier_comparison import LuthierConfig
-from submediant.luthier_fault_study import AbruptSwitch, digest
-from submediant.luthier_fault_trial import FaultCandidateConfig, FaultChange, FaultTrial
+from submediant.luthier_fault import FaultCandidateConfig, FaultChange, SmoothSwitch
 from submediant.luthier_family_config import FamilyCandidateConfig
 from submediant.luthier_strings import InstrumentCondition
 from submediant.performance_model import Note
 
 
 class FaultTests(unittest.TestCase):
-    def test_evidence_and_live_bank(self):
-        with TemporaryDirectory() as tmp:
-            before,after = (Path(tmp)/name for name in ('before.json','after.json'))
-            main(['fault-study','--output',str(before)])
-            main(['fault-study','--baseline',str(before),'--output',str(after)])
-            result = json.loads(after.read_bytes())
-            self.assertEqual(result['verdict'],'refuted')
-            self.assertEqual(sum(row['passed'] for row in result['cases']),6)
-            evidence = json.loads(before.read_bytes())
-            evidence['cases'].pop()
-            with self.assertRaisesRegex(ValueError,'replay mismatch'):
-                get_injector(LuthierConfig()).inject(FaultTrial).compare(json.dumps(evidence).encode())
-
+    def test_live_switch_and_independent_endpoints(self):
         model = GuitarPhysicsModel()
-        p = result['protocol']
-        for row in result['cases']:
-            case = row['after']
-            with self.subTest(domain=case['domain'],string=case['string']):
-                class Study(FaultCandidateConfig):
+        frames = 6144
+        start, duration = 601, 480
+        clock = np.arange(frames)
+
+        class Abrupt(SmoothSwitch):
+            implementation_id = 'test.abrupt-switch'
+
+            def weights(self, frames, start, duration):
+                return (frames>=start).astype(float)
+
+        def bank(config):
+            return get_injector(config()).inject(GuitarCandidateFactory).create(model)
+
+        for condition in (InstrumentCondition(tuning=.8), InstrumentCondition(loss=.8),
+                          InstrumentCondition(exciter=.8), InstrumentCondition(noise=.8),
+                          InstrumentCondition(structure=.8)):
+            with self.subTest(condition=condition):
+                class Worn(FamilyCandidateConfig):
+                    def get_guitar_assembly(self):
+                        return replace(super().get_guitar_assembly(),condition=condition)
+
+                class Scheduled(FaultCandidateConfig):
                     def get_fault_change(self):
-                        return FaultChange(InstrumentCondition(**case['condition']),p['start'],p['transition_frames'])
-                bank = get_injector(Study()).inject(GuitarCandidateFactory).create(model)
-                string = case['string']
-                notes = (Note('probe',0,p['duration'],model.tuning[string-1],p['velocity'],f'string-{string}'),)
-                actual = bank.process(notes,{},p['frames']).outputs['out']
-                self.assertEqual(digest(actual),case['output_sha256'])
-                split = np.concatenate([b.outputs['out'] for b in bank.audio_blocks(
-                    notes,{},p['frames'],BlockOptions(337))])
+                        return FaultChange(condition,start,duration)
+
+                class Sudden(Scheduled):
+                    def get_fault_switch_class(self): return Abrupt
+
+                notes = (Note('probe',0,3600,model.tuning[0],.45,'string-1'),)
+
+                def render(component):
+                    return component.process(notes,{},frames).outputs['out']
+
+                original = render(bank(FamilyCandidateConfig))
+                target = render(bank(Worn))
+                self.assertFalse(np.array_equal(target,original))
+                component = bank(Scheduled)
+                actual = render(component)
+                weight = .5-.5*np.cos(np.pi*np.clip((clock-start)/duration,0.,1.))
+                np.testing.assert_array_equal(actual,original*(1-weight)+target*weight)
+                split = np.concatenate([b.outputs['out'] for b in component.audio_blocks(
+                    notes,{},frames,BlockOptions(337))])
                 np.testing.assert_array_equal(split,actual)
-                if case['domain']=='tuning':
-                    class Control(Study):
-                        def get_fault_switch_class(self): return AbruptSwitch
-                    control = get_injector(Control()).inject(GuitarCandidateFactory).create(model)
-                    self.assertEqual(digest(control.process(notes,{},p['frames']).outputs['out']),
-                                     row['before']['output_sha256'])
+                np.testing.assert_array_equal(render(bank(Sudden)),np.where(clock>=start,target,original))
+                np.testing.assert_array_equal(render(component),actual)
 
     def test_mint_bypass_and_validation(self):
         model = GuitarPhysicsModel()

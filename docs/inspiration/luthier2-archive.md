@@ -1,12 +1,14 @@
 # REF13 — Original calibration archive
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Identity check
 
 Use the SHA-256 anchors already published in the [R01 register](luthier2-sources.md#r01-internal-calibration) on `af8e8c6`. Reject a different ZIP before parsing. Require a unique and complete manifest, all payload digests, links from paired results to baseline, protocol, native renders, profiles and fitted renders, and the published source and preparation pairs. Independently repeat the recorded preparation and compare PCM samples exactly. Record any externally rebuilt source with its own digest, without replacing the frozen identity. These are archive checks only. Held-out response belongs to REF14.
 
 ## Verified on Linux
 
-The original `build/luthier2/Luthier2-private-R01.zip` was present in this workspace. It matched `232ae98c533e2b2855163d7e6c7b97d50555a36ce744d6142278ff9b4ae567b7`. All 30 payloads passed the manifest and all eight original and prepared hashes matched the register. The [audit](../../src/submediant/luthier_reference_archive.py) checks those pairs through the separately pinned baseline and protocol. Each prepared WAV contained 24,000 samples that matched independent polyphase preparation and rounding. No archive code runs during this check. The archive, captures and fitted observation profiles remain private and ignored by Git. The report contains no audio.
+The original `build/luthier2/Luthier2-private-R01.zip` was present in this workspace. It matched `232ae98c533e2b2855163d7e6c7b97d50555a36ce744d6142278ff9b4ae567b7`. All 30 payloads passed the manifest and all eight original and prepared hashes matched the register. The [audit](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reference_archive.py) checks those pairs through the separately pinned baseline and protocol. Each prepared WAV contained 24,000 samples that matched independent polyphase preparation and rounding. No archive code runs during this check. The archive, captures and fitted observation profiles remain private and ignored by Git. The report contains no audio.
 
 The [comparison inventory](luthier2-comparison-inventory.md) pins the four upstream engines. For the source rebuilds we checked the available source files against their pinned Git blobs, reviewed the archived hosts and compiled in a separate directory with GCC 14.2.0 and Rust 1.85.1. The first attempt reproduced the PMS cello, Pajupilli pluck and DustyTable empty groove byte for byte. The piano raw float32 file instead hashed to `039df7b758287cdd68d752cf11c8af272d5a6725656411f1450d1a5a0798f7e3`. Preserve that case as a new capture. Its fitted error was never used to change the R01 result.
 

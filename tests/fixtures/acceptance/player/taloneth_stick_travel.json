@@ -1,0 +1,203 @@
+{
+  "id": "taloneth_stick_travel",
+  "archive": "luthier2_reach",
+  "persona": "taloneth",
+  "title": "Find the earliest return of a drumstick",
+  "description": "Taloneth asks each hand to repeat a snare stroke or reach a floor tom in four different positions. He checks the last impossible frame and the first possible frame for each distance.",
+  "implementation": "LimbPlanner uses the injected StraightReach policy from submediant.player_reach with 480 recovery frames and 3000 mm/s straight travel at 24 kHz.",
+  "validation": "Require minimum gaps of 480, 1680, 2880, 4080 and 1866 frames for the repeat, near, control, far and diagonal layouts. A premature second strike must fail. Use the frozen MOVE02 hand pairs for both mirrored layouts across widths 1, 127 and 4096. Preserve authored inputs. This tests scheduling arithmetic only.",
+  "steps": [
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 579,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 579,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 580,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "RH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 580,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH LH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 1779,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [90,120,0],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 1779,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-90,120,0],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 1780,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [90,120,0],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "RH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 1780,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-90,120,0],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH LH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 2979,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [300,0,0],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 2979,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-300,0,0],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 2980,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [300,0,0],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "RH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 2980,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-300,0,0],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH LH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 2981,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [300,0,0],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "RH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 2981,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-300,0,0],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH LH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 2980,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [360,0,270],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 2980,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-360,0,270],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 4179,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [360,0,270],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 4179,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-360,0,270],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 4180,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [360,0,270],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "RH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 4180,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-360,0,270],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH LH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 1965,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [100,100,100],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 1965,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-100,100,100],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "second"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "RH"},
+        {"event": {"type": "drum","id": "second","frame": 1966,"piece": "floor-tom","velocity": 0.7},"reachable": ["RH","LH"],"occupied_frames": 480,"position_mm": [100,100,100],"required": "RH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "RH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 4096], "speed_mm_s": 3000, "demands": [
+        {"event": {"type": "drum","id": "first","frame": 100,"piece": "snare","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [0,0,0],"required": "LH"},
+        {"event": {"type": "drum","id": "second","frame": 1966,"piece": "floor-tom","velocity": 0.7},"reachable": ["LH","RH"],"occupied_frames": 480,"position_mm": [-100,100,100],"required": "LH"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH LH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    }
+  ]
+}

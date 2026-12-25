@@ -1,5 +1,7 @@
 # RE21 and RE22 — Smooth observation transfer
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen before new controls
 
 [REF20](luthier2-reference-controls.md) qualified a stationary estimator on synthetic spectra. Predict that applying it to each frozen R01 correction transfers to every fresh control. Keep the [REF14 protocol](luthier2-holdouts.md) including its 15% relative reduction in normalized shape error against dry per event. Additionally require no increase against the unchanged filtered error per event. Report full magnitude separately. No tuning, selection, timing change or excluded events. Compare to both dry and the previous filter before implementing the replacement. Evaluate at 5 Hz spacing using a 4800-point FFT of the archived impulse response, floor magnitude at 1e−8 before dB conversion, retain REF20's median and Gaussian settings, reconstruct symmetric zero-phase taps at lags −1024 through 1024 and compensate delay as in REF14.
@@ -33,7 +35,7 @@ All guitar controls improved against dry but course 2 fret 4 missed 15%, and thr
 
 ## Replay
 
-Use the same pinned checkouts and table as [REF14](luthier2-holdouts.md). [The host](../../scripts/luthier2_holdout.cc) calls Pajupilli's fret API only for a nonzero fret. The [capture script](../../scripts/luthier2_transfer.sh) repeats in fresh processes. [Measurement](../../src/submediant/luthier_smooth_transfer_study.py) checks the archive, paired captures and pinned digests. [The trial](../../src/submediant/luthier_smooth_transfer_trial.py) freezes one envelope per family. Keep captures and R01 private.
+Use the same pinned checkouts and table as [REF14](luthier2-holdouts.md). [The host](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_holdout.cc) calls Pajupilli's fret API only for a nonzero fret. The [capture script](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_transfer.sh) repeats in fresh processes. [Measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_smooth_transfer_study.py) checks the archive, paired captures and pinned digests. [The trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_smooth_transfer_trial.py) freezes one envelope per family. Keep captures and R01 private.
 
 ```sh
 d=build/luthier2/RE21

@@ -1,0 +1,131 @@
+{
+  "id": "taloneth_jet_aim",
+  "archive": "luthier2_offset",
+  "persona": "taloneth",
+  "title": "Recover the direction of a displaced air jet",
+  "description": "Taloneth deflects a jet equally to either side of its starting point. He repeats the pair with the jet centered and displaced in either direction, then changes the gain to check whether the inferred aim stays correct.",
+  "implementation": "JetAperture.transfer and JetAperture.offset_from_pair in submediant.wind_acoustics observe static deflections and infer their signed bias at known scale.",
+  "validation": "For the P69a hyperbolic tangent response, require zero idle flow, zero even response at center and opposite even signs for opposite offsets. Recover the normalized offset within 1e−12. This excludes filter history and the cubic law.",
+  "steps": [
+    {
+      "do": "jet_deflection",
+      "with": {
+        "scale": 1.0,
+        "offset": 0.0,
+        "displacement": 0.5,
+        "gain": 1.0
+      },
+      "expect": {
+        "idle": {
+          "eq": 0
+        },
+        "even": {
+          "eq": 0
+        },
+        "offset_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "jet_deflection",
+      "with": {
+        "scale": 1.0,
+        "offset": 0.2,
+        "displacement": 0.5,
+        "gain": 1.0
+      },
+      "expect": {
+        "idle": {
+          "eq": 0
+        },
+        "even": {
+          "lt": 0
+        },
+        "offset_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "jet_deflection",
+      "with": {
+        "scale": 1.0,
+        "offset": -0.2,
+        "displacement": 0.5,
+        "gain": 1.0
+      },
+      "expect": {
+        "idle": {
+          "eq": 0
+        },
+        "even": {
+          "gt": 0
+        },
+        "offset_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "jet_deflection",
+      "with": {
+        "scale": 0.5,
+        "offset": 0.0,
+        "displacement": 0.5,
+        "gain": 2.0
+      },
+      "expect": {
+        "idle": {
+          "eq": 0
+        },
+        "even": {
+          "eq": 0
+        },
+        "offset_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "jet_deflection",
+      "with": {
+        "scale": 0.5,
+        "offset": 0.2,
+        "displacement": 0.5,
+        "gain": 2.0
+      },
+      "expect": {
+        "idle": {
+          "eq": 0
+        },
+        "even": {
+          "lt": 0
+        },
+        "offset_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "jet_deflection",
+      "with": {
+        "scale": 0.5,
+        "offset": -0.2,
+        "displacement": 0.5,
+        "gain": 2.0
+      },
+      "expect": {
+        "idle": {
+          "eq": 0
+        },
+        "even": {
+          "gt": 0
+        },
+        "offset_error": {
+          "lte": 1e-12
+        }
+      }
+    }
+  ]
+}

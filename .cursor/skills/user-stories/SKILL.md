@@ -9,48 +9,33 @@ description: >-
 
 # User stories
 
-User stories are **documentation and acceptance**. Prefer tracing library or
-product behavior to a story — unit tests alone are not enough for user-facing
-paths.
+A story is a persona completing one observable task. Write the walk and its
+acceptance steps together. Use [existing personas](../../../docs/personas.md).
+Skip this workflow for internal edits with no behavior change.
 
-## Shape
+## Authoring
 
-Each story should capture:
+For Luthier2 edit one JSON stage under `tests/fixtures/acceptance/<suite>/`.
+See [a studio example](../../../tests/fixtures/acceptance/playback/010_taloneth_ride_blocks.json).
+Name a stable lowercase `id`, `persona` slug and a short outcome in `title`.
+Use `archive` for the owning [historical ID](../../../docs/requirements/stories/luthier2-experiments.md).
+One archive entry may need multiple independent stages.
 
-| Field | Purpose |
-|-------|---------|
-| `id` | Stable slug (`fangore_compound_grants`) |
-| `persona` | Who cares (operator, app developer, end user, …) |
-| `title` | Short outcome |
-| `narrative` | PM-facing prose — features, not module paths |
-| `implementation` | Modules/surfaces that fulfill it |
-| `validation` | How it is proven (tests, fixtures, manual) |
+- **Description** walks through the starting situation, action and observable
+  outcome in plain language. Keep flags, code names and paths out of the narrative.
+- **Implementation** identifies the current operations, modules, injected
+  services and controls that fulfill the claim.
+- **Validation** states the proof, units, tolerances, adverse cases and limits.
+  Name any additional fixture or unit checks. Keep executable `steps` alongside it.
 
-Store structured stories under something like `tests/fixtures/.../stories/` or
-`docs/requirements/stories/` and generate a human guide if the project grows
-enough copies that hand-editing diverges.
+Use the [acceptance tests skill](../acceptance-tests/SKILL.md) to implement
+and run the steps, regenerate the guide and detect drift. Never hand-edit the
+generated guide. Preserve original revisions, attribution and refutations.
+If private evidence is unavailable, mark that comparison unverified and track
+the gap. A narrower executable claim may stand on its own.
 
-## Narrative rules
-
-- Literal English for a non-technical reader.
-- No CamelCase APIs, file paths, or CLI flags as the primary explanation.
-- Cross-link other story ids; put URLs in footnotes, not the narrative body.
-
-## Workflow
-
-```text
-Story task:
-- [ ] 1. Name persona + story id
-- [ ] 2. Write narrative (outcome + constraints)
-- [ ] 3. Point implementation at real modules
-- [ ] 4. Point validation at real tests/fixtures
-- [ ] 5. Keep twin docs/fixtures in sync if the project generates a guide
-- [ ] 6. For significant design/story changes, run fresh-context-review
-- [ ] 7. For material skill rewrites that stories depend on, use skill-eval-gate
-```
-
-Significant specs: `.cursor/skills/fresh-context-review/`. Skill maintenance
-evals: `.cursor/skills/skill-eval-gate/`.
-
-Derived projects may add named personas and a generator (see MechaHarness) once
-the suite needs it — do not invent personas until there is more than one story.
+Outside Luthier2 follow the owning suite's conventions. Keep stable IDs,
+description, implementation and validation together. Link [requirements stories](../../../docs/requirements/stories/)
+to actual checks and keep existing fixtures synchronized. Significant story or
+design changes use [fresh review](../fresh-context-review/SKILL.md).
+Material skill changes use the [evaluation gate](../skill-eval-gate/SKILL.md).

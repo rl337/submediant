@@ -1,10 +1,12 @@
 # WIND01 · Passive cylinder impedance
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for three ideal cylinders.** Doubling radius reduced absolute input impedance fourfold without moving the peaks. Increasing length by 25% instead shifted all three peaks down by 20%. This verifies agreement with an analytical limit. No existing instrument improved in this test.
 
 ## Frozen question and measurement
 
-Following [LUT-10](../requirements/luthier.md#lut-10--luthier2-experiments), the [measurement](../../src/submediant/luthier_bore_study.py) and synthetic reference were frozen before implementing the [transfer matrix](../../src/submediant/luthier_bore_trial.py). No native wind player was required. [SlideGuide](luthier2-sources.md#slideguide) motivated the area control and the [column audit](luthier2-sources.md#brass-geometry-and-response-data) motivated checking the full complex response. All generated numbers are local. No external table or implementation was imported.
+Following [LUT-10](../requirements/luthier.md#lut-10--luthier2-experiments), the [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_bore_study.py) and synthetic reference were frozen before implementing the [transfer matrix](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_bore_trial.py). No native wind player was required. [SlideGuide](luthier2-sources.md#slideguide) motivated the area control and the [column audit](luthier2-sources.md#brass-geometry-and-response-data) motivated checking the full complex response. All generated numbers are local. No external table or implementation was imported.
 
 At the inlet measure pressure divided by inward volume flow in Pa s/m³. Use exp(+iωt), density 1.2 kg/m³ and sound speed 344 m/s. The ideal tube has no wall loss. The outlet absorbs energy with pressure reflection −0.8, avoiding singular poles. The independent traveling-wave reference uses Z₀ = ρc/(πr²), R = −0.8 exp(−2ikL) and Z = Z₀(1+R)/(1−R). At a quarter wavelength the ratio Z/Z₀ is 9 and at half a wavelength it is 1/9. The candidate instead propagates terminal pressure and flow from a resistive load Z₀/9. The load scales with area so the reflection stays fixed.
 
@@ -20,7 +22,7 @@ Errors below are maxima across direct evaluation and all three column round trip
 | 0.4300 | 0.016 | 200, 600, 1000 | 3.629e−8 | 7.869e−15 |
 | 0.5375 | 0.008 | 160, 480, 800 | 6.340e−8 | 7.039e−15 |
 
-Area ratio error was zero. Missing conventions were rejected. The [negative control](../../tests/test_luthier_bore.py) conjugated the response, preserving all magnitudes and peak locations, and failed the phase comparison. A changed reference sample prevented publication of a verdict.
+Area ratio error was zero. Missing conventions were rejected. The [negative control](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_bore.py) conjugated the response, preserving all magnitudes and peak locations, and failed the phase comparison. A changed reference sample prevented publication of a verdict.
 
 ## Replay
 

@@ -1,5 +1,7 @@
 # MOVE01 — Can the drummer meet each contact?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for twelve synthetic layouts and event sequences.** Six were feasible,
 five had conflicts and one lacked reach information. All twelve passed Rock v2
 event validation. Playback has no limb verdict. The study leaves authored events
@@ -12,7 +14,7 @@ Following the [technique proposal](luthier2-technique.md) and
 whether holding limbs through recovery detects otherwise valid conflicts and
 preserves an alternative missed by right-first greedy assignment.
 
-Before implementing the planner, [measurement](../../src/submediant/luthier_limb_study.py)
+Before implementing the planner, [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_limb_study.py)
 froze native MusicalPart ordering and RockDrumKitDefinition validation, then a
 greedy allocation and an independent exhaustive reference. Each fixture names
 reachable limbs per event, any compulsory limb and the interval occupied.
@@ -34,7 +36,7 @@ event-valid conflict and recovery of the greedy miss on the restricted snare.
 
 ## Intervention and results
 
-The [planner](../../src/submediant/luthier_limb_trial.py) keeps every viable
+The [planner](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_limb_trial.py) keeps every viable
 prefix with its own limb availability map. It discards a prefix as soon as
 the next event cannot extend it. Availability persists across absolute-frame
 blocks. The study stops if the frontier exceeds 4096 allocations.
@@ -76,5 +78,5 @@ luthier limb-study --baseline build/luthier2/MOVE01/baseline.json --output build
 | Baseline | `11bbd983b491bc660d6dec1f47bd96926fe3f7633ecf25d69ca37341ba955398` |
 | Trial | `cb1844b5de446f9646be643c2fabc5f6e67bd978350cbc7b6ac8c56d8ed6faee` |
 
-[Tests](../../tests/test_luthier_limb.py) cover the native command, an injected
+[Tests](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_limb.py) cover the native command, an injected
 first-fit failure, release boundaries, compulsory limbs and tampered evidence.

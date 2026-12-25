@@ -1,5 +1,7 @@
 # REF14 and REF16 — Do the original observation filters transfer?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen before capture on 97972f5
 
 The [R01 archive](luthier2-archive.md) pins four private observation profiles. Keep all taps and matched development controls unchanged. Require byte identity of each rebuilt development source, prepared audio and filtered calibration replay. Reject missing, duplicate or changed captures. Run two independent upstream processes per control. No fit, selection, alignment, tuning, added room or substitution. One report per instrument. Judge every held-out case separately and require all in a family to pass.
@@ -45,7 +47,7 @@ IR02–05 reproduced the four calibration cases exactly. Five of fourteen held-o
 
 ## Private replay
 
-The [inventory](luthier2-comparison-inventory.md) credits the pinned projects and records reuse constraints. The [capture host](../../scripts/luthier2_holdout.cc) calls upstream APIs. The [native voices](../../src/submediant/luthier_reference_voices.py) reproduce the private R01 controls using Submediant types. The [trial](../../src/submediant/luthier_holdout_trial.py) applies the original 2049 taps downstream with 1024 samples of delay compensation. Only source digests, code and measurements belong in Git. Keep all 54 target, dry and filtered WAVs private.
+The [inventory](luthier2-comparison-inventory.md) credits the pinned projects and records reuse constraints. The [capture host](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_holdout.cc) calls upstream APIs. The [native voices](../../src/submediant/luthier_reference_voices.py) reproduce the private R01 controls using Submediant types. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_holdout_trial.py) applies the original 2049 taps downstream with 1024 samples of delay compensation. Only source digests, code and measurements belong in Git. Keep all 54 target, dry and filtered WAVs private.
 
 Start with the [verified archive and REF15 builds](luthier2-archive.md), including the generated piano table, g++ 14.2.0 and rustc 1.85.1. Run from the repository root with fresh destinations.
 

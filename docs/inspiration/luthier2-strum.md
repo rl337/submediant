@@ -1,8 +1,10 @@
 # MOVE13 and MOVE14 — Pick position and recovery
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified in two separate numerical fixtures.** [STR01](luthier2-hand.md) supplies the signed displacement meter, G01 course geometry and two fixed picking policies. [Pajupilli’s guitar](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1096-L1127) motivated finite pick compliance and [STR02](luthier2-landing.md) the spring scale. All trajectories, material hypotheses and targets here are local. There are no upstream samples, human observations or playback changes.
 
-The [measurement](../../src/submediant/luthier_strum_study.py) freezes both comparators on base `e5f0fa7` before the [trial](../../src/submediant/luthier_strum_trial.py). Stop after one candidate per question. Keep position and impulse experiments separate because tension changes the work needed for a specified displacement.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_strum_study.py) freezes both comparators on base `e5f0fa7` before the [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_strum_trial.py). Stop after one candidate per question. Keep position and impulse experiments separate because tension changes the work needed for a specified displacement.
 
 ## MOVE13 — Equal work at four hand positions
 
@@ -24,7 +26,7 @@ Require every impulse within 1e−10 N s of the retained-state reference, first 
 
 ## Replay
 
-Use fresh paths for each run. The [tests](../../tests/test_luthier_strum.py) exercise the CLI, altered evidence and both injected controls.
+Use fresh paths for each run. The [tests](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_strum.py) exercise the CLI, altered evidence and both injected controls.
 
 ```sh
 python scripts/instrument_study.py luthier strum-study --output build/luthier2/MOVE14/before.json

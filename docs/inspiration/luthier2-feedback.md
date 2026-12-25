@@ -1,8 +1,10 @@
 # AIR09 — Two-operator feedback across host partitions
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Frozen prediction.** For 4096 numeric samples, compare a 223-bin carrier and 31-bin modulator using phase modulation in cycles. Ratio is 10 log10 of power in the four bins ±31 and ±62 from the carrier divided by carrier power, rectangular DFT. A continuous two-sample feedback history with an independent 64-step gain clock must improve mean absolute ratio error against pinned Pajupilli over history cleared per host block. Require errors below 0.001 dB in all partitions with feedback enabled, zero-feedback output within 1e−10 of direct evaluation, and byte-identical state trajectories across host partitions. Hold routing fixed. Separately disable gain interpolation to check cadence sensitivity. For the fixed-level isolated carrier require exact phase at two retriggers in both reset and free mode within 1e−12 cycles.
 
-**Verified for the isolated operator pair.** The [measurement](../../src/submediant/luthier_feedback_study.py) freezes a local block-reset comparator. Existing chip and Wiggle paths have no equivalent feedback graph and remain unchanged. The [trial](../../src/submediant/luthier_feedback_trial.py) keeps state across host calls. These are numerical observations only. We used no factory voice data or recordings.
+**Verified for the isolated operator pair.** The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_feedback_study.py) freezes a local block-reset comparator. Existing chip and Wiggle paths have no equivalent feedback graph and remain unchanged. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_feedback_trial.py) keeps state across host calls. These are numerical observations only. We used no factory voice data or recordings.
 
 ## P28a — Feedback memory
 

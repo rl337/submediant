@@ -1,0 +1,43 @@
+{
+  "id": "taloneth_simultaneous_hits",
+  "archive": "luthier2_limb",
+  "persona": "taloneth",
+  "title": "Identify a part that needs a second drummer",
+  "description": "Taloneth lines up a snare, ride, kick and hi-hat closure. He adds a floor tom at the same instant, then makes another drummer available for that strike.",
+  "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
+  "validation": "Expect both hand orders for four contacts, a conflict at the fifth and both orders again with the additional player. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
+  "steps": [
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 512, 4096], "demands": [
+        {"event": {"id": "s","frame": 0,"piece": "snare","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 480},
+        {"event": {"id": "r","frame": 0,"piece": "ride","velocity": 0.6,"type": "cymbal"},"reachable": ["RH","LH"],"occupied_frames": 480},
+        {"event": {"id": "k","frame": 0,"piece": "kick","velocity": 0.8,"type": "drum"},"reachable": ["RF"],"occupied_frames": 480,"required": "RF"},
+        {"event": {"id": "h","frame": 0,"piece": "hi-hat","state": "closed","type": "hat"},"reachable": ["LF"],"occupied_frames": 4800,"required": "LF"}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LF LH RH RF | LF RH LH RF"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 512, 4096], "demands": [
+        {"event": {"id": "s","frame": 0,"piece": "snare","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 480},
+        {"event": {"id": "r","frame": 0,"piece": "ride","velocity": 0.6,"type": "cymbal"},"reachable": ["RH","LH"],"occupied_frames": 480},
+        {"event": {"id": "k","frame": 0,"piece": "kick","velocity": 0.8,"type": "drum"},"reachable": ["RF"],"occupied_frames": 480,"required": "RF"},
+        {"event": {"id": "h","frame": 0,"piece": "hi-hat","state": "closed","type": "hat"},"reachable": ["LF"],"occupied_frames": 4800,"required": "LF"},
+        {"event": {"id": "t","frame": 0,"piece": "floor-tom","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 480}
+      ]},
+      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "t"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    },
+    {
+      "do": "assign_limbs",
+      "with": {"blocks": [1, 127, 512, 4096], "demands": [
+        {"event": {"id": "s","frame": 0,"piece": "snare","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 480},
+        {"event": {"id": "r","frame": 0,"piece": "ride","velocity": 0.6,"type": "cymbal"},"reachable": ["RH","LH"],"occupied_frames": 480},
+        {"event": {"id": "k","frame": 0,"piece": "kick","velocity": 0.8,"type": "drum"},"reachable": ["RF"],"occupied_frames": 480,"required": "RF"},
+        {"event": {"id": "h","frame": 0,"piece": "hi-hat","state": "closed","type": "hat"},"reachable": ["LF"],"occupied_frames": 4800,"required": "LF"},
+        {"event": {"id": "t","frame": 0,"piece": "floor-tom","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH","P2-RH"],"occupied_frames": 480}
+      ]},
+      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LF LH RH RF P2-RH | LF RH LH RF P2-RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+    }
+  ]
+}

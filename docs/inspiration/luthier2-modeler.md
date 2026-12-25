@@ -1,5 +1,7 @@
 # Which physical mechanisms reach the candidate?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 See the [instrument family review](luthier2-review.md) for the next proposed comparisons and their upstream sources.
 
 The [offline modeler](../../src/submediant/physical_modeler.py) dispatches
@@ -29,7 +31,7 @@ fret five share all modal parameters. In the new example their second
 partials are 220.032 and 220.106 Hz respectively. The pickup also samples
 different parts of their standing waves.
 
-[Measurement](../../src/submediant/luthier_scale_study.py) froze the
+[Measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_scale_study.py) froze the
 unchanged bank on all six strings at frets 0, 5, 12 and 24. The first
 six modes are compared with a discrete second-difference operator for
 tension and its square for bending. Doubling the mesh from 65,536 to
@@ -41,7 +43,7 @@ sinc. The target uses the same authored loss law. Baseline SHA-256
 [Intervention](../../src/submediant/guitar_scale.py) uses continuous pinned
 modes. For wave number k, angular frequency squared is
 `(T k² + EI k⁴) / μ`. Bending loss scales with the fraction of energy in
-bending. See the [decision code](../../src/submediant/luthier_scale_trial.py).
+bending. See the [decision code](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_scale_trial.py).
 
 | Check | Required in every case | Observed |
 |---|---:|---:|
@@ -58,7 +60,7 @@ whether those stiffnesses fit real strings.
 
 ## G02 — where does the energy go?
 
-[Measurement](../../src/submediant/luthier_loading_study.py) froze G01
+[Measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_loading_study.py) froze G01
 without bridge loading. For every string, frets 0, 5 and 12 and the first
 eight partials, the target solves real sine and cosine coordinates of
 three driven dampers. Average dissipated power divided by twice the
@@ -67,7 +69,7 @@ samples from 128 to 256 must change the result by less than 1e-10 /s.
 Baseline SHA-256
 `ba1d20a9b7a80e97a0273df6c5340f08f54dc07b1f13728ef9038fd9b3d90d66`.
 
-[Intervention](../../src/submediant/luthier_loading_trial.py) evaluates
+[Intervention](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_loading_trial.py) evaluates
 the real part of bridge mobility at each modal frequency. In the example,
 the open A fundamental loses an extra 6.318 /s, its second partial
 0.056 /s and its third 1.653 /s. Their predicted 60 dB decay times are

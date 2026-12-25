@@ -57,12 +57,14 @@ Preserve provenance, rights, units, preparation, hashes and uncertainty. Report
 paired deltas, failures and a scoped verdict. Keep exploratory probes separate.
 
 Start Luthier2 work from the [investigation plan](../../../docs/inspiration/luthier2-plan.md).
-See the [native study index](../../../docs/guides/luthier2.md#foundation-studies) and [batch skill reviews](../../../docs/guides/luthier2.md#batch-skill-reviews).
+See the [experiment stories and replay revisions](../../../docs/requirements/stories/luthier2-experiments.md) and [batch skill reviews](../../../docs/guides/luthier2.md#batch-skill-reviews).
 When authorized, dispatch independent subagents early for related investigations.
 Give each a separate question, fixed base and isolated workspace or file scope.
 Keep references and baselines independent of candidate edits. One integrator
 owns shared files and links each completed checkbox to the evidence.
-Add a matching plan item for each new gap or ranked trial.
+Add a matching plan item for each new gap or ranked trial. Use the
+[acceptance tests skill](../acceptance-tests/SKILL.md) to prove supported
+behavior independently of historical research verdicts.
 
 For Luthier2 research, update the [project and reference register](../../../docs/inspiration/luthier2-sources.md)
 with each discovery. Keep the pinned source, description, findings, each
@@ -72,14 +74,14 @@ data and limitations there and include the update in the study commit.
 Apply LUT-11 when adopting external ideas. Record project, revision, mechanism,
 local owner and limits in docs/guides/luthier2.md. Use Submediant types and
 typed constructor dependencies through the owning Config. Test replacement
-through real execution, fresh state and unchanged defaults. Run family-study
-and hammer-study with --help first. Distinguish measurement-only paths from
+through real execution, fresh state and unchanged defaults. Check `list --json`
+and `compare --help`. Replay archived commands in their pinned checkout. Distinguish measurement-only paths from
 studio implementations and preserve the exact saved comparator.
 
 For dimensional physical-guitar requests (PMO-15), start from
 `examples/instruments/modeler-stiff-guitar.json`. Keep the six courses in
 string order. Check equal pitches across different voices, open tension,
-fixed pickup extent and a zero-shape bridge control. Run `scale-study`
-and `loading-study` with fresh output files. Verify modeler build, audit
+fixed pickup extent and a zero-shape bridge control. See the archived G01
+and G02 stories for replay with fresh output files. Verify modeler build, audit
 and fresh candidate playback. Distinguish bending loss and local energy
 transfer from body radiation. See [PMO-15](../../../docs/requirements/physical-modeler.md).

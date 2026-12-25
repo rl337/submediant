@@ -1,46 +1,17 @@
-"""P01 finite-width geometry, equipment injection and frozen comparison."""
+"""Finite-width bridge geometry and equipment injection."""
 from dataclasses import replace
-import json
-from pathlib import Path
-from tempfile import TemporaryDirectory
 import unittest
 
 import numpy as np
-from pyiv import get_injector
 
 from submediant.equipment_dsp import CedarFactory
 from submediant.luthier_bridge import BridgeAssembler, BridgeString, Soundboard
-from submediant.luthier_cli import main
-from submediant.luthier_comparison import LuthierConfig
 from submediant.luthier_equipment import FamilyEquipmentConfig
-from submediant.luthier_panel_trial import FiniteWidthBridge, PanelTrial
+from submediant.luthier_panel import FiniteWidthBridge
 from test_luthier_families import equipment
 
 
 class PanelTests(unittest.TestCase):
-    def test_verdict_and_replay(self):
-        class Control(LuthierConfig):
-            def get_finite_width_bridge_class(self): return BridgeAssembler
-
-        with TemporaryDirectory() as tmp:
-            baseline = Path(tmp)/'before.json'
-            self.assertEqual(main(['panel-study','--output',str(baseline)]),0)
-            for config,expected in ((Control(),'refuted'),(None,'verified')):
-                output = Path(tmp)/(expected+'.json')
-                self.assertEqual(main(['panel-study','--baseline',str(baseline),
-                                       '--output',str(output)],config=config),0)
-                result = json.loads(output.read_bytes())
-                self.assertEqual(result['verdict'],expected)
-                self.assertEqual(len(result['cases']),4)
-                if config is None:
-                    self.assertEqual(result['shift_cases'],3)
-                    for row in result['cases']:
-                        self.assertLess(row['after']['relative_error'],1e-10)
-            changed = json.loads(baseline.read_bytes())
-            changed['cases'][1]['peak_hz'] += .25
-            with self.assertRaisesRegex(ValueError,'replay mismatch'):
-                get_injector(LuthierConfig()).inject(PanelTrial).compare(json.dumps(changed).encode())
-
     def test_equipment_and_geometry(self):
         class Workshop(FamilyEquipmentConfig):
             def get_bridge_assembler_class(self): return FiniteWidthBridge

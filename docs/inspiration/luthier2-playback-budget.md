@@ -1,5 +1,7 @@
 # CORE08 and CORE09 — Construction changes through studio playback
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen on 97972f5
 
 The [original two-second target](luthier2-physical-modeling-families.md) and [CORE01](luthier2-preview.md) motivate reducing body state while preserving an audible edit. Use synthetic single events, local Submediant equipment and a default master mixer at 24 kHz. Hold the same authored and resolved event in every comparison. One trial per family, no tuning.
@@ -15,7 +17,7 @@ Use three independent sessions per setting in a warmed Python process. Include f
 
 [Resonant Grand](luthier2-sources.md#resonant-grand) motivated distinct model budgets. [CORE01](luthier2-preview.md) supplied the shared selection strategy. The local [bridge](../../src/submediant/luthier_strings.py) couples the six string pairs of transverse coordinates to the panel and air. Its response joins the calibrated dry Cedar output. The cello uses the [passive body](../../src/submediant/bowed_dsp.py) after the same harmonic source and [bristle contact](../../src/submediant/luthier_equipment.py). A shifted body mode is an effective parameter, without a claim of a corresponding measured material change.
 
-The [measurement](../../src/submediant/luthier_playback_budget_study.py) records SHA-256 of the complete WAV, render identity, resolved notes including bow gesture and implementation environment. Timings are monotonic nanoseconds. The report includes the native attack and partial-band diagnostics computed on PCM16 divided by 32768 outside the timing window. The fundamental and first four nominal harmonic ratios identify analysis neighborhoods only. Whole-signal and edit errors use the entire PCM vector, including release. The edit error divides the norm of the difference between preview and detailed changes by the norm of the detailed change. A response dominated by unchanged dry sound can have small whole-signal error yet fail this test.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_playback_budget_study.py) records SHA-256 of the complete WAV, render identity, resolved notes including bow gesture and implementation environment. Timings are monotonic nanoseconds. The report includes the native attack and partial-band diagnostics computed on PCM16 divided by 32768 outside the timing window. The fundamental and first four nominal harmonic ratios identify analysis neighborhoods only. Whole-signal and edit errors use the entire PCM vector, including release. The edit error divides the norm of the difference between preview and detailed changes by the norm of the detailed change. A response dominated by unchanged dry sound can have small whole-signal error yet fail this test.
 
 ## Results
 

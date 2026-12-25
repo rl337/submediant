@@ -1,5 +1,7 @@
 # REF12 — Historical evidence eligibility
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Audit policy on f83f0a8
 
 Preserve the checked-in partitions and checksums. Verify disjointness within each original experiment, keep earlier inconclusive trials visible and require exact consistency between the registered controls and stored results. Distinguish same-take channels and cross-protocol reuse from independent evidence. Reject source drift. Use only checked-in measurements and metadata. No external audio, retuning, corpus decoding, new holdout selection or changes to prior reports.
@@ -51,4 +53,4 @@ mkdir -p build/luthier2/REF12
 PYTHONPATH=src OPENBLAS_NUM_THREADS=1 python scripts/luthier2_legacy_evidence.py >build/luthier2/REF12/replay.json
 ```
 
-The [audit](../../scripts/luthier2_legacy_evidence.py) emits all eleven source digests and rejects changes against the manifest at `f83f0a8`. SHA-256 over the sorted path-to-digest JSON mapping with Python default spacing was `31975cb935952f609d88a1680395d544ff33f7cc5de55e5c9c4851638d8d7454`. Two Linux runs matched byte for byte with report SHA-256 `6f0e762e3405b93b644d992ef4df2174a6ea053f0429e7f4b2d27d283f5e5440`. Judge numerical replay on other platforms by the stated tolerance.
+The [audit](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_legacy_evidence.py) emits all eleven source digests and rejects changes against the manifest at `f83f0a8`. SHA-256 over the sorted path-to-digest JSON mapping with Python default spacing was `31975cb935952f609d88a1680395d544ff33f7cc5de55e5c9c4851638d8d7454`. Two Linux runs matched byte for byte with report SHA-256 `6f0e762e3405b93b644d992ef4df2174a6ea053f0429e7f4b2d27d283f5e5440`. Judge numerical replay on other platforms by the stated tolerance.

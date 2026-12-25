@@ -1,18 +1,20 @@
 # HIT05 — Selective damping with fractional pedal
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for four modes at three contact locations and three pedal settings.** At mid-string the second and fourth partials have nodes and kept their free decay. With the pedal halfway down, the first and third rates each increased by approximately 5 per second. The scalar comparator increased all four by 5 per second.
 
 [Resonant Grand](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/src/piano.cpp#L771) motivated a localized pad and [Pajupilli](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/piano.h#L20) modal projection. Parameters and numerical solutions are local.
 
 ## Frozen experiment
 
-The [measurement](../../src/submediant/luthier_damper_study.py) extends the native [scalar release envelope](../../src/submediant/piano_action.py#L148-L149) to a held pedal fraction. A fully engaged steady contact adds 10 per second to every decay. Half contact adds 5. The comparison isolates the spatial assumption and makes no performance claim about an existing fractional pedal renderer.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_damper_study.py) extends the native [scalar release envelope](../../src/submediant/piano_action.py#L148-L149) to a held pedal fraction. A fully engaged steady contact adds 10 per second to every decay. Half contact adds 5. The comparison isolates the spatial assumption and makes no performance claim about an existing fractional pedal renderer.
 
 * Keep the board fixed. Use four 3 g modal coordinates at 110, 220, 330 and 440 Hz with free amplitude loss rates of 1.5, 2, 2.5 and 3 per second. Launch each separately from zero displacement at 1 m/s. Read the launched coordinate's own mechanical energy after 50 ms and compute −log(Efinal/Einitial)/(2 × 0.05 s).
 * At position x the contact velocity is the sum of modal velocities weighted by sin(nπx). The massless pad opposes this velocity with resistance 0.06 × (1 − pedal) N s/m. Return its force through the same signed weights. Compare x = 1/2, 1/4 and 1/8 at pedal 1 (open), 0.5 and 0.
 * Solve by DOP853 with maximum steps 250 and 125 µs. Require refinement change below 0.001 per second. Require all trial rates within 5% of the refined rates, open rates within 1e−6 per second of free decay and smaller mean absolute error at every engaged setting.
 
-After saving the baseline, the [trial](../../src/submediant/luthier_damper_trial.py) added the outer product of the shape weights to the damping matrix scaled by the pad resistance. The native BridgeSolver advanced 1200 frames at 24 kHz.
+After saving the baseline, the [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_damper_trial.py) added the outer product of the shape weights to the damping matrix scaled by the pad resistance. The native BridgeSolver advanced 1200 frames at 24 kHz.
 
 | Position | Pedal | Rates for partials 1–4 (/s) |
 |---|---|---|

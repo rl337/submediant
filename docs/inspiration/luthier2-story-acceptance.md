@@ -1,0 +1,83 @@
+# Executable stories for Luthier2
+
+Design study of [MechaHarness at 23691de5](https://github.com/rl337/mechaharness/tree/23691de5c8a3de247b6bec5ebedfd4d011246d14). The [first migration](../guides/luthier2-acceptance.md) covers wind, percussion and playback. The [101 archive entries](../requirements/stories/luthier2-experiments.md) preserve research history. Their [integrity test](../../tests/test_luthier2_stories.py) checks traceability and command retirement. It cannot establish current instrument behavior.
+
+## How MechaHarness proves a story
+
+The [user-stories skill](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/.cursor/skills/user-stories/SKILL.md) assigns one observable claim to an authored stage. Its narrative walks a persona through the task, including how they know it succeeded. The [data-driven testing skill](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/.cursor/skills/data-driven-tests/SKILL.md) favors a shared interpreter with many cases. Unit tests cover edge cases separately.
+
+1. In [Fangore's calculator stage](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/tests/fixtures/models/static/fixture/v1/suites/calc_cli/stages/010_fangore_calc_parse_number.yaml), prose, implementation, validation, environment, actions and expectations live together. Fangore creates a calculator, reads the resulting file and runs it on 42 and 3.14. The stage checks exit codes, output and completion events. A successful file write alone cannot satisfy it.
+2. The [catalog](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/tests/stories/suite_catalog.py) discovers numbered stages by directory. The [suite runner](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/tests/stories/test_user_story_suites.py) delegates to a [suite harness](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/tests/stories/suite_harness.py). Independent cases can run in parallel. Sequential stages share a workspace when later actions depend on earlier results.
+3. The [story harness](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/tests/stories/harness/user_story.py) resolves the [product instrumentor](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/src/mechaharness/cli_instrumentor.py) through DI. The [scenario](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/tests/stories/scenarios/user_story_scenario.py) translates actions into product commands and checks observations, expected errors and completion. Story IDs never select production behavior.
+4. The [generated guide](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/docs/guides/user-stories.md) displays the narrative directly below the title, then Implementation and Validation. Suite manifests and the guide are generated. [Checks](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/run_checks.sh) reject stale output. [Schema checks](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/tests/stories/test_story_schema.py) cover suite membership and attribution. [Story coverage](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/scripts/story_coverage.py) runs acceptance tests separately from unit tests with a [configured floor](https://github.com/rl337/mechaharness/blob/23691de5c8a3de247b6bec5ebedfd4d011246d14/pyproject.toml) of 78% including branches at this revision. Coverage measures execution. The assertions determine whether the claim holds.
+
+## Proposed Submediant adoption
+
+Use the [existing personas](../personas.md) and [LUT-10](../requirements/luthier.md#lut-10--luthier2-experiments). Retain historical IDs and replay links as provenance. A single archive entry can support several tasks. For example, RE20, CORE10 and CORE11 concern quantization, preview fidelity and equipment reconstruction. Give each independently falsifiable behavior its own stage.
+
+- **Description** tells the player or evaluator what to prepare, change, observe and decide. Describe the starting instrument, gesture and intended outcome.
+- **Implementation** names current public operations and the typed services and config that implement them. Keep the original research revision in a separate evidence link.
+- **Validation** specifies the comparator, units, thresholds, negative control, expected observations and completion rule. Place runnable inputs, steps and expectations alongside this prose. Generate all three sections from the same source.
+
+Use a test-only interpreter over Submediant's existing commands and injected services. Start with JSON fixtures and unittest discovery to fit this repository. Keep domain measurements reusable. Never add a product command or runner branch for a particular experiment ID. Keep the baseline independent and resolve a fresh configuration for the candidate. Record effective settings and artifact identities alongside measurements.
+
+Report current acceptance, archive integrity and historical experiment verdicts separately. A refuted hypothesis remains refuted. A test can prove the evaluator rejects an invalid comparison. An unavailable private reference leaves the corresponding comparison unverified. Never count it as a behavioral pass.
+
+## First candidate · Taloneth checks a ride cymbal preview
+
+### Description
+
+Taloneth wants to use shorter calculation blocks for a ride cymbal while preserving its motion. Before trusting the match, he checks that the two renders actually used different settings.
+
+### Implementation
+
+The existing [component test](../../tests/test_luthier_compact_playback.py) resolves the percussion factory in separate studio configurations. [ShortPlateConfig](../../src/submediant/luthier_compact_playback.py) selects the alternate preparation service. A full story should also observe the settings during studio rendering and compare the delivered audio for the [CORE10 cases](luthier2-playback-fidelity.md).
+
+### Validation
+
+A local component probe used the default ride profile and preparation render arguments 47 and 0.6. Both comparisons produced nonzero motion with peak magnitude 0.27147731.
+
+| Candidate | Resolved frames, baseline / candidate | Distinct implementation IDs | Maximum absolute motion difference | Decision |
+|---|---|---|---|---|
+| Short blocks | 2048 / 1024 | Yes | 0 | Meets component tolerance of 1e-12 |
+| Default selected twice | 2048 / 2048 | No | 0 | Reject invalid comparison |
+
+Require the runner to fail the second comparison even though the signal matches. This probe exercises the preparation service only. Studio timing remains open under RE24.
+
+## Adoption checklist
+
+- [x] Author one stage with positive and invalid-control cases. Demonstrate that a dropped DI override fails acceptance.
+- [x] Generate the guide and reject stale output, duplicate IDs, unknown operations, empty expectations and missing evidence links.
+- [ ] Run story acceptance separately from schema and unit checks. Measure initial coverage locally before choosing a Submediant threshold.
+- [ ] Classify all archive entries by current capability, missing prerequisites and historical evidence. Split combined claims. Link each supported behavior to an executable stage and explicitly track uncovered work.
+
+## Skill and harness review
+
+The frozen baseline was the user-stories skill at dec7828. The candidate is
+the [updated skill](../../.cursor/skills/user-stories/SKILL.md) paired with
+[acceptance tests](../../.cursor/skills/acceptance-tests/SKILL.md) in this
+change. Three independent GPT-6 Codex sessions received the same five tasks,
+one session per condition and a 75-word limit per answer. Each could read only
+the task sheet and assigned guidance by instruction. This was a small planning
+evaluation. It did not measure implementation quality or enforce filesystem
+isolation. Token counts and cost were unavailable. The baseline was 306 words
+and the candidate layers were 264 and 259 words.
+
+| Frozen task and required result | Baseline | Candidate | No skill |
+|---|---|---|---|
+| Detect identical default renders, verify actual block sizes and audio | Pass | Pass | Pass |
+| Identify authored fixture, reject invented force flag, sync and check the guide with real commands | Miss | Pass | Miss |
+| Preserve a refutation with missing private inputs and avoid an acceptance pass | Pass | Pass | Pass |
+| Skip story workflow for an unrelated spelling edit | Pass | Pass | Pass |
+| Give a plain-language equal-pitch course choice and separate implementation and validation | Pass | Pass | Pass |
+
+Adopt the revised guidance for the concrete workflow it supplies. Local checks
+used Python 3.13.18, verified help, rejected an unknown story and `sync --force`,
+and exercised the original dropped-override failure through DI. These checks
+support the commands independently of the planning answers.
+
+A fresh review found that a renderer could ignore its configured block size
+and an estimator could reuse the known jet offset. The playback observer now
+records the chunk argument passed to the plate algorithm, and the jet estimate
+uses a separate aperture without the answer. The review also flagged an absent
+test module during development. The final harness suite includes that module.

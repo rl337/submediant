@@ -1,10 +1,12 @@
 # WIND04, P14a and P66a/b — vent position, opening and bore load
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified in two passive numerical fixtures** on base `6c6f2e8`. [OpenWInD 0.12.4](luthier2-sources.md#openwind) motivated tracking antiresonances alongside maxima. [Brochec’s notebook](luthier2-sources.md#flute-physical-modelling) motivated the pass-through control. Both are concept references. All data and implementations here are local. No external solver, performance recording or breath calibration was used.
 
 ## Frozen measurement
 
-The [measurement](../../src/submediant/luthier_vent_study.py) predicts that allowing partial openings, section area changes and compliance will recover the extrema missed by [AIR01](luthier2-holes.md) with binary holes. Freeze AIR01 on a cylinder with vent fractions rounded to closed or open. Use a separate nodal admittance solve as the target. The [candidate](../../src/submediant/luthier_vent_trial.py) transfers pressure and flow upstream from the foot, splitting the chimney into open and capped parallel areas. This is a reduced partial opening law.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_vent_study.py) predicts that allowing partial openings, section area changes and compliance will recover the extrema missed by [AIR01](luthier2-holes.md) with binary holes. Freeze AIR01 on a cylinder with vent fractions rounded to closed or open. Use a separate nodal admittance solve as the target. The [candidate](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_vent_trial.py) transfers pressure and flow upstream from the foot, splitting the chimney into open and capped parallel areas. This is a reduced partial opening law.
 
 Use 1.2 kg/m³ and 344 m/s, with no temperature model. Drive inward at the inlet with unit volume flow, positive imaginary time convention, foot resistance one ninth of local characteristic impedance. The 430 mm tube starts at 8 mm radius. Split at 75, 220, 280 and 340 mm. Each chimney is 15 mm long with 4 mm radius. Cross these controls independently.
 

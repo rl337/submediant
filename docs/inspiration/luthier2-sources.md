@@ -1,5 +1,7 @@
 # Luthier2 project and reference register
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 Track each finding in the [investigation plan](luthier2-plan.md#project-gaps). Add its checkbox in the same commit as the gap.
 
 Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 89 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), four [piano bibliography leads](#piano-bibliography-leads) and eight [additional reference leads](#additional-reference-leads), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
@@ -608,7 +610,7 @@ This Rust finite-element project adds rib mass and stiffness to a common board s
 
 **Submediant gaps**
 
-* [P01](../../src/submediant/luthier_panel_study.py#L13) tests finite rib width against integrated line ribs. It leaves rib grain angle and the effect of separate bridge and rib footprints on local mobility open.
+* [P01](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_panel_study.py#L13) tests finite rib width against integrated line ribs. It leaves rib grain angle and the effect of separate bridge and rib footprints on local mobility open.
 
 **Next check.** In a mesh with disjoint tags, perturb only rib density. Reject a reference if the added mass differs from density change times rib volume or appears on bridge-only elements. Then compare complex driving-point mobility at fixed mass for two grain angles.
 
@@ -693,7 +695,7 @@ A wind-controller instrument collection by gazillion101 with a useful test for f
 **Submediant gaps**
 
 * Our [harmonic detail protocol](../../src/submediant/luthier_harmonic_detail.py#L8-L20) starts its window centers around 285 ms. An instrument can fail during the first 100 ms and recover before that measurement.
-* [FamilyProtocol](../../src/submediant/luthier_family_measurement.py#L12-L22) freezes mechanical targets. A wind study also needs independent labels for silence, unstable start, persistent register error and recovery time.
+* [FamilyProtocol](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_family_measurement.py#L12-L22) freezes mechanical targets. A wind study also needs independent labels for silence, unstable start, persistent register error and recovery time.
 
 **Third batch.** [WIND02](luthier2-onset.md#register-controls) resolved all octave and twelfth errors on aligned windows, retaining quiet and unstable controls.
 
@@ -708,7 +710,7 @@ Manuel Planton's Pure Data study builds from Winfried Ritsch's acre/wg clarinet.
 **Submediant gaps**
 
 * The [physical request set](../../src/submediant/physical_modeler.py#L87-L143) has no truncated cone geometry. A single fitted pitch cannot distinguish missing apex volume from a delay introduced by loss filtering.
-* The [family pole comparison](../../src/submediant/luthier_family_measurement.py#L25-L30) could be complemented by a frequency-dependent phase comparison before a reed enters the loop.
+* The [family pole comparison](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_family_measurement.py#L25-L30) could be complemented by a frequency-dependent phase comparison before a reed enters the loop.
 
 **Next check.** Match the fundamental for a plain cone and a cone with the cylindrical correction. Vary cutoff without changing geometry. Reject the correction if it fails to reduce second and third peak errors against an independent transfer matrix. Compare fixed delay compensation and measured phase compensation separately.
 
@@ -1116,7 +1118,7 @@ Gary Scavone's MATLAB toolkit at McGill compares frequency-domain transfer matri
 **Submediant gaps**
 
 * Our [modeler requests](../../src/submediant/physical_modeler.py#L87-L143) have no branch geometry or fingering. Closing a pad changes the acoustic load along the bore and which openings interact through the exterior.
-* The [family pole test](../../src/submediant/luthier_family_measurement.py#L25-L30) measures frequency displacement. A bore test also needs impedance phase and the depths of minima between peaks to distinguish external coupling from a retuned length.
+* The [family pole test](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_family_measurement.py#L25-L30) measures frequency displacement. A bore test also needs impedance phase and the depths of minima between peaks to distinguish external coupling from a retuned length.
 
 **Local evidence.** [AIR01](luthier2-holes.md) validates ideal branch calculations against a nodal solve.
 
@@ -1131,7 +1133,7 @@ Gary Scavone's MATLAB toolkit at McGill compares frequency-domain transfer matri
 **Submediant gaps**
 
 * [Performance notes](../../src/submediant/performance_model.py#L34-L66) cannot specify sustained mouth pressure during tongue release. Add separate controls and measure the first reed reopening and bore pressure rise.
-* [Mechanical trial targets](../../src/submediant/luthier_family_measurement.py#L12-L22) need separate observables for contact duration, impulse and integration cost. A step can enter and leave contact before its endpoint.
+* [Mechanical trial targets](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_family_measurement.py#L12-L22) need separate observables for contact duration, impulse and integration cost. A step can enter and leave contact before its endpoint.
 
 [P71b](luthier2-reed-resolution.md) resolved grazing stop impulses with adaptive quadrature on prescribed loads.
 
@@ -1160,7 +1162,7 @@ Federico Tamburlin's University of Padova project reduces a cylindrical reed ins
 
 **Submediant gaps**
 
-* Our [pole comparison](../../src/submediant/luthier_family_measurement.py#L25-L30) tracks oscillation frequency. A reed can remain close to that frequency while the real part of the pole crosses zero and a disturbance begins to grow.
+* Our [pole comparison](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_family_measurement.py#L25-L30) tracks oscillation frequency. A reed can remain close to that frequency while the real part of the pole crosses zero and a disturbance begins to grow.
 * A [sustained spectrum](../../src/submediant/luthier_harmonic_detail.py#L1-L20) omits trajectories that never start. Preserve the initial perturbation, growth rate and failed trials.
 
 **Third batch.** [WIND02](luthier2-onset.md#growth-and-failed-starts) recovered the reduced stability crossing within 1.24 Pa and retained missed attacks for two seeds.

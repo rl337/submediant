@@ -1,8 +1,6 @@
 """Native Luthier2 mechanical, injection, equipment and capture checks."""
 from dataclasses import replace
-import json
 from pathlib import Path
-import tempfile
 import unittest
 
 import numpy as np
@@ -21,8 +19,6 @@ from submediant.equipment_studio import EquipmentStudioConfig
 from submediant.guitar_candidate import GuitarCandidateFactory, GuitarPhysicsModel
 from submediant.instrument_candidate import CandidateConfig
 from submediant.luthier_bridge import BridgeAssembler, BridgeSolver, BridgeString, Soundboard
-from submediant.luthier_cli import main
-from submediant.luthier_comparison import LuthierConfig
 from submediant.luthier_contact import ContactResolution, HammerContact
 from submediant.luthier_design import FamilyDesigner
 from submediant.luthier_geometry_body import CoupledBodyGeometry
@@ -50,29 +46,35 @@ def equipment(config=FamilyEquipmentConfig):
 
 
 class FamilyTests(unittest.TestCase):
-    def test_command_and_injected_solver(self):
-        class OriginalStep(BridgeSolver):
+    def test_solver_changes_candidate_audio_and_identity(self):
+        class DisconnectedBridge(BridgeSolver):
+            implementation_id = 'test.no-bridge-drive'
+
             def compile(self, system):
                 step = super().compile(system)
-                return replace(step,transition=np.eye(len(step.transition)))
+                return replace(step, drive=np.zeros_like(step.drive))
 
-        class Override(LuthierConfig):
-            def get_bridge_solver_class(self): return OriginalStep
+        class Disconnected(FamilyCandidateConfig):
+            def get_bridge_solver_class(self):
+                return DisconnectedBridge
 
-        with tempfile.TemporaryDirectory() as tmp:
-            before = Path(tmp)/'native.json'
-            self.assertEqual(main(['family-study','--output',str(before)]),0)
-            evidence = before.read_bytes()
-            for name,config,expected in [('bad',Override(),'refuted'),('default',None,'verified')]:
-                after = Path(tmp)/(name+'.json')
-                self.assertEqual(main(['family-study','--output',str(after),
-                                       '--baseline',str(before)],config=config),0)
-                report = json.loads(after.read_bytes())
-                self.assertEqual(report['bridge'],expected)
-                self.assertEqual(report['loss'],'verified')
-                self.assertEqual(report['pickup'],'verified')
-                self.assertEqual(len(report['cases']),18)
-            self.assertEqual(before.read_bytes(),evidence)
+        class SilentBridge(FamilyCandidateConfig):
+            def get_guitar_assembly(self):
+                return GuitarAssembly(bridge_gain=0.)
+
+        def render(config):
+            factory = get_injector(config()).inject(GuitarCandidateFactory)
+            model = GuitarPhysicsModel()
+            note = Note('pluck',0,500,45,.5,'string-2')
+            audio = factory.create(model).process((note,),{},3200).outputs['out']
+            return factory.implementation_identity(model), audio
+
+        normal, full = render(FamilyCandidateConfig)
+        changed, dry = render(Disconnected)
+        self.assertNotEqual(normal, changed)
+        self.assertGreater(np.linalg.norm(full-dry), 0.)
+        np.testing.assert_array_equal(dry, render(SilentBridge)[1])
+        np.testing.assert_array_equal(full, render(FamilyCandidateConfig)[1])
 
     def test_board_forces_and_reduction(self):
         inj = get_injector(FamilyCandidateConfig())
@@ -124,7 +126,11 @@ class FamilyTests(unittest.TestCase):
         np.testing.assert_array_equal(outputs[2],outputs[3])
         def retuned(pitch):
             pair = (notes[0],Note('c',550,200,pitch,.4,'string-1'))
-            return bank.block_state(pair,3400)['bridge']
+            state = bank.block_state(pair,3400)
+            try:
+                return state['bridge'].copy()
+            finally:
+                bank.release_block_state(state)
         left,right = retuned(47),retuned(52)
         np.testing.assert_array_equal(left[:,:550],right[:,:550])
         self.assertFalse(np.array_equal(left[:,550:],right[:,550:]))
@@ -149,6 +155,24 @@ class FamilyTests(unittest.TestCase):
         for name,values in whole.items():
             np.testing.assert_array_equal(values,np.concatenate([b.outputs[name] for b in split]))
         np.testing.assert_allclose(whole['out'],whole['dry']+whole['sympathetic'],atol=1e-12)
+
+    def test_contact_resolution_and_replay(self):
+        class SlowerClock(FamilyEquipmentConfig):
+            def get_contact_resolution(self):
+                return ContactResolution(factor=2)
+
+        hammer = PianoHammer()
+        standard = equipment()[0].inject(HammerContact)
+        custom = equipment(SlowerClock)[0].inject(HammerContact)
+        force = standard.force(hammer,330.,.8)
+        self.assertGreater(force.sum(),0.)
+        self.assertFalse(np.array_equal(force,custom.force(hammer,330.,.8)))
+        self.assertNotEqual(standard.implementation_identity(),custom.implementation_identity())
+        np.testing.assert_array_equal(force,standard.force(hammer,330.,.8))
+        with self.assertRaisesRegex(ValueError,'Reflected strikes'):
+            standard.force(hammer,330.,.8,reflected_strike=object())
+        with self.assertRaisesRegex(ValueError,'Unsupported contact rate'):
+            ContactResolution(factor=3)
 
     def test_local_filter_and_impulse(self):
         hammer = PianoHammer()

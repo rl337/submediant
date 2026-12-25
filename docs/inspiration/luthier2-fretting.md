@@ -1,10 +1,12 @@
 # MOVE15 — Holding, substituting and moving the fretting hand
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for 11 declared schedules.** All passed [native string validation](../../src/submediant/guitar_candidate.py#L121-L134). Five conflicted with the synthetic hand. Two arrangements using different strings preserved the same pitches and both worked. This diagnostic leaves gates, string assignments and playback unchanged.
 
 ## Frozen comparison
 
-Follow [technique 15](luthier2-technique.md#technique-comparisons). The [measurement](../../src/submediant/luthier_fretting_study.py) freezes hand-counted conflict sets and observables before adding the [interval sweep](../../src/submediant/luthier_fretting_trial.py). Native events have no finger verdict. All assumptions are local fixtures.
+Follow [technique 15](luthier2-technique.md#technique-comparisons). The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_fretting_study.py) freezes hand-counted conflict sets and observables before adding the [interval sweep](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_fretting_trial.py). Native events have no finger verdict. All assumptions are local fixtures.
 
 * At 24 kHz hold identical paired targets during frames [0,2400) and [3600,6000). On strings 2 and 3 use fret 5. The alternate positions use fret 10 on strings 1 and 2. Mixing the lower alternate with the higher original puts the points 123.097 mm apart.
 * Measure longitudinal position from the nut on a 648 mm scale with 12 equal divisions per octave. Lateral spacing is 9 mm from string 1. Allow 95 mm total straight-line span. A single finger can cover 12 mm at one fret. Divide its declared force equally among contacts of 40 mm². Require at least 25 kPa on every active string. Assume prepared fingers at the start and score explicit assignments only.

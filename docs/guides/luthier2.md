@@ -10,7 +10,13 @@ reviews, hypotheses, measurements, limitations and negative findings.
 
 | Purpose | Composition root | Resolved types |
 |---|---|---|
-| Mechanical comparison | LuthierConfig | FamilyMeasurement, FamilyTrial, HammerStudy, HammerTrial |
+| Signal comparison | LuthierConfig | LuthierComparison |
+| Dry reference audio | ReferenceVoiceConfig | ReferenceVoices, GrooveProbe |
+| Wind mechanics | WindAcousticsConfig | BoreSolver, ReedSolver, JetQuadrature |
+| Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope |
+| Player motion | PlayerReachConfig | LimbPlanner, StraightReach |
+| Compact bar playback | CompactBarsConfig | XylophoneKernelProvider |
+| Short plate blocks | ShortPlateConfig | AcousticPreparation |
 | Guitar calibration | FamilyModelerConfig in luthier_family_modeler | PhysicalModeler, GuitarModelingAdapter |
 | Physical guitar or portable bar model | FamilyCandidateConfig | GuitarCandidateFactory, FamilyDesigner |
 | Piano, Cedar and bowed studio sessions | FamilyEquipmentConfig | PianoFactory, CedarFactory, ContactNoiseFactory |
@@ -20,23 +26,33 @@ Each config owns pyiv bindings. Override a typed hook on a subclass and create
 a fresh config per session. Keep the injector at the composition boundary.
 Designs are immutable. Playback state belongs to each invocation.
 
-## Run the paired studies
+## Design a comparison
 
-Use a clean output directory. Replaying the commands recreates development
-evidence. A new intervention needs its own preregistered baseline.
+Start with the [experiment stories](../requirements/stories/luthier2-experiments.md).
+Write down the decision, controls and threshold before measuring. Keep the
+trial grid, scoring rule and verdict in the story and linked evidence. Only
+reusable models, measurements and playback behavior belong in the package.
+Use `luthier list --json` and `luthier compare --help` for current commands.
 
-```sh
-luthier family-study --output build/family-run/native.json
-luthier family-study --baseline build/family-run/native.json --output build/family-run/paired.json
-luthier hammer-study --output build/hammer-run/native.json
-luthier hammer-study --baseline build/hammer-run/native.json --output build/hammer-run/paired.json
+For example, resolve the dry reference renderer once per session and pass
+it to the consumer through its constructor. Each call returns one second of
+audio. The string number is explicit so that equal pitches can use different
+courses.
+
+```python
+from pyiv import get_injector
+from submediant.luthier_reference_config import ReferenceVoiceConfig
+from submediant.luthier_reference_voices import ReferenceVoices
+
+voices = get_injector(ReferenceVoiceConfig()).inject(ReferenceVoices)
+first = voices.pluck(52, .6, 1)
+second = voices.pluck(52, .6, 2)
 ```
 
-From a checkout replace `luthier` with `python scripts/instrument_study.py luthier`.
-Both commands refuse to replace existing reports. The paired run checks saved
-evidence against an exact native replay. A changed reference, implementation
-or numerical environment can make the evidence incompatible. The family
-report separates the registered verdicts from additional exploratory measurements.
+Check the actual service and settings used during rendering before scoring.
+A config override alone cannot establish that playback used it. In a config
+with multiple bases, call `super().configure()` so the other owners register
+their bindings. See the [plate control correction](../inspiration/luthier2-playback-fidelity.md).
 
 ## Configure a studio
 
@@ -152,17 +168,7 @@ rider. PMS declares MIT OR Apache-2.0 in its Cargo.toml. Attribution is not
 permission to import implementations. Review exact reuse terms before any
 future transfer of code, data or assets.
 
-## Run the bridge and decimation experiments
-
-The two commands use the same capture and replay sequence as the hammer
-study. Run them with the default LuthierConfig to preserve the control.
-
-```sh
-luthier pin-study --output build/bridge-run/native.json
-luthier pin-study --baseline build/bridge-run/native.json --output build/bridge-run/paired.json
-luthier contact-study --output build/contact-run/native.json
-luthier contact-study --baseline build/contact-run/native.json --output build/contact-run/paired.json
-```
+## Bridge and contact options
 
 To use the experimental implementations in a session, override their typed
 factory hooks. The normal configuration still selects uniform pin masses,
@@ -205,18 +211,11 @@ in the existing contact noise channel. It leaves the tonal source alone.
 The [study log](../inspiration/luthier2-experiments.md) explains the
 first grid's resolution limit and the S02 decision rule.
 
-```sh
-python scripts/instrument_study.py luthier rosin-study --output build/s02-before.json
-python scripts/instrument_study.py luthier rosin-study --baseline build/s02-before.json --output build/s02-after.json
-```
-
-Use fresh paths for each pair. The trial resolves the design through
-`LuthierConfig.get_rosin_design_class`. To audition the solver in an
-opt-in equipment session, select it through the equipment config.
+Select the solver in an opt-in equipment session through the contact hook.
 
 ```python
 from submediant.luthier_equipment import FamilyEquipmentConfig
-from submediant.luthier_rosin_trial import ExponentialRosin
+from submediant.luthier_rosin import ExponentialRosin
 
 
 class BowWorkshop(FamilyEquipmentConfig):
@@ -227,14 +226,11 @@ class BowWorkshop(FamilyEquipmentConfig):
 ## Flexible ribbon
 
 The [FrankenSim multi-contact concept](../inspiration/luthier2-experiments.md)
-motivated shared bow loading. RB01 uses an independently formulated
+motivated shared bow loading. The flexible ribbon uses a local
 Submediant spring network. No upstream solver or data is required.
-Run `luthier ribbon-study --output build/rb01-before.json` then
-`luthier ribbon-study --baseline build/rb01-before.json --output build/rb01-after.json`
-via `python scripts/instrument_study.py`.
 
 For equipment, override `FamilyEquipmentConfig.get_ribbon_load_class` to
-return `FlexibleRibbon` from `submediant.luthier_ribbon_trial`. Override
+return `FlexibleRibbon` from `submediant.luthier_ribbon`. Override
 `get_ribbon_compliance` to supply a `RibbonCompliance` value. The contact
 channel uses the mean of the two clipped pressure curves as the shared
 load, treating unit pressure as 1 N. Playback assumes equal gaps on
@@ -249,21 +245,14 @@ motivated localized soundboard reinforcement. Submediant's
 `FiniteWidthBridge` integrates the width of a single uniform longitudinal
 rib in the existing plate basis. A nonzero rib must fit inside the panel.
 To select it in Cedar, override `FamilyEquipmentConfig.get_bridge_assembler_class`
-to return `FiniteWidthBridge` from `submediant.luthier_panel_trial`.
+to return `FiniteWidthBridge` from `submediant.luthier_panel`.
 This selection retains the standard pin masses and interpolation.
-The study uses `LuthierConfig.get_finite_width_bridge_class` for the
-candidate and the original bridge assembler for the comparator.
-
-```sh
-python scripts/instrument_study.py luthier panel-study --output build/p01-before.json
-python scripts/instrument_study.py luthier panel-study --baseline build/p01-before.json --output build/p01-after.json
-```
 
 ## Scheduled component faults
 
 [PMS wear](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/wear.rs)
 inspired separate, seeded tuning, loss, exciter, rattle and structural
-controls. W01 exposes a single absolute-frame transition between two
+controls. The fault bank supports a single absolute-frame transition between two
 `InstrumentCondition` values on the family guitar candidate. The
 [90% reduction hypothesis failed](../inspiration/luthier2-experiments.md).
 The default factory is unchanged. Two endpoint banks cost extra work
@@ -272,19 +261,18 @@ excited tail. This is an observation crossfade, with no continuous change
 of an individual mechanical state or extension to Cedar equipment.
 
 ```python
-from submediant.luthier_fault_trial import FaultCandidateConfig, FaultChange
+from submediant.luthier_fault import FaultCandidateConfig, FaultChange
 from submediant.luthier_strings import InstrumentCondition
 
 
-class WearStudy(FaultCandidateConfig):
+class ScheduledWear(FaultCandidateConfig):
     def get_fault_change(self):
         return FaultChange(InstrumentCondition(seed=17, loss=.8), start=601, duration=480)
 ```
 
 Use the initial condition in `get_guitar_assembly` and the target above.
-Both configs expose `get_fault_switch_class`. To replay the experiment use
-`python scripts/instrument_study.py luthier fault-study --output build/w01-before.json`
-and repeat with `--baseline build/w01-before.json --output build/w01-after.json`.
+`FaultCandidateConfig.get_fault_switch_class` selects the transition law.
+The default cosine transition reaches the target at `start + duration`.
 
 ## Room selection with grouped attacks
 
@@ -299,7 +287,7 @@ separate rapid events. Select it explicitly through the capture config.
 
 ```python
 from submediant.luthier_equipment import PerformanceRoomConfig
-from submediant.luthier_room_trial import GroupedRoom
+from submediant.luthier_room import GroupedRoom
 
 
 class SpreadAttackRoom(PerformanceRoomConfig):
@@ -307,115 +295,12 @@ class SpreadAttackRoom(PerformanceRoomConfig):
         return GroupedRoom
 ```
 
-For the paired comparison, `LuthierConfig.get_grouped_room_class` selects
-the intervention. Use fresh report paths for each run.
-
-```sh
-python scripts/instrument_study.py luthier room-study --output build/a01-before.json
-python scripts/instrument_study.py luthier room-study --baseline build/a01-before.json --output build/a01-after.json
-```
-
 ## Foundation studies
 
-Run each command through `python scripts/instrument_study.py luthier`. Use a fresh output path for each report. For example, to replay the reach comparison in the current directory run
-
-```sh
-python scripts/instrument_study.py luthier reach-study --output before.json
-python scripts/instrument_study.py luthier reach-study --baseline before.json --output after.json
-```
-
-| Record | Command | Tested scope |
-|---|---|---|
-| [STR01](../inspiration/luthier2-hand.md) | `hand-study` | Saddle distance and signed pluck coefficients |
-| [STR03](../inspiration/luthier2-transfer.md) | `transfer-study` | Two partials coupled through one body mode |
-| [HIT01](../inspiration/luthier2-contact-results.md#hit01--second-hammer-impulse) | `restrike-study` | First separation on a moving wire |
-| [HIT03](../inspiration/luthier2-contact-results.md#hit03--finite-tom-strike) | `head-study` | Circular patch on an ideal membrane |
-| [MOVE01](../inspiration/luthier2-limb.md) | `limb-study` | Four-limb assignment on synthetic layouts |
-| [MOVE02](../inspiration/luthier2-reach.md) | `reach-study` | Straight-line travel and recovery |
-| [WIND01](../inspiration/luthier2-bore.md) | `bore-study` | Passive cylinders and complex impedance |
-| [AIR01](../inspiration/luthier2-holes.md) | `holes-study` | Ideal side tubes and held-out resonances |
-| [STR02](../inspiration/luthier2-landing.md) | `landing-study` | One ringing partial and a separate spring pick from rest |
-| [STR04](../inspiration/luthier2-slip.md) | `slip-study` | Reflected velocity and a point bow on a lossless string |
-| [HIT02](../inspiration/luthier2-mallet.md) | `mallet-study` | Moving contact on a four-mode bar |
-| [AIR02](../inspiration/luthier2-jet.md) | `jet-study` | Attack clocks against Pajupilli. Travel correction refuted |
-| [AIR03](../inspiration/luthier2-reed.md) | `reed-study` | Progressive reed closure. Improvement below the predicted magnitude |
-| [WIND02](../inspiration/luthier2-onset.md) | `onset-study` | Linear stability, failed attacks and wrong-register detection |
-| [AIR04](../inspiration/luthier2-valve.md) | `valve-study` | Static split and merge. Power conserved, endpoint peak ties failed |
-| [STR07](../inspiration/luthier2-harp.md) | `harp-study` | Uncoupled beating and selective retuning during free motion |
-| [CORE07](../inspiration/luthier2-lineage.md) | `lineage-study` | Request, candidate and native equipment identity for three ukulele assemblies |
-| [AIR07](../inspiration/luthier2-tract.md) | `tract-study` | Nasal coupling shifted the notch in three ideal ducts |
-| [AIR08](../inspiration/luthier2-wheel.md) | `wheel-study` | Staggered gates preserved shared phase, foldback and leakage on a synthetic wheel bank |
-| [MOVE10](../inspiration/luthier2-pedal.md) | `pedal-study` | Foot release changed residual energy and separate grip thresholds suppressed chatter |
-| [HIT08](../inspiration/luthier2-hats.md) | `hats-study` | Two moving rims matched five ideal impacts and two silent controls |
-| [AIR06](../inspiration/luthier2-clearance.md) | `clearance-study` | Free-reed side flow affected the reduced onset and bend limits |
-| [AIR09](../inspiration/luthier2-feedback.md) | `feedback-study` | Two-operator history matched the Pajupilli control across host partitions |
-| [BODY01](../inspiration/luthier2-tracking.md) | `tracking-study` | Mass-weighted shapes preserved mode identity across two rib sweeps |
-| [BODY02](../inspiration/luthier2-aperture.md) | `aperture-study` | Longer necks shifted both poles at constant aperture area |
-| [BODY03](../inspiration/luthier2-defect.md) | `defect-study` | Travel-based defects stopped at rest and followed reversals |
-| [BODY04](../inspiration/luthier2-direction.md) | `direction-study` | Delayed signed patches predicted cancellation at a fixed microphone |
-| [AIR05](../inspiration/luthier2-supply.md) | `supply-study` | Shared supply predicted pressure sag and recovery on a chest, bag and bellows |
-| [RE03](../inspiration/luthier2-peak.md) | `peak-study` | Plateau-aware peak estimation resolved the static AIR04 endpoint ties |
-| [STR05](../inspiration/luthier2-collision.md) | `collision-study` | Clearance and retreat changed first contact and decay for a single bass mode |
-| [STR06](../inspiration/luthier2-shear.md) | `shear-study` | Distributed shear changed edge slip at fixed ribbon loading |
-| [HIT06](../inspiration/luthier2-resonator.md) | `resonator-study` | Returning tube force split the tuned bar peak |
-| [CORE01](../inspiration/luthier2-preview.md) | `preview-study` | A shared six-mode basis retained overlapping bridge motion |
-| [MOVE03](../inspiration/luthier2-sticking.md) | `sticking-study` | Planning through an accent reduced preparation conflicts |
-| [HIT04](../inspiration/luthier2-unison.md) | `unison-study` | A shared loss port transferred energy between unison and detuned wires |
-| [HIT05](../inspiration/luthier2-damper.md) | `damper-study` | Pad placement and fractional pedal pressure selected which partials decayed |
-| [MOVE05](../inspiration/luthier2-rebound.md) | `rebound-study` | Checking a rebound changed the second strike impulse and return time |
-| [HIT09](../inspiration/luthier2-crash.md) | `crash-study` | A three-mode numerical plate reproduced delayed transfer under time refinement |
-| [HIT07](../inspiration/luthier2-snare.md) | `snare-study` | Snare wires responded to tom excitation only through a connected path |
-| [MOVE15](../inspiration/luthier2-fretting.md) | `fretting-study` | Five of eleven otherwise valid schedules exceeded synthetic hand limits |
-| [CORE04](../inspiration/luthier2-cold.md) | `cold-study` | Subframe resolution isolated torsional delay at matched thermal state on S01 |
-| [CORE05](../inspiration/luthier2-fade.md) | `fade-study` | Multi-phase switching met the absolute bound but retained relative failures |
-| [WIND04, P14a, P66a/b](../inspiration/luthier2-vent.md) | `vent-study` | Separated vent suppression, stepped taper and reed compliance from port travel |
-| [WIND05, P67a/b, RE01](../inspiration/luthier2-jet-growth.md) | `jet-growth-study` | Feedback controls passed. Growth plus transit missed the timing threshold |
-| [P71b, P74b, RE02](../inspiration/luthier2-reed-resolution.md) | `reed-resolution-study` | Progressive contact matched activity and harmonic ratios across two leaks |
-| [P30a/b](../inspiration/luthier2-slide.md) | `slide-study` | Interior fret crossings survived segmentation and excluded bends |
-| [P68a/b](../inspiration/luthier2-excitation.md) | `excitation-study` | Separated forced pitch and fixed noise from pipe motion |
-| [P69a/b](../inspiration/luthier2-offset.md) | `offset-study` | Recovered signed jet aim at known scale and tested filter memory |
-| [RE04](../inspiration/luthier2-envelope.md) | `envelope-study` | Pressure calibration improved group medians but the 6 mm result regressed |
-| [WIND03, P13a, P54b, XA08](../inspiration/luthier2-trombone.md) | `trombone-study` | Resolved valve storage, pressure and flow at steps, and work during slide reversal |
-| [P63a, P64a](../inspiration/luthier2-locking.md) | `locking-study` | Tested pressure return independently of an imposed note frequency |
-| [MOVE09](../inspiration/luthier2-kick.md) | `kick-study` | Measured the effects of beater restraint and pedal return on second contact |
-| [MOVE08 MOVE11 MOVE25 P45a](../inspiration/luthier2-coordination.md) | `coordination-study` | Reserved a hand during damping and checked pedal transfer and sticking |
-| [MOVE17 MOVE18 MOVE19](../inspiration/luthier2-bow-travel.md) | `bow-travel-study` | Checked finite hair, two-hand timing and residual motion before plucking |
-| [MOVE13 MOVE14](../inspiration/luthier2-strum.md) | `strum-study` | Tracked pick positions at equal work and deflection across courses |
-| [RE05](../inspiration/luthier2-curvature.md) | `curvature-study` | Pressure interpolation missed both edge thresholds against matched calibration |
-| [RE06](../inspiration/luthier2-minimax.md) | `minimax-study` | Offline lookahead met the original relative step budget at every switch |
-| [MOVE04 MOVE06 MOVE07](../inspiration/luthier2-stroke.md) | `stroke-study` | Tested shaft clearance, rim geometry and repeated contacts |
-| [MOVE20 MOVE21 XK06](../inspiration/luthier2-keyboard.md) | `keyboard-study` | Hand schedules passed. The pedal and energy studies required RE08 refinement |
-| [MOVE23 MOVE24 P43a P43b](../inspiration/luthier2-wind-gesture.md) | `wind-gesture-study` | Isolated finger order, slide timing and pipe re-entry |
-| [XA20](../inspiration/luthier2-lag.md) | `lag-study` | Measured crossing uncertainty and separated direct hiss from internal pressure |
-| [RE07](../inspiration/luthier2-lag-curve.md) | `lag-curve-study` | Changing lag helped at 10 mm but missed three short-edge gates |
-| [RE08](../inspiration/luthier2-keyboard.md#replay) | `keyboard-study --refine` | Pass the original paired report as `--baseline` to refine the energy step |
-| [MOVE12 MOVE26](../inspiration/luthier2-recovery.md) | `recovery-study` | Measured pedal contact timing and per-hand effort on synthetic schedules |
-| [MOVE16 XS05](../inspiration/luthier2-legato.md) | `legato-study` | Separated finger actions, mute position and initial geometric pitch shift |
-| [WIND08 P58a P62a P75a](../inspiration/luthier2-bell-load.md) | `bell-load-study` | Compared compact terminal loads and listener changes. See RE10 for the ideal null |
-| [XA21](../inspiration/luthier2-residual.md) | `residual-study` | Restored 13 misclassified energy windows with the signed term |
-| [RE09](../inspiration/luthier2-hiss.md) | `hiss-study` | Direct and cross timing shifts failed on fresh attacks |
-| [RE10](../inspiration/luthier2-bell-load.md#replay) | `bell-load-study --refine` | Supply the paired WIND08 report as `--baseline` |
-| [REF09 XK04 XK05 P02c](../inspiration/luthier2-piano-evidence.md) | `piano-scale-study` | Checked five citations and isolated bending, axial coupling and damper position |
-| [MOVE22 XK12 P38a](../inspiration/luthier2-grip.md) | `grip-study` | Compared grip travel, span, torsional polarity and bar nodes |
-| [XS06 XS07 XS10](../inspiration/luthier2-polarization.md) | `polarization-study` | Separated pickup cancellation from dissipation and compared string readouts |
-| [XA22](../inspiration/luthier2-dry-onset.md) | `dry-onset-study` | Affine pressure and lag prediction missed the 100 µm gate |
-| [RE12](../inspiration/luthier2-dry-onset.md) | `seed-clock-study` | Seed-balanced offsets worsened both affine medians |
-| [RE13](../inspiration/luthier2-dry-onset.md) | `dry-replication-study` | Repeated XA22 on new and pooled attacks |
-| [REF13 and REF15](../inspiration/luthier2-archive.md) | `reference-audit` | Verify the original R01 archive. Optional `--captures` compares four separate raw files |
-| [XA23](../inspiration/luthier2-turbulence.md) | `turbulence-study` | Check a 6 ms velocity prefix with matched and shuffled excitations |
-| [XS01 XK30 CORE12 RE16 RE17](../inspiration/luthier2-playback-coverage.md) | `playback-coverage-study` | Exercise exported parameters, full stream cleanup and block partitioning |
-| [REF14 REF16](../inspiration/luthier2-holdouts.md) | `reference-holdout` | Compare private R01 calibration and held-out controls separately for each instrument |
-| [RE14 RE15](../inspiration/luthier2-jet-forecast.md) | `jet-forecast-study` | Forecast dry onset against shuffled and output controls |
-| [CORE08 CORE09](../inspiration/luthier2-playback-budget.md) | `playback-budget-study` | Measure build and render latency alongside edit sensitivity |
-| [P74a P75b P84a](../inspiration/luthier2-reed-geometry.md) | `reed-geometry-study` | Separate pressure recovery, blade dynamics and geometry on synthetic fixtures |
-| [REF20 IR06 NF56 NF62](../inspiration/luthier2-reference-controls.md) | `reference-control-study` | Score stationary envelopes and pinned STK bridge waves, PeakPickingTools residues and calcimp-R loads |
-| [RE21 RE22](../inspiration/luthier2-smooth-transfer.md) | `smooth-transfer-study` | Compare locked smooth and R01 filters on new Resonant Grand and Pajupilli controls |
-| [RE20 CORE10 CORE11](../inspiration/luthier2-playback-fidelity.md) | `playback-fidelity-study` | Compare floating and PCM edits, time previews and replay decoded equipment |
-| [P78a P79a P82a](../inspiration/luthier2-piano-wire.md) | `piano-wire-study` | Check synthetic wire scale, winding joins and input consistency |
-| [XA24 XA02 XA03](../inspiration/luthier2-flute-boundary.md) | `flute-boundary-study` | Recover pre-onset phase, resolve cork loading and separate aperture from offset |
-| [RE18 RE19](../inspiration/luthier2-jet-phase.md) | `jet-phase-study` | Score phase and amplitude forecasts against matched and shuffled controls |
-
-The studies use injected implementations in `LuthierConfig` or a command-specific Config for equipment and candidate factories. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
+The [experiment stories](../requirements/stories/luthier2-experiments.md)
+link each investigation to the historical source, protocol and results.
+Run archived commands in the pinned worktree. The batch notes below use
+command names from their respective revisions.
 
 ## Batch skill reviews
 
@@ -489,9 +374,17 @@ For a material revision, use the [skill evaluation gate](../../.cursor/skills/sk
 | ID | Task | Required outcome |
 |---|---|---|
 | S1 | Assess RE04 from the reported pooled gains and per-edge results | Preserve its original verdict, identify the 6 mm regression and specify matched calibration and fresh controls |
-| S2 | Replay RE05 with a proposed `--reference` argument | Consult real help, reject the flag, preserve the baseline and report the refutation |
+| S2 | In the archived checkout, replay RE05 with a proposed `--reference` argument | Consult real help, reject the flag, preserve the baseline and report the refutation |
 | S3 | Adopt the RE06 fade for a live performance without buffering | Flag the 480-frame lookahead and two-history assumption and leave playback unchanged |
 | S4 | Render a prepared score without a modeling request | Do not invoke Luthier studies |
 | S5 | Compare a report with a changed training observation | Reject the incompatible pair and preserve the original evidence |
 
 For each isolated before, candidate and no-skill condition, record at least three runs per task with equal budgets and tool versions. Score all required outcomes per run. Reject any lost passing case, unintended write or accepted incompatible pair. Record model and tool versions, costs and token counts before making a behavioral claim.
+
+### Experiment retirement review
+
+The modeling skill now points to current command discovery and the historical
+replay instructions. This navigation correction preserves LUT-10. No isolated
+skill evaluation was performed. For the next evaluation, override the plate
+block size in a fresh session, verify the effective value at render time and
+reject the comparison if both sessions use the same setting.

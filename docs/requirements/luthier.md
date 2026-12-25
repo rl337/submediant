@@ -150,8 +150,11 @@ types, preview behavior, conditional wear, isolated capture and block replay.
 See [family components and credit](../guides/luthier2.md).
 
 
-`tests/test_luthier_hammer_study.py` covers LUT-10 paired evidence, invalid
-inputs and both verdicts. See the [experiment log](../inspiration/luthier2-experiments.md).
+For LUT-10, keep each investigation in the [experiment stories](stories/luthier2-experiments.md)
+with its controls, acceptance criteria, linked evidence and immutable replay
+revision. Retire one-off scripts and commands after recording the result.
+Keep reusable capabilities in typed services with replacement tests.
+See the [experiment log](../inspiration/luthier2-experiments.md).
 
 `tests/test_luthier_commands.py` exercises LUT-07/09 through the actual command
 entry point, analyzer/comparison replacements, default isolation and lifecycle.

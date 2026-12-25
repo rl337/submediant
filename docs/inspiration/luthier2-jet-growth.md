@@ -1,5 +1,7 @@
 # WIND05, P67a, P67b and RE01 — separate jet clocks before predicting attacks
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 [RE04](luthier2-envelope.md) used fixed excitation, offset probes and fresh external pressure measurements. Its group medians improved while 6 mm error increased. The RE01 verdict stands.
 
 ## Frozen questions
@@ -24,7 +26,7 @@ Assume log-amplitude growth per millisecond proportional to normalized commanded
 | 12, 35, 65 validation | 4 | 6.248 | 6.654 | 0, 4, 23 | 4.47, 6.03, 8.73 |
 | 12, 35, 65 validation | 0 | 6.248 | 5.654 | 1, 6, 23 | 4.47, 6.03, 8.73 |
 
-The [measurement](../../src/submediant/luthier_jet_growth_study.py) reuses the AIR02 measured half-ramp speed, 0.175 convection fraction and 500 Pa command. The [trial](../../src/submediant/luthier_jet_growth_trial.py) uses no envelope extracted from the validation targets. The impulse diagnostic establishes available signal paths only. The timing clock does not solve those paths during attacks. A future test needs measured growth trajectories, repeatable turbulence seeds and a calibrated edge offset before collecting new ramps.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_jet_growth_study.py) reuses the AIR02 measured half-ramp speed, 0.175 convection fraction and 500 Pa command. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_jet_growth_trial.py) uses no envelope extracted from the validation targets. The impulse diagnostic establishes available signal paths only. The timing clock does not solve those paths during attacks. A future test needs measured growth trajectories, repeatable turbulence seeds and a calibrated edge offset before collecting new ramps.
 
 ## Sources and replay
 

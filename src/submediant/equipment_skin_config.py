@@ -41,6 +41,7 @@ class EquipmentSkinConfig(Config):
     def get_equipment_pack_artwork_class(self):return EquipmentPackArtwork
 
     def configure(self):
+        super().configure()
         self.register(EquipmentPackArtwork,self.get_equipment_pack_artwork_class(),singleton=True)
         self.register(AtomcoreSkin,self.get_atomcore_skin_class(),singleton=True)
         self.register(LedCitySkin,self.get_led_city_skin_class(),singleton=True)

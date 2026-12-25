@@ -1,12 +1,14 @@
 # RE02 — Can the progressive reed meet an absolute accuracy budget?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for the reduced numerical model.** [AIR03](luthier2-reed.md) remains **refuted**. Its point-contact error was 0.098804 dB, so the predicted improvement above 0.25 dB was impossible. RE02-v1 tests each spectrum against an absolute limit and compares both models at new pressures. The experiment reuses the AIR03 contact laws, bore and harmonic meter. It changes the pressure grid and integration protocol. Comparing the two studies' error magnitudes as a trend would be misleading.
 
 ## Resolution and predeclared decision
 
 A development sweep at 550, 1250, 1550, 1850, 2150, 2450, 2750 and 3050 Pa and back with a sealed slit changed the upper ratio by up to 0.007661 dB when refining 128 to 512 contacting springs and tightening LSODA tolerances from 1e−8 to 1e−10. The 1250 Pa transition dominated. The point law missed by over 1 dB at 1550 Pa. We froze a 0.02 dB per-case limit, reserved 0.005 dB for reference refinement, and increased both resolutions. This numerical limit makes no perceptual claim.
 
-The [measurement](../../src/submediant/luthier_reed_resolution_study.py) freezes a one-spring comparator and independent distributed contact calculations with 256 and 512 springs at respective absolute and relative tolerances 1e−9 and 1e−11. The [trial](../../src/submediant/luthier_reed_resolution_trial.py) substitutes the continuous lay through AIR03's injection hook. Both tested laws use the same tight LSODA settings with maximum step 1/24 period. All cases are local synthetic calculations. No external samples or source code were incorporated.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reed_resolution_study.py) freezes a one-spring comparator and independent distributed contact calculations with 256 and 512 springs at respective absolute and relative tolerances 1e−9 and 1e−11. The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reed_resolution_trial.py) substitutes the continuous lay through AIR03's injection hook. Both tested laws use the same tight LSODA settings with maximum step 1/24 period. All cases are local synthetic calculations. No external samples or source code were incorporated.
 
 ## P71b — Contact resolution and work
 
@@ -29,7 +31,7 @@ Start from rest separately for each bypass. Sweep 600, 1400, 1690, 2060 and 2700
 | 0 | 7 / 2 | 1.43546 | 0.00000301 | 0.00001038 |
 | 0.015 | 7 / 2 | 1.50412 | 0.00000341 | 0.00001087 |
 
-All 18 labels matched and refinement moved scored ratios by at most 0.00003573 dB. The 1690 Pa peak drops reached 1.164 and 1.158. At 2700 Pa both slits were closed for 41% of the observation. The bore evolves dynamically while reed position follows instantaneous pressure. The fixed-load quadrature control is independent of the bore integrator. The continuous law and the distributed reference assume the same lay geometry. These results establish numerical agreement only. A physical follow-up needs measured blade trajectories, leakage and contact impulses. The [injected point law](../../tests/test_luthier_reed_resolution.py) reproduced both baseline errors exactly and refuted RE02.
+All 18 labels matched and refinement moved scored ratios by at most 0.00003573 dB. The 1690 Pa peak drops reached 1.164 and 1.158. At 2700 Pa both slits were closed for 41% of the observation. The bore evolves dynamically while reed position follows instantaneous pressure. The fixed-load quadrature control is independent of the bore integrator. The continuous law and the distributed reference assume the same lay geometry. These results establish numerical agreement only. A physical follow-up needs measured blade trajectories, leakage and contact impulses. The [injected point law](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_reed_resolution.py) reproduced both baseline errors exactly and refuted RE02.
 
 ## Replay
 

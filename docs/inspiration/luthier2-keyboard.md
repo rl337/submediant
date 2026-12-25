@@ -1,10 +1,12 @@
 # MOVE20, MOVE21 and XK06 — hand substitution and pedal timing
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Scope and frozen inputs
 
 Base `0a35645`. [Player technique](luthier2-technique.md#technique-comparisons) motivates contact before release and tracking which foot is available. [Resonant Grand](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/src/piano.cpp#L771) motivated local damper load and [Pajupilli](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/piano.h#L20) the undamped treble control. All movement, geometry and energy fixtures are synthetic Submediant inputs. No upstream implementation, recordings or physiological observations were imported. These native Luthier studies leave playback unchanged.
 
-The [measurement](../../src/submediant/luthier_keyboard_study.py) freezes the native keyboard note validator and the C5 profile's [binary pedal intervals and per-key availability](../../src/submediant/piano_action.py#L162). The proposed motion solver should lower incorrect hand acceptances and pedal timing mismatches. Require exact discrete matches, hammer speed within 1e−9 m/s, and absolute errors within 1e−10 J separately for board energy, the sum of absolute per-key energy errors and the sum of absolute per-key damper work errors in every case. Require aggregate key and board errors to decrease separately. The [initial trial](../../src/submediant/luthier_keyboard_trial.py) uses one implicit midpoint step per frame. One candidate per protocol. All positions and tests use the 24 kHz clock.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_keyboard_study.py) freezes the native keyboard note validator and the C5 profile's [binary pedal intervals and per-key availability](../../src/submediant/piano_action.py#L162). The proposed motion solver should lower incorrect hand acceptances and pedal timing mismatches. Require exact discrete matches, hammer speed within 1e−9 m/s, and absolute errors within 1e−10 J separately for board energy, the sum of absolute per-key energy errors and the sum of absolute per-key damper work errors in every case. Require aggregate key and board errors to decrease separately. The [initial trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_keyboard_trial.py) uses one implicit midpoint step per frame. One candidate per protocol. All positions and tests use the 24 kHz clock.
 
 ## MOVE20 — Hand and reset
 
@@ -28,7 +30,7 @@ After the initial midpoint failure, test only timestep resolution. Freeze the MO
 
 ## RE08 — Same limits with finer energy integration
 
-**Verified for numerical resolution.** The [refinement](../../src/submediant/luthier_keyboard_refinement.py) revalidates the frozen paired report and consumes its capture, sustain and foot controls unchanged. For each rate r and step h, the implicit midpoint factor is (1−rh/2)/(1+rh/2). Raise it to the fourth power with h equal to a quarter frame. Compute board transfer using the difference between the key and board factors divided by the difference between their opposite decay rates, multiplied by 4/s and the starting key energy. This composes four updates without changing the contact clock.
+**Verified for numerical resolution.** The [refinement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_keyboard_refinement.py) revalidates the frozen paired report and consumes its capture, sustain and foot controls unchanged. For each rate r and step h, the implicit midpoint factor is (1−rh/2)/(1+rh/2). Raise it to the fourth power with h equal to a quarter frame. Compute board transfer using the difference between the key and board factors divided by the difference between their opposite decay rates, multiplied by 4/s and the starting key energy. This composes four updates without changing the contact clock.
 
 | Maximum absolute error | Original (J) | Refined (J) |
 |---|---:|---:|
@@ -36,7 +38,7 @@ After the initial midpoint failure, test only timestep resolution. Freeze the MO
 | Board | 4.2071e−11 | 2.6291e−12 |
 | Pad work summed | 6.0378e−10 | 3.7736e−11 |
 
-Every maximum fell by about 16×. With capture at 1201 and a 240-frame full stroke, increasing sustain depth from 0.25 to 1 left 15.00 versus 74.27 µJ on key 60. Board energy increased from 329.30 to 349.48 µJ. Key 96 retained 818.73 µJ with zero pad work in every case. [Injected negative controls](../../tests/test_luthier_keyboard.py) remove repeat readiness or board energy. Both fail their respective targets.
+Every maximum fell by about 16×. With capture at 1201 and a 240-frame full stroke, increasing sustain depth from 0.25 to 1 left 15.00 versus 74.27 µJ on key 60. Board energy increased from 329.30 to 349.48 µJ. Key 96 retained 818.73 µJ with zero pad work in every case. [Injected negative controls](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_keyboard.py) remove repeat readiness or board energy. Both fail their respective targets.
 
 ## Replay
 

@@ -1,5 +1,7 @@
 # XS01, XK30 and CORE12 — Which controls reach playback?
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen on af8e8c6
 
 This is an export and state-isolation test using local synthetic probes at 24 kHz. No fitting or external audio. Take one unchanged render per case before implementing interventions. Validate its replay against fresh instances, one whole call and a 1021-frame partition, including complete tails. After each intervention repeat that test, then replay the original on another fresh component. Require exact sample agreement for each partition and replay, finite nonzero output and unchanged snapshots for untouched models. Use SHA-256 of little-endian float64 samples. A changed response must differ by more than 1e−8 in peak absolute sample difference. No gain correction or timing alignment. Stop after one intervention per case.
@@ -21,7 +23,7 @@ Original pre-fix SHA-256 values
 
 ## Results
 
-**RE16 and RE17 verified on the declared probes.** The [measurement](../../src/submediant/luthier_playback_coverage_study.py) resolves typed portable candidates after a JSON round trip. Equipment paths independently serialize, decode and resolve native device settings. Every whole render, fresh replay and partition uses newly constructed audio components. Composite devices use the same block graph executor as spooled equipment. The [intervention](../../src/submediant/luthier_playback_coverage_trial.py) exercises each isolated control. The [injected substitute](../../tests/test_luthier_playback_coverage.py) removed pluck, board and timing changes and refuted both refined hypotheses.
+**RE16 and RE17 verified on the declared probes.** The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_playback_coverage_study.py) resolves typed portable candidates after a JSON round trip. Equipment paths independently serialize, decode and resolve native device settings. Every whole render, fresh replay and partition uses newly constructed audio components. Composite devices use the same block graph executor as spooled equipment. The [intervention](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_playback_coverage_trial.py) exercises each isolated control. The [injected substitute](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_playback_coverage.py) removed pluck, board and timing changes and refuted both refined hypotheses.
 
 | Probe | Resolved path | Peak sample change |
 |---|---|---:|

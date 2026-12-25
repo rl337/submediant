@@ -1,6 +1,8 @@
 # WIND03 — Energy during reopening and slide reversal
 
-**WIND03, P54b, P13a and XA08 verified for isolated ideal packets and junctions.** The [measurement](../../src/submediant/luthier_trombone_study.py) and [trial](../../src/submediant/luthier_trombone_trial.py) use the same local fixtures on base `58ee04c`. [AIR04](luthier2-valve.md) retains its original verdict. Its static scattering junction is used only at fully open ports. All tests are opt-in numerical probes, with no changes to playback.
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
+**WIND03, P54b, P13a and XA08 verified for isolated ideal packets and junctions.** The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_trombone_study.py) and [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_trombone_trial.py) use the same local fixtures on base `58ee04c`. [AIR04](luthier2-valve.md) retains its original verdict. Its static scattering junction is used only at fully open ports. All tests are opt-in numerical probes, with no changes to playback.
 
 [Chimera Brass](luthier2-sources.md#chimera-brass) motivated the sealed path and twice-hand-travel check. [NESS Brass Interface](luthier2-sources.md#ness-brass-interface) suggested separating the bore and valve timeline. [PMS](luthier2-sources.md#pms) motivated the scattering power check. All three are concept references. No external code, geometry measurements or recordings were imported. [cppBrass](luthier2-sources.md#cppbrass) remains a separate moving-grid investigation.
 
@@ -39,7 +41,7 @@ Worst travel error fell from 10.29 µs to below 1e−16 s. Work on the packet ch
 
 ## Replay
 
-Use a fresh directory for each pair. Linux digests identify this run. The [tests](../../tests/test_luthier_trombone.py) check deterministic replay, changed gesture rejection and independent solver replacements.
+Use a fresh directory for each pair. Linux digests identify this run. The [tests](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/tests/test_luthier_trombone.py) check deterministic replay, changed gesture rejection and independent solver replacements.
 
 ```sh
 python scripts/instrument_study.py luthier trombone-study --output build/luthier2/WIND03/before.json

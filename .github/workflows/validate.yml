@@ -39,16 +39,30 @@ jobs:
           import json
           import subprocess
           import sys
+          import tempfile
+          from pathlib import Path
+
+          import numpy as np
+          from scipy.io import wavfile
 
           cli = [sys.executable, "-I", "-m", "submediant.luthier_cli"]
           rows = json.loads(subprocess.check_output([*cli, "list", "--json"]))
           available = {row["name"]: row["available"] for row in rows}
           assert available["compare"] and not available["family-body"]
           subprocess.run([*cli, "compare", "--help"], check=True)
-          subprocess.run([*cli, "cold-study", "--output", "build/installed-cold.json"], check=True)
+          with tempfile.TemporaryDirectory() as tmp:
+              clip = Path(tmp) / "clip.wav"
+              report = Path(tmp) / "comparison.json"
+              wavfile.write(clip, 24000, np.random.default_rng(11).integers(-5000, 5000, 12000, dtype=np.int16))
+              subprocess.run([*cli, "compare", clip, clip, "--performance", "matched", "--output", report], check=True)
+              result = json.loads(report.read_text())["candidates"][0]["percentile"]
+              assert result["fullSpectrumMagnitudeErrorPercent"] == 0
           legacy = subprocess.run([*cli, "family-body", "--help"], capture_output=True, text=True)
           assert legacy.returncode == 2 and "source checkout" in legacy.stderr, legacy
           PYTHON
+          build/conformance-venv/bin/python -I tests/test_luthier2_stories.py
+      - name: Check generated acceptance guide and operation bindings
+        run: PYTHONPATH=src:tests build/conformance-venv/bin/python -m acceptance check
       - name: Run full suite against the source checkout
         # Historical Luthier adapters locate scripts relative to the imported package.
         env:

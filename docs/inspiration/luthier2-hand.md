@@ -1,12 +1,14 @@
 # STR01 — a stationary picking hand
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for the specified geometry.** Holding the pick 64.8 mm from the saddle moved the fifth partial at fret 12 to a node. Its normalized displacement coefficient fell from 0.0900633 to about 6.2e-18. Open strings retained identical coefficients. This tests where the hand acts on a triangular initial displacement. The question of how a player actually moves still needs independent evidence.
 
 ## Prediction and baseline
 
 The [family review](luthier2-review.md#first-experiment-in-detail) and [string trial 1](luthier2-review-strings.md#ranked-experiments) specify two valid techniques. Our comparator keeps the same fraction of the current speaking length. The intervention keeps a constant distance from the saddle for each course. [PMS home_beta](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/plucked.rs#L1666-L1676) inspired the distinction. This is an independent geometric implementation using Submediant’s string courses.
 
-We froze the [measurement](../../src/submediant/luthier_hand_study.py) on the unchanged [guitar compiler](https://github.com/rl337/submediant/blob/3093a7b63e8089b2158b2f7464dfabc3e8dba551/src/submediant/guitar_candidate.py#L158-L181) before adding the switch. The six [G01 courses](../../src/submediant/luthier_scale_trial.py) are 648 mm long. Test frets 0, 5, 12 and 24 with an open pluck fraction of 0.1, fixed pickup center and width of 0.18 and 0.025 open lengths, no bridge loading and the first eight modes at 24 kHz. Require all of the following.
+We froze the [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_hand_study.py) on the unchanged [guitar compiler](https://github.com/rl337/submediant/blob/3093a7b63e8089b2158b2f7464dfabc3e8dba551/src/submediant/guitar_candidate.py#L158-L181) before adding the switch. The six [G01 courses](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_scale_trial.py) are 648 mm long. Test frets 0, 5, 12 and 24 with an open pluck fraction of 0.1, fixed pickup center and width of 0.18 and 0.025 open lengths, no bridge loading and the first eight modes at 24 kHz. Require all of the following.
 
 * Reduce summed absolute displacement error over the 18 fretted cases by at least 90%.
 * Keep every signed coefficient within 1e-8 absolute error, including harmonic five at fret 12 against zero.
@@ -16,7 +18,7 @@ The reference integrates a unit-height triangle against twice each sine mode on 
 
 ## Paired results
 
-The [trial](../../src/submediant/luthier_hand_trial.py) requires exact replay of the baseline before comparing. Each row reports the worst absolute error across six strings and eight harmonics.
+The [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_hand_trial.py) requires exact replay of the baseline before comparing. Each row reports the worst absolute error across six strings and eight harmonics.
 
 | Fret | Fractional displacement | Stationary displacement | Fractional pickup | Stationary pickup |
 |---:|---:|---:|---:|---:|

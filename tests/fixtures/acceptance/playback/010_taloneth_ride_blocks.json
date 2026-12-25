@@ -1,0 +1,119 @@
+{
+  "id": "taloneth_ride_blocks",
+  "archive": "luthier2_playback_fidelity",
+  "persona": "taloneth",
+  "title": "Preserve a cymbal strike with shorter calculation blocks",
+  "description": "Taloneth plays a kick followed by a ride at two strengths, first with the normal decay and then with extra damping. He switches to shorter blocks and compares the entire recording, including the tail.",
+  "implementation": "EquipmentStudio renders a kick and ride in fresh sessions. PlaybackSessions observes the block length inside AcousticPreparation.render when the dense plate is struck. ShortPlateConfig selects the smaller blocks.",
+  "validation": "For velocities 0.45 and 0.70 crossed with damping 0 and 4 per second, require 2048 then 1024 frames per block, distinct render IDs and exactly equal nonzero PCM. This checks the CORE10 kit signal only. Timing remains open.",
+  "steps": [
+    {
+      "do": "compare_plate",
+      "with": {
+        "velocity": 0.45,
+        "damping": 0,
+        "short_blocks": true,
+        "ride_frame": 1200,
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_block_frames": {
+          "eq": 2048
+        },
+        "candidate_block_frames": {
+          "eq": 1024
+        },
+        "distinct_renders": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_plate",
+      "with": {
+        "velocity": 0.45,
+        "damping": 4,
+        "short_blocks": true,
+        "ride_frame": 1200,
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_block_frames": {
+          "eq": 2048
+        },
+        "candidate_block_frames": {
+          "eq": 1024
+        },
+        "distinct_renders": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_plate",
+      "with": {
+        "velocity": 0.7,
+        "damping": 0,
+        "short_blocks": true,
+        "ride_frame": 1200,
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_block_frames": {
+          "eq": 2048
+        },
+        "candidate_block_frames": {
+          "eq": 1024
+        },
+        "distinct_renders": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_plate",
+      "with": {
+        "velocity": 0.7,
+        "damping": 4,
+        "short_blocks": true,
+        "ride_frame": 1200,
+        "frames": 4800
+      },
+      "expect": {
+        "baseline_block_frames": {
+          "eq": 2048
+        },
+        "candidate_block_frames": {
+          "eq": 1024
+        },
+        "distinct_renders": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        },
+        "same_pcm": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

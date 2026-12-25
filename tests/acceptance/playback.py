@@ -1,0 +1,92 @@
+"""Compare studio output and the preparation settings exercised during rendering."""
+from dataclasses import dataclass
+
+import numpy as np
+
+from submediant.equipment_model import Connection, Endpoint, EquipmentStudioDefinition, MixerDefinition
+from submediant.equipment_studio import EquipmentStudio, EquipmentStudioConfig
+from submediant.luthier_compact_playback import CompactBarsConfig, ShortPlateConfig
+from submediant.percussion_events import CymbalStrike, DrumStrike
+from submediant.percussion_models import AcousticControls, KickDefinition, RideDefinition, RockDrumKitDefinition
+from submediant.performance_model import MusicalPart, MusicalSong, Note, PartAssignment, PerformanceBinding
+from submediant.xylophone_equipment import XylophoneDefinition
+
+
+VERBS = ("compare_plate", "compare_bars")
+
+
+@dataclass(frozen=True)
+class Playback:
+    budget: int
+    render_id: str
+    pcm: np.ndarray
+
+
+class PlaybackSessions:
+    """Open fresh studio sessions with passive observers on the selected providers."""
+
+    def render(self, config: type[EquipmentStudioConfig], instrument, part: MusicalPart,
+               frames: int) -> Playback:
+        observed = set()
+
+        class ObservedStudio(config):
+            def get_acoustic_preparation_class(self):
+                class Preparation(super().get_acoustic_preparation_class()):
+                    def render_dense_plate(self, profile, seed, velocity, brightness, chunk):
+                        observed.add(chunk)
+                        return super().render_dense_plate(profile, seed, velocity, brightness, chunk)
+
+                return Preparation
+
+            def get_xylophone_kernel_provider_class(self):
+                class Provider(super().get_xylophone_kernel_provider_class()):
+                    def prepare(self, hits):
+                        kernels = super().prepare(hits)
+                        observed.update(kernel.itemsize * 8 for kernel in kernels.values())
+                        return kernels
+
+                return Provider
+
+        cable = Connection(Endpoint(instrument.id, "out"), Endpoint("mix", "in"))
+        devices = (instrument, MixerDefinition("mix", "Master"))
+        studio = EquipmentStudioDefinition("preview", devices, (cable,), Endpoint("mix", "out"))
+        binding = PerformanceBinding((PartAssignment(part.id, instrument.id),))
+        song = MusicalSong("Preparation comparison", frames, (part,))
+        session = EquipmentStudio(studio, ObservedStudio).session(song, binding)
+        with session.render() as result:
+            if len(observed) != 1:
+                raise AssertionError(f"Expected one effective preparation setting, saw {observed}")
+            return Playback(observed.pop(), result.render_id, result.pcm.copy())
+
+
+class PlaybackActions:
+    def __init__(self, sessions: PlaybackSessions):
+        self.sessions = sessions
+
+    def _compare(self, config, instrument, part, frames, unit):
+        baseline = self.sessions.render(EquipmentStudioConfig, instrument, part, frames)
+        candidate = self.sessions.render(config, instrument, part, frames)
+        return {
+            f"baseline_{unit}": baseline.budget,
+            f"candidate_{unit}": candidate.budget,
+            "distinct_renders": baseline.render_id != candidate.render_id,
+            "nonzero": bool(baseline.pcm.any() and candidate.pcm.any()),
+            "same_pcm": np.array_equal(baseline.pcm, candidate.pcm),
+        }
+
+    def compare_plate(self, velocity: float, damping: float, short_blocks: bool,
+                      ride_frame: int, frames: int):
+        pieces = (KickDefinition("kick", "Kick"),
+                  RideDefinition("ride", "Ride", controls=AcousticControls(damping=damping)))
+        kit = RockDrumKitDefinition("kit", "Kit", piece_definitions=pieces)
+        events = (DrumStrike("first", 0, "kick", velocity),
+                  CymbalStrike("second", ride_frame, "ride", velocity))
+        part = MusicalPart("drums", kit.family, (), events)
+        config = ShortPlateConfig if short_blocks else EquipmentStudioConfig
+        return self._compare(config, kit, part, frames, "block_frames")
+
+    def compare_bars(self, pitch: int, velocity: float, mallet: str, frames: int):
+        bars = XylophoneDefinition("bars", "Xylophone", mallet=mallet)
+        note = Note("pulse", 0, frames, pitch, velocity, f"bar-{pitch}")
+        part = MusicalPart("melody", bars.family, (note,))
+        return self._compare(CompactBarsConfig, bars, part, frames, "kernel_bits")

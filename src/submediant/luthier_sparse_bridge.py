@@ -1,12 +1,9 @@
-"""L2-B01. Sparse bridge attachment inspired by Resonant Grand's physical pins."""
-from hashlib import sha256
-import json
+"""Sparse bridge attachment inspired by Resonant Grand's physical pins."""
 
 import numpy as np
 
 from .component_model import require
 from .luthier_bridge import BridgeAssembler
-from .luthier_pin_study import PinMeasurement, PROTOCOL
 
 
 class MomentBridge(BridgeAssembler):
@@ -34,26 +31,3 @@ class MomentBridge(BridgeAssembler):
         weights = [-(x-1)*(x-2)*(x-3)/6, x*(x-2)*(x-3)/2,
                    -x*(x-1)*(x-3)/2, x*(x-1)*(x-2)/6]
         return np.tensordot(weights,pins[start:start+4],axes=1)
-
-
-class PinTrial:
-    def __init__(self, measurement: PinMeasurement, candidate: MomentBridge):
-        self.measurement,self.candidate = measurement,candidate
-
-    def compare(self, evidence: bytes):
-        baseline = json.loads(evidence)
-        require(baseline == self.measurement.baseline(), 'Inconclusive. Pin baseline mismatch')
-        trial = self.measurement.measure(self.candidate)
-        rows = []
-        for old,new in zip(baseline['cases'],trial['cases'],strict=True):
-            require(old['inputs']==new['inputs'] and old['reference_sha256']==new['reference_sha256'],
-                    'Inconclusive. Reference changed')
-            passed = (new['relative_error'] <= PROTOCOL['max_ratio']*old['relative_error']
-                      and new['phase_rms_deg'] <= PROTOCOL['max_ratio']*old['phase_rms_deg']
-                      and new['phase_rms_deg'] < PROTOCOL['phase_limit_deg'])
-            rows.append(dict(before=old,after=new,passed=passed,
-                             error_delta=new['relative_error']-old['relative_error'],
-                             phase_delta_deg=new['phase_rms_deg']-old['phase_rms_deg']))
-        return dict(protocol=PROTOCOL,baseline_sha256=sha256(evidence).hexdigest(),
-                    implementation=trial['implementation'],cases=rows,
-                    verdict='verified' if all(row['passed'] for row in rows) else 'refuted')

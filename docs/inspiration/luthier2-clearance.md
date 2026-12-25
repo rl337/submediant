@@ -1,10 +1,12 @@
 # AIR06 — Clearance and paired free reeds
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 **Verified for quasistatic stability and small-signal frequency spans.** [PMS](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/freereed.rs#L393-L478) and [Pajupilli](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/freereed.h#L1-L20) suggest separating slot flow, displaced air and duct inertance. [Pajupilli's harmonica](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/harmonica.cc#L143-L211) motivates a second tongue. These local equations and synthetic fixtures use no upstream code or data. Submediant had no through-plate player. The single-tip control is analytical.
 
 ## Frozen design
 
-The [measurement](../../src/submediant/luthier_clearance_study.py) froze a characteristic polynomial with exact area integration for comparison to the [trial](../../src/submediant/luthier_clearance_trial.py)'s state matrix and 32-point Gauss integration.
+The [measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_clearance_study.py) froze a characteristic polynomial with exact area integration for comparison to the [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_clearance_trial.py)'s state matrix and 32-point Gauss integration.
 
 * Use signed pressure ramps of magnitude 1–1001 Pa every 10 Pa in steps long enough for equilibrium. Positive drives the 280 Hz tongue and negative drives the 335 Hz tongue. In each tongue's local frame pressure P is positive. Both have stiffness K = 100 N/m, quality 40, effective area S = 12 mm² and static tip offset z = −250 µm + SP/K. These are mirror-mounted tongues. Reversal selects the other tongue.
 * With length L = 15 mm, width W = 2.4 mm and clearance g, let h(r) = √(g² + (rz)²). Opening A equals W h(1) plus 2L times the integral of h from zero to one. The tip control omits the integral. At air density ρ = 1.2 kg/m³ let v = √(2P/ρ), G = A/(ρv) and D = v dA/dz.

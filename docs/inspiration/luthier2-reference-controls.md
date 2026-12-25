@@ -1,5 +1,7 @@
 # Reference controls on f83f0a8
 
+> Historical commands and fixtures use the [pinned replay checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+
 ## Frozen before measurements
 
 **REF20.** A 41-bin running median with reflected edges followed by Gaussian smoothing (σ = 8 bins, reflect) of a calibration log magnitude ratio should retain stationary gain while rejecting sparse harmonics. Use 0–12000 Hz in 5 Hz bins. The oracle is zero, +6 dB or 4 cos(2πf/3000) − 2 sin(2πf/1500) dB. Add alternating ±12 dB errors within 5 Hz of positive multiples of 120, 220 or 390 Hz. Include clean identity and +6 dB. Freeze the envelope without consulting the oracle. Score RMS dB deviation from the known stationary response on the entire grid and separately at multiples of an unseen 175 Hz. Require each ≤0.25 dB, ≥80% reduction against direct log ratio on contaminated full grids, and ≤1e−10 dB on clean constants. These synthetic spectra test separation, without establishing waveform transfer or phase.
@@ -28,7 +30,7 @@ Three independent agreement tests use two fresh external processes per observati
 
 ## Replay
 
-[Capture script](../../scripts/luthier2_boundary_capture.sh) requires the [inventory](luthier2-comparison-inventory.md) pins and Git objects, GCC/G++ 14.2 and Octave CLI 9.4.0. The STK notice and both MIT licenses stay with their checkouts. No example data, full R package, MATLAB GUI or external audio library is required. The command extracts the pinned functions locally. Use new paths and keep outputs private. [Measurement](../../src/submediant/luthier_reference_controls.py) checks paired raw hashes and controls before the [trial](../../src/submediant/luthier_reference_control_trial.py) checks the entire baseline.
+[Capture script](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/scripts/luthier2_boundary_capture.sh) requires the [inventory](luthier2-comparison-inventory.md) pins and Git objects, GCC/G++ 14.2 and Octave CLI 9.4.0. The STK notice and both MIT licenses stay with their checkouts. No example data, full R package, MATLAB GUI or external audio library is required. The command extracts the pinned functions locally. Use new paths and keep outputs private. [Measurement](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reference_controls.py) checks paired raw hashes and controls before the [trial](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_reference_control_trial.py) checks the entire baseline.
 
 ```sh
 d=build/luthier2/REF20
