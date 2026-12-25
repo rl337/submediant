@@ -21,6 +21,7 @@ int main(int argc, char** argv) {
   } else if (kind == "pluck") {
     if (control < 1 || control > 6) return 2;
     pajupilli::Guitar guitar(48000);
+    if (velocity) guitar.fret(control - 1, velocity); // Optional fret for RE22. REF14 passes zero.
     guitar.pluck(control - 1, .001, .13, 1., .3);
     for (auto& sample : left) sample = guitar.sample();
   } else if (kind == "surface") {

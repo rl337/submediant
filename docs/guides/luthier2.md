@@ -408,6 +408,12 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [RE14 RE15](../inspiration/luthier2-jet-forecast.md) | `jet-forecast-study` | Forecast dry onset against shuffled and output controls |
 | [CORE08 CORE09](../inspiration/luthier2-playback-budget.md) | `playback-budget-study` | Measure build and render latency alongside edit sensitivity |
 | [P74a P75b P84a](../inspiration/luthier2-reed-geometry.md) | `reed-geometry-study` | Separate pressure recovery, blade dynamics and geometry on synthetic fixtures |
+| [REF20 IR06 NF56 NF62](../inspiration/luthier2-reference-controls.md) | `reference-control-study` | Score stationary envelopes and pinned STK bridge waves, PeakPickingTools residues and calcimp-R loads |
+| [RE21 RE22](../inspiration/luthier2-smooth-transfer.md) | `smooth-transfer-study` | Compare locked smooth and R01 filters on new Resonant Grand and Pajupilli controls |
+| [RE20 CORE10 CORE11](../inspiration/luthier2-playback-fidelity.md) | `playback-fidelity-study` | Compare floating and PCM edits, time previews and replay decoded equipment |
+| [P78a P79a P82a](../inspiration/luthier2-piano-wire.md) | `piano-wire-study` | Check synthetic wire scale, winding joins and input consistency |
+| [XA24 XA02 XA03](../inspiration/luthier2-flute-boundary.md) | `flute-boundary-study` | Recover pre-onset phase, resolve cork loading and separate aperture from offset |
+| [RE18 RE19](../inspiration/luthier2-jet-phase.md) | `jet-phase-study` | Score phase and amplitude forecasts against matched and shuffled controls |
 
 The studies use injected implementations in `LuthierConfig` or a command-specific Config for equipment and candidate factories. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
 
@@ -465,6 +471,16 @@ Reviewed [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md), [eq
 Reviewed Luthier modeling, equipment studio and physics parent extraction. Existing guidance separates observation from mechanics and requires evidence before reuse. Updated this command index without changing skill behavior or running an isolated skill evaluation. Keep calibration and holdouts distinct, report shuffled controls for prediction and count changed PCM samples before interpreting relative edit error. Synthetic pressure tests cannot supply empirical coefficients.
 
 The installed Linux wheel exposed all four commands, rejected an incorrect archive digest and matched source paired reports for each reference, jet and reed run byte for byte. Playback timing varied. Audio evidence and verdicts matched.
+
+### Batch fourteen
+
+Reviewed Luthier modeling, DI ownership, equipment studio development, studio development and physics parent extraction on `f83f0a8`. Existing skill guidance already requires frozen evidence, injected implementations and separate observation and mechanical stages. Updated this command guide and retained skill behavior. No isolated skill evaluation or playback promotion.
+
+* Trace the injected implementation. FamilyGuitarBank resolves the hardware for each course after the generic compiler runs. Measure before quantization and count PCM changes separately. A zero edit norm makes relative error undefined.
+* Preserve both original-filter and dry controls. A synthetic estimator pass cannot establish transfer. Keep known-pole agreement distinct from finding poles. Keep correct phase measurement distinct from forecasting onset.
+* Check [archival partitions](../inspiration/luthier2-legacy-evidence.md) across protocols as well as within one study. A second microphone on one hit or another study of the same keys cannot supply new independent takes.
+
+The installed Linux wheel exposed help for all six commands, rejected an incompatible baseline without publication and reproduced the five deterministic paired reports byte for byte. Playback times varied. The audio evidence and verdicts matched.
 
 ### Future skill evaluation cases
 

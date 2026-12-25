@@ -107,3 +107,8 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P84 | [cantus-daw](luthier2-sources.md#cantus-daw) | `9a0a1cdde517` | Hold | MPL and GPL by crate | Design notes only. Shared Almeida reference with P74 and P83. |
 | P85 | [flute-lv2](luthier2-sources.md#flute-lv2) | `f9c46c8a4a38` | Hold | Unknown | Faust flute. Separate shared literature with P66 from code lineage. |
 | P86 | [synthetic-instruments](luthier2-sources.md#synthetic-instruments) | `a4edc872ce74` | Engine | MIT | Source review only. Compare finite apex return with P74. Shared Almeida citation. |
+| P87 | [algo-piano](luthier2-sources.md#algo-piano) | `a1fe3bec9222` | Hold | Check code and archive terms separately | Plath report only. Shared data with P81. |
+| P88 | [FastBowedString](luthier2-sources.md#fastbowedstring) | `9b7c9ffbd52a` | Engine | MIT, verify JUCE build | Fixed pressure and speed, unseen bow position. Related to P07. |
+| P89 | [diff-apf](luthier2-sources.md#diff-apf) | `3c3eb98dc758` | Tool | MIT, check PyTorch and torchaudio | Synthetic allpass and delay only. |
+
+REF17 repeated GitHub searches for physical modeling of flute, piano, brass, drum and violin, then followed a focused bowed synthesis search, the PMS bibliography and the Plath DOI. The total is 89 projects. [Batch 14](luthier2-reference-controls.md) independently executed the P06 host and isolated P56 and P62 functions. Engine and Tool labels retain the original dispatch classification.

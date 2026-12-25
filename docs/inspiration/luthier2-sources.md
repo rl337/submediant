@@ -2,7 +2,7 @@
 
 Track each finding in the [investigation plan](luthier2-plan.md#project-gaps). Add its checkbox in the same commit as the gap.
 
-Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 86 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), four [piano bibliography leads](#piano-bibliography-leads) and five [additional reference leads](#additional-reference-leads), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
+Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 89 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), four [piano bibliography leads](#piano-bibliography-leads) and eight [additional reference leads](#additional-reference-leads), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
 
 See the [REF15 comparison inventory](luthier2-comparison-inventory.md) for the revision, rights, build status and related engines behind each comparison.
 
@@ -57,6 +57,8 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 
 **[Batch 13](luthier2-holdouts.md).** Both new velocities passed, but lower-key error rose. Separate register from strike strength in RE21.
 
+**[Smooth transfer](luthier2-smooth-transfer.md).** Only one of six fresh controls met both transfer limits. Separate receiver coloration from key response.
+
 **Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
 
 ### PMS
@@ -110,6 +112,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 [REF13](luthier2-archive.md) verified exact cello source replay.
 
 **[Batch 13](luthier2-holdouts.md).** The frozen cello correction increased error at all four new pitches. Check harmonic imprinting in RE23.
+
+**[Batch 14](luthier2-flute-boundary.md).** Aperture and offset separated passive tuning from even flow in the synthetic tilt study.
 
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
@@ -169,6 +173,10 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **[Batch 13](luthier2-holdouts.md).** Only one new guitar course passed. Separate pitch from course in RE22. The [jet forecasts](luthier2-jet-forecast.md) also missed dry timing gates. Check phase before reuse.
 
+**[Batch 14](luthier2-flute-boundary.md).** Jet phase can be recovered before onset under the fixed cutoff with matched and swapped controls.
+
+**[Smooth transfer](luthier2-smooth-transfer.md).** Both [new phase forecasts](luthier2-jet-phase.md) failed despite accurate measurement. Two of six guitar cases passed both transfer gates. Check saddle distance at each fret.
+
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
 ### DustyTable
@@ -201,6 +209,8 @@ Cook and Scavone’s Synthesis ToolKit provides compact waveguide, modal and mes
 **Submediant gaps**
 
 * Prescribed cello motion misses propagation feedback. The guitar study needs separate checks of loop phase, dispersion, pickup cancellation and retained wave state. The current kit has no spatial mesh control for head dispersion.
+
+**[Batch 14](luthier2-reference-controls.md).** Three pressures produced exact internal bridge wave replay at integer delays. Fractional travel remains open.
 
 **Next check.** Split the propagation delay at the bow. Also inspect [replucking](https://github.com/thestk/stk/blob/6aacd357d76250bb7da2b1ddf675651828784bbc/src/StifKarp.cpp#L135) for retained wave state before a second attack.
 
@@ -903,6 +913,8 @@ Frédéric Ablitzer’s MATLAB identification toolbox uses real and imaginary re
 
 * The [air study](luthier2-review-air.md#ranked-experiments) needs complex residues and losses before a peak list can drive a feedback bore. A magnitude-only fit can get the phase at a reed or lip wrong.
 
+**[Batch 14](luthier2-reference-controls.md).** The local partial fraction solve matched all four prescribed-pole residues. Blind pole location remains open.
+
 **Next check.** Recover two deliberately overlapping modes with known damping and complex residues. Hold out the intervening notch. Compare residuals on real and imaginary parts separately. Reject improvements confined to the fitted maxima.
 
 ### SlideGuide
@@ -984,6 +996,8 @@ This related R package distinguishes simple open, unflanged and infinitely baffl
 * A single length correction cannot validate the frequency-dependent magnitude and phase of a reflection across different bell surroundings. Agreement between ports alone does not validate the boundary physics.
 
 [P62a and RE10](luthier2-bell-load.md) compared three terminations. An independent pressure-release check resolved a strict improvement attributable to roundoff.
+
+**[Batch 14](luthier2-reference-controls.md).** Isolated radiation functions agreed for nine controls. PIPE scales resistance and reactance separately.
 
 **Next check.** For the same cylinder compare input impedance and reflected pulse under each load. Check the ideal low-frequency limit and passive reflected power. Use a separate radiation calculation to decide between the two physical terminations.
 
@@ -1227,6 +1241,8 @@ The concert grand notes trace per-key speaking lengths and homogenized diameters
 
 * XK04 fixes the speaking length. Scaling to a keyboard needs a check that mapping equivalent diameters to physical wire does not bias the transition between wrapped and plain strings.
 
+**[Batch 14](luthier2-piano-wire.md).** Physical core bending improved held-out partials in the synthetic scale.
+
 **Next check.** Withhold keys adjacent to a winding transition. Compare line mass and partial stretch for equivalent and physical sections at matched tuning.
 
 ### open_grand
@@ -1238,6 +1254,8 @@ The method notes describe bare ends and a wound center on the lowest 20 keys. Bo
 **Submediant gaps**
 
 * The uniform XK04 wire cannot distinguish equal amounts of bare wire placed symmetrically or near one support.
+
+**[Batch 14](luthier2-piano-wire.md).** Winding placement mattered at fixed mass and fundamental in a synthetic wire.
 
 **Next check.** Shift the wound section at fixed total mass and fundamental. Compare mode shapes and bridge force after checking continuity at both joins.
 
@@ -1263,6 +1281,8 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 
 * An assumed support oscillator does not establish a measured relationship between bridge motion, board motion and microphone pressure.
 
+**[Batch 14](luthier2-piano-wire.md).** The Plath DOI led to P87. Original channel and rights review remains open.
+
 **Next check.** Verify the dataset rights, calibration and alignment. Identify which independent response comparisons it supports and leave missing channels unscored.
 
 ## Additional reference leads
@@ -1276,6 +1296,8 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 **Submediant gaps**
 
 * A scale importer could silently combine a homogenized diameter with bulk steel density. An ordinary range check on length or diameter alone would miss this mismatch.
+
+**[Batch 14](luthier2-piano-wire.md).** Independent line mass and tension rejected substitutions left undetected by constructor bounds.
 
 **Next check.** Create a synthetic mixed-unit scale. Test whether a line-mass and tension consistency check detects density substitution and millimeters interpreted as meters.
 
@@ -1329,7 +1351,52 @@ A GitHub search for the Almeida double-reed paper during [REF07](luthier2-reed-g
 
 **Next check.** Compare finite and lumped apex returns with tuning correction off. Match the low-frequency inlet response, hold the main bore and vent inertia fixed and withhold upper peaks from calibration. Move the vent around the second-mode pressure node.
 
+### algo-piano
+
+[Repository](https://github.com/CWBudde/algo-piano/tree/a1fe3bec922261665a15d028dd836febe9bc1f2b) · [Treble investigation](https://github.com/CWBudde/algo-piano/blob/a1fe3bec922261665a15d028dd836febe9bc1f2b/docs/experiments/plath-treble.md#L84-L109) · [Reader](https://github.com/CWBudde/algo-piano/blob/a1fe3bec922261665a15d028dd836febe9bc1f2b/internal/study/prediction/reports/plath.go#L155-L190)
+
+A Go piano project with modal and waveguide implementations. Following the Plath DOI from bBpiano uncovered its five-column, force-aligned checks. [Secondary evidence only](luthier2-piano-wire.md). The project cites a license for the archive. We could not inspect the original grant.
+
+**Submediant gaps**
+
+* A single pressure decay cannot tell whether the bridge and the listener observe different changes during the same strike.
+
+**Next check.** Verify permissions and channel calibration. Align on key force and compare late/attack power at the bridge and both ears, retaining repeats and withholding sessions.
+
+### FastBowedString
+
+[Repository](https://github.com/SilvinWillemsen/FastBowedString/tree/9b7c9ffbd52a6ecc36b50869a1e8d7a78d89a9e4) · [Modal solve](https://github.com/SilvinWillemsen/FastBowedString/blob/9b7c9ffbd52a6ecc36b50869a1e8d7a78d89a9e4/Source/ModalStiffStringProcessor.cpp#L137-L190) · [MIT](https://github.com/SilvinWillemsen/FastBowedString/blob/9b7c9ffbd52a6ecc36b50869a1e8d7a78d89a9e4/LICENSE)
+
+Silvin Willemsen projects modal velocities onto the bow and uses the friction tangent in a rank-one correction to independent modal solves. Found via GitHub search for stiff string bowed synthesis. Same author as P07. Source review only.
+
+**Submediant gaps**
+
+* Our contact studies leave the conditioning and cost of this update across zero or negative friction slopes unresolved.
+
+**Next check.** Match a dense implicit solve at fixed mode count. Compare slip timing, work residual, conditioning and runtime separately.
+
+### diff-apf
+
+[Repository](https://github.com/abargum/diff-apf/tree/3c3eb98dc75879f414832ad638a586b6557bd851) · [Phase comparison](https://github.com/abargum/diff-apf/blob/3c3eb98dc75879f414832ad638a586b6557bd851/losses.py#L161-L191) · [MIT](https://github.com/abargum/diff-apf/blob/3c3eb98dc75879f414832ad638a586b6557bd851/LICENSE)
+
+The [PMS bibliography](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/docs/PHYSMOD_MATH_AND_REPOS.md#L509) led to Anders Bargum's differentiable allpass work. Its loss unwraps STFT phase along the frequency axis in the first FFT size / 8 bins. Source inspection only.
+
+**Submediant gaps**
+
+* A magnitude match can conceal dispersion. We need a phase comparison that remains interpretable near spectral nulls.
+
+**Next check.** Compare an allpass and pure delay with equal magnitudes, known group delays and independent impulses. Mask nulls before unwrapping.
+
 ## Reference data
+
+### Jamaican Jonkonnu
+
+REF18 remains open. Start with the [CARIFESTA archive index, doc015](https://github.com/rjkooiker/carifesta-archives/blob/e7da8f1578e28ac3c75cf69a6bda6661a8eb1745/carifesta.csv). It locates **Jonkonnu performer interviews** in the [Judith Bettelheim Papers](https://txarchives.org/utlac/finding_aids/00520.xml), Benson Latin American Collection, UT Austin, box 5, tape 4, side A. The same entry lists the 29 July 1976 Roots & Rhythm program at the Garden Theatre, Jamaica House, with Jamaican, Surinamese and Belizean participants. Do not infer an interviewee's community, performance date or ensemble from the shared tape. The archive, JCDC, JIS and National Library of Jamaica endpoints returned HTTP 403 here. No recording was accessed. Interview consent, transcription, sample and redistribution rights remain unverified.
+
+For a distinct period, Swithin Wilmot's [historical account, ICE-JA W2A-007, paragraphs 7–14](https://github.com/EmilienPelosse/Text-Mining-Project/blob/4dfb547da304740330e4a645233acb4278104934/Data/ICE-JA/ICE-JA/CORPUS/W2A-007.TXT) describes drumming and dancing in the Christmas parade tradition and the political conflict in Kingston in 1840–41. Follow its citation to Bettelheim, *Jamaican Jonkannu and related Caribbean Festivals* (1980), pp. 80–100. Neither this history nor a festival catalogue identifies instrument dimensions or movement for a specific present-day troupe. Keep Jamaican John Canoe separate from Bahamian Junkanoo.
+
+For each authorized Jamaican account record participant role, locality, period, instrument name, materials, mounting, hand occupancy and travel. Cross-check against a documented performance from the same community. Test whether carrying changes damping at fixed strikes and whether visible dancer cues predict subsequent attacks beyond a shared walking pulse. Preserve disagreement across groups. These are questions, not attributed practices.
+
 
 ### Brass geometry and response data
 
@@ -1413,6 +1480,8 @@ Source identity for future matching follows. PMS supplied stereo WAV with releas
 The archive records baseline identifier `e45f2f1942445ad173600e0fb8b0324e2704784abe2f5fb8789caf09a7abdd6d` and protocol identifier `aee956d20e08b4ad6cf13ef642358b55781daaca2d7abb037ae9668ee1ac58da`. Keep the [measurement implementation](../../src/submediant/luthier_comparison.py) and observation filter separate from the mechanical model.
 
 ### Existing Submediant studies
+
+[REF12 requalification](luthier2-legacy-evidence.md) reproduced the archived cello scores, checked paired drum channels, corrected the violin source locator and traced reused bar partitions.
 
 * [Cello reference fit](cello-reference-fit.json) records a CC0 source, hash, 2,048-frame analysis, distinct training and holdout intervals and seeds. Held-out mean absolute harmonic error fell from 7.007 to 6.754 dB. This supports a spectral comparison only.
 * [Virtuosity Drums](https://github.com/sfzinstruments/virtuosity_drums/tree/9f04cf9a734527edfbb0a4eee1f674e45bbf71bc) supplies the historical [per-file manifest](drum-synthesis-study/reference-files.json) for the [percussion study](drum-synthesis-study/README.md). It distinguishes hit positions, velocity layers and repeats. A single fitted kit response loses that variation. Check terms and use held-out repetitions for any new fit.

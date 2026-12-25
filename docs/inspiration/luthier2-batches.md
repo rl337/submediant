@@ -35,6 +35,14 @@ Run these alongside the original allocation as rights and build evidence permit.
 | 24 | IR48 |
 | 25 | IR26 IR27 IR28 IR39 |
 
+## Batch 14 closeout
+
+* [REF12](luthier2-legacy-evidence.md) traced archival reuse. [REF17](luthier2-sources.md#algo-piano) expanded the inventory to 89 projects. Assign NF89 and P89a to batch 15, P87a to 18 after P81a, and IR88 and P88a to 20.
+* [REF18](luthier2-sources.md#jamaican-jonkonnu) located performer interviews. Carry access and rights research into batch 15. Reserve MOVE27 and MOVE28 for batch 24 after community-specific evidence. [REF19 and P81a](luthier2-piano-wire.md) still lack primary sources. P82a advanced from 18. Repeat P78a and P79a empirically only after qualification.
+* [IR06, NF56, NF62 and REF20](luthier2-reference-controls.md) passed their narrow checks. Advanced RE21 and RE22 from batches 18–19. Both [failed](luthier2-smooth-transfer.md). Run REF21–23 alongside the next reference work. Keep RE23 for 20, RE27 for 18 and RE28 for 19 behind those checks.
+* [RE20](luthier2-playback-fidelity.md) verified the floating-point guitar edit, preserving CORE08's PCM16 failure. CORE11 passed. CORE10 missed the piano budget. Profile stages in CORE13 in batch 15 before RE24. Continue CORE12 for new playback exports.
+* [XA02, XA03 and XA24](luthier2-flute-boundary.md) passed. [RE18 and RE19](luthier2-jet-phase.md) advanced from batch 15 and failed. Substitute XA25 in batch 15. Reserve RE25 and RE26 for the next fresh grids after XA25. RE11 still requires a verified dry forecast.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.
