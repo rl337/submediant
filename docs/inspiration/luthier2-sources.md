@@ -2,7 +2,7 @@
 
 Track each finding in the [investigation plan](luthier2-plan.md#project-gaps). Add its checkbox in the same commit as the gap.
 
-Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 85 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), four [piano bibliography leads](#piano-bibliography-leads) and four [additional reference leads](#additional-reference-leads), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
+Start here after a workspace change. The [family review](luthier2-review.md) ranks experiments. This register records the evidence behind them at Submediant [30d8696](https://github.com/rl337/submediant/tree/30d869624ca1e484594899a261093285f651d492). It covers 86 project entries across the original five, 23 citation discoveries, 25 [GitHub search studies](#github-instrument-search) and 24 [brass and woodwind studies](#brass-and-woodwind-search), four [piano bibliography leads](#piano-bibliography-leads) and five [additional reference leads](#additional-reference-leads), followed by [reference data](#reference-data) and [literature](#reading-beyond-repositories).
 
 See the [REF15 comparison inventory](luthier2-comparison-inventory.md) for the revision, rights, build status and related engines behind each comparison.
 
@@ -55,6 +55,8 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 
 [REF13](luthier2-archive.md) found exact piano replay depends on the generated model table.
 
+**[Batch 13](luthier2-holdouts.md).** Both new velocities passed, but lower-key error rose. Separate register from strike strength in RE21.
+
 **Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
 
 ### PMS
@@ -106,6 +108,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 [XS07 and XS10](luthier2-polarization.md) separated beating from damping with equal launch work and compared ideal bass and ukulele observation operators.
 
 [REF13](luthier2-archive.md) verified exact cello source replay.
+
+**[Batch 13](luthier2-holdouts.md).** The frozen cello correction increased error at all four new pitches. Check harmonic imprinting in RE23.
 
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
@@ -163,6 +167,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 [XA23](luthier2-turbulence.md) verified early turbulence measurements without observing the crossing. [REF13](luthier2-archive.md) reproduced the R01 pluck.
 
+**[Batch 13](luthier2-holdouts.md).** Only one new guitar course passed. Separate pitch from course in RE22. The [jet forecasts](luthier2-jet-forecast.md) also missed dry timing gates. Check phase before reuse.
+
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
 ### DustyTable
@@ -179,6 +185,8 @@ A turntable mechanics model by aike. Stylus penetration runs on a finer clock wi
 [BODY03](luthier2-defect.md) — Travel-based defects stopped at rest and followed reversals.
 
 [REF13](luthier2-archive.md) verified the empty-groove source independently of the fitted filter.
+
+**[Batch 13](luthier2-holdouts.md).** 45 rpm passed the shape gate but magnitude error rose. Speed transfer needs more seeds.
 
 **Next check.** Compare contact impulse at two time steps and event positions at two speeds in [shared trial 3](luthier2-review.md#shared-mechanics-and-capture).
 
@@ -1160,6 +1168,8 @@ The [physical wind table](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a
 
 [P74b](luthier2-reed-resolution.md) separated quasi-static stop reaction from residual slit flow. Dynamic blade impact remains open.
 
+**[Batch 13](luthier2-reed-geometry.md).** Blade and cone compliance diverged at resonance despite equal static loading. Keep staple loss separate.
+
 **Next check.** With noise off, fix the opening and impose equal positive and negative pressure drops. Compare flow with an independent solution of the two pressure losses in series. Require recovery of the zero-loss law at ψ = 0 and equal magnitude on flow reversal. Then hold cone geometry fixed and compare pressure–flow error on withheld openings with and without loss. Keep the mouthpiece compliance unchanged.
 
 ### Breathz
@@ -1174,6 +1184,8 @@ The [preset bank](https://github.com/GreasyCratez/Breathz/blob/669972be48e3e1212
 * Lowering the pitch of a conical model does not supply a bassoon bocal, changing bore profile, boot joint or long tone-hole chimneys. Keep those geometry changes independent of the common driver.
 
 [P75a](luthier2-bell-load.md) varied output resonance independently of bore pressure in the local fixture.
+
+**[Batch 13](luthier2-reed-geometry.md).** Matching the first peak concealed upper-mode shifts from bocal, boot and chimney changes.
 
 **Next check.** Freeze feedback, drive and noise, then toggle only the output resonance. Require an identical pressure trace and a changed radiated spectral envelope. If pressure changes, the test has failed to isolate the output stage.
 
@@ -1289,6 +1301,8 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 
 * One pressure difference across the entire assembly cannot distinguish pressure recovery from dissipation, even if it reproduces measured flow.
 
+**[Batch 13](luthier2-reed-geometry.md).** A downstream static pressure rise can coexist with positive total loss. Record tap geometry before inferring dissipation.
+
 **Next check.** Move the downstream pressure tap through a synthetic diffuser while preserving the same flow. Track static pressure rise and total pressure loss independently.
 
 ### flute-lv2
@@ -1302,6 +1316,18 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 * Matching pitch alone leaves unresolved whether a delay compensates for a feedback tap or hides filter phase in the bore.
 
 **Next check.** Measure the passive round trip with and without tap compensation. Reintroduce the DC blocker and jet delay separately.
+
+### synthetic-instruments
+
+[Repository](https://github.com/iieo/synthetic-instruments/tree/a4edc872ce74caff52389d9623d206e1c4aef9d2) · [Oboe](https://github.com/iieo/synthetic-instruments/blob/a4edc872ce74caff52389d9623d206e1c4aef9d2/instruments/oboe.mjs#L79-L100) · [Bassoon](https://github.com/iieo/synthetic-instruments/blob/a4edc872ce74caff52389d9623d206e1c4aef9d2/docs/bassoon.md#L35-L66) · [MIT](https://github.com/iieo/synthetic-instruments/blob/a4edc872ce74caff52389d9623d206e1c4aef9d2/LICENSE)
+
+A GitHub search for the Almeida double-reed paper during [REF07](luthier2-reed-geometry.md) led to this instrument collection. The [oboe return](https://github.com/iieo/synthetic-instruments/blob/a4edc872ce74caff52389d9623d206e1c4aef9d2/instruments/oboe.mjs#L146-L152) combines the main bore with a short parallel path corresponding to the distance to the virtual cone apex. The bassoon notes place an inertive register vent near the desired pressure node. [The correction switch](https://github.com/iieo/synthetic-instruments/blob/a4edc872ce74caff52389d9623d206e1c4aef9d2/instruments/bassoon.mjs#L21-L23) makes precomputed tuning separable from model prediction. The Almeida citation overlaps Oscilla. Source and documentation inspected only. No build, capture or primary calibration.
+
+**Submediant gaps**
+
+* P74a models an omitted cone by a lumped volume. Even when low-frequency inlet response is matched, that test cannot identify the phase accumulated along a finite apex return or its interaction with a register vent.
+
+**Next check.** Compare finite and lumped apex returns with tuning correction off. Match the low-frequency inlet response, hold the main bore and vent inertia fixed and withhold upper peaks from calibration. Move the vent around the second-mode pressure node.
 
 ## Reference data
 

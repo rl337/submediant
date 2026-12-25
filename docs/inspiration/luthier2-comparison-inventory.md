@@ -4,7 +4,7 @@ The [source register](luthier2-sources.md) supplies the pinned implementations, 
 
 ## How to dispatch REF16
 
-* **Replay** means an external single-event host was rebuilt and its original sample matched on Linux. The [REF13 record](luthier2-archive.md) includes the piano table constraint. Only the four specified probes have this status. Start with P04. Use held-out notes or controls for REF14 and reserve the development sample for replay checks.
+* **Replay** means an external single-event host was rebuilt and its original sample matched on Linux. The [REF13 record](luthier2-archive.md) includes the piano table constraint. Only the four specified probes have this status. [REF14](luthier2-holdouts.md) reserved the development samples for replay checks and scored new controls separately.
 * **Engine** means an instrument candidate for a local build trial. First isolate an independently usable target, confirm the exact source and third-party terms, and prove two fresh processes reproduce a frozen event. No build or output rights are implied.
 * **Tool** means a candidate for a numerical fixture such as complex pressure, contact work or an impulse response. Apply the same dependency and rights checks. A renderer wrapper and its underlying solver count as one reference for a common observable.
 * **Hold** means concept or citation only at this review. No execution, extraction of outputs or direct comparison approved by this classification. Resolve the listed restriction before changing status. P38 passed only a syntax check of its pinned worklet under Node 24.22.3.
@@ -14,6 +14,8 @@ Code terms are recorded separately from any rights to redistribute recordings, p
 Treat shared code, shared datasets and common literature as different relationships. P27 and P28 share a synthesis lineage. P13 and P08, P60 and P14, and P72 and P70 reuse a solver or toolkit. P61 and P62 need an underlying implementation check. Treat P78 and P82 scale data as dependent. P74, P83 and P84 cite the same literature without establishing shared code. For other rows independence remains unproven unless separately demonstrated.
 
 ## Register
+
+[REF16 tasks](luthier2-plan.md#external-comparisons) cover each eligible comparison and every conditional build candidate. Batch 13 added P86, bringing the roster to four replayed hosts, 31 engine candidates, 16 tool candidates and 35 holds.
 
 Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 numerical fixture candidates and 35 holds. Engine and Tool rows are unbuilt in this audit. Hold rows have no validated build.
 
@@ -104,3 +106,4 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P83 | [LumiViz](luthier2-sources.md#lumiviz) | `299866174dbb` | Hold | MIT or Apache plus dependencies | BASS dependency and unresolved array terms. Almeida citation overlaps P74 and P84. |
 | P84 | [cantus-daw](luthier2-sources.md#cantus-daw) | `9a0a1cdde517` | Hold | MPL and GPL by crate | Design notes only. Shared Almeida reference with P74 and P83. |
 | P85 | [flute-lv2](luthier2-sources.md#flute-lv2) | `f9c46c8a4a38` | Hold | Unknown | Faust flute. Separate shared literature with P66 from code lineage. |
+| P86 | [synthetic-instruments](luthier2-sources.md#synthetic-instruments) | `a4edc872ce74` | Engine | MIT | Source review only. Compare finite apex return with P74. Shared Almeida citation. |

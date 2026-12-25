@@ -123,3 +123,14 @@ class ReferenceCoverageTests(unittest.TestCase):
             self.assertIn('/'+pin.strip('`'), section.split('**Submediant gaps**')[0])
             self.assertIn(route, ('Replay','Engine','Tool','Hold'))
             self.assertTrue(terms and control)
+
+    def test_external_comparison_tasks_match_eligibility(self):
+        targets = {}
+        for line in research('comparison-inventory').splitlines():
+            if re.match(r'^\| P\d+ ',line):
+                project, link, _, route, _, _ = (s.strip() for s in line.strip('|').split('|'))
+                if route != 'Hold':
+                    key = ('NF' if route == 'Tool' else 'IR') + project[1:]
+                    targets[key] = link
+        rows = re.findall(r'^- \[[ x]\] ((?:NF|IR)\d+) (\[.*?\]\(.*?\))',research('plan'),re.MULTILINE)
+        self.assertCountEqual(rows, targets.items())

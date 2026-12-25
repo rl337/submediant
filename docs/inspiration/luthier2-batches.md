@@ -9,6 +9,32 @@ Original allocation against `af8e8c6`. The [investigation plan](luthier2-plan.md
 * [XA23](luthier2-turbulence.md) qualified the observation. Run RE14 and RE15 independently in batch 13. Reserve fresh seeds and ramps. Keep RE11 blocked until RE15 qualifies the forecast.
 * REF06, REF07 and REF19 still need [flute originals](luthier2-turbulence.md) or [physical references](luthier2-reference-qualification.md). Keep WIND06 blocked. For batch 13 run P74a and P75b on synthetic controls and substitute P84a for WIND06 while pursuing REF07. Carry P82a to batch 18, P83a to batch 16 and P85a to batch 17. These new rows supplement the original allocation below.
 
+## Batch 13 closeout
+
+* [REF16](luthier2-comparison-inventory.md) registered 51 tasks across 86 projects. IR02–05 reproduced calibration. [REF14](luthier2-holdouts.md) passed five of fourteen holdouts. Run REF20 in batch 14 before RE21 (18), RE22 (19) and RE23 (20).
+* [CORE09](luthier2-playback-budget.md) passed for the cello gesture. Add RE20 to batch 14 to check guitar quantization after CORE08 failed. Keep CORE12 active for future exports.
+* [RE14 and RE15](luthier2-jet-forecast.md) failed. Substitute XA24 for RE11 in batch 14. Reserve RE18 and RE19 for batch 15 if XA24 passes. RE11 requires RE19 success.
+* [P74a, P75b and P84a](luthier2-reed-geometry.md) passed synthetic controls. REF07 and WIND06 still need calibrated data. Add P86a to batch 17. Pursue REF19 in batch 14 alongside REF12, REF17 and Jamaican Jonkonnu (REF18). If wire evidence is missing, advance P82a from batch 18 and keep empirical work open.
+
+### Additional comparison assignments
+
+Run these alongside the original allocation as rights and build evidence permit. Carry blocked cases forward with the specific missing evidence.
+
+| Batch | Comparison IDs |
+|---|---|
+| 14 | IR06 NF56 NF62 |
+| 15 | NF15 NF16 NF17 NF18 NF23 NF24 |
+| 16 | IR41 IR54 NF57 NF58 IR59 IR65 |
+| 17 | NF14 IR43 IR66 IR67 IR74 IR75 NF76 IR86 |
+| 18 | IR10 IR34 NF35 IR78 IR79 IR80 |
+| 19 | IR30 IR31 |
+| 20 | IR29 IR08 |
+| 21 | IR51 IR52 |
+| 22 | NF19 NF20 NF21 IR49 |
+| 23 | IR22 IR44 IR46 |
+| 24 | IR48 |
+| 25 | IR26 IR27 IR28 IR39 |
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

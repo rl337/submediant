@@ -404,6 +404,10 @@ python scripts/instrument_study.py luthier reach-study --baseline before.json --
 | [REF13 and REF15](../inspiration/luthier2-archive.md) | `reference-audit` | Verify the original R01 archive. Optional `--captures` compares four separate raw files |
 | [XA23](../inspiration/luthier2-turbulence.md) | `turbulence-study` | Check a 6 ms velocity prefix with matched and shuffled excitations |
 | [XS01 XK30 CORE12 RE16 RE17](../inspiration/luthier2-playback-coverage.md) | `playback-coverage-study` | Exercise exported parameters, full stream cleanup and block partitioning |
+| [REF14 REF16](../inspiration/luthier2-holdouts.md) | `reference-holdout` | Compare private R01 calibration and held-out controls separately for each instrument |
+| [RE14 RE15](../inspiration/luthier2-jet-forecast.md) | `jet-forecast-study` | Forecast dry onset against shuffled and output controls |
+| [CORE08 CORE09](../inspiration/luthier2-playback-budget.md) | `playback-budget-study` | Measure build and render latency alongside edit sensitivity |
+| [P74a P75b P84a](../inspiration/luthier2-reed-geometry.md) | `reed-geometry-study` | Separate pressure recovery, blade dynamics and geometry on synthetic fixtures |
 
 The studies use injected implementations in `LuthierConfig` or a command-specific Config for equipment and candidate factories. Each record specifies its reference and rejection criteria. Only STR01 adds an exported guitar option. All playback defaults are unchanged. These numerical checks do not establish perceptual realism or human movement limits.
 
@@ -455,6 +459,12 @@ Reviewed [Luthier modeling](../../.cursor/skills/luthier-modeling/SKILL.md), [eq
 * **Drain the stream.** Verify completion after the last output, then repeat from fresh state. The keyboard failure occurred during disposal even when all samples had already arrived. Compare whole and partitioned output at two sizes. Report bitwise, absolute and PCM errors separately.
 * **Pin generated inputs.** Rebuilding a host from the same commit can yield a different board table. Hash generated inputs and capture the numerical environment including thread counts. For REF13 keep new raw identities distinct. Only the original private ZIP qualifies as the archived calibration.
 * **Separate observation and forecast.** XA23 validates an internal jet prefix and shuffled controls. Keep the six development grids out of future validation. Report shared code, data and citation ancestry separately when selecting an independent comparison from the [inventory](../inspiration/luthier2-comparison-inventory.md).
+
+### Batch thirteen
+
+Reviewed Luthier modeling, equipment studio and physics parent extraction. Existing guidance separates observation from mechanics and requires evidence before reuse. Updated this command index without changing skill behavior or running an isolated skill evaluation. Keep calibration and holdouts distinct, report shuffled controls for prediction and count changed PCM samples before interpreting relative edit error. Synthetic pressure tests cannot supply empirical coefficients.
+
+The installed Linux wheel exposed all four commands, rejected an incorrect archive digest and matched source paired reports for each reference, jet and reed run byte for byte. Playback timing varied. Audio evidence and verdicts matched.
 
 ### Future skill evaluation cases
 
