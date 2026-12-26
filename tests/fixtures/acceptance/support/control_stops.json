@@ -1,0 +1,27 @@
+{
+  "id": "taloneth_control_stops",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish a key or pedal impact from its housing sound",
+  "description": "Taloneth is adding the thump of a piano key and pedal reaching their stops. A player can lift a foot quickly after pressing slowly, and the case may still be ringing when a control returns. He wants the two speeds to set the separate impacts and the listener’s distance to affect only the sound. A slight reversal of the foot halfway through a stroke should not engage and release the pedal repeatedly.",
+  "implementation": "Sweep press and return speeds independently on a key and pedal. Use elapsed travel for switch and impact timing. Send the signed impulses to a damped 220 Hz housing mode and measure its pressure for 20 ms after return, retaining both impacts.",
+  "control": "Compare with momentum and distance divided by speed, then with the analytic acceleration of an underdamped oscillator. Double the listening distance. Reverse travel across the midpoint in both switch states and repeat with a single threshold.",
+  "validation": "Require 18 opposite-signed pairs with impulse and timing errors below 1e-12 N s and seconds, pressure error below 1e-8 relative and halving within 1e-12 Pa. Require four transitions instead of the twelve with one threshold.",
+  "sources": ["src/submediant/piano_support.py"],
+  "steps": [
+    {
+      "do": "operate_stops",
+      "with": {"speeds_m_s": [0.2, 0.4, 0.8], "press": 0.65, "release": 0.35},
+      "expect": {
+        "cases": {"eq": 18},
+        "impulse_error": {"lt": 1e-12},
+        "timing_error": {"lt": 1e-12},
+        "radiation_error": {"lt": 1e-8},
+        "distance_error": {"lt": 1e-12},
+        "latches": {"eq": 4},
+        "chatter": {"eq": 12},
+        "signs": {"eq": true}
+      }
+    }
+  ]
+}

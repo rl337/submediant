@@ -1,0 +1,29 @@
+{
+  "id": "taloneth_board_grain",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Locate a piano rib before rotating its wood grain",
+  "description": "Taloneth is deciding how to stiffen a virtual piano soundboard. A rib reinforces the board while a bridge delivers the strings’ vibrations. If a model puts rib material on the bridge instead, a change in vibration could come from misplaced mass. He checks where added mass goes, then rotates the grain without changing the mass and measures how fast the board moves when driven at several points.",
+  "implementation": "Use a panel constrained to normal motion with linear triangular elements. Add 100 kg/m³ to the rib only and measure the integrated mass before perimeter constraints. With the original density, drive each interior point with one newton at three frequencies for each grain angle.",
+  "control": "Check the fan455 tag mismatch with a bridge-only negative control. Compare the direct solution against isolated fan455 PlateModel entries solved by modal expansion on an explicitly routed local mesh, reserving the upper row of ports. Rotate the force location as a negative control.",
+  "validation": "Require all 24 velocity columns within 1e-9 relative, reciprocity within 1e-12 m/(N s), nonnegative driving conductance and wrong-port errors above 1%. Require a 0.45 kg rib increment within 1e-12 kg, the erroneous increment on the bridge, identical mass on rotation and over 1% mobility change.",
+  "sources": ["src/submediant/piano_support.py", "src/submediant/luthier_bridge.py"],
+  "steps": [
+    {
+      "do": "drive_board",
+      "with": {"angles_deg": [0, 60], "hz": [120, 480, 1050]},
+      "expect": {
+        "probes": {"eq": 24},
+        "reference_error": {"lt": 1e-9},
+        "symmetry": {"lt": 1e-12},
+        "passive": {"eq": true},
+        "wrong_port": {"gt": 0.01},
+        "mass_difference": {"eq": 0},
+        "changed": {"gt": 0.449999999999},
+        "misplaced": {"gt": 0.449999999999},
+        "mass_error": {"lt": 1e-12},
+        "grain": {"gt": 0.01}
+      }
+    }
+  ]
+}
