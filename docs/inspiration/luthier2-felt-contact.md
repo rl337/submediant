@@ -79,3 +79,32 @@ reference, verifying weights by spatial quadrature. Compare native
 results at 384 and 768 kHz. Require upper fraction within 0.2 dB,
 loop within 0.02 mJ and final velocity within 0.01 m/s of reference.
 Widths are deliberately exaggerated to probe the spatial mechanism.
+
+## Capture before native implementation
+
+The two isolated hosts returned identical JSON on two process runs.
+G++ 12 in C++17 mode links the qiano class unchanged with an empty
+unused utils.h. Each trial begins with a fresh object. The velocity
+ramp in each call has endpoints from the prescribed reflected packet.
+For Tao compile the exact update method with a one-point target and
+force tap. Invert position and velocity signs, scale velocities by dt
+and stiffness by dt² and undo that scaling on measured force. Use
+the integral of prescribed velocity by trapezoids for target motion.
+Neither host includes an instrument or audio chain.
+
+The qiano force comes from the beginning of the final third-step
+and getX() observes the end of that step. Preserve those timestamps
+in the comparison. That pairing produces a negative apparent loop
+area even on elastic felt (−0.094 then −0.047 mJ). Report a separate
+synchronous native loop to check dissipation. Use the first-contact
+loop and momentum rebound for P34b as specified. Do not interpret
+the asynchronous area as material energy. Tao reads both at the
+start of the step.
+
+For the string solve, the reference chooses and freezes each launch
+speed at 5 mJ deposited work using 32-point Gauss–Legendre contact
+averaging. Reuse those speeds unchanged in the independent native
+stepping method and check actual work there. DOP853 tolerances 1e−8
+and 1e−10 with maximum step 25 µs changed upper fractions by less
+than 2e−10 absolute. The independent reference already contradicts
+the width hypothesis. Keep the original gates.
