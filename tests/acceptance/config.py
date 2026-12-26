@@ -81,6 +81,7 @@ from .vents import VentsActions
 from .starts import StartsActions
 from .returnflow import ReturnflowActions
 from .pressure import PressureActions
+from .face_clock import FaceClockActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -180,6 +181,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_starts_actions_class(self): return StartsActions
     def get_returnflow_actions_class(self): return ReturnflowActions
     def get_pressure_actions_class(self): return PressureActions
+    def get_face_clock_actions_class(self): return FaceClockActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -270,6 +272,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(StartsActions, self.get_starts_actions_class(), singleton=True)
         self.register(ReturnflowActions, self.get_returnflow_actions_class(), singleton=True)
         self.register(PressureActions, self.get_pressure_actions_class(), singleton=True)
+        self.register(FaceClockActions, self.get_face_clock_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

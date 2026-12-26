@@ -180,6 +180,7 @@ class LipStability:
 
 
 class PressureConfig(Config):
+    def get_carrier_pressure_class(self): return CarrierPressure
     def get_curvature_separator_class(self): return CurvatureSeparator
     def get_pressure_probe_class(self): return PressureProbe
     def get_bore_identifier_class(self): return BoreIdentifier
@@ -187,7 +188,22 @@ class PressureConfig(Config):
 
     def configure(self):
         super().configure()
+        self.register(CarrierPressure, self.get_carrier_pressure_class(), singleton=True)
         self.register(CurvatureSeparator, self.get_curvature_separator_class(), singleton=True)
         self.register(PressureProbe, self.get_pressure_probe_class(), singleton=True)
         self.register(BoreIdentifier, self.get_bore_identifier_class(), singleton=True)
         self.register(LipStability, self.get_lip_stability_class(), singleton=True)
+
+
+class CarrierPressure:
+    """Estimate pressure on the flow clock for a narrowband traveling wave."""
+    def align(self, pairs_pa, frequency_hz: float, rate_hz: int, courant: float):
+        p = np.asarray(pairs_pa, dtype=float)
+        require(p.ndim == 2 and p.shape[1] == 2 and len(p) > 1 and np.isfinite(p).all()
+                and 0 < courant <= 1 and 0 < frequency_hz < rate_hz*courant/2,
+                'Invalid carrier or pressure grid')
+        half = pi*frequency_hz/rate_hz
+        attenuation = cos(half)*cos(half/courant)
+        require(attenuation > 1e-6, 'Unresolved carrier')
+        mean = p.mean(axis=1)
+        return (mean[1:]+mean[:-1])/(2*attenuation)

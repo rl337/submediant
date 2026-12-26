@@ -7,6 +7,7 @@ from pathlib import Path
 DIRECTORY = Path(__file__).resolve().parents[1]/"fixtures"/"wind"
 DIGESTS = {
     "re32": "6850649f9a5013d89d1095ff9f02c64ae74fcee5fe1f6cb3174ed1f27930a506",
+    "re39": "fe8fc517bddb87b0af2866aaa7c7e2638075702d6cc12263714abe9191f15d9c",
     "re04": "51ea3fe6883dbe9f76b08a260bf005202c9c9068489f3f7787cd84197a7646ed",
     "re05": "731c945b6f0a865bb641ef2cd1e455c0eef872606c6018bf3616652d7701bf42",
     "re07": "756a514311d58a51ab69514b822479419fd98c8eb040cb6d4f1273f9cdf76e65",

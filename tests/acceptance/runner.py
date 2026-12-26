@@ -72,6 +72,8 @@ from . import returnflow
 from .returnflow import ReturnflowActions
 from . import pressure as pressure_studies
 from .pressure import PressureActions
+from . import face_clock
+from .face_clock import FaceClockActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -163,6 +165,7 @@ class Runner:
                  starts_actions: StartsActions,
                  returnflow_actions: ReturnflowActions,
                  pressure_actions: PressureActions,
+                 face_clock_actions: FaceClockActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -223,6 +226,7 @@ class Runner:
                         (starts_actions, starts.OBSERVATIONS),
                         (returnflow_actions, returnflow.OBSERVATIONS),
                         (pressure_actions, pressure_studies.OBSERVATIONS),
+                        (face_clock_actions, face_clock.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),
