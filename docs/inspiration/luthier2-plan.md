@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-RE25 and RE26 on d4a8290. Capture worker owns the pinned host, controls reviewer checks inherited gates and integrator owns [the comparison](luthier2-joint-forecast.md). Save unchanged results under build/joint before implementing new features.
+No active assignments. [RE25 and RE26](luthier2-joint-forecast.md) are complete.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -113,7 +113,10 @@ These are proposed reuse relationships, not restrictions on independent research
 | RE18 | XA25 | Amplitude lost to swapped controls |
 | RE19 | XA25 | Signed phase missed output controls |
 | XA25 | RE25 RE26 | Joint pre-onset return and jet observations |
-| RE26 | RE11 | Verified dry forecast required |
+| RE25 | XA26 | Growth lost to rotation |
+| RE26 | XA26 | Net pressure could not reliably distinguish attacks |
+| XA26 | RE29 RE30 | Require independently resolved incoming waves |
+| RE30 | RE11 | Verified dry forecast required |
 | RE21 | REF22 | Stationary envelope missed new keys |
 | RE22 | REF23 | Physical pluck position mismatch |
 | REF22 | RE27 | Separate key and observation response |
@@ -153,7 +156,7 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [x] RE08b Revisit `XK06` in the same RE08 run. Retain all key, board and pad work limits. [Verified](luthier2-keyboard.md)
 - [x] RE09 Revisit `RE07` ([changing lag](luthier2-lag-curve.md)) after XA21. Predict short-edge crossings with a separate direct residual, test on fresh ramps and seeds and preserve every edge, sign and magnitude gate. [Refuted](luthier2-hiss.md)
 - [x] RE10 Revisit `P62a` with an analytical zero-reactance control and a numerical resolution floor. [Verified](luthier2-bell-load.md)
-- [ ] RE11 Revisit `RE09` only after RE26 demonstrates better dry onset prediction at both aims. [XA22 and its replication](luthier2-dry-onset.md) failed. Keep both aims, the separate-power control and all per-edge and lead limits on fresh seeds and ramps.
+- [ ] RE11 Revisit `RE09` only after RE30 demonstrates better dry onset prediction at both aims. [XA22 and its replication](luthier2-dry-onset.md) failed. Keep both aims, the separate-power control and all per-edge and lead limits on fresh seeds and ramps.
 - [x] RE12 Revisit `XA22` with seed-balanced timing offsets for both predictors. [Refuted](luthier2-dry-onset.md)
 - [x] RE13 Revisit `XA22` without offsets on a larger new grid and all three grids combined. [Refuted](luthier2-dry-onset.md)
 - [x] RE14 Revisit `RE12` when early jet turbulence can be measured independently. Test whether pre-onset excitation predicts seed-specific timing errors without using output crossings. [Refuted](luthier2-jet-forecast.md)
@@ -167,10 +170,12 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [x] RE22 Revisit `REF14` on guitar with matched pitches on different courses and a separate within-course pitch sweep. [Refuted](luthier2-smooth-transfer.md)
 - [ ] RE23 Revisit `REF14` on cello with harmonic rejection during calibration and disjoint stopped pitches and bow speeds.
 - [ ] RE24 Revisit `CORE10` after piano stage profiling. Verify effective kit blocks of 2048 and 1024 during rendering and repeat the kit timings. Retain both controls and holdouts, balance run order and preserve the two-second gate.
-- [ ] RE25 Revisit `RE18` with pre-onset growth ratios and shuffled and ramp-only controls.
-- [ ] RE26 Revisit `RE19` with pressure-relative phase on independent and pooled grids, retaining all gates before RE11.
+- [x] RE25 Revisit `RE18` with pre-onset growth ratios and shuffled and ramp-only controls. [Refuted](luthier2-joint-forecast.md)
+- [x] RE26 Revisit `RE19` with pressure-relative phase on independent and pooled grids, retaining all gates before RE11. [Refuted](luthier2-joint-forecast.md)
 - [ ] RE27 Revisit `RE21` with independently measured receiver transfer and disjoint registers and strike velocities.
 - [ ] RE28 Revisit `RE22` with fixed saddle distance and independently withheld same-pitch course pairs.
+- [ ] RE29 Revisit `RE25` with incoming wave growth after XA26, keeping matched ramp, rotated and net pressure controls on fresh attacks.
+- [ ] RE30 Revisit `RE26` with incoming wave phase after XA26. Require fresh and pooled success at both aims, including rotated and net pressure controls, before RE11.
 - [CORE04](luthier2-cold.md) revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. [CORE05](luthier2-fade.md) revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
 ## Ranked trials
@@ -486,6 +491,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XA24 Validate sine and cosine projections of the fixed jet prefix against direct integration, known phases and shuffled seed controls before prediction. [Verified](luthier2-flute-boundary.md)
 
 - [x] XA25 Capture returning bore pressure alongside jet motion strictly before onset. Include silence, open return and feedback-off controls. [Verified for the net junction contribution](luthier2-bore-return.md)
+- [ ] XA26 Separate incoming and outgoing waves at the flute junction before onset. Verify direction, delay and amplitude against known traveling pulses, a matched termination and a reflected pulse before using intact attacks.
 
 ## Project gaps
 

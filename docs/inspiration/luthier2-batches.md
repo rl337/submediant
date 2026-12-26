@@ -46,9 +46,9 @@ Run these alongside the original allocation as rights and build evidence permit.
 ## Batch 15 progress
 
 [XA25](luthier2-bore-return.md) qualified the synchronized bore and jet
-measurement. RE25 and RE26 can now use fresh intact attacks. Reserve
-separate seeds and ramps before measurement and keep the eight early
-diagnostic controls out of forecasting. The other workstreams remain open.
+measurement. [RE25 and RE26](luthier2-joint-forecast.md) both failed on
+independent attacks. XA26 must validate wave separation before RE29
+and RE30. RE11 remains blocked. The other workstreams remain open.
 
 ## Why change the order?
 

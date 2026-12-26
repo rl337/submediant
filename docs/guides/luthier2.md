@@ -155,7 +155,7 @@ predicts which flute edge sounds first but misses its accuracy target.
 | Guitar transitions | SwitchConfig | SmoothSwitch, BoundedSwitch |
 | Selection replay | UkuleleSelectionConfig | UkuleleSelectionGuard |
 | Mode tracking | FamilyCandidateConfig | ModalAlignment |
-| Paired pressure and jet observations | FeedbackMeterConfig | FeedbackMeter, ModeWindow |
+| Paired pressure and jet observations | FeedbackMeterConfig | FeedbackMeter, ModeWindow, FeedbackCorrection |
 | Flute timing | WindAcousticsConfig | JetClock, JetTransit, WindEnvelope, EnergyCrossing, RampCurve |
 | Flute onset diagnostics | WindAcousticsConfig | WindHiss, DryTiming, JetSignature, JetCorrection |
 | Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope, TravelingBore |
@@ -533,6 +533,12 @@ stories. No skill procedure changed. Independent review prompted checks
 of absolute gain, RMS, sample rate and projection frequency in addition
 to phase. Keep the two pressure and velocity floors in their own units.
 Playback and the historical archive inventory are unchanged.
+
+For [RE25 and RE26](../inspiration/luthier2-joint-forecast.md) the same
+modeling and acceptance rules cover a frozen baseline, disjoint trials
+and adverse provider substitution. No new skill procedure is needed.
+Keep pre-change predictions in the acceptance observations and compare
+each aim separately. A successful replay can reproduce a refutation.
 
 ### Future skill evaluation cases
 

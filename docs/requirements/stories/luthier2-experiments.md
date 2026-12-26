@@ -12,6 +12,13 @@ record the pre-onset limit and diagnostic exclusions. Replay the
 [story at f8cb3f7](https://github.com/rl337/submediant/blob/f8cb3f7f397dc2bcc3136c92af64bb8f7e71fe5e/tests/fixtures/acceptance/junction/bore_contribution.json)
 without adding an entry to the 101 retired investigations.
 
+[RE25 — Pressure growth](../../../tests/fixtures/acceptance/forecast/pressure_growth.json)
+and [RE26 — Relative phase](../../../tests/fixtures/acceptance/forecast/pressure_phase.json)
+test whether an individual flute attack can be timed from pressure
+before the note sounds. The [report](../../inspiration/luthier2-joint-forecast.md)
+links the frozen controls. Replay both [stories at 872af78](https://github.com/rl337/submediant/tree/872af78a589814a0e584dd7bf58e907b1e18dc44/tests/fixtures/acceptance)
+to reproduce both refutations.
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.
