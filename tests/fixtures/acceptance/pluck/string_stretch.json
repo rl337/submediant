@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_string_stretch",
+  "archive": "luthier2_legato",
+  "persona": "taloneth",
+  "title": "Check the initial pitch rise of a harder pluck",
+  "description": "Taloneth is checking why a string might start slightly sharp after a strong pluck. Moving the string farther from its resting line stretches it and can increase tension even when the fret stays fixed. He doubles the initial displacement at two frets and measures whether accounting for that stretch predicts the change in pitch better than holding tension fixed.",
+  "implementation": "FingerMotion uses leading sinusoidal strain and retains the bending stiffness of the first StringCourse. Compare 0.1 mm and 0.2 mm amplitudes at frets 5 and 10. Pajupilli motivated estimating extra tension from geometric stretching.",
+  "control": "Numerically integrate sinusoidal arc length and apply core area and Young’s modulus to estimate the frequency change independently. Fixed tension predicts zero cents.",
+  "validation": "Require positive shifts within 1e-5 cent of quadrature, lower total error than fixed tension and both ratios within 0.01 of four. This is an instantaneous estimate and does not measure decay or perceived pitch.",
+  "sources": [
+    "src/submediant/pluck_motion.py",
+    "src/submediant/guitar_scale.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "stretch_course",
+      "with": {
+        "frets": [
+          5,
+          10
+        ],
+        "amplitude_m": 0.0001
+      },
+      "expect": {
+        "min_cents": {
+          "gt": 0
+        },
+        "error_cents": {
+          "lte": 1e-05
+        },
+        "gain_cents": {
+          "gt": 0
+        },
+        "ratio_error": {
+          "lte": 0.01
+        }
+      }
+    }
+  ]
+}

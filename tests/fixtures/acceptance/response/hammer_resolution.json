@@ -1,0 +1,21 @@
+{
+  "id": "taloneth_hammer_resolution",
+  "archive": "luthier2_probe",
+  "persona": "taloneth",
+  "title": "Check whether a piano hammer separates before the calculation stops",
+  "description": "Taloneth is choosing how finely to simulate a piano hammer hitting a string. A coarse calculation can change the force even if the total impulse barely changes. A short calculation can also end while the hammer is still pushing. He compares soft and hard strikes across three registers to distinguish these two errors.",
+  "implementation": "PianoHammer.sample_contact averages 1, 4, 8, 16 and 32 internal steps into each 24 kHz frame with the native contact budget. Use unshifted strikes without reflected waves at 110, 440 and 1760 Hz.",
+  "control": "Use 64 steps as the numerical reference. Anchor the absolute four-step impulse at each strike to the original PianoHammer at dec7828, rounded to the nearest nN s. Require the four-step result to reproduce the default contact forces within 1e−10 N and every rate to agree with the reference release flag.",
+  "validation": "At each velocity the two lower registers must reach the budget without separation. Require smaller relative force error at 32 steps than four and match the archived force and impulse errors at every rate plus the final native force fraction rounded to parts per million. No aliasing or listening claim is made.",
+  "sources": [
+    "src/submediant/piano_hammer.py"
+  ],
+  "steps": [
+    {"do": "sample_hammer", "with": {"hz": 110.0, "velocity": 0.25}, "expect": {"released": {"eq": false}, "native_error": {"lte": 1e-10}, "converged": {"eq": true}, "force_ppm": {"eq": "25355,5335,2447,1040,345"}, "impulse_ppm": {"eq": "199,43,22,9,3"}, "tail_ppm": {"eq": 1790}, "impulse_nns": {"eq": 13215669}}},
+    {"do": "sample_hammer", "with": {"hz": 110.0, "velocity": 0.9}, "expect": {"released": {"eq": false}, "native_error": {"lte": 1e-10}, "converged": {"eq": true}, "force_ppm": {"eq": "40525,7135,3220,1358,449"}, "impulse_ppm": {"eq": "203,43,22,9,3"}, "tail_ppm": {"eq": 2243}, "impulse_nns": {"eq": 40184245}}},
+    {"do": "sample_hammer", "with": {"hz": 440.0, "velocity": 0.25}, "expect": {"released": {"eq": false}, "native_error": {"lte": 1e-10}, "converged": {"eq": true}, "force_ppm": {"eq": "28466,5943,2723,1157,384"}, "impulse_ppm": {"eq": "92,21,10,4,1"}, "tail_ppm": {"eq": 208}, "impulse_nns": {"eq": 9988156}}},
+    {"do": "sample_hammer", "with": {"hz": 440.0, "velocity": 0.9}, "expect": {"released": {"eq": false}, "native_error": {"lte": 1e-10}, "converged": {"eq": true}, "force_ppm": {"eq": "46331,7893,3557,1500,496"}, "impulse_ppm": {"eq": "87,19,9,4,1"}, "tail_ppm": {"eq": 534}, "impulse_nns": {"eq": 30379371}}},
+    {"do": "sample_hammer", "with": {"hz": 1760.0, "velocity": 0.25}, "expect": {"released": {"eq": true}, "native_error": {"lte": 1e-10}, "converged": {"eq": true}, "force_ppm": {"eq": "33775,6990,3200,1359,451"}, "impulse_ppm": {"eq": "129,31,15,6,2"}, "tail_ppm": {"eq": 0}, "impulse_nns": {"eq": 6747807}}},
+    {"do": "sample_hammer", "with": {"hz": 1760.0, "velocity": 0.9}, "expect": {"released": {"eq": true}, "native_error": {"lte": 1e-10}, "converged": {"eq": true}, "force_ppm": {"eq": "56543,9206,4145,1747,578"}, "impulse_ppm": {"eq": "42,10,5,2,1"}, "tail_ppm": {"eq": 0}, "impulse_nns": {"eq": 20514358}}}
+  ]
+}

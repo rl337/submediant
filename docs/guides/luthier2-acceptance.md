@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-202 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+233 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.
 
@@ -1184,7 +1184,7 @@ InstrumentCandidate JSON round trips feed fresh CandidateFactory components. Ren
 
 ### Validation
 
-Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. This covers the portable XS01 path under the revised replay tolerance. The original strict study and legacy equipment matrix remain archived.
+Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. This covers the portable XS01 path under the revised replay tolerance. Separate stories check the original strict study and legacy equipment matrix.
 
 **Control** — The unchanged pair and a fresh replay of the first export must match exactly. A factory that always uses the original position would erase the edited difference.
 
@@ -1204,7 +1204,7 @@ InstrumentCandidate JSON round trips feed fresh CandidateFactory components. Ren
 
 ### Validation
 
-Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. This covers the portable XS01 path under the revised replay tolerance. The original strict study and legacy equipment matrix remain archived.
+Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. This covers the portable XS01 path under the revised replay tolerance. Separate stories check the original strict study and legacy equipment matrix.
 
 **Control** — The unchanged pair and a fresh replay of the first export must match exactly. A factory that always uses the original position would erase the edited difference.
 
@@ -1287,6 +1287,186 @@ Stream 64 frames from OperatorPair with an isolated carrier advancing 223/4096 c
 Allow less than 1e−12 cycle of phase error and less than 1e−12 absolute sample error after each gap in both modes. Only the fixed-level unmodulated carrier is tested.
 
 **Control** — Free-running phases follow elapsed frames modulo one cycle. Restarted phases must be zero. Compare the resumed sample with the sine of the independently calculated phase.
+
+## Restore an electric bass edit from its equipment definition
+
+Taloneth · [`taloneth_bass_definition`](../../tests/fixtures/acceptance/fidelity/bass_definition.json) · [RE20 CORE10 CORE11 — See edits hidden by sample rounding](../inspiration/luthier2-playback-fidelity.md) · `luthier2_playback_fidelity`
+
+### Description
+
+Taloneth is moving a virtual electric bass between studios. A preset might reopen with its default sound even when its saved controls look correct. He changes the neck tone from 4 to 7 and compares each take with a newly decoded copy so he can trust the saved setting when the arrangement moves.
+
+### Implementation
+
+Build the instrument directly and through decode_device after a JSON round trip. Play the same gesture at velocity 0.45 for both settings. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py)
+
+### Validation
+
+Require equal typed definitions, render IDs, floating signals and WAV hashes within each pair. Changing the setting must change render identity and at least one PCM16 sample. This covers native equipment only.
+
+**Control** — Check both original and edited definitions independently. An ignored edit must fail even if direct and decoded sessions agree.
+
+## Time a guitar preview without losing the rib edit
+
+Taloneth · [`taloneth_cedar_latency`](../../tests/fixtures/acceptance/fidelity/cedar_latency.json) · [CORE08 CORE09 — Preview a construction edit quickly](../inspiration/luthier2-playback-budget.md) · `luthier2_playback_budget`
+
+### Description
+
+Taloneth is changing a reinforcing rib in a virtual guitar. He wants to hear the change quickly enough to keep adjusting the design. The dry string can mask the tiny contribution from the body, so even two similar recordings can disagree about the edit itself. He checks both the waiting time and the difference between the two takes.
+
+### Implementation
+
+Raise the Cedar rib from 7 to 12 mm for a first-string MIDI 45 pluck at velocity 0.45. Observe 19 and 16 bridge coordinates during compilation. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting three times.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`luthier_strings.py`](../../src/submediant/luthier_strings.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py) · [`instrument_timbre.py`](../../src/submediant/instrument_timbre.py)
+
+### Validation
+
+Keep the CORE08 refutation. All six archived reduced runs finish under one second and whole-signal relative L2 stays below 5%, but the nonzero edit exceeds 25% error. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.
+
+**Control** — Hold the resolved note fixed. Compare each complete PCM16 waveform and the difference between settings against the detailed model. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.
+
+## Restore a cello edit from its equipment definition
+
+Taloneth · [`taloneth_cello_definition`](../../tests/fixtures/acceptance/fidelity/cello_definition.json) · [RE20 CORE10 CORE11 — See edits hidden by sample rounding](../inspiration/luthier2-playback-fidelity.md) · `luthier2_playback_fidelity`
+
+### Description
+
+Taloneth is moving a virtual cello between studios. A preset might reopen with its default sound even when its saved controls look correct. He changes the body gain from 0.5 to 0.7 and compares each take with a newly decoded copy so he can trust the saved setting when the arrangement moves.
+
+### Implementation
+
+Build the instrument directly and through decode_device after a JSON round trip. Play the same gesture at velocity 0.45 for both settings. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`bowed_equipment.py`](../../src/submediant/bowed_equipment.py)
+
+### Validation
+
+Require equal typed definitions, render IDs, floating signals and WAV hashes within each pair. Changing the setting must change render identity and at least one PCM16 sample. This covers native equipment only.
+
+**Control** — Check both original and edited definitions independently. An ignored edit must fail even if direct and decoded sessions agree.
+
+## Time a cello preview while moving a resonance
+
+Taloneth · [`taloneth_cello_latency`](../../tests/fixtures/acceptance/fidelity/cello_latency.json) · [CORE08 CORE09 — Preview a construction edit quickly](../inspiration/luthier2-playback-budget.md) · `luthier2_playback_budget`
+
+### Description
+
+Taloneth wants to tune the hollow body of a virtual cello between rehearsals of a bowed note. A shorter calculation is useful only if it keeps the effect of the tuning change through the end of the note. He shifts one resonance and compares the full sound and the difference made by the shift before relying on a smaller model.
+
+### Implementation
+
+Move the third cello mode from 220 to 232 Hz for MIDI 57 on string four at pressure 0.6 and velocity 0.45. Count seven and five prepared body filters. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting three times.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`bowed_equipment.py`](../../src/submediant/bowed_equipment.py) · [`bowed_dsp.py`](../../src/submediant/bowed_dsp.py) · [`instrument_timbre.py`](../../src/submediant/instrument_timbre.py)
+
+### Validation
+
+Require all six archived previews under one second, both signals within 5% relative L2 and the nonzero edit within 25%. This reproduces CORE09 for one gesture. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.
+
+**Control** — Check the same resolved bow stroke in every session. Retain all repeated timings and test the edit separately from each PCM16 waveform. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.
+
+## Preserve a mallet change with smaller stored bar responses
+
+Taloneth · [`taloneth_kernel_precision`](../../tests/fixtures/acceptance/fidelity/kernel_precision.json) · [RE20 CORE10 CORE11 — See edits hidden by sample rounding](../inspiration/luthier2-playback-fidelity.md) · `luthier2_playback_fidelity`
+
+### Description
+
+Taloneth is reducing memory use for a virtual xylophone. He needs a player changing from hard rubber to rosewood to keep the same change in tone. He tries two bars because rounding the stored vibration of one bar might affect a higher bar differently.
+
+### Implementation
+
+After recipe validation compare 64 and 32 bit kernels at MIDI 69 and 76. Change only the mallet at velocity 0.45. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`luthier_compact_playback.py`](../../src/submediant/luthier_compact_playback.py) · [`xylophone_dsp.py`](../../src/submediant/xylophone_dsp.py)
+
+### Validation
+
+Both settings and their nonzero edit must match exactly in PCM16. Floating device edit error must be positive and below 0.000011%. All eight historical reduced sessions finish under one second. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.
+
+**Control** — Measure the actual prepared sample size and compare the complete recordings. Require a floating difference so two identical default renders cannot qualify. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.
+
+## Restore a bass drum edit from its equipment definition
+
+Taloneth · [`taloneth_kick_definition`](../../tests/fixtures/acceptance/fidelity/kick_definition.json) · [RE20 CORE10 CORE11 — See edits hidden by sample rounding](../inspiration/luthier2-playback-fidelity.md) · `luthier2_playback_fidelity`
+
+### Description
+
+Taloneth is moving a virtual bass drum between studios. A preset might reopen with its default sound even when its saved controls look correct. He changes the kick tuning from zero to two semitones and compares each take with a newly decoded copy so he can trust the saved setting when the arrangement moves.
+
+### Implementation
+
+Build the instrument directly and through decode_device after a JSON round trip. Play the same gesture at velocity 0.45 for both settings. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`percussion_models.py`](../../src/submediant/percussion_models.py)
+
+### Validation
+
+Require equal typed definitions, render IDs, floating signals and WAV hashes within each pair. Changing the setting must change render identity and at least one PCM16 sample. This covers native equipment only.
+
+**Control** — Check both original and edited definitions independently. An ignored edit must fail even if direct and decoded sessions agree.
+
+## Check whether fewer piano partials save enough time
+
+Taloneth · [`taloneth_piano_latency`](../../tests/fixtures/acceptance/fidelity/piano_latency.json) · [RE20 CORE10 CORE11 — See edits hidden by sample rounding](../inspiration/luthier2-playback-fidelity.md) · `luthier2_playback_fidelity`
+
+### Description
+
+Taloneth wants to compare two ways a virtual piano string loses its upper tones. If a preview is slow, he cannot try several changes in quick succession. He drops the highest available partials and repeats the edit on a second key to check whether a faster preview would still reproduce the damping change.
+
+### Implementation
+
+Change partial damping from 0.009 to 0.014 at velocity 0.45 on MIDI 60 and 67. Observe 18 and 16 available partial slots on the created piano audio component. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py) · [`reference_energy_bands.py`](../../src/submediant/reference_energy_bands.py)
+
+### Validation
+
+Require whole-signal relative L2 below 5% and nonzero edits with relative error below 25% and a measurable floating difference between the reductions on both keys. All eight original reduced sessions exceeded two seconds, preserving the CORE10 timing failure. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.
+
+**Control** — Use complete PCM16 signals, including tails. Check the difference between damping settings apart from the individual waveforms. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.
+
+## Verify a smaller cymbal calculation before timing the kit
+
+Taloneth · [`taloneth_plate_latency`](../../tests/fixtures/acceptance/fidelity/plate_latency.json) · [RE20 CORE10 CORE11 — See edits hidden by sample rounding](../inspiration/luthier2-playback-fidelity.md) · `luthier2_playback_fidelity`
+
+### Description
+
+Taloneth wants to reduce the temporary memory needed to preview a cymbal over a bass drum. A previous comparison quietly used the larger block on both paths. He watches the blocks actually reaching the plate calculation and changes the cymbal damping to make sure the comparison includes its ringing tail.
+
+### Implementation
+
+Play a kick at frame zero and a ride at 1200. Change ride damping from zero to 4 per second at velocities 0.45 and 0.7. Observe dense plate chunks during rendering. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`luthier_compact_playback.py`](../../src/submediant/luthier_compact_playback.py) · [`percussion_preparation.py`](../../src/submediant/percussion_preparation.py)
+
+### Validation
+
+Require nonzero PCM16 edits and exact PCM16 agreement for both settings and edits at both velocities. The historical kit timings remain invalid. No claim of reduced total work. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.
+
+**Control** — Reject the original kit timings because both archived paths have the same render identity. Require different live render identities and actual chunks of 2048 and 1024 frames. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.
+
+## Find where a guitar body edit disappears
+
+Taloneth · [`taloneth_rib_precision`](../../tests/fixtures/acceptance/fidelity/rib_precision.json) · [RE20 CORE10 CORE11 — See edits hidden by sample rounding](../inspiration/luthier2-playback-fidelity.md) · `luthier2_playback_fidelity`
+
+### Description
+
+Taloneth hears very little difference when he changes the rib of a virtual guitar. Before rejecting a faster body model, he wants to know whether it missed the vibration or the recording rounded it away. He follows the change from the bridge to the guitar output and repeats the pluck softly and loudly to see when a recorded difference can be trusted.
+
+### Implementation
+
+Observe six bridge channels, device and master at three pluck velocities. Compare 19 and 16 coordinates for a 7 to 12 mm rib change. Round the master to 16, 20 and 24 signed bits without dither. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`luthier_strings.py`](../../src/submediant/luthier_strings.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py) · [`reference_energy_bands.py`](../../src/submediant/reference_energy_bands.py)
+
+### Validation
+
+Require both floating taps within 5% signal and 25% edit relative L2. At 0.45 the PCM16 edit error exceeds device error, at 0.2 the detailed PCM16 change vanishes and at 0.7 both PCM16 edits agree. Match 20 and 24 bit edit errors to the archived thousandth of a percent. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.
+
+**Control** — Check PCM16 against the studio output. A zero detailed edit makes relative edit error unobservable. Keep the 0.45 case separate from 0.2 and 0.7. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.
 
 ## Check whether the direction of a puff predicts a flute entrance
 
@@ -2844,7 +3024,7 @@ EquipmentStudio renders a kick and ride in fresh sessions. PlaybackSessions obse
 
 ### Validation
 
-For velocities 0.45 and 0.70 crossed with damping 0 and 4 per second, require 2048 then 1024 frames per block, distinct render IDs and exactly equal nonzero PCM. This checks the CORE10 kit signal only. Timing remains open.
+For velocities 0.45 and 0.70 crossed with damping 0 and 4 per second, require 2048 then 1024 frames per block, distinct render IDs and exactly equal nonzero PCM. This checks the CORE10 kit signal only. The separate plate timing story observes both block sizes.
 
 **Control** — Require a sample difference from a kick-only recording in the shared span. Check the effective chunk argument and distinct render IDs. The unchanged setup in taloneth_ride_control also matches audio.
 
@@ -3007,6 +3187,126 @@ LimbPlanner uses the injected StraightReach policy from submediant.player_reach 
 Require minimum gaps of 480, 1680, 2880, 4080 and 1866 frames for the repeat, near, control, far and diagonal layouts. A premature second strike must fail. Use the frozen MOVE02 hand pairs for both mirrored layouts across widths 1, 127 and 4096. Preserve authored inputs. This tests scheduling arithmetic only.
 
 **Control** — Check mirrored routes against the frozen travel times, including the frame immediately before arrival. Compare every gap with a constant 2880-frame occupancy. Check the earliest return by counting frames until squared travel covers the offset.
+
+## Distinguish a hammer-on or pull-off from a slide
+
+Taloneth · [`taloneth_finger_work`](../../tests/fixtures/acceptance/pluck/finger_work.json) · [MOVE16 XS05 — Join notes without repicking](../inspiration/luthier2-legato.md) · `luthier2_legato`
+
+### Description
+
+Taloneth is joining two guitar notes without picking again. A player can slide a finger, bend the string, strike a higher fret with another finger or lift a finger to sound a lower note. These actions can reach the same pitch but add different amounts of energy. He compares each action and moves a light mute to see whether the model preserves those differences as the second note rings.
+
+### Implementation
+
+Use Cedar pitch knots and FretMotion for slides and bends. FingerMotion starts four modes at the final fret with 100 µJ. A hammer adds 60 µN s at 40% of speaking length and a pull adds 0.15 mm triangular displacement there. Apply 0.08 N s/m point drag at one eighth or one quarter, or leave the string free. Advance 480 frames at 24 kHz by fourth-order Runge–Kutta.
+
+[`pluck_motion.py`](../../src/submediant/pluck_motion.py) · [`cedar_native.py`](../../src/submediant/cedar_native.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py) · [`performance_model.py`](../../src/submediant/performance_model.py) · [`guitar_scale.py`](../../src/submediant/guitar_scale.py)
+
+### Validation
+
+For 18 post-transition snapshots reduce 18 event errors to zero and reduce summed energy error. Require launch and final energy within 1 nJ and travel within 1e-10 m. Only slides cross five frets. Both mutes must reduce energy and differ by over 0.1 µJ in every group. The model omits natural decay and any new pick.
+
+**Control** — Use a linked slide as the old substitute for each finger action and a constant 100 µJ energy control. Compare against independent fret counts, triangle quadrature and matrix exponential propagation.
+
+## Keep a linked slide from triggering duplicate fret contacts
+
+Taloneth · [`taloneth_fret_travel`](../../tests/fixtures/acceptance/pluck/fret_travel.json) · [P30a/b — Hear each crossed fret once](../inspiration/luthier2-slide.md) · `luthier2_slide`
+
+### Description
+
+Taloneth is editing a virtual guitar slide into five shorter connected notes. The hand still moves over the same frets, so splitting the score should neither add extra contacts nor skip any. He checks the contact times and the damping history against the original single slide, then tries reaching the same pitch by bending the string sideways without moving along the frets.
+
+### Implementation
+
+ExpressiveCedarBank supplies pitch knots after a 480-frame lead at 24 kHz on string one. FretMotion follows MIDI 45 to 50 and back over 750 frames. Each half-semitone crossing during a slide starts a 34-frame pulse smoothed over 2 ms. Compare a single link and five links with a pitch bend over the same range. GuitarPhys inspired distinguishing physical movement from pitch change.
+
+[`pluck_motion.py`](../../src/submediant/pluck_motion.py) · [`cedar_native.py`](../../src/submediant/cedar_native.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py) · [`performance_model.py`](../../src/submediant/performance_model.py)
+
+### Validation
+
+Require contacts at 75, 225, 375, 525 and 675 frames. Match command and accumulated damping exactly across both slide descriptions and block sizes 127, 150 and 750. These controls cover monotonic motion only.
+
+**Control** — Require the independently counted contact frames in both directions. A matched bend must produce neither crossings nor attenuation even though it passes every pitch threshold.
+
+## Check how a bent pick affects the next string of a chord
+
+Taloneth · [`taloneth_pick_memory`](../../tests/fixtures/acceptance/pluck/pick_memory.json) · [MOVE13 MOVE14 — Separate pick position from pick recovery](../inspiration/luthier2-strum.md) · `luthier2_strum`
+
+### Description
+
+Taloneth is checking why the second string in a fast strum can receive a weaker push even when its note and timing stay the same. A flexible pick may still be bent from the first string. He increases tension on that first string alone and compares the next push with a fully recovered pick. He repeats the gesture in both directions and with omitted strings to decide whether the model needs to carry the bend through the chord.
+
+### Implementation
+
+StrummedChord expands six or four strings over 360 frames at 24 kHz in both directions. Repeat with course two an octave higher. At unchanged score times raise the first encountered tension by half. PickMotion solves for first touch and integrates the force analytically over a 1 ms window at 1 m/s, one fifth along the string. Pajupilli motivated the compliant pick, here 300 N/m with 0.9 N s/m drag.
+
+[`pluck_motion.py`](../../src/submediant/pluck_motion.py) · [`performance_model.py`](../../src/submediant/performance_model.py) · [`guitar_scale.py`](../../src/submediant/guitar_scale.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py)
+
+### Validation
+
+Across all eight pairs match every retained impulse and the first reset impulse within 1e-10 N s. Require a reduction above 1e-8 N s in the second impulse of every pair. The prescribed release excludes tip inertia and feedback from ringing strings.
+
+**Control** — Compare with adaptive DOP853 integration of the unilateral contact, retaining or resetting bend. Check physical string order and score times independently of pitch. The second impulse must be insensitive to the perturbation when reset.
+
+## Move a guitar pick between notes while keeping the work constant
+
+Taloneth · [`taloneth_pick_path`](../../tests/fixtures/acceptance/pluck/pick_path.json) · [MOVE13 MOVE14 — Separate pick position from pick recovery](../inspiration/luthier2-strum.md) · `luthier2_strum`
+
+### Description
+
+Taloneth is planning a guitar line where the player picks closer to the bridge as the fretting hand moves up the neck. He wants particular overtones to disappear at each note. A stronger pluck could obscure the effect of moving the hand. He holds the energy of each pluck constant and checks whether following the chosen points along the string suppresses the intended overtones more reliably than either fixed picking rule.
+
+### Implementation
+
+PickMotion samples the distance from the saddle on the first 648 mm course at frets 0, 5, 12 and 24. Place the pick at one eighth, sixth, fifth and quarter of the respective speaking lengths. Invert the pickup response of GuitarPhysicsCompiler and normalize the first eight signed displacements to 100 µJ of elastic energy.
+
+[`pluck_motion.py`](../../src/submediant/pluck_motion.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py) · [`guitar_scale.py`](../../src/submediant/guitar_scale.py)
+
+### Validation
+
+Require quadrature refinement below 1e-12 at unit height, summed absolute displacement error and nominated null magnitude at most 1e-10 m per attack, energy within 1e-12 J and lower total error than both controls. Equal work applies only to the eight retained modes at rest.
+
+**Control** — Compare with independent 32 and 64 point Gauss integration on each side of a triangular displacement. Repeat with a constant 81 mm distance and a constant fraction of one eighth.
+
+## Measure how a crossing finger damps the upper overtones
+
+Taloneth · [`taloneth_slide_loss`](../../tests/fixtures/acceptance/pluck/slide_loss.json) · [P30a/b — Hear each crossed fret once](../inspiration/luthier2-slide.md) · `luthier2_slide`
+
+### Description
+
+Taloneth is shaping the tone of a sliding guitar note. A finger passing over a fret can briefly damp the string, and the two directions in which it vibrates may lose different amounts of energy. He measures each crossing to find out whether this can soften the upper overtones while keeping the fundamental nearly unchanged.
+
+### Implementation
+
+ExpressiveCedarBank supplies pitch knots after a 480-frame lead at 24 kHz on string one. FretMotion follows MIDI 45 to 50 and back over 750 frames. Each half-semitone crossing during a slide starts a 34-frame pulse smoothed over 2 ms. Following an idea from GuitarPhys, apply decay of 40 and 16 per second at the twelfth partial, scaled by squared harmonic number. Probe the sum of squared velocity envelopes at partials 8, 12 and 16.
+
+[`pluck_motion.py`](../../src/submediant/pluck_motion.py) · [`cedar_native.py`](../../src/submediant/cedar_native.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py) · [`performance_model.py`](../../src/submediant/performance_model.py)
+
+### Validation
+
+Across 20 windows require at least 0.05 dB extra upper loss on both axes and at least 0.05 dB more on the first. Keep fundamental change below 0.01 dB. These are pickup-weighted envelopes with no handling noise.
+
+**Control** — Subtract the native Cedar attenuation between one frame before each crossing and 60 frames after it. Both axes start with identical envelopes. Require a positive falling command between pulse end and the second probe.
+
+## Check the initial pitch rise of a harder pluck
+
+Taloneth · [`taloneth_string_stretch`](../../tests/fixtures/acceptance/pluck/string_stretch.json) · [MOVE16 XS05 — Join notes without repicking](../inspiration/luthier2-legato.md) · `luthier2_legato`
+
+### Description
+
+Taloneth is checking why a string might start slightly sharp after a strong pluck. Moving the string farther from its resting line stretches it and can increase tension even when the fret stays fixed. He doubles the initial displacement at two frets and measures whether accounting for that stretch predicts the change in pitch better than holding tension fixed.
+
+### Implementation
+
+FingerMotion uses leading sinusoidal strain and retains the bending stiffness of the first StringCourse. Compare 0.1 mm and 0.2 mm amplitudes at frets 5 and 10. Pajupilli motivated estimating extra tension from geometric stretching.
+
+[`pluck_motion.py`](../../src/submediant/pluck_motion.py) · [`guitar_scale.py`](../../src/submediant/guitar_scale.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py)
+
+### Validation
+
+Require positive shifts within 1e-5 cent of quadrature, lower total error than fixed tension and both ratios within 0.01 of four. This is an instantaneous estimate and does not measure decay or perceived pitch.
+
+**Control** — Numerically integrate sinusoidal arc length and apply core area and Young’s modulus to estimate the frequency change independently. Fixed tension predicts zero cents.
 
 ## Separate the instrument opening from the microphone
 
@@ -3348,6 +3648,286 @@ Require nonzero finite one-second signals at 24 kHz, identical fresh repeats and
 
 **Control** — A repeated identical gesture in a separate session must match sample for sample. A renderer ignoring the edited control would fail the relative difference test.
 
+## Tell a change in bar response from an equivalent setting
+
+Taloneth · [`taloneth_bar_alias`](../../tests/fixtures/acceptance/reload/bar_alias.json) · [XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument](../inspiration/luthier2-playback-coverage.md) · `luthier2_playback_coverage`
+
+### Description
+
+Taloneth wants to share a virtual struck bar without claiming that its sound identifies its mass. A heavier bar can have the same output when the pickup is stronger. He first doubles the assumed mass, then doubles the pickup weight too, to see which changes survive export and replay.
+
+### Implementation
+
+Use a SonicModel at 440 Hz with 60 ms decay and 0.2 ms contact time. Its EffectiveMode coefficient is the signed pickup weight divided by mass. Reload each candidate and strike MIDI 69 for 480 frames at velocity 0.3. At 24 kHz compare each whole render with fresh 1021 and 509 frame streams. Repeat the original after each edit.
+
+[`sonic_model.py`](../../src/submediant/sonic_model.py) · [`struck_bar_response.py`](../../src/submediant/struck_bar_response.py) · [`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`audio_component.py`](../../src/submediant/audio_component.py) · [`performance_spool.py`](../../src/submediant/performance_spool.py)
+
+### Validation
+
+Require peak change above 1e−8 and half-scale error at most 1e−12 before compensation. The restored samples must match exactly. Require nonzero finite output, exact replay hashes, block error at most 1e−12 and identical nearest PCM16 codes. These are synthetic playback checks.
+
+**Control** — At fixed weight 0.2 a doubled mass halves the original samples. Raising the weight to 0.4 must restore the same exported identity and all signals.
+
+## Carry a piano soundboard edit through the last sample
+
+Taloneth · [`taloneth_board_reload`](../../tests/fixtures/acceptance/reload/board_reload.json) · [XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument](../inspiration/luthier2-playback-coverage.md) · `luthier2_playback_coverage`
+
+### Description
+
+Taloneth is sharing a virtual piano whose soundboard should contribute more to each note. A stored knob value is useful only if it changes the sound after loading, and a player must be able to start another performance when the last tail ends. He compares two board mixes and checks that three different keyboard actions finish and release their playback state.
+
+### Implementation
+
+Increase the coupled keyboard mix from 0.2 to 0.4 using the same 240 Hz board mode and 40 ms decay. Reload through CandidateFactory. Render MIDI 60 at velocity 0.3 for 480 frames plus each full tail. At 24 kHz compare each whole render with fresh 1021 and 509 frame streams. Repeat the original after each edit.
+
+[`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`struck_string_keyboard.py`](../../src/submediant/struck_string_keyboard.py) · [`piano_action.py`](../../src/submediant/piano_action.py) · [`audio_component.py`](../../src/submediant/audio_component.py) · [`performance_spool.py`](../../src/submediant/performance_spool.py)
+
+### Validation
+
+Require a changed snapshot and peak difference above 1e−8 for the board edit. This verifies one-way radiation and cleanup. Require nonzero finite output, exact replay hashes, block error at most 1e−12 and identical nearest PCM16 codes. These are synthetic playback checks.
+
+**Control** — Repeat unchanged basic and pedal keyboards. Require exact samples across both partitions on all three keyboards and empty state after explicit release. Consume the entire iterator so a failure after the last block still fails the check.
+
+## Keep a hi-hat closure on the intended strike after reload
+
+Taloneth · [`taloneth_hat_reload`](../../tests/fixtures/acceptance/reload/hat_reload.json) · [XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument](../inspiration/luthier2-playback-coverage.md) · `luthier2_playback_coverage`
+
+### Description
+
+Taloneth is moving a drum passage between two versions of a virtual kit. A foot closes the hi-hat cymbals just as a stick hits them at a playback block boundary. Reordering those instructions during storage could change the second hit. He reverses their written order and then delays the closure slightly to check that only a real change of timing changes the sound.
+
+### Implementation
+
+Decode serialized Pocket and Rock definitions and render through their kit factories. Open the hats at frame zero, strike at frames zero and 1021 and close at the second strike. Reverse the tied inputs on both versions. Delay closure to 1022 on Rock v2. At 24 kHz compare each whole render with fresh 1021 and 509 frame streams. Repeat the original after each edit.
+
+[`equipment_model.py`](../../src/submediant/equipment_model.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`percussion_events.py`](../../src/submediant/percussion_events.py) · [`percussion_factory.py`](../../src/submediant/percussion_factory.py) · [`performance_model.py`](../../src/submediant/performance_model.py) · [`audio_component.py`](../../src/submediant/audio_component.py) · [`performance_spool.py`](../../src/submediant/performance_spool.py)
+
+### Validation
+
+Require exact event order and unchanged settings, with peak change above 1e−8 for the delayed closure alone. This covers one hat gesture. Require nonzero finite output, exact replay hashes, block error at most 1e−12 and identical nearest PCM16 codes. These are synthetic playback checks.
+
+**Control** — The tied control precedes the strike in both versions with unchanged samples. Three Pocket voices repeat exactly. The delayed closure must leave all samples through frame 1020 intact.
+
+## Keep a picking edit local to the chosen strings
+
+Taloneth · [`taloneth_pluck_isolation`](../../tests/fixtures/acceptance/reload/pluck_isolation.json) · [XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument](../inspiration/luthier2-playback-coverage.md) · `luthier2_playback_coverage`
+
+### Description
+
+Taloneth wants a brighter attack on a virtual guitar and a reentrant ukulele without disturbing earlier arrangements that use related instruments. He moves the picking point along the first string, saves and reopens each sound and checks that the untouched guitar and bass presets still play exactly as before.
+
+### Implementation
+
+Record the five untouched presets before either edit. Change the pluck fraction from 0.20 to 0.32 in each portable model through CandidateFactory. Play a 480-frame first-string note at velocity 0.3. Reload the Cedar recipe separately and resolve serialized equipment via the native Cedar and guitar factories. At 24 kHz compare each whole render with fresh 1021 and 509 frame streams. Repeat the original after each edit.
+
+[`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py) · [`ukulele_equipment.py`](../../src/submediant/ukulele_equipment.py) · [`cedar_native.py`](../../src/submediant/cedar_native.py) · [`equipment_model.py`](../../src/submediant/equipment_model.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`audio_component.py`](../../src/submediant/audio_component.py) · [`performance_spool.py`](../../src/submediant/performance_spool.py)
+
+### Validation
+
+Require different snapshots and peak change above 1e−8 for both edits. Check the five controls for exact equality. This preserves the RE17 tolerance after the initial XS01 failure. Require nonzero finite output, exact replay hashes, block error at most 1e−12 and identical nearest PCM16 codes. These are synthetic playback checks.
+
+**Control** — Keep the Cedar recipe and native Cedar, simple electric, Cedar bass and solid wood bass unchanged. Their snapshots, whole signals and corresponding stream hashes must repeat.
+
+## Verify that fixing keyboard cleanup preserved the samples
+
+Taloneth · [`taloneth_stream_history`](../../tests/fixtures/acceptance/reload/stream_history.json) · [XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument](../inspiration/luthier2-playback-coverage.md) · `luthier2_playback_coverage`
+
+### Description
+
+Taloneth maintains an instrument library whose piano once played its final note correctly but failed while releasing its playback state. A repair that changes the sound would invalidate earlier comparisons with other instruments. He inspects render records from both sides of the repair to distinguish the cleanup failure from tiny differences caused by rendering in blocks.
+
+### Implementation
+
+Read the two pinned Linux playback reports. Compare the float64 signal and 1021-frame stream hashes before and after the keyboard state repair. Check the recorded 509-frame retest as well. The following step then exercises the current keyboard through CandidateFactory.
+
+[`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`struck_string_keyboard.py`](../../src/submediant/struck_string_keyboard.py) · [`audio_component.py`](../../src/submediant/audio_component.py)
+
+### Validation
+
+Require all 12 original and 14 paired records to retain both hashes and both keyboard failures to remain visible. The refined records must stay within 1e−12 with identical rounded PCM16. Live basic piano playback must release state and match both partitions exactly.
+
+**Control** — Preserve the original strict failures for the keyboard, ukulele, simple electric, solid wood bass and first Rock kit. The keyboard failed on release even with equal samples. Exact floating agreement across hosts is outside this comparison.
+
+## Distinguish a disappearing note from a loss of string energy
+
+Taloneth · [`taloneth_beat_revival`](../../tests/fixtures/acceptance/response/beat_revival.json) · [XS06 XS07 XS10 — Explain why a partial disappears](../inspiration/luthier2-polarization.md) · `luthier2_polarization`
+
+### Description
+
+Taloneth hears a dip in the signal from a simulated guitar string. A string can vibrate in two directions at slightly different rates, so a pickup sensitive to both may briefly read silence while the string still moves. Before increasing the modeled damping, he checks whether the two motions cancel at the pickup and then reinforce each other again.
+
+### Implementation
+
+TransverseString launches 100 µJ into a pair of 110 and 112 Hz modes on the second G01 guitar course. Cross three launch angles with decay rates of zero and one per second at 24 kHz. Compute stored energy on all 12,001 frames and read both diagonal pickups.
+
+[`string_response.py`](../../src/submediant/string_response.py) · [`physical_modeler.py`](../../src/submediant/physical_modeler.py) · [`guitar_scale.py`](../../src/submediant/guitar_scale.py)
+
+### Validation
+
+Require normalized displacement, velocity, pickup velocity, energy, balance and final energy errors within 1e−9. For the lossless 45° launch both axes must exceed half launch speed at 250 ms, both pickups cancel and both revive by 500 ms within 1e−9 of launch speed. XS07 assumes fixed endpoints.
+
+**Control** — Compare each axis and its contribution to total energy against independent matrix propagation at seven checkpoints. A damped launch must decay to exp(−1) of its original energy after half a second.
+
+## Detect mistuned resonances even when the bridge conserves energy
+
+Taloneth · [`taloneth_bridge_clock`](../../tests/fixtures/acceptance/response/bridge_clock.json) · [Exploratory mechanics — Find mechanical effects worth testing](../inspiration/luthier2-experiments.md#reproduction-and-observed-results) · `luthier2_probe`
+
+### Description
+
+Taloneth is choosing how to advance two vibrating strings and a shared bridge from one audio sample to the next. The virtual instrument may conserve energy but still shift a narrow resonance enough to alter which string rings. He checks both energy and frequency response at several tunings before accepting a simulation clock.
+
+### Implementation
+
+Two 3 g strings at 220 Hz connect through 120 N/m springs to a body with modes at 225, 360 and 800 Hz. MidpointBridge advances the pair at 24 kHz for 100 ms with force pairs of (1, −0.5) and (0.25, 0.75) N at frames 0 and 32. Repeat at 360 and 800 Hz.
+
+[`string_response.py`](../../src/submediant/string_response.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py)
+
+### Validation
+
+Require identical block summaries, balance residual below 1e−16 J, unforced gain at most 1e−18 J and work matching the archive to 0.001 nJ. Require zero loss in the lossless case. Relative mapped error must be below 1e−9. Match physical and center-corrected L2 errors rounded to parts per million. The latter is a diagnostic only.
+
+**Control** — Compare work with stored energy plus viscous loss at every frame. Include disconnected and lossless cases and repeat with 37 and 64 frame groups. Compare the discrete transfer with continuous mobility at physical and bilinear frequencies and after correcting the center alone.
+
+## Hear how muting a second string changes the first
+
+Taloneth · [`taloneth_bridge_loading`](../../tests/fixtures/acceptance/response/bridge_loading.json) · [Exploratory mechanics — Find mechanical effects worth testing](../inspiration/luthier2-experiments.md#reproduction-and-observed-results) · `luthier2_probe`
+
+### Description
+
+Taloneth wants a virtual instrument to respond when a player mutes a neighboring string. A model can make that string ring sympathetically yet leave the first string unchanged when the second is damped. He changes the neighbor’s tuning and loss separately and checks the motion returned through the shared bridge before trusting the interaction.
+
+### Implementation
+
+Two 3 g strings at 220 Hz connect through 120 N/m springs to a body with modes at 225, 360 and 800 Hz. MechanicalSystem.mobility measures velocity per force at both ports every 0.25 Hz. Raise receiver loss from 6 to 120 per second or detune it to 250 Hz.
+
+[`luthier_bridge.py`](../../src/submediant/luthier_bridge.py)
+
+### Validation
+
+Require positive minimum real mobility eigenvalue and reciprocity within 1e−10 m/s/N. Match the archived relative L2 changes and truncation errors to one part per million and band peaks to 0.01 dB. The 190–900 Hz drive changes by about 1.42% and 1.51%. These are synthetic ports.
+
+**Control** — Disconnect both springs. Cross transfer and drive sensitivity to the second string’s loss must vanish exactly. Also compare with one and two retained body modes.
+
+## Keep a bridge resonance that matters in a higher register
+
+Taloneth · [`taloneth_bridge_preview`](../../tests/fixtures/acceptance/response/bridge_preview.json) · [Exploratory mechanics — Find mechanical effects worth testing](../inspiration/luthier2-experiments.md#reproduction-and-observed-results) · `luthier2_probe`
+
+### Description
+
+Taloneth wants a faster preview of a virtual string instrument. Keeping only the lowest body resonances may work for a low note while missing nearly all the vibration transferred between high strings. He retunes both strings together and compares two ways of choosing which body resonances to keep.
+
+### Implementation
+
+Two 3 g strings at 220 Hz connect through 120 N/m springs to a body with modes at 225, 360 and 800 Hz. Sweep the full transfer across four bands. Then use MechanicalSystem.mobility over ±20 Hz at three unison tunings and keep either the two lowest modes or the nearest two.
+
+[`luthier_bridge.py`](../../src/submediant/luthier_bridge.py)
+
+### Validation
+
+Match archived relative L2 errors within rounding to one part per million. The lowest two modes give under 1% error overall at the initial tuning but over 90% in the high band and at the 800 Hz unison. The nearest pair must recover that unison to under 1%. No switching during decay is tested.
+
+**Control** — Compare both reductions against the complete body at fixed tuning before changing register. The 780–820 Hz band is over 133 dB below peak in the original 220 Hz setting.
+
+## Keep the same string wear across repeated takes
+
+Taloneth · [`taloneth_course_wear`](../../tests/fixtures/acceptance/response/course_wear.json) · [Exploratory mechanics — Find mechanical effects worth testing](../inspiration/luthier2-experiments.md#reproduction-and-observed-results) · `luthier2_probe`
+
+### Description
+
+Taloneth wants six virtual guitar strings to lose energy at slightly different rates. Playing the notes in a different order must not change which strings sound worn. He compares the time each string takes to fade by 60 dB when he reverses the playing order and when he changes the seed used to assign wear.
+
+### Implementation
+
+Feed the original seed 17 per-string variation into SaddlePickup at half loss strength. Recover fundamental decay times from its modal damping rates.
+
+[`luthier_strings.py`](../../src/submediant/luthier_strings.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py)
+
+### Validation
+
+Require stable times under reversal, a different result with another seed and all six times below the nominal 2.5 s. Match the archived values rounded to microseconds. The variation is synthetic and does not measure physical aging.
+
+**Control** — Zero wear must reproduce GuitarPhysicsCompiler modes on every course. Reverse the order of all six strings and change the seed to 18 separately.
+
+## Check a missing overtone at the bridge and across the pickup
+
+Taloneth · [`taloneth_endpoint_force`](../../tests/fixtures/acceptance/response/endpoint_force.json) · [XS06 XS07 XS10 — Explain why a partial disappears](../inspiration/luthier2-polarization.md) · `luthier2_polarization`
+
+### Description
+
+Taloneth is comparing a virtual ukulele with a bass. A pickup at a stationary point on the string can miss an overtone that still pulls on the bridge. A wider pickup can also average opposite motions to zero. He changes the sensing position and width while keeping the overtone fixed, so he can tell which observation explains the silence.
+
+### Implementation
+
+TransverseString.harmonic reads the fourth mode of ideal A4 and E1 strings at phases 0, π/4 and π/2. Compare narrow apertures at a node and antinode, then average a full wavelength at the antinode.
+
+[`string_response.py`](../../src/submediant/string_response.py)
+
+### Validation
+
+All 18 observations must match displacement, endpoint force and velocity within 1e−9 normalized by their respective peaks. XS10 uses ideal strings with unit displacement amplitude.
+
+**Control** — Compare signed readings against a one-sided slope at one millionth of the length, a point sine and adaptive numerical integration across the aperture.
+
+## Keep a guitar pickup fixed as the player changes frets
+
+Taloneth · [`taloneth_fixed_pickup`](../../tests/fixtures/acceptance/response/fixed_pickup.json) · [Exploratory mechanics — Find mechanical effects worth testing](../inspiration/luthier2-experiments.md#reproduction-and-observed-results) · `luthier2_probe`
+
+### Description
+
+Taloneth is testing a virtual guitar whose pickup is attached to the body. When a player shortens a string by pressing a fret, the pickup covers a larger fraction of the remaining string. He checks whether the predicted overtones reflect this change so a preview does not silently move the pickup along with the player’s hand.
+
+### Implementation
+
+Read signed modal velocity coefficients from SaddlePickup on the lowest course, open and at frets 5 and 12. Compare with GuitarPhysicsCompiler using constant fractions of speaking length.
+
+[`luthier_strings.py`](../../src/submediant/luthier_strings.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py)
+
+### Validation
+
+Require agreement with the rescaled coefficients within 1e−12 absolute and the archived relative L2 changes of roughly 0%, 41.67% and 91.58% rounded to one part per million. This measures sensitivity only.
+
+**Control** — Independently scale aperture position and width by two raised to the fret number divided by twelve. The open string must match both constructions.
+
+## Check whether a piano hammer separates before the calculation stops
+
+Taloneth · [`taloneth_hammer_resolution`](../../tests/fixtures/acceptance/response/hammer_resolution.json) · [Exploratory mechanics — Find mechanical effects worth testing](../inspiration/luthier2-experiments.md#reproduction-and-observed-results) · `luthier2_probe`
+
+### Description
+
+Taloneth is choosing how finely to simulate a piano hammer hitting a string. A coarse calculation can change the force even if the total impulse barely changes. A short calculation can also end while the hammer is still pushing. He compares soft and hard strikes across three registers to distinguish these two errors.
+
+### Implementation
+
+PianoHammer.sample_contact averages 1, 4, 8, 16 and 32 internal steps into each 24 kHz frame with the native contact budget. Use unshifted strikes without reflected waves at 110, 440 and 1760 Hz.
+
+[`piano_hammer.py`](../../src/submediant/piano_hammer.py)
+
+### Validation
+
+At each velocity the two lower registers must reach the budget without separation. Require smaller relative force error at 32 steps than four and match the archived force and impulse errors at every rate plus the final native force fraction rounded to parts per million. No aliasing or listening claim is made.
+
+**Control** — Use 64 steps as the numerical reference. Anchor the absolute four-step impulse at each strike to the original PianoHammer at dec7828, rounded to the nearest nN s. Require the four-step result to reproduce the default contact forces within 1e−10 N and every rate to agree with the reference release flag.
+
+## Move a guitar pickup with its vibrating support
+
+Taloneth · [`taloneth_moving_mount`](../../tests/fixtures/acceptance/response/moving_mount.json) · [XS06 XS07 XS10 — Explain why a partial disappears](../inspiration/luthier2-polarization.md) · `luthier2_polarization`
+
+### Description
+
+Taloneth is checking a virtual electric guitar whose pickup moves with the body. A small shake of the whole instrument should leave the distance between the pickup and string unchanged. He moves both together, then moves a separate listening point farther away. He wants to distinguish sound arriving later at a listener from an unwanted change in the direct electrical signal.
+
+### Implementation
+
+TransverseString launches 100 µJ into a pair of 110 and 112 Hz modes on the second G01 guitar course. Cross three launch angles with decay rates of zero and one per second at 24 kHz. Read two diagonal velocity pickups at one eighth and three eighths of the length, with widths of one sixteenth and one eighth. Add 0.01 m/s peak translation at 17 Hz and propagate a point signal at 343 m/s.
+
+[`string_response.py`](../../src/submediant/string_response.py) · [`physical_modeler.py`](../../src/submediant/physical_modeler.py) · [`guitar_scale.py`](../../src/submediant/guitar_scale.py)
+
+### Validation
+
+All six launches must keep the direct traces identical when moving the listener from 1 to 2 m. Require 70 additional frames, half amplitude, and pickup, translation and propagation errors within 1e−9 of launch speed. This tests XS06 in a point propagation model.
+
+**Control** — Compare seven instants against matrix exponentials and spatial integration. Holding the mount still during the shake must introduce over 0.0099 m/s discrepancy.
+
 ## Preserve the room response when a player rolls a chord
 
 Pete · [`pete_early_cardioids`](../../tests/fixtures/acceptance/room/early_cardioids.json) · [A01 — Choose a room for a spread chord](../inspiration/luthier2-experiments.md) · `luthier2_room`
@@ -3467,6 +4047,46 @@ RoomCaptureCompiler.emission_position iterates the travel time for each patch at
 At five offsets and both sign choices, beat the collapsed error at 137, 681 and 2100 Hz. Require complex error below 1e−9 relative to one patch and delay error below 1e−10 frame. This models phase and spreading alone, without motion-dependent gain.
 
 **Control** — Solve the positive travel distance from the quadratic for each patch and for a collapsed pair at the moving center. Check the center response to 1e−10 before comparing the two representations.
+
+## Identify which edge of a moving bow releases first
+
+Taloneth · [`taloneth_edge_release`](../../tests/fixtures/acceptance/shear/edge_release.json) · [STR06 — Distinguish slip along the bow ribbon](../inspiration/luthier2-shear.md) · `luthier2_shear`
+
+### Description
+
+Taloneth is deciding whether a virtual bow needs separate groups of hairs across its width. During a stroke one edge can travel faster than the other. A single friction point would make the whole bow slip at once and hide a gradual release. He reverses the imposed speed difference while keeping the pressure fixed to see whether the earlier release follows the faster edge.
+
+### Implementation
+
+FlexibleRibbon distributes 0.45 or 1 N over two aligned supports of 1000 and 3000 N/m. Check both forces independently by solving for two deflections and head travel. RibbonShear advances the first contact at 24 kHz for 192 frames at a mean 0.11 m/s with 4, 8 and 16 bands over 10 mm, 2000 N/m total stiffness and 0.5 mm shear length. PMS and Pajupilli motivated the contact comparison.
+
+[`luthier_ribbon.py`](../../src/submediant/luthier_ribbon.py) · [`ribbon_shear.py`](../../src/submediant/ribbon_shear.py)
+
+### Validation
+
+Require the faster edge to slip at least one frame early and the slower edge at least one frame late in both directions. Check common slip at frames 13 and 29, normal load error below 1e−9 N, normal imbalance below 1e−11 N and tangential imbalance at most 1e−8 N. Require under 2% RMS change from 8 to 16 bands. Match the original edge offsets in frames and RMS forces rounded to nN at every resolution. This tests imposed travel without returning string waves.
+
+**Control** — Reverse a linear gradient from 60% to 140% of mean speed. Compare each edge with one analytical spring at the mean speed, capped at 0.8 times the first support load.
+
+## Keep a straight bow stroke unchanged when dividing the hair
+
+Taloneth · [`taloneth_uniform_hair`](../../tests/fixtures/acceptance/shear/uniform_hair.json) · [STR06 — Distinguish slip along the bow ribbon](../inspiration/luthier2-shear.md) · `luthier2_shear`
+
+### Description
+
+Taloneth is refining a virtual bow by splitting its hair into narrower bands. When every part moves at the same speed he expects the same resistance as a single broad contact. He checks both a light stroke and a firmer one because artificial differences between the edges could be mistaken for a change in playing technique.
+
+### Implementation
+
+FlexibleRibbon distributes 0.45 or 1 N over two aligned supports of 1000 and 3000 N/m. Check both forces independently by solving for two deflections and head travel. RibbonShear advances the first contact at 24 kHz for 192 frames at a mean 0.11 m/s with 4, 8 and 16 bands over 10 mm, 2000 N/m total stiffness and 0.5 mm shear length. PMS and Pajupilli motivated the contact comparison.
+
+[`luthier_ribbon.py`](../../src/submediant/luthier_ribbon.py) · [`ribbon_shear.py`](../../src/submediant/ribbon_shear.py)
+
+### Validation
+
+Require force within 1e−8 N and both edges within one frame of the common release. Check common slip at frames 13 and 29, normal load error below 1e−9 N, normal imbalance below 1e−11 N and tangential imbalance at most 1e−8 N. Require under 2% RMS change from 8 to 16 bands. Match the original edge offsets in frames and RMS forces rounded to nN at every resolution. This tests imposed travel without returning string waves.
+
+**Control** — With uniform speed the neighboring springs should exert no net shear. Compare every sample with an analytical spring at the same speed, capped at 0.8 times the first support load.
 
 ## Carry the vibrating string through a switch to plucking
 
@@ -3644,7 +4264,7 @@ ExpressiveCedarBank builds Cedar release pitch knots and handling events. The ob
 
 ### Validation
 
-For the native MOVE16 slide and bend controls require one pick contact, age 1230 frames, the requested terminal MIDI pitch and phase mismatch below 1e−9 rad. Hammer-ons, pull-offs and mute-position energy remain separate archived trials.
+For the native MOVE16 slide and bend controls require one pick contact, age 1230 frames, the requested terminal MIDI pitch and phase mismatch below 1e−9 rad. Separate stories compare hammer-ons, pull-offs and mute-position energy.
 
 **Control** — Sum instantaneous frequencies independently at 24 kHz. A fresh attack at a segment boundary would reset the age, break phase or add an extra contact.
 

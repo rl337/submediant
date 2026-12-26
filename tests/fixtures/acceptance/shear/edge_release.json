@@ -1,0 +1,176 @@
+{
+  "id": "taloneth_edge_release",
+  "persona": "taloneth",
+  "archive": "luthier2_shear",
+  "title": "Identify which edge of a moving bow releases first",
+  "description": "Taloneth is deciding whether a virtual bow needs separate groups of hairs across its width. During a stroke one edge can travel faster than the other. A single friction point would make the whole bow slip at once and hide a gradual release. He reverses the imposed speed difference while keeping the pressure fixed to see whether the earlier release follows the faster edge.",
+  "implementation": "FlexibleRibbon distributes 0.45 or 1 N over two aligned supports of 1000 and 3000 N/m. Check both forces independently by solving for two deflections and head travel. RibbonShear advances the first contact at 24 kHz for 192 frames at a mean 0.11 m/s with 4, 8 and 16 bands over 10 mm, 2000 N/m total stiffness and 0.5 mm shear length. PMS and Pajupilli motivated the contact comparison.",
+  "control": "Reverse a linear gradient from 60% to 140% of mean speed. Compare each edge with one analytical spring at the mean speed, capped at 0.8 times the first support load.",
+  "validation": "Require the faster edge to slip at least one frame early and the slower edge at least one frame late in both directions. Check common slip at frames 13 and 29, normal load error below 1e−9 N, normal imbalance below 1e−11 N and tangential imbalance at most 1e−8 N. Require under 2% RMS change from 8 to 16 bands. Match the original edge offsets in frames and RMS forces rounded to nN at every resolution. This tests imposed travel without returning string waves.",
+  "sources": [
+    "src/submediant/luthier_ribbon.py",
+    "src/submediant/ribbon_shear.py"
+  ],
+  "steps": [
+    {
+      "do": "shear_hair",
+      "with": {
+        "load_n": 0.45,
+        "gradient": -0.4,
+        "speed_m_s": 0.11,
+        "frames": 192,
+        "bands": [
+          4,
+          8,
+          16
+        ]
+      },
+      "expect": {
+        "load_error_n": {
+          "lt": 1e-09
+        },
+        "normal_balance_n": {
+          "lt": 1e-11
+        },
+        "common_frame": {
+          "eq": 13
+        },
+        "force_error_n": {
+          "lte": 1e-08
+        },
+        "ordered": {
+          "eq": true
+        },
+        "edge_offsets": {
+          "eq": "-3,6,-3,7,-3,8"
+        },
+        "refinement": {
+          "lt": 0.02
+        },
+        "rms_nanonewtons": {
+          "eq": "114324324,114310480,114305716"
+        }
+      }
+    },
+    {
+      "do": "shear_hair",
+      "with": {
+        "load_n": 0.45,
+        "gradient": 0.4,
+        "speed_m_s": 0.11,
+        "frames": 192,
+        "bands": [
+          4,
+          8,
+          16
+        ]
+      },
+      "expect": {
+        "load_error_n": {
+          "lt": 1e-09
+        },
+        "normal_balance_n": {
+          "lt": 1e-11
+        },
+        "common_frame": {
+          "eq": 13
+        },
+        "force_error_n": {
+          "lte": 1e-08
+        },
+        "ordered": {
+          "eq": true
+        },
+        "edge_offsets": {
+          "eq": "6,-3,7,-3,8,-3"
+        },
+        "refinement": {
+          "lt": 0.02
+        },
+        "rms_nanonewtons": {
+          "eq": "114324324,114310480,114305716"
+        }
+      }
+    },
+    {
+      "do": "shear_hair",
+      "with": {
+        "load_n": 1.0,
+        "gradient": -0.4,
+        "speed_m_s": 0.11,
+        "frames": 192,
+        "bands": [
+          4,
+          8,
+          16
+        ]
+      },
+      "expect": {
+        "load_error_n": {
+          "lt": 1e-09
+        },
+        "normal_balance_n": {
+          "lt": 1e-11
+        },
+        "common_frame": {
+          "eq": 29
+        },
+        "force_error_n": {
+          "lte": 1e-08
+        },
+        "ordered": {
+          "eq": true
+        },
+        "edge_offsets": {
+          "eq": "-7,12,-8,15,-8,17"
+        },
+        "refinement": {
+          "lt": 0.02
+        },
+        "rms_nanonewtons": {
+          "eq": "246154562,246080956,246060382"
+        }
+      }
+    },
+    {
+      "do": "shear_hair",
+      "with": {
+        "load_n": 1.0,
+        "gradient": 0.4,
+        "speed_m_s": 0.11,
+        "frames": 192,
+        "bands": [
+          4,
+          8,
+          16
+        ]
+      },
+      "expect": {
+        "load_error_n": {
+          "lt": 1e-09
+        },
+        "normal_balance_n": {
+          "lt": 1e-11
+        },
+        "common_frame": {
+          "eq": 29
+        },
+        "force_error_n": {
+          "lte": 1e-08
+        },
+        "ordered": {
+          "eq": true
+        },
+        "edge_offsets": {
+          "eq": "12,-7,15,-8,17,-8"
+        },
+        "refinement": {
+          "lt": 0.02
+        },
+        "rms_nanonewtons": {
+          "eq": "246154562,246080956,246060382"
+        }
+      }
+    }
+  ]
+}

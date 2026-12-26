@@ -1,0 +1,55 @@
+{
+  "id": "taloneth_pick_path",
+  "archive": "luthier2_strum",
+  "persona": "taloneth",
+  "title": "Move a guitar pick between notes while keeping the work constant",
+  "description": "Taloneth is planning a guitar line where the player picks closer to the bridge as the fretting hand moves up the neck. He wants particular overtones to disappear at each note. A stronger pluck could obscure the effect of moving the hand. He holds the energy of each pluck constant and checks whether following the chosen points along the string suppresses the intended overtones more reliably than either fixed picking rule.",
+  "implementation": "PickMotion samples the distance from the saddle on the first 648 mm course at frets 0, 5, 12 and 24. Place the pick at one eighth, sixth, fifth and quarter of the respective speaking lengths. Invert the pickup response of GuitarPhysicsCompiler and normalize the first eight signed displacements to 100 µJ of elastic energy.",
+  "control": "Compare with independent 32 and 64 point Gauss integration on each side of a triangular displacement. Repeat with a constant 81 mm distance and a constant fraction of one eighth.",
+  "validation": "Require quadrature refinement below 1e-12 at unit height, summed absolute displacement error and nominated null magnitude at most 1e-10 m per attack, energy within 1e-12 J and lower total error than both controls. Equal work applies only to the eight retained modes at rest.",
+  "sources": [
+    "src/submediant/pluck_motion.py",
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "sample_plucks",
+      "with": {
+        "frets": [
+          0,
+          5,
+          12,
+          24
+        ],
+        "nulls": [
+          8,
+          6,
+          5,
+          4
+        ],
+        "work_j": 0.0001
+      },
+      "expect": {
+        "refinement": {
+          "lt": 1e-12
+        },
+        "saddle_gain_m": {
+          "gt": 0
+        },
+        "neck_gain_m": {
+          "gt": 0
+        },
+        "error_m": {
+          "lte": 1e-10
+        },
+        "work_error_j": {
+          "lte": 1e-12
+        },
+        "null_m": {
+          "lte": 1e-10
+        }
+      }
+    }
+  ]
+}

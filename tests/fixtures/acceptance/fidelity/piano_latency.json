@@ -1,0 +1,144 @@
+{
+  "id": "taloneth_piano_latency",
+  "archive": "luthier2_playback_fidelity",
+  "persona": "taloneth",
+  "title": "Check whether fewer piano partials save enough time",
+  "description": "Taloneth wants to compare two ways a virtual piano string loses its upper tones. If a preview is slow, he cannot try several changes in quick succession. He drops the highest available partials and repeats the edit on a second key to check whether a faster preview would still reproduce the damping change.",
+  "implementation": "Change partial damping from 0.009 to 0.014 at velocity 0.45 on MIDI 60 and 67. Observe 18 and 16 available partial slots on the created piano audio component. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.",
+  "control": "Use complete PCM16 signals, including tails. Check the difference between damping settings apart from the individual waveforms. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.",
+  "validation": "Require whole-signal relative L2 below 5% and nonzero edits with relative error below 25% and a measurable floating difference between the reductions on both keys. All eight original reduced sessions exceeded two seconds, preserving the CORE10 timing failure. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/equipment_model.py",
+    "src/submediant/piano_equipment.py",
+    "src/submediant/reference_energy_bands.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 3,
+        "instrument": "piano",
+        "pitch": 60,
+        "velocity": 0.45,
+        "values": [
+          0.009,
+          0.014
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 67199
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 18
+        },
+        "reduced": {
+          "eq": 16
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "lt": 0.25
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        },
+        "recorded_slow": {
+          "eq": 4
+        },
+        "recorded_fast": {
+          "eq": 0
+        },
+        "band_percent": {
+          "lt": 1
+        },
+        "floating_difference": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 4,
+        "instrument": "piano",
+        "pitch": 67,
+        "velocity": 0.45,
+        "values": [
+          0.009,
+          0.014
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 67199
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 18
+        },
+        "reduced": {
+          "eq": 16
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "lt": 0.25
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        },
+        "recorded_slow": {
+          "eq": 4
+        },
+        "recorded_fast": {
+          "eq": 0
+        },
+        "band_percent": {
+          "lt": 1
+        },
+        "floating_difference": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

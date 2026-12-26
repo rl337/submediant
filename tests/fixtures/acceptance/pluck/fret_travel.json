@@ -1,0 +1,78 @@
+{
+  "id": "taloneth_fret_travel",
+  "archive": "luthier2_slide",
+  "persona": "taloneth",
+  "title": "Keep a linked slide from triggering duplicate fret contacts",
+  "description": "Taloneth is editing a virtual guitar slide into five shorter connected notes. The hand still moves over the same frets, so splitting the score should neither add extra contacts nor skip any. He checks the contact times and the damping history against the original single slide, then tries reaching the same pitch by bending the string sideways without moving along the frets.",
+  "implementation": "ExpressiveCedarBank supplies pitch knots after a 480-frame lead at 24 kHz on string one. FretMotion follows MIDI 45 to 50 and back over 750 frames. Each half-semitone crossing during a slide starts a 34-frame pulse smoothed over 2 ms. Compare a single link and five links with a pitch bend over the same range. GuitarPhys inspired distinguishing physical movement from pitch change.",
+  "control": "Require the independently counted contact frames in both directions. A matched bend must produce neither crossings nor attenuation even though it passes every pitch threshold.",
+  "validation": "Require contacts at 75, 225, 375, 525 and 675 frames. Match command and accumulated damping exactly across both slide descriptions and block sizes 127, 150 and 750. These controls cover monotonic motion only.",
+  "sources": [
+    "src/submediant/pluck_motion.py",
+    "src/submediant/cedar_native.py",
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/performance_model.py"
+  ],
+  "steps": [
+    {
+      "do": "cross_frets",
+      "with": {
+        "start": 45,
+        "end": 50,
+        "crossings": [
+          75,
+          225,
+          375,
+          525,
+          675
+        ],
+        "blocks": [
+          127,
+          150,
+          750
+        ]
+      },
+      "expect": {
+        "frames": {
+          "eq": "75 225 375 525 675"
+        },
+        "consistent": {
+          "eq": true
+        },
+        "bend_loss": {
+          "eq": 0
+        }
+      }
+    },
+    {
+      "do": "cross_frets",
+      "with": {
+        "start": 50,
+        "end": 45,
+        "crossings": [
+          75,
+          225,
+          375,
+          525,
+          675
+        ],
+        "blocks": [
+          127,
+          150,
+          750
+        ]
+      },
+      "expect": {
+        "frames": {
+          "eq": "75 225 375 525 675"
+        },
+        "consistent": {
+          "eq": true
+        },
+        "bend_loss": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

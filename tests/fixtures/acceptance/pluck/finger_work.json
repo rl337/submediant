@@ -1,0 +1,87 @@
+{
+  "id": "taloneth_finger_work",
+  "archive": "luthier2_legato",
+  "persona": "taloneth",
+  "title": "Distinguish a hammer-on or pull-off from a slide",
+  "description": "Taloneth is joining two guitar notes without picking again. A player can slide a finger, bend the string, strike a higher fret with another finger or lift a finger to sound a lower note. These actions can reach the same pitch but add different amounts of energy. He compares each action and moves a light mute to see whether the model preserves those differences as the second note rings.",
+  "implementation": "Use Cedar pitch knots and FretMotion for slides and bends. FingerMotion starts four modes at the final fret with 100 µJ. A hammer adds 60 µN s at 40% of speaking length and a pull adds 0.15 mm triangular displacement there. Apply 0.08 N s/m point drag at one eighth or one quarter, or leave the string free. Advance 480 frames at 24 kHz by fourth-order Runge–Kutta.",
+  "control": "Use a linked slide as the old substitute for each finger action and a constant 100 µJ energy control. Compare against independent fret counts, triangle quadrature and matrix exponential propagation.",
+  "validation": "For 18 post-transition snapshots reduce 18 event errors to zero and reduce summed energy error. Require launch and final energy within 1 nJ and travel within 1e-10 m. Only slides cross five frets. Both mutes must reduce energy and differ by over 0.1 µJ in every group. The model omits natural decay and any new pick.",
+  "sources": [
+    "src/submediant/pluck_motion.py",
+    "src/submediant/cedar_native.py",
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/performance_model.py",
+    "src/submediant/guitar_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "join_frets",
+      "with": {
+        "start": 45,
+        "end": 50,
+        "action": "hammer"
+      },
+      "expect": {
+        "cases": {
+          "eq": 9
+        },
+        "prior_events": {
+          "eq": 9
+        },
+        "event_errors": {
+          "eq": 0
+        },
+        "energy_error_j": {
+          "lte": 1e-09
+        },
+        "gain_j": {
+          "gt": 0
+        },
+        "travel_error_m": {
+          "lte": 1e-10
+        },
+        "reduced": {
+          "eq": true
+        },
+        "mute_difference_j": {
+          "gt": 1e-07
+        }
+      }
+    },
+    {
+      "do": "join_frets",
+      "with": {
+        "start": 50,
+        "end": 45,
+        "action": "pull"
+      },
+      "expect": {
+        "cases": {
+          "eq": 9
+        },
+        "prior_events": {
+          "eq": 9
+        },
+        "event_errors": {
+          "eq": 0
+        },
+        "energy_error_j": {
+          "lte": 1e-09
+        },
+        "gain_j": {
+          "gt": 0
+        },
+        "travel_error_m": {
+          "lte": 1e-10
+        },
+        "reduced": {
+          "eq": true
+        },
+        "mute_difference_j": {
+          "gt": 1e-07
+        }
+      }
+    }
+  ]
+}

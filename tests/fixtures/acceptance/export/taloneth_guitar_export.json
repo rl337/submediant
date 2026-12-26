@@ -6,7 +6,7 @@
   "description": "Taloneth is preparing a virtual guitar for another evaluator to replay. Where the player plucks a string changes its tone, so a saved instrument that silently reverts to the original picking point would invalidate their comparison. He saves two versions with the pluck at 20 percent of the vibrating length and one at 32 percent. He reloads each, plays the first string and checks that only the edited version changes the recording, even when played in short blocks.",
   "implementation": "InstrumentCandidate JSON round trips feed fresh CandidateFactory components. Render MIDI 40 at velocity 0.3 for 480 frames and observe 5000 frames in one call and in 509- and 1021-frame blocks.",
   "control": "The unchanged pair and a fresh replay of the first export must match exactly. A factory that always uses the original position would erase the edited difference.",
-  "validation": "Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. This covers the portable XS01 path under the revised replay tolerance. The original strict study and legacy equipment matrix remain archived.",
+  "validation": "Require finite nonzero streams, peak change above 1e-8 and changed PCM16 for edits, partition error at most 1e-12 and identical rounded PCM16. This covers the portable XS01 path under the revised replay tolerance. Separate stories check the original strict study and legacy equipment matrix.",
   "sources": [
     "src/submediant/instrument_candidate.py",
     "src/submediant/audio_component.py",

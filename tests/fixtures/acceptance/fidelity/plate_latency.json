@@ -1,0 +1,120 @@
+{
+  "id": "taloneth_plate_latency",
+  "archive": "luthier2_playback_fidelity",
+  "persona": "taloneth",
+  "title": "Verify a smaller cymbal calculation before timing the kit",
+  "description": "Taloneth wants to reduce the temporary memory needed to preview a cymbal over a bass drum. A previous comparison quietly used the larger block on both paths. He watches the blocks actually reaching the plate calculation and changes the cymbal damping to make sure the comparison includes its ringing tail.",
+  "implementation": "Play a kick at frame zero and a ride at 1200. Change ride damping from zero to 4 per second at velocities 0.45 and 0.7. Observe dense plate chunks during rendering. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.",
+  "control": "Reject the original kit timings because both archived paths have the same render identity. Require different live render identities and actual chunks of 2048 and 1024 frames. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.",
+  "validation": "Require nonzero PCM16 edits and exact PCM16 agreement for both settings and edits at both velocities. The historical kit timings remain invalid. No claim of reduced total work. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/equipment_model.py",
+    "src/submediant/luthier_compact_playback.py",
+    "src/submediant/percussion_preparation.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 7,
+        "instrument": "kit",
+        "pitch": 0,
+        "velocity": 0.45,
+        "values": [
+          0,
+          4
+        ],
+        "retained": 1024,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 96000
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": false
+        },
+        "full": {
+          "eq": 2048
+        },
+        "reduced": {
+          "eq": 1024
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "eq": 0
+        },
+        "edit_error": {
+          "eq": 0
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 8,
+        "instrument": "kit",
+        "pitch": 0,
+        "velocity": 0.7,
+        "values": [
+          0,
+          4
+        ],
+        "retained": 1024,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 96000
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": false
+        },
+        "full": {
+          "eq": 2048
+        },
+        "reduced": {
+          "eq": 1024
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "eq": 0
+        },
+        "edit_error": {
+          "eq": 0
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

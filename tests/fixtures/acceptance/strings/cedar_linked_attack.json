@@ -6,7 +6,7 @@
   "description": "Taloneth is evaluating a virtual electric guitar for a phrase a player picks just once. The finger then changes pitch while the string keeps ringing. A fresh attack at each written pitch would make a smooth gesture sound like separately picked notes. He compares a long slide, several joined slides and a bend in both directions, checking for one pick contact and continuous vibration all the way to the target pitch.",
   "implementation": "ExpressiveCedarBank builds Cedar release pitch knots and handling events. The observer samples pitch_phase and counts the first frame beyond each half-semitone threshold. The observer also reads contact events, terminal age and accumulated phase at every sample.",
   "control": "Sum instantaneous frequencies independently at 24 kHz. A fresh attack at a segment boundary would reset the age, break phase or add an extra contact.",
-  "validation": "For the native MOVE16 slide and bend controls require one pick contact, age 1230 frames, the requested terminal MIDI pitch and phase mismatch below 1e−9 rad. Hammer-ons, pull-offs and mute-position energy remain separate archived trials.",
+  "validation": "For the native MOVE16 slide and bend controls require one pick contact, age 1230 frames, the requested terminal MIDI pitch and phase mismatch below 1e−9 rad. Separate stories compare hammer-ons, pull-offs and mute-position energy.",
   "sources": [
     "src/submediant/cedar_native.py",
     "src/submediant/string_handling.py",

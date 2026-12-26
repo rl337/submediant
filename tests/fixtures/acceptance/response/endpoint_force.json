@@ -1,0 +1,21 @@
+{
+  "id": "taloneth_endpoint_force",
+  "archive": "luthier2_polarization",
+  "persona": "taloneth",
+  "title": "Check a missing overtone at the bridge and across the pickup",
+  "description": "Taloneth is comparing a virtual ukulele with a bass. A pickup at a stationary point on the string can miss an overtone that still pulls on the bridge. A wider pickup can also average opposite motions to zero. He changes the sensing position and width while keeping the overtone fixed, so he can tell which observation explains the silence.",
+  "implementation": "TransverseString.harmonic reads the fourth mode of ideal A4 and E1 strings at phases 0, π/4 and π/2. Compare narrow apertures at a node and antinode, then average a full wavelength at the antinode.",
+  "control": "Compare signed readings against a one-sided slope at one millionth of the length, a point sine and adaptive numerical integration across the aperture.",
+  "validation": "All 18 observations must match displacement, endpoint force and velocity within 1e−9 normalized by their respective peaks. XS10 uses ideal strings with unit displacement amplitude.",
+  "sources": [
+    "src/submediant/string_response.py"
+  ],
+  "steps": [
+    {"do": "observe_mode", "with": {"pitch": 69, "center": 0.25, "width": 0.0625}, "expect": {"point_error": {"lte": 1e-09}, "force_error": {"lte": 1e-09}, "speed_error": {"lte": 1e-09}}},
+    {"do": "observe_mode", "with": {"pitch": 69, "center": 0.375, "width": 0.0625}, "expect": {"point_error": {"lte": 1e-09}, "force_error": {"lte": 1e-09}, "speed_error": {"lte": 1e-09}}},
+    {"do": "observe_mode", "with": {"pitch": 69, "center": 0.375, "width": 0.5}, "expect": {"point_error": {"lte": 1e-09}, "force_error": {"lte": 1e-09}, "speed_error": {"lte": 1e-09}}},
+    {"do": "observe_mode", "with": {"pitch": 28, "center": 0.25, "width": 0.0625}, "expect": {"point_error": {"lte": 1e-09}, "force_error": {"lte": 1e-09}, "speed_error": {"lte": 1e-09}}},
+    {"do": "observe_mode", "with": {"pitch": 28, "center": 0.375, "width": 0.0625}, "expect": {"point_error": {"lte": 1e-09}, "force_error": {"lte": 1e-09}, "speed_error": {"lte": 1e-09}}},
+    {"do": "observe_mode", "with": {"pitch": 28, "center": 0.375, "width": 0.5}, "expect": {"point_error": {"lte": 1e-09}, "force_error": {"lte": 1e-09}, "speed_error": {"lte": 1e-09}}}
+  ]
+}

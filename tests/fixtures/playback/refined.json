@@ -1,0 +1,935 @@
+{
+  "protocol": {
+    "id": "XS01-XK30-v1",
+    "rate_hz": 24000,
+    "block_frames": 1021,
+    "minimum_delta": 1e-08,
+    "refinement": {
+      "studies": [
+        "RE16",
+        "RE17"
+      ],
+      "other_frames": 509,
+      "max_difference": 1e-12,
+      "rule": "Require complete streams and PCM16 equality at both sizes."
+    },
+    "hypothesis": "Pluck position, effective bar weight, board mix and hat timing reach playback independently of legacy controls.",
+    "rule": "Exact replay, block parity and control invariance. Require changed samples on each target, causal hats and bar half-scale within 1e-12."
+  },
+  "cases": [
+    {
+      "name": "physical",
+      "identity": "4472ee72b5fb066c954d14d8a226758b032ef7d0d3e7fca2ad019c09e2bcac44",
+      "runtime": [
+        "submediant.instrument-candidate-factory-v1",
+        "submediant.two-path-guitar-candidate-v1",
+        "submediant.normalized-guitar-velocity-pickup-v1",
+        "submediant.guitar-pickup-block-bank-v1"
+      ],
+      "frames": 5000,
+      "events": [
+        "n"
+      ],
+      "whole": "96083612ba519ebbfe884fc254daa0647a4a7ae49bd37262b681911c2ecb3160",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "96083612ba519ebbfe884fc254daa0647a4a7ae49bd37262b681911c2ecb3160",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "96083612ba519ebbfe884fc254daa0647a4a7ae49bd37262b681911c2ecb3160",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        }
+      ],
+      "component": "GuitarPhysicsBank",
+      "peak": 0.0075769126329097046
+    },
+    {
+      "name": "ukulele",
+      "identity": "4b3d156383c89988c2721d788e831c7510c19892af8d1216bde8df183323330d",
+      "runtime": [
+        "submediant.instrument-candidate-factory-v1",
+        "submediant.native-ukulele-expressive-release-v2",
+        "submediant.ukulele-endpoint-force-bends-v2",
+        "submediant.ukulele-authored-body-l1-v1"
+      ],
+      "frames": 5000,
+      "events": [
+        "n"
+      ],
+      "whole": "0c059a7597e8eb7b6153139e8739246cd4498839a68105e3692c9f1bc350f294",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "89fddd50765acd17b0650437d58ffa1c3646292a02acaebc383eaf46184d3c8c",
+          "maximum_error": 4.00286595048701e-18,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "a27f1b73e0e3c0e3970aaa967e258115b5f4a1b03340a88cceddbaf53fcce4ef",
+          "maximum_error": 3.469446951953614e-18,
+          "same_pcm16": true
+        }
+      ],
+      "component": "CompositeAudioComponent",
+      "peak": 0.013713367819632578
+    },
+    {
+      "name": "cedar-recipe",
+      "identity": "a6d45f282afa7cc1c4808d1a16450cf9ffdf60a7b2e0d8f6c4267d0a6a2ef48f",
+      "runtime": [
+        "submediant.instrument-candidate-factory-v1",
+        "submediant.two-path-guitar-candidate-v1",
+        "submediant.stringed-instrument-v5",
+        "submediant.synthesized-plucked-string-v5"
+      ],
+      "frames": 5000,
+      "events": [
+        "n"
+      ],
+      "whole": "ca96b748b1a05f0c233db28a080385228338a966797ee9849774206ab478962f",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "ca96b748b1a05f0c233db28a080385228338a966797ee9849774206ab478962f",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "ca96b748b1a05f0c233db28a080385228338a966797ee9849774206ab478962f",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        }
+      ],
+      "component": "GuitarInstrument",
+      "peak": 0.04721359447284032
+    },
+    {
+      "name": "cedar-native",
+      "identity": "e7f188b4f3a5a5b1b5b4ac9508ae5aa7dd292e2bf14a8ca07a46e7df590a190f",
+      "runtime": [
+        "PhysicalCedarFactory",
+        "submediant.equipment_model.SixStringCedarElectricDefinition"
+      ],
+      "frames": 60607,
+      "events": [
+        "n"
+      ],
+      "whole": "dc4b2d739ffbb5aa94b44047251a4da7bb1a3f68ce200b9f3aba747fff0eb2f2",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "dc4b2d739ffbb5aa94b44047251a4da7bb1a3f68ce200b9f3aba747fff0eb2f2",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "dc4b2d739ffbb5aa94b44047251a4da7bb1a3f68ce200b9f3aba747fff0eb2f2",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        }
+      ],
+      "component": "NativeCedar",
+      "peak": 0.05986297547888698
+    },
+    {
+      "name": "simple",
+      "identity": "54eb0d20e0811d4f6b1ff89b6468c5abe8e19af284c407e78c1f2f979c8e5e53",
+      "runtime": [
+        "GuitarFactory",
+        "submediant.equipment_model.SixStringSimpleElectricDefinition"
+      ],
+      "frames": 8943,
+      "events": [
+        "n"
+      ],
+      "whole": "2aac003b61501237893a979d85c1bba02e3b787b1a1dabc11f00ba983fdfabdc",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "b6d380463fa535a01069ff9e58f8b2291d5703110d7b387ea00c0e97b57d59f5",
+          "maximum_error": 3.469446951953614e-18,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "b6d380463fa535a01069ff9e58f8b2291d5703110d7b387ea00c0e97b57d59f5",
+          "maximum_error": 3.469446951953614e-18,
+          "same_pcm16": true
+        }
+      ],
+      "component": "GuitarInstrument",
+      "peak": 0.04751092505718746
+    },
+    {
+      "name": "cedar-bass",
+      "identity": "2f83b8f8453df1feddef2f795771e805c30ef6d52286a6fad30688a7b623c7ac",
+      "runtime": [
+        "GuitarFactory",
+        "submediant.equipment_model.FourStringCedarBassDefinition"
+      ],
+      "frames": 8880,
+      "events": [
+        "n"
+      ],
+      "whole": "8a917622f893d22c30655c5631fb43c03a69d569be11a9ea3fba5294907b9da3",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "8a917622f893d22c30655c5631fb43c03a69d569be11a9ea3fba5294907b9da3",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "8a917622f893d22c30655c5631fb43c03a69d569be11a9ea3fba5294907b9da3",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        }
+      ],
+      "component": "GuitarInstrument",
+      "peak": 0.04932051500540821
+    },
+    {
+      "name": "solid-bass",
+      "identity": "b8481cb175ef2290432776a4fcc28383ef2f77a2490cd923e439e746a2f16ae1",
+      "runtime": [
+        "GuitarFactory",
+        "submediant.equipment_model.FourStringSolidWoodBassDefinition"
+      ],
+      "frames": 8943,
+      "events": [
+        "n"
+      ],
+      "whole": "2f1f02a1114820f2a132b7cb7f97be3c8cfc903118753547c9a2ffc9f37b0dd6",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "09e34eaf3c1ac28691632a8c078f146a9054e5081645c1b6f57acdcb699ca2f4",
+          "maximum_error": 3.469446951953614e-18,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "09e34eaf3c1ac28691632a8c078f146a9054e5081645c1b6f57acdcb699ca2f4",
+          "maximum_error": 3.469446951953614e-18,
+          "same_pcm16": true
+        }
+      ],
+      "component": "GuitarInstrument",
+      "peak": 0.04916031645482139
+    },
+    {
+      "name": "bar",
+      "identity": "54de301fdec7f658c17ff28bf5cac6260754ecf4cd34743b6ff31059eabc4b60",
+      "runtime": [
+        "submediant.instrument-candidate-factory-v1",
+        "submediant.candidate-bar-bank-v1",
+        "submediant.effective-struck-bar-graph-v1"
+      ],
+      "frames": 5000,
+      "events": [
+        "n"
+      ],
+      "whole": "9d303933c7c4aed86275db3779847148fb63cf4ff93645447ab20ead95b7799b",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "9d303933c7c4aed86275db3779847148fb63cf4ff93645447ab20ead95b7799b",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "9d303933c7c4aed86275db3779847148fb63cf4ff93645447ab20ead95b7799b",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        }
+      ],
+      "component": "CandidateBarBank",
+      "peak": 0.0497341602515581
+    },
+    {
+      "name": "keyboard",
+      "identity": "b31b17883bef904bba1ef9b0977d34f37a24cd0bbd4185f803fe28b1986dc4ff",
+      "runtime": [
+        "submediant.instrument-candidate-factory-v1",
+        "submediant.struck-string-keyboard-v2"
+      ],
+      "frames": 3839,
+      "events": [
+        "n"
+      ],
+      "whole": "11a36d85a372d5b4338f153e69b27de1f33512b16c865c46eca3e9471e2a2cb5",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "11a36d85a372d5b4338f153e69b27de1f33512b16c865c46eca3e9471e2a2cb5",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "11a36d85a372d5b4338f153e69b27de1f33512b16c865c46eca3e9471e2a2cb5",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        }
+      ],
+      "component": "CoupledStruckStringKeyboard",
+      "peak": 0.02225216515061525
+    },
+    {
+      "name": "pocket",
+      "identity": "3f07f63a05df111b888c52c5cbae38d43afda648bdb0cf1c4d8f90d79a3a2f9d",
+      "runtime": [
+        "DrumKitFactory",
+        "submediant.percussion_legacy.PocketDrumKitDefinition"
+      ],
+      "frames": 4120,
+      "events": [
+        "n0",
+        "n1",
+        "n2"
+      ],
+      "whole": "4d00d1991ebd3299348badba4a8e34f71b13143abb3e6bd829cda8441b4d91a9",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "4d00d1991ebd3299348badba4a8e34f71b13143abb3e6bd829cda8441b4d91a9",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "4d00d1991ebd3299348badba4a8e34f71b13143abb3e6bd829cda8441b4d91a9",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        }
+      ],
+      "component": "DrumKitInstrument",
+      "peak": 0.051097615804549565
+    },
+    {
+      "name": "rock-v1",
+      "identity": "d12fc79c32e8ff09587da2a7d58289108a594de7e7b0765f0ebf769d7b1d8dd5",
+      "runtime": [
+        "PercussionKitFactory",
+        "submediant.percussion_legacy.RockDrumKitDefinition"
+      ],
+      "frames": 22622,
+      "events": [
+        "open",
+        "first",
+        "close",
+        "second"
+      ],
+      "whole": "cca24b2b9c5131a824ef8d59c4d8b1950835855cb833222c68515b325418bd7b",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "23c5e4e0aec7582154e1dd31b9e3bced936109da42d4863082219b2ec50c362a",
+          "maximum_error": 6.505213034913027e-19,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "23c5e4e0aec7582154e1dd31b9e3bced936109da42d4863082219b2ec50c362a",
+          "maximum_error": 6.505213034913027e-19,
+          "same_pcm16": true
+        }
+      ],
+      "component": "CompositeAudioComponent",
+      "peak": 0.009685167122748311
+    },
+    {
+      "name": "rock-v2",
+      "identity": "935bce513f5fec409b2a519478d5ad93038a704e38b75b005856b87a005786c4",
+      "runtime": [
+        "PercussionKitFactory",
+        "submediant.percussion_models.RockDrumKitDefinition"
+      ],
+      "frames": 77822,
+      "events": [
+        "open",
+        "first",
+        "close",
+        "second"
+      ],
+      "whole": "5d7b7b940c9ff4ba48e1db9a78c7bcd82ca2d35086d21238d2f2817038dd7586",
+      "partitions": [
+        {
+          "size": 1021,
+          "digest": "5d7b7b940c9ff4ba48e1db9a78c7bcd82ca2d35086d21238d2f2817038dd7586",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        },
+        {
+          "size": 509,
+          "digest": "5d7b7b940c9ff4ba48e1db9a78c7bcd82ca2d35086d21238d2f2817038dd7586",
+          "maximum_error": 0.0,
+          "same_pcm16": true
+        }
+      ],
+      "component": "CompositeAudioComponent",
+      "peak": 0.012771212014983175
+    }
+  ],
+  "measurement_sha256": "38a67beeeea9eaba5253900d3803a8c6893d22a86f1531b67140161ca7ba5417",
+  "paired": [
+    {
+      "study": "XS01",
+      "control": "primary",
+      "after": {
+        "name": "physical",
+        "identity": "611751ffb3eca66be8ab5c8d4a1d5b95f7379b3089bb3ebf27a6afd7c7488f4c",
+        "runtime": [
+          "submediant.instrument-candidate-factory-v1",
+          "submediant.two-path-guitar-candidate-v1",
+          "submediant.normalized-guitar-velocity-pickup-v1",
+          "submediant.guitar-pickup-block-bank-v1"
+        ],
+        "frames": 5000,
+        "events": [
+          "n"
+        ],
+        "whole": "6eeabd05c9ee399ede46c3504b3f9404e50b3ceeee5addfa69211187b15dc3fb",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "6eeabd05c9ee399ede46c3504b3f9404e50b3ceeee5addfa69211187b15dc3fb",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "6eeabd05c9ee399ede46c3504b3f9404e50b3ceeee5addfa69211187b15dc3fb",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "GuitarPhysicsBank",
+        "peak": 0.0055307201263468265
+      },
+      "peak_difference": 0.007623150602557634,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XS01",
+      "control": "primary",
+      "after": {
+        "name": "ukulele",
+        "identity": "0c5108414e1fe1c782fb26173463320c6009d48a799b452d354d02ffb8c4be08",
+        "runtime": [
+          "submediant.instrument-candidate-factory-v1",
+          "submediant.native-ukulele-expressive-release-v2",
+          "submediant.ukulele-endpoint-force-bends-v2",
+          "submediant.ukulele-authored-body-l1-v1"
+        ],
+        "frames": 5000,
+        "events": [
+          "n"
+        ],
+        "whole": "12abf76dd47d3dbf51755a46f816dbc5de2a19a1e059b41e188d038834a3e6db",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "88614c339467c854fd6bd5df08c5264d647b7ebbac6f2b6569a59c6bf3551f9c",
+            "maximum_error": 3.80741309790808e-18,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "39285f6f9a2af2600d38bb44eb0c046fb63ab8d541471c049b966c45ae342933",
+            "maximum_error": 1.734723475976807e-18,
+            "same_pcm16": true
+          }
+        ],
+        "component": "CompositeAudioComponent",
+        "peak": 0.008656659377865934
+      },
+      "peak_difference": 0.01063294149765829,
+      "expected": true,
+      "passed": false,
+      "refined": true
+    },
+    {
+      "study": "XS01",
+      "control": "primary",
+      "after": {
+        "name": "cedar-recipe",
+        "identity": "a6d45f282afa7cc1c4808d1a16450cf9ffdf60a7b2e0d8f6c4267d0a6a2ef48f",
+        "runtime": [
+          "submediant.instrument-candidate-factory-v1",
+          "submediant.two-path-guitar-candidate-v1",
+          "submediant.stringed-instrument-v5",
+          "submediant.synthesized-plucked-string-v5"
+        ],
+        "frames": 5000,
+        "events": [
+          "n"
+        ],
+        "whole": "ca96b748b1a05f0c233db28a080385228338a966797ee9849774206ab478962f",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "ca96b748b1a05f0c233db28a080385228338a966797ee9849774206ab478962f",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "ca96b748b1a05f0c233db28a080385228338a966797ee9849774206ab478962f",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "GuitarInstrument",
+        "peak": 0.04721359447284032
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XS01",
+      "control": "primary",
+      "after": {
+        "name": "cedar-native",
+        "identity": "e7f188b4f3a5a5b1b5b4ac9508ae5aa7dd292e2bf14a8ca07a46e7df590a190f",
+        "runtime": [
+          "PhysicalCedarFactory",
+          "submediant.equipment_model.SixStringCedarElectricDefinition"
+        ],
+        "frames": 60607,
+        "events": [
+          "n"
+        ],
+        "whole": "dc4b2d739ffbb5aa94b44047251a4da7bb1a3f68ce200b9f3aba747fff0eb2f2",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "dc4b2d739ffbb5aa94b44047251a4da7bb1a3f68ce200b9f3aba747fff0eb2f2",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "dc4b2d739ffbb5aa94b44047251a4da7bb1a3f68ce200b9f3aba747fff0eb2f2",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "NativeCedar",
+        "peak": 0.05986297547888698
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XS01",
+      "control": "primary",
+      "after": {
+        "name": "simple",
+        "identity": "54eb0d20e0811d4f6b1ff89b6468c5abe8e19af284c407e78c1f2f979c8e5e53",
+        "runtime": [
+          "GuitarFactory",
+          "submediant.equipment_model.SixStringSimpleElectricDefinition"
+        ],
+        "frames": 8943,
+        "events": [
+          "n"
+        ],
+        "whole": "2aac003b61501237893a979d85c1bba02e3b787b1a1dabc11f00ba983fdfabdc",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "b6d380463fa535a01069ff9e58f8b2291d5703110d7b387ea00c0e97b57d59f5",
+            "maximum_error": 3.469446951953614e-18,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "b6d380463fa535a01069ff9e58f8b2291d5703110d7b387ea00c0e97b57d59f5",
+            "maximum_error": 3.469446951953614e-18,
+            "same_pcm16": true
+          }
+        ],
+        "component": "GuitarInstrument",
+        "peak": 0.04751092505718746
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": false,
+      "refined": true
+    },
+    {
+      "study": "XS01",
+      "control": "primary",
+      "after": {
+        "name": "cedar-bass",
+        "identity": "2f83b8f8453df1feddef2f795771e805c30ef6d52286a6fad30688a7b623c7ac",
+        "runtime": [
+          "GuitarFactory",
+          "submediant.equipment_model.FourStringCedarBassDefinition"
+        ],
+        "frames": 8880,
+        "events": [
+          "n"
+        ],
+        "whole": "8a917622f893d22c30655c5631fb43c03a69d569be11a9ea3fba5294907b9da3",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "8a917622f893d22c30655c5631fb43c03a69d569be11a9ea3fba5294907b9da3",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "8a917622f893d22c30655c5631fb43c03a69d569be11a9ea3fba5294907b9da3",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "GuitarInstrument",
+        "peak": 0.04932051500540821
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XS01",
+      "control": "primary",
+      "after": {
+        "name": "solid-bass",
+        "identity": "b8481cb175ef2290432776a4fcc28383ef2f77a2490cd923e439e746a2f16ae1",
+        "runtime": [
+          "GuitarFactory",
+          "submediant.equipment_model.FourStringSolidWoodBassDefinition"
+        ],
+        "frames": 8943,
+        "events": [
+          "n"
+        ],
+        "whole": "2f1f02a1114820f2a132b7cb7f97be3c8cfc903118753547c9a2ffc9f37b0dd6",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "09e34eaf3c1ac28691632a8c078f146a9054e5081645c1b6f57acdcb699ca2f4",
+            "maximum_error": 3.469446951953614e-18,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "09e34eaf3c1ac28691632a8c078f146a9054e5081645c1b6f57acdcb699ca2f4",
+            "maximum_error": 3.469446951953614e-18,
+            "same_pcm16": true
+          }
+        ],
+        "component": "GuitarInstrument",
+        "peak": 0.04916031645482139
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": false,
+      "refined": true
+    },
+    {
+      "study": "XK30",
+      "control": "primary",
+      "after": {
+        "name": "bar",
+        "identity": "9a8d7a39505c26fc4169f1eecce3d6483b13d791d35679163cf0965757f257cd",
+        "runtime": [
+          "submediant.instrument-candidate-factory-v1",
+          "submediant.candidate-bar-bank-v1",
+          "submediant.effective-struck-bar-graph-v1"
+        ],
+        "frames": 5000,
+        "events": [
+          "n"
+        ],
+        "whole": "166fe4438fff1b30a8af92c4ceb4acff192a238575cbdc6db2644ea335662f0b",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "166fe4438fff1b30a8af92c4ceb4acff192a238575cbdc6db2644ea335662f0b",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "166fe4438fff1b30a8af92c4ceb4acff192a238575cbdc6db2644ea335662f0b",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "CandidateBarBank",
+        "peak": 0.02486708012577905
+      },
+      "peak_difference": 0.02486708012577905,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XK30",
+      "control": "primary",
+      "after": {
+        "name": "keyboard",
+        "identity": "41db931f7672de381bfec3548672310555119d2e49eec5d219b45154ba5449b0",
+        "runtime": [
+          "submediant.instrument-candidate-factory-v1",
+          "submediant.struck-string-keyboard-v2"
+        ],
+        "frames": 3839,
+        "events": [
+          "n"
+        ],
+        "whole": "56e27a4ceffd1d7a03b22b510390c6d1e4b2c4c3b7d5f3997a0685507a2b364e",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "56e27a4ceffd1d7a03b22b510390c6d1e4b2c4c3b7d5f3997a0685507a2b364e",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "56e27a4ceffd1d7a03b22b510390c6d1e4b2c4c3b7d5f3997a0685507a2b364e",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "CoupledStruckStringKeyboard",
+        "peak": 0.017425780035915907
+      },
+      "peak_difference": 0.006412373952974362,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XK30",
+      "control": "primary",
+      "after": {
+        "name": "pocket",
+        "identity": "3f07f63a05df111b888c52c5cbae38d43afda648bdb0cf1c4d8f90d79a3a2f9d",
+        "runtime": [
+          "DrumKitFactory",
+          "submediant.percussion_legacy.PocketDrumKitDefinition"
+        ],
+        "frames": 4120,
+        "events": [
+          "n0",
+          "n1",
+          "n2"
+        ],
+        "whole": "4d00d1991ebd3299348badba4a8e34f71b13143abb3e6bd829cda8441b4d91a9",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "4d00d1991ebd3299348badba4a8e34f71b13143abb3e6bd829cda8441b4d91a9",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "4d00d1991ebd3299348badba4a8e34f71b13143abb3e6bd829cda8441b4d91a9",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "DrumKitInstrument",
+        "peak": 0.051097615804549565
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XK30",
+      "control": "primary",
+      "after": {
+        "name": "rock-v1",
+        "identity": "d12fc79c32e8ff09587da2a7d58289108a594de7e7b0765f0ebf769d7b1d8dd5",
+        "runtime": [
+          "PercussionKitFactory",
+          "submediant.percussion_legacy.RockDrumKitDefinition"
+        ],
+        "frames": 22622,
+        "events": [
+          "open",
+          "first",
+          "close",
+          "second"
+        ],
+        "whole": "cca24b2b9c5131a824ef8d59c4d8b1950835855cb833222c68515b325418bd7b",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "23c5e4e0aec7582154e1dd31b9e3bced936109da42d4863082219b2ec50c362a",
+            "maximum_error": 6.505213034913027e-19,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "23c5e4e0aec7582154e1dd31b9e3bced936109da42d4863082219b2ec50c362a",
+            "maximum_error": 6.505213034913027e-19,
+            "same_pcm16": true
+          }
+        ],
+        "component": "CompositeAudioComponent",
+        "peak": 0.009685167122748311
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": false,
+      "refined": true
+    },
+    {
+      "study": "XK30",
+      "control": "primary",
+      "after": {
+        "name": "rock-v2",
+        "identity": "935bce513f5fec409b2a519478d5ad93038a704e38b75b005856b87a005786c4",
+        "runtime": [
+          "PercussionKitFactory",
+          "submediant.percussion_models.RockDrumKitDefinition"
+        ],
+        "frames": 77822,
+        "events": [
+          "open",
+          "first",
+          "close",
+          "second"
+        ],
+        "whole": "5d7b7b940c9ff4ba48e1db9a78c7bcd82ca2d35086d21238d2f2817038dd7586",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "5d7b7b940c9ff4ba48e1db9a78c7bcd82ca2d35086d21238d2f2817038dd7586",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "5d7b7b940c9ff4ba48e1db9a78c7bcd82ca2d35086d21238d2f2817038dd7586",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "CompositeAudioComponent",
+        "peak": 0.012771212014983175
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XK30",
+      "control": "compensated",
+      "after": {
+        "name": "bar",
+        "identity": "54de301fdec7f658c17ff28bf5cac6260754ecf4cd34743b6ff31059eabc4b60",
+        "runtime": [
+          "submediant.instrument-candidate-factory-v1",
+          "submediant.candidate-bar-bank-v1",
+          "submediant.effective-struck-bar-graph-v1"
+        ],
+        "frames": 5000,
+        "events": [
+          "n"
+        ],
+        "whole": "9d303933c7c4aed86275db3779847148fb63cf4ff93645447ab20ead95b7799b",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "9d303933c7c4aed86275db3779847148fb63cf4ff93645447ab20ead95b7799b",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "9d303933c7c4aed86275db3779847148fb63cf4ff93645447ab20ead95b7799b",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "CandidateBarBank",
+        "peak": 0.0497341602515581
+      },
+      "peak_difference": 0.0,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    },
+    {
+      "study": "XK30",
+      "control": "delayed",
+      "after": {
+        "name": "rock-v2",
+        "identity": "935bce513f5fec409b2a519478d5ad93038a704e38b75b005856b87a005786c4",
+        "runtime": [
+          "PercussionKitFactory",
+          "submediant.percussion_models.RockDrumKitDefinition"
+        ],
+        "frames": 77822,
+        "events": [
+          "open",
+          "first",
+          "second",
+          "close"
+        ],
+        "whole": "4ccae1c7de5077ae01ac48b6445c433e391392b87799957d87b23e81ea3fc0d4",
+        "partitions": [
+          {
+            "size": 1021,
+            "digest": "4ccae1c7de5077ae01ac48b6445c433e391392b87799957d87b23e81ea3fc0d4",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          },
+          {
+            "size": 509,
+            "digest": "4ccae1c7de5077ae01ac48b6445c433e391392b87799957d87b23e81ea3fc0d4",
+            "maximum_error": 0.0,
+            "same_pcm16": true
+          }
+        ],
+        "component": "CompositeAudioComponent",
+        "peak": 0.012771212014983175
+      },
+      "peak_difference": 0.0053057733515490604,
+      "expected": true,
+      "passed": true,
+      "refined": true
+    }
+  ],
+  "baseline_sha256": "12a2da24daddedcf13ebbdd339393c5a184180f1b6f6dab1bf724814a18e0edb",
+  "fresh_replay": true,
+  "intervention": "PlaybackIntervention",
+  "trial_sha256": "442c2a69c78ea459ed884a85ead4dbd9520f24f24569991ce0cb74fa5801c896",
+  "verdicts": {
+    "XS01": "refuted",
+    "RE17": "verified",
+    "XK30": "refuted",
+    "RE16": "verified"
+  },
+  "verdict": "refuted"
+}

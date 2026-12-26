@@ -1,0 +1,17 @@
+{
+  "id": "taloneth_course_wear",
+  "archive": "luthier2_probe",
+  "persona": "taloneth",
+  "title": "Keep the same string wear across repeated takes",
+  "description": "Taloneth wants six virtual guitar strings to lose energy at slightly different rates. Playing the notes in a different order must not change which strings sound worn. He compares the time each string takes to fade by 60 dB when he reverses the playing order and when he changes the seed used to assign wear.",
+  "implementation": "Feed the original seed 17 per-string variation into SaddlePickup at half loss strength. Recover fundamental decay times from its modal damping rates.",
+  "control": "Zero wear must reproduce GuitarPhysicsCompiler modes on every course. Reverse the order of all six strings and change the seed to 18 separately.",
+  "validation": "Require stable times under reversal, a different result with another seed and all six times below the nominal 2.5 s. Match the archived values rounded to microseconds. The variation is synthetic and does not measure physical aging.",
+  "sources": [
+    "src/submediant/luthier_strings.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {"do": "condition_courses", "with": {"seed": 17, "amount": 0.5}, "expect": {"stable": {"eq": true}, "distinct": {"eq": true}, "shorter": {"eq": true}, "bypass": {"eq": true}, "times_us": {"eq": "2213919,2281961,2075743,2086734,2254593,2065760"}}}
+  ]
+}

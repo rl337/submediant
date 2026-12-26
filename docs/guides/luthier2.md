@@ -113,6 +113,24 @@ predicts which flute edge sounds first but misses its accuracy target.
   of a phrase to one HandRecovery plan. [KickMotion](../../src/submediant/kick_motion.py)
   uses a prescribed footboard path and a moving drumhead.
 
+### Testing string contact and preview latency
+
+- [PickMotion, FretMotion and FingerMotion](../../src/submediant/pluck_motion.py)
+  separate equal-work plucks, the pick state carried across courses, fret
+  crossings and work during a linked note. Check bend endpoints even when
+  the bend should cause no fret loss.
+- [TransverseString](../../src/submediant/string_response.py) separates
+  launch direction from pickup position, aperture and travel delay.
+  Use [RibbonShear](../../src/submediant/ribbon_shear.py) for imposed
+  monotonic strokes. It needs a normal load and a speed per hair band.
+- [PianoHammer.sample_contact](../../src/submediant/piano_hammer.py)
+  reports force and separation for a selected number of integration
+  substeps. The normal playback path still uses four.
+- The [playback comparisons](../inspiration/luthier2-story-acceptance.md#twelfth-migration-and-skill-review)
+  include every repeat. Inspect the effective budget, changed samples and
+  complete edit vector before interpreting elapsed time. The historical
+  kit runs used the same settings twice.
+
 ## Which config to use
 
 | Purpose | Composition root | Resolved types |
@@ -122,6 +140,9 @@ predicts which flute edge sounds first but misses its accuracy target.
 | Wind mechanics | WindAcousticsConfig | BoreSolver, ReedSolver, JetQuadrature, ImpedanceReader |
 | Pulse and register | WindExcitationConfig | PressureLine, WindMode, WindRegister |
 | Branches, radiation and contact | AcousticModelConfig | ValveScattering, ResonancePeaks, WindRadiation, BoardContact, SurfaceTravel |
+| Course sweeps and fret changes | PluckConfig | PickMotion, FretMotion, FingerMotion |
+| Polarization, bridge and hammer | ResponseConfig | TransverseString, MidpointBridge, PianoHammer |
+| Shear across hair bands | ShearConfig | RibbonShear |
 | Finger and pick | StringContactConfig | PartialContact, FrettingHand |
 | Bow returns and travel | BowMotionConfig | ReturningBow, BowMotion, FlexibleRibbon |
 | Moving reed | ReedMotionConfig | ProgressiveLay, ReedResonator, ContactImpulse |

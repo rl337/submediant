@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_beat_revival",
+  "archive": "luthier2_polarization",
+  "persona": "taloneth",
+  "title": "Distinguish a disappearing note from a loss of string energy",
+  "description": "Taloneth hears a dip in the signal from a simulated guitar string. A string can vibrate in two directions at slightly different rates, so a pickup sensitive to both may briefly read silence while the string still moves. Before increasing the modeled damping, he checks whether the two motions cancel at the pickup and then reinforce each other again.",
+  "implementation": "TransverseString launches 100 µJ into a pair of 110 and 112 Hz modes on the second G01 guitar course. Cross three launch angles with decay rates of zero and one per second at 24 kHz. Compute stored energy on all 12,001 frames and read both diagonal pickups.",
+  "control": "Compare each axis and its contribution to total energy against independent matrix propagation at seven checkpoints. A damped launch must decay to exp(−1) of its original energy after half a second.",
+  "validation": "Require normalized displacement, velocity, pickup velocity, energy, balance and final energy errors within 1e−9. For the lossless 45° launch both axes must exceed half launch speed at 250 ms, both pickups cancel and both revive by 500 ms within 1e−9 of launch speed. XS07 assumes fixed endpoints.",
+  "sources": [
+    "src/submediant/string_response.py",
+    "src/submediant/physical_modeler.py",
+    "src/submediant/guitar_scale.py"
+  ],
+  "steps": [
+    {"do": "observe_launch", "with": {"angle_deg": 0, "decay": 0, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"axis_error": {"lte": 1e-09}, "energy_error": {"lte": 1e-09}, "pickup_error": {"lte": 1e-09}}},
+    {"do": "observe_launch", "with": {"angle_deg": 45, "decay": 0, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"axis_error": {"lte": 1e-09}, "energy_error": {"lte": 1e-09}, "pickup_error": {"lte": 1e-09}, "active": {"gt": 0.5}, "null": {"lte": 1e-09}, "revival": {"lte": 1e-09}}},
+    {"do": "observe_launch", "with": {"angle_deg": 90, "decay": 0, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"axis_error": {"lte": 1e-09}, "energy_error": {"lte": 1e-09}, "pickup_error": {"lte": 1e-09}}},
+    {"do": "observe_launch", "with": {"angle_deg": 0, "decay": 1, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"axis_error": {"lte": 1e-09}, "energy_error": {"lte": 1e-09}, "pickup_error": {"lte": 1e-09}}},
+    {"do": "observe_launch", "with": {"angle_deg": 45, "decay": 1, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"axis_error": {"lte": 1e-09}, "energy_error": {"lte": 1e-09}, "pickup_error": {"lte": 1e-09}}},
+    {"do": "observe_launch", "with": {"angle_deg": 90, "decay": 1, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"axis_error": {"lte": 1e-09}, "energy_error": {"lte": 1e-09}, "pickup_error": {"lte": 1e-09}}}
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "id": "taloneth_board_reload",
+  "archive": "luthier2_playback_coverage",
+  "persona": "taloneth",
+  "title": "Carry a piano soundboard edit through the last sample",
+  "description": "Taloneth is sharing a virtual piano whose soundboard should contribute more to each note. A stored knob value is useful only if it changes the sound after loading, and a player must be able to start another performance when the last tail ends. He compares two board mixes and checks that three different keyboard actions finish and release their playback state.",
+  "implementation": "Increase the coupled keyboard mix from 0.2 to 0.4 using the same 240 Hz board mode and 40 ms decay. Reload through CandidateFactory. Render MIDI 60 at velocity 0.3 for 480 frames plus each full tail. At 24 kHz compare each whole render with fresh 1021 and 509 frame streams. Repeat the original after each edit.",
+  "control": "Repeat unchanged basic and pedal keyboards. Require exact samples across both partitions on all three keyboards and empty state after explicit release. Consume the entire iterator so a failure after the last block still fails the check.",
+  "validation": "Require a changed snapshot and peak difference above 1e−8 for the board edit. This verifies one-way radiation and cleanup. Require nonzero finite output, exact replay hashes, block error at most 1e−12 and identical nearest PCM16 codes. These are synthetic playback checks.",
+  "sources": [
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/struck_string_keyboard.py",
+    "src/submediant/piano_action.py",
+    "src/submediant/audio_component.py",
+    "src/submediant/performance_spool.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "keyboard",
+        "pitch": 60,
+        "blocks": [
+          1021,
+          509
+        ],
+        "second": 0.4
+      },
+      "expect": {
+        "change": {
+          "gt": 1e-08
+        },
+        "same_snapshot": {
+          "eq": false
+        },
+        "same_streams": {
+          "eq": false
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 3839
+        },
+        "component": {
+          "eq": "CoupledStruckStringKeyboard"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "eq": 0
+        },
+        "pcm": {
+          "eq": true
+        },
+        "released": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "basic",
+        "pitch": 60,
+        "blocks": [
+          1021,
+          509
+        ]
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 2880
+        },
+        "component": {
+          "eq": "StruckStringKeyboard"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "eq": 0
+        },
+        "pcm": {
+          "eq": true
+        },
+        "released": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "pedals",
+        "pitch": 60,
+        "blocks": [
+          1021,
+          509
+        ]
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 39839
+        },
+        "component": {
+          "eq": "PedalStruckStringKeyboard"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "eq": 0
+        },
+        "pcm": {
+          "eq": true
+        },
+        "released": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

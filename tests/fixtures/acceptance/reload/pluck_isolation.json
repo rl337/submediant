@@ -1,0 +1,395 @@
+{
+  "id": "taloneth_pluck_isolation",
+  "archive": "luthier2_playback_coverage",
+  "persona": "taloneth",
+  "title": "Keep a picking edit local to the chosen strings",
+  "description": "Taloneth wants a brighter attack on a virtual guitar and a reentrant ukulele without disturbing earlier arrangements that use related instruments. He moves the picking point along the first string, saves and reopens each sound and checks that the untouched guitar and bass presets still play exactly as before.",
+  "implementation": "Record the five untouched presets before either edit. Change the pluck fraction from 0.20 to 0.32 in each portable model through CandidateFactory. Play a 480-frame first-string note at velocity 0.3. Reload the Cedar recipe separately and resolve serialized equipment via the native Cedar and guitar factories. At 24 kHz compare each whole render with fresh 1021 and 509 frame streams. Repeat the original after each edit.",
+  "control": "Keep the Cedar recipe and native Cedar, simple electric, Cedar bass and solid wood bass unchanged. Their snapshots, whole signals and corresponding stream hashes must repeat.",
+  "validation": "Require different snapshots and peak change above 1e−8 for both edits. Check the five controls for exact equality. This preserves the RE17 tolerance after the initial XS01 failure. Require nonzero finite output, exact replay hashes, block error at most 1e−12 and identical nearest PCM16 codes. These are synthetic playback checks.",
+  "sources": [
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/ukulele_equipment.py",
+    "src/submediant/cedar_native.py",
+    "src/submediant/equipment_model.py",
+    "src/submediant/equipment_dsp.py",
+    "src/submediant/audio_component.py",
+    "src/submediant/performance_spool.py"
+  ],
+  "steps": [
+    {
+      "do": "snapshot_playback",
+      "with": {
+        "controls": [
+          {
+            "family": "cedar-recipe",
+            "pitch": 40,
+            "blocks": [
+              1021,
+              509
+            ]
+          },
+          {
+            "family": "cedar-native",
+            "pitch": 41,
+            "blocks": [
+              1021,
+              509
+            ],
+            "device": {
+              "kind": "cedar-electric-guitar"
+            }
+          },
+          {
+            "family": "simple",
+            "pitch": 40,
+            "blocks": [
+              1021,
+              509
+            ],
+            "device": {
+              "kind": "simple-electric-guitar"
+            }
+          },
+          {
+            "family": "cedar-bass",
+            "pitch": 28,
+            "blocks": [
+              1021,
+              509
+            ],
+            "device": {
+              "kind": "cedar-bass"
+            }
+          },
+          {
+            "family": "solid-bass",
+            "pitch": 28,
+            "blocks": [
+              1021,
+              509
+            ],
+            "device": {
+              "kind": "solid-wood-bass"
+            }
+          }
+        ]
+      },
+      "expect": {
+        "controls": {
+          "eq": 5
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "physical",
+        "pitch": 40,
+        "blocks": [
+          1021,
+          509
+        ],
+        "second": 0.32
+      },
+      "expect": {
+        "change": {
+          "gt": 1e-08
+        },
+        "same_snapshot": {
+          "eq": false
+        },
+        "same_streams": {
+          "eq": false
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 5000
+        },
+        "component": {
+          "eq": "GuitarPhysicsBank"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "ukulele",
+        "pitch": 67,
+        "blocks": [
+          1021,
+          509
+        ],
+        "second": 0.32
+      },
+      "expect": {
+        "change": {
+          "gt": 1e-08
+        },
+        "same_snapshot": {
+          "eq": false
+        },
+        "same_streams": {
+          "eq": false
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 5000
+        },
+        "component": {
+          "eq": "CompositeAudioComponent"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "cedar-recipe",
+        "pitch": 40,
+        "blocks": [
+          1021,
+          509
+        ]
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 5000
+        },
+        "component": {
+          "eq": "GuitarInstrument"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        },
+        "preserved": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "cedar-native",
+        "pitch": 41,
+        "blocks": [
+          1021,
+          509
+        ],
+        "device": {
+          "kind": "cedar-electric-guitar"
+        }
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 60607
+        },
+        "component": {
+          "eq": "NativeCedar"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        },
+        "preserved": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "simple",
+        "pitch": 40,
+        "blocks": [
+          1021,
+          509
+        ],
+        "device": {
+          "kind": "simple-electric-guitar"
+        }
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 8943
+        },
+        "component": {
+          "eq": "GuitarInstrument"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        },
+        "preserved": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "cedar-bass",
+        "pitch": 28,
+        "blocks": [
+          1021,
+          509
+        ],
+        "device": {
+          "kind": "cedar-bass"
+        }
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 8880
+        },
+        "component": {
+          "eq": "GuitarInstrument"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        },
+        "preserved": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "solid-bass",
+        "pitch": 28,
+        "blocks": [
+          1021,
+          509
+        ],
+        "device": {
+          "kind": "solid-wood-bass"
+        }
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 8943
+        },
+        "component": {
+          "eq": "GuitarInstrument"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        },
+        "preserved": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "taloneth_bridge_clock",
+  "archive": "luthier2_probe",
+  "persona": "taloneth",
+  "title": "Detect mistuned resonances even when the bridge conserves energy",
+  "description": "Taloneth is choosing how to advance two vibrating strings and a shared bridge from one audio sample to the next. The virtual instrument may conserve energy but still shift a narrow resonance enough to alter which string rings. He checks both energy and frequency response at several tunings before accepting a simulation clock.",
+  "implementation": "Two 3 g strings at 220 Hz connect through 120 N/m springs to a body with modes at 225, 360 and 800 Hz. MidpointBridge advances the pair at 24 kHz for 100 ms with force pairs of (1, −0.5) and (0.25, 0.75) N at frames 0 and 32. Repeat at 360 and 800 Hz.",
+  "control": "Compare work with stored energy plus viscous loss at every frame. Include disconnected and lossless cases and repeat with 37 and 64 frame groups. Compare the discrete transfer with continuous mobility at physical and bilinear frequencies and after correcting the center alone.",
+  "validation": "Require identical block summaries, balance residual below 1e−16 J, unforced gain at most 1e−18 J and work matching the archive to 0.001 nJ. Require zero loss in the lossless case. Relative mapped error must be below 1e−9. Match physical and center-corrected L2 errors rounded to parts per million. The latter is a diagnostic only.",
+  "sources": [
+    "src/submediant/string_response.py",
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {"do": "step_bridge", "with": {"center": 220, "lossless": false, "spring": 120.0}, "expect": {"balance_j": {"lt": 1e-16}, "unforced_j": {"lte": 1e-18}, "dissipated_j": {"gt": 0}, "work_nj": {"eq": 562.814}, "identical": {"eq": true}, "mapped": {"lt": 1e-09}, "physical_ppm": {"eq": 85395}, "corrected_ppm": {"eq": 1767}}},
+    {"do": "step_bridge", "with": {"center": 360, "lossless": false, "spring": 120.0}, "expect": {"balance_j": {"lt": 1e-16}, "unforced_j": {"lte": 1e-18}, "dissipated_j": {"gt": 0}, "work_nj": {"eq": 612.676}, "identical": {"eq": true}, "mapped": {"lt": 1e-09}, "physical_ppm": {"eq": 360407}, "corrected_ppm": {"eq": 3099}}},
+    {"do": "step_bridge", "with": {"center": 800, "lossless": false, "spring": 120.0}, "expect": {"balance_j": {"lt": 1e-16}, "unforced_j": {"lte": 1e-18}, "dissipated_j": {"gt": 0}, "work_nj": {"eq": 470.94}, "identical": {"eq": true}, "mapped": {"lt": 1e-09}, "physical_ppm": {"eq": 1349019}, "corrected_ppm": {"eq": 8526}}},
+    {"do": "step_bridge", "with": {"center": 220, "lossless": true, "spring": 120.0}, "expect": {"balance_j": {"lt": 1e-16}, "unforced_j": {"lte": 1e-18}, "dissipated_j": {"eq": 0}, "work_nj": {"eq": 562.817}, "identical": {"eq": true}}},
+    {"do": "step_bridge", "with": {"center": 220, "lossless": false, "spring": 0.0}, "expect": {"balance_j": {"lt": 1e-16}, "unforced_j": {"lte": 1e-18}, "dissipated_j": {"gt": 0}, "work_nj": {"eq": 561.492}, "identical": {"eq": true}, "mapped": {"lt": 1e-09}, "physical_ppm": {"eq": 90553}, "corrected_ppm": {"eq": 388}}}
+  ]
+}

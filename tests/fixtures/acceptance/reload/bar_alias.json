@@ -1,0 +1,107 @@
+{
+  "id": "taloneth_bar_alias",
+  "archive": "luthier2_playback_coverage",
+  "persona": "taloneth",
+  "title": "Tell a change in bar response from an equivalent setting",
+  "description": "Taloneth wants to share a virtual struck bar without claiming that its sound identifies its mass. A heavier bar can have the same output when the pickup is stronger. He first doubles the assumed mass, then doubles the pickup weight too, to see which changes survive export and replay.",
+  "implementation": "Use a SonicModel at 440 Hz with 60 ms decay and 0.2 ms contact time. Its EffectiveMode coefficient is the signed pickup weight divided by mass. Reload each candidate and strike MIDI 69 for 480 frames at velocity 0.3. At 24 kHz compare each whole render with fresh 1021 and 509 frame streams. Repeat the original after each edit.",
+  "control": "At fixed weight 0.2 a doubled mass halves the original samples. Raising the weight to 0.4 must restore the same exported identity and all signals.",
+  "validation": "Require peak change above 1e−8 and half-scale error at most 1e−12 before compensation. The restored samples must match exactly. Require nonzero finite output, exact replay hashes, block error at most 1e−12 and identical nearest PCM16 codes. These are synthetic playback checks.",
+  "sources": [
+    "src/submediant/sonic_model.py",
+    "src/submediant/struck_bar_response.py",
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/audio_component.py",
+    "src/submediant/performance_spool.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "bar",
+        "pitch": 69,
+        "blocks": [
+          1021,
+          509
+        ],
+        "first": 1.0,
+        "second": 2.0
+      },
+      "expect": {
+        "change": {
+          "gt": 1e-08
+        },
+        "same_snapshot": {
+          "eq": false
+        },
+        "same_streams": {
+          "eq": false
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 5000
+        },
+        "component": {
+          "eq": "CandidateBarBank"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        },
+        "scale_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "bar",
+        "pitch": 69,
+        "blocks": [
+          1021,
+          509
+        ],
+        "first": 1.0,
+        "second": 2.0,
+        "pickup": 0.4
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 5000
+        },
+        "component": {
+          "eq": "CandidateBarBank"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

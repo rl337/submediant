@@ -1,0 +1,972 @@
+{
+  "rows": [
+    {
+      "args": {
+        "archive": "budget",
+        "index": 0,
+        "instrument": "guitar",
+        "pitch": 45,
+        "velocity": 0.45,
+        "values": [
+          0.007,
+          0.012
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "observed": [
+        19,
+        16
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 13314232,
+            "render_ns": 105432366
+          },
+          {
+            "build_ns": 10224747,
+            "render_ns": 90378076
+          },
+          {
+            "build_ns": 11030419,
+            "render_ns": 83604348
+          }
+        ],
+        [
+          {
+            "build_ns": 13389785,
+            "render_ns": 71057400
+          },
+          {
+            "build_ns": 12096154,
+            "render_ns": 80218037
+          },
+          {
+            "build_ns": 12788753,
+            "render_ns": 65789758
+          }
+        ],
+        [
+          {
+            "build_ns": 11500111,
+            "render_ns": 78789486
+          },
+          {
+            "build_ns": 12325568,
+            "render_ns": 76486115
+          },
+          {
+            "build_ns": 15073540,
+            "render_ns": 78977798
+          }
+        ],
+        [
+          {
+            "build_ns": 10298370,
+            "render_ns": 78503315
+          },
+          {
+            "build_ns": 11405261,
+            "render_ns": 79694834
+          },
+          {
+            "build_ns": 11150820,
+            "render_ns": 76651057
+          }
+        ]
+      ],
+      "wav": [
+        "e71ef089fb2a92c3784adc73acdc8aa9555b3e4edd09b8487aaaf30aad9b1d4a",
+        "d2d942b65a8b0b28fd0cd2ee10d8babd8d48237eada2b1861bbffb86843759e3",
+        "910b5d765449830ec8c1153d599d72d13b1a0cf15583d7bbe4098b6edc666928",
+        "d2d942b65a8b0b28fd0cd2ee10d8babd8d48237eada2b1861bbffb86843759e3"
+      ]
+    },
+    {
+      "args": {
+        "archive": "budget",
+        "index": 1,
+        "instrument": "body",
+        "pitch": 57,
+        "velocity": 0.45,
+        "values": [
+          220.0,
+          232.0
+        ],
+        "retained": 5,
+        "decode": false
+      },
+      "observed": [
+        7,
+        5
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 94570916,
+            "render_ns": 206834524
+          },
+          {
+            "build_ns": 90253350,
+            "render_ns": 216451640
+          },
+          {
+            "build_ns": 140325764,
+            "render_ns": 195279214
+          }
+        ],
+        [
+          {
+            "build_ns": 93215892,
+            "render_ns": 218323995
+          },
+          {
+            "build_ns": 92313740,
+            "render_ns": 200399734
+          },
+          {
+            "build_ns": 90585432,
+            "render_ns": 198895537
+          }
+        ],
+        [
+          {
+            "build_ns": 92059782,
+            "render_ns": 210323076
+          },
+          {
+            "build_ns": 100083678,
+            "render_ns": 198732328
+          },
+          {
+            "build_ns": 109792055,
+            "render_ns": 201663517
+          }
+        ],
+        [
+          {
+            "build_ns": 90085330,
+            "render_ns": 194924163
+          },
+          {
+            "build_ns": 97879703,
+            "render_ns": 213789797
+          },
+          {
+            "build_ns": 91698606,
+            "render_ns": 199907086
+          }
+        ]
+      ],
+      "wav": [
+        "bad8aa88c2187088a19e49bf04547a56bb159dede71be85ddf0c120f36df3f4c",
+        "a8fbbde128bf7d4bf25c0b18c974853c89484679adbbda9f44a1dc23797d494b",
+        "7865bf1f1cdf66d37198bc017a13a31d858bce71d416e225607923352d4f88f2",
+        "fb5b6d88ac0fcd45747ded59dae1deb8d197711b06d9432a6a498ca9401195f2"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 0,
+        "instrument": "guitar",
+        "pitch": 45,
+        "velocity": 0.45,
+        "values": [
+          0.007,
+          0.012
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "observed": [
+        19,
+        16
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 12990904,
+            "render_ns": 64421690
+          },
+          {
+            "build_ns": 11179440,
+            "render_ns": 63518591
+          }
+        ],
+        [
+          {
+            "build_ns": 11650110,
+            "render_ns": 66453391
+          },
+          {
+            "build_ns": 13594439,
+            "render_ns": 66055085
+          }
+        ],
+        [
+          {
+            "build_ns": 10859495,
+            "render_ns": 81659178
+          },
+          {
+            "build_ns": 11661678,
+            "render_ns": 65489987
+          }
+        ],
+        [
+          {
+            "build_ns": 12021610,
+            "render_ns": 67873468
+          },
+          {
+            "build_ns": 12262648,
+            "render_ns": 63568933
+          }
+        ]
+      ],
+      "wav": [
+        "e71ef089fb2a92c3784adc73acdc8aa9555b3e4edd09b8487aaaf30aad9b1d4a",
+        "d2d942b65a8b0b28fd0cd2ee10d8babd8d48237eada2b1861bbffb86843759e3",
+        "910b5d765449830ec8c1153d599d72d13b1a0cf15583d7bbe4098b6edc666928",
+        "d2d942b65a8b0b28fd0cd2ee10d8babd8d48237eada2b1861bbffb86843759e3"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 1,
+        "instrument": "guitar",
+        "pitch": 45,
+        "velocity": 0.2,
+        "values": [
+          0.007,
+          0.012
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "observed": [
+        19,
+        16
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 11067457,
+            "render_ns": 71547121
+          },
+          {
+            "build_ns": 11217898,
+            "render_ns": 77716492
+          }
+        ],
+        [
+          {
+            "build_ns": 11536505,
+            "render_ns": 70338355
+          },
+          {
+            "build_ns": 13412912,
+            "render_ns": 72745880
+          }
+        ],
+        [
+          {
+            "build_ns": 11945008,
+            "render_ns": 67898889
+          },
+          {
+            "build_ns": 13484177,
+            "render_ns": 73529228
+          }
+        ],
+        [
+          {
+            "build_ns": 13188700,
+            "render_ns": 67055770
+          },
+          {
+            "build_ns": 10845631,
+            "render_ns": 64394772
+          }
+        ]
+      ],
+      "wav": [
+        "9cf674e1a64f694ceeb6e84f658109b06a743cb9196962b5ced82bef6e8726e1",
+        "9cf674e1a64f694ceeb6e84f658109b06a743cb9196962b5ced82bef6e8726e1",
+        "9cf674e1a64f694ceeb6e84f658109b06a743cb9196962b5ced82bef6e8726e1",
+        "4f941cfa6decf5f58572305e2e5298352fc7f94fbdbc39443243a1f35310adfc"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 2,
+        "instrument": "guitar",
+        "pitch": 45,
+        "velocity": 0.7,
+        "values": [
+          0.007,
+          0.012
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "observed": [
+        19,
+        16
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 9850058,
+            "render_ns": 79812517
+          },
+          {
+            "build_ns": 13065387,
+            "render_ns": 63738042
+          }
+        ],
+        [
+          {
+            "build_ns": 11020305,
+            "render_ns": 63933246
+          },
+          {
+            "build_ns": 10506881,
+            "render_ns": 68187910
+          }
+        ],
+        [
+          {
+            "build_ns": 11762490,
+            "render_ns": 61300930
+          },
+          {
+            "build_ns": 11788034,
+            "render_ns": 61283710
+          }
+        ],
+        [
+          {
+            "build_ns": 12173573,
+            "render_ns": 71125269
+          },
+          {
+            "build_ns": 11009197,
+            "render_ns": 65915755
+          }
+        ]
+      ],
+      "wav": [
+        "bbe10e8cbd44c448af20d47579ed2fda03dc0bfcc005f8c6b66e40d466d6b8e2",
+        "50768b2a133bb943a8331421d730f07411ff303fc547c121419571489f5a4633",
+        "bbe10e8cbd44c448af20d47579ed2fda03dc0bfcc005f8c6b66e40d466d6b8e2",
+        "50768b2a133bb943a8331421d730f07411ff303fc547c121419571489f5a4633"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 3,
+        "instrument": "piano",
+        "pitch": 60,
+        "velocity": 0.45,
+        "values": [
+          0.009,
+          0.014
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "observed": [
+        18,
+        16
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 8985251,
+            "render_ns": 1888171631
+          },
+          {
+            "build_ns": 10966661,
+            "render_ns": 1868166030
+          }
+        ],
+        [
+          {
+            "build_ns": 7795431,
+            "render_ns": 1817614536
+          },
+          {
+            "build_ns": 14427547,
+            "render_ns": 1853997790
+          }
+        ],
+        [
+          {
+            "build_ns": 10041998,
+            "render_ns": 1819512952
+          },
+          {
+            "build_ns": 8131922,
+            "render_ns": 1853467045
+          }
+        ],
+        [
+          {
+            "build_ns": 9527407,
+            "render_ns": 1919529511
+          },
+          {
+            "build_ns": 9832941,
+            "render_ns": 1944271038
+          }
+        ]
+      ],
+      "wav": [
+        "2598c6f701700b0bb92005ca3e9297cc56eeb2be351f2be9c898c41fc7500e70",
+        "b71ee8c81013f2d7f29404f954c068dbb54e619addbdb1227a4bf7091582b093",
+        "4dff57ed7266cdf30ccc909382fa3603cf0e43d46df6edf10fca183331f81639",
+        "a9916939090a5c03b9b5faa70d99ce64a884aa757f5ff0ad96f59a879ba4295c"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 4,
+        "instrument": "piano",
+        "pitch": 67,
+        "velocity": 0.45,
+        "values": [
+          0.009,
+          0.014
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "observed": [
+        18,
+        16
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 7999052,
+            "render_ns": 1896928791
+          },
+          {
+            "build_ns": 7153282,
+            "render_ns": 1904108686
+          }
+        ],
+        [
+          {
+            "build_ns": 8742215,
+            "render_ns": 1835233720
+          },
+          {
+            "build_ns": 8705444,
+            "render_ns": 1866513824
+          }
+        ],
+        [
+          {
+            "build_ns": 10899997,
+            "render_ns": 1915945575
+          },
+          {
+            "build_ns": 10471555,
+            "render_ns": 1864652426
+          }
+        ],
+        [
+          {
+            "build_ns": 8538112,
+            "render_ns": 1832057634
+          },
+          {
+            "build_ns": 9360179,
+            "render_ns": 1895628145
+          }
+        ]
+      ],
+      "wav": [
+        "da080907ed79c879f12513b32a596f5c406c040f117d1245952c3cdc2b15bb20",
+        "e814c54c21ea5a020d28dffcd5a882e320e06477956ea6937ba6891be591c073",
+        "f299b5946e4f1821f37353c4bd860b12b03fc0d40abe5a28b11f17329bc01395",
+        "53f145b8ffcc2983dd580b376d835788d1e55089c7d4bad5aaf88cec1ba9ae9b"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 5,
+        "instrument": "bars",
+        "pitch": 69,
+        "velocity": 0.45,
+        "values": [
+          "hardrubber",
+          "rosewood"
+        ],
+        "retained": 32,
+        "decode": false
+      },
+      "observed": [
+        64,
+        32
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 67878500,
+            "render_ns": 38957172
+          },
+          {
+            "build_ns": 51904601,
+            "render_ns": 35567919
+          }
+        ],
+        [
+          {
+            "build_ns": 56099843,
+            "render_ns": 36633383
+          },
+          {
+            "build_ns": 60522073,
+            "render_ns": 35859470
+          }
+        ],
+        [
+          {
+            "build_ns": 56995428,
+            "render_ns": 40543306
+          },
+          {
+            "build_ns": 54171345,
+            "render_ns": 35934948
+          }
+        ],
+        [
+          {
+            "build_ns": 54681464,
+            "render_ns": 38457193
+          },
+          {
+            "build_ns": 60637103,
+            "render_ns": 38251876
+          }
+        ]
+      ],
+      "wav": [
+        "275efc3c2f179cf216a4b0ff6b787b37c2569e9ee74f59b878c48d53405c1355",
+        "f3948b63cb40b70833980fa3e4567058ad663d5c7162aa15ca08d30ddbd61587",
+        "275efc3c2f179cf216a4b0ff6b787b37c2569e9ee74f59b878c48d53405c1355",
+        "f3948b63cb40b70833980fa3e4567058ad663d5c7162aa15ca08d30ddbd61587"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 6,
+        "instrument": "bars",
+        "pitch": 76,
+        "velocity": 0.45,
+        "values": [
+          "hardrubber",
+          "rosewood"
+        ],
+        "retained": 32,
+        "decode": false
+      },
+      "observed": [
+        64,
+        32
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 55808692,
+            "render_ns": 36106703
+          },
+          {
+            "build_ns": 61372341,
+            "render_ns": 46308298
+          }
+        ],
+        [
+          {
+            "build_ns": 101582518,
+            "render_ns": 46958721
+          },
+          {
+            "build_ns": 66345808,
+            "render_ns": 49491749
+          }
+        ],
+        [
+          {
+            "build_ns": 70594195,
+            "render_ns": 40513679
+          },
+          {
+            "build_ns": 60049131,
+            "render_ns": 34916419
+          }
+        ],
+        [
+          {
+            "build_ns": 53689119,
+            "render_ns": 38000921
+          },
+          {
+            "build_ns": 56706631,
+            "render_ns": 37295392
+          }
+        ]
+      ],
+      "wav": [
+        "83cec39533a29fa1e5d0de732ae3d73a1f873cba7a21420eb4430118a963d13c",
+        "eb0e1b0db73b3b681e7d9640d28e9b39a13bccdaf004e568e2c38a3b0d9ee816",
+        "83cec39533a29fa1e5d0de732ae3d73a1f873cba7a21420eb4430118a963d13c",
+        "eb0e1b0db73b3b681e7d9640d28e9b39a13bccdaf004e568e2c38a3b0d9ee816"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 7,
+        "instrument": "kit",
+        "pitch": 0,
+        "velocity": 0.45,
+        "values": [
+          0,
+          4
+        ],
+        "retained": 1024,
+        "decode": false
+      },
+      "observed": [
+        2048,
+        1024
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 41385317,
+            "render_ns": 478004817
+          },
+          {
+            "build_ns": 66113542,
+            "render_ns": 478968387
+          }
+        ],
+        [
+          {
+            "build_ns": 56708358,
+            "render_ns": 536983349
+          },
+          {
+            "build_ns": 50263618,
+            "render_ns": 506906595
+          }
+        ],
+        [
+          {
+            "build_ns": 47524298,
+            "render_ns": 627218445
+          },
+          {
+            "build_ns": 46990551,
+            "render_ns": 661611078
+          }
+        ],
+        [
+          {
+            "build_ns": 46146734,
+            "render_ns": 631183560
+          },
+          {
+            "build_ns": 47784196,
+            "render_ns": 609479366
+          }
+        ]
+      ],
+      "wav": [
+        "7a743be438c73f0729db099415cfefff2a7a489322f20554fe98849b5c1ef20e",
+        "e4e787f9eaafcb89cb017e7fc2dd52255981cf004354434dd53b8890b52a70b8",
+        "7a743be438c73f0729db099415cfefff2a7a489322f20554fe98849b5c1ef20e",
+        "e4e787f9eaafcb89cb017e7fc2dd52255981cf004354434dd53b8890b52a70b8"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 8,
+        "instrument": "kit",
+        "pitch": 0,
+        "velocity": 0.7,
+        "values": [
+          0,
+          4
+        ],
+        "retained": 1024,
+        "decode": false
+      },
+      "observed": [
+        2048,
+        1024
+      ],
+      "timings": [
+        [
+          {
+            "build_ns": 42452643,
+            "render_ns": 535483001
+          },
+          {
+            "build_ns": 51265996,
+            "render_ns": 556330684
+          }
+        ],
+        [
+          {
+            "build_ns": 48905139,
+            "render_ns": 549424123
+          },
+          {
+            "build_ns": 102684727,
+            "render_ns": 559177536
+          }
+        ],
+        [
+          {
+            "build_ns": 84506075,
+            "render_ns": 649202110
+          },
+          {
+            "build_ns": 46918010,
+            "render_ns": 630085827
+          }
+        ],
+        [
+          {
+            "build_ns": 46425644,
+            "render_ns": 922262735
+          },
+          {
+            "build_ns": 119527765,
+            "render_ns": 622334338
+          }
+        ]
+      ],
+      "wav": [
+        "a62e96f87b3b987c35b84d0b7eafe453d42c396090ffd69ca41f10b7cb194e32",
+        "9c67a0e9821cf31d56dcf0bc16bd178baf9501b377e334a58748a9f463acf073",
+        "a62e96f87b3b987c35b84d0b7eafe453d42c396090ffd69ca41f10b7cb194e32",
+        "9c67a0e9821cf31d56dcf0bc16bd178baf9501b377e334a58748a9f463acf073"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 9,
+        "instrument": "cello",
+        "pitch": 57,
+        "velocity": 0.45,
+        "values": [
+          0.5,
+          0.7
+        ],
+        "retained": 1,
+        "decode": true
+      },
+      "observed": [],
+      "timings": [
+        [
+          {
+            "build_ns": 96639102,
+            "render_ns": 113665035
+          },
+          {
+            "build_ns": 97130659,
+            "render_ns": 118001375
+          }
+        ],
+        [
+          {
+            "build_ns": 95910596,
+            "render_ns": 114697882
+          },
+          {
+            "build_ns": 95171641,
+            "render_ns": 105036491
+          }
+        ],
+        [
+          {
+            "build_ns": 91089817,
+            "render_ns": 117734850
+          },
+          {
+            "build_ns": 91680981,
+            "render_ns": 129274664
+          }
+        ],
+        [
+          {
+            "build_ns": 97233280,
+            "render_ns": 110473024
+          },
+          {
+            "build_ns": 92818017,
+            "render_ns": 108445182
+          }
+        ]
+      ],
+      "wav": [
+        "7d301ebfb3a0aeff13c6c5192bb2a83b3c908ab2b28df2059ac0ace2d5d2d2ce",
+        "1f87500647f54d0a3f36e21dba44295f0873fcefcc0bca161fe033fec05e2315",
+        "7d301ebfb3a0aeff13c6c5192bb2a83b3c908ab2b28df2059ac0ace2d5d2d2ce",
+        "1f87500647f54d0a3f36e21dba44295f0873fcefcc0bca161fe033fec05e2315"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 10,
+        "instrument": "cedar-bass",
+        "pitch": 28,
+        "velocity": 0.45,
+        "values": [
+          4,
+          7
+        ],
+        "retained": 1,
+        "decode": true
+      },
+      "observed": [],
+      "timings": [
+        [
+          {
+            "build_ns": 94621075,
+            "render_ns": 15224549
+          },
+          {
+            "build_ns": 105875254,
+            "render_ns": 20036583
+          }
+        ],
+        [
+          {
+            "build_ns": 95154103,
+            "render_ns": 14732619
+          },
+          {
+            "build_ns": 100003541,
+            "render_ns": 15498692
+          }
+        ],
+        [
+          {
+            "build_ns": 115407745,
+            "render_ns": 16157959
+          },
+          {
+            "build_ns": 101700024,
+            "render_ns": 16186654
+          }
+        ],
+        [
+          {
+            "build_ns": 99712819,
+            "render_ns": 15247525
+          },
+          {
+            "build_ns": 205203816,
+            "render_ns": 24119732
+          }
+        ]
+      ],
+      "wav": [
+        "fa9097ed358e1441e7fdb8ae83a511ceecd9c934e0d217a82dc283ede69e42db",
+        "48a592dc62267b898f46db079d75a6e2978bcf9c5ed560d4c88734077b28a802",
+        "fa9097ed358e1441e7fdb8ae83a511ceecd9c934e0d217a82dc283ede69e42db",
+        "48a592dc62267b898f46db079d75a6e2978bcf9c5ed560d4c88734077b28a802"
+      ]
+    },
+    {
+      "args": {
+        "archive": "fidelity",
+        "index": 11,
+        "instrument": "rock-drum-kit",
+        "pitch": 0,
+        "velocity": 0.45,
+        "values": [
+          0,
+          2
+        ],
+        "retained": 1,
+        "decode": true
+      },
+      "observed": [],
+      "timings": [
+        [
+          {
+            "build_ns": 35105945,
+            "render_ns": 11749226
+          },
+          {
+            "build_ns": 36672076,
+            "render_ns": 11575543
+          }
+        ],
+        [
+          {
+            "build_ns": 39936669,
+            "render_ns": 12223218
+          },
+          {
+            "build_ns": 35021024,
+            "render_ns": 10684316
+          }
+        ],
+        [
+          {
+            "build_ns": 36032067,
+            "render_ns": 11608246
+          },
+          {
+            "build_ns": 36872774,
+            "render_ns": 11810737
+          }
+        ],
+        [
+          {
+            "build_ns": 36437416,
+            "render_ns": 10855727
+          },
+          {
+            "build_ns": 35227057,
+            "render_ns": 14142707
+          }
+        ]
+      ],
+      "wav": [
+        "157bee4adb443b2dac7e98ebab5ccf6bbbfdfff4221e6e3e6da5f23481ec9621",
+        "d05652134cc46bf1ff05dd9fe6662a2ea9d88851ece7c17ee73155b6f6c6ee39",
+        "157bee4adb443b2dac7e98ebab5ccf6bbbfdfff4221e6e3e6da5f23481ec9621",
+        "d05652134cc46bf1ff05dd9fe6662a2ea9d88851ece7c17ee73155b6f6c6ee39"
+      ]
+    }
+  ],
+  "environment": [
+    "Linux",
+    "x86_64",
+    "3.13.18",
+    "2.5.5",
+    "1"
+  ]
+}

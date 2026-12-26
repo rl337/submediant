@@ -1,0 +1,84 @@
+{
+  "id": "taloneth_stream_history",
+  "archive": "luthier2_playback_coverage",
+  "persona": "taloneth",
+  "title": "Verify that fixing keyboard cleanup preserved the samples",
+  "description": "Taloneth maintains an instrument library whose piano once played its final note correctly but failed while releasing its playback state. A repair that changes the sound would invalidate earlier comparisons with other instruments. He inspects render records from both sides of the repair to distinguish the cleanup failure from tiny differences caused by rendering in blocks.",
+  "implementation": "Read the two pinned Linux playback reports. Compare the float64 signal and 1021-frame stream hashes before and after the keyboard state repair. Check the recorded 509-frame retest as well. The following step then exercises the current keyboard through CandidateFactory.",
+  "control": "Preserve the original strict failures for the keyboard, ukulele, simple electric, solid wood bass and first Rock kit. The keyboard failed on release even with equal samples. Exact floating agreement across hosts is outside this comparison.",
+  "validation": "Require all 12 original and 14 paired records to retain both hashes and both keyboard failures to remain visible. The refined records must stay within 1e−12 with identical rounded PCM16. Live basic piano playback must release state and match both partitions exactly.",
+  "sources": [
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/struck_string_keyboard.py",
+    "src/submediant/audio_component.py"
+  ],
+  "steps": [
+    {
+      "do": "audit_streams",
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "interventions": {
+          "eq": 14
+        },
+        "preserved": {
+          "eq": 26
+        },
+        "failures": {
+          "eq": "keyboard,rock-v1,simple,solid-bass,ukulele"
+        },
+        "cleanup": {
+          "eq": 2
+        },
+        "refined": {
+          "eq": 26
+        }
+      },
+      "with": {}
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "basic",
+        "pitch": 60,
+        "blocks": [
+          1021,
+          509
+        ]
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 2880
+        },
+        "component": {
+          "eq": "StruckStringKeyboard"
+        },
+        "order": {
+          "eq": "n"
+        },
+        "partition_error": {
+          "eq": 0
+        },
+        "pcm": {
+          "eq": true
+        },
+        "released": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

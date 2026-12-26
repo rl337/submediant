@@ -1,0 +1,82 @@
+{
+  "id": "taloneth_cello_latency",
+  "archive": "luthier2_playback_budget",
+  "persona": "taloneth",
+  "title": "Time a cello preview while moving a resonance",
+  "description": "Taloneth wants to tune the hollow body of a virtual cello between rehearsals of a bowed note. A shorter calculation is useful only if it keeps the effect of the tuning change through the end of the note. He shifts one resonance and compares the full sound and the difference made by the shift before relying on a smaller model.",
+  "implementation": "Move the third cello mode from 220 to 232 Hz for MIDI 57 on string four at pressure 0.6 and velocity 0.45. Count seven and five prepared body filters. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting three times.",
+  "control": "Check the same resolved bow stroke in every session. Retain all repeated timings and test the edit separately from each PCM16 waveform. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.",
+  "validation": "Require all six archived previews under one second, both signals within 5% relative L2 and the nonzero edit within 25%. This reproduces CORE09 for one gesture. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/equipment_model.py",
+    "src/submediant/bowed_equipment.py",
+    "src/submediant/bowed_dsp.py",
+    "src/submediant/instrument_timbre.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "budget",
+        "index": 1,
+        "instrument": "body",
+        "pitch": 57,
+        "velocity": 0.45,
+        "values": [
+          220.0,
+          232.0
+        ],
+        "retained": 5,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 48960
+        },
+        "runs": {
+          "eq": 12
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 7
+        },
+        "reduced": {
+          "eq": 5
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "lt": 0.25
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        },
+        "recorded_slow": {
+          "eq": 0
+        },
+        "recorded_fast": {
+          "eq": 6
+        },
+        "diagnostics": {
+          "eq": 4
+        },
+        "band_percent": {
+          "lt": 1
+        }
+      }
+    }
+  ]
+}

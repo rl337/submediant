@@ -1,0 +1,62 @@
+{
+  "id": "taloneth_cello_definition",
+  "archive": "luthier2_playback_fidelity",
+  "persona": "taloneth",
+  "title": "Restore a cello edit from its equipment definition",
+  "description": "Taloneth is moving a virtual cello between studios. A preset might reopen with its default sound even when its saved controls look correct. He changes the body gain from 0.5 to 0.7 and compares each take with a newly decoded copy so he can trust the saved setting when the arrangement moves.",
+  "implementation": "Build the instrument directly and through decode_device after a JSON round trip. Play the same gesture at velocity 0.45 for both settings. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.",
+  "control": "Check both original and edited definitions independently. An ignored edit must fail even if direct and decoded sessions agree.",
+  "validation": "Require equal typed definitions, render IDs, floating signals and WAV hashes within each pair. Changing the setting must change render identity and at least one PCM16 sample. This covers native equipment only.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/equipment_model.py",
+    "src/submediant/bowed_equipment.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 9,
+        "instrument": "cello",
+        "pitch": 57,
+        "velocity": 0.45,
+        "values": [
+          0.5,
+          0.7
+        ],
+        "retained": 1,
+        "decode": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 48960
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": false
+        },
+        "same_replay": {
+          "eq": true
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        },
+        "signal_error": {
+          "eq": 0
+        },
+        "edit_error": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

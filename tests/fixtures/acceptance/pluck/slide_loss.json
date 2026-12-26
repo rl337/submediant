@@ -1,0 +1,96 @@
+{
+  "id": "taloneth_slide_loss",
+  "archive": "luthier2_slide",
+  "persona": "taloneth",
+  "title": "Measure how a crossing finger damps the upper overtones",
+  "description": "Taloneth is shaping the tone of a sliding guitar note. A finger passing over a fret can briefly damp the string, and the two directions in which it vibrates may lose different amounts of energy. He measures each crossing to find out whether this can soften the upper overtones while keeping the fundamental nearly unchanged.",
+  "implementation": "ExpressiveCedarBank supplies pitch knots after a 480-frame lead at 24 kHz on string one. FretMotion follows MIDI 45 to 50 and back over 750 frames. Each half-semitone crossing during a slide starts a 34-frame pulse smoothed over 2 ms. Following an idea from GuitarPhys, apply decay of 40 and 16 per second at the twelfth partial, scaled by squared harmonic number. Probe the sum of squared velocity envelopes at partials 8, 12 and 16.",
+  "control": "Subtract the native Cedar attenuation between one frame before each crossing and 60 frames after it. Both axes start with identical envelopes. Require a positive falling command between pulse end and the second probe.",
+  "validation": "Across 20 windows require at least 0.05 dB extra upper loss on both axes and at least 0.05 dB more on the first. Keep fundamental change below 0.01 dB. These are pickup-weighted envelopes with no handling noise.",
+  "sources": [
+    "src/submediant/pluck_motion.py",
+    "src/submediant/cedar_native.py",
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/performance_model.py"
+  ],
+  "steps": [
+    {
+      "do": "cross_frets",
+      "with": {
+        "start": 45,
+        "end": 50,
+        "crossings": [
+          75,
+          225,
+          375,
+          525,
+          675
+        ],
+        "blocks": [
+          127,
+          150,
+          750
+        ]
+      },
+      "expect": {
+        "windows": {
+          "eq": 10
+        },
+        "frames": {
+          "eq": "75 225 375 525 675"
+        },
+        "falling": {
+          "eq": true
+        },
+        "upper_db": {
+          "gte": 0.05
+        },
+        "difference_db": {
+          "gte": 0.05
+        },
+        "fundamental_db": {
+          "lt": 0.01
+        }
+      }
+    },
+    {
+      "do": "cross_frets",
+      "with": {
+        "start": 50,
+        "end": 45,
+        "crossings": [
+          75,
+          225,
+          375,
+          525,
+          675
+        ],
+        "blocks": [
+          127,
+          150,
+          750
+        ]
+      },
+      "expect": {
+        "windows": {
+          "eq": 10
+        },
+        "frames": {
+          "eq": "75 225 375 525 675"
+        },
+        "falling": {
+          "eq": true
+        },
+        "upper_db": {
+          "gte": 0.05
+        },
+        "difference_db": {
+          "gte": 0.05
+        },
+        "fundamental_db": {
+          "lt": 0.01
+        }
+      }
+    }
+  ]
+}

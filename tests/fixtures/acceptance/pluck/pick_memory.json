@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_pick_memory",
+  "archive": "luthier2_strum",
+  "persona": "taloneth",
+  "title": "Check how a bent pick affects the next string of a chord",
+  "description": "Taloneth is checking why the second string in a fast strum can receive a weaker push even when its note and timing stay the same. A flexible pick may still be bent from the first string. He increases tension on that first string alone and compares the next push with a fully recovered pick. He repeats the gesture in both directions and with omitted strings to decide whether the model needs to carry the bend through the chord.",
+  "implementation": "StrummedChord expands six or four strings over 360 frames at 24 kHz in both directions. Repeat with course two an octave higher. At unchanged score times raise the first encountered tension by half. PickMotion solves for first touch and integrates the force analytically over a 1 ms window at 1 m/s, one fifth along the string. Pajupilli motivated the compliant pick, here 300 N/m with 0.9 N s/m drag.",
+  "control": "Compare with adaptive DOP853 integration of the unilateral contact, retaining or resetting bend. Check physical string order and score times independently of pitch. The second impulse must be insensitive to the perturbation when reset.",
+  "validation": "Across all eight pairs match every retained impulse and the first reset impulse within 1e-10 N s. Require a reduction above 1e-8 N s in the second impulse of every pair. The prescribed release excludes tip inertia and feedback from ringing strings.",
+  "sources": [
+    "src/submediant/pluck_motion.py",
+    "src/submediant/performance_model.py",
+    "src/submediant/guitar_scale.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "sweep_courses",
+      "with": {
+        "spread": 360,
+        "first_factor": 1.5
+      },
+      "expect": {
+        "pairs": {
+          "eq": 8
+        },
+        "error_ns": {
+          "lte": 1e-10
+        },
+        "reset_ns": {
+          "lte": 1e-10
+        },
+        "second_change_ns": {
+          "gt": 1e-08
+        },
+        "independent_ns": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

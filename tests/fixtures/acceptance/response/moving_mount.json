@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_moving_mount",
+  "archive": "luthier2_polarization",
+  "persona": "taloneth",
+  "title": "Move a guitar pickup with its vibrating support",
+  "description": "Taloneth is checking a virtual electric guitar whose pickup moves with the body. A small shake of the whole instrument should leave the distance between the pickup and string unchanged. He moves both together, then moves a separate listening point farther away. He wants to distinguish sound arriving later at a listener from an unwanted change in the direct electrical signal.",
+  "implementation": "TransverseString launches 100 µJ into a pair of 110 and 112 Hz modes on the second G01 guitar course. Cross three launch angles with decay rates of zero and one per second at 24 kHz. Read two diagonal velocity pickups at one eighth and three eighths of the length, with widths of one sixteenth and one eighth. Add 0.01 m/s peak translation at 17 Hz and propagate a point signal at 343 m/s.",
+  "control": "Compare seven instants against matrix exponentials and spatial integration. Holding the mount still during the shake must introduce over 0.0099 m/s discrepancy.",
+  "validation": "All six launches must keep the direct traces identical when moving the listener from 1 to 2 m. Require 70 additional frames, half amplitude, and pickup, translation and propagation errors within 1e−9 of launch speed. This tests XS06 in a point propagation model.",
+  "sources": [
+    "src/submediant/string_response.py",
+    "src/submediant/physical_modeler.py",
+    "src/submediant/guitar_scale.py"
+  ],
+  "steps": [
+    {"do": "observe_launch", "with": {"angle_deg": 0, "decay": 0, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"pickup_error": {"lte": 1e-09}, "motion_error": {"lte": 1e-09}, "flight_error": {"lte": 1e-09}, "identical": {"eq": true}, "absolute_change": {"gt": 0.0099}, "delay_frames": {"eq": 70}}},
+    {"do": "observe_launch", "with": {"angle_deg": 45, "decay": 0, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"pickup_error": {"lte": 1e-09}, "motion_error": {"lte": 1e-09}, "flight_error": {"lte": 1e-09}, "identical": {"eq": true}, "absolute_change": {"gt": 0.0099}, "delay_frames": {"eq": 70}}},
+    {"do": "observe_launch", "with": {"angle_deg": 90, "decay": 0, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"pickup_error": {"lte": 1e-09}, "motion_error": {"lte": 1e-09}, "flight_error": {"lte": 1e-09}, "identical": {"eq": true}, "absolute_change": {"gt": 0.0099}, "delay_frames": {"eq": 70}}},
+    {"do": "observe_launch", "with": {"angle_deg": 0, "decay": 1, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"pickup_error": {"lte": 1e-09}, "motion_error": {"lte": 1e-09}, "flight_error": {"lte": 1e-09}, "identical": {"eq": true}, "absolute_change": {"gt": 0.0099}, "delay_frames": {"eq": 70}}},
+    {"do": "observe_launch", "with": {"angle_deg": 45, "decay": 1, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"pickup_error": {"lte": 1e-09}, "motion_error": {"lte": 1e-09}, "flight_error": {"lte": 1e-09}, "identical": {"eq": true}, "absolute_change": {"gt": 0.0099}, "delay_frames": {"eq": 70}}},
+    {"do": "observe_launch", "with": {"angle_deg": 90, "decay": 1, "sample_frames": [0, 37, 333, 3000, 6000, 9001, 12000]}, "expect": {"pickup_error": {"lte": 1e-09}, "motion_error": {"lte": 1e-09}, "flight_error": {"lte": 1e-09}, "identical": {"eq": true}, "absolute_change": {"gt": 0.0099}, "delay_frames": {"eq": 70}}}
+  ]
+}

@@ -1,0 +1,256 @@
+{
+  "id": "taloneth_rib_precision",
+  "archive": "luthier2_playback_fidelity",
+  "persona": "taloneth",
+  "title": "Find where a guitar body edit disappears",
+  "description": "Taloneth hears very little difference when he changes the rib of a virtual guitar. Before rejecting a faster body model, he wants to know whether it missed the vibration or the recording rounded it away. He follows the change from the bridge to the guitar output and repeats the pluck softly and loudly to see when a recorded difference can be trusted.",
+  "implementation": "Observe six bridge channels, device and master at three pluck velocities. Compare 19 and 16 coordinates for a 7 to 12 mm rib change. Round the master to 16, 20 and 24 signed bits without dither. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.",
+  "control": "Check PCM16 against the studio output. A zero detailed edit makes relative edit error unobservable. Keep the 0.45 case separate from 0.2 and 0.7. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.",
+  "validation": "Require both floating taps within 5% signal and 25% edit relative L2. At 0.45 the PCM16 edit error exceeds device error, at 0.2 the detailed PCM16 change vanishes and at 0.7 both PCM16 edits agree. Match 20 and 24 bit edit errors to the archived thousandth of a percent. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/equipment_model.py",
+    "src/submediant/luthier_strings.py",
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/reference_energy_bands.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 0,
+        "instrument": "guitar",
+        "pitch": 45,
+        "velocity": 0.45,
+        "values": [
+          0.007,
+          0.012
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 64927
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 19
+        },
+        "reduced": {
+          "eq": 16
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "gt": 0.25
+        },
+        "full_change": {
+          "eq": 3
+        },
+        "preview_change": {
+          "eq": 2
+        },
+        "recorded_slow": {
+          "eq": 0
+        },
+        "recorded_fast": {
+          "eq": 4
+        },
+        "bridge_signal": {
+          "lt": 0.05
+        },
+        "bridge_edit": {
+          "lt": 0.25
+        },
+        "device_signal": {
+          "lt": 0.05
+        },
+        "device_edit": {
+          "lt": 0.25
+        },
+        "device_changes": {
+          "eq": 7326
+        },
+        "pcm20_millipercent": {
+          "eq": 28241
+        },
+        "pcm24_millipercent": {
+          "eq": 30433
+        },
+        "quantization_loss": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 1,
+        "instrument": "guitar",
+        "pitch": 45,
+        "velocity": 0.2,
+        "values": [
+          0.007,
+          0.012
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 64927
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 19
+        },
+        "reduced": {
+          "eq": 16
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "eq": "unobservable"
+        },
+        "full_change": {
+          "eq": 0
+        },
+        "preview_change": {
+          "eq": 1
+        },
+        "recorded_slow": {
+          "eq": 0
+        },
+        "recorded_fast": {
+          "eq": 4
+        },
+        "bridge_signal": {
+          "lt": 0.05
+        },
+        "bridge_edit": {
+          "lt": 0.25
+        },
+        "device_signal": {
+          "lt": 0.05
+        },
+        "device_edit": {
+          "lt": 0.25
+        },
+        "device_changes": {
+          "eq": 7326
+        },
+        "pcm20_millipercent": {
+          "eq": 30429
+        },
+        "pcm24_millipercent": {
+          "eq": 29670
+        }
+      }
+    },
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 2,
+        "instrument": "guitar",
+        "pitch": 45,
+        "velocity": 0.7,
+        "values": [
+          0.007,
+          0.012
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 64927
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 19
+        },
+        "reduced": {
+          "eq": 16
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "eq": 0
+        },
+        "full_change": {
+          "eq": 3
+        },
+        "preview_change": {
+          "eq": 3
+        },
+        "recorded_slow": {
+          "eq": 0
+        },
+        "recorded_fast": {
+          "eq": 4
+        },
+        "bridge_signal": {
+          "lt": 0.05
+        },
+        "bridge_edit": {
+          "lt": 0.25
+        },
+        "device_signal": {
+          "lt": 0.05
+        },
+        "device_edit": {
+          "lt": 0.25
+        },
+        "device_changes": {
+          "eq": 7326
+        },
+        "pcm20_millipercent": {
+          "eq": 24066
+        },
+        "pcm24_millipercent": {
+          "eq": 28112
+        }
+      }
+    }
+  ]
+}

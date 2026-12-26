@@ -1,0 +1,79 @@
+{
+  "id": "taloneth_cedar_latency",
+  "archive": "luthier2_playback_budget",
+  "persona": "taloneth",
+  "title": "Time a guitar preview without losing the rib edit",
+  "description": "Taloneth is changing a reinforcing rib in a virtual guitar. He wants to hear the change quickly enough to keep adjusting the design. The dry string can mask the tiny contribution from the body, so even two similar recordings can disagree about the edit itself. He checks both the waiting time and the difference between the two takes.",
+  "implementation": "Raise the Cedar rib from 7 to 12 mm for a first-string MIDI 45 pluck at velocity 0.45. Observe 19 and 16 bridge coordinates during compilation. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting three times.",
+  "control": "Hold the resolved note fixed. Compare each complete PCM16 waveform and the difference between settings against the detailed model. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.",
+  "validation": "Keep the CORE08 refutation. All six archived reduced runs finish under one second and whole-signal relative L2 stays below 5%, but the nonzero edit exceeds 25% error. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/equipment_model.py",
+    "src/submediant/luthier_strings.py",
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/instrument_timbre.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "budget",
+        "index": 0,
+        "instrument": "guitar",
+        "pitch": 45,
+        "velocity": 0.45,
+        "values": [
+          0.007,
+          0.012
+        ],
+        "retained": 16,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 64927
+        },
+        "runs": {
+          "eq": 12
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 19
+        },
+        "reduced": {
+          "eq": 16
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "gt": 0.25
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        },
+        "recorded_slow": {
+          "eq": 0
+        },
+        "recorded_fast": {
+          "eq": 6
+        },
+        "diagnostics": {
+          "eq": 4
+        }
+      }
+    }
+  ]
+}

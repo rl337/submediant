@@ -5,7 +5,7 @@
   "title": "Preserve a cymbal strike with shorter calculation blocks",
   "description": "Taloneth is evaluating a virtual drum kit that prepares cymbal sounds in smaller chunks to limit how much it processes at once. He needs to know whether that change damages the long, fading ring of a ride cymbal. He plays a kick drum followed by the cymbal at two strengths, with and without extra damping. He checks that the shorter chunks were used and that the entire recording, including the fading tail, matches the original exactly.",
   "implementation": "EquipmentStudio renders a kick and ride in fresh sessions. PlaybackSessions observes the block length inside AcousticPreparation.render when the dense plate is struck. ShortPlateConfig selects the smaller blocks.",
-  "validation": "For velocities 0.45 and 0.70 crossed with damping 0 and 4 per second, require 2048 then 1024 frames per block, distinct render IDs and exactly equal nonzero PCM. This checks the CORE10 kit signal only. Timing remains open.",
+  "validation": "For velocities 0.45 and 0.70 crossed with damping 0 and 4 per second, require 2048 then 1024 frames per block, distinct render IDs and exactly equal nonzero PCM. This checks the CORE10 kit signal only. The separate plate timing story observes both block sizes.",
   "sources": ["src/submediant/luthier_compact_playback.py", "src/submediant/equipment_studio.py"],
   "control": "Require a sample difference from a kick-only recording in the shared span. Check the effective chunk argument and distinct render IDs. The unchanged setup in taloneth_ride_control also matches audio.",
   "steps": [

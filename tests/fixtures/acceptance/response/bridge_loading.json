@@ -1,0 +1,19 @@
+{
+  "id": "taloneth_bridge_loading",
+  "archive": "luthier2_probe",
+  "persona": "taloneth",
+  "title": "Hear how muting a second string changes the first",
+  "description": "Taloneth wants a virtual instrument to respond when a player mutes a neighboring string. A model can make that string ring sympathetically yet leave the first string unchanged when the second is damped. He changes the neighbor’s tuning and loss separately and checks the motion returned through the shared bridge before trusting the interaction.",
+  "implementation": "Two 3 g strings at 220 Hz connect through 120 N/m springs to a body with modes at 225, 360 and 800 Hz. MechanicalSystem.mobility measures velocity per force at both ports every 0.25 Hz. Raise receiver loss from 6 to 120 per second or detune it to 250 Hz.",
+  "control": "Disconnect both springs. Cross transfer and drive sensitivity to the second string’s loss must vanish exactly. Also compare with one and two retained body modes.",
+  "validation": "Require positive minimum real mobility eigenvalue and reciprocity within 1e−10 m/s/N. Match the archived relative L2 changes and truncation errors to one part per million and band peaks to 0.01 dB. The 190–900 Hz drive changes by about 1.42% and 1.51%. These are synthetic ports.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {"do": "bridge_band", "with": {"low": 190, "high": 260}, "expect": {"reciprocity": {"lt": 1e-10}, "passivity": {"gt": 0}, "isolated": {"eq": true}, "loss_ppm": {"eq": 14234}, "detune_ppm": {"eq": 15102}, "one_ppm": {"eq": 37143}, "two_ppm": {"eq": 5383}, "peak_cdb": {"eq": 0}}},
+    {"do": "bridge_band", "with": {"low": 190, "high": 900}, "expect": {"reciprocity": {"lt": 1e-10}, "passivity": {"gt": 0}, "isolated": {"eq": true}, "loss_ppm": {"eq": 14190}, "detune_ppm": {"eq": 15057}, "one_ppm": {"eq": 37143}, "two_ppm": {"eq": 5383}, "peak_cdb": {"eq": 0}}},
+    {"do": "bridge_band", "with": {"low": 340, "high": 380}, "expect": {"reciprocity": {"lt": 1e-10}, "passivity": {"gt": 0}, "isolated": {"eq": true}, "loss_ppm": {"eq": 0}, "detune_ppm": {"eq": 0}, "one_ppm": {"eq": 1011756}, "two_ppm": {"eq": 15956}, "peak_cdb": {"eq": -9789}}},
+    {"do": "bridge_band", "with": {"low": 780, "high": 820}, "expect": {"reciprocity": {"lt": 1e-10}, "passivity": {"gt": 0}, "isolated": {"eq": true}, "loss_ppm": {"eq": 0}, "detune_ppm": {"eq": 0}, "one_ppm": {"eq": 1000542}, "two_ppm": {"eq": 1002072}, "peak_cdb": {"eq": -13346}}}
+  ]
+}

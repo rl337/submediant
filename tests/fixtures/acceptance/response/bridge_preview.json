@@ -1,0 +1,22 @@
+{
+  "id": "taloneth_bridge_preview",
+  "archive": "luthier2_probe",
+  "persona": "taloneth",
+  "title": "Keep a bridge resonance that matters in a higher register",
+  "description": "Taloneth wants a faster preview of a virtual string instrument. Keeping only the lowest body resonances may work for a low note while missing nearly all the vibration transferred between high strings. He retunes both strings together and compares two ways of choosing which body resonances to keep.",
+  "implementation": "Two 3 g strings at 220 Hz connect through 120 N/m springs to a body with modes at 225, 360 and 800 Hz. Sweep the full transfer across four bands. Then use MechanicalSystem.mobility over ±20 Hz at three unison tunings and keep either the two lowest modes or the nearest two.",
+  "control": "Compare both reductions against the complete body at fixed tuning before changing register. The 780–820 Hz band is over 133 dB below peak in the original 220 Hz setting.",
+  "validation": "Match archived relative L2 errors within rounding to one part per million. The lowest two modes give under 1% error overall at the initial tuning but over 90% in the high band and at the 800 Hz unison. The nearest pair must recover that unison to under 1%. No switching during decay is tested.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {"do": "bridge_band", "with": {"low": 190, "high": 260}, "expect": {"reciprocity": {"lt": 1e-10}, "passivity": {"gt": 0}, "isolated": {"eq": true}, "loss_ppm": {"eq": 14234}, "detune_ppm": {"eq": 15102}, "one_ppm": {"eq": 37143}, "two_ppm": {"eq": 5383}, "peak_cdb": {"eq": 0}}},
+    {"do": "bridge_band", "with": {"low": 190, "high": 900}, "expect": {"reciprocity": {"lt": 1e-10}, "passivity": {"gt": 0}, "isolated": {"eq": true}, "loss_ppm": {"eq": 14190}, "detune_ppm": {"eq": 15057}, "one_ppm": {"eq": 37143}, "two_ppm": {"eq": 5383}, "peak_cdb": {"eq": 0}}},
+    {"do": "bridge_band", "with": {"low": 340, "high": 380}, "expect": {"reciprocity": {"lt": 1e-10}, "passivity": {"gt": 0}, "isolated": {"eq": true}, "loss_ppm": {"eq": 0}, "detune_ppm": {"eq": 0}, "one_ppm": {"eq": 1011756}, "two_ppm": {"eq": 15956}, "peak_cdb": {"eq": -9789}}},
+    {"do": "bridge_band", "with": {"low": 780, "high": 820}, "expect": {"reciprocity": {"lt": 1e-10}, "passivity": {"gt": 0}, "isolated": {"eq": true}, "loss_ppm": {"eq": 0}, "detune_ppm": {"eq": 0}, "one_ppm": {"eq": 1000542}, "two_ppm": {"eq": 1002072}, "peak_cdb": {"eq": -13346}}},
+    {"do": "retune_pair", "with": {"center": 220}, "expect": {"lowest_ppm": {"eq": 5383}, "nearest_ppm": {"eq": 5383}}},
+    {"do": "retune_pair", "with": {"center": 360}, "expect": {"lowest_ppm": {"eq": 8547}, "nearest_ppm": {"eq": 8547}}},
+    {"do": "retune_pair", "with": {"center": 800}, "expect": {"lowest_ppm": {"eq": 997534}, "nearest_ppm": {"eq": 9520}}}
+  ]
+}

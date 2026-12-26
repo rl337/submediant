@@ -18,6 +18,16 @@ from .pedal import PedalActions
 from .kick import KickActions
 from . import damper
 from .damper import DamperActions
+from . import reload
+from .reload import ReloadActions
+from . import pluck
+from .pluck import PluckActions
+from . import response
+from .response import ResponseActions
+from . import fidelity
+from .fidelity import FidelityActions
+from . import shear
+from .shear import ShearActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -82,6 +92,11 @@ class Runner:
                  pedal_actions: PedalActions,
                  kick_actions: KickActions,
                  damper_actions: DamperActions,
+                 reload_actions: ReloadActions,
+                 pluck_actions: PluckActions,
+                 response_actions: ResponseActions,
+                 fidelity_actions: FidelityActions,
+                 shear_actions: ShearActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -115,6 +130,11 @@ class Runner:
                         (pedal_actions, pedal.OBSERVATIONS),
                         (kick_actions, kick.OBSERVATIONS),
                         (damper_actions, damper.OBSERVATIONS),
+                        (reload_actions, reload.OBSERVATIONS),
+                        (pluck_actions, pluck.OBSERVATIONS),
+                        (response_actions, response.OBSERVATIONS),
+                        (fidelity_actions, fidelity.OBSERVATIONS),
+                        (shear_actions, shear.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

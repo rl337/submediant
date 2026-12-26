@@ -554,3 +554,111 @@ example. No procedural change or skill effectiveness claim is made.
 A second independent reviewer ran the catalog check and all six stages
 from the revised checkout, confirmed the wind capture digest and checked
 the numerical gates against the two protocols. No further blockers surfaced.
+
+## Twelfth migration and skill review
+
+Starting from `9b5e39c`, 31 new stories reproduce nine historical
+investigations. The [guide](../guides/luthier2-acceptance.md) now contains
+233 stories with 1,218 steps. The [checklist](../guides/luthier2-partial-migrations.md)
+has 87 reviewed entries and 14 partials. Batch 13 covers wind and percussion.
+
+### Playback evidence
+
+The [export and reload matrix](luthier2-playback-coverage.md) checks 12
+original settings and 14 interventions. Both [original](../../tests/fixtures/playback/strict.json)
+and [refined](../../tests/fixtures/playback/refined.json) reports retain
+the original stream digests. Live checks compare fresh components at 509
+and 1021 frames, including keyboard state release, simultaneous kit
+events and the five presets measured before the pluck changes.
+
+The [construction report](../../tests/fixtures/playback/budget.json) and
+[fidelity report](../../tests/fixtures/playback/fidelity.json) match the
+published SHA-256 values for the paired Linux runs. Their recorded times
+determine the historical timing verdicts. A separate
+[Batch 12 run](../../tests/fixtures/playback/session-times.json) retains
+all 120 new build and render times in nanoseconds. Each group contains two
+detailed settings followed by two reduced or decoded settings. Each setting
+has three repeats for CORE08 and CORE09 or two for the remaining comparisons.
+All 56 setting-level WAV hashes matched the archived files on Linux x86-64
+with Python 3.13.18, NumPy 2.5.5 and one OpenBLAS thread. For decoder
+comparisons the two paths have the same budget, so the observed budget
+list is empty.
+
+| Comparison | Observed change | Result |
+|---|---|---|
+| [CORE08 and CORE09](luthier2-playback-budget.md) | Guitar 19 to 16 coordinates, cello seven to five filters | The guitar edit still misses the PCM16 limit at 57.74% error. The cello edit error is 0.55%. Both previews completed within one second on both recorded runs. |
+| [RE20](luthier2-playback-fidelity.md) | Six bridge channels, device and 16, 20 and 24 bit master | The guitar edit errors at bridge and device are 9.16% and 7.03%. At the softest velocity the detailed PCM16 edit disappears, making its relative error undefined. |
+| CORE10 piano | 18 to 16 partial slots on keys 60 and 67 | All eight archived reduced runs exceeded two seconds. All eight new reduced runs finished below two seconds, with a maximum of 1,954.10 ms. The original refutation stands. |
+| CORE10 bars and kit | 64 to 32 bit kernels and 2048 to 1024 frame plate blocks | PCM16 matches at both settings on both controls. The archived kit timings used 2048 frames twice and remain invalid. The new smaller blocks took up to 968.69 ms. |
+| CORE11 | Cello, bass and kick at two settings each | Each decoded definition, render identity, floating output and WAV matches its directly constructed counterpart. Each edit changes the rendered sound. |
+
+The run used a warmed process and fixed full-first order. Host load varies.
+Smaller budgets did not establish a general speedup. The stage profiling
+and counterbalanced comparison in [RE24](luthier2-plan.md) remain open.
+The live suite verifies deterministic signals, settings and edits. Wall
+times collected during CI are diagnostic only.
+
+To inspect new local timings, use the same [acceptance services](../../tests/acceptance/fidelity.py)
+with the project environment and one OpenBLAS thread. For example, run
+this from the repository with `PYTHONPATH=src:tests`. The example prints
+every build and render duration for the piano, including slow sessions.
+
+```python
+from pyiv import get_injector
+from acceptance.catalog import read_stories
+from acceptance.config import AcceptanceConfig
+from acceptance.fidelity import FidelityActions
+from acceptance.runner import Runner
+
+scope = get_injector(AcceptanceConfig())
+story = next(s for s in read_stories() if s.id == "taloneth_piano_latency")
+scope.inject(Runner).run(story)
+for measurement in scope.inject(FidelityActions).measurements:
+    print(measurement["pitch"], measurement["timings"])
+```
+
+### String and mechanical evidence
+
+- The [six exploratory probes](luthier2-experiments.md#reproduction-and-observed-results)
+  preserve the high-register failure of the lowest two bridge modes.
+  At the 800 Hz unison the transfer error is about 99.75%. Keeping the
+  nearest pair reduces it to about 0.95%. The hammer comparison checks
+  separation and impulse at six pitch and velocity combinations.
+- [Polarization](luthier2-polarization.md) distinguishes a pickup null
+  from cancellation while both axes still vibrate. [Ribbon shear](luthier2-shear.md)
+  reverses the edge release order with the speed gradient. At 16 bands
+  the two edge delays differ by 11 and 25 frames for the two loads.
+- [Picking](luthier2-strum.md), [slides](luthier2-slide.md) and
+  [legato](luthier2-legato.md) compare equal work, pick recovery,
+  position-dependent losses and energy after contact. These are prescribed
+  synthetic movements. Production playback defaults are unchanged.
+
+### Review findings and skill decisions
+
+Fresh reviewers used the changes over `9b5e39c`, the cited protocols,
+the story requirements, the stage fixtures and the linked implementation.
+We accepted the following findings.
+
+- A silent pickup could reproduce the same initial and final reading.
+  Every launch now checks the pickup against an independent trace. A
+  doubled hammer force also failed once we anchored absolute impulses to
+  the pinned native implementation.
+- Flat bend endpoints could pass a no-loss test. Both endpoints of each
+  bend and linked segment now have to match. The reload story records
+  untouched controls before either edit to detect persistent changes.
+- The piano monitor now reads the created component. A floating difference
+  is required and the bridge must supply all six channels. The complete
+  timing matrix is checked against the story arguments to reject a duplicated
+  case replacing a held control.
+
+Reviewed user stories, acceptance, DI ownership, studio development, modeling
+and fresh review guidance. Existing instructions cover standalone motives,
+injected substitutions, observation of active settings and numerical
+qualification. The acceptance skill links to this example. No procedure
+or skill performance claim changed.
+
+A final independent reviewer verified the guide, counts and links and
+reproduced the pick path and the piano replay example. During concurrent
+validation all eight reduced piano runs in that replay exceeded two seconds.
+This differs from the recorded Batch 12 run and reinforces the need for a
+controlled timing comparison. Both observations leave CORE10 refuted.

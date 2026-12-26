@@ -1,0 +1,216 @@
+{
+  "id": "taloneth_hat_reload",
+  "archive": "luthier2_playback_coverage",
+  "persona": "taloneth",
+  "title": "Keep a hi-hat closure on the intended strike after reload",
+  "description": "Taloneth is moving a drum passage between two versions of a virtual kit. A foot closes the hi-hat cymbals just as a stick hits them at a playback block boundary. Reordering those instructions during storage could change the second hit. He reverses their written order and then delays the closure slightly to check that only a real change of timing changes the sound.",
+  "implementation": "Decode serialized Pocket and Rock definitions and render through their kit factories. Open the hats at frame zero, strike at frames zero and 1021 and close at the second strike. Reverse the tied inputs on both versions. Delay closure to 1022 on Rock v2. At 24 kHz compare each whole render with fresh 1021 and 509 frame streams. Repeat the original after each edit.",
+  "control": "The tied control precedes the strike in both versions with unchanged samples. Three Pocket voices repeat exactly. The delayed closure must leave all samples through frame 1020 intact.",
+  "validation": "Require exact event order and unchanged settings, with peak change above 1e−8 for the delayed closure alone. This covers one hat gesture. Require nonzero finite output, exact replay hashes, block error at most 1e−12 and identical nearest PCM16 codes. These are synthetic playback checks.",
+  "sources": [
+    "src/submediant/equipment_model.py",
+    "src/submediant/equipment_dsp.py",
+    "src/submediant/percussion_events.py",
+    "src/submediant/percussion_factory.py",
+    "src/submediant/performance_model.py",
+    "src/submediant/audio_component.py",
+    "src/submediant/performance_spool.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "pocket",
+        "pitch": 0,
+        "blocks": [
+          1021,
+          509
+        ],
+        "device": {
+          "kind": "pocket-drum-kit"
+        }
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 4120
+        },
+        "component": {
+          "eq": "DrumKitInstrument"
+        },
+        "order": {
+          "eq": "n0,n1,n2"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "rock-v1",
+        "pitch": 0,
+        "blocks": [
+          1021,
+          509
+        ],
+        "device": {
+          "kind": "rock-drum-kit",
+          "modelVersion": "1"
+        },
+        "reverse": true
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 22622
+        },
+        "component": {
+          "eq": "CompositeAudioComponent"
+        },
+        "order": {
+          "eq": "open,first,close,second"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "rock-v2",
+        "pitch": 0,
+        "blocks": [
+          1021,
+          509
+        ],
+        "device": {
+          "kind": "rock-drum-kit",
+          "modelVersion": "2",
+          "pieces": [
+            {
+              "id": "hi-hat",
+              "label": "Hat",
+              "role": "hi-hat"
+            }
+          ]
+        },
+        "reverse": true
+      },
+      "expect": {
+        "change": {
+          "eq": 0
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": true
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 77822
+        },
+        "component": {
+          "eq": "CompositeAudioComponent"
+        },
+        "order": {
+          "eq": "open,first,close,second"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_reload",
+      "with": {
+        "family": "rock-v2",
+        "pitch": 0,
+        "blocks": [
+          1021,
+          509
+        ],
+        "device": {
+          "kind": "rock-drum-kit",
+          "modelVersion": "2",
+          "pieces": [
+            {
+              "id": "hi-hat",
+              "label": "Hat",
+              "role": "hi-hat"
+            }
+          ]
+        },
+        "delay": 1
+      },
+      "expect": {
+        "change": {
+          "gt": 1e-08
+        },
+        "same_snapshot": {
+          "eq": true
+        },
+        "same_streams": {
+          "eq": false
+        },
+        "replay": {
+          "eq": true
+        },
+        "frames": {
+          "eq": 77822
+        },
+        "component": {
+          "eq": "CompositeAudioComponent"
+        },
+        "order": {
+          "eq": "open,first,second,close"
+        },
+        "partition_error": {
+          "lte": 1e-12
+        },
+        "pcm": {
+          "eq": true
+        },
+        "prefix": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

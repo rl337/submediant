@@ -1,0 +1,19 @@
+{
+  "id": "taloneth_fixed_pickup",
+  "archive": "luthier2_probe",
+  "persona": "taloneth",
+  "title": "Keep a guitar pickup fixed as the player changes frets",
+  "description": "Taloneth is testing a virtual guitar whose pickup is attached to the body. When a player shortens a string by pressing a fret, the pickup covers a larger fraction of the remaining string. He checks whether the predicted overtones reflect this change so a preview does not silently move the pickup along with the player’s hand.",
+  "implementation": "Read signed modal velocity coefficients from SaddlePickup on the lowest course, open and at frets 5 and 12. Compare with GuitarPhysicsCompiler using constant fractions of speaking length.",
+  "control": "Independently scale aperture position and width by two raised to the fret number divided by twelve. The open string must match both constructions.",
+  "validation": "Require agreement with the rescaled coefficients within 1e−12 absolute and the archived relative L2 changes of roughly 0%, 41.67% and 91.58% rounded to one part per million. This measures sensitivity only.",
+  "sources": [
+    "src/submediant/luthier_strings.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {"do": "stop_string", "with": {"fret": 0}, "expect": {"change_ppm": {"eq": 0}, "hardware_error": {"lte": 1e-12}}},
+    {"do": "stop_string", "with": {"fret": 5}, "expect": {"change_ppm": {"eq": 416710}, "hardware_error": {"lte": 1e-12}}},
+    {"do": "stop_string", "with": {"fret": 12}, "expect": {"change_ppm": {"eq": 915764}, "hardware_error": {"lte": 1e-12}}}
+  ]
+}

@@ -34,6 +34,13 @@ class PlaybackSessions:
                frames: int) -> Playback:
         observed = set()
 
+        session = self.plan(config, instrument, part, frames, observed)
+        with session.render() as result:
+            if len(observed) > 1:
+                raise AssertionError(f"Expected one effective preparation setting, saw {observed}")
+            return Playback(next(iter(observed), None), result.render_id, result.pcm.copy())
+
+    def plan(self, config, instrument, part, frames, observed):
         class ObservedStudio(config):
             def get_acoustic_preparation_class(self):
                 class Preparation(super().get_acoustic_preparation_class()):
@@ -57,11 +64,7 @@ class PlaybackSessions:
         studio = EquipmentStudioDefinition("preview", devices, (cable,), Endpoint("mix", "out"))
         binding = PerformanceBinding((PartAssignment(part.id, instrument.id),))
         song = MusicalSong("Preparation comparison", frames, (part,))
-        session = EquipmentStudio(studio, ObservedStudio).session(song, binding)
-        with session.render() as result:
-            if len(observed) > 1:
-                raise AssertionError(f"Expected one effective preparation setting, saw {observed}")
-            return Playback(next(iter(observed), None), result.render_id, result.pcm.copy())
+        return EquipmentStudio(studio, ObservedStudio).session(song, binding)
 
 
 class PlaybackActions:

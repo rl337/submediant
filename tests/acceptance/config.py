@@ -26,6 +26,10 @@ from submediant.reed_motion import ReedMotionConfig
 from submediant.bow_motion import BowMotionConfig
 from submediant.pedal_motion import PedalConfig
 from submediant.damper_motion import DamperConfig
+from submediant.pluck_motion import PluckConfig
+from submediant.string_response import ResponseConfig
+from submediant.instrument_timbre import TimbreAnalysisConfig
+from submediant.ribbon_shear import ShearConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -34,6 +38,11 @@ from .slip import SlipActions
 from .pedal import PedalActions
 from .kick import KickActions
 from .damper import DamperActions
+from .reload import ReloadActions
+from .pluck import PluckActions
+from .response import ResponseActions
+from .fidelity import FidelityActions, StudioBench
+from .shear import ShearActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -77,6 +86,7 @@ from .wind import WindActions
 class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
                        WireConfig, StringContactConfig, ReedMotionConfig, BowMotionConfig,
                        PedalConfig, KickConfig, DamperConfig, UkuleleSelectionConfig, SwitchConfig,
+                       PluckConfig, ResponseConfig, TimbreAnalysisConfig, ShearConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -88,6 +98,12 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def get_pedal_actions_class(self): return PedalActions
     def get_kick_actions_class(self): return KickActions
     def get_damper_actions_class(self): return DamperActions
+    def get_reload_actions_class(self): return ReloadActions
+    def get_pluck_actions_class(self): return PluckActions
+    def get_response_actions_class(self): return ResponseActions
+    def get_studio_bench_class(self): return StudioBench
+    def get_fidelity_actions_class(self): return FidelityActions
+    def get_shear_actions_class(self): return ShearActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -147,6 +163,12 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
         self.register(PedalActions, self.get_pedal_actions_class(), singleton=True)
         self.register(KickActions, self.get_kick_actions_class(), singleton=True)
         self.register(DamperActions, self.get_damper_actions_class(), singleton=True)
+        self.register(ReloadActions, self.get_reload_actions_class(), singleton=True)
+        self.register(PluckActions, self.get_pluck_actions_class(), singleton=True)
+        self.register(ResponseActions, self.get_response_actions_class(), singleton=True)
+        self.register(StudioBench, self.get_studio_bench_class(), singleton=True)
+        self.register(FidelityActions, self.get_fidelity_actions_class(), singleton=True)
+        self.register(ShearActions, self.get_shear_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

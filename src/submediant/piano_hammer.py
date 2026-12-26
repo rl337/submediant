@@ -79,6 +79,15 @@ class PianoHammer:
 
     def contact_force_newtons(self, fundamental, velocity, shifted, *, impedance=None, reflected_strike=None, reflection_t60=1., pitch=None):
         """Integrate compression at 96 kHz; return sample-average force in N."""
+        force, _ = self.sample_contact(fundamental, velocity, shifted, substeps=4, impedance=impedance,
+                                       reflected_strike=reflected_strike, reflection_t60=reflection_t60,
+                                       pitch=pitch)
+        return force
+
+    def sample_contact(self, fundamental, velocity, shifted, *, substeps: int, impedance=None,
+                       reflected_strike=None, reflection_t60=1., pitch=None) -> tuple[np.ndarray, bool]:
+        """Return mean force per output frame and whether the hammer separated in time."""
+        integer(substeps, 1, 128, 'hammer substeps')
         if impedance is None:
             length = self.speaking_length(fundamental)
             impedance = self.tension_n / (2 * length * fundamental)
@@ -86,10 +95,11 @@ class PianoHammer:
         mass, stiffness = self.effective_parameters(fundamental,pitch)
         speed = .25 + 3.7 * velocity if not shifted else .19 + 2.8 * velocity
         stiffness *= .72 if shifted else 1.
-        dt = 1 / (4 * RATE)
+        dt = 1 / (substeps * RATE)
         compression = 0.
         pressure = []
-        budget = 4*RATE//70
+        budget = substeps*RATE//70
+        released = False
         if reflected_strike is not None:
             number(reflected_strike,.01,.49,'reflected strike fraction')
             number(reflection_t60,.1,16.,'string reflection decay')
@@ -122,11 +132,13 @@ class PianoHammer:
                 outgoing += float(coeffs[:count]@history[index-delays[:count]])
             compression += (speed - outgoing / (2 * impedance)) * dt
             if compression <= 0 and speed < 0:
+                released = True
                 break
         require(len(pressure) > 4 and max(pressure) > 0, 'Piano hammer produced no contact impulse')
         pressure = np.asarray(pressure)
         # Mean force per model sample preserves impulse and causal onset.
-        return np.pad(pressure, (0, (-len(pressure)) % 4)).reshape(-1, 4).sum(axis=1) / 4
+        bins = np.pad(pressure, (0, (-len(pressure)) % substeps)).reshape(-1, substeps)
+        return bins.sum(axis=1) / substeps, released
 
 
 def forced_mode(force, hz, decay, age):

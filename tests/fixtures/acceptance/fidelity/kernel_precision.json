@@ -1,0 +1,144 @@
+{
+  "id": "taloneth_kernel_precision",
+  "archive": "luthier2_playback_fidelity",
+  "persona": "taloneth",
+  "title": "Preserve a mallet change with smaller stored bar responses",
+  "description": "Taloneth is reducing memory use for a virtual xylophone. He needs a player changing from hard rubber to rosewood to keep the same change in tone. He tries two bars because rounding the stored vibration of one bar might affect a higher bar differently.",
+  "implementation": "After recipe validation compare 64 and 32 bit kernels at MIDI 69 and 76. Change only the mallet at velocity 0.45. Build fresh mono EquipmentStudio sessions with a 4800-frame score at 24 kHz and include the release tail. Repeat each setting twice.",
+  "control": "Measure the actual prepared sample size and compare the complete recordings. Require a floating difference so two identical default renders cannot qualify. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.",
+  "validation": "Both settings and their nonzero edit must match exactly in PCM16. Floating device edit error must be positive and below 0.000011%. All eight historical reduced sessions finish under one second. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/equipment_model.py",
+    "src/submediant/luthier_compact_playback.py",
+    "src/submediant/xylophone_dsp.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 5,
+        "instrument": "bars",
+        "pitch": 69,
+        "velocity": 0.45,
+        "values": [
+          "hardrubber",
+          "rosewood"
+        ],
+        "retained": 32,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 33672
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 64
+        },
+        "reduced": {
+          "eq": 32
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "eq": 0
+        },
+        "edit_error": {
+          "eq": 0
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        },
+        "recorded_slow": {
+          "eq": 0
+        },
+        "recorded_fast": {
+          "eq": 4
+        },
+        "device_edit": {
+          "lt": 1.1e-07
+        },
+        "floating_difference": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_sessions",
+      "with": {
+        "archive": "fidelity",
+        "index": 6,
+        "instrument": "bars",
+        "pitch": 76,
+        "velocity": 0.45,
+        "values": [
+          "hardrubber",
+          "rosewood"
+        ],
+        "retained": 32,
+        "decode": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 33672
+        },
+        "runs": {
+          "eq": 8
+        },
+        "changed_render": {
+          "eq": true
+        },
+        "valid_clock_pair": {
+          "eq": true
+        },
+        "full": {
+          "eq": 64
+        },
+        "reduced": {
+          "eq": 32
+        },
+        "linux_slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "eq": 0
+        },
+        "edit_error": {
+          "eq": 0
+        },
+        "full_change": {
+          "gt": 0
+        },
+        "preview_change": {
+          "gt": 0
+        },
+        "recorded_slow": {
+          "eq": 0
+        },
+        "recorded_fast": {
+          "eq": 4
+        },
+        "device_edit": {
+          "lt": 1.1e-07
+        },
+        "floating_difference": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}
