@@ -1,0 +1,366 @@
+{
+  "id": "taloneth_vent_crossover",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether a pressure crossover lasts",
+  "description": "Taloneth wants a player to switch the register of a hybrid wind instrument by blowing harder. One simulator showed a jump in dominant pitch with loose lips while a simpler bore model missed it. He repeats the breaths with a new propagation model and checks for the same peak late in the note. If only the dying attack changes pitch, the pressure setting cannot guide a player to a stable upper register.",
+  "implementation": "Use GuideBreath on the 2.8 m cylinder at 48 kHz. Compare the strongest 20\u2013300 Hz bin over frames 8192 through 16383 with the last two quarters of a one-second breath. Sweep 85 Hz lips at three openings, then 40 Hz lips at one eighth opening on the original and fresh grids.",
+  "control": "Use the captured Trombolese peak, duration label and late frequency. Repeat RegisterResponse on each input and require all original early bins within 0.01 cents, all baseline labels unchanged and four missed splits across 60 Hz.",
+  "validation": "Match all 19 early peaks and five sustained late peaks within 100 cents, agree on every duration label, and classify all ten loose-lip breaths as decays. Require zero split errors and first upper peaks at 6500 Pa on the original grid and 6250 Pa on the fresh grid. This confirms an early spectral crossover only.",
+  "sources": [
+    "src/submediant/register_tracks.py",
+    "src/submediant/vent_response.py"
+  ],
+  "steps": [
+    {
+      "do": "check_pressure_sweep",
+      "with": {
+        "bell": [
+          0.9997247107409202,
+          0.37
+        ],
+        "rows": [
+          [
+            [
+              1800.0,
+              85.0,
+              0.0
+            ],
+            [
+              91.552734375,
+              "decay",
+              91.552734375
+            ],
+            [
+              90.8203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              1800.0,
+              85.0,
+              0.5
+            ],
+            [
+              90.8203125,
+              "decay",
+              91.552734375
+            ],
+            [
+              90.8203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              1800.0,
+              85.0,
+              1.0
+            ],
+            [
+              92.28515625,
+              "decay",
+              91.552734375
+            ],
+            [
+              92.28515625,
+              "decay"
+            ]
+          ],
+          [
+            [
+              4800.0,
+              85.0,
+              0.0
+            ],
+            [
+              93.017578125,
+              "sustained",
+              93.017578125
+            ],
+            [
+              93.017578125,
+              "sustained"
+            ]
+          ],
+          [
+            [
+              4800.0,
+              85.0,
+              0.5
+            ],
+            [
+              96.6796875,
+              "sustained",
+              99.609375
+            ],
+            [
+              93.017578125,
+              "sustained"
+            ]
+          ],
+          [
+            [
+              4800.0,
+              85.0,
+              1.0
+            ],
+            [
+              98.14453125,
+              "sustained",
+              100.341796875
+            ],
+            [
+              93.75,
+              "sustained"
+            ]
+          ],
+          [
+            [
+              3300.0,
+              85.0,
+              0.0
+            ],
+            [
+              92.28515625,
+              "decay",
+              92.28515625
+            ],
+            [
+              92.28515625,
+              "decay"
+            ]
+          ],
+          [
+            [
+              3300.0,
+              85.0,
+              0.5
+            ],
+            [
+              93.017578125,
+              "sustained",
+              92.28515625
+            ],
+            [
+              93.017578125,
+              "sustained"
+            ]
+          ],
+          [
+            [
+              3300.0,
+              85.0,
+              1.0
+            ],
+            [
+              93.75,
+              "sustained",
+              96.6796875
+            ],
+            [
+              93.75,
+              "sustained"
+            ]
+          ],
+          [
+            [
+              4800.0,
+              40.0,
+              0.125
+            ],
+            [
+              40.283203125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              5000.0,
+              40.0,
+              0.125
+            ],
+            [
+              40.283203125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              5500.0,
+              40.0,
+              0.125
+            ],
+            [
+              40.283203125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              6000.0,
+              40.0,
+              0.125
+            ],
+            [
+              40.283203125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              6500.0,
+              40.0,
+              0.125
+            ],
+            [
+              163.330078125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              7000.0,
+              40.0,
+              0.125
+            ],
+            [
+              163.330078125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              5250.0,
+              40.0,
+              0.125
+            ],
+            [
+              40.283203125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              5750.0,
+              40.0,
+              0.125
+            ],
+            [
+              40.283203125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              6250.0,
+              40.0,
+              0.125
+            ],
+            [
+              163.330078125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ],
+          [
+            [
+              6750.0,
+              40.0,
+              0.125
+            ],
+            [
+              163.330078125,
+              "decay",
+              40.283203125
+            ],
+            [
+              40.283203125,
+              "decay"
+            ]
+          ]
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 19
+        },
+        "labels": {
+          "eq": 19
+        },
+        "sustained": {
+          "eq": 5
+        },
+        "decays": {
+          "eq": 10
+        },
+        "early_cents": {
+          "lt": 100
+        },
+        "late_cents": {
+          "lt": 100
+        },
+        "splits": {
+          "eq": 0
+        },
+        "original_pa": {
+          "eq": 6500
+        },
+        "fresh_pa": {
+          "eq": 6250
+        },
+        "misses_before": {
+          "eq": 4
+        },
+        "control_cents": {
+          "lt": 0.01
+        }
+      }
+    }
+  ]
+}

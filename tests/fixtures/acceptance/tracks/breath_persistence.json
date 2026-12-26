@@ -1,0 +1,38 @@
+{
+  "id": "taloneth_breath_persistence",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Tell a sustained tone from the last trace of an attack",
+  "description": "Taloneth is deciding whether a virtual wind instrument can hold a note under steady breath. Even a dying vibration can leave a clear frequency peak, so reporting pitch alone might tell the player a register is available when the note has already faded. He compares the late signal with the start and checks whether the last two windows have settled.",
+  "implementation": "Use RegisterMeter on a one-second 96 Hz tone sampled at 48 kHz. Compare the last two quarters with each other and the first. Require levels of at least \u221240 dB relative to the first quarter, change within 3 dB and frequency drift within 100 cents for sustained play.",
+  "control": "Apply exponential growth and decay at 4 per second, plus an abrupt drop of 60 dB halfway through. A tone can be stable in the last two windows but still too quiet to qualify.",
+  "validation": "Classify the steady signal as sustained with less than 0.37 Hz pitch error, the growing signal as unsettled, and both fading and quiet signals as decay.",
+  "sources": [
+    "src/submediant/register_tracks.py"
+  ],
+  "steps": [
+    {
+      "do": "measure_persistence",
+      "with": {
+        "tone_hz": 96.0
+      },
+      "expect": {
+        "steady": {
+          "eq": true
+        },
+        "decay": {
+          "eq": true
+        },
+        "unsettled": {
+          "eq": true
+        },
+        "quiet": {
+          "eq": true
+        },
+        "frequency_error": {
+          "lt": 0.37
+        }
+      }
+    }
+  ]
+}

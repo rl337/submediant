@@ -1,11 +1,13 @@
 """Finite-window wind register measurements."""
 from dataclasses import dataclass
-from math import log2
+from math import exp, log2, pi, sqrt
 
 import numpy as np
 from pyiv import Config
+from scipy.signal import fftconvolve, lfilter
 
-from .component_model import integer, require
+from .component_model import integer, number, require
+from .vent_response import RegisterPipe
 
 
 @dataclass(frozen=True)
@@ -52,9 +54,129 @@ class RegisterMeter:
         return RegisterReading(first, last, float(min(levels)), float(change), state)
 
 
+@dataclass(frozen=True)
+class VentGuide:
+    """Uniform section grid with a fractional-delay, one-pole bell termination."""
+    pipe: RegisterPipe
+    rate: int
+    opening: float
+    bell_gain: float
+    bell_pole: float
+    dispersion_hz: float = 150.
+    loss_hz: float = 250.
+
+    def __post_init__(self):
+        integer(self.rate, 16000, 192000, 'guide sample rate')
+        number(self.opening, 0., 1., 'vent opening')
+        number(self.bell_gain, 0., 1., 'bell gain')
+        number(self.bell_pole, 0., .9999, 'bell pole')
+        for hz in (self.dispersion_hz, self.loss_hz):
+            number(hz, 1., self.rate/2, 'wall reference')
+
+
+class VentTransfer:
+    """Eliminate the vent junction to obtain incident-to-return and bell transfers."""
+    speed = 331.45*sqrt(1.+20/273.15)
+    density = 1.2929*273.15/293.15
+    boundary = sqrt(1.708e-5*1.058/density)*(1+.4017/sqrt(.708))
+
+    def response(self, guide: VentGuide, hz, *, disperse=True):
+        f = np.asarray(hz, dtype=float)
+        rate, shape = guide.rate, guide.pipe
+        require(f.ndim == 1 and f.size and np.all((0 <= f) & (f <= rate/2)),
+                'Frequency outside grid')
+        q = np.exp(-2j*pi*f/rate)
+        cell = self.speed/rate
+        count = round(shape.length_m/cell)
+        # The branch is connected after the cell containing the rounded coordinate.
+        near = min(count-1, max(2, round(shape.position_m/cell)+1))
+        loss = exp(-self.boundary*sqrt(pi*guide.loss_hz)/(rate*shape.radius_m))
+        lag = self.boundary/(2*shape.radius_m*sqrt(pi*guide.dispersion_hz)) if disperse else 0.
+        step = q*loss/(1.+lag*(1.-q))
+
+        extension = max(0., 1.2266*shape.radius_m/cell-1.)
+        fraction = extension % 1.
+        delay = q**int(extension)*(1.+fraction*(q-1.))
+        end = -guide.bell_gain*delay*(1-guide.bell_pole)/(1.-guide.bell_pole*q)
+
+        vent = 1.
+        if guide.opening:
+            cutoff = self.speed*guide.opening*(shape.hole_m/shape.radius_m)**2
+            pole = exp(-cutoff/(2*rate*(shape.chimney_m+1.5*shape.hole_m)))
+            vent = pole*(1.-q)/(1.-pole*q)
+        load = step**(2*(count-near))*end
+        pressure = vent/(1.-(vent-1.)*load)
+        returned = step**(2*near)*(vent-1.+vent*load*pressure)
+        radiated = step**count*(1.+end)*pressure
+        return returned, radiated
+
+
+class GuideBreath:
+    """Drive a fixed passive guide by causal convolution and an outward spring valve."""
+    def __init__(self, transfer: VentTransfer):
+        self.transfer = transfer
+
+    def blow(self, guide: VentGuide, pressure_pa: float, lip_hz: float, frames: int):
+        integer(frames, 1, 480000, 'breath duration')
+        number(pressure_pa, 0., 15000., 'supply pressure')
+        number(lip_hz, 20., 500., 'lip frequency')
+        rate = guide.rate
+        # Increase frequency resolution until folding from previous periods is negligible.
+        count = 1 << (2*frames-1).bit_length()
+        while True:
+            frequency = np.linspace(0., rate/2, count//2+1)
+            response = self.transfer.response(guide, frequency)
+            impulse = np.fft.irfft(response, axis=1)
+            if np.max(abs(impulse[:, count//2:])) < 1e-14:
+                break
+            require(count < 1 << 20, 'Unresolved bore tail')
+            count *= 2
+        back, bell = impulse[:, :frames]
+        # Choose the shortest measured propagation path as a safe leaf size.
+        nonzero = np.flatnonzero(abs(back) > 1e-14)
+        leaf = int(nonzero[0]) if nonzero.size else frames
+        require(leaf > 0, 'Instantaneous feedback')
+        back[:leaf] = 0.
+        incident = np.zeros(frames)
+        returned = np.zeros(frames)
+        velocity = offset = 0.
+        step = 2*pi*lip_hz/rate
+        density = self.transfer.density
+        impedance = density*self.transfer.speed/(pi*guide.pipe.radius_m**2)
+
+        def evolve(start, end):
+            nonlocal velocity, offset
+            size = end-start
+            if size > leaf:
+                # Apply each causal interaction exactly once across its partition.
+                mid = (start+end)//2
+                evolve(start, mid)
+                echoes = fftconvolve(incident[start:mid], back[:size])
+                returned[mid:end] += echoes[mid-start:size]
+                evolve(mid, end)
+                return
+            for i in range(start, end):
+                delta = pressure_pa-2*returned[i]
+                scale = impedance*.012*.0003*(1+offset)
+                flow_pa = 2*scale*delta/(scale+sqrt(scale**2+2*density*abs(delta))) if scale else 0.
+                velocity += step*((delta-flow_pa)/12000-offset-velocity/15)
+                offset += step*velocity
+                if offset < -1. or offset > 2.:
+                    offset, velocity = min(2., max(-1., offset)), 0.
+                incident[i] = returned[i]+flow_pa
+
+        evolve(0, frames)
+        radiation = fftconvolve(incident, bell)[:frames]
+        return lfilter([1., -1.], [1., -.995], radiation)
+
+
 class RegisterTracksConfig(Config):
+    def get_guide_breath_class(self): return GuideBreath
+    def get_vent_transfer_class(self): return VentTransfer
     def get_register_meter_class(self): return RegisterMeter
 
     def configure(self):
         super().configure()
+        self.register(GuideBreath, self.get_guide_breath_class(), singleton=True)
+        self.register(VentTransfer, self.get_vent_transfer_class(), singleton=True)
         self.register(RegisterMeter, self.get_register_meter_class(), singleton=True)
