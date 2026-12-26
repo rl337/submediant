@@ -72,3 +72,17 @@ finite first bore crossing of 0.01 from 1e−4, later with reaction,
 and nonzero second harmonic in the summed steady output. Verify
 threshold independently by the imaginary-axis characteristic equation
 within 1e−6. These normalized controls cannot match a player's pressure.
+
+## Native control details before solving
+
+For b in the stated units let bore displacement x obey
+x″ = −x + (b−0.4−x²)x′ + r k(y−x) and membrane displacement
+y obey y″ = −4y−0.3y′−0.5y²+k(x−y), k=0.4 and r=0 or 1.
+Set k=0 for bypass. Initialize everything except x to zero. Measure
+at 32 samples per nominal cycle for 200 cycles, using final 64 cycles
+for steady RMS and the Fourier band around twice the strongest bore
+line (±2 bins, norm above 1e−6 of fundamental). Use the real and
+imaginary parts of the dynamic stiffness product minus k² to obtain
+the first reciprocal onset. For the cone length comparison extend
+the narrow end with inlet-radius cylinder. The compliance and the
+extension are both closed at the player end.
