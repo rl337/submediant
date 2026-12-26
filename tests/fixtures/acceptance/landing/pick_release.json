@@ -1,0 +1,26 @@
+{
+  "id": "taloneth_pick_release",
+  "archive": "luthier2_landing",
+  "persona": "taloneth",
+  "title": "Let the moving string delay pick release",
+  "description": "Taloneth is choosing how to model the start of a picked guitar note. A flexible pick bends while the string moves with it. Releasing on a timer could cut the pull short and leave too little energy for the attack. He compares two picking speeds from rest to see how allowing the string to follow the pick changes both the instant they separate and the work delivered to the string.",
+  "implementation": "Following Pajupilli’s compliant pick idea, drive a 300 N/m spring at the second harmonic peak of the first open stiff guitar string. PartialContact integrates force times string velocity at 96 kHz and bisects the first step that reaches 0.25 mm extension.",
+  "control": "First prescribe extension as speed times time. Then subtract string displacement. Solve both drives independently with adaptive DOP853 using maximum steps of 1/192000 and 1/384000 second at each speed.",
+  "validation": "Require relative refinement within 1e−7, separation time and work within 1% of the refined values, and prescribed travel within 1e−13 m. Following the moving string must delay separation and increase work at both speeds. This isolates one mode and excludes body and pickup effects.",
+  "sources": [
+    "src/submediant/string_contact.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "pull_partial",
+      "with": {"speed": 0.35, "spring": 300, "release_mm": 0.25},
+      "expect": {"refinement": {"lte": 1e-07}, "time_error": {"lte": 0.01}, "work_error": {"lte": 0.01}, "later": {"eq": true}, "more_work": {"eq": true}, "extension_error": {"lte": 1e-13}}
+    },
+    {
+      "do": "pull_partial",
+      "with": {"speed": 0.65, "spring": 300, "release_mm": 0.25},
+      "expect": {"refinement": {"lte": 1e-07}, "time_error": {"lte": 0.01}, "work_error": {"lte": 0.01}, "later": {"eq": true}, "more_work": {"eq": true}, "extension_error": {"lte": 1e-13}}
+    }
+  ]
+}

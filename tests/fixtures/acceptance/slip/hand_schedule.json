@@ -1,0 +1,47 @@
+{
+  "id": "taloneth_hand_schedule",
+  "archive": "luthier2_bow_travel",
+  "persona": "taloneth",
+  "title": "Check that both hands can make the next cello note",
+  "description": "Taloneth is preparing a cello part that alternates between crossing to a new string and sounding two strings together. A score can ask the bow to turn too fast or ask the same finger to stop two strings at once. A finger that lands just before the bow arrives may still need time to settle. He checks which hand needs a different movement before changing the notes.",
+  "implementation": "Use BowedPerformer for string assignments and crossing windows. BowMotion.coordinate checks angle, finger use and landing time, while FlexibleRibbon divides normal force between contacts. Advance signed travel for the same schedule.",
+  "control": "A 216-frame handoff at 20 radians per second permits a 0.14 radian turn but excludes 0.28. A finger needs 120 frames of lead. Equal supports share the 0.6 N load and simultaneous notes consume one gate of bow travel.",
+  "validation": "Require exact conflict names, lead and travel for all six MOVE18 schedules across three block sizes. Angle and load errors must be below 1e−9 rad and 1e−9 N respectively. These are synthetic constraints for checking plans.",
+  "sources": [
+    "src/submediant/bow_motion.py",
+    "src/submediant/bowed_performance.py",
+    "src/submediant/luthier_ribbon.py"
+  ],
+  "steps": [
+    {
+      "do": "hand_schedule",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "second": 3, "chord": false, "fingers": [1, 2], "landing": 4680, "angle_per_string_rad": 0.14, "max_rate_rad_s": 20.0, "minimum_lead_frames": 120, "support_n_m": 2000.0, "expected_angle_rad": 0.14, "expected_loads_n": [0.6]},
+      "expect": {"conflicts": {"eq": "none"}, "lead_frames": {"eq": 120}, "travel_mm": {"eq": 240}, "angle_error_rad": {"lt": 1e-09}, "load_error_n": {"lt": 1e-09}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hand_schedule",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "second": 4, "chord": false, "fingers": [1, 2], "landing": 4680, "angle_per_string_rad": 0.14, "max_rate_rad_s": 20.0, "minimum_lead_frames": 120, "support_n_m": 2000.0, "expected_angle_rad": 0.28, "expected_loads_n": [0.6]},
+      "expect": {"conflicts": {"eq": "angle"}, "lead_frames": {"eq": 120}, "travel_mm": {"eq": 240}, "angle_error_rad": {"lt": 1e-09}, "load_error_n": {"lt": 1e-09}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hand_schedule",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "second": 3, "chord": false, "fingers": [1, 2], "landing": 4824, "angle_per_string_rad": 0.14, "max_rate_rad_s": 20.0, "minimum_lead_frames": 120, "support_n_m": 2000.0, "expected_angle_rad": 0.14, "expected_loads_n": [0.6]},
+      "expect": {"conflicts": {"eq": "landing"}, "lead_frames": {"eq": -24}, "travel_mm": {"eq": 240}, "angle_error_rad": {"lt": 1e-09}, "load_error_n": {"lt": 1e-09}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hand_schedule",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "second": 3, "chord": true, "fingers": [1, 2], "landing": -240, "angle_per_string_rad": 0.14, "max_rate_rad_s": 20.0, "minimum_lead_frames": 120, "support_n_m": 2000.0, "expected_angle_rad": 0.14, "expected_loads_n": [0.3, 0.3]},
+      "expect": {"conflicts": {"eq": "none"}, "lead_frames": {"eq": 240}, "travel_mm": {"eq": 120}, "angle_error_rad": {"lt": 1e-09}, "load_error_n": {"lt": 1e-09}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hand_schedule",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "second": 3, "chord": true, "fingers": [1, 1], "landing": -240, "angle_per_string_rad": 0.14, "max_rate_rad_s": 20.0, "minimum_lead_frames": 120, "support_n_m": 2000.0, "expected_angle_rad": 0.14, "expected_loads_n": [0.3, 0.3]},
+      "expect": {"conflicts": {"eq": "finger"}, "lead_frames": {"eq": 240}, "travel_mm": {"eq": 120}, "angle_error_rad": {"lt": 1e-09}, "load_error_n": {"lt": 1e-09}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hand_schedule",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "second": 3, "chord": true, "fingers": [1, 2], "landing": -119, "angle_per_string_rad": 0.14, "max_rate_rad_s": 20.0, "minimum_lead_frames": 120, "support_n_m": 2000.0, "expected_angle_rad": 0.14, "expected_loads_n": [0.3, 0.3]},
+      "expect": {"conflicts": {"eq": "landing"}, "lead_frames": {"eq": 119}, "travel_mm": {"eq": 120}, "angle_error_rad": {"lt": 1e-09}, "load_error_n": {"lt": 1e-09}, "partitions": {"eq": 3}}
+    }
+  ]
+}

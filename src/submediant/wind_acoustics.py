@@ -49,14 +49,25 @@ class SidePort:
 
 
 @dataclass(frozen=True)
+class SplitPort:
+    """Parallel open and capped areas of a single chimney."""
+    chimney: Cylinder
+    fraction: float
+
+    def __post_init__(self):
+        require(isinstance(self.chimney, Cylinder) and 0 < self.fraction < 1,
+                "Expected partial vent opening")
+
+
+@dataclass(frozen=True)
 class BoreSection:
     """A port, when present, connects at the upstream face of this section."""
     tube: Cylinder
-    port: SidePort | None = None
+    port: SidePort | SplitPort | None = None
 
     def __post_init__(self):
         require(isinstance(self.tube,Cylinder) and
-                (self.port is None or isinstance(self.port,SidePort)), 'Invalid bore section')
+                (self.port is None or isinstance(self.port, (SidePort, SplitPort))), 'Invalid bore section')
 
 
 class ImpedanceReader:
@@ -104,6 +115,26 @@ class BoreSolver:
     def characteristic(self, tube: Cylinder) -> float:
         return self.air.density_kg_m3*self.air.speed_m_s/(pi*tube.radius_m**2)
 
+    def matched_branch(self, incident_pa: Sequence[float], distance_m: float, rate_hz: int,
+                       area_ratio: float, speed_m_s: float):
+        """Reflected pressure and side flow times main characteristic impedance.
+
+        A matched side line taps a matched main line. Sample pressure back at
+        the source and flow at the junction, rounding each flight to one clock.
+        """
+        require(all(isfinite(x) and x > 0 for x in (distance_m, speed_m_s))
+                and type(rate_hz) is int and rate_hz > 0
+                and isfinite(area_ratio) and area_ratio >= 0, "Invalid matched branch")
+        delay = round(distance_m*rate_hz/speed_m_s)
+        returned = [0.] * (len(incident_pa)+2*delay)
+        flow = [0.] * (len(incident_pa)+delay)
+        for i, pressure in enumerate(incident_pa):
+            require(isfinite(pressure), "Invalid incident wave")
+            node = 2*pressure/(2+area_ratio)
+            returned[i+2*delay] = node-pressure
+            flow[i+delay] = area_ratio*node
+        return returned, flow
+
     def outlet_flow(self, inlet: Cylinder, outlet: Cylinder, branch: SideCavity,
                     hz: float, load_pa_s_m3: float) -> complex:
         """Outlet flow per unit inlet flow for two ducts joined at a cavity neck."""
@@ -143,7 +174,11 @@ class BoreSolver:
                 angle = k*side.length_m
                 c, s = cos(angle), 1j*sin(angle)
                 # Keep the branch admittance as a fraction until the final division.
-                num, den = (c,s) if section.port.opened else (s,c)
+                if isinstance(section.port, SplitPort):
+                    f = section.port.fraction
+                    num, den = f*c*c+(1-f)*s*s, c*s
+                else:
+                    num, den = (c,s) if section.port.opened else (s,c)
                 p, u = den*p, den*u+num*p/self.characteristic(side)
         require(u!=0 and isfinite(abs(p/u)), 'Unresolved bore impedance')
         return p/u

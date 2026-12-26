@@ -435,3 +435,56 @@ guidance. The existing requirements cover independent references,
 adverse substitutions and explicit evidence limits. The acceptance
 skill links here for examples. No procedural skill change or new skill
 evaluation is claimed.
+
+## Tenth migration and skill review
+
+The [checklist](../guides/luthier2-partial-migrations.md) now has 75 reviewed
+investigations and 26 partials. Eighteen more executable stories bring the
+[guide](../guides/luthier2-acceptance.md) to 196 stories and 1,115 steps.
+The comparison inputs are synthetic. The new services are opt-in and leave
+playback defaults unchanged.
+
+- [Finger and pick contact](luthier2-landing.md) use the same guitar partial
+  for free decay, landing and release. [Fretting](luthier2-fretting.md)
+  tests the separate reach and pressure limits of a synthetic hand.
+- [Sustained bow slip](luthier2-slip.md) matched all 24 stable regimes.
+  Supplying bow speed alone matched nine. [Travel](luthier2-bow-travel.md)
+  checks overrun, conflicts and the string state retained during flight.
+- [AIR03](luthier2-reed.md) reduced mean error from 0.098804 to 0.000319 dB.
+  Even a perfect result could not have improved it by the predicted 0.25 dB.
+  [RE02](luthier2-reed-resolution.md) met its separate absolute limits on
+  new sealed and leaking cases. The [vent study](luthier2-vent.md) measures
+  passive spectra and pulse returns. A driven register remains outside its scope.
+- [Pedal pressure](luthier2-pedal.md) distinguishes silent closure from
+  pressure losses and checks the noisy controller separately.
+  [Delayed contact](luthier2-recovery.md) corrected all 24 early chokes.
+  Recursive hand effort matched all 288 movements. [Kick recovery](luthier2-kick.md)
+  reduced summed timing error from 32.09 ms to under 0.08 ms at both clocks.
+
+### Review evidence
+
+A fresh reviewer used the working tree over `20aa7a9`, the story requirements,
+the protocols above and the checklist. We accepted all findings.
+
+- High impact in [kick](../../tests/acceptance/kick.py) and
+  [pedal](../../tests/acceptance/pedal.py) comparisons. A missing head
+  velocity or a missing gap at 0.6 grip survived a maximum because an earlier
+  finite value won the comparison. The adapters now check individual values
+  before aggregation. Both substitutions must fail.
+- Medium impact in [branch flow](../../tests/acceptance/reed.py). A negative
+  pulse on a disconnected branch left the positive peak unchanged. The
+  comparison now counts pulses on both paths, checks their arrival times
+  and rejects any disconnected signal.
+- Low impact in the generated catalog. Five earlier controls now explain
+  their scope alongside the separate contact and recovery comparisons.
+
+Reviewed the story, acceptance, modeling, DI and fresh review skills.
+The [acceptance skill](../../.cursor/skills/acceptance-tests/SKILL.md)
+links to these regression examples. We kept the procedure unchanged.
+The [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md)
+requires frozen tasks and isolated runs with token accounting to promote
+new instructions. This checkout has no such evaluator. The regression
+tests verify the adapters and do not measure reviewer performance.
+
+A second fresh reviewer reproduced the bow flight and vent return stages
+from the guide in the project environment. No further blockers were found.

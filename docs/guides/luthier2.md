@@ -84,6 +84,17 @@ predicts which flute edge sounds first but misses its accuracy target.
   comparison with the cosine fade. [UkuleleSelectionGuard](../../src/submediant/ukulele_selection.py)
   checks an uncalibrated selection against the request, exported candidate
   and native device before replay. A matching slot alone is insufficient.
+- [PartialContact](../../src/submediant/string_contact.py) separates energy
+  lost to a finger from work supplied by a moving pick. Check the fretting
+  hand separately. [ReturningBow](../../src/submediant/bow_motion.py) needs
+  grid-aligned contact points so both reflected waves return on sample boundaries.
+- [ReedResonator](../../src/submediant/reed_motion.py) carries pressure and
+  its integral across plateaus. Use a separate [SplitPort](../../src/submediant/wind_acoustics.py)
+  for passive partial openings. A peak shift alone cannot establish register.
+- [PedalMotion](../../src/submediant/pedal_motion.py) measures contact from
+  the start of travel and samples energy relative to contact. Pass all blocks
+  of a phrase to one HandRecovery plan. [KickMotion](../../src/submediant/kick_motion.py)
+  uses a prescribed footboard path and a moving drumhead.
 
 ## Which config to use
 
@@ -94,6 +105,11 @@ predicts which flute edge sounds first but misses its accuracy target.
 | Wind mechanics | WindAcousticsConfig | BoreSolver, ReedSolver, JetQuadrature, ImpedanceReader |
 | Pulse and register | WindExcitationConfig | PressureLine, WindMode, WindRegister |
 | Branches, radiation and contact | AcousticModelConfig | ValveScattering, ResonancePeaks, WindRadiation, BoardContact, SurfaceTravel |
+| Finger and pick | StringContactConfig | PartialContact, FrettingHand |
+| Bow returns and travel | BowMotionConfig | ReturningBow, BowMotion, FlexibleRibbon |
+| Moving reed | ReedMotionConfig | ProgressiveLay, ReedResonator, ContactImpulse |
+| Hi-hat and hand effort | PedalConfig | PedalMotion, HandRecovery |
+| Bass drum beater | KickConfig | KickMotion |
 | Piano wire | WireConfig | WireMechanics |
 | Harp pedal | HarpConfig | HarpMotion |
 | Bar contact | MalletConfig | MalletContact |

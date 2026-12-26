@@ -1,0 +1,81 @@
+{
+  "id": "taloneth_plate_pressure",
+  "archive": "luthier2_pedal",
+  "persona": "taloneth",
+  "title": "Separate a short hi-hat click from a splash",
+  "description": "Taloneth is arranging a drum part where a player closes two cymbals with a foot pedal. A quick release should let the plates ring longer than a firm hold, even if both gestures start at the same speed. He compares the energy left in the broad wash and the higher ping after each closure so he can decide whether the score needs separate pressure and release instructions.",
+  "implementation": "PedalMotion closes a 4 mm gap with a 40 g mass at 0.25 or 0.75 m/s. Cross four grips with 5 and 60 ms holds at both clocks. Track both energy stores, time to 90% loss and a silent movement. Check the native Rock hi-hat voice span separately.",
+  "control": "Compare with exact exponential losses and a continuous root solve. A fixed equal split without pressure loss retains 6.219 mJ after 60 ms at the faster speed regardless of grip.",
+  "validation": "Across 34 trajectories require timing within 0.05 ms and absolute errors at most 1e-9 in m, N s and J. Require zero silent impact, unchanged response at 0.1 grip, more energy after rapid release under full pressure and a 2519-frame native span. Residual energy is a mechanical proxy for ringing.",
+  "sources": [
+    "src/submediant/pedal_motion.py",
+    "src/submediant/percussion_events.py",
+    "src/submediant/percussion_models.py"
+  ],
+  "steps": [
+    {
+      "do": "press_plates",
+      "with": {
+        "rate": 24000
+      },
+      "expect": {
+        "cases": {
+          "eq": 17
+        },
+        "time_error_ms": {
+          "lte": 0.05
+        },
+        "si_error": {
+          "lte": 1e-09
+        },
+        "silent": {
+          "eq": true
+        },
+        "release_gain_j": {
+          "gt": 0
+        },
+        "dead_zone": {
+          "eq": true
+        },
+        "fixed_mj": {
+          "eq": 6.219
+        },
+        "native_frames": {
+          "eq": 2519
+        }
+      }
+    },
+    {
+      "do": "press_plates",
+      "with": {
+        "rate": 48000
+      },
+      "expect": {
+        "cases": {
+          "eq": 17
+        },
+        "time_error_ms": {
+          "lte": 0.05
+        },
+        "si_error": {
+          "lte": 1e-09
+        },
+        "silent": {
+          "eq": true
+        },
+        "release_gain_j": {
+          "gt": 0
+        },
+        "dead_zone": {
+          "eq": true
+        },
+        "fixed_mj": {
+          "eq": 6.219
+        },
+        "native_frames": {
+          "eq": 2519
+        }
+      }
+    }
+  ]
+}

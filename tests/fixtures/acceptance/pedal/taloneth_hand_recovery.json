@@ -1,0 +1,125 @@
+{
+  "id": "taloneth_hand_recovery",
+  "archive": "luthier2_recovery",
+  "persona": "taloneth",
+  "title": "Allow each hand to recover between drum fills",
+  "description": "Taloneth is testing a drum fill in which one hand must travel farther between drums than the other. A reach that fits the first beat may arrive late after several repetitions and leave less stick rebound for the next stroke. He varies the pause between two runs of six strokes per hand and swaps their paths to check whether extra rest restores each hand independently.",
+  "implementation": "HandRecovery accumulates half the distance in metres per move with 400 ms relaxation. Alternate 180 and 240 mm paths, add 0, 240 or 960 ms rest and drive TipFlight with the reduced speed. Repeat with 127 and 512 frame blocks at 24 kHz.",
+  "control": "Compare recursive effort with a direct sum of all prior movements by the same hand and analytical ballistic rebound. Resetting StraightReach and tip speed on every movement misses 264 of 288 targets.",
+  "validation": "Require exact lateness in frames, range, apex and impulse within 1e-8 in mm, m and N s, identical block results and increasing first impulse after longer rests for both hands in every schedule. The load law is synthetic and cannot estimate human fatigue.",
+  "sources": [
+    "src/submediant/pedal_motion.py",
+    "src/submediant/player_reach.py",
+    "src/submediant/stick_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "repeat_bouts",
+      "with": {
+        "period_ms": 100,
+        "mirrored": false
+      },
+      "expect": {
+        "rows": {
+          "eq": 72
+        },
+        "fresh_misses": {
+          "eq": 66
+        },
+        "error": {
+          "lte": 1e-08
+        },
+        "late_error": {
+          "eq": 0
+        },
+        "consistent": {
+          "eq": true
+        },
+        "recovered": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "repeat_bouts",
+      "with": {
+        "period_ms": 100,
+        "mirrored": true
+      },
+      "expect": {
+        "rows": {
+          "eq": 72
+        },
+        "fresh_misses": {
+          "eq": 66
+        },
+        "error": {
+          "lte": 1e-08
+        },
+        "late_error": {
+          "eq": 0
+        },
+        "consistent": {
+          "eq": true
+        },
+        "recovered": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "repeat_bouts",
+      "with": {
+        "period_ms": 140,
+        "mirrored": false
+      },
+      "expect": {
+        "rows": {
+          "eq": 72
+        },
+        "fresh_misses": {
+          "eq": 66
+        },
+        "error": {
+          "lte": 1e-08
+        },
+        "late_error": {
+          "eq": 0
+        },
+        "consistent": {
+          "eq": true
+        },
+        "recovered": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "repeat_bouts",
+      "with": {
+        "period_ms": 140,
+        "mirrored": true
+      },
+      "expect": {
+        "rows": {
+          "eq": 72
+        },
+        "fresh_misses": {
+          "eq": 66
+        },
+        "error": {
+          "lte": 1e-08
+        },
+        "late_error": {
+          "eq": 0
+        },
+        "consistent": {
+          "eq": true
+        },
+        "recovered": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

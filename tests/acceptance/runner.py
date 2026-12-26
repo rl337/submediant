@@ -8,9 +8,14 @@ from numbers import Real
 from . import (air, attack, body, bow, contact, corpus, export, gesture, guitar, hammer,
                turbulence, dry, forecast, hiss, keyboard, mechanical, pipe, lag, locking, envelope,
                transit, percussion, playback, player, reference, room, strings, wind,
-               stick, hats, wheel, feedback, excitation, impact, radiation)
-from . import wire
+               stick, hats, wheel, feedback, excitation, impact, radiation,
+               wire, landing, reed, slip, pedal, kick)
 from .wire import WireActions
+from .landing import LandingActions
+from .reed import ReedActions
+from .slip import SlipActions
+from .pedal import PedalActions
+from .kick import KickActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -67,6 +72,11 @@ class Runner:
                  gestures: GestureActions, kits: PercussionActions,
                  attacks: AttackActions, ducts: PipeActions, keyboards: KeyboardActions,
                  wire_actions: WireActions,
+                 landing_actions: LandingActions,
+                 reed_actions: ReedActions,
+                 slip_actions: SlipActions,
+                 pedal_actions: PedalActions,
+                 kick_actions: KickActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -94,6 +104,11 @@ class Runner:
                         (recordings, corpus.OBSERVATIONS),
                         (keyboards, keyboard.OBSERVATIONS),
                         (wire_actions, wire.OBSERVATIONS),
+                        (landing_actions, landing.OBSERVATIONS),
+                        (reed_actions, reed.OBSERVATIONS),
+                        (slip_actions, slip.OBSERVATIONS),
+                        (pedal_actions, pedal.OBSERVATIONS),
+                        (kick_actions, kick.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

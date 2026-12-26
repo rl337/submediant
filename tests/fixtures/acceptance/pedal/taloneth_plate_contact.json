@@ -1,0 +1,69 @@
+{
+  "id": "taloneth_plate_contact",
+  "archive": "luthier2_recovery",
+  "persona": "taloneth",
+  "title": "Wait for the cymbals to touch before choking a ringing note",
+  "description": "Taloneth is preparing a drum passage where a stick hits just as a foot closes or reopens a pair of hi-hat cymbals. Cutting off the ringing note when the foot starts moving could silence a valid open strike. He compares strikes around each physical boundary and checks which voice would play on a second independent pair that must remain open.",
+  "implementation": "Use the silent PedalMotion contact frame after a command at frame 600 to schedule native hat controls. Strike both pairs one frame before, on and after closure and lift at 24 kHz with 5 and 60 ms holds. Supply strikes ahead of controls.",
+  "control": "Divide the 4 mm gap by speed for independent deadlines. Command-time closure must truncate all 24 early rings and give twelve incorrect test voices and twelve incorrect event orders.",
+  "validation": "Require exact hat profiles, spans, choke frames and event order in all 24 cases. Both schedules must leave the second pair open. These are scheduling checks only.",
+  "sources": [
+    "src/submediant/pedal_motion.py",
+    "src/submediant/percussion_events.py",
+    "src/submediant/percussion_models.py"
+  ],
+  "steps": [
+    {
+      "do": "time_hat",
+      "with": {
+        "speed": 0.25
+      },
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "early_chokes": {
+          "eq": 12
+        },
+        "wrong_hits": {
+          "eq": 6
+        },
+        "wrong_order": {
+          "eq": 6
+        },
+        "isolated": {
+          "eq": true
+        },
+        "misses": {
+          "eq": 0
+        }
+      }
+    },
+    {
+      "do": "time_hat",
+      "with": {
+        "speed": 0.75
+      },
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "early_chokes": {
+          "eq": 12
+        },
+        "wrong_hits": {
+          "eq": 6
+        },
+        "wrong_order": {
+          "eq": 6
+        },
+        "isolated": {
+          "eq": true
+        },
+        "misses": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

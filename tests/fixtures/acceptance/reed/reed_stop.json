@@ -1,0 +1,46 @@
+{
+  "id": "taloneth_reed_stop",
+  "archive": "luthier2_reed_resolution",
+  "persona": "taloneth",
+  "title": "Distinguish a leaky seal from incomplete reed closure",
+  "description": "Taloneth is investigating why air still flows through a virtual woodwind mouthpiece when a player blows hard enough to shut the reed. If the opening is closing too slowly, the contact law needs attention. If air is slipping around the blade, changing its stiffness would hide the real cause. He raises pressure in steps and compares the gap, force and flow with and without a separate bypass.",
+  "implementation": "ProgressiveLay separates residual gap from stop reaction. ReedResonator.flow adds a bypass of 1.5% of the relaxed opening independently of closure.",
+  "control": "Oscilla motivated the leak control. Compare five imposed drops against 512 springs, a single point of contact and the bypass alone. Pressure is scaled by the 3000 Pa needed to close a free reed.",
+  "validation": "Require gap error at most 1e−6 of the resting opening and lower total error. Require normalized flow increment within 1e−12 of the bypass alone, normalized load within 1e−12 and one loaded closed stop with zero sealed and positive leaking flow. This is a static check.",
+  "sources": [
+    "src/submediant/reed_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "reed_stop",
+      "with": {
+        "drops": [
+          0.65,
+          0.82,
+          0.96,
+          1.15,
+          1.3
+        ],
+        "bypass": 0.015,
+        "springs": 512
+      },
+      "expect": {
+        "gap_error": {
+          "lte": 1e-06
+        },
+        "gap_reduction": {
+          "gt": 0
+        },
+        "bypass_error": {
+          "lt": 1e-12
+        },
+        "loaded_stops": {
+          "eq": 1
+        },
+        "load_error": {
+          "lte": 1e-12
+        }
+      }
+    }
+  ]
+}

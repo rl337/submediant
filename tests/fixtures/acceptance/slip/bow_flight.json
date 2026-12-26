@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_bow_flight",
+  "archive": "luthier2_bow_travel",
+  "persona": "taloneth",
+  "title": "Carry the vibrating string through a switch to plucking",
+  "description": "Taloneth is checking a cello phrase where a bouncing bow leaves the string and the player next plucks it with a finger. The string can still be moving when the finger arrives. Erasing that motion would give every pluck the same starting point. He changes the bounce height and the time taken to reach the string to check that the next attack inherits the right motion.",
+  "implementation": "Resolve a sautillé stroke and a pluck on the same string with BowedPerformer. Use BowMotion.flight for the return and BowMotion.advance for a freely decaying 110 Hz mode through flight and transfer, starting in each of four quarter-cycle phases.",
+  "control": "Ballistic flight under 10 m/s² lasts 480 or 960 frames at 24 kHz. Compare the fraction of the bounce spent in contact with 240 divided by dwell plus flight. Compare the two vibration components with an analytic damped rotation and a reset to zero.",
+  "validation": "Require exact flight and pluck frames, contact fraction and state errors below 1e−9, and less error than reset in all 16 MOVE19 cases across three block sizes. This checks a single free mode before contact.",
+  "sources": [
+    "src/submediant/bow_motion.py",
+    "src/submediant/bowed_performance.py"
+  ],
+  "steps": [
+    {
+      "do": "bow_flight",
+      "with": {"height_m": 0.0005, "gravity_m_s2": 10.0, "dwell": 240, "delay": 288, "mode_hz": 110.0, "decay_per_s": 4.0, "blocks": [127, 512, 9600]},
+      "expect": {"flight_frames": {"eq": 480}, "pluck_frame": {"eq": 1008}, "duty_error": {"lt": 1e-09}, "state_error": {"lt": 1e-09}, "beats_reset": {"eq": true}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "bow_flight",
+      "with": {"height_m": 0.0005, "gravity_m_s2": 10.0, "dwell": 240, "delay": 576, "mode_hz": 110.0, "decay_per_s": 4.0, "blocks": [127, 512, 9600]},
+      "expect": {"flight_frames": {"eq": 480}, "pluck_frame": {"eq": 1296}, "duty_error": {"lt": 1e-09}, "state_error": {"lt": 1e-09}, "beats_reset": {"eq": true}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "bow_flight",
+      "with": {"height_m": 0.002, "gravity_m_s2": 10.0, "dwell": 240, "delay": 288, "mode_hz": 110.0, "decay_per_s": 4.0, "blocks": [127, 512, 9600]},
+      "expect": {"flight_frames": {"eq": 960}, "pluck_frame": {"eq": 1488}, "duty_error": {"lt": 1e-09}, "state_error": {"lt": 1e-09}, "beats_reset": {"eq": true}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "bow_flight",
+      "with": {"height_m": 0.002, "gravity_m_s2": 10.0, "dwell": 240, "delay": 576, "mode_hz": 110.0, "decay_per_s": 4.0, "blocks": [127, 512, 9600]},
+      "expect": {"flight_frames": {"eq": 960}, "pluck_frame": {"eq": 1776}, "duty_error": {"lt": 1e-09}, "state_error": {"lt": 1e-09}, "beats_reset": {"eq": true}, "partitions": {"eq": 3}}
+    }
+  ]
+}

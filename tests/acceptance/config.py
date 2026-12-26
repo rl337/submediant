@@ -21,7 +21,17 @@ from submediant.harp_motion import HarpConfig
 from submediant.ukulele_selection import UkuleleSelectionConfig
 from submediant.wind_excitation import WindExcitationConfig
 from submediant.wire_mechanics import WireConfig
+from submediant.string_contact import StringContactConfig
+from submediant.reed_motion import ReedMotionConfig
+from submediant.bow_motion import BowMotionConfig
+from submediant.pedal_motion import PedalConfig
+from submediant.kick_motion import KickConfig
 from .wire import WireActions
+from .landing import LandingActions
+from .reed import ReedActions
+from .slip import SlipActions
+from .pedal import PedalActions
+from .kick import KickActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -61,12 +71,18 @@ from .wind import WindActions
 
 
 class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
-                       WireConfig, UkuleleSelectionConfig, SwitchConfig,
+                       WireConfig, StringContactConfig, ReedMotionConfig, BowMotionConfig,
+                       PedalConfig, KickConfig, UkuleleSelectionConfig, SwitchConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
     def get_spool_options(self): return SpoolOptions()
     def get_wire_actions_class(self): return WireActions
+    def get_landing_actions_class(self): return LandingActions
+    def get_reed_actions_class(self): return ReedActions
+    def get_slip_actions_class(self): return SlipActions
+    def get_pedal_actions_class(self): return PedalActions
+    def get_kick_actions_class(self): return KickActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -118,6 +134,11 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
         super().configure()
         self.register_instance(SpoolOptions, self.get_spool_options())
         self.register(WireActions, self.get_wire_actions_class(), singleton=True)
+        self.register(LandingActions, self.get_landing_actions_class(), singleton=True)
+        self.register(ReedActions, self.get_reed_actions_class(), singleton=True)
+        self.register(SlipActions, self.get_slip_actions_class(), singleton=True)
+        self.register(PedalActions, self.get_pedal_actions_class(), singleton=True)
+        self.register(KickActions, self.get_kick_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

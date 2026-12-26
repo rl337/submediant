@@ -1,0 +1,71 @@
+{
+  "id": "taloneth_fretting_hand",
+  "archive": "luthier2_fretting",
+  "persona": "taloneth",
+  "title": "Choose a fingering that can hold both notes",
+  "description": "Taloneth is arranging two repeated guitar chords. The same pitches can be played on different strings, yet a legal string assignment can demand an impossible stretch or make a note drop out while the player changes fingers. He needs to know which choices sustain both notes without moving the rhythm. He tries separate fingers, one finger across two strings, substitutions during a note and a position change in the short rest.",
+  "implementation": "Validate two 2400-frame pairs of MIDI pitches 50 and 55 at frames 0 and 3600 on a 24 kHz clock. FrettingHand checks each declared contact on a 648 mm scale with 9 mm spacing. Use 95 mm reach, a 12 mm same-fret barre limit and 25 kPa minimum pressure over 40 mm² per string. Split each finger’s force equally.",
+  "control": "All eleven schedules pass native guitar validation. Compare with hand counts including a 120-frame overlap or gap, half pressure under a weak barre and a 122.106 mm shift in 50 ms that exceeds 1.5 m/s but fits 3 m/s. These limits describe a synthetic hand.",
+  "validation": "Require unchanged stops, identical results across 127, 512 and 6000 frame partitions and exact conflict sets, peak fingers, overlap frames and minimum pressure in Pa. Match independently calculated span and single-finger travel rounded to nanometres, within the original 100 nm allowance.",
+  "sources": [
+    "src/submediant/string_contact.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [2, 3, 2, 3], "touches": [{"finger": 1, "string": 2, "fret": 5, "start": 0, "end": 6000, "force_n": 1.2}, {"finger": 2, "string": 3, "fret": 5, "start": 0, "end": 6000, "force_n": 1.2}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "none"}, "peak_fingers": {"eq": 2}, "minimum_pa": {"eq": 30000}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [1, 2, 1, 2], "touches": [{"finger": 1, "string": 1, "fret": 10, "start": 0, "end": 6000, "force_n": 1.2}, {"finger": 2, "string": 2, "fret": 10, "start": 0, "end": 6000, "force_n": 1.2}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "none"}, "peak_fingers": {"eq": 2}, "minimum_pa": {"eq": 30000}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [1, 3, 1, 3], "touches": [{"finger": 1, "string": 1, "fret": 10, "start": 0, "end": 6000, "force_n": 1.2}, {"finger": 2, "string": 3, "fret": 5, "start": 0, "end": 6000, "force_n": 1.2}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "span"}, "peak_fingers": {"eq": 2}, "minimum_pa": {"eq": 30000}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 123096936}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [2, 3, 2, 3], "touches": [{"finger": 1, "string": 2, "fret": 5, "start": 0, "end": 6000, "force_n": 2.4}, {"finger": 1, "string": 3, "fret": 5, "start": 0, "end": 6000, "force_n": 2.4}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "none"}, "peak_fingers": {"eq": 1}, "minimum_pa": {"eq": 30000.0}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [2, 3, 2, 3], "touches": [{"finger": 1, "string": 2, "fret": 5, "start": 0, "end": 6000, "force_n": 1.2}, {"finger": 1, "string": 3, "fret": 5, "start": 0, "end": 6000, "force_n": 1.2}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "pressure"}, "peak_fingers": {"eq": 1}, "minimum_pa": {"eq": 15000.0}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [1, 3, 1, 3], "touches": [{"finger": 1, "string": 1, "fret": 10, "start": 0, "end": 6000, "force_n": 2.4}, {"finger": 1, "string": 3, "fret": 5, "start": 0, "end": 6000, "force_n": 2.4}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "barre,span"}, "peak_fingers": {"eq": 1}, "minimum_pa": {"eq": 30000}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 123096936}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [2, 3, 2, 3], "touches": [{"finger": 1, "string": 2, "fret": 5, "start": 0, "end": 1200, "force_n": 1.2}, {"finger": 3, "string": 2, "fret": 5, "start": 1080, "end": 6000, "force_n": 1.2}, {"finger": 2, "string": 3, "fret": 5, "start": 0, "end": 6000, "force_n": 1.2}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "none"}, "peak_fingers": {"eq": 3}, "minimum_pa": {"eq": 30000}, "overlap_frames": {"eq": 120}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [2, 3, 2, 3], "touches": [{"finger": 1, "string": 2, "fret": 5, "start": 0, "end": 1200, "force_n": 1.2}, {"finger": 3, "string": 2, "fret": 5, "start": 1200, "end": 6000, "force_n": 1.2}, {"finger": 2, "string": 3, "fret": 5, "start": 0, "end": 6000, "force_n": 1.2}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "none"}, "peak_fingers": {"eq": 2}, "minimum_pa": {"eq": 30000}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [2, 3, 2, 3], "touches": [{"finger": 1, "string": 2, "fret": 5, "start": 0, "end": 1200, "force_n": 1.2}, {"finger": 3, "string": 2, "fret": 5, "start": 1320, "end": 6000, "force_n": 1.2}, {"finger": 2, "string": 3, "fret": 5, "start": 0, "end": 6000, "force_n": 1.2}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "gap"}, "peak_fingers": {"eq": 2}, "minimum_pa": {"eq": 0}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 0}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [2, 3, 1, 2], "touches": [{"finger": 1, "string": 2, "fret": 5, "start": 0, "end": 2400, "force_n": 1.2}, {"finger": 2, "string": 3, "fret": 5, "start": 0, "end": 2400, "force_n": 1.2}, {"finger": 1, "string": 1, "fret": 10, "start": 3600, "end": 6000, "force_n": 1.2}, {"finger": 2, "string": 2, "fret": 10, "start": 3600, "end": 6000, "force_n": 1.2}], "speed": 1.5},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "shift"}, "peak_fingers": {"eq": 2}, "minimum_pa": {"eq": 30000}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 122105920}}
+    },
+    {
+      "do": "fret_phrase",
+      "with": {"strings": [2, 3, 1, 2], "touches": [{"finger": 1, "string": 2, "fret": 5, "start": 0, "end": 2400, "force_n": 1.2}, {"finger": 2, "string": 3, "fret": 5, "start": 0, "end": 2400, "force_n": 1.2}, {"finger": 1, "string": 1, "fret": 10, "start": 3600, "end": 6000, "force_n": 1.2}, {"finger": 2, "string": 2, "fret": 10, "start": 3600, "end": 6000, "force_n": 1.2}], "speed": 3.0},
+      "expect": {"stable": {"eq": true}, "preserved": {"eq": true}, "conflicts": {"eq": "none"}, "peak_fingers": {"eq": 2}, "minimum_pa": {"eq": 30000}, "overlap_frames": {"eq": 0}, "max_span_nm": {"eq": 9000000}, "max_shift_nm": {"eq": 122105920}}
+    }
+  ]
+}

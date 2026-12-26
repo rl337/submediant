@@ -1,0 +1,61 @@
+{
+  "id": "taloneth_hair_travel",
+  "archive": "luthier2_bow_travel",
+  "persona": "taloneth",
+  "title": "Find the first frame that runs out of bow",
+  "description": "Taloneth is checking whether a virtual cellist can play two joined notes without running out of bow. Starting near the tip leaves little hair for another outward stroke. A quieter second note can still use the same length of hair, while a reversal brings the hand back. He tries three starting positions so that he can see when a phrase needs a different starting point, even if it ends comfortably within reach.",
+  "implementation": "Resolve the two gates with BowedPerformer and advance BowMotion.move through each direction at 600 mm/s on a 600 mm bow across three block sizes.",
+  "control": "At 24 kHz each 4800-frame gate consumes 120 mm. Starting at 540 mm leaves exactly 2400 frames before reaching the tip. Record zero if the bow never goes past it.",
+  "validation": "Require the same final position, turn count and first overrun frame for every partition of all nine MOVE17 paths. A return to the start must retain any earlier overrun.",
+  "sources": [
+    "src/submediant/bow_motion.py",
+    "src/submediant/bowed_performance.py"
+  ],
+  "steps": [
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 60, "style": "slur"},
+      "expect": {"end_mm": {"eq": 300}, "turns": {"eq": 0}, "overrun": {"eq": 0}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 60, "style": "dip"},
+      "expect": {"end_mm": {"eq": 300}, "turns": {"eq": 0}, "overrun": {"eq": 0}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 60, "style": "reverse"},
+      "expect": {"end_mm": {"eq": 60}, "turns": {"eq": 1}, "overrun": {"eq": 0}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 300, "style": "slur"},
+      "expect": {"end_mm": {"eq": 540}, "turns": {"eq": 0}, "overrun": {"eq": 0}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 300, "style": "dip"},
+      "expect": {"end_mm": {"eq": 540}, "turns": {"eq": 0}, "overrun": {"eq": 0}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 300, "style": "reverse"},
+      "expect": {"end_mm": {"eq": 300}, "turns": {"eq": 1}, "overrun": {"eq": 0}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 540, "style": "slur"},
+      "expect": {"end_mm": {"eq": 780}, "turns": {"eq": 0}, "overrun": {"eq": 2401}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 540, "style": "dip"},
+      "expect": {"end_mm": {"eq": 780}, "turns": {"eq": 0}, "overrun": {"eq": 2401}, "partitions": {"eq": 3}}
+    },
+    {
+      "do": "hair_travel",
+      "with": {"gate": 4800, "hair_mm": 600, "speed_mm_s": 600, "blocks": [127, 512, 9600], "start_mm": 540, "style": "reverse"},
+      "expect": {"end_mm": {"eq": 540}, "turns": {"eq": 1}, "overrun": {"eq": 2401}, "partitions": {"eq": 3}}
+    }
+  ]
+}

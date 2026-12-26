@@ -5,7 +5,7 @@
   "title": "Distinguish a silent lift from a reopened hat strike",
   "description": "Taloneth is evaluating a drum kit that chooses a different hi-hat sound depending on whether its cymbals are pressed together. A stick strike at the instant the drummer lifts the pedal could sound closed if the kit handles the strike first. He compares a lift at the strike with a lift one instant later and a held pedal. He also checks that pedal motion alone stays silent in this model.",
   "implementation": "The injected PercussionKitFactory renders RockDrumKitDefinition outputs from MusicalPart events at 24 kHz. MusicalPart orders HatPosition and CymbalStrike events, and selected_profile chooses the voice at impact. The held comparison runs for 60 ms after closure.",
-  "validation": "Pedal motion alone must be silent. A simultaneous lift changes the struck voice by more than 1e-6 peak versus held. Both struck voices exceed 1e-6. The live model exposes discrete positions. Pedal-generated chick, pressure and splash energy remain archived.",
+  "validation": "Pedal motion alone must be silent. A simultaneous lift changes the struck voice by more than 1e-6 peak versus held. Both struck voices exceed 1e-6. The live model exposes discrete positions. A separate mechanical comparison measures pressure and the energy left after release.",
   "sources": ["src/submediant/percussion_events.py","src/submediant/percussion_models.py","src/submediant/percussion_factory.py","src/submediant/percussion_acoustics.py","src/submediant/percussion_preparation.py"],
   "control": "Lifting one frame late must match the held strike sample for sample, even though the pedal subsequently opens.",
   "steps": [

@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_reed_response",
+  "archive": "luthier2_reed",
+  "persona": "taloneth",
+  "title": "Test whether gradual reed closure changes the upper harmonics enough",
+  "description": "Taloneth is designing a virtual woodwind. As a player blows harder, the reed bends against the curved mouthpiece and the vibrating air in the tube pushes back. A model that puts all that contact at one point may misrepresent the bright upper tones or let a note die too soon. Before replacing it, he needs to know how much a gradual contact law improves those tones and whether notes still start and stop at the same breath pressures when the player eases off.",
+  "implementation": "ReedResonator advances a sealed reed and one bore mode from rest, carrying pressure and its integral across 19 plateaus of 40 periods. Use RK4 at 128 steps per period. Measure power in harmonics 6–10 relative to the strongest bin with a Hann window over the last 12 periods and 32-fold padding. Label RMS below 0.01 silent and peaks above 1.5 times bore frequency squeals.",
+  "control": "Point spring at 85% closure, frozen in sweep order from dec7828 luthier_reed_study.simulate(LinearContact()). Independently solve 128 and 256 distributed springs by LSODA. Use a 3000 Pa pressure scale, Q 22 and flow gain 0.4. Pajupilli motivated the stability checks.",
+  "validation": "Preserve all labels and both transitions. Require refinement within 0.25 dB and lower error on all eight held spectra. The AIR03 prediction of more than 0.25 dB mean improvement remains refuted. Require improvement at most that size and remaining mean error below 0.001 dB. These are numerical results for one resonance.",
+  "sources": ["src/submediant/reed_motion.py"],
+  "steps": [
+    {
+      "do": "reed_response",
+      "with": {
+        "levels_pa": [450,750,1050,1350,1650,1950,2250,2550,2850,3150],
+        "held_pa": [1650,1950,2250,2550], "bypass": 0,
+        "springs": [128,256], "tolerances": [1e-8,1e-10], "adaptive": false,
+        "periods": 40, "window": 12, "resolution": 128,
+        "point_db": ["silent", "silent", "silent", -63.322913995715034, -50.386233463600185, -51.38859019681367, -51.673916990462345, -51.46374710581543, -51.7008398882545, -52.49339705732716, -51.69785888310355, -51.46651037330337, -51.67260509663403, -51.39067144304107, -50.384489704259174, -63.294560270714754, "silent", "silent", "silent"]
+      },
+      "expect": {
+        "reference_change_db": {"lte": 0.25}, "label_errors": {"eq": 0},
+        "up_scored": {"eq": 4}, "down_scored": {"eq": 4},
+        "onset_pa": {"eq": 1350}, "extinction_pa": {"eq": 1050},
+        "control_db": {"gt": 0.098}, "improved": {"eq": 8},
+        "reduction_db": {"lte": 0.25}, "mean_db": {"lt": 0.001}
+      }
+    }
+  ]
+}

@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_vent_return",
+  "archive": "luthier2_vent",
+  "persona": "taloneth",
+  "title": "Check the return time and strength of a wave reflected by a side opening",
+  "description": "Taloneth wants the holes of a virtual woodwind to sit at acoustically meaningful positions. A model that places every hole at the same point might change the strength of the reflection when a player lifts a finger but still send it back too soon. He sends a short pressure pulse down a tube, moves one side opening farther from the mouthpiece and varies its size to distinguish the effect of distance on timing from the effect of area on airflow.",
+  "implementation": "BoreSolver.matched_branch sends a 1 Pa impulse at 48 kHz through a matched line at 343 m/s and returns the reflected pressure at the source and normalized flow into the side branch.",
+  "control": "Brochec motivated disconnecting the side branch as a pass-through control. Compare against round-trip flight time and conservation of flow. For area ratio a the reflection is −a/(2+a) and normalized side flow is 2a/(2+a).",
+  "validation": "Across six pulses require exact rounded returns at frames 28 and 56, a single side pulse at frame 14 or 28 and silence on both paths with zero area. Match reflected pressure in Pa and normalized flow within 1e−12. This isolates the first return without a reflecting foot.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "matched_returns",
+      "with": {
+        "distances_m": [
+          0.1,
+          0.2
+        ],
+        "areas": [
+          0,
+          0.125,
+          0.25
+        ],
+        "rate_hz": 48000,
+        "speed_m_s": 343
+      },
+      "expect": {
+        "timing_error": {
+          "eq": 0
+        },
+        "reflection_error": {
+          "lte": 1e-12
+        },
+        "flow_error": {
+          "lte": 1e-12
+        },
+        "spurious": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

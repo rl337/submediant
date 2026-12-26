@@ -1,0 +1,26 @@
+{
+  "id": "taloneth_reed_vent",
+  "archive": "luthier2_vent",
+  "persona": "taloneth",
+  "title": "Separate a partly covered register vent from changes in bore shape and reed loading",
+  "description": "Taloneth is designing a virtual woodwind that lets a player uncover a small hole gradually to help reach higher notes. A change in the tube’s width or in the flexibility of the reed can also shift the resonances that favor one note over another. He varies these three features independently and measures how the air column responds.",
+  "implementation": "BoreSolver propagates pressure and flow through five cylinders and four chimneys with parallel open and capped paths at a partly covered vent. ReedSolver adds a passive compliance at the inlet.",
+  "control": "Solve six simultaneous nodal flow balances at unit inward flow with local foot impedance divided by nine. Compare a cylinder with binary fingering against three vent openings, two flares, two compliances and two middle finger states. OpenWInD motivated checking dips alongside peaks.",
+  "validation": "Across 24 cells require lower worst relative complex L2 error, at most 1e−8, and first two peaks and dips within 0.5 Hz and 1e−7 relative complex error. Each factor must move a peak level by over 0.1 dB. These passive tests cannot establish which register will sound.",
+  "sources": ["src/submediant/wind_acoustics.py"],
+  "steps": [
+    {
+      "do": "vent_impedance",
+      "with": {
+        "lengths_m": [0.075,0.145,0.06,0.06,0.09], "radius_m": 0.008, "chimney_m": 0.015, "hole_radius_m": 0.004,
+        "start_hz": 50.125, "step_hz": 0.5, "bins": 4700,
+        "openings": [0,0.25,1], "tapers": [0,0.5], "compliances": [0,5e-11]
+      },
+      "expect": {
+        "cases": {"eq": 24}, "relative_error": {"lte": 1e-8}, "frequency_error_hz": {"lte": 0.5},
+        "complex_error": {"lte": 1e-7}, "worst_reduction": {"gt": 0},
+        "opening_db": {"gt": 0.1}, "taper_db": {"gt": 0.1}, "compliance_db": {"gt": 0.1}
+      }
+    }
+  ]
+}

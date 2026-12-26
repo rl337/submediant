@@ -9,7 +9,7 @@
     "src/submediant/wind_acoustics.py"
   ],
   "control": "Compare the sealed path with a bypass of 1.5 percent of a 1 mm² resting aperture. Use the independent kinetic pressure balance at 1.2 kg/m³.",
-  "validation": "At 1.15 and 1.30 times 3000 Pa require zero sealed flow and the predicted bypass flow to the nearest nL/s. Require parallel flow residual at most 1e−12 m³/s. This isolates the P74b stop condition and leaves moving contact and harmonics open.",
+  "validation": "At 1.15 and 1.30 times 3000 Pa require zero sealed flow and the predicted bypass flow to the nearest nL/s. Require parallel flow residual at most 1e−12 m³/s. This isolates the P74b stop condition before the separate moving reed and harmonic comparisons.",
   "steps": [
     {
       "do": "aperture_flow",

@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_reed_resolution",
+  "archive": "luthier2_reed_resolution",
+  "persona": "taloneth",
+  "title": "Check the upper harmonics through gentle and forceful reed closure",
+  "description": "Taloneth needs a virtual woodwind to respond consistently as a player moves between gentle and forceful blowing. A reed can just brush the mouthpiece or press against it for much of a cycle. A coarse simulation might miss the brush, and a little air flowing around a closed reed might be mistaken for motion. He asks whether gradual contact predicts the same upper tones as a much finer model with either a good seal or a small leak.",
+  "implementation": "ReedResonator carries a single resonance through nine pressure plateaus per seal with LSODA at 1e−11 tolerance. Measure harmonic 6–10 power relative to the fundamental by a 32-fold padded Hann transform of the last 12 periods.",
+  "control": "Compare each sweep against 256 and 512 springs with 3000 Pa pressure scale, Q 22 and gain 0.4. One-spring dB values in sweep order come from dec7828 luthier_reed_resolution_study.grid(LinearContact(), 1e-11).",
+  "validation": "For each seal require grazing within 0.05, closure over 20%, stable labels and reference refinement within 0.005 dB. Each active ratio must agree within 0.02 dB with lower mean error per seal. This tests numerical accuracy without blade inertia.",
+  "sources": ["src/submediant/reed_motion.py"],
+  "steps": [
+    {
+      "do": "reed_response",
+      "with": {
+        "levels_pa": [600,1400,1690,2060,2700], "held_pa": [1400,1690,2060,2700], "bypass": 0,
+        "springs": [256,512], "tolerances": [1e-9,1e-11], "adaptive": true,
+        "periods": 40, "window": 12, "resolution": 128,
+        "point_db": ["silent", -58.98582184996751, -50.50820832048504, -51.7241431201257, -51.520576380282904, -51.721004021927016, -50.50600601729748, -58.98502111266714, "silent"]
+      },
+      "expect": {"reference_change_db": {"lte": 0.005}, "label_errors": {"eq": 0}, "up_scored": {"eq": 4}, "down_scored": {"eq": 3}, "grazing_distance": {"lt": 0.05}, "closed_fraction": {"gt": 0.2}, "worst_db": {"lte": 0.02}, "reduction_db": {"gt": 0}}
+    },
+    {
+      "do": "reed_response",
+      "with": {
+        "levels_pa": [600,1400,1690,2060,2700], "held_pa": [1400,1690,2060,2700], "bypass": 0.015,
+        "springs": [256,512], "tolerances": [1e-9,1e-11], "adaptive": true,
+        "periods": 40, "window": 12, "resolution": 128,
+        "point_db": ["silent", -60.955589539217755, -50.38656211597783, -51.13508558091069, -51.39016695432208, -51.128634559244034, -50.38439683996283, -60.95305528842685, "silent"]
+      },
+      "expect": {"reference_change_db": {"lte": 0.005}, "label_errors": {"eq": 0}, "up_scored": {"eq": 4}, "down_scored": {"eq": 3}, "grazing_distance": {"lt": 0.05}, "closed_fraction": {"gt": 0.2}, "worst_db": {"lte": 0.02}, "reduction_db": {"gt": 0}}
+    }
+  ]
+}

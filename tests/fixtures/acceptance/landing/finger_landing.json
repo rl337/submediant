@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_finger_landing",
+  "archive": "luthier2_landing",
+  "persona": "taloneth",
+  "title": "Touch a ringing guitar string without silencing every harmonic",
+  "description": "Taloneth is deciding how a virtual guitarist can bring out a harmonic by lightly touching a ringing string. A harmonic barely moves at its nodes, so a touch there should let it ring. Damping the whole string equally would erase the sound he wants to keep. He tries a fingertip halfway along the string and at the quarter point where the second harmonic moves most, varying when the finger lands to check that the result holds through the vibration cycle.",
+  "implementation": "Read the second partial of the first open stiff guitar string. Reconstruct its speed after release from 0.1 mm, reapply the native pluck and pickup geometry, then run PartialContact at 96 kHz with a point resistance of 0.8 N s/m for 3 ms. PMS distinguishes touch from pull and release.",
+  "control": "At 0, 18, 36 and 54 frames at 24 kHz use matrix exponentials to solve the free and fully loaded oscillator independently. A half-length touch should preserve free decay. A quarter-length touch should remove over half the incoming energy beyond free decay.",
+  "validation": "Require native velocity observation error below 1e−14, final relative energy error at most 1% and better agreement than free decay at every quarter-length landing. Limit node change to 1e−8 and each substep rise to 1e−12 of incoming energy. This isolates one mode.",
+  "sources": [
+    "src/submediant/string_contact.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "touch_partial",
+      "with": {"age": 0, "frames": 72, "displacement_mm": 0.1, "resistance": 0.8},
+      "expect": {"native_error": {"lt": 1e-14}, "node_change": {"lte": 1e-08}, "rise": {"lte": 1e-12}, "energy_error": {"lte": 0.01}, "improved": {"eq": true}, "removed": {"gt": 0.5}}
+    },
+    {
+      "do": "touch_partial",
+      "with": {"age": 18, "frames": 72, "displacement_mm": 0.1, "resistance": 0.8},
+      "expect": {"native_error": {"lt": 1e-14}, "node_change": {"lte": 1e-08}, "rise": {"lte": 1e-12}, "energy_error": {"lte": 0.01}, "improved": {"eq": true}, "removed": {"gt": 0.5}}
+    },
+    {
+      "do": "touch_partial",
+      "with": {"age": 36, "frames": 72, "displacement_mm": 0.1, "resistance": 0.8},
+      "expect": {"native_error": {"lt": 1e-14}, "node_change": {"lte": 1e-08}, "rise": {"lte": 1e-12}, "energy_error": {"lte": 0.01}, "improved": {"eq": true}, "removed": {"gt": 0.5}}
+    },
+    {
+      "do": "touch_partial",
+      "with": {"age": 54, "frames": 72, "displacement_mm": 0.1, "resistance": 0.8},
+      "expect": {"native_error": {"lt": 1e-14}, "node_change": {"lte": 1e-08}, "rise": {"lte": 1e-12}, "energy_error": {"lte": 0.01}, "improved": {"eq": true}, "removed": {"gt": 0.5}}
+    }
+  ]
+}

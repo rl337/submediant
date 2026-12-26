@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_reed_impulse",
+  "archive": "luthier2_reed_resolution",
+  "persona": "taloneth",
+  "title": "Catch a brief reed impact between sample times",
+  "description": "Taloneth is deciding how finely to simulate contact in a virtual woodwind. When a player blows just hard enough for the reed to brush the mouthpiece, the whole touch may occur between two checks. Missing the touch loses the force that would resist the reed. He shifts the same load relative to the sampling clock and checks whether concentrating extra measurements around possible contact captures that force at a lower cost than refining the whole cycle.",
+  "implementation": "ContactImpulse screens each of 32 cells with a slope bound of 0.5, then subdivides possible contacts into 64 parts and integrates positive excess load at their midpoints.",
+  "control": "ClarinetModelling motivated selective refinement. Compare two prescribed loads at three phases with the exact positive cosine integral and fixed grids of 32 and 2048 midpoints.",
+  "validation": "Require at most 0.2% relative error in each impulse, agreement to 1e−14 normalized impulse with the fine grid, fewer than 2048 evaluations and reduced total absolute error over the coarse grid. These counts apply only to prescribed loads.",
+  "sources": [
+    "src/submediant/reed_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "contact_impulses",
+      "with": {
+        "excesses": [
+          0.0004,
+          0.25
+        ],
+        "phases": [
+          0,
+          0.043,
+          0.096
+        ],
+        "cells": 32,
+        "subdivisions": 64
+      },
+      "expect": {
+        "calls": {
+          "lt": 2048
+        },
+        "relative_error": {
+          "lte": 0.002
+        },
+        "fine_difference": {
+          "lte": 1e-14
+        },
+        "total_reduction": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_repeat_kick",
+  "archive": "luthier2_kick",
+  "persona": "taloneth",
+  "title": "Leave enough time for the next bass drum stroke",
+  "description": "Taloneth is planning a quick pair of bass drum hits. The drummer can let the beater rebound or keep it pressed into the drumhead after the first hit. Holding it there leaves less time to lift the pedal and may change how much the head is moving when the foot starts the next stroke. Taloneth compares both choices at the same initial speed, with a fast heel-up recovery and a slower heel-down recovery, to decide whether one fixed delay can predict when the second hit lands.",
+  "implementation": "Pajupilli’s kick inspired separate held and rebounding strokes. PedalStroke uses a 3 to 1 tip travel ratio. At 2 m/s the tip bottoms at 2 mm in 2 ms, holds for 0 or 16 ms, then returns to −24 mm over 26 or 40 ms. A second drive takes 24 ms to reach the resting plane. KickMotion advances a 60 g, 65 Hz head with decay of 6 per second and a compression-only 2000 N/m pad.",
+  "control": "Compare the fixed heel-down release against four independent continuous DOP853 predictions of contact with the moving head. Resolve separation and recontact by zero crossings, then sample head motion and energy at 24 ms. One held case is still loaded then. The prescribed pedal paths are synthetic.",
+  "validation": "At 24 and 48 kHz require separation, return and second impact within two frames, first speed within 1e−10 m/s, head velocity within 0.0001 m/s and energy within 1 µJ. Reduce summed absolute second-hit error. In each matched pair require earlier return and impact for faster recovery, and longer contact, later impact and higher residual energy with a hold.",
+  "sources": ["src/submediant/kick_motion.py"],
+  "steps": [
+    {
+      "do": "repeat_kick",
+      "with": {"rate": 24000, "fast_ms": 26, "slow_ms": 40, "hold_ms": 16},
+      "expect": {"heel_earlier": {"eq": true}, "buried_longer": {"eq": true}, "buried_energy": {"eq": true}, "improved": {"eq": true}, "timing_frames": {"lte": 2}, "first_error": {"lte": 1e-10}, "velocity_error": {"lte": 0.0001}, "energy_error": {"lte": 1e-6}}
+    },
+    {
+      "do": "repeat_kick",
+      "with": {"rate": 48000, "fast_ms": 26, "slow_ms": 40, "hold_ms": 16},
+      "expect": {"heel_earlier": {"eq": true}, "buried_longer": {"eq": true}, "buried_energy": {"eq": true}, "improved": {"eq": true}, "timing_frames": {"lte": 2}, "first_error": {"lte": 1e-10}, "velocity_error": {"lte": 0.0001}, "energy_error": {"lte": 1e-6}}
+    }
+  ]
+}

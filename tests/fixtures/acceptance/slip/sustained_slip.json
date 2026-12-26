@@ -1,0 +1,21 @@
+{
+  "id": "taloneth_sustained_slip",
+  "archive": "luthier2_slip",
+  "persona": "taloneth",
+  "title": "Check when a bowed string releases once per cycle",
+  "description": "Taloneth is deciding how much pressure to apply to a virtual cello for a steady note. The bow hair briefly grips and releases the moving string. A string that never settles into that rhythm or slips several times each cycle may respond very differently to the same stroke. He varies pressure, speed and distance from the bridge to see whether a faster string model preserves those distinctions and stops driving the string when the bow lifts.",
+  "implementation": "Compare ReturningBow at 80 samples per period with a fixed-end displacement grid at 160 and 320 on a 220 Hz string. Count releases above 1e−9 m/s in cycles 10–30, then lift in cycle 31. Compare the first eight bridge harmonic power shares with the fine grid and the prescribed cello A string from PhysicsHarmonicFactory.",
+  "control": "Read labels by increasing load, then speed, then distance. N means fewer than 11 releases, O means 19–23 with exactly one release in at least 18 cycles, M means more than 23, and I covers the rest. The archived STR04 table fixes the reference labels independently of the candidate.",
+  "validation": "Require at least 18 stable cells out of 24, at least 90% agreement there and zero drive after lift. Check the historical RMS and total variation diagnostics separately. These aligned ideal contacts cannot establish acoustic realism or assign slip labels to the prescribed source.",
+  "sources": [
+    "src/submediant/bow_motion.py",
+    "src/submediant/bowed_physics.py"
+  ],
+  "steps": [
+    {
+      "do": "sustained_slip",
+      "with": {"normal_n": [0.033, 0.127, 0.413, 1.17], "speed_m_s": [0.11, 0.23], "bridge_fraction": [0.1, 0.15, 0.2], "impedance_ns_m": 0.4, "static": 0.8, "sliding": 0.31, "period": 80, "references": [160, 320]},
+      "expect": {"reference": {"eq": "NNNNNNOOONNNMMMMMMMOIMMI"}, "stable": {"gte": 18}, "agreement": {"gte": 0.9}, "lift_n": {"eq": 0}, "rms_delta_n": {"lt": 1e-12}, "prescribed_tv": {"eq": 0.82814}, "candidate_tv": {"lt": 0.00264}}
+    }
+  ]
+}

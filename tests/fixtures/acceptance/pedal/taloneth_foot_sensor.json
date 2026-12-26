@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_foot_sensor",
+  "archive": "luthier2_pedal",
+  "persona": "taloneth",
+  "title": "Keep a shaking pedal from triggering extra changes",
+  "description": "Taloneth is checking a foot controller for a drummer who wants to close the hi-hat cymbals once and reopen them once. Small fluctuations near the middle of the pedal travel can turn that single gesture into a series of false closures. He feeds a noisy squeeze and release into the sensor model to see whether it keeps both intended transitions at consistent times.",
+  "implementation": "PedalMotion smooths a 400 ms triangular pressure ramp with 200 Hz jitter over 5 ms and switches at 0.55 and 0.45. Repeat at 24 and 48 kHz.",
+  "control": "A direct threshold at half pressure should chatter twenty times at each clock.",
+  "validation": "Require one close and one reopen near 115.792 and 314.042 ms, within 0.1 ms of each reference and across rates. This checks synthetic sensing independently of plate contact.",
+  "sources": [
+    "src/submediant/pedal_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "sense_pressure",
+      "with": {
+        "jitter": 0.06
+      },
+      "expect": {
+        "raw": {
+          "eq": 20
+        },
+        "same_raw": {
+          "eq": true
+        },
+        "filtered": {
+          "eq": 2
+        },
+        "directions": {
+          "eq": true
+        },
+        "error_ms": {
+          "lte": 0.1
+        },
+        "spread_ms": {
+          "lte": 0.1
+        }
+      }
+    }
+  ]
+}
