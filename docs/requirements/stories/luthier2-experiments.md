@@ -46,6 +46,20 @@ A successful replay includes reproducing the three recorded failures.
 | [vents](../../../tests/fixtures/acceptance/vents) | [IR54 IR65 P12a P65a](../../inspiration/luthier2-vent-controls.md) including the missed transition |
 | [returnflow](../../../tests/fixtures/acceptance/returnflow) | [RE32](../../inspiration/luthier2-wave-retry.md) including intact phase failures |
 
+The [batch 17 executable revision](https://github.com/rl337/submediant/tree/edc3e1eca3a1a4618582ae458a8704957df59316/tests/fixtures/acceptance)
+adds 20 LUT-10 stages. Run `PYTHONPATH=src:tests python -m acceptance run`
+with a story ID from the [guide](../../guides/luthier2-acceptance.md).
+The stages preserve five refutations alongside the successful checks.
+
+| Directory | Investigations and controls |
+|---|---|
+| [holes](../../../tests/fixtures/acceptance/holes) | [REF04 XA01 XA04 P70a P70b](../../inspiration/luthier2-hole-network.md) including the 120 mm tie |
+| [reeds](../../../tests/fixtures/acceptance/reeds) | [REF05 XA05 P71a XA19](../../inspiration/luthier2-reed-motion.md) including matched level and leak controls |
+| [duct](../../../tests/fixtures/acceptance/duct) | [NF76 P76a P42a P42b P25a P40a P40b](../../inspiration/luthier2-duct-studies.md) including separate startup and steady measurements |
+| [tracks](../../../tests/fixtures/acceptance/tracks) | [XA28 RE38](../../inspiration/luthier2-register-tracks.md) separating decay and sustained notes |
+| [face_clock](../../../tests/fixtures/acceptance/face_clock) | [XA29 RE39](../../inspiration/luthier2-face-clock.md) using old and fresh attacks |
+| [incoming](../../../tests/fixtures/acceptance/incoming) | [RE29 RE30](../../inspiration/luthier2-incoming-forecast.md) comparing net and directional pressure |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

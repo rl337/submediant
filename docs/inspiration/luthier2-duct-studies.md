@@ -86,3 +86,79 @@ imaginary parts of the dynamic stiffness product minus k² to obtain
 the first reciprocal onset. For the cone length comparison extend
 the narrow end with inlet-radius cylinder. The compliance and the
 extension are both closed at the player end.
+
+## Reference preparation
+
+[Isolated capture programs](https://github.com/rl337/submediant/tree/b3f7dbaf848fbbd4636dbe9171c665c3b211ca77/scripts/duct)
+predate the product changes. Run hosts.py at that revision from the
+root with the following pinned files in build/luthier2/duct17.
+The script checks hashes before compiling or evaluating numerical
+functions. Two runs on Linux with Python 3.13 and g++ in C++20 mode
+gave byte-identical [controls](../../tests/fixtures/duct/controls.json)
+(SHA-256 c27ae1462ed1d4747b8bfb9a0b7e529bb9ea7eddd762bdf3b9f2943db2ae085a).
+Compare numerical values with the declared tolerances across platforms.
+No upstream implementation or audio is distributed here.
+
+| Upstream and role | SHA-256 |
+|---|---|
+| [Yvhann internal_field](https://github.com/Yvhann/bassoon-clarinet-acoustics/blob/7e579adbf5c55b74067926f7f6b4572d0fec7568/src/tmm_simulation.py#L399-L468), MIT, numerical functions only | ad6b85e8170c52de2e5e5c9c9cd69aaca70c857081b2cbc7e32a790725c6fc10 |
+| [ModernFlute.xml](https://github.com/buha/flute-thesis/blob/7294fe5410f024338d95dc97f23a7d2efdbf633b/xml/ModernFlute.xml), selected dimensions, terms unresolved | 0abca6dd91145c7c2b37707dfdf4e7e9db8e42e027fa85ee396a53a363fa5496 |
+| [Dickens XML reader](https://github.com/buha/flute-thesis/blob/7294fe5410f024338d95dc97f23a7d2efdbf633b/ParseXML.c#L283-L285), independent check of the 0.001 multiplier | 39e3571a01b75a6d2eab2629b03cfa535c1ed33ea420c111b56cf71dabeca925 |
+| [Planton patch](https://github.com/mplanton/pm_sax/blob/a9218f6fa32fb5da94d25c74f219ededcc8d3ed8/abs/sax/dsp_B~.pd#L17-L36), parameter ideas only, terms unresolved | 25f285a4f6132668a9d968c03bdd1143ed9dd99c3d33d8d2bf0c0d7291d6e504 |
+| [Dizi Instrument.cpp](https://github.com/wrisyours/Dizi-Modeler/blob/39400601cd541fb054b9a73a6c362593c2b104c4/Source/Instrument.cpp#L125-L193), isolated solver, redistribution rights unconfirmed | aed3c6bc551c936b02ba661c3586de0be3ed0a3f98868871c7bf34ea80e3b9f2 |
+| [Dizi Instrument.h](https://github.com/wrisyours/Dizi-Modeler/blob/39400601cd541fb054b9a73a6c362593c2b104c4/Source/Instrument.h), static settings | fbcbed4dc4e4aa906be78ed0d4876fa51d318bd42f554958e480b57e00a25471 |
+
+## Results
+
+**NF76 and P76a verified.** For each of 12 cases propagate radius
+times pressure as a sinusoid, then differentiate the pressure to get
+volume flow. Compare with the externally generated field starting
+at the same radiation pressure. Both quantities agreed within
+1.74e−15 relative L2. With 32 midpoint cylinders worst pressure
+error was 0.007303. With 256 it was 0.0001173 and all refinements
+improved both lengths. Worst spacing error dropped from 0.4 to
+0.1 Hz, one grid step. This is a test of lossless segmentation.
+
+**P42a and P42b verified.** Missing cone volume agreed with the
+geometric calculation. At matched fundamental the largest upper
+difference was 2.963%. For the separate digital loop, analytical.py
+records the fixed-delay residual of 0.01035 to 0.28553 rad. Using
+the phase delay at the actual tone and corner reduced all six errors
+below 4e−16 rad on this host. These results use a specified one-pole
+filter, independent of Pure Data implementation details.
+
+**P25a verified for the isolated geometry.** Four sections totaled
+200.7 mm. Chimney mass agreed within 3e−16 relative. With 128 linear
+elements per section and lumped mass, the finite element peaks with
+the chimney were 416.78, 1195.92, 2024.99 and 2829.19 Hz. Removing it
+gave 442.32, 1271.93, 2137.97 and 2989.28 Hz. The transfer solver
+agreed within 0.0061% and both upper resonances shifted by at least
+113 Hz. This discretization check does not cover cross-fingerings.
+
+**P40a and P40b verified for the two separate controls.** Use constant
+controls in place of the JUCE smoothing wrapper and a dry identity hall
+at zero wet mix. Observe the bore before tuning feedback, the membrane
+tap and the left output. The original noise term inside the membrane
+branch remains active. The table uses zero-based ticks at 48 kHz.
+
+| Breath | Peak membrane | Bore crossing | Membrane crossing | Output off / on |
+|---:|---:|---:|---:|---:|
+| 0.12 | 0.0005761 | 160 | missed | 168 / 168 |
+| 0.40 | 0.011136 | 157 | 2784 | 162 / 163 |
+| 0.80 | 0.37347 | 156 | 1021 | 160 / 160 |
+
+Bore differences were exactly zero. At the two lower drives the dry
+440 Hz line was below 1e−6 amplitude. Only the high drive resolved
+a sustained comparison. Its harmonic power ratio changed by 0.07419.
+In the synthetic system the one-way control changed the bore by less
+than 2.21e−8 absolute. With reaction, the steady waveform difference
+was at least 1.389 relative RMS, which includes accumulated phase drift.
+Linear onset moved from 0.4 to 0.4050876842, within 2e−16 of the
+independent characteristic root. Crossing lag was at least 1.178
+normalized time units. The weakest second harmonic ratio was 0.00278
+or higher using a Hann window. The synthetic coupling does not
+estimate the construction or stiffness of an actual dimo.
+
+Run the [five current stages](../../tests/fixtures/acceptance/duct)
+with the acceptance harness. They retain the numerical controls and
+adverse checks without depending on external tools at test time.

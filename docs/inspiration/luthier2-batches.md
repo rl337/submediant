@@ -103,6 +103,33 @@ measurements arrived. RE33 still needs cached mass and geometry factors,
 RE34 needs receiver-based mode selection and RE35 needs a cheaper
 radiation path from CORE15. Keep those numerical tasks in the queue.
 
+## Batch 17 closeout
+
+Closed 22 questions including NF76 and four retries. Seventeen met
+their declared gates. Five refutations have explicit prerequisites
+and follow-ups. Twenty new acceptance stages retain the observations.
+
+* [Hole networks](luthier2-hole-network.md) covered REF04 XA01 XA04
+  P70a P70b. A peak tie at 120 mm defeated the retuning hypothesis.
+  Collect XA32 before RE42.
+* [Reed motion](luthier2-reed-motion.md) verified REF05 and XA19.
+  XA05 gave no register flips. P71a missed its peak change. Continue
+  XA30 and XA31 before RE40 and RE41.
+* [Ducts and membrane](luthier2-duct-studies.md) covered P25a P40a P40b
+  P42a P42b NF76 P76a. Preserve the difference between output processing
+  and acoustic reaction when measuring startup.
+* [Register identity](luthier2-register-tracks.md) covered XA28 and RE38.
+  The early spectral crossover is reproducible, but the 40 Hz cases decay.
+* [Return measurement](luthier2-face-clock.md) qualified XA29 and RE39.
+  [Prediction](luthier2-incoming-forecast.md) failed for RE29 and RE30.
+  Continue XA33 before RE43 and RE44. RE11 still requires a successful
+  phase forecast.
+
+Next is batch 18, piano contact and support. Review CORE15 before RE35
+and check the independent receiver evidence for RE27. This batch did
+not provide cached geometry, receiver-aware mode selection, course
+transfer measurements or cello calibration for other pending retries.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

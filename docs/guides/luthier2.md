@@ -586,6 +586,28 @@ test_vent_response and test_brass_attack for provider substitutions.
 Keep the [project revisions](../inspiration/luthier2-sources.md) and
 independent controls with any reuse. No skill effectiveness claim.
 
+### Batch seventeen · woodwind networks
+
+Reviewed Luthier modeling, DI ownership, studio, story and acceptance
+skills against the [batch 17 results](../inspiration/luthier2-batches.md#batch-17-closeout).
+The existing freeze, negative control and substitution procedures apply.
+No CLI or studio defaults changed. These measurements remain opt-in.
+Checked the installed `luthier list --json`, `luthier compare --help`,
+missing inputs and fresh playback. No new skill procedure was required.
+
+| Config | Provider scope and source revisions |
+|---|---|
+| HoleNetworkConfig | [ACMT](../inspiration/luthier2-hole-network.md) motivates grid junctions, boundary losses and mutual radiation. Preserve the host's foot direction separately from reciprocal operation. |
+| ReedMotionConfig | [ClarinetModelling and blade contact](../inspiration/luthier2-reed-motion.md) distinguish tongue release, breath modulation, swept flow and impact. Check both motion and radiated level. |
+| RegisterTracksConfig | [Trombolese](../inspiration/luthier2-register-tracks.md) motivates frequency response, breath and persistence measurements. Check late energy before naming a register. |
+| DuctConfig | [Dickens, Planton, Yvhann and Dizi Modeler](../inspiration/luthier2-duct-studies.md) motivate pressure fields, filter delay and post versus reciprocal membrane response. Preserve the geometric units and steady-state floor. |
+| PressureConfig and FeedbackMeterConfig | [Pajupilli](../inspiration/luthier2-face-clock.md) motivates common observation windows. Require separate [held onset tests](../inspiration/luthier2-incoming-forecast.md) before using a calibrated return as a predictor. |
+
+Use test_duct_response, test_reed_motion, test_hole_network,
+test_register_tracks and test_feedback_forecast for adverse provider
+checks. The [source inventory](../inspiration/luthier2-comparison-inventory.md)
+retains restrictions on upstream reuse.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

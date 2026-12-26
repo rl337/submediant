@@ -191,7 +191,7 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **[Batch 16](luthier2-wave-retry.md).** RE32 passed the known-pulse checks after correcting staggered pressure sampling. All 20 intact flute attacks confirmed the direction of energy flow, yet six exceeded the 0.05 rad return-phase tolerance. This blocked RE29 and RE30 pending a new phase calibration.
 
-**[Batch 17](luthier2-face-clock.md).** XA29 aligned the finite observation windows on growing traveling waves. Worst held synthetic phase error was below 0.00353 rad. RE39 retained the separator and recovered intact phase within 0.00975 rad across 32 host attacks. This qualifies the measurement for new prediction trials.
+**[Batch 17](luthier2-face-clock.md).** XA29 aligned the finite observation windows on growing traveling waves. Worst held synthetic phase error was below 0.00353 rad. RE39 retained the separator and recovered intact phase within 0.00975 rad across 32 host attacks. In [RE29 and RE30](luthier2-incoming-forecast.md), growth beat net pressure only at 100 µm and missed the rotated-control margin. Phase lost to net pressure in every group. Measure travel time and carrier drift before retrying.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
