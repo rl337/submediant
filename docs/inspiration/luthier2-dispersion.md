@@ -29,3 +29,60 @@ below 1e−10, a delay range below 1e−8 s for pure delay and above
 unmasked control must err by over 100 µs near a null in each echoed
 case. Any failed comparison refutes that claim. Unqualified external
 evidence stops scoring. No audio or production playback change.
+
+## Results
+
+**NF89 verified for nine synthetic impulse responses.** The external
+host used a first-order impulse recurrence. The test adapter independently
+filtered a unit impulse with SciPy. Analytical phase used the complex
+allpass or delay multiplied by the actual echo response, including the
+slight imbalance. The group-delay control approximated that echo by
+its balanced eight-sample delay on retained bins.
+
+| Check | Largest absolute difference | Limit |
+|---|---:|---:|
+| External vs analytical phase | 7.83e−15 rad | 1e−9 rad |
+| External vs continuous delay | 0.174 µs | 1 µs |
+| Native vs external phase | 1.78e−15 rad | 1e−10 rad |
+| Native vs external delay | 2.28e−18 s | 1e−12 s |
+| Matched magnitudes | 8.89e−16 | 1e−10 |
+
+**P89a verified.** Across clean and echoed pairs the pure delay
+varied by at most 5.66 ps. Both allpasses varied by at least 112.21 µs.
+For each echo, unmasked differencing produced a worst error of at
+least 5.33 ms. Removing the near-null mask by provider substitution
+failed the story. Both implementations left the two cancellation bins
+undefined and omitted centered delay estimates on their neighbors.
+The phase offset across each gap is undetermined. The method assumes
+that adjacent resolved bins differ by less than π in true phase.
+This is a numerical control and does not establish audibility.
+
+## Replay
+
+The [archived host](https://github.com/rl337/submediant/blob/18988b5ee63ad2e449a4d71ae26b125c0b4f2662/scripts/dispersion/probe.py)
+uses the pinned MIT losses.py (Anders Bargum, 2024), SHA-256
+`ce0ab6b32aed5159ad6653855be34abe15962b8c0208dac44787c89f30d31f68`.
+The host obtains direct unmasked phase from PhaseLoss.stft. It calls
+PhaseLoss.unwrap on the separate resolved runs and takes the centered
+differences itself. No scalar loss, training material or pretrained
+weights enter the experiment. Set APF to the pinned checkout and run
+from the repository root in a separate Python 3.12.14 environment
+with NumPy 2.2.6 and CPU torch and torchaudio 2.6.0.
+
+```sh
+mkdir -p build/dispersion
+git show 18988b5ee63ad2e449a4d71ae26b125c0b4f2662:scripts/dispersion/probe.py >build/dispersion/probe.py
+for run in one two
+do
+  PYTHONPATH="$APF" python build/dispersion/probe.py >"build/dispersion/$run.json"
+  cmp "build/dispersion/$run.json" tests/fixtures/filters/dispersion.json
+done
+```
+
+Both processes reproduced the [fixture](../../tests/fixtures/filters/dispersion.json)
+with SHA-256 `5b100c5e48777e50d562f09108935f359dc66406c5bb8f59926c34326b4f8acf`.
+Each row holds coefficient (null for pure delay), echo gain, raw phase
+in radians, masked phase in radians and masked group delay in seconds.
+Null observations are undefined. In the integrated checkout use the
+regular Submediant environment to run the [story](../../tests/fixtures/acceptance/dispersion/impulse.json)
+with `PYTHONPATH=src:tests python -m acceptance run taloneth_impulse_dispersion`.

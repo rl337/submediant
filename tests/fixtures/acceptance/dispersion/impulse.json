@@ -1,0 +1,28 @@
+{
+  "id": "taloneth_impulse_dispersion",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Tell a simple delay from a pulse that spreads as it travels",
+  "description": "Taloneth is checking why a virtual instrument can sound softer at the start even though its measured frequency levels agree with a reference. A pulse might simply arrive late, or its low and high components might travel at different speeds and arrive separately. He sends identical short pulses through both kinds of path and adds an echo that cancels certain frequencies. He checks timing only where enough signal survives, so that a missing frequency cannot fool him into changing the instrument’s tuning or attack.",
+  "implementation": "DispersionMeter measures phase and group delay on the first 64 bins of 512-sample impulses at 24 kHz. Compare seven samples of delay with two first-order allpasses. Include both exact and near cancellations. Exclude magnitudes at or below 1e−7 of peak before unwrapping each band and exclude band endpoints from centered differences.",
+  "control": "Check pinned diff-apf phase and derived delays against analytical transfer functions within 1e−9 rad and 1e−6 s. Require missing phase at echo bins 16 and 48. Directly differencing unmasked phase must miss by over 100 µs for every echo.",
+  "validation": "Across nine cases require identical masks, absolute phase and delay errors within 1e−10 rad and 1e−12 s and maximum magnitude mismatch below 1e−10. Delay spread must stay below 1e−8 s for the delayed impulse and above 80 µs for both allpasses. This is a synthetic timing check, independent of perception.",
+  "sources": ["src/submediant/dispersion_meter.py"],
+  "steps": [
+    {
+      "do": "impulse_dispersion",
+      "with": {"relative_floor": 1e-7},
+      "expect": {
+        "cases": {"eq": 9},
+        "phase_error_rad": {"lte": 1e-10},
+        "delay_error_s": {"lte": 1e-12},
+        "magnitude_error": {"lt": 1e-10},
+        "reference_rad": {"lte": 1e-9},
+        "reference_s": {"lte": 1e-6},
+        "unmasked_error_s": {"gt": 0.0001},
+        "pure_range_s": {"lt": 1e-8},
+        "dispersive_range_s": {"gt": 0.00008}
+      }
+    }
+  ]
+}

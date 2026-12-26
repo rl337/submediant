@@ -58,6 +58,8 @@ from . import history
 from .history import HistoryActions
 from . import stages
 from .stages import StagesActions
+from . import dispersion
+from .dispersion import DispersionActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -142,6 +144,7 @@ class Runner:
                  circuits_actions: CircuitsActions,
                  history_actions: HistoryActions,
                  stages_actions: StagesActions,
+                 dispersion_actions: DispersionActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -195,6 +198,7 @@ class Runner:
                         (circuits_actions, circuits.OBSERVATIONS),
                         (history_actions, history.OBSERVATIONS),
                         (stages_actions, stages.OBSERVATIONS),
+                        (dispersion_actions, dispersion.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

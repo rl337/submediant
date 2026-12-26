@@ -7,6 +7,7 @@ import numpy as np
 from scipy.signal import lfilter
 
 from submediant.component_model import RATE, require
+from submediant.dispersion_meter import DispersionMeter
 
 
 def references():
@@ -37,3 +38,45 @@ def validate(coefficient, echo, raw, phase, delay):
     require(phase_error <= 1e-9 and lag_error <= 1e-6, 'Unqualified phase reference')
     raw_error = np.max(abs((raw[:-2]-raw[2:])/(2*dw)-expected[1:-1])) if echo else 0.
     return float(phase_error), float(lag_error), float(raw_error)
+
+
+OBSERVATIONS = {
+    'impulse_dispersion': ('cases', 'phase_error_rad', 'delay_error_s', 'magnitude_error',
+                           'reference_rad', 'reference_s', 'unmasked_error_s',
+                           'pure_range_s', 'dispersive_range_s'),
+}
+
+
+def difference(observed, reference):
+    require(np.array_equal(np.isnan(observed), np.isnan(reference)), 'Changed phase or delay mask')
+    return float(np.nanmax(abs(observed-reference)))
+
+
+class DispersionActions:
+    def __init__(self, meter: DispersionMeter):
+        self.meter = meter
+
+    def impulse_dispersion(self, *, relative_floor: float):
+        impulse = np.eye(1, 512).ravel()
+        errors, controls, adverse = [], [], []
+        pure, dispersive = [], []
+        magnitudes = {}
+        for a, echo, raw, phase, delay in references():
+            controls.append(validate(a, echo, raw, phase, delay))
+            if echo:
+                adverse.append(controls[-1][2])
+            # Independent filter realizations, with identical echoes on each pair.
+            response = np.roll(impulse, 7) if a is None else lfilter([a, 1.], [1., a], impulse)
+            response[16:] += echo*response[:-16]
+            reading = self.meter.measure(response, RATE, len(phase), relative_floor)
+            target = magnitudes.setdefault(echo, reading.magnitude)
+            errors.append((difference(reading.phase_rad, phase), difference(reading.delay_s, delay),
+                           np.max(abs(reading.magnitude-target))))
+            spread = np.nanmax(reading.delay_s)-np.nanmin(reading.delay_s)
+            (pure if a is None else dispersive).append(spread)
+        maximum = np.max(errors, axis=0)
+        return dict(cases=len(errors), phase_error_rad=maximum[0], delay_error_s=maximum[1],
+                    magnitude_error=maximum[2], reference_rad=max(c[0] for c in controls),
+                    reference_s=max(c[1] for c in controls),
+                    unmasked_error_s=min(adverse),
+                    pure_range_s=max(pure), dispersive_range_s=min(dispersive))

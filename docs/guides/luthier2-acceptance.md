@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 295 stages. New claims account for 23 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 296 stages. New claims account for 24 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -1087,6 +1087,26 @@ PedalTravel maps each stroke to a half-depth crossing interval and compares left
 Across 36 synthetic gestures require 78 initial label mismatches, zero remaining mismatches and exact open windows. Retain the MOVE21 refutation because the sum of absolute pad work errors exceeds 1e-10 J on every row, peaking at 603.78 pJ rounded to 0.01 pJ. The undamped high key must lose zero energy to the pad.
 
 **Control** — Compare against the native binary commands and independent half-travel deadlines. Move the capture around frame 1200 and soft shift around 600 by the same offset. The late catch holds only key 61. Sustain starts moving at 1440 and returns from 1920. Quarter depth must never lift a damper. Compare pad work with exact exponential loss over each contact interval.
+
+## Tell a simple delay from a pulse that spreads as it travels
+
+Taloneth · [`taloneth_impulse_dispersion`](../../tests/fixtures/acceptance/dispersion/impulse.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is checking why a virtual instrument can sound softer at the start even though its measured frequency levels agree with a reference. A pulse might simply arrive late, or its low and high components might travel at different speeds and arrive separately. He sends identical short pulses through both kinds of path and adds an echo that cancels certain frequencies. He checks timing only where enough signal survives, so that a missing frequency cannot fool him into changing the instrument’s tuning or attack.
+
+### Implementation
+
+DispersionMeter measures phase and group delay on the first 64 bins of 512-sample impulses at 24 kHz. Compare seven samples of delay with two first-order allpasses. Include both exact and near cancellations. Exclude magnitudes at or below 1e−7 of peak before unwrapping each band and exclude band endpoints from centered differences.
+
+[`dispersion_meter.py`](../../src/submediant/dispersion_meter.py)
+
+### Validation
+
+Across nine cases require identical masks, absolute phase and delay errors within 1e−10 rad and 1e−12 s and maximum magnitude mismatch below 1e−10. Delay spread must stay below 1e−8 s for the delayed impulse and above 80 µs for both allpasses. This is a synthetic timing check, independent of perception.
+
+**Control** — Check pinned diff-apf phase and derived delays against analytical transfer functions within 1e−9 rad and 1e−6 s. Require missing phase at echo bins 16 and 48. Directly differencing unmasked phase must miss by over 100 µs for every echo.
 
 ## Check whether smoothing the pressure rise helps a flute entrance
 
