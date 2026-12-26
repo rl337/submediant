@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_piano_bank",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Reproduce a dry piano oscillator across registers",
+  "description": "Taloneth needs to distinguish changes in the sound of a piano string from mistakes in the way two synthesizers interpret pitch. He supplies the same strike envelopes at three keyboard positions and listens through the dry signal path. Agreement on softer bass and louder treble notes lets him compare the oscillator stage without assuming how a trained system would translate the player\u2019s touch.",
+  "implementation": "Render one second per key at 16 kHz using six damped cosines, first-partial normalization and a continuous pitch drift. Compare signed samples and RMS at identical alignment.",
+  "control": "Use frozen TensorFlow oscillator traces for key 60 at intensity 0.55, then keys 48 and 79 at 0.32 and 0.88. Retain the unnormalized import as the adverse case. No learned weights are involved.",
+  "validation": "On all three keys require waveform error under 5% relative L2 and RMS error below 0.5%. Require the uncorrected import to have more than twice the relative waveform error.",
+  "sources": [
+    "src/submediant/partial_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_bank",
+      "with": {
+        "keys": [
+          60,
+          48,
+          79
+        ]
+      },
+      "expect": {
+        "keys": {
+          "eq": 3
+        },
+        "waveform": {
+          "lt": 0.05
+        },
+        "level": {
+          "lt": 0.005
+        },
+        "improvement": {
+          "gt": 2
+        }
+      }
+    }
+  ]
+}

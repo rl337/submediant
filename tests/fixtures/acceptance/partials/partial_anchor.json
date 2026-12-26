@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_partial_anchor",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep a piano key in tune when importing stiffness",
+  "description": "Taloneth is fitting a virtual piano from a spectrum. Stiffness raises the pitch of a real string above the value predicted for an ideal flexible wire. The first measured peak already contains that shift. If he applies it again, the whole note sounds sharp. He uses the lowest three peaks to predict the remaining ones before accepting the tuning.",
+  "implementation": "Estimate the stretch coefficient from frequency ratios in isolated DDSP-Piano observations. Anchor all six partials to the measured first peak on the calibration key and both held keys.",
+  "control": "Compare with the frozen source coefficient and withheld peaks four to six. Treating the first peak as the unstretched pitch must miss by at least 0.1 cent on each key.",
+  "validation": "For three keys require coefficient error below 1e-6, first frequency within 1e-8 Hz and withheld errors below 0.01 cent.",
+  "sources": [
+    "src/submediant/partial_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "recover_stretch",
+      "with": {
+        "keys": [
+          60,
+          48,
+          79
+        ]
+      },
+      "expect": {
+        "keys": {
+          "eq": 3
+        },
+        "stiffness": {
+          "lt": 1e-06
+        },
+        "first": {
+          "lte": 1e-08
+        },
+        "held_cents": {
+          "lt": 0.01
+        },
+        "naive_cents": {
+          "gte": 0.1
+        }
+      }
+    }
+  ]
+}

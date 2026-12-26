@@ -1,0 +1,76 @@
+{
+  "id": "taloneth_decay_mask",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Detect wrong decay even after fitting residual noise",
+  "description": "Taloneth is judging a virtual piano from notes that fade into background noise. A good fit to that noise could conceal a string that loses energy too quickly or drifts to the wrong pitch. He measures pitch and decay independently and checks whether a deliberately wrong string still stands out after the noise has been fitted. He keeps the treble measurement failure visible so it cannot become a tuning rule.",
+  "implementation": "Track six partials per key from 100 to 900 ms through a 70\u20136500 Hz passband. Fit two real gains to known noise components split at 2 kHz, first with clean reference tones and then with native oscillators.",
+  "control": "Reserve bass and treble keys and separate noise seeds. Compare the correct oscillator against no drift and 0.75/s excess damping. Preserve the original 0.05/s decay limit and identify the key that misses it.",
+  "validation": "Require pitch within 0.15 cent, drift within 0.25 cent/s and gain errors below 1e-6. The decay miss must recur on 79 alone. Both wrong fits must retain 95% of their error and exceed three times the correct fit. Bound calibrated maximum and both adverse minimum RMS errors separately.",
+  "sources": [
+    "src/submediant/partial_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "separate_residual",
+      "with": {
+        "keys": [
+          60,
+          48,
+          79
+        ],
+        "seeds": [
+          37,
+          53,
+          91
+        ],
+        "noise_rms": [
+          0.00015,
+          0.0001,
+          0.00025
+        ]
+      },
+      "expect": {
+        "partials": {
+          "eq": 18
+        },
+        "pitch": {
+          "lt": 0.15
+        },
+        "drift": {
+          "lt": 0.25
+        },
+        "decay": {
+          "gt": 0.05
+        },
+        "worst_key": {
+          "eq": 79
+        },
+        "other_decay": {
+          "lt": 0.05
+        },
+        "gain_error": {
+          "lt": 1e-06
+        },
+        "drift_ratio": {
+          "gte": 3
+        },
+        "damping_ratio": {
+          "gte": 3
+        },
+        "retained": {
+          "gte": 0.95
+        },
+        "correct_rms": {
+          "lt": 0.001
+        },
+        "drift_rms": {
+          "gt": 0.05
+        },
+        "damping_rms": {
+          "gt": 0.03
+        }
+      }
+    }
+  ]
+}

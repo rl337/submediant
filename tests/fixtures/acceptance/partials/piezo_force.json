@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_piezo_force",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate electric grand pickup response from string motion",
+  "description": "Taloneth is changing the tone of an electric grand. A piezo pickup under its bridge senses several directions of string force. If changing its sensitivity also changes the simulated string motion, he could mistake an electrical adjustment for a new hammer or bridge. He checks that the same forces produce the expected pickup output at a setting he has kept aside.",
+  "implementation": "Project vertical, axial and sideways forces from two short-string forte grand notes before stereo panning. Supply the sideways gain separately and compare every sixteenth sample of the first 8192 ticks.",
+  "control": "Use endpoint sensitivities zero and one and hold out 0.37. Require identical input forces across all three original renders and compare with the sideways component omitted. The engine has no gap setting.",
+  "validation": "On both keys require the same force paths, maximum mixed force error below 1e-9 N and at least 0.1% relative error without sideways force.",
+  "sources": [
+    "src/submediant/partial_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "sense_bridge",
+      "with": {
+        "sensitivities": [
+          0,
+          1,
+          0.37
+        ]
+      },
+      "expect": {
+        "keys": {
+          "eq": 2
+        },
+        "fixed": {
+          "eq": true
+        },
+        "peak_n": {
+          "lt": 1e-09
+        },
+        "omitted": {
+          "gt": 0.001
+        }
+      }
+    }
+  ]
+}
