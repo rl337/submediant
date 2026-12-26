@@ -1,0 +1,50 @@
+{
+  "id": "taloneth_pick_load",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish bridge motion from pickup sensitivity",
+  "description": "Taloneth is adjusting a virtual electric guitar. A louder signal could mean the pick pushed the string farther or the magnet that senses it was closer. The support under the string can also move sideways when pushed down. He changes the pick stiffness, string tension and magnet clearance separately and reverses that sideways motion. Comparing force and displacement with magnetic response tells him whether to adjust the support or the pickup.",
+  "implementation": "Apply a one millimetre stroke in a static midpoint model. Measure support and string travel, pick force and normalized change of magnetic flux.",
+  "control": "Compare all sixteen settings with a coupled equilibrium solve and field integration. Require eight lateral reversals, over 0.001 N change for every stiffness and tension pair and over 0.001 flux change for each gap pair with unchanged mechanics.",
+  "validation": "Keep force error below 1e-9 N, displacement error below 1e-12 m and normalized flux error below 1e-9.",
+  "sources": [
+    "src/submediant/pluck_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "load_string",
+      "with": {
+        "stroke_m": 0.001
+      },
+      "expect": {
+        "cases": {
+          "eq": 16
+        },
+        "force": {
+          "lt": 1e-09
+        },
+        "motion": {
+          "lt": 1e-12
+        },
+        "flux": {
+          "lt": 1e-09
+        },
+        "reversals": {
+          "eq": 8
+        },
+        "spring": {
+          "gt": 0.001
+        },
+        "tension": {
+          "gt": 0.001
+        },
+        "clearance": {
+          "gt": 0.001
+        },
+        "invariant": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

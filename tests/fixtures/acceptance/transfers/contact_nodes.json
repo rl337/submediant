@@ -1,0 +1,38 @@
+{
+  "id": "taloneth_contact_nodes",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Recover harmonics hidden by the original plucking hand",
+  "description": "Taloneth is building a virtual string whose player can move a finger along it. A pluck cannot excite a harmonic at a point where that vibration stands still. If he treats a missing harmonic as a property of the wood or string, it will stay silent even when the hand moves. He combines measurements at two positions and compares the predicted harmonics at a third position with an independent measurement to decide which gaps he can safely fill.",
+  "implementation": "Estimate signed string response from two simulated spectra, excluding contact weights below 0.05. Predict a third contact from the recovered bins.",
+  "control": "Use independently integrated contact patches and projected audio. Applying another hand to the first spectrum must exceed 0.2 relative error.",
+  "validation": "Require missing modes 4, 8, 12, 16, 20 and 24 initially and only 20 together. Relative errors across the 23 observable modes and the five recovered modes must each be below 1e-8.",
+  "sources": [
+    "src/submediant/pluck_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "move_contact",
+      "with": {
+        "floor": 0.05
+      },
+      "expect": {
+        "missing": {
+          "eq": true
+        },
+        "unresolved": {
+          "eq": true
+        },
+        "held": {
+          "lt": 1e-08
+        },
+        "nodes": {
+          "lt": 1e-08
+        },
+        "double": {
+          "gt": 0.2
+        }
+      }
+    }
+  ]
+}

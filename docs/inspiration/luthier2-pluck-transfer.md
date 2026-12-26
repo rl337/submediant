@@ -57,3 +57,49 @@ comparisons and sensitivity controls. They cannot measure production improvement
   `e08b57499103f863699e5f824425b52ea7259679373cbd32ba4f11e4944d8505`
   and `475d51749d35525dbdf85533ea350ad20cd3855421aa2f0f9d2ee83344703fc5`.
   Only JUCE min, max and limit helpers are replaced by standard C++.
+
+## Results and scope
+
+[Protocol](https://github.com/rl337/submediant/commit/fd10960a20b31caab3a2ee3628dd9e930a78056c)
+and [independent targets](https://github.com/rl337/submediant/commit/4aa1abb95f72715e26308d233d4a4afedbca8f52)
+precede the [native services](../../src/submediant/pluck_transfer.py).
+All are opt-in, owned by PluckTransferConfig, outside equipment playback.
+
+* **XS03 verified**. PluckResponse uses masked least squares with signed
+  sine and rectangular contact weights. The first reference lost modes
+  4, 8, 12, 16, 20 and 24. Together only 20 remained unknown. Held error
+  was 9.47e-15 overall on identifiable modes and 2.32e-14 on restored nodes,
+  versus 0.894 overall for double coloring. A common null still needs an
+  independent hand. The simulation assumes exact geometry and no noise.
+* **P04a verified**. PickEquilibrium combines projected compliances and
+  PoleFlux differences the two pole faces. Over 16 rows maximum force,
+  motion and flux errors were 4.45e-16 N or less, 3.26e-19 m or less and
+  1.91e-16 or less. All eight lateral reversals survived. Minimum absolute
+  paired changes were 0.0386 N for stiffness, 0.0657 N for tension and
+  0.0420 for gap, with zero gap-induced motion change. This isolates a
+  static mechanism. Dynamic pick slip and tension modulation remain outside it.
+* **IR31 verified**. MovingString uses Newton cubic interpolation with
+  delay slew .001 per sample, previous tap weight 1/3, gain .999 and
+  feedback .9995. Stationary and both moving reference RMS exceeded .220.
+  The captures exercise host movement with no retrigger. The generic loop
+  receives a trajectory from the caller and retains no cross-note state.
+
+| Position (m) | Full relative error | Suffix error | Fixed host suffix error |
+| --- | ---: | ---: | ---: |
+| .55 | 2.798e-5 | 2.960e-5 | 1.00629 |
+| .72 held | 2.697e-5 | 2.848e-5 | .97844 |
+
+## Replay
+
+The [archived host, independent solvers and report](https://github.com/rl337/submediant/tree/85f75c2efda76b523756784790ba9a9aa411bfbb/scripts/transfer)
+retain per-row comparisons. At that revision compile host.cpp and the
+upstream GayageumString.cpp using g++ 14.2 with C++17, O2, both source
+directories on the include path and the two pinned source files above.
+Binary stdout contains three consecutive little-endian float32 traces
+(fixed, .55, .72) in string.f32. Run control.py from repository root with
+Python 3.13.18, NumPy 2.5.5, SciPy 1.18.1 and one OpenBLAS thread.
+Both outputs repeated byte for byte. Run report.py with src and tests on
+the Python path. The [three stories](../../tests/fixtures/acceptance/transfers)
+use [hash-checked observations](../../tests/fixtures/transfers) through
+[the adapter](../../tests/acceptance/transfers.py). The isolated pluck
+captures are internal comparison data.

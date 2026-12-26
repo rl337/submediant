@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_anjok_move",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Move a gayageum bridge while a pluck rings",
+  "description": "Taloneth is modeling a gayageum, a Korean zither with an adjustable bridge under each string. Moving that bridge changes the vibrating length. Retuning only at the next pluck would leave a ringing note at its old pitch. He compares the sound during two bridge moves with the same moves in a reference synthesizer to decide whether his model follows the change while preserving the ringing string.",
+  "implementation": "Pluck at 220 Hz and move the bridge after 1024 samples. Compare two delay sweeps with direct GayageumSynth captures including a reserved 0.72 m setting.",
+  "control": "Require each reference tail to differ from the unmoved host by over 0.05 relative error and all reference RMS levels above 0.001.",
+  "validation": "Keep relative waveform error below 0.01 across both whole clips and both post-move tails without level or time adjustment.",
+  "sources": [
+    "src/submediant/pluck_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "move_anjok",
+      "with": {
+        "positions": [
+          0.55,
+          0.72
+        ]
+      },
+      "expect": {
+        "settings": {
+          "eq": 2
+        },
+        "full": {
+          "lt": 0.01
+        },
+        "tail": {
+          "lt": 0.01
+        },
+        "fixed": {
+          "gt": 0.05
+        },
+        "rms": {
+          "gt": 0.001
+        }
+      }
+    }
+  ]
+}

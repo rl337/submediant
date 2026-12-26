@@ -148,3 +148,10 @@ Four numerical fixtures and 23 instrument comparisons remain before
 retries. IR80 is one of these. The grand engine senses force beneath
 the bridge, so [P80b](luthier2-piano-partials.md) tests a distinct
 pickup question and does not close IR80.
+
+Batch 19 closed [IR30](luthier2-string-release.md) and
+[IR31](luthier2-pluck-transfer.md). The pinned GuitarPhys Rust host supplied
+release and fret contact observations, with no audio comparison. The isolated
+GayageumSynth string supplied two bridge moves and a stationary control at
+fixed damping. Neither comparison tests a complete plugin. Four numerical
+fixtures and 21 instrument comparisons remain before retries.
