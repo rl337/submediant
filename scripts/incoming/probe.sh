@@ -20,8 +20,8 @@ sed -e '15a void tap(double,double,double,double,double,double,double,double);' 
 base=dec7828bb17822aa3d16089fbd4f3302c4fe4e70
 git show "$base:scripts/luthier2_jet_forecast.cc" | sed -e '/^#include "crossings.inc"/,$d' \
     -e 's/std::array<double,cutoff> prefix{}/std::array<double,cutoff> jet{}, incoming{}, balance{}, next{}, other{}, flow{}, area{}/' | sed -e 's/double ramp) {/double ramp, int duration) {/' -e 's/i<count;/i<duration;/' >"$out/host.cc"
-git show "$base:scripts/luthier2_lag_reference.cc" | sed -n '/^void measure(/,/^}/p' >| sed -e 's/double ramp) {/double ramp, int duration) {/' -e 's/i<count;/i<duration;/' >"$out/host.cc"
-cat >| sed -e 's/double ramp) {/double ramp, int duration) {/' -e 's/i<count;/i<duration;/' >"$out/host.cc" <<'CPP'
+git show "$base:scripts/luthier2_lag_reference.cc" | sed -n '/^void measure(/,/^}/p' >>"$out/host.cc"
+cat >>"$out/host.cc" <<'CPP'
 using Prefix = std::array<double,cutoff>;
 const long double omega = 2*std::acos(-1.L)*1310/48000;
 

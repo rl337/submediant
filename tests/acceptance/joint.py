@@ -24,6 +24,7 @@ BASE_CLOCKS = ('output', 'matched', 'previous', 'unchanged', 'incumbent', 'modal
 class Attack:
     take: Take
     reading: FeedbackReading
+    incoming: FeedbackReading | None = None
 
 
 def validate_reading(reading, jet, pressure, balance):
@@ -43,16 +44,19 @@ class JointActions:
         self.history, self.clocks, self.junction = history, clocks, junction
         self.signature, self.correction = signature, correction
 
-    def observations(self, aim_um):
+    def observations(self, aim_um, directional=False):
         old = {(r.take.seed, r.take.ramp_ms): r for r in self.history.observations(aim_um)}
         fresh = {}
-        for name, first, start, count in [('re25', 1501, 18.75, 5), ('re26', 1601, 16.25, 6)]:
+        grids = [('re25', 1501, 18.75, 5), ('re26', 1601, 16.25, 6)]
+        if directional:
+            grids = [('re29', 1701, 18.875, 5), ('re30', 1801, 16.375, 6)]
+        for name, first, start, count in grids:
             seeds = range(first, first+64)
             ramps = [start+8*i for i in range(count)]
             require(all(s not in seeds and t not in ramps for s, t in (*old, *fresh)), 'Reused input')
             fresh.update(dict.fromkeys(product(seeds, ramps), name))
         measurements, errors = [], []
-        raw = capture('re25-re26')
+        raw = capture('re29-re30' if directional else 're25-re26')
         require(len(raw) == 4938, 'Incomplete joint capture')
         for aim, seed, ramp, jet, bore, velocity, pressure, balance, *scans in raw:
             if aim != aim_um:
@@ -66,6 +70,14 @@ class JointActions:
             reading = self.junction.read(windows(np.asarray(bore)[:, [2, 3, 1]]),
                                          windows(values[:, [2, 3, 1]]))
             errors.append(validate_reading(reading, velocity, pressure, balance))
+            incoming = None
+            if directional:
+                moments, reference, *scans = scans
+                require(np.shape(moments) == (6, 4) and np.isfinite(moments).all(),
+                        'Invalid face measurements')
+                incoming = self.junction.read(windows(np.asarray(moments)[:, [2, 3, 1]]),
+                                              windows(values[:, [2, 3, 1]]))
+                errors.append(validate_reading(incoming, velocity, reference, 0.))
             if key in old:
                 previous = old.pop(key)
                 take = previous.take
@@ -74,7 +86,7 @@ class JointActions:
             else:
                 target, margin = self.history._dry(scans)
                 take = Take(fresh.pop(key), seed, ramp, margin, signature, np.asarray(velocity[:2]), target)
-            measurements.append(Attack(take, reading))
+            measurements.append(Attack(take, reading, incoming))
         require(not old and not fresh, 'Missing pressure observations')
         measurements.sort(key=lambda r: (r.take.grid, r.take.ramp_ms, r.take.seed))
         takes = [a.take for a in measurements]
@@ -91,7 +103,7 @@ class JointActions:
         return measurements, metrics
 
     def baseline(self, aim_um, training, pool, fresh, signed):
-        rows, metrics = self.observations(aim_um)
+        rows, metrics = self.observations(aim_um, fresh in ("re29", "re30"))
         train = [r for r in rows if r.take.grid in training]
         held = [r for r in rows if r.take.grid in pool or r.take.grid == fresh]
         require({r.take.grid for r in train} == set(training)
@@ -120,6 +132,13 @@ class JointActions:
             groups['pool'] = np.arange(len(held))
         for name, indices in groups.items():
             metrics.update(summarize('base_'+name, predictions, target[split:], indices, BASE_CLOCKS))
+        if train[0].incoming is not None:
+            fit = self.predictor.fit(ramps[:split].copy(), [r.reading for r in train],
+                                     residual.copy(), phase=signed, penalty=float(signed))
+            change = self.predictor.predict(fit, ramps[split:].copy(), [r.reading for r in held])
+            predictions['net'] = predictions['unchanged']+change
+            for name, indices in groups.items():
+                metrics.update(summarize('net_'+name, predictions, target[split:], indices, ('net',)))
         return metrics, predictions, groups, train, held, residual, target[split:]
 
     def forecast_feedback(self, *, aim_um: int, training: list, pool: list, fresh: str, signed: bool):
