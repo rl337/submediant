@@ -1,0 +1,207 @@
+{
+  "id": "taloneth_shaft_clearance",
+  "archive": "luthier2_stroke",
+  "persona": "taloneth",
+  "title": "Check stick clearance throughout a drum stroke",
+  "description": "Taloneth is choosing a hi-hat stand height for a drummer playing the snare at the same time. The sticks cross when seen from above, yet one may pass safely over the other. He checks four heights with the hands crossed and again with each hand directly behind its drum. He needs to know when to change the layout to avoid a collision and how far the wrists must travel.",
+  "implementation": "StickGeometry finds the closest points of two horizontal Shaft segments in plan and the minimum vertical separation over a linear descent lasting 1200 frames. The 300 mm sticks have 7 mm radii. Use half the hi-hat shaft bearing as the prescribed torso yaw.",
+  "control": "A plan view flags all four crossings. Check midpoint separation for crossed paths and 180 mm lateral spacing otherwise. The smaller of stand height and 40 mm sets the minimum vertical gap.",
+  "validation": "At 8, 14, 20 and 60 mm stand heights match clearance, both wrist travels and yaw within 1e−9 m or rad. Only the crossed 8 mm case overlaps. Touching at 14 mm is clear. This removes three false alarms on fixed vertical approaches and excludes arm collisions.",
+  "sources": [
+    "src/submediant/stick_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "shaft_sweep",
+      "with": {
+        "crossed": false,
+        "stand_mm": 8
+      },
+      "expect": {
+        "projected": {
+          "eq": false
+        },
+        "overlap": {
+          "eq": false
+        },
+        "clearance_error_m": {
+          "lte": 1e-09
+        },
+        "travel_error_m": {
+          "lte": 1e-09
+        },
+        "yaw_error_rad": {
+          "lte": 1e-09
+        }
+      }
+    },
+    {
+      "do": "shaft_sweep",
+      "with": {
+        "crossed": false,
+        "stand_mm": 14
+      },
+      "expect": {
+        "projected": {
+          "eq": false
+        },
+        "overlap": {
+          "eq": false
+        },
+        "clearance_error_m": {
+          "lte": 1e-09
+        },
+        "travel_error_m": {
+          "lte": 1e-09
+        },
+        "yaw_error_rad": {
+          "lte": 1e-09
+        }
+      }
+    },
+    {
+      "do": "shaft_sweep",
+      "with": {
+        "crossed": false,
+        "stand_mm": 20
+      },
+      "expect": {
+        "projected": {
+          "eq": false
+        },
+        "overlap": {
+          "eq": false
+        },
+        "clearance_error_m": {
+          "lte": 1e-09
+        },
+        "travel_error_m": {
+          "lte": 1e-09
+        },
+        "yaw_error_rad": {
+          "lte": 1e-09
+        }
+      }
+    },
+    {
+      "do": "shaft_sweep",
+      "with": {
+        "crossed": false,
+        "stand_mm": 60
+      },
+      "expect": {
+        "projected": {
+          "eq": false
+        },
+        "overlap": {
+          "eq": false
+        },
+        "clearance_error_m": {
+          "lte": 1e-09
+        },
+        "travel_error_m": {
+          "lte": 1e-09
+        },
+        "yaw_error_rad": {
+          "lte": 1e-09
+        }
+      }
+    },
+    {
+      "do": "shaft_sweep",
+      "with": {
+        "crossed": true,
+        "stand_mm": 8
+      },
+      "expect": {
+        "projected": {
+          "eq": true
+        },
+        "overlap": {
+          "eq": true
+        },
+        "clearance_error_m": {
+          "lte": 1e-09
+        },
+        "travel_error_m": {
+          "lte": 1e-09
+        },
+        "yaw_error_rad": {
+          "lte": 1e-09
+        }
+      }
+    },
+    {
+      "do": "shaft_sweep",
+      "with": {
+        "crossed": true,
+        "stand_mm": 14
+      },
+      "expect": {
+        "projected": {
+          "eq": true
+        },
+        "overlap": {
+          "eq": false
+        },
+        "clearance_error_m": {
+          "lte": 1e-09
+        },
+        "travel_error_m": {
+          "lte": 1e-09
+        },
+        "yaw_error_rad": {
+          "lte": 1e-09
+        }
+      }
+    },
+    {
+      "do": "shaft_sweep",
+      "with": {
+        "crossed": true,
+        "stand_mm": 20
+      },
+      "expect": {
+        "projected": {
+          "eq": true
+        },
+        "overlap": {
+          "eq": false
+        },
+        "clearance_error_m": {
+          "lte": 1e-09
+        },
+        "travel_error_m": {
+          "lte": 1e-09
+        },
+        "yaw_error_rad": {
+          "lte": 1e-09
+        }
+      }
+    },
+    {
+      "do": "shaft_sweep",
+      "with": {
+        "crossed": true,
+        "stand_mm": 60
+      },
+      "expect": {
+        "projected": {
+          "eq": true
+        },
+        "overlap": {
+          "eq": false
+        },
+        "clearance_error_m": {
+          "lte": 1e-09
+        },
+        "travel_error_m": {
+          "lte": 1e-09
+        },
+        "yaw_error_rad": {
+          "lte": 1e-09
+        }
+      }
+    }
+  ]
+}

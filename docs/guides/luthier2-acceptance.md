@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-129 executable stages cover specific behaviors from 96 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+138 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.
 
@@ -868,6 +868,46 @@ Require exact identity comparisons, preserved profiles and identical native and 
 
 **Control** — Repeating the original must preserve all identities. A description edit must separate requests and candidates without changing the body profile or samples. A pluck change must separate both.
 
+## Keep a synthesized tone consistent across audio buffers
+
+Taloneth · [`taloneth_partitioned_tone`](../../tests/fixtures/acceptance/feedback/partitioned_tone.json) · [AIR09 — Keep feedback stable across audio blocks](../inspiration/luthier2-feedback.md) · `luthier2_feedback`
+
+### Description
+
+Taloneth is checking whether a musician who changes the size of the audio buffers to reduce playing delay will accidentally change the sound of a synthesizer. One oscillator bends the wave of another and also feeds part of its own recent signal back into itself. If that memory disappears whenever the computer asks for more sound, the balance of frequencies can change. He splits the same tone into large, small and irregular buffers, checks that the waves stay identical and measures how the surrounding frequencies change when he deliberately clears the memory or makes the level jump in steps.
+
+### Implementation
+
+OperatorPair streams a carrier at bin 223 and a modulator at bin 31 over 4096 frames. Its state retains two earlier modulator outputs weighted at 0.25 cycles each. Gain moves between 1/16 and 3/16 over alternating 64-frame ramps, advancing before each sample. Measure rectangular DFT power at offsets ±31 and ±62 relative to carrier power.
+
+[`feedback.py`](../../src/submediant/feedback.py)
+
+### Validation
+
+Require byte-identical state and output paths across all four request patterns, lower mean absolute ratio error than the cleared control and less than 0.001 dB error per pattern against the pinned reference. Match both the direct wave and the uninterrupted feedback recurrence within 1e−10 per sample. Match control, continuous and held ratios to the nearest millionth of a dB from dec7828. This covers one isolated route with local parameters.
+
+**Control** — Compare with the archived Pajupilli algorithm 5 branch from operator 6 to 5 at 066976b. An independent recurrence clears history on each request. With feedback disabled, evaluate both sines directly. Hold gain at each ramp endpoint to isolate the effect of interpolation.
+
+## Choose whether a repeated note restarts its wave
+
+Taloneth · [`taloneth_phase_retrigger`](../../tests/fixtures/acceptance/feedback/phase_retrigger.json) · [AIR09 — Keep feedback stable across audio blocks](../inspiration/luthier2-feedback.md) · `luthier2_feedback`
+
+### Description
+
+Taloneth is helping a keyboard player choose how repeated notes should begin. A synthesizer can restart its wave at the same point on every key press for a consistent attack, or let it keep moving while the player rests. He plays a steady tone, mutes it for two different lengths of time and checks where the wave resumes in each mode. This tells him whether the player can rely on the restart setting when the rhythm changes.
+
+### Implementation
+
+Stream 64 frames from OperatorPair with an isolated carrier advancing 223/4096 cycles per frame. Discard output during the gap. Call retrigger and read the carrier phase and first audible sample.
+
+[`feedback.py`](../../src/submediant/feedback.py)
+
+### Validation
+
+Allow less than 1e−12 cycle of phase error and less than 1e−12 absolute sample error after each gap in both modes. Only the fixed-level unmodulated carrier is tested.
+
+**Control** — Free-running phases follow elapsed frames modulo one cycle. Restarted phases must be zero. Compare the resumed sample with the sine of the independently calculated phase.
+
 ## Check whether the direction of a puff predicts a flute entrance
 
 Taloneth · [`taloneth_jet_direction`](../../tests/fixtures/acceptance/forecast/jet_direction.json) · [RE14 RE15 — Predict onset from early air motion](../inspiration/luthier2-jet-forecast.md) · `luthier2_jet_forecast`
@@ -1327,6 +1367,26 @@ PianoStringScale.properties returns density and bending stiffness. Subtract two 
 Match eighth-partial stretches of 1.545, 4.873 and 11.849 cents rounded to millicents. Limit pitch error to 0.0001 cent and density error to 1e−12 kg/m. Exclude bending loss, axial transfer and listening judgments.
 
 **Control** — Keep line mass at 25 g/m. Use the pinned second-difference dispersion at 131072 cells and the frozen XK04 stretch values at three core diameters.
+
+## Check when a pedal closes a pair of hi-hat cymbals
+
+Taloneth · [`taloneth_moving_rims`](../../tests/fixtures/acceptance/hats/moving_rims.json) · [HIT08 — Let two cymbal rims collide](../inspiration/luthier2-hats.md) · `luthier2_hats`
+
+### Description
+
+Taloneth is checking whether a virtual drum kit can use a drummer’s foot movement to time a hi-hat accent. Pressing the pedal brings the upper cymbal down, but the lower cymbal may still be moving after the last beat. Ignoring that motion could make a soft closure seem forceful or trigger an accent when the rims never touch. He repeats the pedal movement while the lower rim rests, approaches or moves away. He checks when the rims meet and how much momentum they exchange, including two gestures that should produce no impact. This tells him whether the collision model can distinguish those gestures before he uses it to drive sound.
+
+### Implementation
+
+RimContact.motion advances two free rims by velocity Verlet for 30 ms at 96 kHz, with positive speeds downward. The initial gap is 4 mm and the effective masses are 40 and 60 g. The elastic force is 8 million times positive compression in metres raised to 1.5, in newtons. The adapter measures force timing, integrated force and momentum from the trajectory.
+
+[`rim_contact.py`](../../src/submediant/rim_contact.py)
+
+### Validation
+
+Require relative changes in reference duration and impulse below 1e−6 and elastic impulse errors below 1e−6. All five impacts must separate, begin within 1 ms of prediction and transfer impulse within 5%. Additionally check contact duration within two frames to catch wrong stiffness and verify both changes in momentum at every frame against integrated force within 1e−12 N s. Two open gestures must have zero force throughout. Limit momentum drift to 1e−12 N s on all seven trajectories. This tests elastic point contact alone, without stick impact, air, tilt or sound rendering.
+
+**Control** — Use gap divided by closing speed for first contact. Integrate relative compression with reduced mass using DOP853 at 20 and 10 µs maximum steps. Check both impulses against twice reduced mass times closing speed. The lower rim changes direction at fixed upper speed. An injected solver ignoring lower speed must fail in test_hats.
 
 ## Explain a false start in a breathy flute note
 
@@ -2328,6 +2388,86 @@ For all twelve A01 patterns require the selected absorption to nine decimals, ma
 
 **Control** — Compare with a single onset per chord. Counting individual attacks should give different wall gains above 100 ms. Single-onset controls must agree in both selectors.
 
+## Check the drumstick after a hit
+
+Taloneth · [`taloneth_checked_tip`](../../tests/fixtures/acceptance/stick/checked_tip.json) · [MOVE05 — Check the stick after the first hit](../inspiration/luthier2-rebound.md) · `luthier2_rebound`
+
+### Description
+
+Taloneth is planning a drum roll. A drummer can let the stick bounce or tighten the grip after it leaves the drumhead. Bringing the stick back sooner might help fit the next note into the roll, but a weaker second hit could spoil the accent. Taloneth compares those choices at three striking speeds while keeping the first impact identical.
+
+### Implementation
+
+TipFlight advances a 40 g tip at 24 kHz with restitution 0.6, downward drive 24 m/s² and drag of 0 or 12 per second after impact. Measure height, return time, both contact impulses and grip impulse up to the apex.
+
+[`stick_motion.py`](../../src/submediant/stick_motion.py)
+
+### Validation
+
+At 1, 2 and 3 m/s match time within one frame, height within 1 µm and each impulse within 1 µN s. Require unchanged first impulse, lower apex, earlier return, smaller second impulse and less timing error than the free prediction in each checked case. This is a fixed plane bound without hand or head motion.
+
+**Control** — Check free flight against a parabola. For the checked flight solve the continuous linear drag equation and find its next zero after the apex. Predict grip impulse from mass times drag rate times apex height.
+
+## Distinguish a rimshot from two simultaneous strikes
+
+Taloneth · [`taloneth_rim_arrival`](../../tests/fixtures/acceptance/stick/rim_arrival.json) · [MOVE04 MOVE06 MOVE07 — Check clearance along an entire stroke](../inspiration/luthier2-stroke.md) · `luthier2_stroke`
+
+### Description
+
+Taloneth is arranging an accent on a snare. One stick can reach the rim and head together, or a second stick can hit the rim at the same instant. That difference determines whether the other hand is free for the next note. He varies the strike position and shaft angle to find when the rim would intercept the stick first and checks how the contact patch excites the drumhead.
+
+### Implementation
+
+StickGeometry.rim_delay compares a radial shaft moving at 2 m/s with a rim 5.4 mm above a head of radius 180 mm. MembraneProjection projects a circular patch of radius 5% onto four angular orders with two radial roots each.
+
+[`stick_motion.py`](../../src/submediant/stick_motion.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py)
+
+### Validation
+
+Match every signed delay to the rounded frame and distinguish one from two sticks even at zero delay. Match all eight signed mode pairs within 1e−8 at each slope and distance. The 18 cases predict nominal intersections before reaction forces.
+
+**Control** — Compare with frozen plane intersection times at 24 kHz and order-20 disk quadrature. Explicit triggers alone miss all nine one-stick rim events. Repeat each approach with a separate coincident rim command.
+
+## Check stick clearance throughout a drum stroke
+
+Taloneth · [`taloneth_shaft_clearance`](../../tests/fixtures/acceptance/stick/shaft_clearance.json) · [MOVE04 MOVE06 MOVE07 — Check clearance along an entire stroke](../inspiration/luthier2-stroke.md) · `luthier2_stroke`
+
+### Description
+
+Taloneth is choosing a hi-hat stand height for a drummer playing the snare at the same time. The sticks cross when seen from above, yet one may pass safely over the other. He checks four heights with the hands crossed and again with each hand directly behind its drum. He needs to know when to change the layout to avoid a collision and how far the wrists must travel.
+
+### Implementation
+
+StickGeometry finds the closest points of two horizontal Shaft segments in plan and the minimum vertical separation over a linear descent lasting 1200 frames. The 300 mm sticks have 7 mm radii. Use half the hi-hat shaft bearing as the prescribed torso yaw.
+
+[`stick_motion.py`](../../src/submediant/stick_motion.py)
+
+### Validation
+
+At 8, 14, 20 and 60 mm stand heights match clearance, both wrist travels and yaw within 1e−9 m or rad. Only the crossed 8 mm case overlaps. Touching at 14 mm is clear. This removes three false alarms on fixed vertical approaches and excludes arm collisions.
+
+**Control** — A plan view flags all four crossings. Check midpoint separation for crossed paths and 180 mm lateral spacing otherwise. The smaller of stand height and 40 mm sets the minimum vertical gap.
+
+## Trace each drum contact back to a hand command
+
+Taloneth · [`taloneth_tap_ancestry`](../../tests/fixtures/acceptance/stick/tap_ancestry.json) · [MOVE04 MOVE06 MOVE07 — Check clearance along an entire stroke](../inspiration/luthier2-stroke.md) · `luthier2_stroke`
+
+### Description
+
+Taloneth hears two closely spaced drum hits and wants to decide how many hand movements to schedule. Two deliberate strokes can sound at the same times as a single stroke that rebounds. Treating each bounce as a new command could occupy a hand needed elsewhere. He compares a single hit, a grace note and accent, two independent hits, a double bounce and two kinds of buzz roll.
+
+### Implementation
+
+StickContacts carries TipFlight state across 127 and 512 frame blocks at 24 kHz. Commands give hand, initial frame, incoming speed in m/s and drive length in frames. A 40 g tip rebounds at 60% speed under 24 m/s² downward drive with no drag.
+
+[`stick_motion.py`](../../src/submediant/stick_motion.py)
+
+### Validation
+
+Require identical block results and exact frames, gaps, overlap of adjacent 480-frame windows, contact counts and command indices in six cases. Match impulses within 1 µN s. Overlap measures timing only. The four-hit buzz and the staggered eight-hit roll must preserve their different origins.
+
+**Control** — One contact per command misses three rolls. For speed v, contact n starts at rounded offset 3000v(1−0.6ⁿ) before the drive cutoff and has impulse 0.064v × 0.6ⁿ N s. Compare every contact with this geometric series.
+
 ## Join two pitches without a second pick
 
 Taloneth · [`taloneth_cedar_linked_attack`](../../tests/fixtures/acceptance/strings/cedar_linked_attack.json) · [MOVE16 XS05 — Join notes without repicking](../inspiration/luthier2-legato.md) · `luthier2_legato`
@@ -2488,6 +2628,46 @@ Require all 714 pairs across 92 conditions to agree within 1e−10 m/s. Every ro
 
 **Control** — Use independent hiss-on means and RMS speeds. Within each aim and ramp, rotate the breaths by one position and compare with the average dry signature. Keep separate totals for each grid and aim.
 
+## Keep an organ tone turning across overlapping keys
+
+Taloneth · [`taloneth_tonewheel_contacts`](../../tests/fixtures/acceptance/wheel/tonewheel_contacts.json) · [AIR08 — Share rotating tone sources](../inspiration/luthier2-wheel.md) · `luthier2_wheel`
+
+### Description
+
+Taloneth is testing a virtual organ for a player who holds one key while tapping another. Inside the organ, spinning wheels generate tones even when no keys are down. At the ends of the keyboard two keys can connect to the very same wheel. Restarting that wheel for the second key could make the held tone fade unexpectedly. A little sound also leaks in from a neighboring wheel, whose pitch depends on where it sits. Taloneth varies the delay between keys and checks both sounds against uninterrupted rotation through the overlap and release. This tells him whether the player can rely on a steady held tone.
+
+### Implementation
+
+TonewheelBank reads 24 wheels at 24 kHz, starting at 110 Hz and ascending in equal semitones. Drawbar offsets of −12, 0 and 12 fold by octave into slots 12–35. The leakage donor is seven slots ahead cyclically. Mix gains 1 and 0.7 with 0.02 leakage per contact. Open the second gate at frame 11, 43 or 127 and close it 512 frames later.
+
+[`tonewheel.py`](../../src/submediant/tonewheel.py)
+
+### Validation
+
+Match six carrier and donor addresses. At ages 0, 31 and 511 frames per gate beat reset in all 18 overlaps, with errors below 1e−9 rad and 1e−9 dB. Match reset peaks to a microradian and a millionth of a dB. Keep both complex signals within 1e−9 of the analytical sum across every frame, including release. This checks a synthetic bus before any organ effects.
+
+**Control** — Use fixed wiring addresses and direct complex exponentials at absolute time. Restarting the second tone and its donor on contact gives the archived phase and level errors. Moving the donor to the next pitch would give the wrong route even at unchanged level.
+
+## Distinguish a shared organ drive from a wobbling wheel
+
+Taloneth · [`taloneth_tonewheel_ripple`](../../tests/fixtures/acceptance/wheel/tonewheel_ripple.json) · [AIR08 — Share rotating tone sources](../inspiration/luthier2-wheel.md) · `luthier2_wheel`
+
+### Description
+
+Taloneth is deciding how to imitate the slight pitch drift of an aging electric organ. Its spinning wheels generate different pitches. If the drive speeds up and slows down, several tones should move together, while a fault on one wheel should leave other tones alone. A model that applies one wobble everywhere could make a whole chord sway when the player expects a single unsteady note. Taloneth compares two distant wheels under both faults and checks how closely their timing changes follow each other before choosing which controls to offer.
+
+### Implementation
+
+TonewheelBank integrates sinusoidal speed ripple at sample midpoints over one second at 24 kHz. Read wheels 12 and 35 without leakage. Subtract uniform phase after unwrapping. Use 0.015 rad phase amplitude on both wheels.
+
+[`tonewheel.py`](../../src/submediant/tonewheel.py)
+
+### Validation
+
+Require correlation above 0.999 for the common 5 Hz drive and absolute correlation below 0.001 for 3 Hz and 7 Hz local faults. Each deviation must have standard deviation over 0.001 rad and differ from the analytical ripple by less than 1e−7 rad. This isolates timing and excludes pickup amplitude changes.
+
+**Control** — Compare the measured phase deviations with integrated sine curves at the commanded rates. Varying the two rates independently catches an implementation that always applies the same drive to both wheels.
+
 ## Measure the effect of sealing the middle hole
 
 Taloneth · [`taloneth_fingered_bore`](../../tests/fixtures/acceptance/wind/fingered_bore.json) · [AIR01 — Change fingering without rescaling the tube](../inspiration/luthier2-holes.md) · `luthier2_holes`
@@ -2590,8 +2770,4 @@ WIND01 predicts three strict peaks between 20 and 1100 Hz. Check all peak bins a
 
 ## Archive entries awaiting a first stage
 
-- [ ] [AIR08 — Share rotating tone sources](../inspiration/luthier2-wheel.md) · `luthier2_wheel`
-- [ ] [HIT08 — Let two cymbal rims collide](../inspiration/luthier2-hats.md) · `luthier2_hats`
-- [ ] [AIR09 — Keep feedback stable across audio blocks](../inspiration/luthier2-feedback.md) · `luthier2_feedback`
-- [ ] [MOVE05 — Check the stick after the first hit](../inspiration/luthier2-rebound.md) · `luthier2_rebound`
-- [ ] [MOVE04 MOVE06 MOVE07 — Check clearance along an entire stroke](../inspiration/luthier2-stroke.md) · `luthier2_stroke`
+Every historical entry has a first stage. See the [partial migration checklist](luthier2-partial-migrations.md) for outstanding comparisons.

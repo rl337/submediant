@@ -1,0 +1,168 @@
+{
+  "id": "taloneth_moving_rims",
+  "archive": "luthier2_hats",
+  "persona": "taloneth",
+  "title": "Check when a pedal closes a pair of hi-hat cymbals",
+  "description": "Taloneth is checking whether a virtual drum kit can use a drummer’s foot movement to time a hi-hat accent. Pressing the pedal brings the upper cymbal down, but the lower cymbal may still be moving after the last beat. Ignoring that motion could make a soft closure seem forceful or trigger an accent when the rims never touch. He repeats the pedal movement while the lower rim rests, approaches or moves away. He checks when the rims meet and how much momentum they exchange, including two gestures that should produce no impact. This tells him whether the collision model can distinguish those gestures before he uses it to drive sound.",
+  "implementation": "RimContact.motion advances two free rims by velocity Verlet for 30 ms at 96 kHz, with positive speeds downward. The initial gap is 4 mm and the effective masses are 40 and 60 g. The elastic force is 8 million times positive compression in metres raised to 1.5, in newtons. The adapter measures force timing, integrated force and momentum from the trajectory.",
+  "control": "Use gap divided by closing speed for first contact. Integrate relative compression with reduced mass using DOP853 at 20 and 10 µs maximum steps. Check both impulses against twice reduced mass times closing speed. The lower rim changes direction at fixed upper speed. An injected solver ignoring lower speed must fail in test_hats.",
+  "validation": "Require relative changes in reference duration and impulse below 1e−6 and elastic impulse errors below 1e−6. All five impacts must separate, begin within 1 ms of prediction and transfer impulse within 5%. Additionally check contact duration within two frames to catch wrong stiffness and verify both changes in momentum at every frame against integrated force within 1e−12 N s. Two open gestures must have zero force throughout. Limit momentum drift to 1e−12 N s on all seven trajectories. This tests elastic point contact alone, without stick impact, air, tilt or sound rendering.",
+  "sources": [
+    "src/submediant/rim_contact.py"
+  ],
+  "steps": [
+    {
+      "do": "close_rims",
+      "with": {
+        "upper_m_s": 0.25,
+        "lower_m_s": 0,
+        "gap_m": 0.004,
+        "upper_kg": 0.04,
+        "lower_kg": 0.06,
+        "stiffness": 8000000,
+        "rate_hz": 96000,
+        "frames": 2880
+      },
+      "expect": {
+        "contact": {"eq": true},
+        "reference_refinement": {"lt": 1e-06},
+        "elastic_error": {"lt": 1e-06},
+        "first_error_s": {"lte": 0.001},
+        "impulse_error": {"lte": 0.05},
+        "duration_error_frames": {"lte": 2},
+        "transfer_error_ns": {"lte": 1e-12},
+        "drift_ns": {"lte": 1e-12}
+      }
+    },
+    {
+      "do": "close_rims",
+      "with": {
+        "upper_m_s": 0.5,
+        "lower_m_s": 0,
+        "gap_m": 0.004,
+        "upper_kg": 0.04,
+        "lower_kg": 0.06,
+        "stiffness": 8000000,
+        "rate_hz": 96000,
+        "frames": 2880
+      },
+      "expect": {
+        "contact": {"eq": true},
+        "reference_refinement": {"lt": 1e-06},
+        "elastic_error": {"lt": 1e-06},
+        "first_error_s": {"lte": 0.001},
+        "impulse_error": {"lte": 0.05},
+        "duration_error_frames": {"lte": 2},
+        "transfer_error_ns": {"lte": 1e-12},
+        "drift_ns": {"lte": 1e-12}
+      }
+    },
+    {
+      "do": "close_rims",
+      "with": {
+        "upper_m_s": 0.75,
+        "lower_m_s": 0,
+        "gap_m": 0.004,
+        "upper_kg": 0.04,
+        "lower_kg": 0.06,
+        "stiffness": 8000000,
+        "rate_hz": 96000,
+        "frames": 2880
+      },
+      "expect": {
+        "contact": {"eq": true},
+        "reference_refinement": {"lt": 1e-06},
+        "elastic_error": {"lt": 1e-06},
+        "first_error_s": {"lte": 0.001},
+        "impulse_error": {"lte": 0.05},
+        "duration_error_frames": {"lte": 2},
+        "transfer_error_ns": {"lte": 1e-12},
+        "drift_ns": {"lte": 1e-12}
+      }
+    },
+    {
+      "do": "close_rims",
+      "with": {
+        "upper_m_s": 0.5,
+        "lower_m_s": 0.15,
+        "gap_m": 0.004,
+        "upper_kg": 0.04,
+        "lower_kg": 0.06,
+        "stiffness": 8000000,
+        "rate_hz": 96000,
+        "frames": 2880
+      },
+      "expect": {
+        "contact": {"eq": true},
+        "reference_refinement": {"lt": 1e-06},
+        "elastic_error": {"lt": 1e-06},
+        "first_error_s": {"lte": 0.001},
+        "impulse_error": {"lte": 0.05},
+        "duration_error_frames": {"lte": 2},
+        "transfer_error_ns": {"lte": 1e-12},
+        "drift_ns": {"lte": 1e-12}
+      }
+    },
+    {
+      "do": "close_rims",
+      "with": {
+        "upper_m_s": 0.5,
+        "lower_m_s": -0.15,
+        "gap_m": 0.004,
+        "upper_kg": 0.04,
+        "lower_kg": 0.06,
+        "stiffness": 8000000,
+        "rate_hz": 96000,
+        "frames": 2880
+      },
+      "expect": {
+        "contact": {"eq": true},
+        "reference_refinement": {"lt": 1e-06},
+        "elastic_error": {"lt": 1e-06},
+        "first_error_s": {"lte": 0.001},
+        "impulse_error": {"lte": 0.05},
+        "duration_error_frames": {"lte": 2},
+        "transfer_error_ns": {"lte": 1e-12},
+        "drift_ns": {"lte": 1e-12}
+      }
+    },
+    {
+      "do": "close_rims",
+      "with": {
+        "upper_m_s": 0.1,
+        "lower_m_s": 0,
+        "gap_m": 0.004,
+        "upper_kg": 0.04,
+        "lower_kg": 0.06,
+        "stiffness": 8000000,
+        "rate_hz": 96000,
+        "frames": 2880
+      },
+      "expect": {
+        "contact": {"eq": false},
+        "impulse_ns": {"eq": 0},
+        "transfer_error_ns": {"lte": 1e-12},
+        "drift_ns": {"lte": 1e-12}
+      }
+    },
+    {
+      "do": "close_rims",
+      "with": {
+        "upper_m_s": 0.25,
+        "lower_m_s": 0.4,
+        "gap_m": 0.004,
+        "upper_kg": 0.04,
+        "lower_kg": 0.06,
+        "stiffness": 8000000,
+        "rate_hz": 96000,
+        "frames": 2880
+      },
+      "expect": {
+        "contact": {"eq": false},
+        "impulse_ns": {"eq": 0},
+        "transfer_error_ns": {"lte": 1e-12},
+        "drift_ns": {"lte": 1e-12}
+      }
+    }
+  ]
+}

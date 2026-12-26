@@ -12,12 +12,12 @@ OBSERVATIONS = {
 }
 
 
-def integrate_disk(order, roots, distance, angle, radius):
+def integrate_disk(order, roots, distance, angle, radius, *, nodes=32, angles=64):
     # Normalize on the whole head by direct integration, then average over the patch.
-    x, w = np.polynomial.legendre.leggauss(32)
+    x, w = np.polynomial.legendre.leggauss(nodes)
     r = (1+x)/2
     norm2 = (jv(order, np.outer(roots, r))**2) @ (w*r/2) * np.pi * (1 if order else 2)
-    phi = np.arange(64)*2*np.pi/64
+    phi = np.arange(angles)*2*np.pi/angles
     points = distance*np.exp(1j*angle) + radius*np.outer(r, np.exp(1j*phi))
     field = jv(order, roots[:, None, None]*abs(points))*np.exp(1j*order*np.angle(points))
     average = field.mean(axis=2) @ (w*r) / np.sqrt(norm2)

@@ -41,6 +41,24 @@ motivated comparing a prescribed drive against a pressure-responsive mouth.
 This observes feedback at 24 kHz. It does not establish sustained pitch
 locking or change any equipment default.
 
+## Keyboard and percussion comparisons
+
+For overlapping organ keys, supply one [TonewheelBank](../../src/submediant/tonewheel.py)
+mix with all contacts on the same sample clock. The two columns separate
+the pickup from leakage. For a [feedback pair](../../src/submediant/feedback.py)
+keep a separate `OperatorState` per voice and pass it across buffers.
+The synchronization option resets oscillator phases on a new attack.
+
+Use [RimContact](../../src/submediant/rim_contact.py) for vertical hi-hat
+closure. Both velocities are positive downward. For drumsticks,
+[TipFlight](../../src/submediant/stick_motion.py) takes a positive incoming
+speed and returns the next impact on a fixed plane. `StickContacts`
+retains the command index through repeated bounces. `StickGeometry`
+measures the minimum clearance of horizontal shafts during a vertical
+stroke and the signed time from head to rim contact. A negative time
+means the rim intercepts the shaft first. These are separate idealized
+calculations. See the [controls and limits](../inspiration/luthier2-story-acceptance.md#eighth-migration-and-skill-review).
+
 ## Which config to use
 
 | Purpose | Composition root | Resolved types |
@@ -52,6 +70,10 @@ locking or change any equipment default.
 | Flute onset diagnostics | WindAcousticsConfig | WindHiss, DryTiming, JetSignature, JetCorrection |
 | Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope, TravelingBore |
 | Player motion | PlayerReachConfig | LimbPlanner, StraightReach |
+| Organ rotation | TonewheelConfig | TonewheelBank |
+| Two-operator synthesis | FeedbackConfig | OperatorPair |
+| Hi-hat impact | RimContactConfig | RimContact |
+| Drumstick motion | StickMotionConfig | TipFlight, StickContacts, StickGeometry |
 | Compact bar playback | CompactBarsConfig | XylophoneKernelProvider |
 | Short plate blocks | ShortPlateConfig | AcousticPreparation |
 | Guitar calibration | FamilyModelerConfig in luthier_family_modeler | PhysicalModeler, GuitarModelingAdapter |

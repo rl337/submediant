@@ -1,0 +1,31 @@
+{
+  "id": "taloneth_partitioned_tone",
+  "persona": "taloneth",
+  "archive": "luthier2_feedback",
+  "title": "Keep a synthesized tone consistent across audio buffers",
+  "description": "Taloneth is checking whether a musician who changes the size of the audio buffers to reduce playing delay will accidentally change the sound of a synthesizer. One oscillator bends the wave of another and also feeds part of its own recent signal back into itself. If that memory disappears whenever the computer asks for more sound, the balance of frequencies can change. He splits the same tone into large, small and irregular buffers, checks that the waves stay identical and measures how the surrounding frequencies change when he deliberately clears the memory or makes the level jump in steps.",
+  "implementation": "OperatorPair streams a carrier at bin 223 and a modulator at bin 31 over 4096 frames. Its state retains two earlier modulator outputs weighted at 0.25 cycles each. Gain moves between 1/16 and 3/16 over alternating 64-frame ramps, advancing before each sample. Measure rectangular DFT power at offsets ±31 and ±62 relative to carrier power.",
+  "sources": ["src/submediant/feedback.py"],
+  "control": "Compare with the archived Pajupilli algorithm 5 branch from operator 6 to 5 at 066976b. An independent recurrence clears history on each request. With feedback disabled, evaluate both sines directly. Hold gain at each ramp endpoint to isolate the effect of interpolation.",
+  "validation": "Require byte-identical state and output paths across all four request patterns, lower mean absolute ratio error than the cleared control and less than 0.001 dB error per pattern against the pinned reference. Match both the direct wave and the uninterrupted feedback recurrence within 1e−10 per sample. Match control, continuous and held ratios to the nearest millionth of a dB from dec7828. This covers one isolated route with local parameters.",
+  "steps": [
+    {
+      "do": "feedback_partitions",
+      "with": {
+        "frames": 4096, "carrier_bin": 223, "modulator_bin": 31, "feedback_cycles": 0.5,
+        "gain_min": 0.0625, "gain_max": 0.1875, "ramp_frames": 64,
+        "patterns": [[4096], [64], [1], [7, 52, 128, 3]], "reference_db": -4.3454488265
+      },
+      "expect": {
+        "control_microdb": {"eq": "-4345447,-4329023,-4252157,-4365045"},
+        "paths": {"eq": 1},
+        "continuous_microdb": {"eq": -4345447},
+        "worst_error_db": {"lt": 0.001},
+        "mean_gain_db": {"gt": 0},
+        "direct_error": {"lt": 1e-10},
+        "feedback_error": {"lt": 1e-10},
+        "held_microdb": {"eq": -4477140}
+      }
+    }
+  ]
+}

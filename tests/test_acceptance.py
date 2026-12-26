@@ -286,4 +286,5 @@ class AcceptanceTests(unittest.TestCase):
             self.assertTrue(all(link in line for link in links), key)
             if section != "Awaiting scope review":
                 self.assertIn(") — ", line, key)
-        self.assertCountEqual(seen, {s.archive for s in stories if s.archive})
+        self.assertEqual(set(entries), {s.archive for s in stories if s.archive})
+        self.assertCountEqual(seen, list(entries))

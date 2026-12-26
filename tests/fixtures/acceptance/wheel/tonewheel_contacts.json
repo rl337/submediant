@@ -1,0 +1,44 @@
+{
+  "id": "taloneth_tonewheel_contacts",
+  "archive": "luthier2_wheel",
+  "persona": "taloneth",
+  "title": "Keep an organ tone turning across overlapping keys",
+  "description": "Taloneth is testing a virtual organ for a player who holds one key while tapping another. Inside the organ, spinning wheels generate tones even when no keys are down. At the ends of the keyboard two keys can connect to the very same wheel. Restarting that wheel for the second key could make the held tone fade unexpectedly. A little sound also leaks in from a neighboring wheel, whose pitch depends on where it sits. Taloneth varies the delay between keys and checks both sounds against uninterrupted rotation through the overlap and release. This tells him whether the player can rely on a steady held tone.",
+  "implementation": "TonewheelBank reads 24 wheels at 24 kHz, starting at 110 Hz and ascending in equal semitones. Drawbar offsets of −12, 0 and 12 fold by octave into slots 12–35. The leakage donor is seven slots ahead cyclically. Mix gains 1 and 0.7 with 0.02 leakage per contact. Open the second gate at frame 11, 43 or 127 and close it 512 frames later.",
+  "control": "Use fixed wiring addresses and direct complex exponentials at absolute time. Restarting the second tone and its donor on contact gives the archived phase and level errors. Moving the donor to the next pitch would give the wrong route even at unchanged level.",
+  "validation": "Match six carrier and donor addresses. At ages 0, 31 and 511 frames per gate beat reset in all 18 overlaps, with errors below 1e−9 rad and 1e−9 dB. Match reset peaks to a microradian and a millionth of a dB. Keep both complex signals within 1e−9 of the analytical sum across every frame, including release. This checks a synthetic bus before any organ effects.",
+  "sources": ["src/submediant/tonewheel.py"],
+  "steps": [
+    {
+      "do": "wheel_routes",
+      "with": {"keys": [12, 35], "offsets": [-12, 0, 12]},
+      "expect": {"routes": {"eq": "12/19 12/19 24/31 23/30 35/18 35/18"}}
+    },
+    {
+      "do": "wheel_overlap",
+      "with": {"keys": [12, 24], "offset": -12, "carrier": 12, "donor": 19, "gates": [11, 43, 127], "ages": [0, 31, 511]},
+      "expect": {
+        "matched_routes": {"eq": 9},
+        "reset_microrad": {"eq": 723241},
+        "reset_microdb": {"eq": 4207102},
+        "phase_rad": {"lt": 1e-9},
+        "level_db": {"lt": 1e-9},
+        "improved": {"eq": 9},
+        "signal_error": {"lt": 1e-9}
+      }
+    },
+    {
+      "do": "wheel_overlap",
+      "with": {"keys": [35, 23], "offset": 12, "carrier": 35, "donor": 18, "gates": [11, 43, 127], "ages": [0, 31, 511]},
+      "expect": {
+        "matched_routes": {"eq": 9},
+        "reset_microrad": {"eq": 622829},
+        "reset_microdb": {"eq": 3679133},
+        "phase_rad": {"lt": 1e-9},
+        "level_db": {"lt": 1e-9},
+        "improved": {"eq": 9},
+        "signal_error": {"lt": 1e-9}
+      }
+    }
+  ]
+}

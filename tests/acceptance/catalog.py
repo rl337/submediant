@@ -169,6 +169,9 @@ def guide(stories):
                 lines.extend([" · ".join(f"[`{Path(src).name}`](../../{src})" for src in story.sources), ""])
         lines.extend([f"**Control** — {story.control}", ""])
     lines.extend(["## Archive entries awaiting a first stage", ""])
+    if linked == set(entries):
+        lines.append("Every historical entry has a first stage. See the [partial migration checklist]"
+                     "(luthier2-partial-migrations.md) for outstanding comparisons.")
     for key, (title, evidence) in entries.items():
         if key not in linked:
             lines.append(f"- [ ] [{title}]({evidence}) · `{key}`")

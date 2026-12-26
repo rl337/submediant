@@ -343,3 +343,43 @@ Reviewed the user story, acceptance, modeling, DI ownership and fresh
 review skills. The existing independent-control and narrative requirements
 cover these cases. Added navigation to the acceptance skill for the two
 latest reviews. No workflow change or new skill evaluation was needed.
+
+## Eighth migration and skill review
+
+From `cb64ef1`, nine stories add 50 steps. All 101 historical entries
+now have at least one [executable stage](../guides/luthier2-acceptance.md).
+There are 138 stages and 770 steps. The [scope checklist](../guides/luthier2-partial-migrations.md)
+records 15 reviewed entries, 50 partial entries and 36 awaiting review.
+The catalog test now catches deletion of the last stage for any entry
+even if the corresponding checklist row disappears too.
+
+| Protocol | Independent checks and limits |
+|---|---|
+| [AIR08](luthier2-wheel.md) | Six routes and 18 overlapping pickup readings match the global clock. The per-contact reset loses at each reading. Check the release sample and distinguish common from local speed ripple. |
+| [AIR09](luthier2-feedback.md) | Four block schedules give identical state and output. The sideband ratio is within 0.000003 dB of the pinned diagnostic. Zero feedback, stepped gain and both retrigger gaps isolate the mechanisms. |
+| [HIT08](luthier2-hats.md) | Five impacts match the refined relative-motion solution. First contact is within 10.42 µs. Both positive-gap trajectories have zero transfer. |
+| [MOVE05](luthier2-rebound.md) | All six flights agree with continuous solutions. Checking the rebound changes the second impulse while preserving the first. |
+| [MOVE04, MOVE06 and MOVE07](luthier2-stroke.md) | The simplified controls miss 3 of 8 approaches, 9 of 18 rim events and 3 of 6 sequences. The new calculations match all 32 cases, including order-20 disk quadrature and tap ancestry across 127 and 512 frame blocks. |
+
+The protocols link the historical calculations at `dec7828` and the
+upstream sources. Pajupilli inspired rotation and separate rim motion
+and supplied the archived feedback reference. setBfree informed donor
+routing and octave folding. The numerical cases use local parameters.
+No new external recordings or simulator captures were made. These
+providers leave standard playback unchanged. The stick models omit
+joint motion and reaction forces between head and rim.
+
+A fresh review reproduced two false passes. An invalid reset phase
+could escape a maximum over two errors. Both errors now propagate
+nonfinite values to the runner. Equal and opposite momentum changes
+could cancel in the absence of contact. Each rim now has to match the
+integrated force at every frame, even while open. The reference
+refinement limit is strictly below 1e−6. Tests inject both faults.
+The tap comparison also checks the gaps and shared observation frames
+explicitly. Other substitutions include dropped rebounds, ignored
+drag, projected shafts, lost stick identity and late key release.
+
+Reviewed user stories, acceptance tests, Luthier modeling, DI ownership
+and fresh-context review. The existing procedures cover these changes.
+Added an acceptance skill link to the examples. No behavioral skill
+change or isolated skill evaluation is claimed.

@@ -1,0 +1,111 @@
+{
+  "id": "taloneth_checked_tip",
+  "archive": "luthier2_rebound",
+  "persona": "taloneth",
+  "title": "Check the drumstick after a hit",
+  "description": "Taloneth is planning a drum roll. A drummer can let the stick bounce or tighten the grip after it leaves the drumhead. Bringing the stick back sooner might help fit the next note into the roll, but a weaker second hit could spoil the accent. Taloneth compares those choices at three striking speeds while keeping the first impact identical.",
+  "implementation": "TipFlight advances a 40 g tip at 24 kHz with restitution 0.6, downward drive 24 m/s² and drag of 0 or 12 per second after impact. Measure height, return time, both contact impulses and grip impulse up to the apex.",
+  "control": "Check free flight against a parabola. For the checked flight solve the continuous linear drag equation and find its next zero after the apex. Predict grip impulse from mass times drag rate times apex height.",
+  "validation": "At 1, 2 and 3 m/s match time within one frame, height within 1 µm and each impulse within 1 µN s. Require unchanged first impulse, lower apex, earlier return, smaller second impulse and less timing error than the free prediction in each checked case. This is a fixed plane bound without hand or head motion.",
+  "sources": [
+    "src/submediant/stick_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "check_rebound",
+      "with": {
+        "speed": 1
+      },
+      "expect": {
+        "frame_error": {
+          "lte": 1
+        },
+        "height_error_m": {
+          "lte": 1e-06
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "lower": {
+          "eq": true
+        },
+        "earlier": {
+          "eq": true
+        },
+        "weaker": {
+          "eq": true
+        },
+        "unchanged": {
+          "eq": true
+        },
+        "beats_free": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "check_rebound",
+      "with": {
+        "speed": 2
+      },
+      "expect": {
+        "frame_error": {
+          "lte": 1
+        },
+        "height_error_m": {
+          "lte": 1e-06
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "lower": {
+          "eq": true
+        },
+        "earlier": {
+          "eq": true
+        },
+        "weaker": {
+          "eq": true
+        },
+        "unchanged": {
+          "eq": true
+        },
+        "beats_free": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "check_rebound",
+      "with": {
+        "speed": 3
+      },
+      "expect": {
+        "frame_error": {
+          "lte": 1
+        },
+        "height_error_m": {
+          "lte": 1e-06
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "lower": {
+          "eq": true
+        },
+        "earlier": {
+          "eq": true
+        },
+        "weaker": {
+          "eq": true
+        },
+        "unchanged": {
+          "eq": true
+        },
+        "beats_free": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

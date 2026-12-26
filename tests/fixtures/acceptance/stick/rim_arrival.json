@@ -1,0 +1,412 @@
+{
+  "id": "taloneth_rim_arrival",
+  "archive": "luthier2_stroke",
+  "persona": "taloneth",
+  "title": "Distinguish a rimshot from two simultaneous strikes",
+  "description": "Taloneth is arranging an accent on a snare. One stick can reach the rim and head together, or a second stick can hit the rim at the same instant. That difference determines whether the other hand is free for the next note. He varies the strike position and shaft angle to find when the rim would intercept the stick first and checks how the contact patch excites the drumhead.",
+  "implementation": "StickGeometry.rim_delay compares a radial shaft moving at 2 m/s with a rim 5.4 mm above a head of radius 180 mm. MembraneProjection projects a circular patch of radius 5% onto four angular orders with two radial roots each.",
+  "control": "Compare with frozen plane intersection times at 24 kHz and order-20 disk quadrature. Explicit triggers alone miss all nine one-stick rim events. Repeat each approach with a separate coincident rim command.",
+  "validation": "Match every signed delay to the rounded frame and distinguish one from two sticks even at zero delay. Match all eight signed mode pairs within 1e−8 at each slope and distance. The 18 cases predict nominal intersections before reaction forces.",
+  "sources": [
+    "src/submediant/stick_motion.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0,
+        "slope": 0,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": -65
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0,
+        "slope": 0,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0,
+        "slope": 0.1,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 151
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0,
+        "slope": 0.1,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0,
+        "slope": 0.2,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 367
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0,
+        "slope": 0.2,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.5,
+        "slope": 0,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": -65
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.5,
+        "slope": 0,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.5,
+        "slope": 0.1,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 43
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.5,
+        "slope": 0.1,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.5,
+        "slope": 0.2,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 151
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.5,
+        "slope": 0.2,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.85,
+        "slope": 0,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": -65
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.85,
+        "slope": 0,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.85,
+        "slope": 0.1,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": -32
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.85,
+        "slope": 0.1,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.85,
+        "slope": 0.2,
+        "separate": false
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 1
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "rim_timing",
+      "with": {
+        "distance": 0.85,
+        "slope": 0.2,
+        "separate": true
+      },
+      "expect": {
+        "frames": {
+          "eq": 0
+        },
+        "sticks": {
+          "eq": 2
+        },
+        "signed_error": {
+          "lte": 1e-08
+        },
+        "trigger_misses": {
+          "eq": false
+        }
+      }
+    }
+  ]
+}

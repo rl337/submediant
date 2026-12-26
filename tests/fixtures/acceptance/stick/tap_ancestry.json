@@ -1,0 +1,231 @@
+{
+  "id": "taloneth_tap_ancestry",
+  "archive": "luthier2_stroke",
+  "persona": "taloneth",
+  "title": "Trace each drum contact back to a hand command",
+  "description": "Taloneth hears two closely spaced drum hits and wants to decide how many hand movements to schedule. Two deliberate strokes can sound at the same times as a single stroke that rebounds. Treating each bounce as a new command could occupy a hand needed elsewhere. He compares a single hit, a grace note and accent, two independent hits, a double bounce and two kinds of buzz roll.",
+  "implementation": "StickContacts carries TipFlight state across 127 and 512 frame blocks at 24 kHz. Commands give hand, initial frame, incoming speed in m/s and drive length in frames. A 40 g tip rebounds at 60% speed under 24 m/s² downward drive with no drag.",
+  "control": "One contact per command misses three rolls. For speed v, contact n starts at rounded offset 3000v(1−0.6ⁿ) before the drive cutoff and has impulse 0.064v × 0.6ⁿ N s. Compare every contact with this geometric series.",
+  "validation": "Require identical block results and exact frames, gaps, overlap of adjacent 480-frame windows, contact counts and command indices in six cases. Match impulses within 1 µN s. Overlap measures timing only. The four-hit buzz and the staggered eight-hit roll must preserve their different origins.",
+  "sources": [
+    "src/submediant/stick_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "strike_sequence",
+      "with": {
+        "commands": [
+          [
+            "R",
+            0,
+            1,
+            120
+          ]
+        ]
+      },
+      "expect": {
+        "contacts": {
+          "eq": 1
+        },
+        "ancestry": {
+          "eq": true
+        },
+        "timing": {
+          "eq": true
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "authored_misses": {
+          "eq": false
+        },
+        "blocks_match": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "strike_sequence",
+      "with": {
+        "commands": [
+          [
+            "L",
+            0,
+            0.6,
+            120
+          ],
+          [
+            "R",
+            240,
+            1,
+            120
+          ]
+        ]
+      },
+      "expect": {
+        "contacts": {
+          "eq": 2
+        },
+        "ancestry": {
+          "eq": true
+        },
+        "timing": {
+          "eq": true
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "authored_misses": {
+          "eq": false
+        },
+        "blocks_match": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "strike_sequence",
+      "with": {
+        "commands": [
+          [
+            "R",
+            0,
+            1,
+            120
+          ],
+          [
+            "L",
+            1200,
+            0.6,
+            120
+          ]
+        ]
+      },
+      "expect": {
+        "contacts": {
+          "eq": 2
+        },
+        "ancestry": {
+          "eq": true
+        },
+        "timing": {
+          "eq": true
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "authored_misses": {
+          "eq": false
+        },
+        "blocks_match": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "strike_sequence",
+      "with": {
+        "commands": [
+          [
+            "R",
+            0,
+            1,
+            1440
+          ]
+        ]
+      },
+      "expect": {
+        "contacts": {
+          "eq": 2
+        },
+        "ancestry": {
+          "eq": true
+        },
+        "timing": {
+          "eq": true
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "authored_misses": {
+          "eq": true
+        },
+        "blocks_match": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "strike_sequence",
+      "with": {
+        "commands": [
+          [
+            "R",
+            0,
+            1,
+            2520
+          ]
+        ]
+      },
+      "expect": {
+        "contacts": {
+          "eq": 4
+        },
+        "ancestry": {
+          "eq": true
+        },
+        "timing": {
+          "eq": true
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "authored_misses": {
+          "eq": true
+        },
+        "blocks_match": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "strike_sequence",
+      "with": {
+        "commands": [
+          [
+            "R",
+            0,
+            1,
+            2520
+          ],
+          [
+            "L",
+            600,
+            1,
+            2520
+          ]
+        ]
+      },
+      "expect": {
+        "contacts": {
+          "eq": 8
+        },
+        "ancestry": {
+          "eq": true
+        },
+        "timing": {
+          "eq": true
+        },
+        "impulse_error_ns": {
+          "lte": 1e-06
+        },
+        "authored_misses": {
+          "eq": true
+        },
+        "blocks_match": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

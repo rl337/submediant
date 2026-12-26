@@ -7,7 +7,12 @@ from numbers import Real
 
 from . import (air, attack, body, bow, contact, corpus, export, gesture, guitar, hammer,
                turbulence, dry, forecast, hiss, keyboard, mechanical, pipe, lag, locking, envelope,
-               transit, percussion, playback, player, reference, room, strings, wind)
+               transit, percussion, playback, player, reference, room, strings, wind,
+               stick, hats, wheel, feedback)
+from .stick import StickActions
+from .hats import HatsActions
+from .wheel import WheelActions
+from .feedback import FeedbackActions
 from .turbulence import TurbulenceActions
 from .dry import DryActions
 from .forecast import ForecastActions
@@ -56,13 +61,17 @@ class Runner:
                  space: RoomActions, handling: StringActions, bodies: BodyActions,
                  gestures: GestureActions, kits: PercussionActions,
                  attacks: AttackActions, ducts: PipeActions, keyboards: KeyboardActions,
+                 stick_actions: StickActions,
+                 hats_actions: HatsActions,
+                 wheel_actions: WheelActions,
+                 feedback_actions: FeedbackActions,
                  jets: TurbulenceActions,
                  breaths: DryActions,
                  forecasts: ForecastActions,
                  noise: HissActions,
                  flight: TransitActions,
                  pressure: EnvelopeActions,
-                 feedback: LockingActions,
+                 locking_loop: LockingActions,
                  timing: LagActions,
                  surfaces: ContactActions, recordings: CorpusActions, exports: ExportActions):
         self.domains = ((winds, wind.OBSERVATIONS), (limbs, player.OBSERVATIONS),
@@ -77,13 +86,17 @@ class Runner:
                         (surfaces, contact.OBSERVATIONS),
                         (recordings, corpus.OBSERVATIONS),
                         (keyboards, keyboard.OBSERVATIONS),
+                        (stick_actions, stick.OBSERVATIONS),
+                        (hats_actions, hats.OBSERVATIONS),
+                        (wheel_actions, wheel.OBSERVATIONS),
+                        (feedback_actions, feedback.OBSERVATIONS),
                         (jets, turbulence.OBSERVATIONS),
                         (breaths, dry.OBSERVATIONS),
                         (forecasts, forecast.OBSERVATIONS),
                         (noise, hiss.OBSERVATIONS),
                         (flight, transit.OBSERVATIONS),
                         (pressure, envelope.OBSERVATIONS),
-                        (feedback, locking.OBSERVATIONS),
+                        (locking_loop, locking.OBSERVATIONS),
                         (timing, lag.OBSERVATIONS),
                         (exports, export.OBSERVATIONS))
 

@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_tonewheel_ripple",
+  "archive": "luthier2_wheel",
+  "persona": "taloneth",
+  "title": "Distinguish a shared organ drive from a wobbling wheel",
+  "description": "Taloneth is deciding how to imitate the slight pitch drift of an aging electric organ. Its spinning wheels generate different pitches. If the drive speeds up and slows down, several tones should move together, while a fault on one wheel should leave other tones alone. A model that applies one wobble everywhere could make a whole chord sway when the player expects a single unsteady note. Taloneth compares two distant wheels under both faults and checks how closely their timing changes follow each other before choosing which controls to offer.",
+  "implementation": "TonewheelBank integrates sinusoidal speed ripple at sample midpoints over one second at 24 kHz. Read wheels 12 and 35 without leakage. Subtract uniform phase after unwrapping. Use 0.015 rad phase amplitude on both wheels.",
+  "control": "Compare the measured phase deviations with integrated sine curves at the commanded rates. Varying the two rates independently catches an implementation that always applies the same drive to both wheels.",
+  "validation": "Require correlation above 0.999 for the common 5 Hz drive and absolute correlation below 0.001 for 3 Hz and 7 Hz local faults. Each deviation must have standard deviation over 0.001 rad and differ from the analytical ripple by less than 1e−7 rad. This isolates timing and excludes pickup amplitude changes.",
+  "sources": ["src/submediant/tonewheel.py"],
+  "steps": [
+    {
+      "do": "wheel_ripple",
+      "with": {"rates_hz": [5, 5]},
+      "expect": {"correlation": {"gt": 0.999}, "min_std_rad": {"gt": 0.001}, "peak_error_rad": {"lt": 1e-7}}
+    },
+    {
+      "do": "wheel_ripple",
+      "with": {"rates_hz": [3, 7]},
+      "expect": {"absolute_correlation": {"lt": 0.001}, "min_std_rad": {"gt": 0.001}, "peak_error_rad": {"lt": 1e-7}}
+    }
+  ]
+}

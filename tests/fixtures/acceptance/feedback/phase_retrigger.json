@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_phase_retrigger",
+  "persona": "taloneth",
+  "archive": "luthier2_feedback",
+  "title": "Choose whether a repeated note restarts its wave",
+  "description": "Taloneth is helping a keyboard player choose how repeated notes should begin. A synthesizer can restart its wave at the same point on every key press for a consistent attack, or let it keep moving while the player rests. He plays a steady tone, mutes it for two different lengths of time and checks where the wave resumes in each mode. This tells him whether the player can rely on the restart setting when the rhythm changes.",
+  "implementation": "Stream 64 frames from OperatorPair with an isolated carrier advancing 223/4096 cycles per frame. Discard output during the gap. Call retrigger and read the carrier phase and first audible sample.",
+  "sources": ["src/submediant/feedback.py"],
+  "control": "Free-running phases follow elapsed frames modulo one cycle. Restarted phases must be zero. Compare the resumed sample with the sine of the independently calculated phase.",
+  "validation": "Allow less than 1e−12 cycle of phase error and less than 1e−12 absolute sample error after each gap in both modes. Only the fixed-level unmodulated carrier is tested.",
+  "steps": [
+    {
+      "do": "retrigger_carrier",
+      "with": {"cycles_per_frame": 0.054443359375, "played": 64, "gap": 17},
+      "expect": {"free_phase": {"eq": 0.409912109375}, "phase_error": {"lt": 1e-12}, "sample_error": {"lt": 1e-12}}
+    },
+    {
+      "do": "retrigger_carrier",
+      "with": {"cycles_per_frame": 0.054443359375, "played": 64, "gap": 137},
+      "expect": {"free_phase": {"eq": 0.943115234375}, "phase_error": {"lt": 1e-12}, "sample_error": {"lt": 1e-12}}
+    }
+  ]
+}

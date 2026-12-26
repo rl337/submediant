@@ -11,6 +11,14 @@ from submediant.luthier_room import GroupedRoom
 from submediant.percussion_config import PercussionConfig
 from submediant.physical_modeler import CorpusReader
 from submediant.signal_spool import SpoolOptions
+from submediant.feedback import FeedbackConfig
+from submediant.rim_contact import RimContactConfig
+from submediant.stick_motion import StickMotionConfig
+from submediant.tonewheel import TonewheelConfig
+from .feedback import FeedbackActions
+from .hats import HatsActions
+from .stick import StickActions
+from .wheel import WheelActions
 from .turbulence import TurbulenceActions
 from .dry import DryActions
 from .forecast import ForecastActions
@@ -43,8 +51,13 @@ from .wind import WindActions
 
 
 class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
+                       StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
     def get_spool_options(self): return SpoolOptions()
+    def get_stick_actions_class(self): return StickActions
+    def get_hats_actions_class(self): return HatsActions
+    def get_wheel_actions_class(self): return WheelActions
+    def get_feedback_actions_class(self): return FeedbackActions
     def get_turbulence_actions_class(self): return TurbulenceActions
     def get_dry_actions_class(self): return DryActions
     def get_forecast_actions_class(self): return ForecastActions
@@ -88,6 +101,10 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def configure(self):
         super().configure()
         self.register_instance(SpoolOptions, self.get_spool_options())
+        self.register(StickActions, self.get_stick_actions_class(), singleton=True)
+        self.register(HatsActions, self.get_hats_actions_class(), singleton=True)
+        self.register(WheelActions, self.get_wheel_actions_class(), singleton=True)
+        self.register(FeedbackActions, self.get_feedback_actions_class(), singleton=True)
         self.register(TurbulenceActions, self.get_turbulence_actions_class(), singleton=True)
         self.register(DryActions, self.get_dry_actions_class(), singleton=True)
         self.register(ForecastActions, self.get_forecast_actions_class(), singleton=True)
