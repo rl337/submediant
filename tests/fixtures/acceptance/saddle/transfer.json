@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_saddle_transfer",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Try the same guitar correction with a stationary picking hand",
+  "description": "Taloneth is assessing a correction that changes the tone of a virtual guitar to resemble another simulated instrument. A correction learned from one open string failed on other notes. He suspects that the models put the player’s hand in different places as the player changed fret. He keeps the pick 13 cm from the bridge and plays four new pitches, each on two strings. He compares the uncorrected sound with the original correction and a smoother version to see whether the same correction can serve a player who switches strings during a phrase.",
+  "implementation": "SaddleControl converts each hand position for the unchanged ReferenceVoices pluck model. Compare the original 0.2 fraction with fixed distance at velocity 0.6. Reproduce dry power and check recovered geometry. FilterTransfer evaluates signed differences from independent vector-distance scores for the dry, original and smoothed renders. The original profile uses 2049 taps at 24 kHz. Private replay additionally checks matched Pajupilli processes, anchor and waveform hashes and spectral moments.",
+  "control": "Preserve the unchanged smooth render, matched dry sound and matched original correction as separate controls. Keep the open A calibration out of scoring. Reconstruct the smooth response independently using a cosine transform and compare impulse outputs with direct convolution.",
+  "validation": "Each smooth fixed-distance shape error must improve by at least 15% relative to matched dry and never exceed either matched original or unchanged smooth. Preserve the refutation. Only MIDI 53 on string 3 and MIDI 56 on string 4 passed. Four missed the dry gate and five lost to the original correction. Require shape and magnitude errors within 1e-9 percentage points of the paired evidence, dry power within 1e-5 relative error, hand position within 1e-10 m, filter probe errors within 1e-12 and a change exceeding 0.09. This tests transfer across modeled notes, excluding physical guitar sound levels.",
+  "sources": [
+    "src/submediant/saddle_control.py",
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/luthier_reference_voices.py",
+    "src/submediant/spectral_energy.py",
+    "src/submediant/reference_provenance.py",
+    "src/submediant/filter_transfer.py",
+    "src/submediant/equipment_dsp.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "filter_probe",
+      "with": {"delay": 1024, "fft_size": 4800},
+      "expect": {
+        "frames": {"eq": 4800}, "fixed_error": {"lte": 1e-12}, "tap_error": {"lte": 1e-12},
+        "smooth_error": {"lte": 1e-12}, "change": {"gt": 0.09}
+      }
+    },
+    {
+      "do": "saddle_transfer",
+      "with": {},
+      "expect": {
+        "events": {"eq": 8}, "pairs": {"eq": 4}, "passed": {"eq": 2},
+        "whole_pairs": {"eq": 0}, "improved": {"eq": 8}, "dry_misses": {"eq": 4},
+        "fixed_misses": {"eq": 5}, "passing_events": {"eq": "53-3,56-4"},
+        "shape_error": {"lte": 1e-9}, "magnitude_error": {"lte": 1e-9},
+        "position_m": {"lte": 1e-10}, "power_error": {"lte": 1e-5}
+      }
+    }
+  ]
+}

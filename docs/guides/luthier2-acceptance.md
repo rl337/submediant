@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 296 stages. New claims account for 24 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 298 stages. New claims account for 26 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -5027,6 +5027,46 @@ RoomCaptureCompiler.emission_position iterates the travel time for each patch at
 At five offsets and both sign choices, beat the collapsed error at 137, 681 and 2100 Hz. Require complex error below 1e−9 relative to one patch and delay error below 1e−10 frame. This models phase and spreading alone, without motion-dependent gain.
 
 **Control** — Solve the positive travel distance from the quadratic for each patch and for a collapsed pair at the moving center. Check the center response to 1e−10 before comparing the two representations.
+
+## Keep a guitarist’s picking hand the same distance from the bridge
+
+Taloneth · [`taloneth_saddle_coordinate`](../../tests/fixtures/acceptance/saddle/coordinate.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing two virtual guitars. A player can keep the picking hand still while shortening a string with the other hand, but a control expressed as a fraction of the vibrating string moves the pick when the player changes fret. That mistake could make a difference in hand position sound like a difference between instruments. He checks the position each model actually uses and looks for high notes where the requested position lies outside the model’s reach.
+
+### Implementation
+
+SaddleControl converts a distance in metres to a normalized guitar position. GuitarPhysicsCompiler generates modes for a 648 mm dimensional scale and the original normalized guitar assigned a nominal 650 mm length. Recover actual pluck position from two harmonic gains. Compare with Pajupilli’s measured stopped length and contact point at frets 0, 6 and 12 on all six strings at 130 and 91 mm.
+
+[`saddle_control.py`](../../src/submediant/saddle_control.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py) · [`guitar_scale.py`](../../src/submediant/guitar_scale.py)
+
+### Validation
+
+Check 42 positions including six clamped cases. Require open pitch agreement within 0.01 Hz and length, external coordinate and both recovered native coordinates within 1e-10 m on their declared domains. The nominal scale converts coordinates only. It does not establish equal construction or sound.
+
+**Control** — On each string, retaining a 0.2 fraction at fret 12 must miss 130 mm by over 60 mm. At fret 18 Pajupilli must clamp by over 10 mm and the native normalized model must reject the unreachable setting.
+
+## Try the same guitar correction with a stationary picking hand
+
+Taloneth · [`taloneth_saddle_transfer`](../../tests/fixtures/acceptance/saddle/transfer.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is assessing a correction that changes the tone of a virtual guitar to resemble another simulated instrument. A correction learned from one open string failed on other notes. He suspects that the models put the player’s hand in different places as the player changed fret. He keeps the pick 13 cm from the bridge and plays four new pitches, each on two strings. He compares the uncorrected sound with the original correction and a smoother version to see whether the same correction can serve a player who switches strings during a phrase.
+
+### Implementation
+
+SaddleControl converts each hand position for the unchanged ReferenceVoices pluck model. Compare the original 0.2 fraction with fixed distance at velocity 0.6. Reproduce dry power and check recovered geometry. FilterTransfer evaluates signed differences from independent vector-distance scores for the dry, original and smoothed renders. The original profile uses 2049 taps at 24 kHz. Private replay additionally checks matched Pajupilli processes, anchor and waveform hashes and spectral moments.
+
+[`saddle_control.py`](../../src/submediant/saddle_control.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py) · [`luthier_reference_voices.py`](../../src/submediant/luthier_reference_voices.py) · [`spectral_energy.py`](../../src/submediant/spectral_energy.py) · [`reference_provenance.py`](../../src/submediant/reference_provenance.py) · [`filter_transfer.py`](../../src/submediant/filter_transfer.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py)
+
+### Validation
+
+Each smooth fixed-distance shape error must improve by at least 15% relative to matched dry and never exceed either matched original or unchanged smooth. Preserve the refutation. Only MIDI 53 on string 3 and MIDI 56 on string 4 passed. Four missed the dry gate and five lost to the original correction. Require shape and magnitude errors within 1e-9 percentage points of the paired evidence, dry power within 1e-5 relative error, hand position within 1e-10 m, filter probe errors within 1e-12 and a change exceeding 0.09. This tests transfer across modeled notes, excluding physical guitar sound levels.
+
+**Control** — Preserve the unchanged smooth render, matched dry sound and matched original correction as separate controls. Keep the open A calibration out of scoring. Reconstruct the smooth response independently using a cosine transform and compare impulse outputs with direct convolution.
 
 ## Identify which edge of a moving bow releases first
 

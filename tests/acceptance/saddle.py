@@ -1,5 +1,6 @@
 """Measure the position heard by the compiled guitar modes and compare course pairs."""
 import json
+import os
 from hashlib import sha256
 from dataclasses import replace
 from itertools import product
@@ -9,6 +10,7 @@ from pathlib import Path
 import numpy as np
 
 from submediant.component_model import require
+from submediant.filter_transfer import SpectrumPair
 from submediant.guitar_candidate import GuitarPhysicsModel
 from submediant.saddle_control import SaddleControl
 
@@ -47,6 +49,9 @@ def measure_coordinates(raw):
 
 
 OBSERVATIONS = {
+    "saddle_transfer": ("events", "pairs", "passed", "whole_pairs", "improved", "shape_error",
+                        "magnitude_error", "position_m", "power_error", "passing_events", "dry_misses",
+                        "fixed_misses"),
     'saddle_coordinates': ('rows', 'clamps', 'external_m', 'tuning_hz', 'dimensional_m',
                            'normalized_m', 'legacy_miss_m', 'clamp_miss_m'),
 }
@@ -146,3 +151,70 @@ class SaddleActions:
         for k in ('dry', 'fixed'):
             require(results[0][k]['audio'] == anchor[k]['audio'], 'Changed native anchor')
         return results
+
+    def positions(self):
+        tuning = GuitarPhysicsModel().tuning
+        return [self.control.fraction(.650, pitch-tuning[course-1], .130)
+                for pitch, course in PAIRS]
+
+    def saddle_transfer(self):
+        ledger = self.filters.ledger
+        before = json.loads(ledger.read(FIXTURES/'saddle_before.json',
+                            '2ae787063bc3bb7531b2eb849142d323ce19079687ed237af9299179f4078697'))
+        after = json.loads(ledger.read(FIXTURES/'saddle_after.json',
+                           '0541a07e34fd390c7c56d4cc523478e02070068bd2af6658f64124c29163f909'))
+        require(before[0] == after[0] and len({r['source'] for r in before}) == len(PAIRS)
+                and len({r['target'] for r in before}) == len(PAIRS), 'Changed anchor or duplicate evidence')
+        norms = ['source', 'target', 'power', 'pitch', 'course', 'fret']
+        require(all(all(a[key] == b[key] for key in norms) for a, b in zip(before, after, strict=True)),
+                'Unpaired transfer')
+        positions = self.positions()
+        root = os.environ.get('SUBMEDIANT_REFERENCE_ROOT')
+        score_errors, position_errors, power_errors, comparisons = [], [], [], []
+        for matched, rows, fractions in ((False, before, [.2]*len(PAIRS)), (True, after, positions)):
+            if root is not None:
+                require(bool(root), 'Empty private reference directory')
+                self._check_private(Path(root), fractions, rows)
+            session = self.filters.sessions.open()
+            scores = []
+            for (pitch, course), fraction, row in zip(PAIRS, fractions, rows, strict=True):
+                require((row['pitch'], row['course']) == (pitch, course)
+                        and abs(row['fraction']-fraction) < 1e-12, 'Incorrect pluck control')
+                if matched:
+                    stopped = .650/2**(row['fret']/12)
+                    model = GuitarPhysicsModel(pluck_fraction=fraction)
+                    position_errors.append(abs(self._position(model, course, row['fret'], stopped)-.13))
+                native = session.pluck(pitch, .6, course, fraction)
+                power = self.filters._power(self.filters._normalized(native)).sum()
+                power_errors.append(abs(power/row['dry']['power']-1))
+                shapes = []
+                for field in ('dry', 'fixed', 'smooth'):
+                    target = row[field]
+                    pair = SpectrumPair(row['power'], target['power'], target['overlap'])
+                    shape, magnitude = self.filters.transfer.errors(pair)
+                    score_errors.append([abs(shape-target['shape']), abs(magnitude-target['magnitude'])])
+                    shapes.append(shape)
+                scores.append(shapes)
+            comparisons.append(np.array(scores[1:]))
+        original, corrected = comparisons
+        dry, fixed, smooth = corrected.T
+        improved = smooth < original[:, 2]
+        accepted = (smooth <= dry*.85) & (smooth <= fixed) & (smooth <= original[:, 2])
+        labels = ','.join(f'{p}-{s}' for (p, s), passed in zip(PAIRS[1:], accepted, strict=True) if passed)
+        groups = accepted.reshape(-1, 2)
+        shape_error, magnitude_error = np.max(score_errors, axis=0)
+        return dict(events=len(accepted), pairs=len(groups), passed=int(sum(accepted)),
+                    whole_pairs=int(groups.all(axis=1).sum()), improved=int(sum(improved)),
+                    shape_error=shape_error, magnitude_error=magnitude_error,
+                    position_m=max(position_errors), power_error=max(power_errors), passing_events=labels,
+                    dry_misses=int(sum(smooth > dry*.85)), fixed_misses=int(sum(smooth > fixed)))
+
+    def _check_private(self, root, fractions, expected):
+        for row, target in zip(self.private_scores(root, fractions), expected, strict=True):
+            for key in ('source', 'target'):
+                require(row[key] == target[key], 'Changed independent source')
+            for field in ('dry', 'fixed', 'smooth'):
+                require(row[field]['audio'] == target[field]['audio'], 'Changed native PCM')
+                for key in ('power', 'overlap'):
+                    require(np.isclose(row[field][key], target[field][key], rtol=1e-12, atol=0),
+                            'Changed private observation')

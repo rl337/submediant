@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_saddle_coordinate",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep a guitarist’s picking hand the same distance from the bridge",
+  "description": "Taloneth is comparing two virtual guitars. A player can keep the picking hand still while shortening a string with the other hand, but a control expressed as a fraction of the vibrating string moves the pick when the player changes fret. That mistake could make a difference in hand position sound like a difference between instruments. He checks the position each model actually uses and looks for high notes where the requested position lies outside the model’s reach.",
+  "implementation": "SaddleControl converts a distance in metres to a normalized guitar position. GuitarPhysicsCompiler generates modes for a 648 mm dimensional scale and the original normalized guitar assigned a nominal 650 mm length. Recover actual pluck position from two harmonic gains. Compare with Pajupilli’s measured stopped length and contact point at frets 0, 6 and 12 on all six strings at 130 and 91 mm.",
+  "control": "On each string, retaining a 0.2 fraction at fret 12 must miss 130 mm by over 60 mm. At fret 18 Pajupilli must clamp by over 10 mm and the native normalized model must reject the unreachable setting.",
+  "validation": "Check 42 positions including six clamped cases. Require open pitch agreement within 0.01 Hz and length, external coordinate and both recovered native coordinates within 1e-10 m on their declared domains. The nominal scale converts coordinates only. It does not establish equal construction or sound.",
+  "sources": ["src/submediant/saddle_control.py", "src/submediant/guitar_candidate.py", "src/submediant/guitar_scale.py"],
+  "steps": [
+    {
+      "do": "saddle_coordinates",
+      "with": {},
+      "expect": {
+        "rows": {"eq": 42}, "clamps": {"eq": 6},
+        "external_m": {"lte": 1e-10}, "tuning_hz": {"lte": 0.01},
+        "normalized_m": {"lte": 1e-10}, "dimensional_m": {"lte": 1e-10},
+        "legacy_miss_m": {"gt": 0.06}, "clamp_miss_m": {"gt": 0.01}
+      }
+    }
+  ]
+}
