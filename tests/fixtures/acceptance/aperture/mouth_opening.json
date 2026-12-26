@@ -1,0 +1,66 @@
+{
+  "id": "taloneth_mouth_opening",
+  "archive": "luthier2_flute_boundary",
+  "persona": "taloneth",
+  "title": "Separate flute tuning from jet aim",
+  "description": "Taloneth is deciding which controls a virtual flutist needs when rolling the flute toward the lips. The lips can cover more of the opening and the air stream can move across the edge. If the model changes only the aim of the air, it might brighten the tone but miss the pitch change. He narrows the opening, centers the air and then aims it to either side. He checks whether the pitch follows the opening while the even overtones change direction with the jet.",
+  "implementation": "FluteResponse finds the first passive mode of a 540 mm open tube of radius 9 mm with a 6 mm mouth length. JetAperture drives the bore with a displaced, zero-rest tanh response to a cosine of amplitude 0.8. Extract signed second and fourth harmonics relative to the first from 256 samples per period.",
+  "control": "Hold the opening at 90 square millimetres while changing aim. Compare both paths with an independent phase closure and a 2048-point logistic integral at both drive frequencies.",
+  "validation": "Across twelve combinations match tuning within 1e-7 Hz and each signed ratio within 1e-10. Narrowing must lower tuning by over five cents, improve each tuning error and reduce the worst ratio error at each biased aim. At a fixed opening require tuning stable within 1e-7 Hz, both centered ratios below 1e-10, biased second harmonic magnitude above 1e-4 and sign reversal within 1e-10. This imposed motion excludes feedback and player anatomy.",
+  "sources": [
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/flute_boundary.py"
+  ],
+  "steps": [
+    {
+      "do": "mouth_opening",
+      "with": {
+        "areas_mm2": [
+          90,
+          55
+        ],
+        "offsets": [
+          0.0,
+          -0.2,
+          0.2
+        ],
+        "drives_hz": [
+          270,
+          300
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "tuning_error_hz": {
+          "lte": 1e-07
+        },
+        "ratio_error": {
+          "lte": 1e-10
+        },
+        "cent_drop": {
+          "gt": 5
+        },
+        "tuning_gain_hz": {
+          "gt": 0
+        },
+        "ratio_gain": {
+          "gt": 0
+        },
+        "fixed_error_hz": {
+          "lte": 1e-07
+        },
+        "centered": {
+          "lt": 1e-10
+        },
+        "biased_second": {
+          "gt": 0.0001
+        },
+        "reversal": {
+          "lte": 1e-10
+        }
+      }
+    }
+  ]
+}

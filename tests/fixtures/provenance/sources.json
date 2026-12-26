@@ -1,0 +1,13 @@
+{
+  "docs/inspiration/cello-reference-fit.json": "b1e7725e7e3caf16c216c4d439aa13242413951acb0749b19b071385cf1e455c",
+  "docs/inspiration/drum-synthesis-study/reference-files.json": "f5756f35f3c71f658441b46a602b8033167091918dab0a2fd1eab025c2fd3bb6",
+  "docs/inspiration/drum-synthesis-study/validated_cymbals/selection-frozen.json": "3ff9323be6de5118c544499f17974eaef6921ae2db24e86cd3ebf0d1b0df4752",
+  "docs/inspiration/drum-synthesis-study/validated_cymbals/test-report.json": "cbe427c411af8f04b42e4838f736592258c4ee0a30852fe233ee35f3a99b780d",
+  "docs/inspiration/drum-synthesis-study/validated_toms/validation.json": "f69b50ef34065a54065d588db1b0218a033d0217e9ec0ce95f17a29dca88243c",
+  "docs/inspiration/marimba-transfer-v1.protocol.json": "63d557365dea2c76114091c248cf0355907f615fe3a262b9789f458b5cfdc204",
+  "docs/inspiration/marimba-validation-v1.protocol.json": "1a1231e6164a6faa391f0c3f9344f8be80ade89ad9d762ff0bfe86468ebb58ca",
+  "docs/inspiration/xylophone-mallet-transfer-v1.protocol.json": "0a6a9a1908085d5c9268a829549eead51100b71a3001edc98a1b554f8af275db",
+  "docs/inspiration/xylophone-mallet-transfer-v2.protocol.json": "802af54c7673836224c5908f4895407c54e4904301a23e3f331bc60989e0840c",
+  "examples/instruments/violin-dimension-reference-errata.json": "a621ae1b67dd84da0d6cd25408a9bf2a68295bb408c9ab0df1c42e589add75f6",
+  "examples/instruments/violin-dimension-references.json": "f19ecac082a22cf4ba3d4b6c384b3aef7251d3f980dbbbd6d138c84b35994425"
+}

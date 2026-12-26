@@ -1,0 +1,18 @@
+{
+  "id": "taloneth_bridge_wave",
+  "archive": "luthier2_reference_control",
+  "persona": "taloneth",
+  "title": "Check the whole stroke at the bridge before adding the body",
+  "description": "Taloneth is deciding whether the string in a virtual bowed instrument responds correctly to bow pressure. The first wave can arrive at the bridge on time even if later reflections push the string in the wrong direction. The instrument body could disguise those errors by coloring the sound. He compares the vibration reaching the bridge throughout three steady strokes, saving the strongest pressure for a final check before adding the body.",
+  "implementation": "SplitBow.render supplies 2,400 incident bridge samples per 240 Hz stroke at 24 kHz with the bow one eighth of the way from the bridge. Speed is 0.13 and pressure is a controller value.",
+  "control": "Use Cook and Scavone’s STK Bowed at fixed unit envelope and amplitude 0.5. The independent delay queues must reproduce every 12-decimal sample digest from paired captures. Add one full rounding interval per sample to the error bound.",
+  "validation": "Require three distinct traces with relative L2 error bounded by 1e−8 on each full trace including held-out pressure 96. No shifts, fits or body response. This checks integer delays only.",
+  "sources": ["src/submediant/luthier_acoustic_models.py"],
+  "steps": [
+    {
+      "do": "bridge_wave",
+      "with": {"pressures": [32, 64, 96]},
+      "expect": {"traces": {"eq": 3}, "distinct": {"eq": 3}, "relative_bound": {"lte": 1e-8}}
+    }
+  ]
+}

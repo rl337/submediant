@@ -1,0 +1,91 @@
+{
+  "id": "taloneth_pluck_transfer",
+  "persona": "taloneth",
+  "archive": "luthier2_reference_holdout",
+  "title": "Try one guitar correction on every open string",
+  "description": "Taloneth wants a virtual guitar to keep a consistent tone when a player moves between strings. A filter adjusted to match the open A string may make another string sound less like its reference. He checks the A string first, then compares all five other open strings with Pajupilli before and after applying that same correction. He keeps each result separate because a good average could hide a badly mismatched string.",
+  "implementation": "FilterTransfer.errors reconstructs normalized shape and full magnitude errors from total powers and the inner product of the magnitude spectra of each one-second pair at 24 kHz. A three-impulse signal checks the 2049-tap filter with 1024 samples of delay compensation. ReferenceVoices renders every dry event. With SUBMEDIANT_REFERENCE_ROOT set, the harness verifies both upstream takes, prepared targets, filtered audio and spectral measurements.",
+  "control": "Check the pinned Luthier scores and every event label independently, including failures. Compare the filter output with direct convolution and the smoothed taps with a cosine transform of an explicitly windowed reference.",
+  "validation": "Require at least 15% lower shape error than dry on each event. The first event must pass as calibration. 1 of 5 held-out events pass and 2 regress against dry. The family hypothesis remains refuted. Both percentage scores must match within 1e-9 points. Require probe errors within 1e-12 and a change above 0.09 after smoothing. Require distinct native PCM across controls and dry power within 1e-5 relative error. Public checks replay the paired measurements. Private replay additionally requires exact PCM hashes.",
+  "sources": [
+    "src/submediant/filter_transfer.py",
+    "src/submediant/equipment_dsp.py",
+    "src/submediant/luthier_acoustic_models.py",
+    "src/submediant/luthier_reference_voices.py",
+    "src/submediant/spectral_energy.py",
+    "src/submediant/reference_provenance.py"
+  ],
+  "steps": [
+    {
+      "do": "filter_probe",
+      "with": {
+        "delay": 1024,
+        "fft_size": 4800
+      },
+      "expect": {
+        "frames": {
+          "eq": 4800
+        },
+        "fixed_error": {
+          "lte": 1e-12
+        },
+        "tap_error": {
+          "lte": 1e-12
+        },
+        "smooth_error": {
+          "lte": 1e-12
+        },
+        "change": {
+          "gt": 0.09
+        }
+      }
+    },
+    {
+      "do": "filter_scores",
+      "with": {
+        "family": "pluck",
+        "smooth": false,
+        "controls": [
+          "pluck-2",
+          "pluck-1",
+          "pluck-3",
+          "pluck-4",
+          "pluck-5",
+          "pluck-6"
+        ],
+        "passing": [
+          "pluck-2",
+          "pluck-5"
+        ],
+        "relative_limit": 0.85,
+        "absolute_limit": 0.0
+      },
+      "expect": {
+        "events": {
+          "eq": 6
+        },
+        "anchors": {
+          "eq": 1
+        },
+        "passed": {
+          "eq": 1
+        },
+        "wrong_labels": {
+          "eq": 0
+        },
+        "regressions": {
+          "eq": 2
+        },
+        "shape_error": {
+          "lte": 1e-09
+        },
+        "magnitude_error": {
+          "lte": 1e-09
+        },
+        "different_sources": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

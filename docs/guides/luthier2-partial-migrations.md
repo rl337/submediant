@@ -2,7 +2,9 @@
 
 Use this list to decide what to implement or verify after an investigation
 gets its first [executable story](luthier2-acceptance.md). Every historical entry now has a first stage.
-Review the outstanding controls below before claiming complete replay.
+All 101 entries are reviewed. No partial migrations remain. See the
+[private replay instructions](../inspiration/luthier2-story-acceptance.md#fourteenth-migration-and-skill-review)
+before interpreting the portable results.
 
 For each entry, follow the protocol link, then compare its claims, controls,
 case coverage and limitations with the linked stage files. Move an entry to
@@ -19,9 +21,9 @@ stage and describe the remaining work or evidence for closure. Update this
 file alongside the generated guide. The catalog regression checks the
 inventory. A reviewer judges the scope.
 
-## Order for the remaining comparisons
+## Final migration batches
 
-The 23 partial investigations after migration batch 11 are split into
+The 23 partial investigations after migration batch 11 were split into
 three batches. The counts below describe the initial assignments. Each
 checkbox tracks one archive entry, which may cover several experiments.
 Move completed rows to **Reviewed** and leave blocked rows in their batch
@@ -32,11 +34,6 @@ with the missing input or measurement named.
 | [12](#batch-12) | 9 | Playback coverage, mechanical probes, string contact and picking |
 | [13](#batch-13) | 8 | Reed airflow, moving wind boundaries, percussion coupling and limb motion |
 | [14](#batch-14) | 6 | Archive identity, legacy splits, flute boundaries and external controls |
-
-Batch 14 is next. During batch 12 we located the [R01 archive](../inspiration/luthier2-archive.md) with the published
-ZIP digest and a Pajupilli checkout at `066976b`. Recheck both on a new
-machine. The ZIP digest alone does not verify the payloads or piano tables.
-Keep private captures outside Git.
 
 For each batch, give parallel workers separate comparisons and merge shared
 DI registrations centrally. Preserve the original failed cases alongside
@@ -59,29 +56,22 @@ for the controls and limits of these numerical comparisons.
 
 ### Batch 14
 
-**Reference identity and transfer.** Verify R01 payloads, generated piano
-tables and the original calibration and holdout partitions before scoring
-transfer. Run the flute boundary checks and independent observation
-controls while verifying the archive. Reuse the jet prefix checks from
-batch 11, then test the remaining branch and aperture comparisons.
-
-Score the frozen filters on the original holdouts before assessing the
-smoothed alternatives. Keep unavailable captures open and identify the
-specific files needed. Synthetic controls can still test the measurement
-code.
-
-- [ ] `luthier2_reference_audit` · [REF13 and REF15 — Establish the identity of a reference](../inspiration/luthier2-archive.md) · [fangore_capture_identity](../../tests/fixtures/acceptance/corpus/capture_identity.json) — Synthetic WAV replacement is detected. Recheck the original archive inventory and generated piano tables when available.
-- [ ] `luthier2_legacy_evidence` · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · [fangore_reference_split](../../tests/fixtures/acceptance/corpus/reference_split.json) — Synthetic splits reject role leakage. Verify original splits, cello rescoring, drum pairs, violin corrections and bar reuse.
-- [ ] `luthier2_flute_boundary` · [XA24 XA02 XA03 — Separate flute tuning from articulation](../inspiration/luthier2-flute-boundary.md) · [taloneth_jet_phase](../../tests/fixtures/acceptance/wind/jet_phase.json) — Quadrature is calibrated on known phases. Restore the remaining external flute boundary comparisons.
-- [ ] `luthier2_reference_control` · [REF20 IR06 NF56 NF62 — Check each reference at its physical observation point](../inspiration/luthier2-reference-controls.md) · [taloneth_bow_travel](../../tests/fixtures/acceptance/reference/taloneth_bow_travel.json), [taloneth_stationary_level](../../tests/fixtures/acceptance/reference/taloneth_stationary_level.json), [taloneth_stationary_shape](../../tests/fixtures/acceptance/reference/taloneth_stationary_shape.json) — Synthetic observations and initial bridge arrivals run. Recheck complete external captures and calibration.
-- [ ] `luthier2_reference_holdout` · [REF14 REF16 — Test a correction away from its calibration note](../inspiration/luthier2-holdouts.md) · [taloneth_course_controls](../../tests/fixtures/acceptance/reference/taloneth_course_controls.json), [taloneth_speed_controls](../../tests/fixtures/acceptance/reference/taloneth_speed_controls.json), [taloneth_stopped_controls](../../tests/fixtures/acceptance/reference/taloneth_stopped_controls.json), [taloneth_strike_controls](../../tests/fixtures/acceptance/reference/taloneth_strike_controls.json) — Native input pairs repeat. Qualify independent calibration and holdout transfer against the private references.
-- [ ] `luthier2_smooth_transfer` · [RE21 RE22 — Remove note-specific peaks from a correction](../inspiration/luthier2-smooth-transfer.md) · [taloneth_dry_unison](../../tests/fixtures/acceptance/reference/taloneth_dry_unison.json) — Unison input isolation is checked. Restore the external filter transfer scores and held-out comparisons.
+**Reviewed.** All six entries moved to [Reviewed](#reviewed). The
+[batch results](../inspiration/luthier2-story-acceptance.md#fourteenth-migration-and-skill-review)
+distinguish portable checks from the private replay and list its inputs.
 
 ## Awaiting scope review
 
 All 101 historical entries have had a scope review. Reopen an entry here if its evidence changes.
 
 ## Reviewed
+
+- [x] `luthier2_reference_audit` · [REF13 and REF15 — Establish the identity of a reference](../inspiration/luthier2-archive.md) · [fangore_capture_identity](../../tests/fixtures/acceptance/corpus/capture_identity.json), [fangore_compare_builds](../../tests/fixtures/acceptance/provenance/fangore_compare_builds.json), [fangore_source_inventory](../../tests/fixtures/acceptance/provenance/fangore_source_inventory.json) — The original ZIP, all 30 payloads and 96,000 prepared samples matched. The first piano build changed. The two-thread table and second build recovered the original. CI checks the pinned reports and conversion control.
+- [x] `luthier2_legacy_evidence` · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · [fangore_reference_split](../../tests/fixtures/acceptance/corpus/reference_split.json), [fangore_bar_exposure](../../tests/fixtures/acceptance/provenance/fangore_bar_exposure.json), [fangore_catalogue_locator](../../tests/fixtures/acceptance/provenance/fangore_catalogue_locator.json), [fangore_drum_pairs](../../tests/fixtures/acceptance/provenance/fangore_drum_pairs.json), [fangore_score_windows](../../tests/fixtures/acceptance/provenance/fangore_score_windows.json) — Eleven source fingerprints and four cello means match. All six drum pairs, the violin erratum and both bar histories retain their original partitions and limits. The first xylophone trial remains inconclusive.
+- [x] `luthier2_flute_boundary` · [XA24 XA02 XA03 — Separate flute tuning from articulation](../inspiration/luthier2-flute-boundary.md) · [taloneth_cork_depth](../../tests/fixtures/acceptance/aperture/cork_depth.json), [taloneth_foot_extension](../../tests/fixtures/acceptance/aperture/foot_extension.json), [taloneth_mouth_opening](../../tests/fixtures/acceptance/aperture/mouth_opening.json), [taloneth_prefix_phase](../../tests/fixtures/acceptance/aperture/prefix_phase.json), [taloneth_jet_phase](../../tests/fixtures/acceptance/wind/jet_phase.json) — Twenty jet observations and the cork, branch and aperture controls reproduce the phase, pressure and tuning comparisons.
+- [x] `luthier2_reference_control` · [REF20 IR06 NF56 NF62 — Check each reference at its physical observation point](../inspiration/luthier2-reference-controls.md) · [taloneth_bridge_wave](../../tests/fixtures/acceptance/outlet/bridge_wave.json), [taloneth_exit_plane](../../tests/fixtures/acceptance/outlet/exit_plane.json), [taloneth_separate_modes](../../tests/fixtures/acceptance/outlet/separate_modes.json), [taloneth_bow_travel](../../tests/fixtures/acceptance/reference/taloneth_bow_travel.json), [taloneth_stationary_level](../../tests/fixtures/acceptance/reference/taloneth_stationary_level.json), [taloneth_stationary_shape](../../tests/fixtures/acceptance/reference/taloneth_stationary_shape.json) — Repeated private captures match. Three STK bridge waves, four modal peaks and nine exit reflections meet the original gates. Stationary level and shape use the original signed line perturbations.
+- [x] `luthier2_reference_holdout` · [REF14 REF16 — Test a correction away from its calibration note](../inspiration/luthier2-holdouts.md) · [taloneth_bow_transfer](../../tests/fixtures/acceptance/filters/bow_transfer.json), [taloneth_groove_transfer](../../tests/fixtures/acceptance/filters/groove_transfer.json), [taloneth_piano_transfer](../../tests/fixtures/acceptance/filters/piano_transfer.json), [taloneth_pluck_transfer](../../tests/fixtures/acceptance/filters/pluck_transfer.json), [taloneth_course_controls](../../tests/fixtures/acceptance/reference/taloneth_course_controls.json), [taloneth_speed_controls](../../tests/fixtures/acceptance/reference/taloneth_speed_controls.json), [taloneth_stopped_controls](../../tests/fixtures/acceptance/reference/taloneth_stopped_controls.json), [taloneth_strike_controls](../../tests/fixtures/acceptance/reference/taloneth_strike_controls.json) — Four calibrations reproduce exactly. Only five of fourteen held-out cases pass, preserving the cross-family refutation. Private replay checked raw and prepared pairs and rendered hashes.
+- [x] `luthier2_smooth_transfer` · [RE21 RE22 — Remove note-specific peaks from a correction](../inspiration/luthier2-smooth-transfer.md) · [taloneth_piano_smoothing](../../tests/fixtures/acceptance/filters/piano_smoothing.json), [taloneth_pluck_smoothing](../../tests/fixtures/acceptance/filters/pluck_smoothing.json), [taloneth_dry_unison](../../tests/fixtures/acceptance/reference/taloneth_dry_unison.json) — Private replay reproduced twelve fixed and smoothed outputs. One of six piano and two of six plucked controls pass both gates. Both hypotheses remain refuted.
 
 - [x] `luthier2_supply` · [AIR05 — Share a finite air supply](../inspiration/luthier2-supply.md) · [taloneth_supply_drop](../../tests/fixtures/acceptance/pipe/supply_drop.json), [taloneth_chest_isolation](../../tests/fixtures/acceptance/supply/chest_isolation.json), [taloneth_chest_recovery](../../tests/fixtures/acceptance/supply/chest_recovery.json) — The shared reservoir reproduces pressure sag and recovery against the coupled reference. Independent supplies isolate the outlets.
 - [x] `luthier2_clearance` · [AIR06 — Account for flow around a reed](../inspiration/luthier2-clearance.md) · [taloneth_air_clearance](../../tests/fixtures/acceptance/air/air_clearance.json), [taloneth_tongue_flow](../../tests/fixtures/acceptance/supply/tongue_flow.json), [taloneth_tongue_onset](../../tests/fixtures/acceptance/supply/tongue_onset.json), [taloneth_tongue_span](../../tests/fixtures/acceptance/supply/tongue_span.json) — Clearance and swept volume recover the flow, onset and pitch span across the prescribed reed settings.

@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-253 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+272 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.
 
@@ -227,6 +227,86 @@ BoreSolver.impedance propagates pressure and flow along six cylindrical sections
 Keep relative complex error within 1e−8 and all five peaks within 0.25 Hz. Require neutral agreement within 1e−8 and strictly lower complex and higher-peak pitch errors than retuning in every changed case. The unfolded model excludes bend losses and measured instruments.
 
 **Control** — Independently solve the flow balance at seven junctions. Scale the uniform response to match only the first peak. Check its mean absolute error for peaks two through five against the archived hundredths of a cent.
+
+## Account for the return from a flute cork
+
+Taloneth · [`taloneth_cork_depth`](../../tests/fixtures/acceptance/aperture/cork_depth.json) · [XA24 XA02 XA03 — Separate flute tuning from articulation](../inspiration/luthier2-flute-boundary.md) · `luthier2_flute_boundary`
+
+### Description
+
+Taloneth is deciding how to represent the small closed pocket between the blowing hole of a flute and its cork. Treating all the trapped air as a single spring ignores the time it takes sound to reach the cork and return. He changes the depth of the pocket, sends several pitches into it and measures how much air moves for a given pressure. This tells him when resolving the return path improves the model.
+
+### Implementation
+
+BoreSolver.impedance places a closed SidePort at the inlet of a matched 430 mm cylinder. Both radii are 8 mm. Subtract the main tube’s unit normalized admittance to isolate the pocket.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+At all twelve depth and frequency pairs reduce the relative complex admittance error to at most 1e-10, improving strictly over the spring at each pair. This is a lossless cylindrical control.
+
+**Control** — Compute the exact rigid reflection over twice the depth at 344 m/s. Compare with a single spring whose normalized admittance is imaginary and proportional to frequency times depth.
+
+## Detect a flute end correction applied twice
+
+Taloneth · [`taloneth_foot_extension`](../../tests/fixtures/acceptance/aperture/foot_extension.json) · [XA24 XA02 XA03 — Separate flute tuning from articulation](../inspiration/luthier2-flute-boundary.md) · `luthier2_flute_boundary`
+
+### Description
+
+Taloneth is checking why a modeled flute might play flat. Air just outside the open end moves with the air inside the tube, which can make the tube behave as if it were longer. A model that includes this extra length in two places would push the pitch down too far. He measures how the reflected wave changes with frequency for an ideal opening, a bare pipe end and an intentionally duplicated correction to see whether he can catch the extra delay.
+
+### Implementation
+
+PipeBoundary and WindRadiation.observe supply inlet impedance on the 96-point WIND08 grid from 22.5 to 497.5 Hz. FluteResponse.correction_radii fits the unwrapped reflection phase slope and removes the 430 mm cylinder length.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`wind_radiation.py`](../../src/submediant/wind_radiation.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py) · [`flute_boundary.py`](../../src/submediant/flute_boundary.py)
+
+### Validation
+
+Require all 288 frequency readings and errors within 1e-9 radii of 0, 0.6133 and 1.2266. Only the doubled correction may exceed 0.92 radii. This checks prescribed low-frequency loading.
+
+**Control** — Add a second round-trip phase delay equivalent to an extra 0.6133 radii to the bare end. Compare all three recovered lengths in units of the 8 mm pipe radius.
+
+## Separate flute tuning from jet aim
+
+Taloneth · [`taloneth_mouth_opening`](../../tests/fixtures/acceptance/aperture/mouth_opening.json) · [XA24 XA02 XA03 — Separate flute tuning from articulation](../inspiration/luthier2-flute-boundary.md) · `luthier2_flute_boundary`
+
+### Description
+
+Taloneth is deciding which controls a virtual flutist needs when rolling the flute toward the lips. The lips can cover more of the opening and the air stream can move across the edge. If the model changes only the aim of the air, it might brighten the tone but miss the pitch change. He narrows the opening, centers the air and then aims it to either side. He checks whether the pitch follows the opening while the even overtones change direction with the jet.
+
+### Implementation
+
+FluteResponse finds the first passive mode of a 540 mm open tube of radius 9 mm with a 6 mm mouth length. JetAperture drives the bore with a displaced, zero-rest tanh response to a cosine of amplitude 0.8. Extract signed second and fourth harmonics relative to the first from 256 samples per period.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`flute_boundary.py`](../../src/submediant/flute_boundary.py)
+
+### Validation
+
+Across twelve combinations match tuning within 1e-7 Hz and each signed ratio within 1e-10. Narrowing must lower tuning by over five cents, improve each tuning error and reduce the worst ratio error at each biased aim. At a fixed opening require tuning stable within 1e-7 Hz, both centered ratios below 1e-10, biased second harmonic magnitude above 1e-4 and sign reversal within 1e-10. This imposed motion excludes feedback and player anatomy.
+
+**Control** — Hold the opening at 90 square millimetres while changing aim. Compare both paths with an independent phase closure and a 2048-point logistic integral at both drive frequencies.
+
+## Recover a turbulent flute jet before the note starts
+
+Taloneth · [`taloneth_prefix_phase`](../../tests/fixtures/acceptance/aperture/prefix_phase.json) · [XA24 XA02 XA03 — Separate flute tuning from articulation](../inspiration/luthier2-flute-boundary.md) · `luthier2_flute_boundary`
+
+### Description
+
+Taloneth is choosing a meter for the instant a virtual flutist begins to blow. Millisecond averages can hide the direction of a rapid oscillation, making different puffs look alike. He measures the first six milliseconds of air motion before any sign of a note, compares each reading with a separate measurement of the same simulated puff and deliberately pairs it with a different puff. He needs the meter to distinguish those starts before he can study their effect on the note.
+
+### Implementation
+
+JetQuadrature.resolve rotates six local sine and cosine sums onto one 1310 Hz clock at 48 kHz. JetSignature supplies the signed mean control. Replay the Pajupilli 066976b development captures pinned in dec7828, matching XA24 dry moments to XA23 and the XA20 onset brackets. Cross two jet aims and two noise seeds with five pressure ramps to 500 Pa at a 6 mm edge.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`wind_turbulence.py`](../../src/submediant/wind_turbulence.py)
+
+### Validation
+
+Require all twenty pairs, a minimum margin of 95 frames to the first onset bracket and a worst mean-based error above 0.003 m/s. Each pair must improve and both component and calibration errors must stay within 1e-10 m/s. Every swap must miss by more than 1e-6 m/s. This validates an internal velocity meter only.
+
+**Control** — Fit the 288 samples reconstructed from signed means. Compare each result to independent direct integration with hiss enabled, then interchange the two seeds at fixed aim and ramp. Calibrate local projections with four known starting phases.
 
 ## Catch a threshold change caused by air noise
 
@@ -764,7 +844,7 @@ CorpusReader.read opens a temporary PCM16 WAV against a CorpusEntry pinned to th
 
 ### Validation
 
-Require exact read-only PCM values scaled by 1/32768 at 24 kHz. Require the specific digest and format rejections for the altered and wrong-rate files. This tests synthetic member identity only. Private archive contents and piano tables remain unverified.
+Require exact read-only PCM values scaled by 1/32768 at 24 kHz. Require the specific digest and format rejections for the altered and wrong-rate files. This tests synthetic member identity only.
 
 **Control** — Change one low bit at fixed length and rate. Separately pin a 48 kHz file correctly to distinguish a preparation failure from changed bytes.
 
@@ -1467,6 +1547,126 @@ Observe six bridge channels, device and master at three pluck velocities. Compar
 Require both floating taps within 5% signal and 25% edit relative L2. At 0.45 the PCM16 edit error exceeds device error, at 0.2 the detailed PCM16 change vanishes and at 0.7 both PCM16 edits agree. Match 20 and 24 bit edit errors to the archived thousandth of a percent. All reduced sessions in the Batch 12 recording finished within two seconds. These measurements do not establish a general speedup.
 
 **Control** — Check PCM16 against the studio output. A zero detailed edit makes relative edit error unobservable. Keep the 0.45 case separate from 0.2 and 0.7. Compare archived Linux build plus render times with the separate Batch 12 Linux observations. Test every reduced session against two seconds. Live wall times are diagnostics only.
+
+## Follow a cello correction up one string
+
+Taloneth · [`taloneth_bow_transfer`](../../tests/fixtures/acceptance/filters/bow_transfer.json) · [REF14 REF16 — Test a correction away from its calibration note](../inspiration/luthier2-holdouts.md) · `luthier2_reference_holdout`
+
+### Description
+
+Taloneth is checking a virtual cello whose tone matches an external model after correction on one note. A player can shorten the same string with a finger to raise its pitch. If the filter only matched the original overtones it could spoil the tone as the player moves. He compares the calibration note and four rising stops with the PMS cello model, checking how much the distribution of energy across frequencies changes with and without the filter.
+
+### Implementation
+
+FilterTransfer.errors reconstructs normalized shape and full magnitude errors from total powers and the inner product of the magnitude spectra of each one-second pair at 24 kHz. A three-impulse signal checks the 2049-tap filter with 1024 samples of delay compensation. ReferenceVoices renders every dry event. With SUBMEDIANT_REFERENCE_ROOT set, the harness verifies both upstream takes, prepared targets, filtered audio and spectral measurements.
+
+[`filter_transfer.py`](../../src/submediant/filter_transfer.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py) · [`luthier_reference_voices.py`](../../src/submediant/luthier_reference_voices.py) · [`spectral_energy.py`](../../src/submediant/spectral_energy.py) · [`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require at least 15% lower shape error than dry on each event. The first event must pass as calibration. 0 of 4 held-out events pass and 4 regress against dry. The family hypothesis remains refuted. Both percentage scores must match within 1e-9 points. Require probe errors within 1e-12 and a change above 0.09 after smoothing. Require distinct native PCM across controls and dry power within 1e-5 relative error. Public checks replay the paired measurements. Private replay additionally requires exact PCM hashes.
+
+**Control** — Check the pinned Luthier scores and every event label independently, including failures. Compare the filter output with direct convolution and the smoothed taps with a cosine transform of an explicitly windowed reference.
+
+## Change turntable speed without adjusting the filter
+
+Taloneth · [`taloneth_groove_transfer`](../../tests/fixtures/acceptance/filters/groove_transfer.json) · [REF14 REF16 — Test a correction away from its calibration note](../inspiration/luthier2-holdouts.md) · `luthier2_reference_holdout`
+
+### Description
+
+Taloneth is checking a simulation of dust clicks under a record needle. A listener can switch a record player from 33⅓ to 45 revolutions per minute, changing how quickly the needle meets the particles. He holds dust density fixed, compares the unfiltered and corrected noise with DustyTable at both speeds, and checks whether the faster record keeps the intended tonal balance even when the overall level differs.
+
+### Implementation
+
+FilterTransfer.errors reconstructs normalized shape and full magnitude errors from total powers and the inner product of the magnitude spectra of each one-second pair at 24 kHz. A three-impulse signal checks the 2049-tap filter with 1024 samples of delay compensation. ReferenceVoices renders every dry event. With SUBMEDIANT_REFERENCE_ROOT set, the harness verifies both upstream takes, prepared targets, filtered audio and spectral measurements.
+
+[`filter_transfer.py`](../../src/submediant/filter_transfer.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py) · [`luthier_reference_voices.py`](../../src/submediant/luthier_reference_voices.py) · [`spectral_energy.py`](../../src/submediant/spectral_energy.py) · [`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require absolute shape error at most 25% on each speed, regardless of magnitude error. The first event must pass as calibration. 1 of 1 held-out events pass and 0 regress against dry. One additional speed supports only this specific comparison. Both percentage scores must match within 1e-9 points. Require probe errors within 1e-12 and a change above 0.09 after smoothing. Require distinct native PCM across controls and dry power within 1e-5 relative error. Public checks replay the paired measurements. Private replay additionally requires exact PCM hashes.
+
+**Control** — Check the pinned Luthier scores and every event label independently, including failures. Compare the filter output with direct convolution and the smoothed taps with a cosine transform of an explicitly windowed reference.
+
+## Test a broader piano correction on unfamiliar notes
+
+Taloneth · [`taloneth_piano_smoothing`](../../tests/fixtures/acceptance/filters/piano_smoothing.json) · [RE21 RE22 — Remove note-specific peaks from a correction](../inspiration/luthier2-smooth-transfer.md) · `luthier2_smooth_transfer`
+
+### Description
+
+Taloneth suspects a piano correction learned the narrow peaks of a single note. Smoothing those peaks might leave a tone adjustment that works more widely. He compares four new keys at one strike strength and two further strengths on middle C with Resonant Grand. For each strike he checks whether smoothing gets closer to the reference than the unfiltered piano without losing the gains from the original correction.
+
+### Implementation
+
+FilterTransfer.errors reconstructs normalized shape and full magnitude errors from total powers and the inner product of the magnitude spectra of each one-second pair at 24 kHz. A three-impulse signal checks the 2049-tap filter with 1024 samples of delay compensation. FilterTransfer.smooth estimates the log magnitude at 5 Hz intervals with a 41-bin median and an 8-bin Gaussian width, then centers the reconstructed response. ReferenceVoices renders every dry event. With SUBMEDIANT_REFERENCE_ROOT set, the harness verifies both upstream takes, prepared targets, filtered audio and spectral measurements.
+
+[`filter_transfer.py`](../../src/submediant/filter_transfer.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py) · [`luthier_reference_voices.py`](../../src/submediant/luthier_reference_voices.py) · [`spectral_energy.py`](../../src/submediant/spectral_energy.py) · [`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require at least 15% lower shape error than dry and no increase over the frozen filter on each event. Both gates pass on piano-48-76 only. 4 regress against the frozen filter. The family hypothesis remains refuted. Both percentage scores must match within 1e-9 points. Require probe errors within 1e-12 and a change above 0.09 after smoothing. Require distinct native PCM across controls and dry power within 1e-5 relative error. Public checks replay the paired measurements. Private replay additionally requires exact PCM hashes.
+
+**Control** — Check the pinned Luthier scores and every event label independently, including failures. Compare the filter output with direct convolution and the smoothed taps with a cosine transform of an explicitly windowed reference.
+
+## Check whether one piano correction travels across the keyboard
+
+Taloneth · [`taloneth_piano_transfer`](../../tests/fixtures/acceptance/filters/piano_transfer.json) · [REF14 REF16 — Test a correction away from its calibration note](../inspiration/luthier2-holdouts.md) · `luthier2_reference_holdout`
+
+### Description
+
+Taloneth wants to use one tone correction across a virtual piano. A filter adjusted on middle C could simply emphasize the overtones of that key. He compares the original and corrected sounds with Resonant Grand on a lower key, a higher key and two new strike strengths on middle C. By checking the distribution of energy across frequencies for each note, he can see whether a convincing match on the first key survives a different performance.
+
+### Implementation
+
+FilterTransfer.errors reconstructs normalized shape and full magnitude errors from total powers and the inner product of the magnitude spectra of each one-second pair at 24 kHz. A three-impulse signal checks the 2049-tap filter with 1024 samples of delay compensation. ReferenceVoices renders every dry event. With SUBMEDIANT_REFERENCE_ROOT set, the harness verifies both upstream takes, prepared targets, filtered audio and spectral measurements.
+
+[`filter_transfer.py`](../../src/submediant/filter_transfer.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py) · [`luthier_reference_voices.py`](../../src/submediant/luthier_reference_voices.py) · [`spectral_energy.py`](../../src/submediant/spectral_energy.py) · [`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require at least 15% lower shape error than dry on each event. The first event must pass as calibration. 3 of 4 held-out events pass and 1 regress against dry. The family hypothesis remains refuted. Both percentage scores must match within 1e-9 points. Require probe errors within 1e-12 and a change above 0.09 after smoothing. Require distinct native PCM across controls and dry power within 1e-5 relative error. Public checks replay the paired measurements. Private replay additionally requires exact PCM hashes.
+
+**Control** — Check the pinned Luthier scores and every event label independently, including failures. Compare the filter output with direct convolution and the smoothed taps with a cosine transform of an explicitly windowed reference.
+
+## Compare a broad guitar correction across strings and frets
+
+Taloneth · [`taloneth_pluck_smoothing`](../../tests/fixtures/acceptance/filters/pluck_smoothing.json) · [RE21 RE22 — Remove note-specific peaks from a correction](../inspiration/luthier2-smooth-transfer.md) · `luthier2_smooth_transfer`
+
+### Description
+
+Taloneth wants to know whether removing narrow peaks from a virtual guitar correction helps when a player changes string or pitch. He plays the same note on three strings, then changes fret on one string. He compares each sound with Pajupilli before correction, with the original correction and after smoothing. A close match on one string cannot justify applying the change to every string if another becomes less accurate.
+
+### Implementation
+
+FilterTransfer.errors reconstructs normalized shape and full magnitude errors from total powers and the inner product of the magnitude spectra of each one-second pair at 24 kHz. A three-impulse signal checks the 2049-tap filter with 1024 samples of delay compensation. FilterTransfer.smooth estimates the log magnitude at 5 Hz intervals with a 41-bin median and an 8-bin Gaussian width, then centers the reconstructed response. ReferenceVoices renders every dry event. With SUBMEDIANT_REFERENCE_ROOT set, the harness verifies both upstream takes, prepared targets, filtered audio and spectral measurements.
+
+[`filter_transfer.py`](../../src/submediant/filter_transfer.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py) · [`luthier_reference_voices.py`](../../src/submediant/luthier_reference_voices.py) · [`spectral_energy.py`](../../src/submediant/spectral_energy.py) · [`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require at least 15% lower shape error than dry and no increase over the frozen filter on each event. Both gates pass on pluck-2-7, pluck-3-2 only. 3 regress against the frozen filter. The family hypothesis remains refuted. Both percentage scores must match within 1e-9 points. Require probe errors within 1e-12 and a change above 0.09 after smoothing. Require distinct native PCM across controls and dry power within 1e-5 relative error. Public checks replay the paired measurements. Private replay additionally requires exact PCM hashes.
+
+**Control** — Check the pinned Luthier scores and every event label independently, including failures. Compare the filter output with direct convolution and the smoothed taps with a cosine transform of an explicitly windowed reference.
+
+## Try one guitar correction on every open string
+
+Taloneth · [`taloneth_pluck_transfer`](../../tests/fixtures/acceptance/filters/pluck_transfer.json) · [REF14 REF16 — Test a correction away from its calibration note](../inspiration/luthier2-holdouts.md) · `luthier2_reference_holdout`
+
+### Description
+
+Taloneth wants a virtual guitar to keep a consistent tone when a player moves between strings. A filter adjusted to match the open A string may make another string sound less like its reference. He checks the A string first, then compares all five other open strings with Pajupilli before and after applying that same correction. He keeps each result separate because a good average could hide a badly mismatched string.
+
+### Implementation
+
+FilterTransfer.errors reconstructs normalized shape and full magnitude errors from total powers and the inner product of the magnitude spectra of each one-second pair at 24 kHz. A three-impulse signal checks the 2049-tap filter with 1024 samples of delay compensation. ReferenceVoices renders every dry event. With SUBMEDIANT_REFERENCE_ROOT set, the harness verifies both upstream takes, prepared targets, filtered audio and spectral measurements.
+
+[`filter_transfer.py`](../../src/submediant/filter_transfer.py) · [`equipment_dsp.py`](../../src/submediant/equipment_dsp.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py) · [`luthier_reference_voices.py`](../../src/submediant/luthier_reference_voices.py) · [`spectral_energy.py`](../../src/submediant/spectral_energy.py) · [`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require at least 15% lower shape error than dry on each event. The first event must pass as calibration. 1 of 5 held-out events pass and 2 regress against dry. The family hypothesis remains refuted. Both percentage scores must match within 1e-9 points. Require probe errors within 1e-12 and a change above 0.09 after smoothing. Require distinct native PCM across controls and dry power within 1e-5 relative error. Public checks replay the paired measurements. Private replay additionally requires exact PCM hashes.
+
+**Control** — Check the pinned Luthier scores and every event label independently, including failures. Compare the filter output with direct convolution and the smoothed taps with a cosine transform of an explicitly windowed reference.
 
 ## Check whether the direction of a puff predicts a flute entrance
 
@@ -2788,6 +2988,66 @@ For each B01 layout from 60 through 960 Hz in 2 Hz steps, halve both relative co
 
 **Control** — Use 64 uniform supports as the reference and nine uniform, linearly interpolated supports as the competing reduction. Require both control errors to be nonzero.
 
+## Check the whole stroke at the bridge before adding the body
+
+Taloneth · [`taloneth_bridge_wave`](../../tests/fixtures/acceptance/outlet/bridge_wave.json) · [REF20 IR06 NF56 NF62 — Check each reference at its physical observation point](../inspiration/luthier2-reference-controls.md) · `luthier2_reference_control`
+
+### Description
+
+Taloneth is deciding whether the string in a virtual bowed instrument responds correctly to bow pressure. The first wave can arrive at the bridge on time even if later reflections push the string in the wrong direction. The instrument body could disguise those errors by coloring the sound. He compares the vibration reaching the bridge throughout three steady strokes, saving the strongest pressure for a final check before adding the body.
+
+### Implementation
+
+SplitBow.render supplies 2,400 incident bridge samples per 240 Hz stroke at 24 kHz with the bow one eighth of the way from the bridge. Speed is 0.13 and pressure is a controller value.
+
+[`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py)
+
+### Validation
+
+Require three distinct traces with relative L2 error bounded by 1e−8 on each full trace including held-out pressure 96. No shifts, fits or body response. This checks integer delays only.
+
+**Control** — Use Cook and Scavone’s STK Bowed at fixed unit envelope and amplitude 0.5. The independent delay queues must reproduce every 12-decimal sample digest from paired captures. Add one full rounding interval per sample to the error bound.
+
+## Measure the pressure wave reflected at the end of a pipe
+
+Taloneth · [`taloneth_exit_plane`](../../tests/fixtures/acceptance/outlet/exit_plane.json) · [REF20 IR06 NF56 NF62 — Check each reference at its physical observation point](../inspiration/luthier2-reference-controls.md) · `luthier2_reference_control`
+
+### Description
+
+Taloneth is choosing how to model the open end of a virtual wind instrument. Some of the pressure wave escapes and the rest travels back toward the player. A model could return the right amount of energy at the wrong point in the cycle and shift the pitch. He checks the strength and timing of the returning wave just at the opening, first with a perfect pressure release and then with a bare pipe and an opening in a flat wall.
+
+### Implementation
+
+PipeBoundary.reflection evaluates the complex pressure ratio at the exit of a 20 mm diameter tube using exp(+iωt) and a sound speed of 344 m/s.
+
+[`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py)
+
+### Validation
+
+Require all nine complex distances at most 1e−10 and reflection magnitude at most one. Agreement checks this boundary convention only. PIPE is a heuristic.
+
+**Control** — Convert Yoshinobu Ishizaki’s calcimp-R radiation loads at 1.2 kg/m³ to exit reflections. NONE returns −1, PIPE scales the piston resistance and reactance, and BUFFLE represents a baffled piston. Reserve 2,500 Hz for the last check of each load.
+
+## Separate two nearby resonances in a vibration measurement
+
+Taloneth · [`taloneth_separate_modes`](../../tests/fixtures/acceptance/outlet/separate_modes.json) · [REF20 IR06 NF56 NF62 — Check each reference at its physical observation point](../inspiration/luthier2-reference-controls.md) · `luthier2_reference_control`
+
+### Description
+
+Taloneth is deciding how to represent two vibrations that ring at nearly the same pitch in a virtual instrument. A single broad peak in a measurement can hide how much each contributes and how their motions combine or cancel. He mixes two vibrations and changes their spacing. He supplies the frequency and decay of each one, then checks the fitted strength, phase and location of each peak before relying on the method for a measured instrument.
+
+### Implementation
+
+ModalSeparation.fit estimates the residues of two supplied conjugate pole pairs in a complex velocity per force response. Sample every hertz from 350 through 475 Hz with the lower mode at 400 Hz and damping ratios 0.01 and 0.012.
+
+[`reference_outlet.py`](../../src/submediant/reference_outlet.py)
+
+### Validation
+
+Require all four peak errors at most 1 Hz and each absolute complex residue error at most 1e−8 in normalized units. Both mode frequencies and damping are given. This cannot verify identification of unknown poles.
+
+**Control** — Compare the peak frequency of each isolated contribution and its complex residue, the coefficient of the positive-frequency pole, with Frédéric Ablitzer’s PeakPickingTools results. Hold out the 24 Hz spacing.
+
 ## Keep a shaking pedal from triggering extra changes
 
 Taloneth · [`taloneth_foot_sensor`](../../tests/fixtures/acceptance/pedal/taloneth_foot_sensor.json) · [MOVE10 — Control hi-hat closure and release](../inspiration/luthier2-pedal.md) · `luthier2_pedal`
@@ -3428,6 +3688,126 @@ Require positive shifts within 1e-5 cent of quadrature, lower total error than f
 
 **Control** — Numerically integrate sinusoidal arc length and apply core area and Young’s modulus to estimate the frequency change independently. Fixed tension predicts zero cents.
 
+## Recognize previously tested marimba and xylophone notes
+
+Fangore · [`fangore_bar_exposure`](../../tests/fixtures/acceptance/provenance/fangore_bar_exposure.json) · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · `luthier2_legacy_evidence`
+
+### Description
+
+Fangore is choosing notes for a fair evaluation of virtual percussion bars. A pitch that was once kept aside for testing can later have been used to tune a different model. He follows each group of notes through both marimba studies and checks why a xylophone trial changed its test range. He wants to avoid claiming a fresh prediction or reporting a score for a trial that stopped before scoring.
+
+### Implementation
+
+ReferenceLedger checks both marimba protocols against the same two source files and checks disjoint groups within each study. Compare the two xylophone test groups while holding mallets, development pitches and candidates fixed.
+
+[`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require six former test pitches in training and six in prediction. Preserve the inconclusive first xylophone test with twelve pitches and seven different replacement pitches. Partition evidence cannot recover the missing second freeze or establish fresh acoustic scores.
+
+**Control** — Trace every former marimba test pitch by parity in the later study. Keep the rosewood pitch 92 quality failure separate from the replacement xylophone range.
+
+## Correct a violin citation without changing its dimensions
+
+Fangore · [`fangore_catalogue_locator`](../../tests/fixtures/acceptance/provenance/fangore_catalogue_locator.json) · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · `luthier2_legacy_evidence`
+
+### Description
+
+Fangore is checking the measurements used to design a virtual violin. An incorrect page number makes it hard to verify the source, and measuring along a curved back gives a different distance from measuring the front or a straight projection. He follows the corrected citation and compares the front and back lengths with the original catalogue so a page correction cannot accidentally change the model’s dimensions.
+
+### Implementation
+
+ReferenceLedger verifies the catalogue and its correction, then applies the matching page change to a copy of the Kreisler record. Count the reported measurement conventions across the full catalogue.
+
+[`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require PDF page 5, printed page 43, back 358 mm and belly 357 mm over the arch. Of seven records, two specify back over arch and five leave the path unspecified. None establishes a projected plate length.
+
+**Control** — The original PDF locator must remain 4 in the source. The correction must refer to the same record and source and change only the page.
+
+## Distinguish a changed piano build from an exact recovery
+
+Fangore · [`fangore_compare_builds`](../../tests/fixtures/acceptance/provenance/fangore_compare_builds.json) · [REF13 and REF15 — Establish the identity of a reference](../inspiration/luthier2-archive.md) · `luthier2_reference_audit`
+
+### Description
+
+Fangore needs to reuse a piano recording that calibrated a virtual instrument. Rebuilding the same program can produce slightly different numbers in the table that defines its strings. He compares the fingerprints of recordings from two builds and checks the tables generated with different numbers of processing threads. He needs to know which recording belongs with the original measurements before evaluating a new sound.
+
+### Implementation
+
+ReferenceLedger checks both recapture reports against the original and compares the published generated-table fingerprints. With SUBMEDIANT_REFERENCE_ROOT set, verify the four table files, first build table, both capture sets and piano output rebuilt with two threads.
+
+[`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require three then four identical captures, only piano changed initially, four distinct tables and the two-thread table matching the retained digest. Portable replay checks the published records. Thread count alone cannot establish identity on another system.
+
+**Control** — Keep the first piano rebuild as a different capture. Compare the other three sources against the same register and require every source to match after restoring the table.
+
+## Keep drum strikes paired across microphones
+
+Fangore · [`fangore_drum_pairs`](../../tests/fixtures/acceptance/provenance/fangore_drum_pairs.json) · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · `luthier2_legacy_evidence`
+
+### Description
+
+Fangore wants to know whether a change to a virtual drum kit still sounded closer to its targets on strikes left out of tuning. The overhead microphone heard the same cymbal strikes as the closer microphone, so counting both as new performances would exaggerate the evidence. He checks the strike numbers, recording positions and saved model choices before comparing the errors in each microphone and drum separately.
+
+### Implementation
+
+ReferenceLedger checks distinct Virtuosity paths, destinations and blob IDs. Compare the frozen crash and ride selections with the test report, retaining repeats 1–3 for development and repeat 4 at both microphones. Verify the even center tom layers 2 through 14 against the original split.
+
+[`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require 158 unique entries and six score pairs matching within 1e-12 dB. Each improvement must be positive. Scores come from the archived measurements without redecoding or fitting.
+
+**Control** — Compare the fixed and selected mean absolute errors in the six archived rows. Keep the small overhead ride improvement visible.
+
+## Recheck a cello tone choice on later notes
+
+Fangore · [`fangore_score_windows`](../../tests/fixtures/acceptance/provenance/fangore_score_windows.json) · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · `luthier2_legacy_evidence`
+
+### Description
+
+Fangore is deciding whether a brighter cello setting still explains the tone of a recorded soloist. A setting selected on the first passage might only suit those notes, and a newer sound engine could change the comparison. He measures the strength of the fundamental and eleven overtones on isolated simulated notes at both settings and compares them with saved measurements from early and later passages. He checks that the same choice wins on both before reusing it.
+
+### Implementation
+
+ReferenceLedger verifies the study files and distinct seeds. The original flat-amplitude cello probe renders colors 0 and 7. Average absolute harmonic differences equally over 31 windows of 2,048 frames per passage, using seed 337 at 0–32 s and 991–993 at 70–102 s.
+
+[`reference_provenance.py`](../../src/submediant/reference_provenance.py) · [`bowed_dsp.py`](../../src/submediant/bowed_dsp.py) · [`bowed_performance.py`](../../src/submediant/bowed_performance.py) · [`bowed_equipment.py`](../../src/submediant/bowed_equipment.py)
+
+### Validation
+
+Require 62 windows, 248 comparisons and at most 1e-6 dB absolute error in every mean. Require positive error reduction in both passages. These are stored features from one recording, with no fresh decoding or independent performer.
+
+**Control** — Compare all four means with Fopseh’s archived CC0 recording study. Retain the original time split and every seed, including repeats of the same pitch.
+
+## Trace four calibration sounds to their original files
+
+Fangore · [`fangore_source_inventory`](../../tests/fixtures/acceptance/provenance/fangore_source_inventory.json) · [REF13 and REF15 — Establish the identity of a reference](../inspiration/luthier2-archive.md) · `luthier2_reference_audit`
+
+### Description
+
+Fangore is deciding whether older piano, plucked string, bowed string and turntable comparisons can serve as starting points for new tests. The sounds were converted to a common sample rate before measurement. If a file was replaced or a different channel was used, a change in the result could come from preparation alone. He checks each original and converted file against the published fingerprints and tests how the conversion treats a pair of pulses.
+
+### Implementation
+
+ReferenceLedger checks the published register against the pinned inventory and archive report. CapturePreparation resamples a signed pulse pair from 48 to 24 kHz. With SUBMEDIANT_REFERENCE_ROOT set, read the original ZIP only after verifying its digest, follow all report and render links, and repeat the conversion on the first second of each source using the left channel for stereo.
+
+[`reference_provenance.py`](../../src/submediant/reference_provenance.py)
+
+### Validation
+
+Require 30 members, four registered pairs, 96,000 reported frames and exact pulse PCM. Private replay must verify every payload and match every prepared sample exactly. Portable replay verifies the inventory and conversion control only.
+
+**Control** — The published report digest and register are independent of the reader. Two separated pulses of opposite signs must map to frames 16 and 48 with signed values 24575 and −12288. Any replacement in an explicitly supplied archive must fail.
+
 ## Separate the instrument opening from the microphone
 
 Taloneth · [`taloneth_bell_response`](../../tests/fixtures/acceptance/radiation/bell_response.json) · [WIND08 P58a P62a P75a — Separate a bell load from microphone placement](../inspiration/luthier2-bell-load.md) · `luthier2_bell_load`
@@ -3704,9 +4084,9 @@ StationaryEnvelope.estimate processes a copy of the calibration ratio at 5 Hz sp
 
 ### Validation
 
-Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 1e−10 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.
+Check signed line changes within 1e−12 dB. Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 1e−10 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.
 
-**Control** — Use the known 0 and +6 dB targets before adding ±12 dB lines at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.
+**Control** — Use the known 0 and +6 dB targets before adding alternating lines starting at −12 dB at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.
 
 ## Recover a broad spectral shape between harmonics
 
@@ -3724,9 +4104,9 @@ StationaryEnvelope.estimate processes a copy of the calibration ratio at 5 Hz sp
 
 ### Validation
 
-Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 0.25 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.
+Check signed line changes within 1e−12 dB. Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 0.25 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.
 
-**Control** — Use the known two-term sinusoidal curve before adding ±12 dB lines at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.
+**Control** — Use the known two-term sinusoidal curve before adding alternating lines starting at −12 dB at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.
 
 ## Repeat a stopped cello note
 

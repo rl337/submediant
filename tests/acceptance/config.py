@@ -32,6 +32,10 @@ from submediant.air_supply import SupplyConfig
 from submediant.wind_motion import WindMotionConfig
 from submediant.percussion_transfer import TransferConfig
 from submediant.limb_motion import LimbMotionConfig
+from submediant.flute_boundary import BoundaryConfig
+from submediant.filter_transfer import FilterTransferConfig
+from submediant.reference_outlet import OutletConfig
+from submediant.reference_provenance import ProvenanceConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -49,6 +53,10 @@ from .supply import SupplyActions
 from .slide import SlideActions
 from .transfer import TransferActions
 from .limb import LimbActions
+from .aperture import ApertureActions
+from .filters import FiltersActions
+from .outlet import OutletActions
+from .provenance import CelloWindow, ProvenanceActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -94,6 +102,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        PedalConfig, KickConfig, DamperConfig, UkuleleSelectionConfig, SwitchConfig,
                        PluckConfig, ResponseConfig, TimbreAnalysisConfig, ShearConfig,
                        SupplyConfig, TransferConfig, LimbMotionConfig,
+                       BoundaryConfig, FilterTransferConfig, OutletConfig, ProvenanceConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -115,6 +124,11 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_slide_actions_class(self): return SlideActions
     def get_transfer_actions_class(self): return TransferActions
     def get_limb_actions_class(self): return LimbActions
+    def get_aperture_actions_class(self): return ApertureActions
+    def get_filters_actions_class(self): return FiltersActions
+    def get_outlet_actions_class(self): return OutletActions
+    def get_cello_window_class(self): return CelloWindow
+    def get_provenance_actions_class(self): return ProvenanceActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -184,6 +198,11 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(SlideActions, self.get_slide_actions_class(), singleton=True)
         self.register(TransferActions, self.get_transfer_actions_class(), singleton=True)
         self.register(LimbActions, self.get_limb_actions_class(), singleton=True)
+        self.register(ApertureActions, self.get_aperture_actions_class(), singleton=True)
+        self.register(FiltersActions, self.get_filters_actions_class(), singleton=True)
+        self.register(OutletActions, self.get_outlet_actions_class(), singleton=True)
+        self.register(CelloWindow, self.get_cello_window_class(), singleton=True)
+        self.register(ProvenanceActions, self.get_provenance_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

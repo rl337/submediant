@@ -1,0 +1,44 @@
+{
+  "id": "fangore_score_windows",
+  "archive": "luthier2_legacy_evidence",
+  "persona": "fangore",
+  "title": "Recheck a cello tone choice on later notes",
+  "description": "Fangore is deciding whether a brighter cello setting still explains the tone of a recorded soloist. A setting selected on the first passage might only suit those notes, and a newer sound engine could change the comparison. He measures the strength of the fundamental and eleven overtones on isolated simulated notes at both settings and compares them with saved measurements from early and later passages. He checks that the same choice wins on both before reusing it.",
+  "implementation": "ReferenceLedger verifies the study files and distinct seeds. The original flat-amplitude cello probe renders colors 0 and 7. Average absolute harmonic differences equally over 31 windows of 2,048 frames per passage, using seed 337 at 0\u201332 s and 991\u2013993 at 70\u2013102 s.",
+  "control": "Compare all four means with Fopseh\u2019s archived CC0 recording study. Retain the original time split and every seed, including repeats of the same pitch.",
+  "validation": "Require 62 windows, 248 comparisons and at most 1e-6 dB absolute error in every mean. Require positive error reduction in both passages. These are stored features from one recording, with no fresh decoding or independent performer.",
+  "sources": [
+    "src/submediant/reference_provenance.py",
+    "src/submediant/bowed_dsp.py",
+    "src/submediant/bowed_performance.py",
+    "src/submediant/bowed_equipment.py"
+  ],
+  "steps": [
+    {
+      "do": "score_windows",
+      "with": {
+        "colors": [
+          0,
+          7
+        ]
+      },
+      "expect": {
+        "windows": {
+          "eq": 62
+        },
+        "comparisons": {
+          "eq": 248
+        },
+        "error_db": {
+          "lte": 1e-06
+        },
+        "train_gain_db": {
+          "gt": 0
+        },
+        "holdout_gain_db": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

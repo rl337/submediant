@@ -1,0 +1,866 @@
+{
+  "archive": "232ae98c533e2b2855163d7e6c7b97d50555a36ce744d6142278ff9b4ae567b7",
+  "families": {
+    "bow": {
+      "anchor": "e9ba85114d1149e9f4fba6913164f6a293aa9d8697714a2f7e487b9bbd886392",
+      "fresh": [],
+      "held": [
+        {
+          "dry": {
+            "audio": "ef7c4122cc02fa96e86b063b87be7b666f9e4d4d795d8635a859f3d3d7021301",
+            "magnitude": 80.55150405505992,
+            "overlap": 0.027516411801025455,
+            "power": 0.04729662573670294,
+            "shape": 38.41540886029573
+          },
+          "fixed": {
+            "audio": "e9ba85114d1149e9f4fba6913164f6a293aa9d8697714a2f7e487b9bbd886392",
+            "magnitude": 49.91898387473709,
+            "overlap": 0.03214859690519949,
+            "power": 0.047755872428383875,
+            "shape": 9.420743763632416
+          },
+          "name": "bow-50.wav",
+          "parameters": {
+            "pitch": 50,
+            "string": 3,
+            "velocity": 0.82
+          },
+          "power": 0.022031315898708943,
+          "source": "ea0a2c6502b2031194de5e5c6630477ff1d355953ea6ae195a2eddd6b2d49ac2",
+          "target": "3c6c0d96740e6e352088e74fbcfc181a8d3f43e02a4088963ba0e72cbe735122"
+        },
+        {
+          "dry": {
+            "audio": "413f06113405d84cd28cc1c24107475dfc539acb06fa8ed407b50eb2be7bdef0",
+            "magnitude": 47.15374840259008,
+            "overlap": 0.03444166217964773,
+            "power": 0.04891255000493477,
+            "shape": 16.797943780014947
+          },
+          "fixed": {
+            "audio": "d711af500d33fbb6880ee4e8d7c2b622f51bf48aa2946d8f2048684ce54c580d",
+            "magnitude": 96.37078292363658,
+            "overlap": 0.026077169313927152,
+            "power": 0.05032413587308016,
+            "shape": 52.40387753509933
+          },
+          "name": "bow-51.wav",
+          "parameters": {
+            "pitch": 51,
+            "string": 3,
+            "velocity": 0.82
+          },
+          "power": 0.025680849598880992,
+          "source": "14c002c9900ad0a3ca06d93c508f7be6dd2b88e5d2cfac67fe7661252dd5f6b1",
+          "target": "599e4f128f9468d7b7d8f78de548737f6ad4aaec15e710c639531eb2c69fe94b"
+        },
+        {
+          "dry": {
+            "audio": "a136a4053360e80105682756433e433d50b40792c458b91f592fa31aea11e07f",
+            "magnitude": 36.624654097864735,
+            "overlap": 0.03992746152557839,
+            "power": 0.05308790736699717,
+            "shape": 12.001953297572781
+          },
+          "fixed": {
+            "audio": "e49074660a09895c0004fa08a7631f0cc83595ade2b85d58a29b106ce29f9725",
+            "magnitude": 68.97031632330936,
+            "overlap": 0.03410080817270092,
+            "power": 0.05199328521196504,
+            "shape": 38.65472932977595
+          },
+          "name": "bow-52.wav",
+          "parameters": {
+            "pitch": 52,
+            "string": 3,
+            "velocity": 0.82
+          },
+          "power": 0.030913667770749807,
+          "source": "fe0e826fa1bfe0a2c1a22eee7c7be485e7b3b466985dec4dd9747dfa83b0ded9",
+          "target": "4d1c447273f7f4d6671abc5fad28dfd23bfb2c7c3f8a364ef0ca7071d584c091"
+        },
+        {
+          "dry": {
+            "audio": "20188fbd1ef78c750c977879eb2ac153282de52798bc7934ae425b8edb4a0abd",
+            "magnitude": 29.71611994676365,
+            "overlap": 0.04644352120528367,
+            "power": 0.05465503275605112,
+            "shape": 17.28849593007491
+          },
+          "fixed": {
+            "audio": "9e510577755573706b8123451ff54f87865d38a9ac4bd565b30177c025eacae1",
+            "magnitude": 71.20718484559939,
+            "overlap": 0.04113825911255952,
+            "power": 0.061604467402982886,
+            "shape": 43.66034648236498
+          },
+          "name": "bow-53.wav",
+          "parameters": {
+            "pitch": 53,
+            "string": 3,
+            "velocity": 0.82
+          },
+          "power": 0.041935077371926414,
+          "source": "59dd65c21d59853a393ffb5291bd1b9c41e4bf62010c94950a345ef00b118a7d",
+          "target": "f735ca892625620225b3ac75c590823037d101cd1f7111de98babc9ba9e3701f"
+        },
+        {
+          "dry": {
+            "audio": "d3fbdb63c6151ae96c92c19b7beb976aff1b1f1ee30e9371fe57ff77e1886623",
+            "magnitude": 42.19456274069117,
+            "overlap": 0.04660158054230486,
+            "power": 0.05863602524918405,
+            "shape": 24.808667758867298
+          },
+          "fixed": {
+            "audio": "d63f291ddbc901d23fd644866bdda364e0693aed77f38b3acd16963ed2dcb210",
+            "magnitude": 65.95254752056918,
+            "overlap": 0.04369795229976414,
+            "power": 0.0636340539713856,
+            "shape": 39.406161929380296
+          },
+          "name": "bow-54.wav",
+          "parameters": {
+            "pitch": 54,
+            "string": 3,
+            "velocity": 0.82
+          },
+          "power": 0.04205442656234246,
+          "source": "d7d26d1ba636a4ef8fcbc461ab5c1af5ee5b711127dc2f6c605037895160a8e6",
+          "target": "0d4df5381fa0d51cfefbbde652dbfb44dbe60caa24c4fcae64d360b0f6de8551"
+        }
+      ],
+      "profile": "786130b57486d1b7303460dce20a767a3b41aaf466aebf43bb9b428e5c1b2f63"
+    },
+    "piano": {
+      "anchor": "39b90e3ef264e37e90fd98e156727ad61f909ce08c92838578d76334a27998cd",
+      "fresh": [
+        {
+          "dry": {
+            "audio": "c7a514039257cb657244e69b7c9dedeae80f917a070baef8aad79d224d9e6c69",
+            "magnitude": 63.23238109396077,
+            "overlap": 0.013807826582676356,
+            "power": 0.01008352419404578,
+            "shape": 44.212933987156156
+          },
+          "fixed": {
+            "audio": "b86515e63f004bf2902634ee3505ebb467ac3c2e2ef5d0edb2882fdf85b0e997",
+            "magnitude": 53.64117565229489,
+            "overlap": 0.016348691377161457,
+            "power": 0.01189069877881399,
+            "shape": 35.043042453939556
+          },
+          "name": "piano-48-76.f32",
+          "parameters": {
+            "pitch": 48,
+            "velocity": 0.5984251968503937
+          },
+          "power": 0.029212103816274364,
+          "smooth": {
+            "audio": "468b7d2556941dd399509bcfb87a9c5130947a1b604ec0423e9d073650cd246f",
+            "magnitude": 51.00167433580054,
+            "overlap": 0.01657485267423917,
+            "power": 0.011536168633892781,
+            "shape": 31.161604057328756
+          },
+          "source": "75feb1cf6ae50be61068d70c63fbe3b2948161ba76eb73cf03916c5efb52bbf5",
+          "target": "28232ded4f5c05f94d43ec3cc6d141270b86b7e585a04b7efbf855d7ef396842"
+        },
+        {
+          "dry": {
+            "audio": "0b6b77fbc6ed4e8a45072cc02a82e2ce9f20515e8fd8903e238bec827d00fdb4",
+            "magnitude": 85.73452627725385,
+            "overlap": 0.014433717961477067,
+            "power": 0.015520461726621337,
+            "shape": 69.55522843375786
+          },
+          "fixed": {
+            "audio": "b558c4311343baf42c4b14303b85eabdf446b30875f139a0ab1ff82d4734cbec",
+            "magnitude": 79.99917802893523,
+            "overlap": 0.014829382628284404,
+            "power": 0.011523565387145754,
+            "shape": 62.00811103074572
+          },
+          "name": "piano-57-76.f32",
+          "parameters": {
+            "pitch": 57,
+            "velocity": 0.5984251968503937
+          },
+          "power": 0.05037371494735751,
+          "smooth": {
+            "audio": "071c838ee7f5ae71722f856c93ee7b3b8d62a25f1165af9c1ec917639d0e10dc",
+            "magnitude": 78.37891989687849,
+            "overlap": 0.017398055216911335,
+            "power": 0.015368253532511238,
+            "shape": 61.21297571879102
+          },
+          "source": "1a2f2942795a5bfb6bd5ac28682b6e379b58506d128975462a1b78c8344b438f",
+          "target": "e45fa841efeef5ec4f65165bd868d7363d00b827900283a73c5be2732fc5c403"
+        },
+        {
+          "dry": {
+            "audio": "865d04d2bd8ab49991cb9f02e538db9d94750d7a488dad0c5288f2cc227f72a5",
+            "magnitude": 49.6212630155799,
+            "overlap": 0.014258840114413677,
+            "power": 0.013609728524895734,
+            "shape": 36.179821415923136
+          },
+          "fixed": {
+            "audio": "cdcff567a28a762fc60b4ff051fa7562f1c21f137fe6bc7711cccd922bb00248",
+            "magnitude": 22.060981137468694,
+            "overlap": 0.019847590918969087,
+            "power": 0.020879967234027533,
+            "shape": 15.269483465321617
+          },
+          "name": "piano-63-76.f32",
+          "parameters": {
+            "pitch": 63,
+            "velocity": 0.5984251968503937
+          },
+          "power": 0.019777772878784152,
+          "smooth": {
+            "audio": "1602045721ba3068d7f0ea05cedd45b13f1b66ea96ab9b0e28fa92f264d33a76",
+            "magnitude": 64.99340013910646,
+            "overlap": 0.012405404373925885,
+            "power": 0.013387448099355085,
+            "shape": 48.74595096315411
+          },
+          "source": "d7ac81a8217e105cb44586be8b3f54c4de456eb41c429f59146b4c251c40a8e1",
+          "target": "0a533bcaede8994171ed16de3b00393ec595722792b0787deeb165729db1ac5e"
+        },
+        {
+          "dry": {
+            "audio": "35e1d5a20007cc18004171d032de5c58ae48e597a7ed9ed81662b24c4aeb871c",
+            "magnitude": 34.86503865510219,
+            "overlap": 0.016761785900624233,
+            "power": 0.017941212931355154,
+            "shape": 24.58013044618834
+          },
+          "fixed": {
+            "audio": "ef45b1df4617680703f2c8a589bbf185f1f8125752b8915170e550df171576b1",
+            "magnitude": 81.32083419613726,
+            "overlap": 0.007675491822371275,
+            "power": 0.009343053882705656,
+            "shape": 63.54418096271838
+          },
+          "name": "piano-72-76.f32",
+          "parameters": {
+            "pitch": 72,
+            "velocity": 0.5984251968503937
+          },
+          "power": 0.017738613094525065,
+          "smooth": {
+            "audio": "c598e2a16ca374f4bcb640dda1dd2057a727c5d06e80dd4fbaff6c19c442b995",
+            "magnitude": 81.81706758562362,
+            "overlap": 0.007745583868030638,
+            "power": 0.009626839983199983,
+            "shape": 63.81818553468366
+          },
+          "source": "24bf2958229e67e012964968b84993facc21be19344ec465a404adca0347ee4f",
+          "target": "a80fdb90d553d85a8370cef15b57d151ec533ff74df585bc98489dc06b852c29"
+        },
+        {
+          "dry": {
+            "audio": "f7f77b6deceea6aa26b82534d2be20c36a6ea9ac87c60d4979ec3f791f665bd9",
+            "magnitude": 48.89643479032374,
+            "overlap": 0.01672195430580222,
+            "power": 0.011988571748449963,
+            "shape": 30.0829791326303
+          },
+          "fixed": {
+            "audio": "fcfd38469939c8764e89427755cbb50f3e690ce672ce5d6e6f9b7d0c8e4d6b7d",
+            "magnitude": 32.12953081882301,
+            "overlap": 0.019496186625913646,
+            "power": 0.013706347063254406,
+            "shape": 9.099676525982208
+          },
+          "name": "piano-60-32.f32",
+          "parameters": {
+            "pitch": 60,
+            "velocity": 0.25196850393700787
+          },
+          "power": 0.028196800989341367,
+          "smooth": {
+            "audio": "db126a21b23fd02a246d59807653110aa804717e0e00121fd29e582610d7e866",
+            "magnitude": 31.398062862135774,
+            "overlap": 0.021365273081175206,
+            "power": 0.017313493953484495,
+            "shape": 18.17221657381718
+          },
+          "source": "8ac93ff8098ab32020df861a2fdf3fee9b9ba3a51a4c77cf803e468cd14e3071",
+          "target": "1de206add27751e003d2637c1733aa352a7d7309aa3fa535ae7bd62e86903669"
+        },
+        {
+          "dry": {
+            "audio": "8a1b3c56ce43651f67621467a4f1023ac284702ae2771354d8e1fd4e378535e9",
+            "magnitude": 52.16824710424217,
+            "overlap": 0.011834151476570399,
+            "power": 0.011735173672328352,
+            "shape": 38.31845882065302
+          },
+          "fixed": {
+            "audio": "6621522b544b9bc710843a9c80b730a7c074a06d14c954f1fc6976c991ac5dff",
+            "magnitude": 24.680651686233706,
+            "overlap": 0.013433290114390567,
+            "power": 0.011470164530360151,
+            "shape": 14.28933939067697
+          },
+          "name": "piano-60-116.f32",
+          "parameters": {
+            "pitch": 60,
+            "velocity": 0.9133858267716536
+          },
+          "power": 0.016395097778096817,
+          "smooth": {
+            "audio": "a4b9b46c293b90caa6caa2c0d2168773a05e315e2e6ce82ad3b8e0c9907ee65c",
+            "magnitude": 40.377842557880996,
+            "overlap": 0.01340903429007056,
+            "power": 0.013095978636600317,
+            "shape": 29.136533733452424
+          },
+          "source": "0cc1d6d73de1b4edeb05df01f29f6dbffd648c2fffac04c9f2559453949c4530",
+          "target": "be96dcbbb2b6b7e6a8fe808572163d493f00a34de25ab305719d39bd232d3818"
+        }
+      ],
+      "held": [
+        {
+          "dry": {
+            "audio": "6f33f5561237d710c61aba06f9599f0b8ea7ae144dc0688f8afa81901ceda16c",
+            "magnitude": 48.11178684919932,
+            "overlap": 0.013268866519675442,
+            "power": 0.013719031118637743,
+            "shape": 35.04841394893658
+          },
+          "fixed": {
+            "audio": "39b90e3ef264e37e90fd98e156727ad61f909ce08c92838578d76334a27998cd",
+            "magnitude": 16.030224247489983,
+            "overlap": 0.014631634734590889,
+            "power": 0.013012278947159695,
+            "shape": 8.26476910424939
+          },
+          "name": "piano-60-76.f32",
+          "parameters": {
+            "pitch": 60,
+            "velocity": 0.5984251968503937
+          },
+          "power": 0.01667960309601685,
+          "source": "1f834fc4cacc3b5b7ebfcfa2de909bf17cd562c65e4075ddfcd6e553958147cf",
+          "target": "a79b8778b2f9ba1a48dece6f3434e3c3a6f087ef037dd8e5ba6bf40ba4ae9f78"
+        },
+        {
+          "dry": {
+            "audio": "6e47d64d5d070431de736655fde41da5ed7144ce2a3bfc468ec8d3b4ae4043ba",
+            "magnitude": 41.227959602719224,
+            "overlap": 0.020905569835142333,
+            "power": 0.015498949373229888,
+            "shape": 23.84445084787177
+          },
+          "fixed": {
+            "audio": "18c47af95a760f75f8e1ccf1b51cdd0ec8d1e21d30fd7ed7e1d0b4aa32108165",
+            "magnitude": 40.031666670045134,
+            "overlap": 0.02669089991984406,
+            "power": 0.026761448378565478,
+            "shape": 28.917110809089543
+          },
+          "name": "piano-55-76.f32",
+          "parameters": {
+            "pitch": 55,
+            "velocity": 0.5984251968503937
+          },
+          "power": 0.03170045883778244,
+          "source": "ed7e58d002d8e74ecff3b485d3030a37c32989d4fd87c155c2ae287970abe9b9",
+          "target": "ff9eeceb8cf2524f253d2811afa984dcf44745c26ac66ad2a3f42f1a64f5c3ed"
+        },
+        {
+          "dry": {
+            "audio": "2cf013ec0bb020e9e4a6323c336cf2930c24fd3eea98f071f7348d39afc7932b",
+            "magnitude": 72.19122831514227,
+            "overlap": 0.016111567205238063,
+            "power": 0.012451767619072934,
+            "shape": 53.799689597441116
+          },
+          "fixed": {
+            "audio": "f609c305450173859c92698ea2e7354fe53fce921b4d1ae05d7314cba3b24663",
+            "magnitude": 37.87705030765265,
+            "overlap": 0.027608125071875753,
+            "power": 0.019850089545489967,
+            "shape": 18.88175881790276
+          },
+          "name": "piano-67-76.f32",
+          "parameters": {
+            "pitch": 67,
+            "velocity": 0.5984251968503937
+          },
+          "power": 0.04128990299211742,
+          "source": "c8d7cbe7f73b6d4f8a32bd655f953a9f557b542c618de9fe7ed72369d336f01b",
+          "target": "095885bbabfb87ff582d789dee5807cab5a443db1a6886a8252990ea341fd926"
+        },
+        {
+          "dry": {
+            "audio": "a130926f5207b4aaf9f5b97981140e89678975588b0cf0fc82a03c13a03add71",
+            "magnitude": 45.78083929255659,
+            "overlap": 0.01512901303999369,
+            "power": 0.012679825239028155,
+            "shape": 31.47462205752648
+          },
+          "fixed": {
+            "audio": "47367a0ce51089987de906135c9325396e2d85fcf022da94a6e57ef11c3c605d",
+            "magnitude": 23.643196059438043,
+            "overlap": 0.017420956889075693,
+            "power": 0.013845788765185977,
+            "shape": 8.497673047566277
+          },
+          "name": "piano-60-48.f32",
+          "parameters": {
+            "pitch": 60,
+            "velocity": 0.3779527559055118
+          },
+          "power": 0.022239303690270166,
+          "source": "ba151e916a5abe3d7bdc760355a68082ddc345854bbd5ab9f942801e3807d86d",
+          "target": "096556120b82939be96e79d6ca539d6e4cfefccf015702c5c4958a29dfda4a48"
+        },
+        {
+          "dry": {
+            "audio": "9fcc7390ca906d3ccaaeaa90533a90153d236677a179d7a775127c8a2b7ee4ff",
+            "magnitude": 51.70421327288097,
+            "overlap": 0.012348648406781699,
+            "power": 0.012196322052250106,
+            "shape": 37.94402736758893
+          },
+          "fixed": {
+            "audio": "4cd09664560f19e75b2f7054556f1d2df43460c24dc075921eda6683d4f19d2e",
+            "magnitude": 22.961534835041125,
+            "overlap": 0.014044244715414947,
+            "power": 0.011925790321799828,
+            "shape": 12.431141799347492
+          },
+          "name": "piano-60-104.f32",
+          "parameters": {
+            "pitch": 60,
+            "velocity": 0.8188976377952756
+          },
+          "power": 0.017062277096734545,
+          "source": "f540457b368007cdb82f43165e83857ab6ff64586dec42d77d50a6ba3a469808",
+          "target": "73138f0349009d6bea44a18a0462a4201602d1bb487bcd394bf3bdcf0161b22f"
+        }
+      ],
+      "profile": "abe6e468bd49e82596b7b0be776b9cdae06f9717f3bae4c3a57575d70691fcbd"
+    },
+    "pluck": {
+      "anchor": "b2166510962ad74f3ff3cd6aa12a865b1b0455d41c4e4e2392216355f962a75e",
+      "fresh": [
+        {
+          "dry": {
+            "audio": "a4e303b310563a76e5f5ff1887c263df803f7121b6caf8799ef6c2ef20a4a52c",
+            "magnitude": 51.555854068162546,
+            "overlap": 0.029560930186418626,
+            "power": 0.036348122692214345,
+            "shape": 34.58706560570776
+          },
+          "fixed": {
+            "audio": "c66ed71cea93e925e7abb1eea7e2e1e1c4b9a85472eaa644a4c040b5b6652399",
+            "magnitude": 28.637267967320856,
+            "overlap": 0.024092585133438375,
+            "power": 0.019710508775734097,
+            "shape": 16.00906809648092
+          },
+          "name": "pluck-1-12.f32",
+          "parameters": {
+            "pitch": 52,
+            "string": 1,
+            "velocity": 0.6
+          },
+          "power": 0.031018464405922225,
+          "smooth": {
+            "audio": "32408cd37a20a5776e42d3d6ff95e9ad9d78cba4bc66521692088d9141b26c18",
+            "magnitude": 28.06111732478541,
+            "overlap": 0.029065818897179106,
+            "power": 0.02955564887142752,
+            "shape": 20.010533234012666
+          },
+          "source": "326f8653633544a494001e997c08073513d422e94dc89878408feb83b1277bb2",
+          "target": "6c78f0b6e494772a62a2c0092ab4d498643004d26bd81a4bd490137681ebb842"
+        },
+        {
+          "dry": {
+            "audio": "87868f221489733a6bcda9f3b1bdbbb6fdde822b4016f6a51e169505ab7bdcc8",
+            "magnitude": 62.860101037685254,
+            "overlap": 0.0254167390479326,
+            "power": 0.03651784191941375,
+            "shape": 36.80365537181743
+          },
+          "fixed": {
+            "audio": "b0bb7a1562e3894b182dec440e812c772fe38c77104d35f06e05f700716fe4f6",
+            "magnitude": 25.256441091326703,
+            "overlap": 0.021431223987711825,
+            "power": 0.020704523612868512,
+            "shape": 17.850260898351934
+          },
+          "name": "pluck-2-7.f32",
+          "parameters": {
+            "pitch": 52,
+            "string": 2,
+            "velocity": 0.6
+          },
+          "power": 0.023667655256089146,
+          "smooth": {
+            "audio": "e7cb557d05ae652bfb97f8bb28628de318db2918d0485815ba722741e52b8009",
+            "magnitude": 29.7880790708749,
+            "overlap": 0.026625638589050666,
+            "power": 0.03168372315868397,
+            "shape": 16.640609850127223
+          },
+          "source": "8ebedba8fb6fc085498a6e406abf4769c4783d64a2a7c64016dafa71067f1916",
+          "target": "e9862e822ff3779348020c2fd512e6c04cf401174c700e2a022838e9f48ebc55"
+        },
+        {
+          "dry": {
+            "audio": "508f584fe3256c7d48ce4532ddb2d4454c2792eb2623e37d54f86e50f0408105",
+            "magnitude": 68.55620437442445,
+            "overlap": 0.023538390940094796,
+            "power": 0.035085620404959474,
+            "shape": 40.56453626866343
+          },
+          "fixed": {
+            "audio": "cb90b5faab2970d2b2dfe478789f3281f7ee6b0fc0baa771965ea31e15727718",
+            "magnitude": 38.67475273720038,
+            "overlap": 0.022862196737724622,
+            "power": 0.02648380939961131,
+            "shape": 25.694615688811705
+          },
+          "name": "pluck-3-2.f32",
+          "parameters": {
+            "pitch": 52,
+            "string": 3,
+            "velocity": 0.6
+          },
+          "power": 0.022624633014037113,
+          "smooth": {
+            "audio": "d22025da6cc788f0dd8096d76abe6fb4903c9ca8428d319072e016a7d8bf706c",
+            "magnitude": 35.34949549747425,
+            "overlap": 0.023079718884833282,
+            "power": 0.026361949104779247,
+            "shape": 23.44318097155098
+          },
+          "source": "966845c6732082da1f7bbcaa1e3f7386e260f8e349b3e65a367ce842f5d5d3a4",
+          "target": "52929506dc43bbd03c4230783f414a211a55ce4a07cde43914596c71a4142c44"
+        },
+        {
+          "dry": {
+            "audio": "75003549678705f6c1239ba296c16e7ff55d0dc3aec51d12b90f42fb4c1d8edd",
+            "magnitude": 81.0951724124985,
+            "overlap": 0.020971381227456384,
+            "power": 0.03497813353773939,
+            "shape": 46.241157392812724
+          },
+          "fixed": {
+            "audio": "b941638ec9f76b6c8d47deea18138e0f28d84fd0c86d48fd233cb3e126c5ed98",
+            "magnitude": 41.850938657373845,
+            "overlap": 0.020765043294677762,
+            "power": 0.02475003428597881,
+            "shape": 27.31056266947693
+          },
+          "name": "pluck-2-2.f32",
+          "parameters": {
+            "pitch": 47,
+            "string": 2,
+            "velocity": 0.6
+          },
+          "power": 0.02034315872338151,
+          "smooth": {
+            "audio": "0c5b6ed9d82f8a4def00deda8ae61fa6ecbc6fd5accb0001de30fba3cc77ef1b",
+            "magnitude": 65.21831838357478,
+            "overlap": 0.02167534252638459,
+            "power": 0.03166034456332495,
+            "shape": 38.199372248585874
+          },
+          "source": "019609bfeefc4310952f3ee2f264d4c9d732cda039936cc303a294c584035a6c",
+          "target": "fe39c846cd4cff969ce5e9e1413713de3f0f8b136bc308f103d85d359dce2f61"
+        },
+        {
+          "dry": {
+            "audio": "e6aa93f8bb4dea9db560f942e1751207bb167c7246f0c9d8caa7dfd0ba1052b4",
+            "magnitude": 90.58427019018124,
+            "overlap": 0.019501188018052416,
+            "power": 0.03639740877386884,
+            "shape": 38.93720876132988
+          },
+          "fixed": {
+            "audio": "91dc92308418f3e4d093cdf2e87a86f0faf93db529a636086c8ba8c11580cbdf",
+            "magnitude": 69.11814972448212,
+            "overlap": 0.015398392277699723,
+            "power": 0.02321529117446816,
+            "shape": 40.149894051372634
+          },
+          "name": "pluck-2-4.f32",
+          "parameters": {
+            "pitch": 49,
+            "string": 2,
+            "velocity": 0.6
+          },
+          "power": 0.01451647694210016,
+          "smooth": {
+            "audio": "949db418dc0906b272acac2897b94447493b619d6b552944b54d447e1cbfabd7",
+            "magnitude": 76.00852026285294,
+            "overlap": 0.019137297980262626,
+            "power": 0.032144716205392866,
+            "shape": 33.77551931635395
+          },
+          "source": "32c58aad1abd0e52718230924bf180e797e4fe4fec0cb297309db7cf27a6fb73",
+          "target": "1d078c3b0ea64e421fe9bf3d757d4b03be25fef3f55bb3a6c2fd00b6d44065a7"
+        },
+        {
+          "dry": {
+            "audio": "6e7248fae8f2eb1cb94ec67cdd24714f19e4d007e9a0f1ca5ae02f6bcf1ba126",
+            "magnitude": 68.50137786228491,
+            "overlap": 0.029990299682332303,
+            "power": 0.036595901796493115,
+            "shape": 50.311822788035755
+          },
+          "fixed": {
+            "audio": "b5d7bb60b8c4366e0c8d9e6734ec26803fd1b3327f15533d7d0ba54c0543542d",
+            "magnitude": 18.845711180980643,
+            "overlap": 0.049079371631063524,
+            "power": 0.05566434003790043,
+            "shape": 9.464635927751111
+          },
+          "name": "pluck-2-9.f32",
+          "parameters": {
+            "pitch": 54,
+            "string": 2,
+            "velocity": 0.6
+          },
+          "power": 0.04405921392244495,
+          "smooth": {
+            "audio": "24d458a2286561540de04495ac4afeb6ac9b400d81edc2b33ad3494c0684066d",
+            "magnitude": 32.84030503846128,
+            "overlap": 0.037413638567729945,
+            "power": 0.035519786143574365,
+            "shape": 23.29160457971869
+          },
+          "source": "538a157f9ebad7e8f941354d3a65ef4a5b998d6368184d135f42f138f9a5d1a4",
+          "target": "0e1739bc750b4f1756225169ceb1a249b57bde40aac46a86f0175a24477baba3"
+        }
+      ],
+      "held": [
+        {
+          "dry": {
+            "audio": "cb60c3d5685192ae1b525fdc200aa7a7116419a8e4f9c883f82af4212b66c4cf",
+            "magnitude": 52.790733073347084,
+            "overlap": 0.025687523925708253,
+            "power": 0.031615599333031895,
+            "shape": 35.656226234106406
+          },
+          "fixed": {
+            "audio": "b2166510962ad74f3ff3cd6aa12a865b1b0455d41c4e4e2392216355f962a75e",
+            "magnitude": 9.629004934336605,
+            "overlap": 0.02720484773515323,
+            "power": 0.02726999285552005,
+            "shape": 6.814564441039467
+          },
+          "name": "pluck-2.f32",
+          "parameters": {
+            "pitch": 45,
+            "string": 2,
+            "velocity": 0.6
+          },
+          "power": 0.027393690713217574,
+          "source": "03c0a96e3a1eea30c5a771cd56d47c8c01b179adbb83a92a9be0bfbebc3b7be7",
+          "target": "dbf010a4dacac7924b60832a0311fb05fbf183a38676972c16f6c07120aa94d9"
+        },
+        {
+          "dry": {
+            "audio": "48e8a9debb4cada41346e7d9f630d418758ff2da283989fd095eced9d2a3e6d1",
+            "magnitude": 40.702464608442085,
+            "overlap": 0.04631495235810388,
+            "power": 0.031687997696710164,
+            "shape": 19.316648179069276
+          },
+          "fixed": {
+            "audio": "5d2be9e0c026055e50c3f62008a9344f0f2b163f53fe3dffa9209d3a47481d70",
+            "magnitude": 48.6058687531084,
+            "overlap": 0.039113272562494826,
+            "power": 0.02244029333790923,
+            "shape": 18.41258015672986
+          },
+          "name": "pluck-1.f32",
+          "parameters": {
+            "pitch": 40,
+            "string": 1,
+            "velocity": 0.6
+          },
+          "power": 0.07304284700693996,
+          "source": "1231598887a1a636833056a716b69d4c6caa9c70f1d0ba40dc2637f92ae95904",
+          "target": "a92f4432ef8cfb090a1b287fbf3a72eb3ecaa65a1cc9c04ad37043ac96c56f49"
+        },
+        {
+          "dry": {
+            "audio": "6c0e02ccfffa10c014b4cb60f15474afdd8b94da336b08f91a497a0620debbac",
+            "magnitude": 50.749755383848274,
+            "overlap": 0.029873516116940564,
+            "power": 0.03161721371203825,
+            "shape": 36.99665164737773
+          },
+          "fixed": {
+            "audio": "01d9ec77bf8199ab548e2c81f8d26a1d415c465db794915bd9a0a4239dc8f275",
+            "magnitude": 73.45320445827139,
+            "overlap": 0.017227190817190582,
+            "power": 0.017008362078620026,
+            "shape": 56.68961514913369
+          },
+          "name": "pluck-3.f32",
+          "parameters": {
+            "pitch": 50,
+            "string": 3,
+            "velocity": 0.6
+          },
+          "power": 0.037888021081256516,
+          "source": "a0bc0f58cffd4dcdbf1047f7c74975839039e52daa677fdc2d5c666b0b7019b5",
+          "target": "4bdc7c5cf00421bf938a95fdfb24bf396c3f40acf8c12da64bc3723aacabc07c"
+        },
+        {
+          "dry": {
+            "audio": "c49068f65eae39c3c399db241b8fea0169cc6550948885b076ceb3336c6669ff",
+            "magnitude": 90.72629691119637,
+            "overlap": 0.019067105333845258,
+            "power": 0.031423841641243476,
+            "shape": 66.91620654478216
+          },
+          "fixed": {
+            "audio": "18f54b214d8e2fa66a07fc2c07b865e4724eacaa2931854f5cc58da6e13b6693",
+            "magnitude": 79.26028056043599,
+            "overlap": 0.0211702633992638,
+            "power": 0.02823564051436114,
+            "shape": 59.4286134341241
+          },
+          "name": "pluck-4.f32",
+          "parameters": {
+            "pitch": 55,
+            "string": 4,
+            "velocity": 0.6
+          },
+          "power": 0.0379387170259521,
+          "source": "ce87237bca1363d2da8c6bf66aebbcb036f3cf2844aba828aca76412d0949614",
+          "target": "19c669ca76bdd8c6ea9762da70493214d90c862456990f0830b35032ddc8acde"
+        },
+        {
+          "dry": {
+            "audio": "96abe6482d90738fd58ac1623e57abffbe3847325f8d48df3a0454d2e797e33f",
+            "magnitude": 85.867716168341,
+            "overlap": 0.017545796483356444,
+            "power": 0.031177979212415708,
+            "shape": 43.11818138874649
+          },
+          "fixed": {
+            "audio": "f527a2e603bad052ebd4c12e9285513199675903552f674c9438229aa68e6530",
+            "magnitude": 41.202706945285975,
+            "overlap": 0.015878377241709513,
+            "power": 0.019386973716062125,
+            "shape": 25.63875308863734
+          },
+          "name": "pluck-5.f32",
+          "parameters": {
+            "pitch": 59,
+            "string": 5,
+            "velocity": 0.6
+          },
+          "power": 0.014899155329619048,
+          "source": "b03bccf79476005ae1544b06b83f8f6b0baeeadd9ba06a6b006042937f914e42",
+          "target": "e479fef7c4b1e160b3dbbedb476b4b2c722f18273c62d9aa3b63320150732ec2"
+        },
+        {
+          "dry": {
+            "audio": "5af7858a789f4b4aa5a49149b0058ae103bb715ee80c151dd01dcfb40ea45815",
+            "magnitude": 105.37408584018723,
+            "overlap": 0.014654172893101431,
+            "power": 0.030574651192897637,
+            "shape": 46.64614669904601
+          },
+          "fixed": {
+            "audio": "099f2da7ce6d13ebd49ab2840d37ae5caad2c8266bd9648a69d75e3e4626399c",
+            "magnitude": 74.62755999675964,
+            "overlap": 0.00837804341424303,
+            "power": 0.011672582019135243,
+            "shape": 52.539436181517665
+          },
+          "name": "pluck-6.f32",
+          "parameters": {
+            "pitch": 64,
+            "string": 6,
+            "velocity": 0.6
+          },
+          "power": 0.01147329654445605,
+          "source": "a8e3f5f53b0a3960f37879193a870448230397894742f6f6203209d1df2232e3",
+          "target": "77fbb0a2297c122938df6e59d1f02fcf19f6fcee8c5a97f292d122a599bc442c"
+        }
+      ],
+      "profile": "8ec94f38cfc8c266f4545a63ab81e9497386461775f7ef6289402dfbeed2b96f"
+    },
+    "surface": {
+      "anchor": "8fb433dc8cfd26ee2d1cada886b451c37dd2189462de1c7879a711c6e2e5292c",
+      "fresh": [],
+      "held": [
+        {
+          "dry": {
+            "audio": "f7fcb430ff4161923c2a577a91e81c34cb56b401a3546f7a5ad15937559e62b9",
+            "magnitude": 143.89270108007548,
+            "overlap": 0.00015317563346274477,
+            "power": 0.00038337732557549263,
+            "shape": 27.881963145368644
+          },
+          "fixed": {
+            "audio": "8fb433dc8cfd26ee2d1cada886b451c37dd2189462de1c7879a711c6e2e5292c",
+            "magnitude": 138.64796025646527,
+            "overlap": 0.0001711857799831009,
+            "power": 0.0004087353025015889,
+            "shape": 4.227000779638538
+          },
+          "name": "surface-0.f32",
+          "parameters": {
+            "rpm": 33.333333333333336
+          },
+          "power": 7.195261215775495e-05,
+          "source": "721889cf82c8fb113ec47a13a74716d709e0ea9d8e56f8cc6db36e092410350c",
+          "target": "d8964015a08533a713340d464c58624c9f6c3886dc3f2b13d34b7eccbd9486c8"
+        },
+        {
+          "dry": {
+            "audio": "c81752c706be638a7c0003bf31654e8dc670707d7ee2c617e3a6695732041a47",
+            "magnitude": 239.4517758862219,
+            "overlap": 0.00011836669282127585,
+            "power": 0.0004212046206879275,
+            "shape": 27.588263275862424
+          },
+          "fixed": {
+            "audio": "33824f6d00c4173784ee97bd2709fe20b7ec457be78537d51e19f91929ae4ef4",
+            "magnitude": 253.85419457086243,
+            "overlap": 0.00013682269409578328,
+            "power": 0.00048580377776948557,
+            "shape": 7.478237540323965
+          },
+          "name": "surface-1.f32",
+          "parameters": {
+            "rpm": 45.0
+          },
+          "power": 3.8969651415780095e-05,
+          "source": "5aad3443bc4ad79e9b3688746e85d2b00d89671603c3bad56c6f05de06a093cb",
+          "target": "77def83c8c9f845d57b866bf48dab4f917348dfaa0651956220006142dcf77bd"
+        }
+      ],
+      "profile": "d7af1b5fc9b50e09e5e6d54c12896786c8cbdfc135ee1aeddb5922f1ae434a19"
+    }
+  },
+  "reports": {
+    "RE21/after.json": "e047bac7d83f7716dc46eb82052c62de19c4f98790b95035a6000a46f13987c7",
+    "RE21/before.json": "5e7edba7c5e5b84a7350534ccc5ab7316ac57973fbf4bdeb865a99107f59795a",
+    "REF14/bow-after.json": "ca86cd55aad05efb62c59ab53f790e8a846d4a42dc6cd48eca8382103ef793e8",
+    "REF14/bow-before.json": "d541b33bd312d593c9c62a5cb500ffd8b02e6d0a52d4b1707376a6885ae7a885",
+    "REF14/piano-after.json": "c802bd3443168101a6d5e9fb789696357722c3cd83a2d2c28457f8105953d4a5",
+    "REF14/piano-before.json": "64fe9064cc7431cb6b05d3bb840b94afd71efb304d078e8f497f7276c958853b",
+    "REF14/pluck-after.json": "69b8b4ae61bbef7099ab2583b34fc77ed2fe279eeec72c232ec8b603708937c0",
+    "REF14/pluck-before.json": "6e361f29e04804b70090abd2b0ecc2c03276d22d9ae2f64681fa354ccab04413",
+    "REF14/surface-after.json": "c8aa40f78f34d675a77a6e07fabac01ac54b40412c2ce64a3b2e1fc1ffd353cc",
+    "REF14/surface-before.json": "305e3a33f48a5403d6c0fb020ef35c758408df552b6e5407d76f7f5149de3652"
+  }
+}

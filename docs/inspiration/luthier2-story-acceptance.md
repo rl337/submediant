@@ -721,3 +721,110 @@ A second reviewer verified the inventory and NESS digest. We corrected
 the bar-node reference to P38a and checked audible pressure four
 milliseconds after release alongside internal pressure. A stuck mute
 now fails even when the pipe recovers correctly.
+
+## Fourteenth migration and skill review
+
+Starting from `4383877`, nineteen additional stories bring the
+[catalog](../guides/luthier2-acceptance.md) to 272 stories and 1,295
+steps. The [checklist](../guides/luthier2-partial-migrations.md) now
+accounts for 101 reviewed archive entries with no partial migrations.
+A check mark means the evidence supports the original decision, including
+a refutation or an explicitly inconclusive trial. Playback defaults stay
+unchanged.
+
+### What the controls established
+
+- [REF13 and REF15](luthier2-archive.md) verified the ZIP before parsing,
+  all 30 member hashes, four source and preparation pairs, the report
+  links and all 96,000 prepared samples. The first rebuild reproduced
+  three sources. Only the piano differed. The four generated tables
+  had different hashes. The retained two-thread table and corresponding
+  piano capture matched the original on this host.
+- [REF12](luthier2-legacy-evidence.md) verified the eleven source files.
+  The original audit reproduced the published report digest. The current
+  isolated probe matched all four cello means within 1e−6 dB across 62
+  windows. Six drum score pairs preserve the small 0.013 dB overhead
+  ride gain. The Kreisler correction changes the page alone. Every
+  marimba holdout pitch was subsequently reused. The xylophone quality
+  failure at pitch 92 and missing later freeze still preclude an
+  independent acoustic score.
+- [Flute boundaries](luthier2-flute-boundary.md) reproduced twenty jet
+  measurements with at least 95 frames of margin. Every swapped seed
+  failed. The cork check covers twelve depth and frequency pairs.
+  Only the doubled end correction was flagged across the 288 foot
+  readings. The twelve aperture cases separate tuning from jet aim.
+- [Observation controls](luthier2-reference-controls.md) restored the
+  negative first harmonic perturbation. All three complete STK bridge
+  traces matched the private samples. The known-pole comparison recovers
+  four complex residues and the exit comparison checks nine reflections.
+  No unknown pole identification or radiated instrument tone is inferred.
+
+| Comparison | Calibration passes | Held-out passes | Decision |
+|---|---:|---:|---|
+| [Frozen piano](luthier2-holdouts.md) | 1/1 | 3/4 | Refuted |
+| Frozen pluck | 1/1 | 1/5 | Refuted |
+| Frozen bow | 1/1 | 0/4 | Refuted |
+| Frozen turntable | 1/1 | 1/1 | Verified only at the extra speed |
+| [Smoothed piano](luthier2-smooth-transfer.md) | Reused piano filter | 1/6 | Refuted |
+| Smoothed pluck | Reused pluck filter | 2/6 | Refuted |
+
+The original corrections helped five of fourteen held-out controls by
+their specified gates. Smoothing had to reduce dry shape error by at
+least 15% without losing ground to the frozen correction. All thirty
+dry and frozen outputs and twelve smoothed outputs reproduced the
+archived PCM hashes. No profiles were retuned. Bow-speed transfer
+remains outside these experiments.
+
+### Portable and private replay
+
+The portable suite verifies the three pinned archive reports, manifest
+and conversion control. It reads the original legacy study files and
+runs the current cello probe. It also replays the numerical flute,
+bridge, peak and reflection observations. Decimal fingerprints bound
+bridge error without publishing the waves. For transfer it renders each
+native control, checks distinct outputs and total power, exercises both
+filters on impulses and reconstructs the scores from frozen spectral
+powers and magnitude inner products. The portable checks alone cannot
+attest to a local copy of the private files.
+
+To repeat the private checks on an authorized local copy, use the
+[acceptance environment](../../.cursor/skills/acceptance-tests/SKILL.md)
+from the checkout root. Keep the archive, captures and fitted filters
+under the ignored build directory. Set the root explicitly for the test
+process. Missing or changed inputs then fail the relevant stories.
+
+```sh
+PYTHONPATH=src:tests OPENBLAS_NUM_THREADS=1 \
+  SUBMEDIANT_REFERENCE_ROOT=build/luthier2 python -m acceptance run
+```
+
+The root must contain `Luthier2-private-R01.zip`, `REF15/{generated,num1,num2,num4,numdefault}/instrument.inc`,
+`REF15/num2/piano.f32` and both `REF15/refs` and `REF15/pinned/refs`.
+Retain the published reports under `REF14`, `RE21` and `REF20` and the
+`original` and `repeat` trees under `REF14/capture`, `RE21/captures` and
+`REF20/captures`. The XA24 scalar fixture matches both local captures and
+the [historical checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment).
+We used archived upstream runs. The new renders are Submediant's.
+
+### Review findings and skill decisions
+
+Reviewed the story, acceptance, modeling, studio, DI, documentation and
+fresh-context skills. Existing guidance covers evidence identity,
+preserving failed comparisons and injecting alternatives. The
+[provider guide](../guides/luthier2.md#which-config-to-use) lists the
+new bindings. The acceptance skill links here for a portable and
+private replay example. No workflow or skill performance claim changed.
+
+Independent review used the working tree over `4383877`, the linked
+protocols and story requirements. We added the native dry checks to
+portable transfer after review identified that upstream identity alone
+could miss identical native unisons. An injected fixed guitar course
+now fails. The modal story distinguishes supplied poles from estimated
+residues. The archive checks read the published documents as UTF-8.
+
+A second reviewer checked the inventory, source digests and narrative
+scope. The cello description now identifies the fundamental among the
+twelve harmonics and the doublet description names the supplied inputs.
+The reviewer also reproduced a reversal of the synthetic harmonic
+perturbations that left the RMS gates green. Both stationary stories
+now check the sign and magnitude at each line center independently.

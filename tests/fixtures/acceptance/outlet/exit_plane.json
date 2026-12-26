@@ -1,0 +1,18 @@
+{
+  "id": "taloneth_exit_plane",
+  "archive": "luthier2_reference_control",
+  "persona": "taloneth",
+  "title": "Measure the pressure wave reflected at the end of a pipe",
+  "description": "Taloneth is choosing how to model the open end of a virtual wind instrument. Some of the pressure wave escapes and the rest travels back toward the player. A model could return the right amount of energy at the wrong point in the cycle and shift the pitch. He checks the strength and timing of the returning wave just at the opening, first with a perfect pressure release and then with a bare pipe and an opening in a flat wall.",
+  "implementation": "PipeBoundary.reflection evaluates the complex pressure ratio at the exit of a 20 mm diameter tube using exp(+iωt) and a sound speed of 344 m/s.",
+  "control": "Convert Yoshinobu Ishizaki’s calcimp-R radiation loads at 1.2 kg/m³ to exit reflections. NONE returns −1, PIPE scales the piston resistance and reactance, and BUFFLE represents a baffled piston. Reserve 2,500 Hz for the last check of each load.",
+  "validation": "Require all nine complex distances at most 1e−10 and reflection magnitude at most one. Agreement checks this boundary convention only. PIPE is a heuristic.",
+  "sources": ["src/submediant/luthier_acoustic_models.py"],
+  "steps": [
+    {
+      "do": "exit_plane",
+      "with": {"modes": ["NONE", "PIPE", "BUFFLE"], "frequencies_hz": [250, 1000, 2500], "radius_m": 0.01},
+      "expect": {"rows": {"eq": 9}, "distance": {"lte": 1e-10}, "passive": {"eq": true}}
+    }
+  ]
+}

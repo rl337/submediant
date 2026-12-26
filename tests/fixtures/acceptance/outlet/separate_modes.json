@@ -1,0 +1,18 @@
+{
+  "id": "taloneth_separate_modes",
+  "archive": "luthier2_reference_control",
+  "persona": "taloneth",
+  "title": "Separate two nearby resonances in a vibration measurement",
+  "description": "Taloneth is deciding how to represent two vibrations that ring at nearly the same pitch in a virtual instrument. A single broad peak in a measurement can hide how much each contributes and how their motions combine or cancel. He mixes two vibrations and changes their spacing. He supplies the frequency and decay of each one, then checks the fitted strength, phase and location of each peak before relying on the method for a measured instrument.",
+  "implementation": "ModalSeparation.fit estimates the residues of two supplied conjugate pole pairs in a complex velocity per force response. Sample every hertz from 350 through 475 Hz with the lower mode at 400 Hz and damping ratios 0.01 and 0.012.",
+  "control": "Compare the peak frequency of each isolated contribution and its complex residue, the coefficient of the positive-frequency pole, with Frédéric Ablitzer’s PeakPickingTools results. Hold out the 24 Hz spacing.",
+  "validation": "Require all four peak errors at most 1 Hz and each absolute complex residue error at most 1e−8 in normalized units. Both mode frequencies and damping are given. This cannot verify identification of unknown poles.",
+  "sources": ["src/submediant/reference_outlet.py"],
+  "steps": [
+    {
+      "do": "separate_modes",
+      "with": {"spacings_hz": [10, 24]},
+      "expect": {"peaks": {"eq": 4}, "peak_error_hz": {"lte": 1}, "residue_error": {"lte": 1e-8}}
+    }
+  ]
+}

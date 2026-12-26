@@ -36,6 +36,14 @@ from . import transfer
 from .transfer import TransferActions
 from . import limb
 from .limb import LimbActions
+from . import aperture
+from .aperture import ApertureActions
+from . import filters
+from .filters import FiltersActions
+from . import outlet
+from .outlet import OutletActions
+from . import provenance
+from .provenance import ProvenanceActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -109,6 +117,10 @@ class Runner:
                  slide_actions: SlideActions,
                  transfer_actions: TransferActions,
                  limb_actions: LimbActions,
+                 aperture_actions: ApertureActions,
+                 filters_actions: FiltersActions,
+                 outlet_actions: OutletActions,
+                 provenance_actions: ProvenanceActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -151,6 +163,10 @@ class Runner:
                         (slide_actions, slide.OBSERVATIONS),
                         (transfer_actions, transfer.OBSERVATIONS),
                         (limb_actions, limb.OBSERVATIONS),
+                        (aperture_actions, aperture.OBSERVATIONS),
+                        (filters_actions, filters.OBSERVATIONS),
+                        (outlet_actions, outlet.OBSERVATIONS),
+                        (provenance_actions, provenance.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

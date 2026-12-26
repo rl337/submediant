@@ -1,0 +1,74 @@
+{
+  "id": "fangore_bar_exposure",
+  "archive": "luthier2_legacy_evidence",
+  "persona": "fangore",
+  "title": "Recognize previously tested marimba and xylophone notes",
+  "description": "Fangore is choosing notes for a fair evaluation of virtual percussion bars. A pitch that was once kept aside for testing can later have been used to tune a different model. He follows each group of notes through both marimba studies and checks why a xylophone trial changed its test range. He wants to avoid claiming a fresh prediction or reporting a score for a trial that stopped before scoring.",
+  "implementation": "ReferenceLedger checks both marimba protocols against the same two source files and checks disjoint groups within each study. Compare the two xylophone test groups while holding mallets, development pitches and candidates fixed.",
+  "control": "Trace every former marimba test pitch by parity in the later study. Keep the rosewood pitch 92 quality failure separate from the replacement xylophone range.",
+  "validation": "Require six former test pitches in training and six in prediction. Preserve the inconclusive first xylophone test with twelve pitches and seven different replacement pitches. Partition evidence cannot recover the missing second freeze or establish fresh acoustic scores.",
+  "sources": [
+    "src/submediant/reference_provenance.py"
+  ],
+  "steps": [
+    {
+      "do": "bar_exposure",
+      "with": {
+        "lower": [
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59
+        ],
+        "upper": [
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95
+        ],
+        "replacement": [
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71
+        ]
+      },
+      "expect": {
+        "training_reuse": {
+          "eq": 6
+        },
+        "prediction_reuse": {
+          "eq": 6
+        },
+        "first_test": {
+          "eq": 12
+        },
+        "second_test": {
+          "eq": 7
+        },
+        "first_status": {
+          "eq": "inconclusive-quality-gate; no candidate test scores"
+        }
+      }
+    }
+  ]
+}

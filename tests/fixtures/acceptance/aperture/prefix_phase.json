@@ -1,0 +1,59 @@
+{
+  "id": "taloneth_prefix_phase",
+  "archive": "luthier2_flute_boundary",
+  "persona": "taloneth",
+  "title": "Recover a turbulent flute jet before the note starts",
+  "description": "Taloneth is choosing a meter for the instant a virtual flutist begins to blow. Millisecond averages can hide the direction of a rapid oscillation, making different puffs look alike. He measures the first six milliseconds of air motion before any sign of a note, compares each reading with a separate measurement of the same simulated puff and deliberately pairs it with a different puff. He needs the meter to distinguish those starts before he can study their effect on the note.",
+  "implementation": "JetQuadrature.resolve rotates six local sine and cosine sums onto one 1310 Hz clock at 48 kHz. JetSignature supplies the signed mean control. Replay the Pajupilli 066976b development captures pinned in dec7828, matching XA24 dry moments to XA23 and the XA20 onset brackets. Cross two jet aims and two noise seeds with five pressure ramps to 500 Pa at a 6 mm edge.",
+  "control": "Fit the 288 samples reconstructed from signed means. Compare each result to independent direct integration with hiss enabled, then interchange the two seeds at fixed aim and ramp. Calibrate local projections with four known starting phases.",
+  "validation": "Require all twenty pairs, a minimum margin of 95 frames to the first onset bracket and a worst mean-based error above 0.003 m/s. Each pair must improve and both component and calibration errors must stay within 1e-10 m/s. Every swap must miss by more than 1e-6 m/s. This validates an internal velocity meter only.",
+  "sources": [
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/wind_turbulence.py"
+  ],
+  "steps": [
+    {
+      "do": "prefix_phase",
+      "with": {
+        "aims_um": [
+          0,
+          100
+        ],
+        "seeds": [
+          17,
+          29
+        ],
+        "ramps_ms": [
+          8,
+          18,
+          32,
+          46,
+          60
+        ]
+      },
+      "expect": {
+        "pairs": {
+          "eq": 20
+        },
+        "margin_frames": {
+          "eq": 95
+        },
+        "known_error": {
+          "lte": 1e-10
+        },
+        "prior_error": {
+          "gt": 0.003
+        },
+        "error_m_s": {
+          "lte": 1e-10
+        },
+        "minimum_gain": {
+          "gt": 0
+        },
+        "swapped_error": {
+          "gt": 1e-06
+        }
+      }
+    }
+  ]
+}

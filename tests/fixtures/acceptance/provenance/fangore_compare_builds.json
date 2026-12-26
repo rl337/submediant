@@ -1,0 +1,44 @@
+{
+  "id": "fangore_compare_builds",
+  "archive": "luthier2_reference_audit",
+  "persona": "fangore",
+  "title": "Distinguish a changed piano build from an exact recovery",
+  "description": "Fangore needs to reuse a piano recording that calibrated a virtual instrument. Rebuilding the same program can produce slightly different numbers in the table that defines its strings. He compares the fingerprints of recordings from two builds and checks the tables generated with different numbers of processing threads. He needs to know which recording belongs with the original measurements before evaluating a new sound.",
+  "implementation": "ReferenceLedger checks both recapture reports against the original and compares the published generated-table fingerprints. With SUBMEDIANT_REFERENCE_ROOT set, verify the four table files, first build table, both capture sets and piano output rebuilt with two threads.",
+  "control": "Keep the first piano rebuild as a different capture. Compare the other three sources against the same register and require every source to match after restoring the table.",
+  "validation": "Require three then four identical captures, only piano changed initially, four distinct tables and the two-thread table matching the retained digest. Portable replay checks the published records. Thread count alone cannot establish identity on another system.",
+  "sources": [
+    "src/submediant/reference_provenance.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_builds",
+      "with": {
+        "tables": {
+          "1": "c2df4a894fc73c9fe774787a88280b0de7ab93b08a933b649c7825cd957a8df5",
+          "2": "33ad70bf067d07240dc4f6c95b2ce9f4e33397b9d9668610b1151c35d99641cb",
+          "4": "2c83982a7e432510dc2d68fb544f8c775dfd283930e56a9042b5bc2ff433f30c",
+          "default": "2cec625b1634e429c4b0523d5282a716ed01ed8ed69754efad39888fa63d368d"
+        },
+        "retained": "33ad70bf067d07240dc4f6c95b2ce9f4e33397b9d9668610b1151c35d99641cb"
+      },
+      "expect": {
+        "first_matches": {
+          "eq": 3
+        },
+        "restored_matches": {
+          "eq": 4
+        },
+        "changed": {
+          "eq": "piano"
+        },
+        "tables": {
+          "eq": 4
+        },
+        "restoring_threads": {
+          "eq": "2"
+        }
+      }
+    }
+  ]
+}

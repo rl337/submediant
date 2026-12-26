@@ -1,0 +1,60 @@
+{
+  "id": "fangore_drum_pairs",
+  "archive": "luthier2_legacy_evidence",
+  "persona": "fangore",
+  "title": "Keep drum strikes paired across microphones",
+  "description": "Fangore wants to know whether a change to a virtual drum kit still sounded closer to its targets on strikes left out of tuning. The overhead microphone heard the same cymbal strikes as the closer microphone, so counting both as new performances would exaggerate the evidence. He checks the strike numbers, recording positions and saved model choices before comparing the errors in each microphone and drum separately.",
+  "implementation": "ReferenceLedger checks distinct Virtuosity paths, destinations and blob IDs. Compare the frozen crash and ride selections with the test report, retaining repeats 1\u20133 for development and repeat 4 at both microphones. Verify the even center tom layers 2 through 14 against the original split.",
+  "control": "Compare the fixed and selected mean absolute errors in the six archived rows. Keep the small overhead ride improvement visible.",
+  "validation": "Require 158 unique entries and six score pairs matching within 1e-12 dB. Each improvement must be positive. Scores come from the archived measurements without redecoding or fitting.",
+  "sources": [
+    "src/submediant/reference_provenance.py"
+  ],
+  "steps": [
+    {
+      "do": "drum_pairs",
+      "with": {
+        "expected": {
+          "crash_mid": [
+            2.587,
+            2.255
+          ],
+          "crash_oh": [
+            2.635,
+            2.168
+          ],
+          "htom": [
+            2.0084365135715583,
+            1.7865345988028773
+          ],
+          "ltom": [
+            2.5148623236393397,
+            2.0234906401102584
+          ],
+          "ride_mid": [
+            1.613,
+            1.293
+          ],
+          "ride_oh": [
+            4.786,
+            4.773
+          ]
+        }
+      },
+      "expect": {
+        "files": {
+          "eq": 158
+        },
+        "pairs": {
+          "eq": 6
+        },
+        "score_error_db": {
+          "lte": 1e-12
+        },
+        "worst_gain_db": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "id": "taloneth_foot_extension",
+  "archive": "luthier2_flute_boundary",
+  "persona": "taloneth",
+  "title": "Detect a flute end correction applied twice",
+  "description": "Taloneth is checking why a modeled flute might play flat. Air just outside the open end moves with the air inside the tube, which can make the tube behave as if it were longer. A model that includes this extra length in two places would push the pitch down too far. He measures how the reflected wave changes with frequency for an ideal opening, a bare pipe end and an intentionally duplicated correction to see whether he can catch the extra delay.",
+  "implementation": "PipeBoundary and WindRadiation.observe supply inlet impedance on the 96-point WIND08 grid from 22.5 to 497.5 Hz. FluteResponse.correction_radii fits the unwrapped reflection phase slope and removes the 430 mm cylinder length.",
+  "control": "Add a second round-trip phase delay equivalent to an extra 0.6133 radii to the bare end. Compare all three recovered lengths in units of the 8 mm pipe radius.",
+  "validation": "Require all 288 frequency readings and errors within 1e-9 radii of 0, 0.6133 and 1.2266. Only the doubled correction may exceed 0.92 radii. This checks prescribed low-frequency loading.",
+  "sources": [
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/wind_radiation.py",
+    "src/submediant/luthier_acoustic_models.py",
+    "src/submediant/flute_boundary.py"
+  ],
+  "steps": [
+    {
+      "do": "foot_extension",
+      "with": {
+        "threshold_radii": 0.92
+      },
+      "expect": {
+        "samples": {
+          "eq": 288
+        },
+        "radii_error": {
+          "lte": 1e-09
+        },
+        "flagged": {
+          "eq": 1
+        },
+        "wrong": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

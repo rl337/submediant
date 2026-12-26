@@ -5,8 +5,8 @@
   "title": "Preserve constant gain while removing narrow peaks",
   "description": "Taloneth is checking a tool that estimates how much louder one recording is than another across the range of pitches. A few strong overtones could fool the tool into recommending an unnecessary volume correction. He adds narrow peaks and dips to two known examples, one unchanged and one six decibels louder. The tool should remove those distractions while recovering each original level, even at the lowest and highest frequencies.",
   "implementation": "StationaryEnvelope.estimate processes a copy of the calibration ratio at 5 Hz spacing from DC through 12 kHz.",
-  "control": "Use the known 0 and +6 dB targets before adding ±12 dB lines at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.",
-  "validation": "Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 1e−10 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.",
+  "control": "Use the known 0 and +6 dB targets before adding alternating lines starting at −12 dB at 120, 220 or 390 Hz spacing. The raw contaminated error must exceed 2 dB RMS.",
+  "validation": "Check signed line changes within 1e−12 dB. Require at least 80% RMS reduction on contaminated grids, unchanged input and at most 1e−10 dB RMS residual on both the full and 175 Hz harmonic grids. REF20 measures synthetic magnitudes only.",
   "sources": [
     "src/submediant/luthier_acoustic_models.py"
   ],
@@ -19,17 +19,17 @@
     {
       "do": "stationary_gain",
       "with": {"constant_db": 0, "shaped": false, "spacing_hz": 120},
-      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "line_error_db": {"lte": 1e-12}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
     },
     {
       "do": "stationary_gain",
       "with": {"constant_db": 0, "shaped": false, "spacing_hz": 220},
-      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "line_error_db": {"lte": 1e-12}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
     },
     {
       "do": "stationary_gain",
       "with": {"constant_db": 0, "shaped": false, "spacing_hz": 390},
-      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "line_error_db": {"lte": 1e-12}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
     },
     {
       "do": "stationary_gain",
@@ -39,17 +39,17 @@
     {
       "do": "stationary_gain",
       "with": {"constant_db": 6, "shaped": false, "spacing_hz": 120},
-      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "line_error_db": {"lte": 1e-12}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
     },
     {
       "do": "stationary_gain",
       "with": {"constant_db": 6, "shaped": false, "spacing_hz": 220},
-      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "line_error_db": {"lte": 1e-12}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
     },
     {
       "do": "stationary_gain",
       "with": {"constant_db": 6, "shaped": false, "spacing_hz": 390},
-      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
+      "expect": {"preserved": {"eq": true}, "recovered_rms": {"lte": 1e-10}, "unseen_rms": {"lte": 1e-10}, "line_error_db": {"lte": 1e-12}, "raw_rms": {"gt": 2}, "reduction": {"gte": 0.8}}
     }
   ]
 }

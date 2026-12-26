@@ -1,0 +1,32 @@
+{
+  "id": "REF13",
+  "archive": "232ae98c533e2b2855163d7e6c7b97d50555a36ce744d6142278ff9b4ae567b7",
+  "protocol": "aee956d20e08b4ad6cf13ef642358b55781daaca2d7abb037ae9668ee1ac58da",
+  "baseline": "e45f2f1942445ad173600e0fb8b0324e2704784abe2f5fb8789caf09a7abdd6d",
+  "verified_payloads": 30,
+  "cases": {
+    "piano": {
+      "original": "1f834fc4cacc3b5b7ebfcfa2de909bf17cd562c65e4075ddfcd6e553958147cf",
+      "prepared": "a79b8778b2f9ba1a48dece6f3434e3c3a6f087ef037dd8e5ba6bf40ba4ae9f78",
+      "frames": 24000
+    },
+    "pluck": {
+      "original": "03c0a96e3a1eea30c5a771cd56d47c8c01b179adbb83a92a9be0bfbebc3b7be7",
+      "prepared": "dbf010a4dacac7924b60832a0311fb05fbf183a38676972c16f6c07120aa94d9",
+      "frames": 24000
+    },
+    "bow": {
+      "original": "ea0a2c6502b2031194de5e5c6630477ff1d355953ea6ae195a2eddd6b2d49ac2",
+      "prepared": "3c6c0d96740e6e352088e74fbcfc181a8d3f43e02a4088963ba0e72cbe735122",
+      "frames": 24000
+    },
+    "surface": {
+      "original": "721889cf82c8fb113ec47a13a74716d709e0ea9d8e56f8cc6db36e092410350c",
+      "prepared": "d8964015a08533a713340d464c58624c9f6c3886dc3f2b13d34b7eccbd9486c8",
+      "frames": 24000
+    }
+  },
+  "preparation": "ReferencePreparation",
+  "scope": "Private calibration identity only",
+  "verdict": "verified"
+}

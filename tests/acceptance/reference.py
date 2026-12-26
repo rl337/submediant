@@ -9,7 +9,7 @@ from submediant.luthier_reference_voices import ReferenceVoices
 
 
 OBSERVATIONS = {
-    "stationary_gain": ("raw_rms", "recovered_rms", "unseen_rms", "reduction", "preserved"),
+    "stationary_gain": ("raw_rms", "recovered_rms", "unseen_rms", "reduction", "preserved", "line_error_db"),
     "bridge_arrival": ("arrival", "first_error", "return_frame", "prefix_repeats"),
     "dry_pair": ("frames", "nonzero", "repeatable", "different", "relative_change"),
 }
@@ -31,7 +31,7 @@ class ReferenceActions:
             target += 4*np.cos(2*np.pi*freq/3000)-2*np.sin(2*np.pi*freq/1500)
         observations = target.copy()
         if spacing_hz:
-            for i, center in enumerate(range(spacing_hz, RATE//2+1, spacing_hz)):
+            for i, center in enumerate(range(spacing_hz, RATE//2+1, spacing_hz), start=1):
                 observations[abs(freq-center) <= 5] += 12*(-1)**i
         before = observations.copy()
         estimated = self.estimator.estimate(observations)
@@ -43,7 +43,13 @@ class ReferenceActions:
 
         unseen = (freq > 0) & (freq % 175 == 0)
         raw, corrected = rms(before-target), rms(estimated-target)
-        return dict(raw_rms=raw, recovered_rms=corrected, unseen_rms=rms((estimated-target)[unseen]),
+        line_error = 0.
+        if spacing_hz:
+            centers = (freq > 0) & (freq % spacing_hz == 0)
+            changes = (before-target)[centers]
+            expected = np.resize([-12., 12.], len(changes))
+            line_error = float(np.max(abs(changes-expected)))
+        return dict(line_error_db=line_error, raw_rms=raw, recovered_rms=corrected, unseen_rms=rms((estimated-target)[unseen]),
                     reduction=1-corrected/raw if raw else 0., preserved=np.array_equal(before, observations))
 
     def bridge_arrival(self, *, pressure_cc: int, position: float, first_velocity: float):

@@ -1,0 +1,44 @@
+{
+  "id": "fangore_catalogue_locator",
+  "archive": "luthier2_legacy_evidence",
+  "persona": "fangore",
+  "title": "Correct a violin citation without changing its dimensions",
+  "description": "Fangore is checking the measurements used to design a virtual violin. An incorrect page number makes it hard to verify the source, and measuring along a curved back gives a different distance from measuring the front or a straight projection. He follows the corrected citation and compares the front and back lengths with the original catalogue so a page correction cannot accidentally change the model\u2019s dimensions.",
+  "implementation": "ReferenceLedger verifies the catalogue and its correction, then applies the matching page change to a copy of the Kreisler record. Count the reported measurement conventions across the full catalogue.",
+  "control": "The original PDF locator must remain 4 in the source. The correction must refer to the same record and source and change only the page.",
+  "validation": "Require PDF page 5, printed page 43, back 358 mm and belly 357 mm over the arch. Of seven records, two specify back over arch and five leave the path unspecified. None establishes a projected plate length.",
+  "sources": [
+    "src/submediant/reference_provenance.py"
+  ],
+  "steps": [
+    {
+      "do": "catalogue_locator",
+      "with": {
+        "instrument": "kreisler-1733"
+      },
+      "expect": {
+        "records": {
+          "eq": 7
+        },
+        "page": {
+          "eq": 5
+        },
+        "printed": {
+          "eq": 43
+        },
+        "back_mm": {
+          "eq": 358
+        },
+        "belly_mm": {
+          "eq": 357
+        },
+        "over_arch": {
+          "eq": 2
+        },
+        "unspecified": {
+          "eq": 5
+        }
+      }
+    }
+  ]
+}

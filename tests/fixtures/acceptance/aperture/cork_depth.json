@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_cork_depth",
+  "archive": "luthier2_flute_boundary",
+  "persona": "taloneth",
+  "title": "Account for the return from a flute cork",
+  "description": "Taloneth is deciding how to represent the small closed pocket between the blowing hole of a flute and its cork. Treating all the trapped air as a single spring ignores the time it takes sound to reach the cork and return. He changes the depth of the pocket, sends several pitches into it and measures how much air moves for a given pressure. This tells him when resolving the return path improves the model.",
+  "implementation": "BoreSolver.impedance places a closed SidePort at the inlet of a matched 430 mm cylinder. Both radii are 8 mm. Subtract the main tube\u2019s unit normalized admittance to isolate the pocket.",
+  "control": "Compute the exact rigid reflection over twice the depth at 344 m/s. Compare with a single spring whose normalized admittance is imaginary and proportional to frequency times depth.",
+  "validation": "At all twelve depth and frequency pairs reduce the relative complex admittance error to at most 1e-10, improving strictly over the spring at each pair. This is a lossless cylindrical control.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "cork_depth",
+      "with": {
+        "depths_mm": [
+          5,
+          10,
+          17
+        ],
+        "probes_hz": [
+          100,
+          750,
+          2000,
+          3500
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "relative_error": {
+          "lte": 1e-10
+        },
+        "minimum_gain": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

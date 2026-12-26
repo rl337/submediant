@@ -1,0 +1,35 @@
+{
+  "id": "fangore_source_inventory",
+  "archive": "luthier2_reference_audit",
+  "persona": "fangore",
+  "title": "Trace four calibration sounds to their original files",
+  "description": "Fangore is deciding whether older piano, plucked string, bowed string and turntable comparisons can serve as starting points for new tests. The sounds were converted to a common sample rate before measurement. If a file was replaced or a different channel was used, a change in the result could come from preparation alone. He checks each original and converted file against the published fingerprints and tests how the conversion treats a pair of pulses.",
+  "implementation": "ReferenceLedger checks the published register against the pinned inventory and archive report. CapturePreparation resamples a signed pulse pair from 48 to 24 kHz. With SUBMEDIANT_REFERENCE_ROOT set, read the original ZIP only after verifying its digest, follow all report and render links, and repeat the conversion on the first second of each source using the left channel for stereo.",
+  "control": "The published report digest and register are independent of the reader. Two separated pulses of opposite signs must map to frames 16 and 48 with signed values 24575 and \u221212288. Any replacement in an explicitly supplied archive must fail.",
+  "validation": "Require 30 members, four registered pairs, 96,000 reported frames and exact pulse PCM. Private replay must verify every payload and match every prepared sample exactly. Portable replay verifies the inventory and conversion control only.",
+  "sources": [
+    "src/submediant/reference_provenance.py"
+  ],
+  "steps": [
+    {
+      "do": "source_inventory",
+      "with": {
+        "archive_sha": "232ae98c533e2b2855163d7e6c7b97d50555a36ce744d6142278ff9b4ae567b7"
+      },
+      "expect": {
+        "members": {
+          "eq": 30
+        },
+        "pairs": {
+          "eq": 4
+        },
+        "frames": {
+          "eq": 96000
+        },
+        "impulse_match": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}
