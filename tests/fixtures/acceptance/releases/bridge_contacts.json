@@ -1,0 +1,83 @@
+{
+  "id": "taloneth_bridge_contacts",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether attack brightness can identify a nail strike",
+  "description": "Taloneth is adjusting the first few milliseconds of a plucked guitar note. As the string slips free, the soundboard loses its load and the nail can hit the string. He keeps the pull identical and switches each impulse on separately. If one barely changes the balance of high and low frequencies, he needs a force measurement to tell those events apart.",
+  "implementation": "Drive BridgeAttack with a half sine and compare no impulse, unloading, nail and both on a 220 Hz bridge. Repeat with a longer, stronger held-out pull.",
+  "control": "Compare against analytic impulse-response convolution at 48 kHz. Dropping the extra impulses must fail.",
+  "validation": "Match eight signed impulses within 1e-10 N s and velocity power centroids within 0.01 Hz. Preserve the counterexamples where each isolated change falls below 0.1 Hz.",
+  "sources": [
+    "src/submediant/string_release.py"
+  ],
+  "steps": [
+    {
+      "do": "bridge_contacts",
+      "with": {
+        "trials": [
+          [
+            96,
+            1,
+            [
+              [
+                0.0012731259145004879,
+                220.45894211387804
+              ],
+              [
+                0.0011731259145004876,
+                220.4420364126377
+              ],
+              [
+                0.001313125914500488,
+                220.61810608184442
+              ],
+              [
+                0.001213125914500488,
+                220.47062901700508
+              ]
+            ]
+          ],
+          [
+            144,
+            1.3,
+            [
+              [
+                0.0024827186336733842,
+                229.63922525587913
+              ],
+              [
+                0.0023827186336733844,
+                229.75889728840895
+              ],
+              [
+                0.0025227186336733843,
+                229.68010758527515
+              ],
+              [
+                0.002422718633673384,
+                229.81040380453018
+              ]
+            ]
+          ]
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 8
+        },
+        "impulse_error": {
+          "lt": 1e-10
+        },
+        "centroid_error": {
+          "lt": 0.01
+        },
+        "weak_board": {
+          "lt": 0.1
+        },
+        "weak_nail": {
+          "lt": 0.1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,65 @@
+{
+  "id": "taloneth_pick_tipping",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check force and travel time at a movable string contact",
+  "description": "Taloneth needs the same string to respond to picking and bowing. A pick that pushes the string without feeling the opposite force will release incorrectly. Moving a bow toward the bridge should change the timing of nearby echoes while preserving the pitch set by the whole string. He checks both constraints before comparing the two playing techniques.",
+  "implementation": "Use StringJunction to push from either endpoint through the tipping distance. Then partition a 120 sample path at three positions.",
+  "control": "Use hand arithmetic from Faust pluck slopes and independent path counts. Replacing the bow position with the midpoint must fail.",
+  "validation": "Both normalized reactions and net imbalance must agree within 1e-12. Check both returns and the full 240 sample loop exactly. Exclude solver and filter delays.",
+  "sources": [
+    "src/submediant/string_release.py"
+  ],
+  "steps": [
+    {
+      "do": "pick_tipping",
+      "with": {
+        "gaps": [
+          0.09,
+          0.1,
+          0.11,
+          0.8,
+          1
+        ],
+        "expected": [
+          -0.153,
+          -0.179,
+          -0.177,
+          0.029,
+          0
+        ],
+        "paths": [
+          [
+            0.2,
+            48,
+            192
+          ],
+          [
+            0.5,
+            120,
+            120
+          ],
+          [
+            0.875,
+            210,
+            30
+          ]
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 10
+        },
+        "reaction_error": {
+          "lt": 1e-12
+        },
+        "imbalance": {
+          "lt": 1e-12
+        },
+        "path_error": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

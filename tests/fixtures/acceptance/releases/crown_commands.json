@@ -1,0 +1,73 @@
+{
+  "id": "taloneth_crown_commands",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate a fret crossing from the speed of a finger lift",
+  "description": "Taloneth hears a guitar slide go dull as the player lifts a finger. A metal fret can briefly absorb high frequencies even when the finger stays down. He repeats the same slide with gentle and brisk lifts so he can shorten the ringing tail without accidentally moving that brief contact.",
+  "implementation": "Drive CrownRelease with 512 pitches across one semitone at 48 kHz. Inspect both polarizations before smoothing.",
+  "control": "Compare every command with the pinned GuitarPhys steel string at release speeds 0.2 and 0.9. Substituting a fixed lift speed must fail.",
+  "validation": "Match the two fret edges exactly, decay within 1 microsecond and loss within 0.00001. Both decay caps must shorten by over 20 ms. This tests commands only.",
+  "sources": [
+    "src/submediant/string_release.py"
+  ],
+  "steps": [
+    {
+      "do": "crown_commands",
+      "with": {
+        "trials": [
+          [
+            0.2,
+            [
+              0.09152,
+              0.10919999
+            ],
+            [
+              0.408,
+              0.428
+            ],
+            [
+              0.48799998,
+              0.488
+            ],
+            255,
+            322
+          ],
+          [
+            0.9,
+            [
+              0.057639997,
+              0.068775
+            ],
+            [
+              0.506,
+              0.526
+            ],
+            [
+              0.58599997,
+              0.586
+            ],
+            255,
+            322
+          ]
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 2
+        },
+        "duration_error": {
+          "eq": 0
+        },
+        "decay_error": {
+          "lt": 1e-06
+        },
+        "loss_error": {
+          "lt": 1e-05
+        },
+        "shortening": {
+          "gt": 0.02
+        }
+      }
+    }
+  ]
+}

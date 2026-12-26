@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_course_landing",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep a previous pluck from coloring a new harp note",
+  "description": "Taloneth is fitting a harp from notes played at different places along a string. A missing overtone can come from the original finger position. If he treats it as a permanent property of the wire, it will stay missing after the player moves. He combines two plucks, changes the string and pedal, then checks which overtones fade when a finger lands halfway along the string.",
+  "implementation": "Use CourseTransfer to mask poorly excited modes and fit eight weights. Transfer them to a new pluck at 31 percent of length and compare before and after a 30 ms touch.",
+  "control": "Use numerical sine projection of triangular displacements and analytic odd and even energy ratios. Omitting landing damping must fail.",
+  "validation": "Across four tunings match normalized amplitudes within 1e-7, frequencies within 1e-8 Hz and energy ratios within 1e-10. Use ideal strings without body coupling.",
+  "sources": [
+    "src/submediant/string_release.py"
+  ],
+  "steps": [
+    {
+      "do": "course_landing",
+      "with": {
+        "courses": [
+          110,
+          147
+        ],
+        "shifts": [
+          0,
+          1
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 4
+        },
+        "amplitude_error": {
+          "lt": 1e-07
+        },
+        "frequency_error": {
+          "lt": 1e-08
+        },
+        "energy_error": {
+          "lt": 1e-10
+        }
+      }
+    }
+  ]
+}

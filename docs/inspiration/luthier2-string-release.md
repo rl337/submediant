@@ -45,3 +45,74 @@ as exact to roundoff. All indices start at zero.
   within 1e-10 N s and 0.01 Hz for all four combinations per attack.
   Each isolated addition must move centroid by over 0.1 Hz at both
   speeds. These impulse sizes are hypotheses, not empirical estimates.
+
+## Reference provenance and replay
+
+Protocol `e0e0b61` precedes the [frozen controls](https://github.com/rl337/submediant/tree/90fb7d4204fb7aa07c231e082d1218a875718311/scripts/releases).
+Use that revision in a separate checkout to replay the host and convolution.
+The ongoing checks use four typed services in
+[string_release.py](../../src/submediant/string_release.py) and
+[executable stories](../../tests/fixtures/acceptance/releases/).
+Each service can be substituted through StringReleaseConfig.
+
+For IR30, unpack [puchinya's MIT workspace](https://github.com/puchinya/guitar-phys/tree/5b77d47ded7709cd9669490c80773e662463b63a)
+and run `bash /absolute/path/to/scripts/releases/capture.sh /path/to/unpacked/repo /absolute/path/to/scripts/releases`
+in a fresh temporary directory with rustc 1.85.1. The harness exercised
+PhysicalString.process_sample after triggering the low E string and setting
+a controlled slide trajectory, lift at tick zero and initial rounded pitch.
+It logged both T60 and loss commands before conversion to gain. It bypasses
+the normal fret allocator and trajectory setup. No audio or upstream code is
+distributed. The two traces in reference.txt are run-length encoded in
+time order at single precision. SHA-256 identities follow.
+
+| Artifact | SHA-256 |
+| --- | --- |
+| GitHub source tarball | `c1286c2d5cd2602caf80137834cba3669175519b881e7b3220834c749261e625` |
+| string_wg.rs | `596542e63161f7b8f165e14a5a7f712b3d69134c29bb92b24c28945bb15d9e9b` |
+| trace | `235d40f704ca5b50c0c862f6ff39cf048a6b2da7e69b94e993581f226da096cf` |
+| mi.lib | `88eb738b8bb5c89fd5714bfcb65c4ab10680ee61937e32fc7968cdc6ff7f1c72` |
+| physmodels.lib | `17db7138c28f781349301823218204f433ce6d3fbc3046170df27f274d036985` |
+
+P09a uses hand arithmetic based on Leonard and Michon's
+[interaction](https://github.com/grame-cncm/faustlibraries/blob/ed5bc32ef5f6eae360805c9bf92357457cb77a52/mi.lib#L537-L554)
+(GRAME / GIPSA-Lab copyright, core math described as public domain)
+and GRAME's [segment split](https://github.com/grame-cncm/faustlibraries/blob/ed5bc32ef5f6eae360805c9bf92357457cb77a52/physmodels.lib#L2130-L2140)
+(LGPL with exception). The second force rises from a minimum at the tip.
+At gap 0.1 it equals −0.18 plus 0.001 from relative motion. Swapping
+endpoints negates both responses. No Faust runtime comparison is implied.
+P03c and XS04 take ideas only from [PMS](luthier2-sources.md#pms).
+Their references are local mathematics. Run `PYTHONPATH=src python scripts/releases/control.py`
+at the frozen revision for the eight convolution rows. Modal targets use
+32-point Gaussian integration on each side of the triangular displacement.
+The mask excludes a synthetic 0.01 residual at exact nodes. The transpose
+and landing act on ideal modal weights independently of the bridge test.
+
+## Paired results
+
+* **IR30 verified**. CrownRelease reproduces ticks [255, 322) at both
+  speeds. The two decay caps fall from 91.52 and 109.20 ms to 57.64 and
+  68.775 ms. Maximum errors against the Rust printout were 10 ns and
+  3 × 10⁻⁸ in loss. This leaves smoother response and audible decay open.
+* **P09a verified**. StringJunction matched all ten reaction pairs within
+  2.8 × 10⁻¹⁷, with zero imbalance. Return pairs (48, 192), (120, 120)
+  and (210, 30) had zero sample error.
+* **P03c verified**. CourseTransfer matched all four tunings with zero
+  frequency error. Largest normalized amplitude and energy ratio errors
+  were 3.75 × 10⁻¹⁵ and 5.56 × 10⁻¹⁷. A landing left 30.12% of odd
+  mode energy and all even mode energy. No pedal mechanics were simulated.
+* **XS04 refuted**. BridgeAttack agreed with convolution within
+  1.1 × 10⁻¹² Hz and zero signed impulse error across all eight rows.
+  Both isolated effects missed the discrimination threshold on one pull.
+  The held-out case even reversed the sign of the unloading shift.
+  A measured multi-mode bridge and independently timed separation would
+  be needed before generalizing these findings to a real instrument.
+
+| Pull | Initial impulse (mN s) | Initial centroid (Hz) | Unload ΔHz | Nail ΔHz | Both ΔHz |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| 96 ticks | 1.273126 | 220.458942 | −0.016906 | +0.159164 | +0.011687 |
+| 144 ticks | 2.482719 | 229.639225 | +0.119672 | +0.040882 | +0.171179 |
+
+On each pull, the three signed impulse changes were −0.10, +0.04 and
+−0.06 mN s. The stories retain the counterexamples. Unit checks replace
+the providers with fixed lift, centered bow, absent touch and absent pulses
+to ensure those substitutions fail.
