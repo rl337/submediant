@@ -28,6 +28,14 @@ from . import fidelity
 from .fidelity import FidelityActions
 from . import shear
 from .shear import ShearActions
+from . import supply
+from .supply import SupplyActions
+from . import slide
+from .slide import SlideActions
+from . import transfer
+from .transfer import TransferActions
+from . import limb
+from .limb import LimbActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -97,6 +105,10 @@ class Runner:
                  response_actions: ResponseActions,
                  fidelity_actions: FidelityActions,
                  shear_actions: ShearActions,
+                 supply_actions: SupplyActions,
+                 slide_actions: SlideActions,
+                 transfer_actions: TransferActions,
+                 limb_actions: LimbActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -135,6 +147,10 @@ class Runner:
                         (response_actions, response.OBSERVATIONS),
                         (fidelity_actions, fidelity.OBSERVATIONS),
                         (shear_actions, shear.OBSERVATIONS),
+                        (supply_actions, supply.OBSERVATIONS),
+                        (slide_actions, slide.OBSERVATIONS),
+                        (transfer_actions, transfer.OBSERVATIONS),
+                        (limb_actions, limb.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

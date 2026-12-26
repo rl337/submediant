@@ -1,0 +1,16 @@
+{
+  "id": "taloneth_pad_transition",
+  "archive": "luthier2_wind_gesture",
+  "persona": "taloneth",
+  "title": "Locate a possible register change between two fingerings",
+  "description": "Taloneth is investigating why a virtual woodwind might favor a higher note while a player changes fingering. One finger lifts while another closes a hole, and a brief overlap can change the air column even though all three movements end with the same final fingering. He compares lifting first, closing first and moving together to find when the upper resonance lies closer to the driving frequency.",
+  "implementation": "Ramp schedules two linear changes in open area on a 430 mm tube. BoreSolver propagates pressure and flow through the open and covered parts of four holes. Following OpenWInD’s use of multiple peaks, compare the first two impedance maxima with a 600 Hz drive every 2 ms through 16 ms.",
+  "control": "Instantly setting the final fingering misses 20 snapshots. Independently tabulate quarter-area increments and solve six nodal flow balances at unit inlet flow on a 0.5 Hz grid with the terminal impedance divided by nine.",
+  "validation": "Across 27 MOVE23 snapshots require reproducible readings, moving area within 1e−9 mm², first peak within 0.5 Hz and every register label correct, including three upper selections. These passive peaks cannot establish played pitch.",
+  "sources": ["src/submediant/wind_motion.py", "src/submediant/wind_acoustics.py"],
+  "steps": [{
+    "do": "pad_transition",
+    "with": {"lengths_m": [0.075, 0.145, 0.06, 0.06, 0.09], "radius_m": 0.008, "chimney_m": 0.015, "hole_radius_m": 0.004, "ramp_s": 0.008, "stagger_s": 0.008, "drive_hz": 600},
+    "expect": {"cases": {"eq": 27}, "area_error_mm2": {"lte": 1e-9}, "peak_error_hz": {"lte": 0.5}, "register_errors": {"eq": 0}, "upper": {"eq": 3}, "control_errors": {"eq": 20}, "repeatable": {"eq": true}}
+  }]
+}

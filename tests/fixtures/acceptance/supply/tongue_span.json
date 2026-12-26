@@ -1,0 +1,46 @@
+{
+  "id": "taloneth_tongue_span",
+  "archive": "luthier2_clearance",
+  "persona": "taloneth",
+  "title": "Measure pitch changes from loading a second reed",
+  "description": "Taloneth is deciding whether a harmonica model needs both reeds in an air channel even when the player drives only one. A neighbouring tongue can displace air and change the pitch of the growing vibration. He holds breath pressure steady, gradually increases the second tongue’s contribution and measures the resulting pitch range. That tells him how much variation this interaction alone can explain before he attributes bends to the player’s mouth shape.",
+  "implementation": "Following Pajupilli’s paired reeds, FreeReed.mode couples two tongues through duct pressure. Sweep passive participation from zero to one by tenths at ±600 Pa for three gaps. Follow the growing mode nearest the driven 280 or 335 Hz tongue and convert its frequency range to cents.",
+  "control": "An isolated tongue predicts zero span. Calculate an independent span and zero-load pitch from the characteristic polynomial with exact side integration. Compare pitch at zero participation with both this reference and a model with the partner removed.",
+  "validation": "Require growth at all eleven loads, improvement over zero span, and at most 0.001 cent error in span and zero-load pitch. Match archived reference spans to 0.001 cent. This describes small vibrations and does not establish a playable bend limit.",
+  "sources": [
+    "src/submediant/air_supply.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "tongue_span",
+      "with": {"gap_um": 25, "pressure_pa": 600},
+      "expect": {"error_cents": {"lte": 0.001}, "isolated_error_cents": {"lte": 0.001}, "beats_isolated": {"eq": true}, "growing": {"eq": true}, "target_millicents": {"eq": 4513}}
+    },
+    {
+      "do": "tongue_span",
+      "with": {"gap_um": 50, "pressure_pa": 600},
+      "expect": {"error_cents": {"lte": 0.001}, "isolated_error_cents": {"lte": 0.001}, "beats_isolated": {"eq": true}, "growing": {"eq": true}, "target_millicents": {"eq": 4177}}
+    },
+    {
+      "do": "tongue_span",
+      "with": {"gap_um": 100, "pressure_pa": 600},
+      "expect": {"error_cents": {"lte": 0.001}, "isolated_error_cents": {"lte": 0.001}, "beats_isolated": {"eq": true}, "growing": {"eq": true}, "target_millicents": {"eq": 3405}}
+    },
+    {
+      "do": "tongue_span",
+      "with": {"gap_um": 25, "pressure_pa": -600},
+      "expect": {"error_cents": {"lte": 0.001}, "isolated_error_cents": {"lte": 0.001}, "beats_isolated": {"eq": true}, "growing": {"eq": true}, "target_millicents": {"eq": 1314}}
+    },
+    {
+      "do": "tongue_span",
+      "with": {"gap_um": 50, "pressure_pa": -600},
+      "expect": {"error_cents": {"lte": 0.001}, "isolated_error_cents": {"lte": 0.001}, "beats_isolated": {"eq": true}, "growing": {"eq": true}, "target_millicents": {"eq": 1944}}
+    },
+    {
+      "do": "tongue_span",
+      "with": {"gap_um": 100, "pressure_pa": -600},
+      "expect": {"error_cents": {"lte": 0.001}, "isolated_error_cents": {"lte": 0.001}, "beats_isolated": {"eq": true}, "growing": {"eq": true}, "target_millicents": {"eq": 3173}}
+    }
+  ]
+}

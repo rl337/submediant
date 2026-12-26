@@ -1,0 +1,55 @@
+{
+  "id": "taloneth_bar_twist",
+  "archive": "luthier2_grip",
+  "persona": "taloneth",
+  "title": "Hear a bar twist through an offset pickup",
+  "description": "Taloneth is checking a virtual mallet instrument where hitting opposite edges of a bar sounds identical. A centered pickup can hide twisting because both sides move in opposite directions. He mirrors the strikes and listens from both sides to determine whether the model captures that motion while preserving the ordinary bending tone.",
+  "implementation": "SectionMotion resolves a 1 mN\u00b7s impulse into bending at 440 Hz and torsion at 1310 Hz for a 40 g section of 12 mm radius. Sample 96 velocities at 24 kHz.",
+  "control": "Compare bending alone against two coupled 20 g rails advanced by a matrix exponential. Interpolate each pickup between the rails.",
+  "validation": "Across twelve traces the bending error must exceed 0.018 m/s. Bound total, even, centered and mirrored errors by 1e-9 m/s and require nonzero twist at every offset. This represents a single cross section.",
+  "sources": [
+    "src/submediant/limb_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "section_velocity",
+      "with": {
+        "strikes_mm": [
+          -12,
+          12,
+          -6,
+          6
+        ],
+        "pickups_mm": [
+          -9,
+          0,
+          9
+        ],
+        "frames": 96
+      },
+      "expect": {
+        "traces": {
+          "eq": 12
+        },
+        "control_error": {
+          "gt": 0.018
+        },
+        "velocity_error": {
+          "lte": 1e-09
+        },
+        "even_error": {
+          "lte": 1e-09
+        },
+        "center_error": {
+          "lte": 1e-09
+        },
+        "mirror_error": {
+          "lte": 1e-09
+        },
+        "minimum_twist": {
+          "gt": 0.001
+        }
+      }
+    }
+  ]
+}

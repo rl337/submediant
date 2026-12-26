@@ -1,0 +1,16 @@
+{
+  "id": "taloneth_tongue_gap",
+  "archive": "luthier2_wind_gesture",
+  "persona": "taloneth",
+  "title": "Keep air column pressure between tongued notes",
+  "description": "Taloneth is checking repeated notes on a virtual wind instrument. A player can briefly stop the air with their tongue while keeping breath pressure steady. Restarting the pipe from silence could weaken the next attack. He compares short and long closures at fixed fingering to see how much of the earlier note remains when the tongue releases.",
+  "implementation": "Following Aulos’s emphasis on re-entry, WindControls advances mouth and pipe pressure from 1 Pa using fourth-order Runge–Kutta at 24 kHz. Keep the supply steady and close only the gate into the pipe. Measure before release and 4 ms later.",
+  "control": "A fresh pipe envelope starts from zero on release. Independently calculate exponential decay during closure and recovery toward 1 Pa with a 20 ms time constant.",
+  "validation": "Require all three P43a gaps to defeat a fresh start, match pressure within 1e−8 Pa and agree exactly between 127-frame and whole-run buffers. The pressure envelope cannot predict wave phase.",
+  "sources": ["src/submediant/wind_motion.py"],
+  "steps": [{
+    "do": "wind_gap",
+    "with": {"gestures": ["tongue"], "gaps_s": [0.004, 0.016, 0.16], "mouth_s": 0.005, "pipe_s": 0.02, "after_s": 0.004, "rate": 24000, "blocks": [127, 8192]},
+    "expect": {"cases": {"eq": 3}, "pressure_error_pa": {"lte": 1e-8}, "control_errors": {"eq": 3}, "repeatable": {"eq": true}}
+  }]
+}

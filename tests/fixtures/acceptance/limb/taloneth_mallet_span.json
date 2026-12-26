@@ -1,0 +1,75 @@
+{
+  "id": "taloneth_mallet_span",
+  "archive": "luthier2_grip",
+  "persona": "taloneth",
+  "title": "Open a mallet grip without crossing shafts",
+  "description": "Taloneth is deciding whether a virtual bar player can reach a second note with the same hand or needs to alternate. With two mallets in each hand the player must also open the grip without hitting the opposite shafts. Even a playable move can silence the first note if a spare tip rests on its bar. He checks the timing, clearance and remaining ring before accepting the phrase.",
+  "implementation": "GripMotion combines StraightReach clocks for hand and span at 2400 and 800 mm/s. Start at \u00b1160 mm with zero or 80 mm opening. Allow 480 recovery frames at 24 kHz on the striking hand. Require 16 mm separation. An aligned outer tip damps for 20 ms at 80/s.",
+  "control": "MalletScore accepts all pairs. Expand reach frame by frame and sample a 17 by 17 grid of shaft depth and time for linear motion, with seven targets and three gaps per grip and hand.",
+  "validation": "Correct all 112 mistakes in 210 moves. Match ready frames and decisions exactly, including 104 late, 24 collisions, 16 both and 98 feasible. Seven damped landings and all other energies must match within 1e-9. This excludes wrist rotation.",
+  "sources": [
+    "src/submediant/limb_motion.py",
+    "src/submediant/player_reach.py",
+    "src/submediant/mallet_performance.py"
+  ],
+  "steps": [
+    {
+      "do": "mallet_landing",
+      "with": {
+        "spans_mm": [
+          0,
+          40,
+          80,
+          120,
+          160
+        ],
+        "targets_mm": [
+          -120,
+          -80,
+          -40,
+          0,
+          40,
+          80,
+          120
+        ],
+        "gaps_ms": [
+          30,
+          70,
+          140
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 210
+        },
+        "control_misses": {
+          "eq": 112
+        },
+        "late": {
+          "eq": 104
+        },
+        "collisions": {
+          "eq": 24
+        },
+        "both": {
+          "eq": 16
+        },
+        "accepted": {
+          "eq": 98
+        },
+        "damped": {
+          "eq": 7
+        },
+        "frame_error": {
+          "eq": 0
+        },
+        "wrong": {
+          "eq": 0
+        },
+        "energy_error": {
+          "lte": 1e-09
+        }
+      }
+    }
+  ]
+}

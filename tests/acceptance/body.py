@@ -7,7 +7,7 @@ from submediant.component_model import RATE, require
 from submediant.luthier_bridge import BridgeSolver, BridgeString, MechanicalSystem, Soundboard
 from submediant.luthier_panel import FiniteWidthBridge, ModalAlignment
 from submediant.struck_bar_response import contact_pulse
-from submediant.xylophone_compiler import BEAM_ROOTS
+from submediant.xylophone_compiler import BEAM_ROOTS, EffectiveBarProfile
 from submediant.xylophone_runtime import shape_weight
 
 
@@ -17,7 +17,8 @@ OBSERVATIONS = {
     'cavity_modes': ('rigid_error_hz', 'coupled_error_hz', 'solid_error_hz',
                      'refinement_hz', 'root_error_hz', 'ratio_error', 'min_gain_hz'),
     'loaded_response': ('peak_count', 'peak_error_hz', 'decay_error_per_s', 'relative_error'),
-    'beam_nodes': ('node_weight', 'weakest_flank', 'locations', 'reflection_error'),
+    'beam_nodes': ('node_weight', 'weakest_flank', 'locations', 'reflection_error',
+                   'weight_error', 'improved_modes'),
     'pulse_spectrum': ('kernel_ms', 'mass_error', 'spectrum_error_db', 'upper_ratio_db'),
     'plate_release': ('step_gain', 'envelope_error', 'upper_fraction', 'initial_error'),
 }
@@ -163,7 +164,21 @@ class BodyActions:
 
     def beam_nodes(self, *, nodes: list, offset: float):
         center, flank, reflection = [], [], []
-        for beta, locations in zip(BEAM_ROOTS, nodes, strict=True):
+        modes = zip(BEAM_ROOTS, EffectiveBarProfile().ratios, nodes, strict=True)
+        errors, improved = [], 0
+        for index, (beta, ratio, locations) in enumerate(modes):
+            circular, hyperbolic = (np.sin, np.sinh) if index % 2 else (np.cos, np.cosh)
+            native, rounded = [], []
+            require(len(locations) == index+2, 'Incomplete beam nodes')
+            for node in locations:
+                for position in (node-offset, node, node+offset):
+                    u = beta*(position-.5)
+                    target = (.5*(circular(u)/circular(beta/2)
+                                  + hyperbolic(u)/hyperbolic(beta/2)))**2
+                    native.append(abs(shape_weight(beta, position)-target))
+                    rounded.append(abs(np.cos(np.pi*position*round(ratio-1))**2-target))
+            errors.extend(native)
+            improved += int(np.max(native) < np.max(rounded))
             for x in locations:
                 center.append(shape_weight(beta, x))
                 for side in (x-offset, x+offset):
@@ -171,7 +186,8 @@ class BodyActions:
                     flank.append(weight)
                     reflection.append(abs(weight-shape_weight(beta, 1-side)))
         return dict(node_weight=max(center), weakest_flank=min(flank), locations=len(center),
-                    reflection_error=max(reflection))
+                    reflection_error=max(reflection), weight_error=float(np.max(errors)),
+                    improved_modes=improved)
 
     def pulse_spectrum(self, *, tau_s: float, position: float, fundamental_hz: float):
         pulse = contact_pulse(tau_s)

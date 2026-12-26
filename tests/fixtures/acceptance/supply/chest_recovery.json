@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_chest_recovery",
+  "archive": "luthier2_supply",
+  "persona": "taloneth",
+  "title": "Measure how long a shared wind supply takes to recover",
+  "description": "Taloneth is deciding how to model an instrument where one pipe keeps sounding while a player opens a second pipe. Both draw air from a local chamber fed by a regulated reservoir. A temporary shortage may persist after the second pipe closes. He opens and closes the second outlet, measures the pressure drop at the held pipe and times how long it takes to regain steady pressure.",
+  "implementation": "Following Pajupilli’s separation of reservoir and chamber, WindSupply.trace advances both pressures every 0.5 ms. Sustain 200 mL/s on a chest, bag or bellows, add 100 or 300 mL/s for 120 ms and sample every millisecond through 920 ms.",
+  "control": "A fixed regulator predicts zero sag and immediate recovery. Independently integrate both balances with DOP853 at maximum steps of 4 and 2 ms. Halving the step must change pressure by less than 1e−6 Pa and preserve the recovery tick.",
+  "validation": "Require smaller sag and recovery errors than fixed wind, at most 0.01 Pa trace error and at most 1 ms recovery error. Recovery begins when pressure stays within 5% of peak sag after closure. Match archived sag to 0.01 Pa, flow loss to 1 µL/s and recovery tick for all six synthetic loads. This measures delivered wind only.",
+  "sources": [
+    "src/submediant/air_supply.py"
+  ],
+  "steps": [
+    {
+      "do": "chest_recovery",
+      "with": {"circuit": {"reservoir_m3_pa": 8e-08, "chest_m3_pa": 2e-08, "regulator_m3_s_pa": 2e-06, "feed_m3_s_pa": 4e-06, "nominal_pa": 800.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0001},
+      "expect": {"pressure_error_pa": {"lte": 0.01}, "recovery_error_ms": {"lte": 1}, "improved": {"eq": true}, "sag_centipa": {"eq": 6187}, "recovery_ms": {"eq": 131}, "loss_ul_s": {"eq": 7889}, "refinement_pa": {"lt": 1e-06}}
+    },
+    {
+      "do": "chest_recovery",
+      "with": {"circuit": {"reservoir_m3_pa": 8e-08, "chest_m3_pa": 2e-08, "regulator_m3_s_pa": 2e-06, "feed_m3_s_pa": 4e-06, "nominal_pa": 800.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0003},
+      "expect": {"pressure_error_pa": {"lte": 0.01}, "recovery_error_ms": {"lte": 1}, "improved": {"eq": true}, "sag_centipa": {"eq": 17197}, "recovery_ms": {"eq": 131}, "loss_ul_s": {"eq": 22796}, "refinement_pa": {"lt": 1e-06}}
+    },
+    {
+      "do": "chest_recovery",
+      "with": {"circuit": {"reservoir_m3_pa": 3e-07, "chest_m3_pa": 3e-08, "regulator_m3_s_pa": 3e-06, "feed_m3_s_pa": 3.5e-06, "nominal_pa": 4500.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0001},
+      "expect": {"pressure_error_pa": {"lte": 0.01}, "recovery_error_ms": {"lte": 1}, "improved": {"eq": true}, "sag_centipa": {"eq": 4805}, "recovery_ms": {"eq": 259}, "loss_ul_s": {"eq": 1071}, "refinement_pa": {"lt": 1e-06}}
+    },
+    {
+      "do": "chest_recovery",
+      "with": {"circuit": {"reservoir_m3_pa": 3e-07, "chest_m3_pa": 3e-08, "regulator_m3_s_pa": 3e-06, "feed_m3_s_pa": 3.5e-06, "nominal_pa": 4500.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0003},
+      "expect": {"pressure_error_pa": {"lte": 0.01}, "recovery_error_ms": {"lte": 1}, "improved": {"eq": true}, "sag_centipa": {"eq": 14278}, "recovery_ms": {"eq": 259}, "loss_ul_s": {"eq": 3198}, "refinement_pa": {"lt": 1e-06}}
+    },
+    {
+      "do": "chest_recovery",
+      "with": {"circuit": {"reservoir_m3_pa": 1e-07, "chest_m3_pa": 6e-08, "regulator_m3_s_pa": 1.5e-06, "feed_m3_s_pa": 3e-06, "nominal_pa": 1400.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0001},
+      "expect": {"pressure_error_pa": {"lte": 0.01}, "recovery_error_ms": {"lte": 1}, "improved": {"eq": true}, "sag_centipa": {"eq": 6477}, "recovery_ms": {"eq": 306}, "loss_ul_s": {"eq": 4681}, "refinement_pa": {"lt": 1e-06}}
+    },
+    {
+      "do": "chest_recovery",
+      "with": {"circuit": {"reservoir_m3_pa": 1e-07, "chest_m3_pa": 6e-08, "regulator_m3_s_pa": 1.5e-06, "feed_m3_s_pa": 3e-06, "nominal_pa": 1400.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0003},
+      "expect": {"pressure_error_pa": {"lte": 0.01}, "recovery_error_ms": {"lte": 1}, "improved": {"eq": true}, "sag_centipa": {"eq": 18727}, "recovery_ms": {"eq": 306}, "loss_ul_s": {"eq": 13856}, "refinement_pa": {"lt": 1e-06}}
+    }
+  ]
+}

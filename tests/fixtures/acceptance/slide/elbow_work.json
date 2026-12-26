@@ -1,0 +1,16 @@
+{
+  "id": "taloneth_elbow_work",
+  "archive": "luthier2_trombone",
+  "persona": "taloneth",
+  "title": "Follow pressure packets through a reversing trombone slide",
+  "description": "Taloneth is checking a virtual trombone during a fast change of direction. The player can start pulling the slide back before an outgoing sound reaches the bend. Using the position at launch could predict the wrong timing and even the wrong direction of energy exchange. He sends short pulses before and after the turn and compares them with a held slide.",
+  "implementation": "SlidePackets follows both ends of a 1 W packet to the moving bend on a 34.4 kHz grid, interpolates the crossing and measures the change in duration. The bend velocity and incident and reflected momentum give the work done on the wave.",
+  "control": "Freeze tube length at launch with unchanged duration and zero work. Independently intersect the wave with the correct straight segment of the motion at 344 m/s. Predict compression from the relative speeds and work from the energy change. Check that a stationary 10 mm extension lengthens the two legs by 20 mm in total.",
+  "validation": "Across eight WIND03 and P54b paths require both work signs, travel within 1e−10 s, compression within 1e−8, work and energy balance within 1e−12 J and stationary path within 3.44e−8 m. All three sums of absolute errors must fall. Each narrow packet meets a bend at constant velocity.",
+  "sources": ["src/submediant/wind_motion.py"],
+  "steps": [{
+    "do": "elbow_work",
+    "with": {"length_m": 1.2, "turn_s": 0.01, "travel_m": 0.01, "launches_s": [0.003, 0.007, 0.009, 0.014], "packet_s": 0.0002, "rate": 34400},
+    "expect": {"cases": {"eq": 8}, "travel_error_s": {"lte": 1e-10}, "ratio_error": {"lte": 1e-8}, "energy_error_j": {"lte": 1e-12}, "extension_error_m": {"lte": 3.44e-8}, "improved": {"eq": 3}, "work_signs": {"eq": 2}}
+  }]
+}

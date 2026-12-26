@@ -1,0 +1,72 @@
+{
+  "id": "taloneth_foot_release",
+  "archive": "luthier2_coordination",
+  "persona": "taloneth",
+  "title": "Compare linked and separate kick pedals",
+  "description": "Taloneth is arranging a rapid double kick for a virtual drummer. The right foot plays first while the left holds the hi-hat closed. A linked pedal lets the left foot play as soon as the hold ends, but a separate pedal requires a sideways step. He tests both setups so that changing the kit cannot silently make the second kick impossible.",
+  "implementation": "ContactClock reserves 720 frames of closure at 24 kHz and uses StraightReach for zero or 90 mm of travel at 3000 mm/s. LimbPlanner checks the second kick with the first fixed at frame 120.",
+  "control": "Compare a single-frame closure against the last blocked and first free frames of both layouts. Check all assignments and first conflicting event IDs at block widths 1, 127, 512 and 8192 frames against pairwise overlap.",
+  "validation": "The trigger must miss four of eight decisions. Require release at 720 and 1440 respectively and zero overlap or plan errors.",
+  "sources": [
+    "src/submediant/limb_motion.py",
+    "src/submediant/player_reach.py",
+    "src/submediant/percussion_events.py"
+  ],
+  "steps": [
+    {
+      "do": "reserve_contact",
+      "with": {
+        "limb": "LF",
+        "reservations": [
+          [
+            720,
+            0,
+            0,
+            720,
+            [
+              719,
+              720,
+              1439,
+              1440
+            ]
+          ],
+          [
+            720,
+            0,
+            90,
+            1440,
+            [
+              719,
+              720,
+              1439,
+              1440
+            ]
+          ]
+        ],
+        "blocks": [
+          1,
+          127,
+          512,
+          8192
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 8
+        },
+        "control_misses": {
+          "eq": 4
+        },
+        "release_error": {
+          "eq": 0
+        },
+        "overlap_error": {
+          "eq": 0
+        },
+        "plan_errors": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

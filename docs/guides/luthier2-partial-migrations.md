@@ -33,7 +33,7 @@ with the missing input or measurement named.
 | [13](#batch-13) | 8 | Reed airflow, moving wind boundaries, percussion coupling and limb motion |
 | [14](#batch-14) | 6 | Archive identity, legacy splits, flute boundaries and external controls |
 
-Batch 13 is next. During batch 12 we located the [R01 archive](../inspiration/luthier2-archive.md) with the published
+Batch 14 is next. During batch 12 we located the [R01 archive](../inspiration/luthier2-archive.md) with the published
 ZIP digest and a Pajupilli checkout at `066976b`. Recheck both on a new
 machine. The ZIP digest alone does not verify the payloads or piano tables.
 Keep private captures outside Git.
@@ -53,23 +53,9 @@ for retained failures and the limits of the new timing observations.
 
 ### Batch 13
 
-**Wind and percussion mechanics.** Compare shared air demand and reed
-clearance against their separate controls. Establish the response to
-opposing waves at a moving junction before testing slide and breath
-coordination. Keep the reed and slide work independent.
-
-For percussion, measure passive snare transfer and delayed cymbal energy
-against the disconnected and linear controls. Check limb timing and mallet
-reach separately so an impossible gesture cannot explain a damping error.
-
-- [ ] `luthier2_supply` · [AIR05 — Share a finite air supply](../inspiration/luthier2-supply.md) · [taloneth_supply_drop](../../tests/fixtures/acceptance/pipe/supply_drop.json) — Outlet flow uses supplied pressure drops. Predict supply sag and recovery under shared demand.
-- [ ] `luthier2_clearance` · [AIR06 — Account for flow around a reed](../inspiration/luthier2-clearance.md) · [taloneth_air_clearance](../../tests/fixtures/acceptance/air/air_clearance.json) — Static flow uses supplied areas. Reproduce the coupled bend and onset observations.
-- [ ] `luthier2_trombone` · [WIND03, P13a, P54b, XA08 — Move a slide through a pressure transient](../inspiration/luthier2-trombone.md) · [taloneth_air_area_step](../../tests/fixtures/acceptance/air/air_area_step.json) — The stationary junction sees one incident wave. Test opposing waves and moving-slide cases.
-- [ ] `luthier2_wind_gesture` · [MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath](../inspiration/luthier2-wind-gesture.md) · [taloneth_pad_order](../../tests/fixtures/acceptance/pipe/pad_order.json), [taloneth_slide_travel](../../tests/fixtures/acceptance/pipe/slide_travel.json) — Static finger and slide positions run. Measure moving boundaries and breath coordination through each transition.
-- [ ] `luthier2_snare` · [HIT07 — Hear a snare respond to a nearby tom](../inspiration/luthier2-snare.md) · [taloneth_wire_isolation](../../tests/fixtures/acceptance/percussion/taloneth_wire_isolation.json) — The disconnected tom and active wire controls pass. Measure passive energy transfer to the snare.
-- [ ] `luthier2_crash` · [HIT09 — Distinguish delayed modal transfer from numerical drift](../inspiration/luthier2-crash.md) · [taloneth_plate_transfer](../../tests/fixtures/acceptance/body/plate_transfer.json) — Independent plate modes establish the baseline. Test delayed transfer against the archived nonlinear rise.
-- [ ] `luthier2_coordination` · [MOVE08 MOVE11 MOVE25 P45a — Damp one drum while playing another](../inspiration/luthier2-coordination.md) · [taloneth_pedal_transfer](../../tests/fixtures/acceptance/percussion/taloneth_pedal_transfer.json) — The linked pedal schedule is checked. Restore the modal damping and joint timing comparisons.
-- [ ] `luthier2_grip` · [MOVE22 XK12 P38a — Play several mallets without impossible hand motion](../inspiration/luthier2-grip.md) · [taloneth_bar_nodes](../../tests/fixtures/acceptance/body/bar_nodes.json) — Bar nodes are covered. Add multi-mallet span, grip and travel constraints.
+**Reviewed.** All eight entries moved to [Reviewed](#reviewed). See the
+[batch results](../inspiration/luthier2-story-acceptance.md#thirteenth-migration-and-skill-review)
+for the controls and limits of these numerical comparisons.
 
 ### Batch 14
 
@@ -96,6 +82,15 @@ code.
 All 101 historical entries have had a scope review. Reopen an entry here if its evidence changes.
 
 ## Reviewed
+
+- [x] `luthier2_supply` · [AIR05 — Share a finite air supply](../inspiration/luthier2-supply.md) · [taloneth_supply_drop](../../tests/fixtures/acceptance/pipe/supply_drop.json), [taloneth_chest_isolation](../../tests/fixtures/acceptance/supply/chest_isolation.json), [taloneth_chest_recovery](../../tests/fixtures/acceptance/supply/chest_recovery.json) — The shared reservoir reproduces pressure sag and recovery against the coupled reference. Independent supplies isolate the outlets.
+- [x] `luthier2_clearance` · [AIR06 — Account for flow around a reed](../inspiration/luthier2-clearance.md) · [taloneth_air_clearance](../../tests/fixtures/acceptance/air/air_clearance.json), [taloneth_tongue_flow](../../tests/fixtures/acceptance/supply/tongue_flow.json), [taloneth_tongue_onset](../../tests/fixtures/acceptance/supply/tongue_onset.json), [taloneth_tongue_span](../../tests/fixtures/acceptance/supply/tongue_span.json) — Clearance and swept volume recover the flow, onset and pitch span across the prescribed reed settings.
+- [x] `luthier2_trombone` · [WIND03, P13a, P54b, XA08 — Move a slide through a pressure transient](../inspiration/luthier2-trombone.md) · [taloneth_air_area_step](../../tests/fixtures/acceptance/air/air_area_step.json), [taloneth_branch_return](../../tests/fixtures/acceptance/slide/branch_return.json), [taloneth_elbow_work](../../tests/fixtures/acceptance/slide/elbow_work.json), [taloneth_step_power](../../tests/fixtures/acceptance/slide/step_power.json) — Opposing waves, branch returns and moving elbow travel check pressure, energy and boundary work against independent solutions.
+- [x] `luthier2_wind_gesture` · [MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath](../inspiration/luthier2-wind-gesture.md) · [taloneth_pad_order](../../tests/fixtures/acceptance/pipe/pad_order.json), [taloneth_slide_travel](../../tests/fixtures/acceptance/pipe/slide_travel.json), [taloneth_pad_transition](../../tests/fixtures/acceptance/slide/pad_transition.json), [taloneth_slide_attack](../../tests/fixtures/acceptance/slide/slide_attack.json), [taloneth_tongue_gap](../../tests/fixtures/acceptance/slide/tongue_gap.json), [taloneth_wind_gap](../../tests/fixtures/acceptance/slide/wind_gap.json) — The pad, slide, mute and release comparisons preserve timing and distinguish stored pressure from the audible output.
+- [x] `luthier2_snare` · [HIT07 — Hear a snare respond to a nearby tom](../inspiration/luthier2-snare.md) · [taloneth_wire_isolation](../../tests/fixtures/acceptance/percussion/taloneth_wire_isolation.json), [taloneth_wire_buzz](../../tests/fixtures/acceptance/transfer/wire_buzz.json) — Six direct, linked and isolated strikes check wire contact and work at two tunings against refined integration.
+- [x] `luthier2_crash` · [HIT09 — Distinguish delayed modal transfer from numerical drift](../inspiration/luthier2-crash.md) · [taloneth_plate_transfer](../../tests/fixtures/acceptance/body/plate_transfer.json), [taloneth_plate_exchange](../../tests/fixtures/acceptance/transfer/plate_exchange.json) — Both launch speeds reproduce delayed modal transfer against the pinned NESS observations with a passive release.
+- [x] `luthier2_coordination` · [MOVE08 MOVE11 MOVE25 P45a — Damp one drum while playing another](../inspiration/luthier2-coordination.md) · [taloneth_foot_release](../../tests/fixtures/acceptance/limb/taloneth_foot_release.json), [taloneth_head_pressure](../../tests/fixtures/acceptance/limb/taloneth_head_pressure.json), [taloneth_sticking_lag](../../tests/fixtures/acceptance/limb/taloneth_sticking_lag.json), [taloneth_touch_release](../../tests/fixtures/acceptance/limb/taloneth_touch_release.json), [taloneth_pedal_transfer](../../tests/fixtures/acceptance/percussion/taloneth_pedal_transfer.json) — The 96 partial energies and 26 hand, foot and joint schedules match disk and interval controls without editing the score.
+- [x] `luthier2_grip` · [MOVE22 XK12 P38a — Play several mallets without impossible hand motion](../inspiration/luthier2-grip.md) · [taloneth_bar_nodes](../../tests/fixtures/acceptance/body/bar_nodes.json), [taloneth_bar_twist](../../tests/fixtures/acceptance/limb/taloneth_bar_twist.json), [taloneth_mallet_span](../../tests/fixtures/acceptance/limb/taloneth_mallet_span.json) — All 210 transitions, twelve pickup traces and 42 beam probes check readiness, clearance, damping, torsion and nodal weights.
 
 - [x] `luthier2_playback_coverage` · [XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument](../inspiration/luthier2-playback-coverage.md) · [taloneth_bar_export](../../tests/fixtures/acceptance/export/taloneth_bar_export.json), [taloneth_guitar_export](../../tests/fixtures/acceptance/export/taloneth_guitar_export.json), [taloneth_ukulele_export](../../tests/fixtures/acceptance/export/taloneth_ukulele_export.json), [taloneth_bar_alias](../../tests/fixtures/acceptance/reload/bar_alias.json), [taloneth_board_reload](../../tests/fixtures/acceptance/reload/board_reload.json), [taloneth_hat_reload](../../tests/fixtures/acceptance/reload/hat_reload.json), [taloneth_pluck_isolation](../../tests/fixtures/acceptance/reload/pluck_isolation.json), [taloneth_stream_history](../../tests/fixtures/acceptance/reload/stream_history.json) — Both pinned lifecycle reports preserve the original failures. The live matrix checks edited, decoded and untouched controls at 509 and 1021 frames, including cleanup and pre-edit isolation.
 - [x] `luthier2_playback_budget` · [CORE08 CORE09 — Preview a construction edit quickly](../inspiration/luthier2-playback-budget.md) · [taloneth_cedar_latency](../../tests/fixtures/acceptance/fidelity/cedar_latency.json), [taloneth_cello_latency](../../tests/fixtures/acceptance/fidelity/cello_latency.json), [taloneth_cedar_preview](../../tests/fixtures/acceptance/keyboard/cedar_preview.json), [taloneth_cello_preview](../../tests/fixtures/acceptance/keyboard/cello_preview.json) — All 24 warmed sessions replay the original gestures and support. CORE08 still fails the edit bound despite fast execution. CORE09 meets both accuracy and timing limits on the recorded host.

@@ -63,8 +63,9 @@ See the [adverse substitution tests](../../../tests/test_acceptance.py),
 [eighth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#eighth-migration-and-skill-review),
 [ninth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#ninth-migration-and-skill-review),
 [tenth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#tenth-migration-and-skill-review),
-[eleventh migration review](../../../docs/inspiration/luthier2-story-acceptance.md#eleventh-migration-and-skill-review) and
-[twelfth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#twelfth-migration-and-skill-review)
+[eleventh migration review](../../../docs/inspiration/luthier2-story-acceptance.md#eleventh-migration-and-skill-review),
+[twelfth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#twelfth-migration-and-skill-review) and
+[thirteenth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#thirteenth-migration-and-skill-review)
 for worked examples of independent controls, missing measurements and disconnected paths.
 
 [Luthier2 partial migration checklist](../../../docs/guides/luthier2-partial-migrations.md)

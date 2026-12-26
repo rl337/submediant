@@ -1,0 +1,103 @@
+{
+  "id": "taloneth_touch_release",
+  "archive": "luthier2_coordination",
+  "persona": "taloneth",
+  "title": "Leave time to lift the damping hand",
+  "description": "Taloneth is checking a drummer\u2019s sticking before approving a virtual performance. The left hand stays on the head to shorten a right-hand strike, so a score that only marks the first touch can promise a second left stroke while the player is still lifting the hand. He checks that the touch actually damps the sound and finds the first playable frame for the next left stroke.",
+  "implementation": "ContactDamping acts on the projected head modes. ContactClock reserves a 480 or 1920 frame touch and 240 frames of recovery at 24 kHz before LimbPlanner checks the next stroke.",
+  "control": "Compare the independent disk integral and a one-frame touch reservation. Keep the right strike at 120 and try one frame before, on and after each deadline. Check all assignments and first conflicting event IDs at block widths 1, 127, 512 and 8192 frames against pairwise overlap.",
+  "validation": "Require all 96 partial energies within 1e-9 and eight missed rows without pressure. The trigger must miss two of six schedules. Release at 720 or 2160 with exact overlap and no plan errors.",
+  "sources": [
+    "src/submediant/limb_motion.py",
+    "src/submediant/player_reach.py",
+    "src/submediant/percussion_events.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "head_hold",
+      "with": {
+        "dwells": [
+          480,
+          1920
+        ],
+        "radii": [
+          0.0,
+          0.75
+        ],
+        "loads": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 12
+        },
+        "partials": {
+          "eq": 96
+        },
+        "control_misses": {
+          "eq": 8
+        },
+        "energy_error": {
+          "lte": 1e-09
+        }
+      }
+    },
+    {
+      "do": "reserve_contact",
+      "with": {
+        "limb": "LH",
+        "reservations": [
+          [
+            480,
+            240,
+            0,
+            720,
+            [
+              719,
+              720,
+              721
+            ]
+          ],
+          [
+            1920,
+            240,
+            0,
+            2160,
+            [
+              2159,
+              2160,
+              2161
+            ]
+          ]
+        ],
+        "blocks": [
+          1,
+          127,
+          512,
+          8192
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 6
+        },
+        "control_misses": {
+          "eq": 2
+        },
+        "release_error": {
+          "eq": 0
+        },
+        "overlap_error": {
+          "eq": 0
+        },
+        "plan_errors": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

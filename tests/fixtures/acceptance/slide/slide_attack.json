@@ -1,0 +1,16 @@
+{
+  "id": "taloneth_slide_attack",
+  "archive": "luthier2_wind_gesture",
+  "persona": "taloneth",
+  "title": "Distinguish slide arrival from the start of the intended brass note",
+  "description": "Taloneth is diagnosing a late attack on a virtual brass instrument. The player can reach the right slide position while their lips still favor a higher note. A delayed tongue release or breath can hide that brief higher sound. He changes these three timings independently to distinguish when a wave returns, when any note starts and when the intended note starts.",
+  "implementation": "Ramp moves the hand 35 mm over 40 ms and SlidePackets tracks a wave to the moving bend. WindControls advances two pressure envelopes at 24 kHz toward 1 Pa when selected and zero otherwise. Measure the 0.5 Pa crossings and remaining upper pressure at hand arrival. Chimera Brass motivated separating hand and tube travel.",
+  "control": "Immediately playing the lower note at the final length misses all eight paths. Independently solve the wave intersection and exponential threshold times for immediate or 40 ms tongue release, breath supply and lip change.",
+  "validation": "For eight MOVE24 paths require the same measurements across both block sizes, return within 1e−9 s, exact onset and arrival frames, exact upper labels, upper pressure within 1e−8 Pa and destination within 1e−8 Hz of 172 Hz. Threshold crossings in this reduced model do not establish autonomous lip oscillation.",
+  "sources": ["src/submediant/wind_motion.py"],
+  "steps": [{
+    "do": "slide_attack",
+    "with": {"length_m": 0.43, "travel_m": 0.035, "movement_s": 0.04, "ring_s": 0.008, "rate": 24000, "blocks": [127, 8192]},
+    "expect": {"cases": {"eq": 8}, "return_error_s": {"lte": 1e-9}, "frame_errors": {"eq": 0}, "upper_errors": {"eq": 0}, "pressure_error_pa": {"lte": 1e-8}, "frequency_error_hz": {"lte": 1e-8}, "control_errors": {"eq": 8}, "repeatable": {"eq": true}}
+  }]
+}

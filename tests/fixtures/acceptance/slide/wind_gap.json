@@ -1,0 +1,16 @@
+{
+  "id": "taloneth_wind_gap",
+  "archive": "luthier2_wind_gesture",
+  "persona": "taloneth",
+  "title": "Separate a breath interruption from tonguing and output muting",
+  "description": "Taloneth is designing controls for pauses in a virtual wind performance. A player stopping their breath changes the air supply, a tongue closure blocks that supply at the pipe and an engineer muting the output leaves the air moving. Treating all three alike could give the wrong strength to the next note. He measures mouth, internal and audible pressure through each pause and checks recovery.",
+  "implementation": "WindControls integrates coupled mouth and pipe envelopes from 1 Pa at 24 kHz by fourth-order Runge–Kutta. Change supply, gate or output gain independently and sample immediately before release and 4 ms later.",
+  "control": "Compare a fresh pipe restart with analytical pressure decay for tongue closure, superposed falling and rising steps through two pressure stages for breath interruption and unchanged internal pressure for muting.",
+  "validation": "All nine P43b cases must reject a fresh start, match pressure within 1e−8 Pa and agree across both block sizes. The model omits phase and oscillating reeds.",
+  "sources": ["src/submediant/wind_motion.py"],
+  "steps": [{
+    "do": "wind_gap",
+    "with": {"gestures": ["tongue", "breath", "mute"], "gaps_s": [0.004, 0.016, 0.16], "mouth_s": 0.005, "pipe_s": 0.02, "after_s": 0.004, "rate": 24000, "blocks": [127, 8192]},
+    "expect": {"cases": {"eq": 9}, "pressure_error_pa": {"lte": 1e-8}, "control_errors": {"eq": 9}, "repeatable": {"eq": true}}
+  }]
+}

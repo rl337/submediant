@@ -5,8 +5,8 @@
   "title": "Locate quiet strike positions on a free bar",
   "description": "Taloneth is evaluating where a player can strike a simulated xylophone bar to bring out a particular overtone. Each way the bar bends has quiet spots where the bar barely moves. If the overtone is missing everywhere, moving the mallet will never restore it. He checks that striking a quiet spot hardly excites that vibration and that moving just one percent of the bar length to either side brings it back.",
   "implementation": "The first four bending roots from the xylophone compiler feed the runtime shape_weight function at each node, both flanks and their reflections.",
-  "control": "Freeze the fourteen zeros of the independent centered sine or cosine plus hyperbolic beam solution from MOVE22. Offset strikes by one percent of bar length to expose a uniformly silent response.",
-  "validation": "Require squared participation below 1e-8 at all nodes and above 0.0005 on both flanks, with reflection mismatch under 1e-8. This covers the nodal part of MOVE22 only.",
+  "control": "Freeze the fourteen zeros of the independent centered sine or cosine plus hyperbolic beam solution from P38a. Offset strikes by one percent of bar length to expose a uniformly silent response. Compare the native weights with the rounded-ratio cosine rule inspired by synxylo at all 42 locations.",
+  "validation": "Require squared participation below 1e-8 at all nodes and above 0.0005 on both flanks, with reflection mismatch under 1e-8. Each mode must beat the rounded rule on worst absolute squared-weight error and stay within 1e-8 of the centered solution.",
   "sources": [
     "src/submediant/xylophone_compiler.py",
     "src/submediant/xylophone_runtime.py"
@@ -53,6 +53,12 @@
         },
         "reflection_error": {
           "lt": 1e-08
+        },
+        "weight_error": {
+          "lte": 1e-08
+        },
+        "improved_modes": {
+          "eq": 4
         }
       }
     }

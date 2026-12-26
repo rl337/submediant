@@ -1,0 +1,46 @@
+{
+  "id": "taloneth_tongue_flow",
+  "archive": "luthier2_clearance",
+  "persona": "taloneth",
+  "title": "Measure leakage around a free reed as it crosses the plate",
+  "description": "Taloneth wants to estimate how much air a player spends on a free reed. Its metal tongue swings through a slot. Even when the tip is level with the plate, air can escape through the small clearance around its edges. Treating that position as a seal would understate the breath needed. He holds the tip above, level with and below the plate, then measures how much air passes in each direction.",
+  "implementation": "Following the Sheng simulator’s static setup, FreeReed.opening integrates the two sides with 32 Gauss points. FreeReed.flow uses ReedSolver.flow at ±600 Pa for offsets −100, −10, 0, 10 and 100 µm and three clearances.",
+  "control": "Use the exact integral for a straight tongue in a thin plate and air density 1.2 kg/m³. A sealed plate passes zero flow at zero offset. A tip opening alone omits both side gaps.",
+  "validation": "Require correct nonzero signed flow and relative error at most 1e−8 against the exact opening for all 30 positions and directions, improving on tip alone. Match archived flow at the plate to 0.0001 mL/s. The tongue is stationary throughout.",
+  "sources": [
+    "src/submediant/air_supply.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "tongue_flow",
+      "with": {"gap_um": 25, "pressure_pa": 600},
+      "expect": {"relative_error": {"lte": 1e-08}, "beats_tip": {"eq": true}, "signed": {"eq": true}, "plate_ml_s": {"eq": 25.6144}}
+    },
+    {
+      "do": "tongue_flow",
+      "with": {"gap_um": 50, "pressure_pa": 600},
+      "expect": {"relative_error": {"lte": 1e-08}, "beats_tip": {"eq": true}, "signed": {"eq": true}, "plate_ml_s": {"eq": 51.2289}}
+    },
+    {
+      "do": "tongue_flow",
+      "with": {"gap_um": 100, "pressure_pa": 600},
+      "expect": {"relative_error": {"lte": 1e-08}, "beats_tip": {"eq": true}, "signed": {"eq": true}, "plate_ml_s": {"eq": 102.4578}}
+    },
+    {
+      "do": "tongue_flow",
+      "with": {"gap_um": 25, "pressure_pa": -600},
+      "expect": {"relative_error": {"lte": 1e-08}, "beats_tip": {"eq": true}, "signed": {"eq": true}, "plate_ml_s": {"eq": -25.6144}}
+    },
+    {
+      "do": "tongue_flow",
+      "with": {"gap_um": 50, "pressure_pa": -600},
+      "expect": {"relative_error": {"lte": 1e-08}, "beats_tip": {"eq": true}, "signed": {"eq": true}, "plate_ml_s": {"eq": -51.2289}}
+    },
+    {
+      "do": "tongue_flow",
+      "with": {"gap_um": 100, "pressure_pa": -600},
+      "expect": {"relative_error": {"lte": 1e-08}, "beats_tip": {"eq": true}, "signed": {"eq": true}, "plate_ml_s": {"eq": -102.4578}}
+    }
+  ]
+}

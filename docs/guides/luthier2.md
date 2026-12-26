@@ -159,6 +159,10 @@ predicts which flute edge sounds first but misses its accuracy target.
 | Flute onset diagnostics | WindAcousticsConfig | WindHiss, DryTiming, JetSignature, JetCorrection |
 | Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope, TravelingBore |
 | Player motion | PlayerReachConfig | LimbPlanner, StraightReach, StickPreparation |
+| Contact timing and mallets | LimbMotionConfig | ContactClock, ContactDamping, GripMotion, SectionMotion |
+| Snare and plate transfer | TransferConfig | WireCoupling, PlateTransfer |
+| Shared air and reed clearance | SupplyConfig | WindSupply, FreeReed |
+| Slide motion and articulation | WindMotionConfig | SlidePackets, WindControls |
 | Organ rotation | TonewheelConfig | TonewheelBank |
 | Two-operator synthesis | FeedbackConfig | OperatorPair |
 | Hi-hat impact | RimContactConfig | RimContact |

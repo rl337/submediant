@@ -1,0 +1,16 @@
+{
+  "id": "taloneth_step_power",
+  "archive": "luthier2_trombone",
+  "persona": "taloneth",
+  "title": "Balance opposing waves at a change in tube width",
+  "description": "Taloneth is assembling a virtual brass instrument from tubes of different widths. A wave from the mouthpiece can meet a returning wave at their joint. A wrong sign or level could make the joint feed energy back into the instrument. He changes the width and reverses the returning pressure to check what each side receives.",
+  "implementation": "SlidePackets converts pressure into waves normalized by the square root of the tube impedance. It scatters them at a lossless joint and converts back to signed pressure. Measure each inward power from incident and outgoing squared pressures.",
+  "control": "Independently solve pressure continuity and zero net inward volume flow for a 1 Pa incident wave paired with four opposite inputs. Compare against exchanging the two waves unchanged, which is correct at equal areas.",
+  "validation": "Across 12 XA08 cases require signed pressure errors within 1e−8 Pa, each port power and their sum within 1e−16 W of target and lower summed worst port error than simple exchange. This joint has no storage or motion.",
+  "sources": ["src/submediant/wind_motion.py", "src/submediant/wind_acoustics.py"],
+  "steps": [{
+    "do": "step_power",
+    "with": {"radius_m": 0.006, "ratios": [0.25, 1, 4], "opposing_pa": [1, -1, 0.5, -0.5]},
+    "expect": {"cases": {"eq": 12}, "pressure_error_pa": {"lte": 1e-8}, "power_error_w": {"lte": 1e-16}, "improvement_w": {"gt": 0}}
+  }]
+}

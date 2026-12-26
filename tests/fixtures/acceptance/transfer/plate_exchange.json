@@ -1,0 +1,61 @@
+{
+  "id": "taloneth_plate_exchange",
+  "persona": "taloneth",
+  "archive": "luthier2_crash",
+  "title": "Check whether a struck plate brightens after release",
+  "description": "Taloneth is deciding how to model the bright swell that follows a cymbal strike. If every vibration decays independently, a high vibration that starts silent can never join in. He sets only the lowest vibration of a metal plate moving and measures whether bending feeds a higher vibration after the strike. This helps him decide whether to model energy exchange before adding noise that could mask a missing response.",
+  "implementation": "PlateTransfer fits one quartic strain energy to four static force probes from the University of Edinburgh NESS three-mode plate at revision 14c7b47e. Check mixed derivatives and integrate the two active modes at 96 kHz with fourth-order Runge\u2013Kutta, without noise. Release at generalized speeds 0.2 and 0.7 per second. Average third-mode quadratic energy relative to initial energy in thirty 5 ms intervals.",
+  "control": "Independent linear modes predict zero transfer. Verify the pinned NESS scalar table digest and exact silence of the antisymmetric mode. Compare curves at 96, 192 and 384 kHz. The final relative change must shrink below both the previous change and 1%. Require delayed nonzero maxima and use the finest curve as target.",
+  "validation": "At each speed reduce RMS error by at least 25% against the linear prediction. Locate the peak within one interval of target bins 5 and 29 counting from zero. Limit each step\u2019s energy gain including nonlinear strain to 1e\u221210 of initial energy. The stronger case peaks in the last observed interval. Later behavior and the full cymbal spectrum remain open.",
+  "sources": [
+    "src/submediant/percussion_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "plate_exchange",
+      "with": {
+        "speed": 0.2
+      },
+      "expect": {
+        "target_bin": {
+          "eq": 5
+        },
+        "linear_rms": {
+          "gt": 0
+        },
+        "error_ratio": {
+          "lte": 0.75
+        },
+        "peak_offset": {
+          "lte": 1
+        },
+        "max_step_gain": {
+          "lte": 1e-10
+        }
+      }
+    },
+    {
+      "do": "plate_exchange",
+      "with": {
+        "speed": 0.7
+      },
+      "expect": {
+        "target_bin": {
+          "eq": 29
+        },
+        "linear_rms": {
+          "gt": 0
+        },
+        "error_ratio": {
+          "lte": 0.75
+        },
+        "peak_offset": {
+          "lte": 1
+        },
+        "max_step_gain": {
+          "lte": 1e-10
+        }
+      }
+    }
+  ]
+}

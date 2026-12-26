@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_chest_isolation",
+  "archive": "luthier2_supply",
+  "persona": "taloneth",
+  "title": "Keep independent wind supplies isolated under load",
+  "description": "Taloneth wants to model a drone, a sustained note that continues while a player adds and releases other notes. A shared air chamber can make the drone respond to a new note. With separate supplies, he needs to rule out a wiring error that could sound like an expressive effect. He opens a second outlet, then watches both pressures to check that the loaded supply dips while the drone’s supply stays steady.",
+  "implementation": "Inspired by PMS drone synthesis, use WindSupply.trace with two independent regulated circuits. Each supplies 200 mL/s. Open another outlet on the second for 120 ms at 100 or 300 mL/s for each chest, bag and bellows setting.",
+  "control": "Repeat each demand with a common supply. The loaded circuit must reproduce this nonzero pressure drop even when the sustained circuit is isolated.",
+  "validation": "Across all 921 millisecond samples require zero deviation at the isolated outlet and zero difference between loaded and shared pressures. Match each archived peak sag to 0.01 Pa. These synthetic controls assume completely separate regulators.",
+  "sources": [
+    "src/submediant/air_supply.py"
+  ],
+  "steps": [
+    {
+      "do": "chest_isolation",
+      "with": {"circuit": {"reservoir_m3_pa": 8e-08, "chest_m3_pa": 2e-08, "regulator_m3_s_pa": 2e-06, "feed_m3_s_pa": 4e-06, "nominal_pa": 800.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0001},
+      "expect": {"idle_pa": {"eq": 0}, "loaded_error_pa": {"eq": 0}, "sag_centipa": {"eq": 6187}}
+    },
+    {
+      "do": "chest_isolation",
+      "with": {"circuit": {"reservoir_m3_pa": 8e-08, "chest_m3_pa": 2e-08, "regulator_m3_s_pa": 2e-06, "feed_m3_s_pa": 4e-06, "nominal_pa": 800.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0003},
+      "expect": {"idle_pa": {"eq": 0}, "loaded_error_pa": {"eq": 0}, "sag_centipa": {"eq": 17197}}
+    },
+    {
+      "do": "chest_isolation",
+      "with": {"circuit": {"reservoir_m3_pa": 3e-07, "chest_m3_pa": 3e-08, "regulator_m3_s_pa": 3e-06, "feed_m3_s_pa": 3.5e-06, "nominal_pa": 4500.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0001},
+      "expect": {"idle_pa": {"eq": 0}, "loaded_error_pa": {"eq": 0}, "sag_centipa": {"eq": 4805}}
+    },
+    {
+      "do": "chest_isolation",
+      "with": {"circuit": {"reservoir_m3_pa": 3e-07, "chest_m3_pa": 3e-08, "regulator_m3_s_pa": 3e-06, "feed_m3_s_pa": 3.5e-06, "nominal_pa": 4500.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0003},
+      "expect": {"idle_pa": {"eq": 0}, "loaded_error_pa": {"eq": 0}, "sag_centipa": {"eq": 14278}}
+    },
+    {
+      "do": "chest_isolation",
+      "with": {"circuit": {"reservoir_m3_pa": 1e-07, "chest_m3_pa": 6e-08, "regulator_m3_s_pa": 1.5e-06, "feed_m3_s_pa": 3e-06, "nominal_pa": 1400.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0001},
+      "expect": {"idle_pa": {"eq": 0}, "loaded_error_pa": {"eq": 0}, "sag_centipa": {"eq": 6477}}
+    },
+    {
+      "do": "chest_isolation",
+      "with": {"circuit": {"reservoir_m3_pa": 1e-07, "chest_m3_pa": 6e-08, "regulator_m3_s_pa": 1.5e-06, "feed_m3_s_pa": 3e-06, "nominal_pa": 1400.0, "sustained_m3_s": 0.0002}, "extra_m3_s": 0.0003},
+      "expect": {"idle_pa": {"eq": 0}, "loaded_error_pa": {"eq": 0}, "sag_centipa": {"eq": 18727}}
+    }
+  ]
+}

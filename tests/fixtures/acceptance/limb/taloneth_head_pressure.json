@@ -1,0 +1,48 @@
+{
+  "id": "taloneth_head_pressure",
+  "archive": "luthier2_coordination",
+  "persona": "taloneth",
+  "title": "Mute individual drum overtones with a fingertip",
+  "description": "Taloneth is designing a hand drum whose tone a player can shorten by pressing on the skin while striking it. A single volume fade could hide the difference between touching a still point of a vibration and pressing where it moves most. He compares a touch at the center with one three quarters of the way to the rim, including a weightless touch so he can hear what the head would lose on its own.",
+  "implementation": "MembraneProjection supplies eight cosine amplitudes for a strike at 45% radius and each touch, all with 5% patches. ContactDamping advances them at 24 kHz from frame 120 to release at 480 or 1920, with intrinsic loss 2/s and additional loss 20/s times load and squared touch projection.",
+  "control": "Integrate each disk with 20 radial and 80 angular samples and apply continuous exponential decay. Compare with intrinsic loss alone for zero, half and full pressure.",
+  "validation": "Intrinsic loss alone must miss eight of twelve rows. All 96 normalized modal energies must match within 1e-9. These are prescribed loss rates on a circular head.",
+  "sources": [
+    "src/submediant/limb_motion.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "head_hold",
+      "with": {
+        "dwells": [
+          480,
+          1920
+        ],
+        "radii": [
+          0.0,
+          0.75
+        ],
+        "loads": [
+          0.0,
+          0.5,
+          1.0
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 12
+        },
+        "partials": {
+          "eq": 96
+        },
+        "control_misses": {
+          "eq": 8
+        },
+        "energy_error": {
+          "lte": 1e-09
+        }
+      }
+    }
+  ]
+}

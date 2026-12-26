@@ -1,0 +1,46 @@
+{
+  "id": "taloneth_tongue_onset",
+  "archive": "luthier2_clearance",
+  "persona": "taloneth",
+  "title": "Locate the pressure where a free reed begins to grow",
+  "description": "Taloneth wants a reed instrument to respond when the player gently increases breath. A tiny vibration can fade away at low pressure and grow into a note at higher pressure. Ignoring air that escapes along the sides of the tongue could make gentle notes too difficult to start. He gradually raises blowing and drawing pressure, records where each tongue’s vibration starts to grow and compares those thresholds with a model that counts only the tip.",
+  "implementation": "Following PMS and Pajupilli, FreeReed.mode linearizes displaced flow and duct inertia for one tongue. At each gap, raise pressure magnitude from 1 to 1001 Pa in 10 Pa steps. Blowing selects 280 Hz and drawing 335 Hz. Interpolate the sole transition from decay to growth.",
+  "control": "Find the corresponding root nearest the active frequency using a characteristic polynomial, first with the exact integrated slot and then with tip area alone.",
+  "validation": "Match archived reference and tip interpolations to 0.01 Pa. Beat the tip error in every case and stay within 1 Pa of the full reference. The quasistatic grid resolves physical onset only to a 10 Pa bracket and excludes fast attacks.",
+  "sources": [
+    "src/submediant/air_supply.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "tongue_onset",
+      "with": {"gap_um": 25, "direction": 1},
+      "expect": {"error_pa": {"lte": 1}, "beats_tip": {"eq": true}, "target_centipa": {"eq": 6626}, "tip_centipa": {"eq": 27966}}
+    },
+    {
+      "do": "tongue_onset",
+      "with": {"gap_um": 50, "direction": 1},
+      "expect": {"error_pa": {"lte": 1}, "beats_tip": {"eq": true}, "target_centipa": {"eq": 7428}, "tip_centipa": {"eq": 29072}}
+    },
+    {
+      "do": "tongue_onset",
+      "with": {"gap_um": 100, "direction": 1},
+      "expect": {"error_pa": {"lte": 1}, "beats_tip": {"eq": true}, "target_centipa": {"eq": 10071}, "tip_centipa": {"eq": 33789}}
+    },
+    {
+      "do": "tongue_onset",
+      "with": {"gap_um": 25, "direction": -1},
+      "expect": {"error_pa": {"lte": 1}, "beats_tip": {"eq": true}, "target_centipa": {"eq": -7305}, "tip_centipa": {"eq": -21213}}
+    },
+    {
+      "do": "tongue_onset",
+      "with": {"gap_um": 50, "direction": -1},
+      "expect": {"error_pa": {"lte": 1}, "beats_tip": {"eq": true}, "target_centipa": {"eq": -8194}, "tip_centipa": {"eq": -21985}}
+    },
+    {
+      "do": "tongue_onset",
+      "with": {"gap_um": 100, "direction": -1},
+      "expect": {"error_pa": {"lte": 1}, "beats_tip": {"eq": true}, "target_centipa": {"eq": -11130}, "tip_centipa": {"eq": -25199}}
+    }
+  ]
+}

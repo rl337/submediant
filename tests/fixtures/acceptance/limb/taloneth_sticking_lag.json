@@ -1,0 +1,95 @@
+{
+  "id": "taloneth_sticking_lag",
+  "archive": "luthier2_coordination",
+  "persona": "taloneth",
+  "title": "Keep the pedals fixed when changing sticking",
+  "description": "Taloneth is evaluating whether a drummer can repeat a right-hand hit or should alternate hands. Slight delays shared by all limbs can put a repeated strike inside the first hand\u2019s recovery even when the written spacing looks safe. He keeps both pedal contacts the same across the two stickings to isolate the effect of choosing a different hand.",
+  "implementation": "ContactClock adds a shared offset and calibrated limb delays to copies of the hat, kick and final hit at frames 1080, 1140 and 1200. LimbPlanner retains the initial 1200-frame right-hand reservation at 24 kHz.",
+  "control": "Compare the written score and six prescribed joint timing vectors for each hand. Check all assignments and first conflicting event IDs at block widths 1, 127, 512 and 8192 frames against pairwise overlap.",
+  "validation": "Require three missed decisions on the written score and exact predicted contacts and plans across twelve schedules. Pedals stay 64 frames apart and the hand follows by 64 frames on the left or 48 on the right. Delays are synthetic.",
+  "sources": [
+    "src/submediant/limb_motion.py",
+    "src/submediant/player_reach.py",
+    "src/submediant/percussion_events.py"
+  ],
+  "steps": [
+    {
+      "do": "joint_contacts",
+      "with": {
+        "delays": {
+          "LF": 4,
+          "RF": 8,
+          "LH": 12,
+          "RH": -4
+        },
+        "repetitions": [
+          [
+            -12,
+            -8,
+            -4,
+            0,
+            -16
+          ],
+          [
+            -4,
+            0,
+            4,
+            8,
+            -8
+          ],
+          [
+            0,
+            4,
+            8,
+            12,
+            -4
+          ],
+          [
+            4,
+            8,
+            12,
+            16,
+            0
+          ],
+          [
+            8,
+            12,
+            16,
+            20,
+            4
+          ],
+          [
+            16,
+            20,
+            24,
+            28,
+            12
+          ]
+        ],
+        "blocks": [
+          1,
+          127,
+          512,
+          8192
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 12
+        },
+        "control_misses": {
+          "eq": 3
+        },
+        "lag_error": {
+          "eq": 0
+        },
+        "interval_error": {
+          "eq": 0
+        },
+        "plan_errors": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

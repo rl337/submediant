@@ -1,0 +1,189 @@
+{
+  "id": "taloneth_wire_buzz",
+  "persona": "taloneth",
+  "archive": "luthier2_snare",
+  "title": "Tell when a neighboring tom can set snare wires buzzing",
+  "description": "Taloneth is designing a virtual drum kit. A tom strike can make the wires under a nearby snare drum rattle even when the player never touches the snare. Adding a buzz to every tom note would leave it audible even when the drums are physically isolated. He strikes each drum separately and disconnects the heads to find out whether the vibration reaching the wires explains when the rattle should start and stop.",
+  "implementation": "Pajupilli and PMS motivated separate wire motion and one-sided contact. WireCoupling advances a 40 g tom at 140 Hz, a 30 g snare head at 180 Hz and a 2 g wire at 230 or 350 Hz by centered differences over 40 ms at 96 kHz. All lose velocity at 24 per second. Contact compresses a 4000 N/m spring beyond a 25 \u00b5m gap. Start one head at 0.6 m/s.",
+  "control": "Strike the isolated snare directly, then strike the tom with and without a 6000 N/m link. Independently solve the continuous equations with DOP853, halving the maximum step from 200 to 100 \u00b5s. Reject a change over 50 \u00b5s in first contact or 0.002 in the fraction of frames touching.",
+  "validation": "At both tunings match first contact within 1 ms and contact fraction within 0.05. Preserve the recorded onset frames 5 for direct and 110 for linked strikes. Require positive wire displacement magnitude and integrated absolute contact power. The isolated tom must leave exactly zero motion, work and contact with onset sentinel \u22121. This tests mechanical excitation only. Shell and air paths remain unresolved.",
+  "sources": [
+    "src/submediant/percussion_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "wire_buzz",
+      "with": {
+        "wire_hz": 230,
+        "head_m_s": 0.6,
+        "tom_m_s": 0.0,
+        "link_n_m": 0.0
+      },
+      "expect": {
+        "onset_frame": {
+          "eq": 5
+        },
+        "duty": {
+          "gt": 0
+        },
+        "work_uj": {
+          "gt": 0
+        },
+        "peak_m": {
+          "gt": 0
+        },
+        "onset_error_s": {
+          "lte": 0.001
+        },
+        "duty_error": {
+          "lte": 0.05
+        }
+      }
+    },
+    {
+      "do": "wire_buzz",
+      "with": {
+        "wire_hz": 230,
+        "head_m_s": 0.0,
+        "tom_m_s": 0.6,
+        "link_n_m": 0.0
+      },
+      "expect": {
+        "onset_frame": {
+          "eq": -1
+        },
+        "duty": {
+          "eq": 0
+        },
+        "work_uj": {
+          "eq": 0
+        },
+        "peak_m": {
+          "eq": 0
+        },
+        "onset_error_s": {
+          "lte": 0.001
+        },
+        "duty_error": {
+          "lte": 0.05
+        }
+      }
+    },
+    {
+      "do": "wire_buzz",
+      "with": {
+        "wire_hz": 230,
+        "head_m_s": 0.0,
+        "tom_m_s": 0.6,
+        "link_n_m": 6000.0
+      },
+      "expect": {
+        "onset_frame": {
+          "eq": 110
+        },
+        "duty": {
+          "gt": 0
+        },
+        "work_uj": {
+          "gt": 0
+        },
+        "peak_m": {
+          "gt": 0
+        },
+        "onset_error_s": {
+          "lte": 0.001
+        },
+        "duty_error": {
+          "lte": 0.05
+        }
+      }
+    },
+    {
+      "do": "wire_buzz",
+      "with": {
+        "wire_hz": 350,
+        "head_m_s": 0.6,
+        "tom_m_s": 0.0,
+        "link_n_m": 0.0
+      },
+      "expect": {
+        "onset_frame": {
+          "eq": 5
+        },
+        "duty": {
+          "gt": 0
+        },
+        "work_uj": {
+          "gt": 0
+        },
+        "peak_m": {
+          "gt": 0
+        },
+        "onset_error_s": {
+          "lte": 0.001
+        },
+        "duty_error": {
+          "lte": 0.05
+        }
+      }
+    },
+    {
+      "do": "wire_buzz",
+      "with": {
+        "wire_hz": 350,
+        "head_m_s": 0.0,
+        "tom_m_s": 0.6,
+        "link_n_m": 0.0
+      },
+      "expect": {
+        "onset_frame": {
+          "eq": -1
+        },
+        "duty": {
+          "eq": 0
+        },
+        "work_uj": {
+          "eq": 0
+        },
+        "peak_m": {
+          "eq": 0
+        },
+        "onset_error_s": {
+          "lte": 0.001
+        },
+        "duty_error": {
+          "lte": 0.05
+        }
+      }
+    },
+    {
+      "do": "wire_buzz",
+      "with": {
+        "wire_hz": 350,
+        "head_m_s": 0.0,
+        "tom_m_s": 0.6,
+        "link_n_m": 6000.0
+      },
+      "expect": {
+        "onset_frame": {
+          "eq": 110
+        },
+        "duty": {
+          "gt": 0
+        },
+        "work_uj": {
+          "gt": 0
+        },
+        "peak_m": {
+          "gt": 0
+        },
+        "onset_error_s": {
+          "lte": 0.001
+        },
+        "duty_error": {
+          "lte": 0.05
+        }
+      }
+    }
+  ]
+}

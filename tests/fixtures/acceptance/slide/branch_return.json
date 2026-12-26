@@ -1,0 +1,16 @@
+{
+  "id": "taloneth_branch_return",
+  "archive": "luthier2_trombone",
+  "persona": "taloneth",
+  "title": "Recover a wave trapped in a closed brass valve loop",
+  "description": "Taloneth is designing a virtual brass instrument whose valve can briefly disconnect a loop of tubing. A pressure pulse inside the loop can still bounce between its closed ends. Erasing it could hide a second attack when the player opens the valve again. He varies the tube, the time of reopening and the rate of loss to check when the pulse emerges, at which end and with how much energy.",
+  "implementation": "SlidePackets injects a 1 W pulse lasting one frame at 34.4 kHz through ValveScattering, advances its amplitude under loss and reverses direction at each rigid seal. It records stored energy at reopening and measures the outgoing pressure and energy at the first available exit.",
+  "control": "A fresh valve query in silence returns zero energy. Independently count complete traversals at 344 m/s, use odd counts for the far end and predict decay by the exponential of twice the amplitude loss rate. Convert energy to pressure using air density 1.2 kg/m³.",
+  "validation": "In all eight P13a and P54b cases require exact frames and exits, relative pressure error at most 1e−8, storage, return, loss and balance errors at most 1e−12 J and better return estimates than the silent control. These ideal seals and matched outlets exclude leakage.",
+  "sources": ["src/submediant/wind_motion.py", "src/submediant/wind_valve.py"],
+  "steps": [{
+    "do": "branch_return",
+    "with": {"dimensions_m": [[0.4, 0.006], [0.6, 0.008]], "reopen": [95, 155], "loss_per_s": [0, 85], "rate": 34400},
+    "expect": {"cases": {"eq": 8}, "wrong_exits": {"eq": 0}, "pressure_error": {"lte": 1e-8}, "energy_error_j": {"lte": 1e-12}, "improved": {"eq": 8}}
+  }]
+}

@@ -1,8 +1,6 @@
 """Test composition root. Each story owns fresh product and observation services."""
 from pyiv import get_injector
 
-from submediant.luthier_acoustic_models import AcousticModelConfig
-from submediant.player_reach import PlayerReachConfig
 from submediant.luthier_family_config import FamilyCandidateConfig
 from submediant.luthier_panel import FiniteWidthBridge
 from submediant.luthier_sparse_bridge import MomentBridge
@@ -30,6 +28,10 @@ from submediant.pluck_motion import PluckConfig
 from submediant.string_response import ResponseConfig
 from submediant.instrument_timbre import TimbreAnalysisConfig
 from submediant.ribbon_shear import ShearConfig
+from submediant.air_supply import SupplyConfig
+from submediant.wind_motion import WindMotionConfig
+from submediant.percussion_transfer import TransferConfig
+from submediant.limb_motion import LimbMotionConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -43,6 +45,10 @@ from .pluck import PluckActions
 from .response import ResponseActions
 from .fidelity import FidelityActions, StudioBench
 from .shear import ShearActions
+from .supply import SupplyActions
+from .slide import SlideActions
+from .transfer import TransferActions
+from .limb import LimbActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -83,10 +89,11 @@ from .runner import Runner
 from .wind import WindActions
 
 
-class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
+class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        WireConfig, StringContactConfig, ReedMotionConfig, BowMotionConfig,
                        PedalConfig, KickConfig, DamperConfig, UkuleleSelectionConfig, SwitchConfig,
                        PluckConfig, ResponseConfig, TimbreAnalysisConfig, ShearConfig,
+                       SupplyConfig, TransferConfig, LimbMotionConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -104,6 +111,10 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def get_studio_bench_class(self): return StudioBench
     def get_fidelity_actions_class(self): return FidelityActions
     def get_shear_actions_class(self): return ShearActions
+    def get_supply_actions_class(self): return SupplyActions
+    def get_slide_actions_class(self): return SlideActions
+    def get_transfer_actions_class(self): return TransferActions
+    def get_limb_actions_class(self): return LimbActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -169,6 +180,10 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
         self.register(StudioBench, self.get_studio_bench_class(), singleton=True)
         self.register(FidelityActions, self.get_fidelity_actions_class(), singleton=True)
         self.register(ShearActions, self.get_shear_actions_class(), singleton=True)
+        self.register(SupplyActions, self.get_supply_actions_class(), singleton=True)
+        self.register(SlideActions, self.get_slide_actions_class(), singleton=True)
+        self.register(TransferActions, self.get_transfer_actions_class(), singleton=True)
+        self.register(LimbActions, self.get_limb_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

@@ -662,3 +662,62 @@ reproduced the pick path and the piano replay example. During concurrent
 validation all eight reduced piano runs in that replay exceeded two seconds.
 This differs from the recorded Batch 12 run and reinforces the need for a
 controlled timing comparison. Both observations leave CORE10 refuted.
+
+## Thirteenth migration and skill review
+
+Starting from `9282f3b`, twenty new stories and an expanded bar-node
+comparison bring the [catalog](../guides/luthier2-acceptance.md) to
+253 stories and 1,270 steps. All eight [Batch 13 entries](../guides/luthier2-partial-migrations.md#batch-13)
+now reproduce their numerical decisions. Of 101 archive entries, 95 are
+reviewed and six remain open for external evidence. Use the
+[pinned checkout](../requirements/stories/luthier2-experiments.md#replay-a-historical-experiment)
+for the original commands. Current providers run through the shared
+acceptance configuration and leave playback defaults unchanged.
+
+- [Shared wind](luthier2-supply.md) resolves all six pressure transients
+  within 0.01 Pa and matches recovery to the millisecond. Disconnecting
+  supplies eliminates cross-talk. [Free reeds](luthier2-clearance.md)
+  cover 30 leakage cases, six onset brackets and eleven loads per bend.
+  Interpolation accuracy does not improve the 10 Pa sampling resolution.
+- [Moving boundaries](luthier2-trombone.md) cover eight branch returns,
+  twelve two-sided junctions and eight moving paths. [Gestures](luthier2-wind-gesture.md)
+  compare 27 pad snapshots, eight slide attacks and nine interruptions.
+  Three tongue gaps also run separately. Muting changes the observed
+  output while pressure continues to evolve.
+- [Snare wires](luthier2-snare.md) check isolated, direct and sympathetic
+  contact at two tunings. [Plate transfer](luthier2-crash.md) uses the
+  [pinned NESS scalar output](../../tests/fixtures/percussion/ness-plate.txt)
+  at three time resolutions. Both speeds reduce upper-mode RMS error
+  by at least a quarter and preserve passivity. Spatial convergence and
+  a calibrated strike footprint remain open.
+- [Limb coordination](luthier2-coordination.md) corrects two hand, four
+  foot and three joint timing errors in 26 schedules. Damping must
+  reproduce 96 partial energies before the hand release story can pass.
+  [Mallet motion](luthier2-grip.md) removes 112 mistaken approvals in
+  210 transitions. Seven accepted moves damp the first bar. Twelve rail
+  responses distinguish bending from twist, and each of four beam modes
+  improves on rounded ratios across nodes and flanks. These prescribed
+  movements establish no human performance limits.
+
+### Review findings and skill decisions
+
+Fresh review compared the changes over `9282f3b` with the eight linked
+protocols and the executable story and narrative requirements. We accepted
+the findings. A span alone hid a doubled absolute pitch, so the zero-load
+pitch now has an independent target. Output gain moved into the injected
+wind controls. The wind configuration includes its acoustic dependencies.
+The supply narratives explain what the player changes and observes.
+Readiness must be an integer frame. A disconnected wire must have zero
+velocity even when force vanishes. Faulty providers exercise these gates.
+
+Reviewed the user story, acceptance, dependency injection, studio,
+modeling and fresh review skills. The existing guidance covers independent
+references, fault injection and the limits of synthetic evidence. The
+[provider guide](../guides/luthier2.md#which-config-to-use) lists the new
+bindings and the acceptance skill links here as a worked example. No
+workflow or skill performance claim changed.
+
+A second reviewer verified the inventory and NESS digest. We corrected
+the bar-node reference to P38a and checked audible pressure four
+milliseconds after release alongside internal pressure. A stuck mute
+now fails even when the pipe recovers correctly.
