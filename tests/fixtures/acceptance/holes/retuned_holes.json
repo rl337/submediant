@@ -1,0 +1,48 @@
+{
+  "id": "taloneth_retuned_holes",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether tuning one resonance hides missing interactions",
+  "description": "Taloneth wants to know if he can shorten a virtual woodwind to compensate for ignoring pressure exchanged outside its holes. Matching one low note would be a poor shortcut if the instrument then resists higher notes differently. He tunes each simplified tube to its first resonance and compares the remaining peaks, dips and phase with a simulation that includes external coupling.",
+  "implementation": "Use ExteriorNetwork with and without coupling. Fit an entrance correction within 20 mm either way for each independent pair. Score phase and the first two peaks and minima from 500 through 2450 Hz.",
+  "control": "Use the ACMT reference with the 70 mm pair held out. A win needs a strict reduction in all three upper-band errors against the retuned control.",
+  "validation": "Require first peaks within two bins and the coupled result within 1e-7 rad, 1 Hz and 1e-6 dB. Preserve the failed three-win prediction. Two cases win and the 120 mm control ties on peak bins.",
+  "sources": [
+    "src/submediant/hole_network.py"
+  ],
+  "steps": [
+    {
+      "do": "fit_entrance",
+      "with": {
+        "spacings_mm": [
+          30,
+          120,
+          70
+        ]
+      },
+      "expect": {
+        "pairs": {
+          "eq": 3
+        },
+        "first_hz": {
+          "lte": 2
+        },
+        "wins": {
+          "eq": 2
+        },
+        "tied_mm": {
+          "eq": 120
+        },
+        "phase_rad": {
+          "lt": 1e-07
+        },
+        "peaks_hz": {
+          "lte": 1
+        },
+        "depth_db": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}

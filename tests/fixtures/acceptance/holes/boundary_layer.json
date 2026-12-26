@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_boundary_layer",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate losses along the wall from changes in room air",
+  "description": "Taloneth is checking why the same wind instrument responds less sharply in one rehearsal room than another. Heat and humidity change sound transmission through air, while the thin layer of air touching the wall also dissipates energy. He holds the tube geometry fixed and switches the wall contribution alone so he can judge how much of the resonance width belongs to that layer.",
+  "implementation": "WallPropagation uses externally supplied gas absorption and thermodynamic properties at two temperatures and two humidities. On the same 430 mm tube measure the half-power width and phase at 210 Hz.",
+  "control": "Compare with ACMT 1224538 wide-tube and gas-only responses at standard pressure. Keep the gas absorption active in both.",
+  "validation": "For all four conditions require width error below 0.01 Hz and phase error below 1e-6 rad. Require broadening above 1 Hz and absolute phase change above 0.001 rad.",
+  "sources": [
+    "src/submediant/hole_network.py"
+  ],
+  "steps": [
+    {
+      "do": "heat_bore",
+      "with": {
+        "temperatures_c": [
+          15,
+          30
+        ],
+        "humidities_pct": [
+          25,
+          75
+        ]
+      },
+      "expect": {
+        "states": {
+          "eq": 4
+        },
+        "width_hz": {
+          "lt": 0.01
+        },
+        "phase_rad": {
+          "lt": 1e-06
+        },
+        "broadening_hz": {
+          "gt": 1
+        },
+        "shift_rad": {
+          "gt": 0.001
+        }
+      }
+    }
+  ]
+}

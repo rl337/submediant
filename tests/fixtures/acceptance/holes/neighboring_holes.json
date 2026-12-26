@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_neighboring_holes",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Measure pressure returning through neighboring holes",
+  "description": "Taloneth is fitting an instrument with two tone holes open. Air leaving one hole can push on the air at the other through the room. Treating each opening in isolation could give a different tuning for each fingering. He compares close and distant pairs with an independent simulation before deciding whether this pathway belongs in the model.",
+  "implementation": "ExteriorNetwork solves for the open-port flows of a 430 mm cylinder using ACMT shunt and series factors. Match the directed end coupling at 30 and 120 mm and test 70 mm separately.",
+  "control": "Remove all interactions, remove the holes, and restore the reciprocal end term. Compare complex normalized inlet impedance with ACMT 1224538 at 1 Hz spacing.",
+  "validation": "For all three pairs require relative error below 1e-8 and disconnected error above 1e-3. Require bare error and departure from the fourfold mutual ratio below 1e-10. Retain a measurable difference above 1e-3 with reciprocal end coupling.",
+  "sources": [
+    "src/submediant/hole_network.py"
+  ],
+  "steps": [
+    {
+      "do": "hear_ports",
+      "with": {
+        "spacings_mm": [
+          30,
+          120,
+          70
+        ]
+      },
+      "expect": {
+        "pairs": {
+          "eq": 3
+        },
+        "error": {
+          "lt": 1e-08
+        },
+        "independent": {
+          "gt": 0.001
+        },
+        "ratio_error": {
+          "lt": 1e-10
+        },
+        "bare": {
+          "lt": 1e-10
+        },
+        "reciprocal": {
+          "gt": 0.001
+        }
+      }
+    }
+  ]
+}

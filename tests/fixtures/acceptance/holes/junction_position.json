@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_junction_position",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep tuning smooth as a hole crosses a grid edge",
+  "description": "Taloneth is adjusting a virtual woodwind by sliding a side hole along the tube. The solver represents the tube on a grid. If moving a hole a fraction of a millimetre suddenly changes pitch because the solver rounds its location, he could mistake a numerical jump for a useful design change. He tries three pad lifts and checks that the resonances move smoothly as he refines the grid.",
+  "implementation": "GridJunction retains the subcell position and applies the second difference dispersion relation at 10, 5 and 2.5 mm spacing. Track two log-interpolated magnitude peaks over 17 positions from 215 to 225 mm.",
+  "control": "Compare each curve with the continuous split-port solver and with its 10 mm nearest-site version resolving ties toward the foot.",
+  "validation": "Require error reduction above three per refinement at each lift, final error below 0.1 Hz, largest step below twice the continuous step and snapped step above three times that step.",
+  "sources": [
+    "src/submediant/hole_network.py"
+  ],
+  "steps": [
+    {
+      "do": "slide_hole",
+      "with": {
+        "lifts_mm": [
+          0.5,
+          1.0,
+          1.5
+        ]
+      },
+      "expect": {
+        "lifts": {
+          "eq": 3
+        },
+        "refinement": {
+          "gt": 3
+        },
+        "error_hz": {
+          "lt": 0.1
+        },
+        "steps": {
+          "lt": 2
+        },
+        "snapped": {
+          "gt": 3
+        }
+      }
+    }
+  ]
+}
