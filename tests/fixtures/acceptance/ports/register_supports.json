@@ -1,0 +1,121 @@
+{
+  "id": "taloneth_register_supports",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Decide which bridge details to keep when simplifying a keyboard",
+  "description": "Taloneth is building a virtual keyboard in which striking two strings can set a third ringing through the wooden bridge. A faster preview might use fewer places where the bridge touches the board, or keep fewer patterns of board vibration. A quiet high string could lose nearly all of its response without much change in the overall chord. He drives the same pairs at three pitch ranges and listens through a simulated sensor on the third string, checking both directions of motion to decide which simplification risks losing that interaction.",
+  "implementation": "BridgeAssembler crosses 64 and nine linear pins with all 13 modes and a ten-mode BridgeSolver preview. Apply simultaneous unit forces a quarter cycle apart at ports 0 and 3 and compare the complex response at 4 and 5. Separately test nine MomentBridge pins in the full basis.",
+  "control": "Keep the original full dense response norm and the error of nine linear pins. Recompute both for each register. Compare the effect of changing only pin count with the effect of changing only the retained basis, both before and after the other reduction.",
+  "validation": "Require relative agreement within 1e−6 on each dense norm and absolute agreement within 1e−6 on each frozen relative error. Keep cubic relative L2 error within 2% in every register. Preserve the refutation of greater loss from pruning by requiring both pruning minus thinning differences below zero. Performance is a separate host benchmark. Lower traced allocation did not guarantee faster assembly.",
+  "sources": [
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/luthier_sparse_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "register_transfer",
+      "with": {
+        "pitches": [
+          82,
+          110,
+          147
+        ],
+        "dense_norm": 0.0943718128375463,
+        "linear_error": 0.10560318857858733
+      },
+      "expect": {
+        "norm_error": {
+          "lte": 1e-06
+        },
+        "linear_delta": {
+          "lte": 1e-06
+        },
+        "sparse": {
+          "lte": 0.02
+        },
+        "pruned": {
+          "gt": 0
+        },
+        "combined": {
+          "gt": 0
+        },
+        "prune_less_pin": {
+          "lt": 0
+        },
+        "sparse_prune_less_pin": {
+          "lt": 0
+        }
+      }
+    },
+    {
+      "do": "register_transfer",
+      "with": {
+        "pitches": [
+          330,
+          440,
+          587
+        ],
+        "dense_norm": 4.83138713461309e-05,
+        "linear_error": 0.08969292028138587
+      },
+      "expect": {
+        "norm_error": {
+          "lte": 1e-06
+        },
+        "linear_delta": {
+          "lte": 1e-06
+        },
+        "sparse": {
+          "lte": 0.02
+        },
+        "pruned": {
+          "gt": 0
+        },
+        "combined": {
+          "gt": 0
+        },
+        "prune_less_pin": {
+          "lt": 0
+        },
+        "sparse_prune_less_pin": {
+          "lt": 0
+        }
+      }
+    },
+    {
+      "do": "register_transfer",
+      "with": {
+        "pitches": [
+          1320,
+          1760,
+          2349
+        ],
+        "dense_norm": 9.25298751237826e-08,
+        "linear_error": 0.15506776222475363
+      },
+      "expect": {
+        "norm_error": {
+          "lte": 1e-06
+        },
+        "linear_delta": {
+          "lte": 1e-06
+        },
+        "sparse": {
+          "lte": 0.02
+        },
+        "pruned": {
+          "gt": 0
+        },
+        "combined": {
+          "gt": 0
+        },
+        "prune_less_pin": {
+          "lt": 0
+        },
+        "sparse_prune_less_pin": {
+          "lt": 0
+        }
+      }
+    }
+  ]
+}

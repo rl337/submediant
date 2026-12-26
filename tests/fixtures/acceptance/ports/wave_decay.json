@@ -1,0 +1,38 @@
+{
+  "id": "taloneth_wave_decay",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep the loss per second steady when a sound path grows longer",
+  "description": "Taloneth is tuning the fading echoes around a simulated instrument. If the model removes the same amount of energy at each reflection, longer paths can keep ringing simply because they meet the wall less often. He needs to separate the effect of travel time from the way the returning waves mix. He sends one pulse down two paths, lengthens both and changes the mixing angle, then compares the remaining energy at equal times before choosing a loss model.",
+  "implementation": "DelayLattice compares a lossless impulse and a 60 dB/s decay at 24 kHz. Use delays of 17 and 23 samples, then 31 and 43. Rotate by zero and 0.61 radians. Track total stored wave energy over 1200 frames.",
+  "control": "Close four pairs of pinned flamo impulse matrices in a separate recurrence. Compare the active returns above 1e−5 lossless amplitude with the theoretical decay. Using the same 17-sample loss on longer paths must miss by over 1 dB/s.",
+  "validation": "Require absolute normalized wave and energy errors within 1e−10 and reference decay-rate error within 1e−6 dB/s. These are passive network measurements, independent of room geometry.",
+  "sources": [
+    "src/submediant/modal_ports.py"
+  ],
+  "steps": [
+    {
+      "do": "scatter_decay",
+      "with": {
+        "frames": 1200
+      },
+      "expect": {
+        "pairs": {
+          "eq": 4
+        },
+        "echo_error": {
+          "lte": 1e-10
+        },
+        "energy_error": {
+          "lte": 1e-10
+        },
+        "rate_error_db_s": {
+          "lte": 1e-06
+        },
+        "fixed_error_db_s": {
+          "gt": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "id": "taloneth_held_bridge",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Preserve pitch and timing while high and low strings ring together",
+  "description": "Taloneth is checking a virtual soundboard that carries low and high notes at the same time. Updating the motion just once per audio sample can make the high note go flat even when the bass sounds steady. He applies the same short pushes to three strings and compares how their vibrations line up as they fade. He wants to know if smaller internal time steps keep the high note in tune without adding energy or changing the sound when the computer divides the performance into different chunks.",
+  "implementation": "Advance one 13-mode body at 24 kHz with MidpointBridge, four HeldMidpoint subdivisions and the exact BridgeSolver transition. Hold forces through each frame. Measure pitch from transition poles and driven peaks, phase from signed velocity, and work from force times displacement.",
+  "control": "Compare the exact transition with independent continuous generator eigenvalues. Retain the original one-step and exact work totals. Run the same 768-frame history in blocks of one and 37 with exact state equality.",
+  "validation": "Require exact drift below 1e−6 Hz and one-step drift above 1 Hz. Four substeps must reduce maximum pole and phase errors at least fourfold. Bound unexplained gain and baseline work differences by 1e−10 J. Preserve positive injected work and a smaller peak shift on the 0.25 Hz scan. This is a numerical control on held forces.",
+  "sources": [
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/string_response.py",
+    "src/submediant/modal_ports.py"
+  ],
+  "steps": [
+    {
+      "do": "mixed_transitions",
+      "with": {
+        "pitches": [
+          110,
+          440,
+          1760
+        ],
+        "subdivisions": 4,
+        "exact_work_j": 2.949271254156245e-05,
+        "mid_work_j": 2.940364102262075e-05
+      },
+      "expect": {
+        "gain_j": {
+          "lte": 1e-10
+        },
+        "exact_hz": {
+          "lt": 1e-06
+        },
+        "base_hz": {
+          "gt": 1
+        },
+        "phase_ratio": {
+          "lte": 0.25
+        },
+        "pole_ratio": {
+          "lte": 0.25
+        },
+        "work_error_j": {
+          "lte": 1e-10
+        },
+        "refined_work_j": {
+          "gt": 0
+        },
+        "peak_shift_hz": {
+          "gt": 20
+        },
+        "refined_shift_hz": {
+          "lt": 5
+        }
+      }
+    }
+  ]
+}

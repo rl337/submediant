@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_plate_footprint",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish a wider strike from a change to the instrument",
+  "description": "Taloneth is designing a virtual metal plate for a percussionist. A broad mallet can make the plate sound darker because it pushes on neighboring regions that would otherwise vibrate in opposite directions. He wants a player to be able to change that color without retuning the instrument. He moves two widths of contact across the same plate and checks which vibrations the same total force excites and how sensitive they are to a small shift of the strike.",
+  "implementation": "PlateContact distributes one newton across circular cosine patches of diameter 45 and 115 mm on a 400 by 300 mm plate. Project onto three fixed sine patterns and differentiate the normalized force with respect to horizontal position.",
+  "control": "Use jaxdiffmodal contact weights with centered differences at 1 and 0.5 µm at both centers including an unseen position. A position-independent derivative must miss by over 1 N/m on each contact.",
+  "validation": "Require projection errors within 1e−11 N and total force errors within 1e−12 N. Bound derivative and difference-step errors by 1e−5 N/m. The wide strike must retain at most 80% of the absolute (8,6) response at both centers. This test isolates excitation and leaves geometric nonlinearities disabled.",
+  "sources": [
+    "src/submediant/modal_ports.py"
+  ],
+  "steps": [
+    {
+      "do": "strike_gradient",
+      "with": {},
+      "expect": {
+        "positions": {
+          "eq": 2
+        },
+        "force_error_n": {
+          "lte": 1e-11
+        },
+        "derivative_error_n_m": {
+          "lte": 1e-05
+        },
+        "step_error_n_m": {
+          "lte": 1e-05
+        },
+        "blind_error_n_m": {
+          "gt": 1
+        },
+        "ratio": {
+          "lte": 0.8
+        },
+        "total_error_n": {
+          "lte": 1e-12
+        }
+      }
+    }
+  ]
+}
