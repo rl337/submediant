@@ -78,3 +78,9 @@ equilibrium crossing by at least 10 ms for every trial, and earlier
 attack with the larger seed for each ramp. Retain missed crossings.
 No hysteresis inference. This is motivated by [Margaret Hopkins](luthier2-sources.md#margaret-hopkins-trumpet-continuation-examples),
 without using her code or data.
+
+Before capture, the closed tube has exact pressure nulls at 200
+and 600 Hz. Use characteristic impedance as the error scale at an
+exact null, where relative error to the target is undefined. At
+all other bins retain the stated relative tolerance. The P56a
+minimum is the minimum over the withheld samples, endpoints included.

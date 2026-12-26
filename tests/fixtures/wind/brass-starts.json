@@ -1,0 +1,251 @@
+{
+  "cycles": [
+    {
+      "pa": 100,
+      "x": 0,
+      "crest": 256.0,
+      "ratio": 0.0
+    },
+    {
+      "pa": 100,
+      "x": 0.5,
+      "crest": 255.36560813510425,
+      "ratio": 0.0019462837216265923
+    },
+    {
+      "pa": 100,
+      "x": 1,
+      "crest": 254.7312162702085,
+      "ratio": 0.0038925305802322407
+    },
+    {
+      "pa": 100,
+      "x": 2,
+      "crest": 253.462432540417,
+      "ratio": 0.007784766259648306
+    },
+    {
+      "pa": 2000,
+      "x": 0,
+      "crest": 256.0,
+      "ratio": 0.0
+    },
+    {
+      "pa": 2000,
+      "x": 0.5,
+      "crest": 243.3121627020851,
+      "ratio": 0.038876661321284395
+    },
+    {
+      "pa": 2000,
+      "x": 1,
+      "crest": 230.62432540417018,
+      "ratio": 0.07745886389565944
+    },
+    {
+      "pa": 2000,
+      "x": 2,
+      "crest": 205.2486508083404,
+      "ratio": 0.15257274517539135
+    },
+    {
+      "pa": 4000,
+      "x": 0,
+      "crest": 256.0,
+      "ratio": 0.0
+    },
+    {
+      "pa": 4000,
+      "x": 0.5,
+      "crest": 230.62432540417018,
+      "ratio": 0.07745886389565944
+    },
+    {
+      "pa": 4000,
+      "x": 1,
+      "crest": 205.2486508083404,
+      "ratio": 0.15257274517539135
+    },
+    {
+      "pa": 4000,
+      "x": 2,
+      "crest": 154.49730161668077,
+      "ratio": 0.28672409029276646
+    }
+  ],
+  "openhorn": [
+    {
+      "level": 64,
+      "sha256": "12f64bbd7809f93ce7bfd8d363ce129d14d7e17b14956f052bc3f009b326466a",
+      "onset_ms": 6,
+      "high_fraction": 0.001130971930088755,
+      "registers": [
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended"
+      ],
+      "pressure_pa": 2696.041270703151
+    },
+    {
+      "level": 96,
+      "sha256": "de1473348dba4513af4c8fd7cd7efceb45e1828b8835198289253429d31621b8",
+      "onset_ms": 6,
+      "high_fraction": 0.0038172900729051347,
+      "registers": [
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended"
+      ],
+      "pressure_pa": 3512.328458942577
+    },
+    {
+      "level": 80,
+      "sha256": "d5ff574db7aeb62ec68e229d3f098212847a32f9401988da139e50655709381b",
+      "onset_ms": 6,
+      "high_fraction": 0.002289523551560821,
+      "registers": [
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended"
+      ],
+      "pressure_pa": 3165.224002172064
+    }
+  ],
+  "brazz": [
+    {
+      "level": 0.2,
+      "sha256": "5d7313f75a98c4b85688a08fc5db3e18d04100bc55031bb5c4485410635fb97f",
+      "onset_ms": 4,
+      "high_fraction": 0.08289248900823692,
+      "registers": [
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended"
+      ]
+    },
+    {
+      "level": 0.8,
+      "sha256": "5ab8393db75f8bcb5facd9529cad55224c8a19bcf2126843aa365f0e7cfc1998",
+      "onset_ms": 2,
+      "high_fraction": 0.08272971320033312,
+      "registers": [
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended"
+      ]
+    },
+    {
+      "level": 0.5,
+      "sha256": "a70ffbdfe22c2d843c6476b36c09846fce2573d8402d557df0bc2947072837cb",
+      "onset_ms": 4,
+      "high_fraction": 0.07990495875941178,
+      "registers": [
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended",
+        "intended"
+      ]
+    }
+  ]
+}
