@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_tine_bar",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate tine decay from tonebar beating",
+  "description": "Taloneth hears a pulsing fade on a modeled electric piano. Each struck metal tine moves along two axes and drives a nearby tonebar. Their combined motion can make a note sound shorter even if the tine itself loses energy at the same rate. He disconnects the bar before the magnetic pickup so he can decide whether to change the tine damping or the bar response.",
+  "implementation": "Ring two axes and an independently damped bar for two seconds. Compare the summed motion over the first ten 50 ms RMS windows and compare first and last half-second energy.",
+  "control": "Use isolated Pajupilli mode rotations with and without bar drive as independent targets at 220 and 440 Hz. Check that a one-way drive leaves both tine axes alone.",
+  "validation": "Require peak axis difference below 1e-9 normalized displacement. Both notes must change first-half-second beat depth and decay loss by over 0.02 dB apiece and match every host reading within 1e-6 dB.",
+  "sources": [
+    "src/submediant/tine_response.py"
+  ],
+  "steps": [
+    {
+      "do": "disconnect_bar",
+      "with": {
+        "notes": [
+          220,
+          440
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 2
+        },
+        "axis_difference": {
+          "lt": 1e-09
+        },
+        "beat_change_db": {
+          "gt": 0.02
+        },
+        "decay_change_db": {
+          "gt": 0.02
+        },
+        "error_db": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}

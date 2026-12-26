@@ -1,0 +1,48 @@
+{
+  "id": "taloneth_tine_delay",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Tune a short feedback loop with its damping filter active",
+  "description": "Taloneth is modeling high notes with a short delay that feeds each vibration back through a damping filter. A fractional delay blends two neighboring samples, and the filter adds its own lag. He measures each stage and retunes the delay with the filter active so that changing the decay need not move the intended pitch.",
+  "implementation": "Predict tap and pole delay and gain separately. Solve for a full cycle of phase at the target frequency. Measure equivalent cents as 1200 times the absolute log base two of observed delay divided by target period.",
+  "control": "Pass settled complex carriers through actual adjacent samples and a one-pole recurrence, with and without filtering. Check both the original period and the solved delay at two sample rates.",
+  "validation": "Across sixteen cases require stage predictions within 1e-7 sample and 1e-7 dB. Require uncorrected filtered phase error above 50 equivalent cents and all corrected errors below 0.001 equivalent cent. This measures a single pass at target frequency.",
+  "sources": [
+    "src/submediant/tine_response.py"
+  ],
+  "steps": [
+    {
+      "do": "tune_feedback",
+      "with": {
+        "rates": [
+          24000,
+          44100
+        ],
+        "periods": [
+          10,
+          10.25,
+          10.5,
+          10.75
+        ],
+        "pole": 0.55
+      },
+      "expect": {
+        "cases": {
+          "eq": 16
+        },
+        "delay_error": {
+          "lt": 1e-07
+        },
+        "loss_error": {
+          "lt": 1e-07
+        },
+        "baseline_cents": {
+          "gt": 50
+        },
+        "corrected_cents": {
+          "lt": 0.001
+        }
+      }
+    }
+  ]
+}

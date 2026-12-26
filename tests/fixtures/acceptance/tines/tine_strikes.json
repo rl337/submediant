@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_tine_strikes",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check strike dynamics after balancing individual keys",
+  "description": "Taloneth is balancing a virtual electric piano. A volume adjustment on each key can make medium strikes sound right even when the hammer drives the tine too far on quiet notes. He locks those adjustments and compares softer and harder strikes so that the player can rely on the response across the keyboard.",
+  "implementation": "Convert normalized strength to tine excursion with a calibrated exponent and a 1 mm maximum. Compute magnetic fundamental levels at two known geometries. Fit one gain per key and law at 0.6 only.",
+  "control": "Compare a linear law and a calibrated law on independent Pajupilli sensor readings at prescribed displacements. Reserve strengths 0.25 and 1 for scoring.",
+  "validation": "Both laws must match both anchors within 1e-6 dB. Across four held readings require linear error above 0.5 dB each and calibrated error below 0.05 dB each. This tests synthetic strike sensitivities.",
+  "sources": [
+    "src/submediant/tine_response.py"
+  ],
+  "steps": [
+    {
+      "do": "hold_strikes",
+      "with": {
+        "strengths": [
+          0.6,
+          0.25,
+          1.0
+        ],
+        "exponent": 1.4
+      },
+      "expect": {
+        "held": {
+          "eq": 4
+        },
+        "anchor_db": {
+          "lt": 1e-06
+        },
+        "linear_db": {
+          "gt": 0.5
+        },
+        "calibrated_db": {
+          "lt": 0.05
+        }
+      }
+    }
+  ]
+}

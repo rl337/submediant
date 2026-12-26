@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_tine_pickup",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Locate a pickup using known tine motion",
+  "description": "Taloneth wants to brighten a modeled electric piano without inventing extra vibrations in its tine. The magnetic pickup can generate upper harmonics all by itself as the tine moves through a changing field. He fits its gap and offset using known motion and checks a third excursion before deciding how much brightness to attribute to the sensor.",
+  "implementation": "Estimate positive inverse-quadratic flux geometry and a common gain from the first five harmonics of 0.8 and 0.3 mm sinusoidal excursions. Predict 0.5 mm with no refit.",
+  "control": "Use two independent Pajupilli pickup settings. A linear velocity sensor on the same pure motion can produce only the fundamental. Score its missing harmonics at a floor of \u2212120 dB.",
+  "validation": "On both synthetic keys require relative gap and offset errors below 2 percent and all held levels within 0.1 dB. The largest held linear error on each key must exceed 10 dB.",
+  "sources": [
+    "src/submediant/tine_response.py"
+  ],
+  "steps": [
+    {
+      "do": "fit_pickup",
+      "with": {
+        "excursions": [
+          0.8,
+          0.3,
+          0.5
+        ]
+      },
+      "expect": {
+        "keys": {
+          "eq": 2
+        },
+        "relative_error": {
+          "lt": 0.02
+        },
+        "held_db": {
+          "lt": 0.1
+        },
+        "linear_db": {
+          "gt": 10
+        }
+      }
+    }
+  ]
+}
