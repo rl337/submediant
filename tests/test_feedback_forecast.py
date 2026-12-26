@@ -41,6 +41,7 @@ class ForecastTests(unittest.TestCase):
             def get_feedback_correction_class(self): return Ignored
 
         for story in read_stories():
-            if story.id in ('taloneth_bore_forecast_phase', 'taloneth_bore_forecast_growth'):
-                with self.subTest(story=story.id), self.assertRaisesRegex(AssertionError, 'expected fresh_'):
+            if story.id in ('taloneth_bore_forecast_phase', 'taloneth_bore_forecast_growth',
+                            'taloneth_incoming_phase', 'taloneth_incoming_growth'):
+                with self.subTest(story=story.id), self.assertRaisesRegex(AssertionError, 'expected (fresh|net)_'):
                     new_runner(Broken).run(story)

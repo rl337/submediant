@@ -144,24 +144,32 @@ class JointActions:
     def forecast_feedback(self, *, aim_um: int, training: list, pool: list, fresh: str, signed: bool):
         metrics, predictions, groups, train, held, residual, target = self.baseline(
             aim_um, training, pool, fresh, signed)
+        def feature(row):
+            return row.incoming if row.incoming is not None else row.reading
+
         fit = self.predictor.fit(np.array([r.take.ramp_ms for r in train]),
-                                 [r.reading for r in train], residual,
+                                 [feature(r) for r in train], residual,
                                  phase=signed, penalty=float(signed))
         ramps = np.array([r.take.ramp_ms for r in held])
         shuffled = rotate([r.take for r in held])
         for name, order in [('candidate', range(len(held))), ('shuffled', shuffled)]:
-            change = self.predictor.predict(fit, ramps.copy(), [held[i].reading for i in order])
+            change = self.predictor.predict(fit, ramps.copy(), [feature(held[i]) for i in order])
             require(change.shape == target.shape, 'Incomplete feedback forecast')
             predictions[name] = predictions['unchanged'] + change
         for sample, indices in groups.items():
             metrics.update(_score(sample, predictions, target, indices, not signed))
+            if 'net' in predictions:
+                def median_error(key):
+                    return np.median(abs(predictions[key]-target)[indices, 1])
+                metrics[sample+'_beats_net'] = bool(median_error('candidate') < median_error('net'))
         return metrics
 
 
 OBSERVATIONS = {
     'forecast_feedback': ('jet_error', 'pressure_error', 'balance_error', 'growth_error',
                           'phase_error', 'swapped_error', 'margin_frames', 'pairs', 'training',
-                          'fresh_failures', 'pool_failures',
-                          *(sample+'_'+metric for sample in ('base_fresh', 'base_pool', 'fresh', 'pool')
+                          'fresh_failures', 'pool_failures', 'fresh_beats_net', 'pool_beats_net',
+                          *(sample+'_'+metric for sample in ('base_fresh', 'base_pool', 'fresh', 'pool',
+                                                                   'net_fresh', 'net_pool')
                             for metric in ('rows', 'primary', 'secondary', 'residual_digest'))),
 }
