@@ -1,0 +1,61 @@
+{
+  "id": "taloneth_sealed_slide",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Hear pressure left in a disconnected valve slide",
+  "description": "Taloneth is building a virtual trumpet. A piston routes air through an extra loop of tubing to lower the note. When the player lets go, both ends of that loop close. Taloneth sends a short pressure pulse into the closing valve and presses it again after two different waits. He wants to know whether the faint returning sound comes from air still moving in the loop, so that he can decide whether to keep simulating the disconnected tube.",
+  "implementation": "Use SlideLoop.scatter with opposite incident waves at 48 kHz and an 18 ms stroke. Release valve three and subsequently press it at frame 864 or 981.",
+  "control": "Compare with isolated Chimera Brass ports at the pinned revision in the vent controls study. Deliberately flush the slide on disconnection.",
+  "validation": "Require absolute errors below 1e−8 in signed sums, squared sums and absolute peaks of both pressure ports before and after frame 864 in each case. Flushing must lose a return above 1e−6 Pa on both trials. This excludes the bell and exciter.",
+  "sources": [
+    "src/submediant/vent_response.py"
+  ],
+  "steps": [
+    {
+      "do": "release_piston",
+      "with": {
+        "reference": [
+          [
+            31.369450042248353,
+            24.320868662760166,
+            0.9873481060628267,
+            -9.41068039858059,
+            2.1888511059047233,
+            0.29620443181884804,
+            0.09903634767678729,
+            0.00021259079318485723,
+            0.0025218504327027577,
+            0.0991816270346284,
+            0.0002124799566407823,
+            0.002366020436459656
+          ],
+          [
+            31.369450042248353,
+            24.320868662760166,
+            0.9873481060628267,
+            -9.41068039858059,
+            2.1888511059047233,
+            0.29620443181884804,
+            0.09430923676731501,
+            0.00019170432655046362,
+            0.002252003256059636,
+            0.09419143643205914,
+            0.00019180361610594154,
+            0.0023931720582406903
+          ]
+        ]
+      },
+      "expect": {
+        "error": {
+          "lt": 1e-08
+        },
+        "holdout_error": {
+          "lt": 1e-08
+        },
+        "cleared_error": {
+          "gt": 1e-06
+        }
+      }
+    }
+  ]
+}

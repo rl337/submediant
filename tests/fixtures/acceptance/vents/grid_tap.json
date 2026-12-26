@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_grid_tap",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish a grid step from a change at the lips",
+  "description": "Taloneth hears a click as he changes the length of a virtual trombone. The simulation stores air pressure and air speed at alternating points along its tube. Switching to the nearest point as the slide moves could create a false click. He moves the pickup across a known wave, first with steady lips and then with a brief pressure change. He wants a reading that follows the wave smoothly while keeping the real pressure change audible.",
+  "implementation": "Use StaggeredProbe.sample across one cell of a frozen 440 Hz travelling wave on a 48 kHz grid. At the midpoint repeat with a uniform 0.2 Pa pressure increment.",
+  "control": "Compare with exact sine values and sample the nearest pressure cell to demonstrate a false step.",
+  "validation": "Require pressure and impedance-scaled velocity errors below 0.001 Pa and recovered increment error below 1e−12 Pa. The nearest-cell jump must exceed 0.01 Pa. This validates spatial remapping in a manufactured field only.",
+  "sources": [
+    "src/submediant/vent_response.py"
+  ],
+  "steps": [
+    {
+      "do": "move_probe",
+      "with": {
+        "frequency": 440.0
+      },
+      "expect": {
+        "pressure_error": {
+          "lt": 0.001
+        },
+        "velocity_error": {
+          "lt": 0.001
+        },
+        "lip_error": {
+          "lt": 1e-12
+        },
+        "nearest_jump": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "taloneth_vent_track",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Follow the intended resonance as a register hole opens",
+  "description": "Taloneth is designing a virtual wind instrument that can play in two registers. Opening a small hole should weaken the low note while keeping the upper note in tune. Another resonance may become louder as the hole opens and mislead a tuner. He follows the original resonance through several hole openings and checks whether a player could still rely on its pitch.",
+  "implementation": "Use RegisterResponse.impedance and shunt on a 2.8 m cylinder with the vent at one third length. Track the closest local maximum from 90 Hz through ten vent areas.",
+  "control": "Use a plain cylinder and independent Trombolese impedance sweeps. Choosing the loudest peak instead must cause over 100 cents of error on both sweeps.",
+  "validation": "For both pipes require shut drift below 10 cents, upper drift below 60 cents and upper peak loss below 3 dB. Full opening must suppress the 20–50 Hz maximum by over 6 dB. Require native determinant error below 1e−12 and upper track within 10 cents of the host. No claim about sounding pitch.",
+  "sources": [
+    "src/submediant/vent_response.py"
+  ],
+  "steps": [
+    {
+      "do": "track_vent",
+      "with": {
+        "reference": [
+          [
+            29.35,
+            40504316.85978092,
+            89.6,
+            23668511.013607796,
+            89.6
+          ],
+          [
+            29.3,
+            40513411.32117328,
+            89.6,
+            23668243.76385254,
+            89.6
+          ],
+          [
+            29.4,
+            40486064.170097314,
+            89.6,
+            23668381.612291154,
+            89.6
+          ],
+          [
+            29.6,
+            40411587.14584492,
+            89.6,
+            23668787.23711646,
+            89.6
+          ],
+          [
+            30.35,
+            40128423.20078582,
+            89.6,
+            23670410.817948762,
+            89.6
+          ],
+          [
+            33.2,
+            39279958.511470094,
+            89.6,
+            23677190.835866366,
+            89.6
+          ],
+          [
+            37.75,
+            38357966.31629736,
+            89.65,
+            23694339.108428393,
+            89.65
+          ],
+          [
+            50.0,
+            24210340.23788274,
+            89.7,
+            23826580.05078796,
+            89.7
+          ],
+          [
+            50.0,
+            4510573.349956914,
+            89.95,
+            25005169.52067086,
+            89.95
+          ],
+          [
+            50.0,
+            3721583.1403073426,
+            90.1,
+            28257063.031646505,
+            79.8
+          ],
+          [
+            50.0,
+            3487966.9128813404,
+            90.05,
+            33473990.058943562,
+            83.55
+          ]
+        ]
+      },
+      "expect": {
+        "shut": {
+          "lt": 10
+        },
+        "drift": {
+          "lt": 60
+        },
+        "loss": {
+          "lt": 3
+        },
+        "suppression": {
+          "gt": 6
+        },
+        "det_error": {
+          "lt": 1e-12
+        },
+        "track_error": {
+          "lt": 10
+        },
+        "swap": {
+          "gt": 100
+        }
+      }
+    }
+  ]
+}

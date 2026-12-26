@@ -45,3 +45,87 @@ This is an output spectral test, with no assumption of stable oscillation.
 The host impedance sweep also showed a second peak entering the upper
 window. Record the strongest-bin alternative separately. For identity,
 select the local peak nearest the previous frequency starting at 90 Hz.
+
+## Replay and provenance
+
+[Capture revision](https://github.com/rl337/submediant/tree/75cdc92b45ef18ed5155850c3354751a5ccb611a/scripts/vents)
+contains the probes and measurement code. At that revision, place the
+pinned projects under `build/luthier2/vents/{chimera,trombolese}` with their
+original source paths. Use Node 24.22.3 and Python 3.13.18 with NumPy 2.5.5
+and SciPy 1.18.1. Run `scripts/vents/hosts.py` twice with the extraction
+folder and respective tags `a` and `b`, placing only Trombolese's `src` on
+PYTHONPATH. Run `scripts/vents/read.py` with `src:tests` on PYTHONPATH
+from the repository root. The snapshots use original excitation exclusively.
+No browser, package presets, recorded music, images or external implementation
+files ship in the tests. Both captures matched elementwise. SHA-256 of each
+C-order array before measurement, little-endian doubles (complex for spectra):
+
+| Capture | Shape | Digest |
+| --- | --- | --- |
+| Chimera outgoing pressure | 2 × 2048 × 2 | `75596fe7382a43dff8aeac50bd98259b17e65557cc13dda863b118de6717ed6d` |
+| Trombolese input impedance | 11 × 1701 | `5c2cafbb5cb4d75dcef5e8c7decb1f64337794f33e7a3abe32aad806dbe9449c` |
+| Trombolese voice | 15 × 16384 | `e42f2b9ec6516fc318f9b880a697f4e7587f6cdd385b7b60859710208b2344cf` |
+
+[Native reference components](../../src/submediant/vent_response.py)
+are configured independently of production playback. The
+[executable stories](../../tests/fixtures/acceptance/vents/) store the
+measurements, in order, as step arguments. These are absolute comparisons
+with simulated or manufactured targets. They cannot establish a gain over
+main or authenticity against real instruments.
+
+## Results
+
+**IR54 verified for the isolated switch.** SlideLoop credits Chimera's
+sealed slide and smooth, passive piston mixing. Both ports see imposed
+incident waves immediately before each step. The native third slide has
+39 cells, a 0.003 memory fraction per cell and the same 18 ms travel.
+Each row stores the sum, square sum and absolute peak, mouth first, then
+bell, repeated after frame 864. Worst absolute discrepancy was 4.52e−13
+or smaller on each trial. Clearing the loop misses 0.00252 Pa at the first
+return and 0.00239 Pa in the held-out case. Compare `taloneth_sealed_slide`.
+No whole-trumpet synthesis claim follows from these port summaries.
+
+**P65a verified for the chosen geometry.** RegisterResponse transforms the
+radiation load using travelling reflections with Kirchhoff losses and a
+lumped vent. The effective branch area and opening weight both scale with
+the control, giving a squared opening factor on inertive admittance.
+The host additionally models radiation resistance. Each reference row
+records low-band maximum frequency and magnitude, tracked frequency and
+magnitude, and strongest upper-bin frequency, in Hz and Pa·s/m³. The first
+row is plain pipe. The largest shut shift was 2.96 cents or less. Across
+both sweeps upper drift reached 9.64 cents at most, upper loss stayed below
+0.0001 dB, and full opening cut the low-band maximum by at least 21.29 dB.
+The native and external upper tracks agreed to the grid bin (±0.025 Hz
+quantization per peak), with zero native shunt determinant residual.
+At 75% opening a louder peak at 79.8 Hz competes with the tracked 90.1 Hz
+peak, over 210 cents away. The apparent low peak at 50 Hz after 25% opening
+is the band edge. This result concerns suppression in-band, with no claim
+that the displaced mode disappears. See `taloneth_vent_track`.
+
+**IR65 transition prediction refuted.** The independent time-domain version
+uses two lumped round-trip delays, a dynamic shunt and a pressure-driven
+outward spring lip. It omits distributed dispersion and reed morphing.
+Dominant frequencies in Hz follow, in shut / half / open order at 85 Hz.
+
+| Pressure (Pa) | External | Native | Largest absolute error |
+| --- | --- | --- | --- |
+| 1800 | 91.55 / 90.82 / 92.29 | 90.82 / 90.82 / 92.29 | 13.91 cents |
+| 4800 | 93.02 / 96.68 / 98.14 | 93.02 / 93.02 / 93.75 | 79.31 cents |
+| 3300 held | 92.29 / 93.02 / 93.75 | 92.29 / 93.02 / 93.75 | 0 bins |
+
+At 40 Hz the external peak was 40.28 Hz at 4800, 5000, 5500 and 6000 Pa
+then 163.33 Hz at 6500 and 7000 Pa. The native peak stayed at 40.28 Hz,
+missing the held 6500 Pa case by 123.05 Hz and producing no transition.
+Zero padding gives 0.7324 Hz bin spacing, with only 0.171 s of signal.
+The host's quiet decays make a stable playing-register interpretation
+uncertain. Revisit after separating sustained modes from decays and
+modeling frequency-dependent propagation. `taloneth_pressure_break`
+guards this refutation.
+
+**P12a verified on the manufactured field.** StaggeredProbe interpolates
+velocity half a cell offset from pressure. The nearest-cell step was
+0.05699 Pa. Pressure and impedance-scaled velocity errors stayed below
+0.000060 and 0.000072 Pa respectively. The 0.2 Pa perturbation at the
+crossing survived with 2.78e−17 Pa error. See `taloneth_grid_tap`.
+This isolates spatial readout. Dynamic remeshing, time staggering and lip
+mechanics remain separate questions.
