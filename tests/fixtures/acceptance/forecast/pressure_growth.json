@@ -1,0 +1,160 @@
+{
+  "id": "taloneth_bore_forecast_growth",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether early pressure growth predicts when a flute will speak",
+  "description": "Taloneth is scheduling a simulated flute entrance. Air starts moving before the note speaks, and the delay varies even when the player repeats the same breath. A single measurement of jet strength proved unreliable. He measures how quickly pressure builds inside the tube during the first six milliseconds. He swaps readings between similar breaths to check whether he could use that growth to adjust the timing of an individual note.",
+  "implementation": "Use FeedbackMeter on six synchronized 48-frame windows at 48 kHz from Pajupilli 066976b. At 1310 Hz fit FeedbackCorrection separately for each aim to historical dry onset residuals within ramp durations. Use log pressure amplitude ratio between the second and first halves, a training log-ramp trend and zero penalty. Retain seed-balanced timing offsets.",
+  "control": "Verify pressure balance and direct projections, positive pre-onset margins and disjoint training seeds and ramps. Rotate readings within grid, aim and ramp. Baseline order is output, matched output, previous lag, unchanged ramp forecast, broadband jet and modal jet. Insert rotated and paired trials immediately after unchanged for the final scores.",
+  "validation": "Require 10% onset median absolute error at most 96 frames, over two frames better than output and lower than lag and both jet forecasts. Limit combined 5% and 20% median loss to two frames against output. Beat matched output, unchanged and rotated by over two frames at both aims. Apply the secondary guard to matched output and unchanged too. Preserve the refutation because rotated and unchanged beat the trial at both aims. Check all failures, medians in tenths of a microsecond and signed errors rounded to microseconds. Simulated dry onsets alone cannot establish player timing.",
+  "sources": [
+    "src/submediant/wind_feedback.py",
+    "src/submediant/wind_forecast.py",
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/wind_turbulence.py",
+    "src/submediant/wind_dry.py",
+    "src/submediant/wind_lag.py"
+  ],
+  "steps": [
+    {
+      "do": "forecast_feedback",
+      "with": {
+        "aim_um": 0,
+        "signed": false,
+        "fresh": "re25",
+        "training": [
+          "re07",
+          "re09",
+          "xa22"
+        ],
+        "pool": []
+      },
+      "expect": {
+        "jet_error": {
+          "lte": 1e-10
+        },
+        "pressure_error": {
+          "lte": 1e-10
+        },
+        "balance_error": {
+          "lte": 1e-10
+        },
+        "growth_error": {
+          "lte": 1e-08
+        },
+        "phase_error": {
+          "lte": 1e-08
+        },
+        "swapped_error": {
+          "gt": 1e-06
+        },
+        "margin_frames": {
+          "gt": 0
+        },
+        "pairs": {
+          "eq": 2469
+        },
+        "training": {
+          "eq": 99
+        },
+        "base_fresh_rows": {
+          "eq": 320
+        },
+        "base_fresh_primary": {
+          "eq": "14430,15132,15047,12526,12284,12397"
+        },
+        "base_fresh_secondary": {
+          "eq": "15742,16083,17110,13631,14020,15089"
+        },
+        "base_fresh_residual_digest": {
+          "eq": "e14c0f0add3dce6e1bdd3cafb51224883ed450340d2d9c2be0bc703ef8bfb79e"
+        },
+        "fresh_rows": {
+          "eq": 320
+        },
+        "fresh_primary": {
+          "eq": "14430,15132,15047,12526,12362,12999,12284,12397"
+        },
+        "fresh_secondary": {
+          "eq": "15742,16083,17110,13631,14448,14818,14020,15089"
+        },
+        "fresh_residual_digest": {
+          "eq": "fd4c5b2e4babadef541b7451cb8b350d5d1ec591d0dc3b4816f16aceaef19a15"
+        },
+        "fresh_failures": {
+          "eq": "incumbent,modal,shuffled,unchanged,unchanged_secondary"
+        }
+      }
+    },
+    {
+      "do": "forecast_feedback",
+      "with": {
+        "aim_um": 100,
+        "signed": false,
+        "fresh": "re25",
+        "training": [
+          "re07",
+          "re09",
+          "xa22"
+        ],
+        "pool": []
+      },
+      "expect": {
+        "jet_error": {
+          "lte": 1e-10
+        },
+        "pressure_error": {
+          "lte": 1e-10
+        },
+        "balance_error": {
+          "lte": 1e-10
+        },
+        "growth_error": {
+          "lte": 1e-08
+        },
+        "phase_error": {
+          "lte": 1e-08
+        },
+        "swapped_error": {
+          "gt": 1e-06
+        },
+        "margin_frames": {
+          "gt": 0
+        },
+        "pairs": {
+          "eq": 2469
+        },
+        "training": {
+          "eq": 99
+        },
+        "base_fresh_rows": {
+          "eq": 320
+        },
+        "base_fresh_primary": {
+          "eq": "13911,13906,14584,12384,12695,12283"
+        },
+        "base_fresh_secondary": {
+          "eq": "14887,14757,15263,13691,14400,15493"
+        },
+        "base_fresh_residual_digest": {
+          "eq": "c91e5e274f7ff9be2ee2f4fa8185f4c8daf23782474c3033c7c96cc860d8a62c"
+        },
+        "fresh_rows": {
+          "eq": 320
+        },
+        "fresh_primary": {
+          "eq": "13911,13906,14584,12384,12530,12542,12695,12283"
+        },
+        "fresh_secondary": {
+          "eq": "14887,14757,15263,13691,14645,15014,14400,15493"
+        },
+        "fresh_residual_digest": {
+          "eq": "fea1668e66f74f913ff1194050539f39d9d20b338492db165cdeb89e88aedcb4"
+        },
+        "fresh_failures": {
+          "eq": "modal,shuffled,unchanged,unchanged_secondary"
+        }
+      }
+    }
+  ]
+}

@@ -6,13 +6,14 @@ from math import atan2, cos, hypot, sin
 import numpy as np
 
 from submediant.component_model import require
-from submediant.wind_feedback import FeedbackReading
+from submediant.wind_feedback import FeedbackCorrection, FeedbackReading
 from submediant.wind_forecast import JetCorrection
 from submediant.wind_turbulence import JetSignature
 
 from .captures import capture
 from .forecast import ForecastActions, Take, rotate, summarize
 from .junction import JunctionActions, compare_band, windows
+from .phase import _score
 from .phase_capture import PhaseCapture
 
 
@@ -37,7 +38,8 @@ def validate_reading(reading, jet, pressure, balance):
 
 class JointActions:
     def __init__(self, history: PhaseCapture, clocks: ForecastActions, junction: JunctionActions,
-                 signature: JetSignature, correction: JetCorrection):
+                 signature: JetSignature, correction: JetCorrection, predictor: FeedbackCorrection):
+        self.predictor = predictor
         self.history, self.clocks, self.junction = history, clocks, junction
         self.signature, self.correction = signature, correction
 
@@ -119,3 +121,28 @@ class JointActions:
         for name, indices in groups.items():
             metrics.update(summarize('base_'+name, predictions, target[split:], indices, BASE_CLOCKS))
         return metrics, predictions, groups, train, held, residual, target[split:]
+
+    def forecast_feedback(self, *, aim_um: int, training: list, pool: list, fresh: str, signed: bool):
+        metrics, predictions, groups, train, held, residual, target = self.baseline(
+            aim_um, training, pool, fresh, signed)
+        fit = self.predictor.fit(np.array([r.take.ramp_ms for r in train]),
+                                 [r.reading for r in train], residual,
+                                 phase=signed, penalty=float(signed))
+        ramps = np.array([r.take.ramp_ms for r in held])
+        shuffled = rotate([r.take for r in held])
+        for name, order in [('candidate', range(len(held))), ('shuffled', shuffled)]:
+            change = self.predictor.predict(fit, ramps.copy(), [held[i].reading for i in order])
+            require(change.shape == target.shape, 'Incomplete feedback forecast')
+            predictions[name] = predictions['unchanged'] + change
+        for sample, indices in groups.items():
+            metrics.update(_score(sample, predictions, target, indices, not signed))
+        return metrics
+
+
+OBSERVATIONS = {
+    'forecast_feedback': ('jet_error', 'pressure_error', 'balance_error', 'growth_error',
+                          'phase_error', 'swapped_error', 'margin_frames', 'pairs', 'training',
+                          'fresh_failures', 'pool_failures',
+                          *(sample+'_'+metric for sample in ('base_fresh', 'base_pool', 'fresh', 'pool')
+                            for metric in ('rows', 'primary', 'secondary', 'residual_digest'))),
+}

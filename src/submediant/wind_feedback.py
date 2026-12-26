@@ -6,6 +6,7 @@ from typing import Sequence
 
 import numpy as np
 
+from .wind_forecast import fit_within_ramps
 from .component_model import require
 from .wind_acoustics import JetQuadrature, WindAcousticsConfig
 
@@ -88,9 +89,46 @@ class FeedbackMeter:
         return FeedbackReading(p, v, lead)
 
 
+@dataclass(frozen=True)
+class FeedbackFit:
+    phase: bool
+    center: tuple[float, ...]
+    log_slope: float
+    weights: tuple[tuple[float, ...], ...]
+
+
+class FeedbackCorrection:
+    """Estimate timing residuals from pressure growth or circular jet-relative phase."""
+
+    @staticmethod
+    def _features(ramps_ms, readings, phase):
+        ramps = np.asarray(ramps_ms, dtype=float)
+        require(len(readings) > 0 and ramps.shape == (len(readings),)
+                and np.isfinite(ramps).all() and (ramps > 0).all(), 'Invalid paired ramps')
+        if phase:
+            angles = np.array([r.pressure_lead_rad for r in readings], dtype=float)
+            require(np.isfinite(angles).all(), 'Unresolved relative phase')
+            return ramps, np.column_stack((np.cos(angles), np.sin(angles)))
+        gains = np.array([r.pressure_pa.growth for r in readings], dtype=float)
+        require(np.isfinite(gains).all() and (gains > 0).all(), 'Unresolved pressure growth')
+        return ramps, np.log(gains[:, None])
+
+    def fit(self, ramps_ms: np.ndarray, readings: Sequence[FeedbackReading], residuals: np.ndarray,
+            *, phase: bool, penalty: float) -> FeedbackFit:
+        ramps, features = self._features(ramps_ms, readings, phase)
+        return FeedbackFit(phase, *fit_within_ramps(ramps, features, residuals, phase, penalty))
+
+    def predict(self, model: FeedbackFit, ramps_ms: np.ndarray,
+                readings: Sequence[FeedbackReading]) -> np.ndarray:
+        ramps, features = self._features(ramps_ms, readings, model.phase)
+        return (features - model.center - model.log_slope*np.log(ramps[:, None])) @ model.weights
+
+
 class FeedbackMeterConfig(WindAcousticsConfig):
+    def get_feedback_correction_class(self): return FeedbackCorrection
     def get_feedback_meter_class(self): return FeedbackMeter
 
     def configure(self):
         super().configure()
         self.register(FeedbackMeter, self.get_feedback_meter_class(), singleton=True)
+        self.register(FeedbackCorrection, self.get_feedback_correction_class(), singleton=True)

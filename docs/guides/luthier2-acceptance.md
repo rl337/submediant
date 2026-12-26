@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 273 stages. New claims account for 1 stage. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 275 stages. New claims account for 3 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -1747,6 +1747,46 @@ For each aim fit JetCorrection once on 99 historical attacks. Use log amplitude,
 Require the dry 10% crossing median absolute error within 2 ms, over two frames better than output and lower than the previous clock and incumbent. Allow at most two frames of combined 5% and 20% median loss against output. Gain over two frames against balanced output, unchanged and shuffled timing. Limit secondary loss against balanced output and unchanged timing to two frames. Preserve the RE18 refutation. Shuffling beats the trial at both aims and balanced output beats it at 100 µm. Match the exact failed checks, both median vectors in tenths of a microsecond and the archived signed errors rounded to microseconds. Hash little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order. These simulated trials do not establish player timing.
 
 **Control** — Check the original velocity signatures and the direct hiss-on fit before forecasting. Require positive margins to all pressure, dry and hiss-on crossing brackets, agreement within 1e−10 m/s and a mismatch above 1e−6 m/s when rotating seeds within each ramp and aim. Score output interpolation, matched output, the previous pressure and lag clock, unchanged timing, shuffled inputs, trial and incumbent in that order.
+
+## Check whether early pressure growth predicts when a flute will speak
+
+Taloneth · [`taloneth_bore_forecast_growth`](../../tests/fixtures/acceptance/forecast/pressure_growth.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is scheduling a simulated flute entrance. Air starts moving before the note speaks, and the delay varies even when the player repeats the same breath. A single measurement of jet strength proved unreliable. He measures how quickly pressure builds inside the tube during the first six milliseconds. He swaps readings between similar breaths to check whether he could use that growth to adjust the timing of an individual note.
+
+### Implementation
+
+Use FeedbackMeter on six synchronized 48-frame windows at 48 kHz from Pajupilli 066976b. At 1310 Hz fit FeedbackCorrection separately for each aim to historical dry onset residuals within ramp durations. Use log pressure amplitude ratio between the second and first halves, a training log-ramp trend and zero penalty. Retain seed-balanced timing offsets.
+
+[`wind_feedback.py`](../../src/submediant/wind_feedback.py) · [`wind_forecast.py`](../../src/submediant/wind_forecast.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`wind_turbulence.py`](../../src/submediant/wind_turbulence.py) · [`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Require 10% onset median absolute error at most 96 frames, over two frames better than output and lower than lag and both jet forecasts. Limit combined 5% and 20% median loss to two frames against output. Beat matched output, unchanged and rotated by over two frames at both aims. Apply the secondary guard to matched output and unchanged too. Preserve the refutation because rotated and unchanged beat the trial at both aims. Check all failures, medians in tenths of a microsecond and signed errors rounded to microseconds. Simulated dry onsets alone cannot establish player timing.
+
+**Control** — Verify pressure balance and direct projections, positive pre-onset margins and disjoint training seeds and ramps. Rotate readings within grid, aim and ramp. Baseline order is output, matched output, previous lag, unchanged ramp forecast, broadband jet and modal jet. Insert rotated and paired trials immediately after unchanged for the final scores.
+
+## Check whether the timing between the flute jet and tube predicts a late note
+
+Taloneth · [`taloneth_bore_forecast_phase`](../../tests/fixtures/acceptance/forecast/pressure_phase.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is cueing a simulated flute against a steady pulse. Even with the same breath ramp the note can arrive late. Air already vibrating in the tube pushes back on the incoming jet. He wants to know whether the two vibrations reinforcing or opposing one another in the first six milliseconds explains which attacks will lag. He compares predictions on new breaths and older performances so that a lucky run cannot justify shifting the cue.
+
+### Implementation
+
+Use FeedbackMeter on six synchronized 48-frame windows at 48 kHz from Pajupilli 066976b. At 1310 Hz fit FeedbackCorrection separately for each aim to historical dry onset residuals within ramp durations. Use cosine and sine of pressure lead relative to the jet, training means and ridge penalty one. Score fresh attacks alone and pooled with six earlier grids.
+
+[`wind_feedback.py`](../../src/submediant/wind_feedback.py) · [`wind_forecast.py`](../../src/submediant/wind_forecast.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`wind_turbulence.py`](../../src/submediant/wind_turbulence.py) · [`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Require 10% onset median absolute error at most 96 frames, over two frames better than output and lower than lag and both jet forecasts. Limit combined 5% and 20% median loss to two frames against output. Beat unchanged and rotated at both aims on both grids. Preserve the refutation because rotated wins in both pools. Check all failures, medians in tenths of a microsecond and signed errors rounded to microseconds. Simulated dry onsets alone cannot establish player timing.
+
+**Control** — Verify pressure balance and direct projections, positive pre-onset margins and disjoint training seeds and ramps. Rotate readings within grid, aim and ramp. Baseline order is output, matched output, previous lag, unchanged ramp forecast, broadband jet and modal jet. Insert rotated and paired trials immediately after unchanged for the final scores.
 
 ## Keep a held pair of pitches on separate strings
 

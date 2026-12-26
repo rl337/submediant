@@ -17,7 +17,8 @@ OBSERVATIONS = {
 
 
 def _score(sample, predictions, target, indices, balanced):
-    report = summarize(sample, predictions, target, indices, PREDICTIONS)
+    clocks = (*PREDICTIONS, "modal") if "modal" in predictions else PREDICTIONS
+    report = summarize(sample, predictions, target, indices, clocks)
     errors = {name: abs(values-target)[indices] for name, values in predictions.items()}
     primary = {k: np.median(v[:, 1]) for k, v in errors.items()}
     secondary = {k: np.median(v[:, ::2]) for k, v in errors.items()}
@@ -29,6 +30,8 @@ def _score(sample, predictions, target, indices, balanced):
                   incumbent=trial < primary["incumbent"])
     for key in ("unchanged", "shuffled"):
         checks[key] = primary[key]-trial > (2 if balanced else 0)
+    if "modal" in primary:
+        checks["modal"] = trial < primary["modal"]
     if balanced:
         checks["matched"] = primary["matched"]-trial > 2
         for key in ("matched", "unchanged"):

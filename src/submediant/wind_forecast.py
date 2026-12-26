@@ -62,30 +62,35 @@ class JetCorrection:
     def fit(self, ramps_ms: np.ndarray, velocities: np.ndarray, residuals: np.ndarray,
             *, signed: bool, penalty: float, modal: bool = False) -> JetFit:
         ramps, features = self._features(ramps_ms, velocities, signed, modal)
-        targets = np.array(residuals, dtype=float, copy=True)
-        require(targets.ndim == 2 and targets.shape[0] == len(ramps) and targets.shape[1] > 0
-                and np.isfinite(targets).all(), "Expected paired timing residuals")
-        require(np.isfinite(penalty) and penalty >= 0, "Invalid ridge penalty")
-        # Remove between-ramp differences so only variation at fixed ramp informs the fit.
-        within = features.copy()
-        durations = np.unique(ramps)
-        require(len(durations) > 1 and len(durations) < len(ramps), "Expected repeated ramp observations")
-        for duration in durations:
-            group = ramps == duration
-            within[group] -= within[group].mean(axis=0)
-            targets[group] -= targets[group].mean(axis=0)
-        if signed:
-            center, slope = features.mean(axis=0), 0.
-        else:
-            trend = np.column_stack((np.ones(len(ramps)), np.log(ramps)))
-            center, slope = np.linalg.lstsq(trend, features, rcond=None)[0]
-        gram = within.T @ within + penalty*np.eye(within.shape[1])
-        require(np.linalg.matrix_rank(gram) == len(gram), "Unresolved jet correction")
-        weights = np.linalg.solve(gram, within.T @ targets)
-        return JetFit(signed, None if modal else np.shape(velocities)[1], tuple(center),
-                      float(np.ravel(slope)[0]), tuple(map(tuple, weights)))
+        params = fit_within_ramps(ramps, features, residuals, signed, penalty)
+        return JetFit(signed, None if modal else np.shape(velocities)[1], *params)
 
     def predict(self, model: JetFit, ramps_ms: np.ndarray, velocities: np.ndarray) -> np.ndarray:
         ramps, features = self._features(ramps_ms, velocities, model.signed, model.modal)
         require(model.modal or np.shape(velocities)[1] == model.windows, "Changed prefix width")
         return (features - model.center - model.log_slope*np.log(ramps[:, None])) @ model.weights
+
+
+def fit_within_ramps(ramps, features, residuals, constant_center, penalty):
+    """Regress timing at fixed ramp, with a log trend for scalar gains only."""
+    targets = np.array(residuals, dtype=float, copy=True)
+    require(targets.ndim == 2 and targets.shape[0] == len(ramps) and targets.shape[1] > 0
+            and np.isfinite(targets).all(), "Expected paired timing residuals")
+    require(np.isfinite(penalty) and penalty >= 0, "Invalid ridge penalty")
+    # Remove between-ramp differences so only variation at fixed ramp informs the fit.
+    within = features.copy()
+    durations = np.unique(ramps)
+    require(len(durations) > 1 and len(durations) < len(ramps), "Expected repeated ramp observations")
+    for duration in durations:
+        group = ramps == duration
+        within[group] -= within[group].mean(axis=0)
+        targets[group] -= targets[group].mean(axis=0)
+    if constant_center:
+        center, slope = features.mean(axis=0), 0.
+    else:
+        trend = np.column_stack((np.ones(len(ramps)), np.log(ramps)))
+        center, slope = np.linalg.lstsq(trend, features, rcond=None)[0]
+    gram = within.T @ within + penalty*np.eye(within.shape[1])
+    require(np.linalg.matrix_rank(gram) == len(gram), "Unresolved timing correction")
+    weights = np.linalg.solve(gram, within.T @ targets)
+    return tuple(center), float(np.ravel(slope)[0]), tuple(map(tuple, weights))

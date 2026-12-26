@@ -59,6 +59,7 @@ from .filters import FiltersActions
 from .outlet import OutletActions
 from .provenance import CelloWindow, ProvenanceActions
 from .junction import JunctionActions
+from .joint import JointActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -133,6 +134,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_cello_window_class(self): return CelloWindow
     def get_provenance_actions_class(self): return ProvenanceActions
     def get_junction_actions_class(self): return JunctionActions
+    def get_joint_actions_class(self): return JointActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -208,6 +210,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(CelloWindow, self.get_cello_window_class(), singleton=True)
         self.register(ProvenanceActions, self.get_provenance_actions_class(), singleton=True)
         self.register(JunctionActions, self.get_junction_actions_class(), singleton=True)
+        self.register(JointActions, self.get_joint_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)
