@@ -42,3 +42,17 @@ hypotheses. No performance or listening claim follows from a numerical check.
   unchanged pitch, clear stale sound, then bend to five frames over four
   ticks. Require 3.5, 4, 4.5, 5 frames with no residual on silence and
   delay and waveform error below 1e−12. A skipped reset must be detectable.
+
+### Contact and replay controls
+
+For P03b add a prescribed ongoing drive through both endpoints,
+a constant load of 1/48 per tick applied from frame zero through
+1199. Convolve each complete endpoint response before mixing. This
+tests linear superposition under a maintained load. Apply the same
+step gate separately and check the mix against a direct running sum.
+No nonlinear feedback or instantaneous change to stored energy is implied.
+
+Independent references for P01b assign negative force to the donor
+and positive to the receiver. For P51a a linear three-tick recurrence
+puts 1, 0.8 and 0.64 at ticks 3, 6 and 9 before applying the mute.
+Verify that an unconsumed reset would jump to five on the first bend.
