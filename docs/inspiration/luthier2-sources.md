@@ -63,7 +63,9 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 
 **[Smooth transfer](luthier2-smooth-transfer.md).** Only one of six fresh controls met both transfer limits. Separate receiver coloration from key response.
 
-**Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
+**[Batch 18](luthier2-unison-work.md).** XK01, P02a and XK03 used a reduced unison with separate wire forces. The shifted wire received 11.589 µJ through the bridge and no direct blow. Preserving motion for the next strike reduced the second impulse error. Lateral motion, duplex excitation and pin sampling changed both silent-wire work and decay. The [XK02 patch test](luthier2-felt-contact.md) refuted a simple broad-contact prediction. At 5 mJ of matched work the upper share rose 0.253 dB. Memory at fixed width changed the force loop and rebound.
+
+**Next check.** Isolate the effect of changing the force history from the effect of spatial averaging. Keep board work and each wire’s velocity observable before fitting radiation.
 
 **[Batch 15](luthier2-ports.md).** P02b found greater transfer error from thinning linear pins than from removing three modes. CORE02 saved allocation but missed the assembly speed target.
 
@@ -216,6 +218,8 @@ A turntable mechanics model by aike. Stylus penetration runs on a finer clock wi
 
 **[Batch 13](luthier2-holdouts.md).** 45 rpm passed the shape gate but magnitude error rose. Speed transfer needs more seeds.
 
+**[Batch 18](luthier2-piano-support.md).** XK07 used the load from the [button stops](https://github.com/aike/DustyTable/blob/95db756f1563b50ee120641cd7686458130ffbd2/Source/dsp/Mechanics.cpp#L376-L401) as a mechanical analogy. The independent piano key and pedal controls separated signed momentum from housing pressure across 18 speed pairs. Two thresholds gave four switches across the reversal probes, compared with twelve at a single threshold. These are prescribed strokes with inelastic stops.
+
 **Next check.** Compare contact impulse at two time steps and event positions at two speeds in [shared trial 3](luthier2-review.md#shared-mechanics-and-capture).
 
 ## String, keyboard and contact models
@@ -282,7 +286,9 @@ A differentiable piano synthesizer with stretched partials and filtered residual
 
 * Our keyboard prior has no comparable held-out separation of partial drift, decay and residual energy. G01 anchors the first partial, so copying a stretch parameter would create a pitch error.
 
-**Next check.** Check whether stretching also moves partial one. Normalize by the actual first partial before estimating stiffness. No training data or weights needed.
+**[Batch 18](luthier2-piano-partials.md).** P10a normalized stretch to the measured first partial and recovered held upper frequencies within 0.000414 cent. IR10 matched the isolated oscillator bank within 0.00152 relative L2 using analytical strike envelopes and no weights. XK10 failed despite accurate pitch and drift. Key 79 had a decay error of 0.379/s against a 0.05/s limit. At least 99.97% of the wrong-parameter error survived fitting the two residual bands.
+
+**Next check.** Check transfer to an independently measured transient with an estimated noise phase. Preserve separate error limits for drift and decay.
 
 ### Moan
 
@@ -636,7 +642,9 @@ Clayton Otey's digital waveguide piano interpolates incoming string velocity dur
 * [PianoHammer](../../src/submediant/piano_hammer.py#L115) stops on separation with retreat. A reflected wave arriving shortly afterward could reload the felt. H01's reflection-free cases cannot detect that.
 * Varying the escape time and the felt rate term together would conflate extra contacts with dissipation during one contact.
 
-**Next check.** Keep the felt law fixed. Sweep a prescribed reflected arrival across separation and compare secondary impulse in N·s to an independently integrated contact over the full window. Reject delayed escape if it creates an extra contact in the zero-return control or increases impulse error.
+**[Batch 18](luthier2-felt-contact.md).** P34a and IR34 recovered the additional force pulse for the 5 ms and withheld 2.75 ms escape windows. No second pulse appeared with 0.25 ms or with no imposed reflection. P34b varied rate at fixed escape. Rebound magnitude fell from 0.662 to 0.435 m/s at the strongest rate term. The imposed return supplied energy independently of the hammer.
+
+**Next check.** Generate the return from a coupled string and compare secondary impulse while keeping the felt law fixed.
 
 ### fan455 piano synthesis
 
@@ -648,7 +656,9 @@ This Rust finite-element project adds rib mass and stiffness to a common board s
 
 * [P01](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_panel_study.py#L13) tests finite rib width against integrated line ribs. It leaves rib grain angle and the effect of separate bridge and rib footprints on local mobility open.
 
-**Next check.** In a mesh with disjoint tags, perturb only rib density. Reject a reference if the added mass differs from density change times rib volume or appears on bridge-only elements. Then compare complex driving-point mobility at fixed mass for two grain angles.
+**[Batch 18](luthier2-piano-support.md).** The pinned maps distinguish four bridge-only groups, 48 rib-only groups and 20 shared groups. P35a rejected the rib loop’s dispatch because the 0.45 kg perturbation went entirely to bridge-only cells in the disjoint control. With explicit tags, rotating the grain left mass unchanged and shifted driving mobility by 2.538 relative L2. NF35 matched the isolated PlateModel entries through 24 unit drives, including twelve held drives. Only normal displacement and transverse shear participated.
+
+**Next check.** Check layer identity through thickness before allowing bending and in-plane motion. Validate mesh refinement at the held ports.
 
 ### jstolberg rhodes
 
@@ -786,7 +796,9 @@ Tao connects vibrating grids through movable contact points. For four populated 
 * The [bridge study](../../src/submediant/luthier_bridge.py) addresses discrete ports. A sliding stop or hand on a head also needs a consistent transfer of work between off-grid contact and grid velocities. Boundary cells with missing neighbors need a separate test.
 * The [piano contact loop](../../src/submediant/piano_hammer.py#L114-L126) stops after compression vanishes with negative hammer speed. A returning wave can then catch up to the hammer outside that loop.
 
-**Next check.** At fixed off-grid coordinates require contact power to equal the sum of nodal powers. Then test rebound separately. Advance a free hammer through a delayed return and count connected positive-force intervals against a refined solution. Reject recontact if the second interval disappears with time-step refinement.
+**[Batch 18](luthier2-felt-contact.md).** P44b compared the isolated update at 192, 384 and 768 kHz. With four departures allowed, two impacts completed at all three rates. Limiting the hammer to one removed the later impact. The moving point followed a prescribed trajectory, leaving grid feedback open.
+
+**Next check.** At fixed off-grid coordinates require contact power to equal the sum of nodal powers. Retain the separation count when the coupled grid drives the return.
 
 ### Darbuka Plugin
 
@@ -1350,8 +1362,11 @@ The electric grand describes short strings without a soundboard and cites longit
 **Submediant gaps**
 
 * XK05 distinguishes a quadratic output from support reaction. It leaves open whether the same separation holds with a moving nonlinear pickup sensing the short string.
+* A single summed bridge-force channel cannot tell whether an electric grand pickup has changed its directional sensitivity or the string is moving differently. Isolate the horizontal contribution while holding the vertical and longitudinal drives fixed.
 
-**Next check.** Vary pickup clearance and axial support stiffness independently. Compare the doubled-frequency voltage with mechanical work at the support.
+**[Batch 18](luthier2-piano-partials.md).** IR80 stays open. The pinned [electric grand engine](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/native/instruments/grand/grand-engine.cpp#L336-L340) senses bridge force through a piezo with no pickup clearance control. P80b instead held horizontal sensitivity at 0.37 on keys 60 and 84. The vertical and longitudinal contributions plus the scaled horizontal force reproduced the pre-pan signal exactly. Omitting horizontal force missed by more than 3.76% relative L2 on both keys.
+
+**Next check.** Require an actual clearance control on a short-string host for IR80. Keep the tine pickup and electric grand force sensor separate.
 
 ### bBpiano
 

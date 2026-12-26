@@ -22,15 +22,15 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | ID | Project | Pin | Route | Code terms | Build evidence or next control |
 |---|---|---|---|---|---|
 | P01 | [FrankenSim](luthier2-sources.md#frankensim) | `f6740452b0c1` | Hold | Rider | Restricted concepts only. Exclude from builds and sample targets. |
-| P02 | [Resonant Grand](luthier2-sources.md#resonant-grand) | `1f0ba8f7daed` | Replay | MIT | Grand C++ host. Pin the generated board table independently of key controls. |
+| P02 | [Resonant Grand](luthier2-sources.md#resonant-grand) | `1f0ba8f7daed` | Replay | MIT | Grand C++ host. Keep the generated board table pinned. P02a uses a separate reduced restrike control. |
 | P03 | [PMS](luthier2-sources.md#pms) | `e788369a3627` | Replay | MIT or Apache-2.0 | Rust cello replay. XA07 and XA05 separately tested reduced lip and breath controls. |
 | P04 | [Pajupilli](luthier2-sources.md#pajupilli) | `066976b4340e` | Replay | Apache-2.0 | RE32 missed six intact phase checks. XA29 and RE39 qualified the matched reference across 32 attacks. |
-| P05 | [DustyTable](luthier2-sources.md#dustytable) | `95db756f1563` | Replay | MIT DSP | Standalone mechanics and vinyl DSP only. No music or bundled assets. |
+| P05 | [DustyTable](luthier2-sources.md#dustytable) | `95db756f1563` | Replay | MIT DSP | Standalone mechanics and vinyl DSP only. XK07 uses a mechanical analogy. No music or bundled assets. |
 | P06 | [stk](luthier2-sources.md#stk) | `6aacd357d762` | Engine | STK notice | Build a bowed loop without sample assets. Group STK-inspired junctions with P29. |
 | P07 | [BowedStringJUCE](luthier2-sources.md#bowedstringjuce) | `e1d701beb5ab` | Hold | Unknown | JUCE friction demonstration. Check project rights separately from JUCE. |
 | P08 | [ness](luthier2-sources.md#ness) | `14c7b47e4cb3` | Engine | MIT | NESS network solver. P13 generates inputs for this same solver. |
 | P09 | [faustlibraries](luthier2-sources.md#faustlibraries) | `ed5bc32ef5f6` | Hold | Per file | Faust pluck ports. Resolve library exceptions and generated DSP terms first. |
-| P10 | [ddsp-piano](luthier2-sources.md#ddsp-piano) | `e868b7ccd3fe` | Engine | Apache-2.0 | DDSP piano family with P17. Verify checkpoint rights separately. |
+| P10 | [ddsp-piano](luthier2-sources.md#ddsp-piano) | `e868b7ccd3fe` | Engine | Apache-2.0 | IR10 isolated the oscillator bank under analytical strike envelopes. Checkpoint rights and learned velocity mapping remain separate. |
 | P11 | [Moan](luthier2-sources.md#moan) | `9019bcb0ac50` | Hold | Mixed | Check ProWave and workstation terms separately before reed comparison. |
 | P12 | [cppBrass](luthier2-sources.md#cppbrass) | `40be9586d73f` | Hold | Unknown | P12a verified local spatial interpolation only. No upstream build or dynamic remeshing. |
 | P13 | [Ness-Brass-Interface](luthier2-sources.md#ness-brass-interface) | `09ffe84648f2` | Hold | Unknown | NESS input generator only. Do not count as a second renderer. |
@@ -54,8 +54,8 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P31 | [GayageumSynth](luthier2-sources.md#gayageumsynth) | `3f7348eb6596` | Engine | MIT notice | Gayageum. Check JUCE packaging and separate bridge position from damping. |
 | P32 | [Yaybahar](luthier2-sources.md#yaybahar) | `53cb71b46550` | Hold | Unknown | Distributed springs. Test reciprocal load with independent local branches. |
 | P33 | [cellophysicalmodelling](luthier2-sources.md#cellophysicalmodelling) | `8eabb464c69e` | Hold | Unknown | Cello delay loop. Trace whether vibrato changes the addressed sample. |
-| P34 | [qiano](luthier2-sources.md#qiano) | `36513417ddbb` | Engine | GPLv2 text | Piano contact. Count hammer recontacts without the output stage. |
-| P35 | [fan455 piano synthesis](luthier2-sources.md#fan455-piano-synthesis) | `ea868d57794b` | Tool | MIT | Finite element board. Verify mesh tags and material orientation. |
+| P34 | [qiano](luthier2-sources.md#qiano) | `36513417ddbb` | Engine | GPLv2 text | IR34 matched the isolated hammer at the held escape time. An imposed wave supplies the return. |
+| P35 | [fan455 piano synthesis](luthier2-sources.md#fan455-piano-synthesis) | `ea868d57794b` | Tool | MIT | NF35 compared isolated PlateModel entries on an independently tagged mesh. Reject the upstream rib selector. |
 | P36 | [jstolberg rhodes](luthier2-sources.md#jstolberg-rhodes) | `dedf7156f159` | Hold | Unknown | Rhodes pickup fit. Require independent recording rights. |
 | P37 | [Tines](luthier2-sources.md#tines) | `32449a40061f` | Hold | Unknown | Delayed string feedback. A tine label does not establish tine mechanics. |
 | P38 | [synxylo](luthier2-sources.md#synxylo) | `d0c3d0b73c65` | Hold | MIT wrapper | Node syntax only. Check stmlib, Csound mode and Elements ancestry before execution. |
@@ -64,7 +64,7 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P41 | [Openhorn](luthier2-sources.md#openhorn) | `7dbf224c3fbf` | Engine | Apache-2.0 | IR41 passed three trumpet starts using settled pressure. No full signal-chain comparison. |
 | P42 | [Physical Modeling Saxophone](luthier2-sources.md#physical-modeling-saxophone) | `a9218f6fa32f` | Hold | Unknown | P42a and P42b tested apex and filter mechanisms independently. Verify upstream patch scope. |
 | P43 | [Aulos](luthier2-sources.md#aulos) | `2423fea3e269` | Engine | AGPLv3 port | CV funk derivative. Verify MIT DSP boundary before a standalone build. |
-| P44 | [Tao](luthier2-sources.md#tao) | `2b0941882bd5` | Engine | GPLv2 text | Grid motion and interior contacts. Measure contact work. |
+| P44 | [Tao](luthier2-sources.md#tao) | `2b0941882bd5` | Engine | GPLv2 text | P44b matched isolated recontacts. IR44 still requires the separate grid comparison. |
 | P45 | [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) | `64087aa57a35` | Hold | Unknown | Hand drum. IR and plugin rights need separate checks. |
 | P46 | [Los Platos](luthier2-sources.md#los-platos) | `ecfc416508ec` | Engine | MIT | Disting NT cymbal. Check SDK and obtain a standalone DSP path first. |
 | P47 | [Bell Web](luthier2-sources.md#bell-web) | `5dbe57c93a25` | Hold | Unknown | Doublet beating. Compare against local constant-energy modal pairs. |
@@ -100,7 +100,7 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P77 | [ImpedanceCalculation](luthier2-sources.md#impedancecalculation) | `aeb4f10df492` | Hold | Unknown | P77a verified synthetic calibration with known states. External data rights remain unresolved. |
 | P78 | [unsampled-piano](luthier2-sources.md#unsampled-piano) | `e1d7886ec9e3` | Engine | [GPLv3 text](https://github.com/mgth/unsampled-piano/blob/e1d7886ec9e357394f0749daed931e8ee9bc6109/LICENSE) | Documentation only. Shared RT-0425 scale with P82. Verify implementation first. |
 | P79 | [open_grand](luthier2-sources.md#open_grand) | `f1e77c0a900c` | Engine | [MIT](https://github.com/o-zhu/open_grand/blob/f1e77c0a900c6841f443ee666dc9ec5cda4cb781/LICENSE) | Documentation only. Inspect winding joins before selecting a host. |
-| P80 | [forte](luthier2-sources.md#forte) | `6428c4d0b9e2` | Engine | [MIT](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/LICENSE) | Documentation only. Keep electric grand and tine pickup mechanisms distinct. |
+| P80 | [forte](luthier2-sources.md#forte) | `6428c4d0b9e2` | Engine | [MIT](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/LICENSE) | IR80 clearance unsupported on the grand. P80b checks horizontal sensitivity of the bridge piezo. |
 | P81 | [bBpiano](luthier2-sources.md#bbpiano) | `3df959f31081` | Hold | [Custom CLI license](https://github.com/opus-arc/bBpiano/blob/3df959f310811a2c2cfcf6116568b697834ff8be/LICENSE) | Bibliography only. Qualify separate Plath dataset terms. |
 | P82 | [soundgen](luthier2-sources.md#soundgen) | `4f2723c55373` | Hold | Apache-2.0 plus Klang | RT-0425 transcription shared with P78. Original data rights unverified. |
 | P83 | [LumiViz](luthier2-sources.md#lumiviz) | `299866174dbb` | Hold | MIT or Apache plus dependencies | P83a remains open. Secondary geometry only, unverified file terms and separate BASS dependency. |
