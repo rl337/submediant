@@ -14,7 +14,6 @@ from submediant.rim_contact import RimContactConfig
 from submediant.stick_motion import StickMotionConfig
 from submediant.tonewheel import TonewheelConfig
 from submediant.mallet_contact import MalletConfig
-from submediant.luthier_fault import SwitchConfig
 from submediant.harp_motion import HarpConfig
 from submediant.ukulele_selection import UkuleleSelectionConfig
 from submediant.wind_excitation import WindExcitationConfig
@@ -37,6 +36,10 @@ from submediant.filter_transfer import FilterTransferConfig
 from submediant.reference_outlet import OutletConfig
 from submediant.reference_provenance import ProvenanceConfig
 from submediant.wind_feedback import FeedbackMeterConfig
+from submediant.modal_ports import ModalPortsConfig
+from submediant.spectral_distance import SpectralDistanceConfig
+from submediant.circuit_response import CircuitConfig
+from submediant.contact_history import ContactHistoryConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -60,6 +63,11 @@ from .outlet import OutletActions
 from .provenance import CelloWindow, ProvenanceActions
 from .junction import JunctionActions
 from .joint import JointActions
+from .ports import PortsActions
+from .bandwidth import BandwidthActions
+from .circuits import CircuitsActions
+from .history import HistoryActions
+from .stages import StageBench, StageSessions, StagesActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -102,11 +110,15 @@ from .wind import WindActions
 
 class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        WireConfig, StringContactConfig, ReedMotionConfig, BowMotionConfig,
-                       PedalConfig, KickConfig, DamperConfig, UkuleleSelectionConfig, SwitchConfig,
+                       PedalConfig, KickConfig, DamperConfig, UkuleleSelectionConfig,
                        PluckConfig, ResponseConfig, TimbreAnalysisConfig, ShearConfig,
                        SupplyConfig, TransferConfig, LimbMotionConfig,
                        BoundaryConfig, FilterTransferConfig, OutletConfig, ProvenanceConfig,
                        FeedbackMeterConfig,
+                       ModalPortsConfig,
+                       SpectralDistanceConfig,
+                       CircuitConfig,
+                       ContactHistoryConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -135,6 +147,13 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_provenance_actions_class(self): return ProvenanceActions
     def get_junction_actions_class(self): return JunctionActions
     def get_joint_actions_class(self): return JointActions
+    def get_ports_actions_class(self): return PortsActions
+    def get_bandwidth_actions_class(self): return BandwidthActions
+    def get_circuits_actions_class(self): return CircuitsActions
+    def get_history_actions_class(self): return HistoryActions
+    def get_stage_sessions_class(self): return StageSessions
+    def get_stage_bench_class(self): return StageBench
+    def get_stages_actions_class(self): return StagesActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -211,6 +230,13 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(ProvenanceActions, self.get_provenance_actions_class(), singleton=True)
         self.register(JunctionActions, self.get_junction_actions_class(), singleton=True)
         self.register(JointActions, self.get_joint_actions_class(), singleton=True)
+        self.register(PortsActions, self.get_ports_actions_class(), singleton=True)
+        self.register(BandwidthActions, self.get_bandwidth_actions_class(), singleton=True)
+        self.register(CircuitsActions, self.get_circuits_actions_class(), singleton=True)
+        self.register(HistoryActions, self.get_history_actions_class(), singleton=True)
+        self.register(StageSessions, self.get_stage_sessions_class(), singleton=True)
+        self.register(StageBench, self.get_stage_bench_class(), singleton=True)
+        self.register(StagesActions, self.get_stages_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

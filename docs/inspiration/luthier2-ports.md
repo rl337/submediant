@@ -81,3 +81,121 @@ lags. Reusing the 17-frame gain for every delay must miss by over
 
 Require byte-identical captures from two clean processes for each
 external tool. No recorded audio or third-party code is distributed.
+
+## Results
+
+### Pin density and mode count
+
+**CORE02 refuted for runtime.** Moment fitting with cubic interpolation
+kept errors under 2% in all registers and saved about one third of traced
+peak memory. It took more CPU time to assemble the two lower registers.
+The transfer matrices still have the same dimensions after assembly.
+
+| Hz range of strings | Dense norm | Nine linear | Nine cubic | 64 pins, ten modes | Nine linear, ten modes |
+|---|---:|---:|---:|---:|---:|
+| 82–147 | 0.094372 | 10.560% | 0.212% | 0.649% | 10.485% |
+| 330–587 | 4.8314e−5 | 8.969% | 0.645% | 4.837% | 9.696% |
+| 1320–2349 | 9.2530e−8 | 15.507% | 1.167% | 3.974% | 15.945% |
+
+Dense norm is the Euclidean norm of the complex receiver velocities
+in m/s across the sweep. Percentages are relative L2 differences.
+The weakest receiver is six orders below the first, hence separate
+denominators. These are synthetic strings on a shared board.
+
+**P02b refuted.** Under linear interpolation, pin thinning alone
+cost more than mode pruning alone in every register. At the opposite
+corner, pruning at nine pins minus thinning at ten modes was also
+negative (−9.917, −4.764 and −11.969 percentage points). The combined
+column need not equal the sum of effects. The cubic trial simultaneously
+changes mass quadrature and interpolation, so neither effect is isolated
+there. A follow-up could select modes by their contribution to the
+receiver, keeping the interpolation rule fixed.
+
+| Register | Assembly µs | Peak bytes | Sweep ms |
+|---|---:|---:|---:|
+| Low | 391 → 405 | 33529 → 22325 | 2.06 → 1.62 |
+| Middle | 377 → 391 | 33529 → 22281 | 6.79 → 6.88 |
+| High | 378 → 374 | 33573 → 22325 | 26.02 → 25.54 |
+
+Each pair goes from 64 linear to nine moment pins. Linux x86-64,
+Xeon Platinum 8573C, Python 3.13.18, NumPy 2.5.5, garbage collector
+disabled, single-threaded OpenBLAS. Assembly and traced memory use
+separate medians of nine alternating trials after warmup. Memory is
+Python-traced allocation, excluding any untraced native workspace.
+Sweeps are single observations. Differences of a few microseconds
+do not establish a portable speed ordering. Measure cached geometry
+and mass weights separately before reconsidering the speed claim.
+
+### Mixed-register stepping
+
+**XS09 verified.** Four substeps cut maximum pole drift by 15.5× and
+maximum driven phase error by 13.3×. The high peak remained 2 Hz low.
+Maximum excess energy per frame was negative in every run. Work
+includes energy later dissipated. Both block partitions agreed exactly.
+
+| Method | Max drift Hz | Max phase error ° | Input work µJ | Velocity peaks Hz | Compile µs | µs/frame |
+|---|---:|---:|---:|---|---:|---:|
+| Exact | 3.44e−11 | 0 | 29.493 | 114.5, 442, 1760.25 | 130 | 3.53 |
+| Midpoint | 30.375 | 144.945 | 29.404 | 114.5, 441.5, 1730 | 344 | 3.93 |
+| Four steps | 1.955 | 10.880 | 29.487 | 114.5, 442, 1758.25 | 152 | 3.78 |
+
+The phase comparison uses all 768 velocity samples. The peak scan
+instead drives each port separately with a sampled sinusoid. Timings
+are medians over nine warm runs with a 37-frame partition. Midpoint
+timings include injector lookup at compile, whereas the exact solver
+was already resolved. All methods apply one compiled matrix per frame.
+These costs include Python history capture, excluding assembly and
+energy diagnostics. The held-force assumption allows the subdivisions
+to be composed offline. It would not resolve a nonlinear impact that
+must update its force inside the frame.
+
+### Contact footprint and propagation
+
+**NF15 and P15a verified.** The normalized cosine patch with a
+unit load reproduced reference modal forces within 4.45e−16 N and
+horizontal derivatives within 1.88e−8 N/m. Halving the reference
+step changed the derivative by at most 5.65e−8 N/m. Removing position
+dependence missed by at least 3.25 N/m at every contact. Widening
+the patch reduced (8,6) from 0.60619 to 0.12211 N at the first center
+and 0.56648 to 0.11500 N at the unseen center, retaining at most
+20.31%. The resultant remained 1 N. The external reference supplies
+the sampled spatial weighting. Sine mode projection and finite
+differences are host calculations. Neither the nonlinear plate
+solver nor its VKPlate and VKGong references is validated here.
+
+**NF16 and P16a verified.** Relative to external impulse matrices,
+maximum absolute wave discrepancy was 1.56e−15, with stored energy
+within 3.94e−14 of the unit-source energy law. Reference return
+rates differed by at most 2.38e−10 dB/s from 60 dB/s. The fixed
+17-frame loss missed by at least 27.09 dB/s on both longer routes.
+The pinned mapping provides path weights and lags. A separate host
+recurrence closes the loop. This checks two channels under orthogonal
+scattering for 50 ms, without any observed room decay.
+
+## Evidence and replay
+
+The [archived host and measurements](https://github.com/rl337/submediant/tree/da629b2f6738da1569032db806c2a3d307603385/scripts/ports)
+include the recipe, unchanged numerical baseline and candidate report.
+Use that revision for capture and host-specific timing. Use the
+[integrated acceptance stages](../../tests/fixtures/acceptance/ports)
+for automated replay once their shared bindings are registered.
+Run one stage per invocation of `PYTHONPATH=src:tests python -m acceptance run`
+with `taloneth_register_supports`, `taloneth_held_bridge`,
+`taloneth_plate_footprint` or `taloneth_wave_decay`. Replacing each
+provider with linear pins, one step, a blind derivative or lossless
+travel breaks the corresponding stage.
+
+The [frozen design](https://github.com/rl337/submediant/blob/da629b2f6738da1569032db806c2a3d307603385/docs/inspiration/luthier2-ports.md)
+had SHA-256 `e9168f858c06fa484a154e1a674edbbafa07bac1a6d0e18addbe4f4813a55843`.
+The baseline SHA-256 was `3f782992299e77bccf2ce5cfa797d7e4c26b7f23f3dfdc896ab52d7823d17ca2`.
+Both external numerical captures matched byte for byte in two processes.
+The pinned [source register](luthier2-sources.md#jaxdiffmodal) records
+rights and ancestry. Only numerical observations are retained.
+
+| Input or observation | SHA-256 |
+|---|---|
+| jaxdiffmodal excitations.py | `60b8cce0477e3b6c0ce8f9dd5a7e0c4ca74945f8d4e4a1889270222337689035` |
+| flamo scattering.py | `215f5982431f8045ad428dc878b26f8805c0763ad823f4e86fe1fff19bfca010` |
+| flamo utils.py | `48327474f51562d9377404708ac9b07250838524aa515eaf50a436a742cb8fd6` |
+| [Modal contacts](../../tests/fixtures/mechanics/modal_contacts.json) | `4b8948e26ce022affe17adb5e607506b3393e578467d017a2ec6b533485de9c1` |
+| [Delay scattering](../../tests/fixtures/mechanics/delay_scattering.json) | `5baaf894d2baec080ae4837eb3f8e574eb1e5fd8280219fbbf166a7670488105` |

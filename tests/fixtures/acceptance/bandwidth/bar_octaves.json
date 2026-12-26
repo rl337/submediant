@@ -1,0 +1,121 @@
+{
+  "id": "taloneth_bar_octaves",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep high bar resonances from sounding at the wrong octave",
+  "description": "Taloneth is deciding how to play the highest notes on a virtual xylophone. Some vibrations are too fast to reproduce at the output sample rate. Moving them down an octave would retain their strength but could add a false ringing pitch. He compares skipping them with repeatedly halving their frequencies and checks both against a faster simulation that removes unplayable energy before slowing the sample clock.",
+  "implementation": "Measure the hard rubber response kernels from StruckBarRenderer before contact filtering on four bars. Use the existing level-only response with its free-bar shape weights. Add each missing mode analytically at a halved frequency below 12 kHz, keeping participation and decay fixed.",
+  "control": "Project all four modes from 96 kHz onto frequencies below 12 kHz over one second. Repeat at 192 kHz. Freeze the native retained count, removed energy share and relative omission error in parts per million. Keep all modes on the lowest bar for a parity control.",
+  "validation": "Require the two projections to differ by at most 1% of reference norm. Check exact parity at the lowest pitch and strictly smaller relative waveform error for omission on each other bar. This tests synthetic modal kernels, without claiming that measured xylophones follow these exact frequencies.",
+  "sources": [
+    "src/submediant/struck_bar_response.py",
+    "src/submediant/mallet_response_graph.py",
+    "src/submediant/xylophone_runtime.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_octaves",
+      "with": {
+        "pitch": 78
+      },
+      "expect": {
+        "retained": {
+          "eq": 4
+        },
+        "convergence": {
+          "lte": 0.01
+        },
+        "removed_ppm": {
+          "eq": 6
+        },
+        "omit_ppm": {
+          "eq": 3397
+        },
+        "parity": {
+          "eq": true
+        },
+        "advantage": {
+          "eq": 0
+        }
+      }
+    },
+    {
+      "do": "compare_octaves",
+      "with": {
+        "pitch": 91
+      },
+      "expect": {
+        "retained": {
+          "eq": 3
+        },
+        "convergence": {
+          "lte": 0.01
+        },
+        "removed_ppm": {
+          "eq": 4264
+        },
+        "omit_ppm": {
+          "eq": 7395
+        },
+        "parity": {
+          "eq": false
+        },
+        "advantage": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "compare_octaves",
+      "with": {
+        "pitch": 100
+      },
+      "expect": {
+        "retained": {
+          "eq": 2
+        },
+        "convergence": {
+          "lte": 0.01
+        },
+        "removed_ppm": {
+          "eq": 4302
+        },
+        "omit_ppm": {
+          "eq": 9070
+        },
+        "parity": {
+          "eq": false
+        },
+        "advantage": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "compare_octaves",
+      "with": {
+        "pitch": 104
+      },
+      "expect": {
+        "retained": {
+          "eq": 2
+        },
+        "convergence": {
+          "lte": 0.01
+        },
+        "removed_ppm": {
+          "eq": 4335
+        },
+        "omit_ppm": {
+          "eq": 11746
+        },
+        "parity": {
+          "eq": false
+        },
+        "advantage": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

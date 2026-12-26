@@ -1,0 +1,83 @@
+{
+  "id": "taloneth_kit_balanced",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Repeat the kit preview with both run orders",
+  "description": "Taloneth wants a responsive drum kit preview when adjusting cymbal damping. A previous test accidentally used the same scratch buffer for both settings. He watches the block size during synthesis and reverses the order to check whether a smaller buffer preserves the ringing tail within two seconds.",
+  "implementation": "Use fresh 24 kHz sessions with a 4800-frame score and full release. Repeat full, reduced, reduced and full. Compare 2048 and 1024 frames on a kick and ride at two velocities.",
+  "control": "Check actual budgets, changed render IDs, unchanged gestures and live WAVs against frozen full renders and balanced trials. Compare the change between settings as well as entire PCM16 signals.",
+  "validation": "Require nonzero edits, whole error below 5% and edit error below 25%. Require exact PCM16 parity. All eight reduced sessions met the two-second gate on the recorded host. Live wall time is diagnostic only.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/luthier_compact_playback.py",
+    "src/submediant/percussion_preparation.py"
+  ],
+  "steps": [
+    {
+      "do": "balanced_sessions",
+      "with": {
+        "kind": "kit",
+        "pitch": 0,
+        "velocity": 0.45,
+        "values": [
+          0,
+          4
+        ],
+        "reduced": 1024
+      },
+      "expect": {
+        "full": {
+          "eq": 2048
+        },
+        "small": {
+          "eq": 1024
+        },
+        "pairs": {
+          "eq": 4
+        },
+        "slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "eq": 0
+        },
+        "edit_error": {
+          "eq": 0
+        }
+      }
+    },
+    {
+      "do": "balanced_sessions",
+      "with": {
+        "kind": "kit",
+        "pitch": 0,
+        "velocity": 0.7,
+        "values": [
+          0,
+          4
+        ],
+        "reduced": 1024
+      },
+      "expect": {
+        "full": {
+          "eq": 2048
+        },
+        "small": {
+          "eq": 1024
+        },
+        "pairs": {
+          "eq": 4
+        },
+        "slow": {
+          "eq": 0
+        },
+        "signal_error": {
+          "eq": 0
+        },
+        "edit_error": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

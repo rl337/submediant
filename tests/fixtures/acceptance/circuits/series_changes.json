@@ -1,0 +1,25 @@
+{
+  "id": "taloneth_series_changes",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Change several circuit values on the same sample",
+  "description": "Taloneth is testing an electronic instrument whose controls move together. The circuit remembers charge from the previous sound. If it calculates the next voltage using an old combined resistance, a player could hear a jump that depends on the order of software updates. He changes two resistors and a capacitor while charge remains, repeats every update order and compares the voltages and stored energy. This tells him whether a single gesture can safely change all three values at once.",
+  "implementation": "SeriesCircuit applies one batch to a SeriesLoad and passes the incident wave into the next frame. Replay both eight-frame drives at 48 kHz against independent chowdsp_wdf measurements of immediate and explicitly refreshed propagation.",
+  "control": "Check the initial charge by voltage division. Compare the two valid reference paths and all six orders. When the external parent update is omitted, every order must show over 1 Ω peak total impedance error and over 0.0001 V peak incident error.",
+  "validation": "Across 12 cases require both parent impedances within 1e-9 Ω, incident and reflected waves within 1e-12 V and capacitor energy within 1e-19 J. This checks the stated series topology with retained wave history. Work done moving the controls remains unmeasured.",
+  "sources": ["src/submediant/circuit_response.py"],
+  "steps": [
+    {
+      "do": "series_changes",
+      "with": {},
+      "expect": {
+        "cases": {"eq": 12},
+        "resistance_ohm": {"lte": 1e-9},
+        "wave_v": {"lte": 1e-12},
+        "energy_j": {"lte": 1e-19},
+        "stale_ohm": {"gt": 1},
+        "stale_v": {"gt": 0.0001}
+      }
+    }
+  ]
+}

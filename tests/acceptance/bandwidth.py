@@ -10,6 +10,7 @@ from submediant.component_model import RATE, require
 from submediant.filter_transfer import FilterTransfer, SpectrumPair
 from submediant.mallet_response_graph import RATIOS, ResponseParameters
 from submediant.piano_hammer import PianoHammer, forced_mode
+from submediant.spectral_distance import SpectralDistance
 from submediant.struck_bar_response import StruckBarRenderer, legacy_xylophone_response
 from submediant.xylophone_compiler import BEAM_ROOTS
 from submediant.xylophone_runtime import shape_weight
@@ -32,6 +33,15 @@ def signals(seed):
     return x, (smear, tail, -x)
 
 
+def ring(rate, hz, decay):
+    n = round(rate*decay)
+    age = np.arange(n)/rate
+    wave = np.sin(2*np.pi*age*hz)*1000**(-age/decay)
+    fade = int(np.ceil(.05*n))
+    wave[-fade:] *= np.linspace(1, 0, fade)
+    return wave
+
+
 def reference(parameters, pitch, factor):
     # Synthesize continuous modal motion first. Project a one-second record,
     # including the pre-response of the ideal zero-phase lowpass.
@@ -41,12 +51,8 @@ def reference(parameters, pitch, factor):
     for root, ratio, gain, decay in zip(BEAM_ROOTS, RATIOS, parameters.gains, parameters.t60_seconds):
         hz = fundamental*ratio
         require(hz < rate/2, 'Reference mode above bandwidth')
-        n = round(rate*decay)
-        age = np.arange(n)/rate
-        wave = np.sin(2*np.pi*age*hz)*1000**(-age/decay)
-        fade = int(np.ceil(.05*n))
-        wave[-fade:] *= np.linspace(1, 0, fade)
-        motion[:n] += parameters.level*gain*shape_weight(root, .37)*wave
+        wave = ring(rate, hz, decay)
+        motion[:len(wave)] += parameters.level*gain*shape_weight(root, .37)*wave
     spectrum = np.fft.rfft(motion)
     spectrum[RATE//2:] = 0
     projected = np.fft.irfft(spectrum)
@@ -89,7 +95,9 @@ def hammer_measure(sessions, factor, alternate):
 
 
 class BandwidthActions:
-    def __init__(self, sessions: HammerSessions, renderer: StruckBarRenderer, transfer: FilterTransfer):
+    def __init__(self, sessions: HammerSessions, renderer: StruckBarRenderer,
+                 transfer: FilterTransfer, distance: SpectralDistance):
+        self.distance = distance
         self.sessions, self.renderer, self.transfer = sessions, renderer, transfer
 
     def baseline_bar(self, pitch):
@@ -116,3 +124,68 @@ class BandwidthActions:
 
         errors = [self.transfer.errors(SpectrumPair.measure(power(x), power(y))) for y in variants]
         return x, variants, row, errors
+
+    def compare_budget(self, *, factor: int):
+        base, before = hammer_measure(self.sessions, factor, False)
+        trial, after = hammer_measure(self.sessions, factor, True)
+        require(len(trial) == len(base) and before['extra_bins'] == after['extra_bins'],
+                'Mismatched support')
+        return dict(budget=before['budget'], extra_bins=after['extra_bins'],
+                    delay_error=max(before['delay_error'], after['delay_error']),
+                    impulse_error=max(before['impulse_error'], after['impulse_error']),
+                    cut_loss=min(before['cut_loss'], after['cut_loss']),
+                    rejection_gain_db=before['stop_db']-after['stop_db'],
+                    ripple_db=after['ripple_db'],
+                    motion_db=20*np.log10(max(1e-15, norm(base-trial)/norm(base))),
+                    base_stop_millidb=round(1000*before['stop_db']),
+                    base_cut_ppm=round(1e6*before['cut_loss']))
+
+    def compare_octaves(self, *, pitch: int):
+        metrics, wave, existing, target = self.baseline_bar(pitch)
+        params = ResponseParameters('level-only')
+        # Keep folded additions analytical. One lands inside the renderer's
+        # guard band where EffectiveMode correctly prohibits playback.
+        trial = wave.copy()
+        for i in range(len(existing.modes), len(BEAM_ROOTS)):
+            frequency = 440*2**((pitch-69)/12)*RATIOS[i]
+            require(frequency >= RATE/2, 'Cannot fold a mode in the transition band')
+            while frequency >= RATE/2:
+                frequency *= .5
+            gain = params.level*params.gains[i]*shape_weight(BEAM_ROOTS[i], .37)
+            addition = ring(RATE, frequency, params.t60_seconds[i])
+            trial[:len(addition)] += gain*addition
+        return dict(retained=metrics['retained'], convergence=metrics['convergence'],
+                    removed_ppm=round(metrics['removed_share']*1e6),
+                    omit_ppm=round(metrics['omit_error']*1e6), parity=np.array_equal(wave, trial),
+                    fold_ppm=round(norm(trial-target)/norm(target)*1e6),
+                    advantage=(norm(trial-target)-norm(wave-target))/norm(target))
+
+    def localize_loss(self, *, seed: int):
+        x, variants, row, before = self.baseline_spectra(seed)
+        observed = []
+        for y in variants:
+            for start in (0, 1024):
+                stop = start+1024
+                scores = []
+                for n in row['sizes']:
+                    result = self.distance.compare(x[start:stop], y[start:stop], n)
+                    require(result.frames == 4096//n, 'Changed analysis support')
+                    scores.extend([result.linear, result.logarithmic])
+                observed.append(scores)
+        scores = np.array(observed)
+        return dict(reference_error=np.max(abs(scores-np.array(row['scores']))),
+                    observations=scores.size, smear_linear=min(scores[0, ::2]),
+                    tail_log=min(scores[3, 1::2]), unchanged=max(abs(scores[[1, 2, 4, 5]]).ravel()),
+                    sign_difference=norm(x-variants[2])/norm(x),
+                    smear_shape_ppm=round(before[0][0]*10000),
+                    tail_shape_ppm=round(before[1][0]*10000), tail_shape_percent=before[1][0])
+
+
+OBSERVATIONS = {
+    'compare_budget': ('budget', 'extra_bins', 'delay_error', 'impulse_error', 'cut_loss',
+                       'rejection_gain_db', 'ripple_db', 'motion_db', 'base_stop_millidb', 'base_cut_ppm'),
+    'compare_octaves': ('retained', 'convergence', 'removed_ppm', 'omit_ppm', 'parity',
+                        'fold_ppm', 'advantage'),
+    'localize_loss': ('reference_error', 'observations', 'smear_linear', 'tail_log', 'unchanged',
+                      'sign_difference', 'smear_shape_ppm', 'tail_shape_ppm', 'tail_shape_percent'),
+}

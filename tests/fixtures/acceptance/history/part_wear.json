@@ -1,0 +1,48 @@
+{
+  "id": "taloneth_part_wear",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep wear with the physical part",
+  "description": "Taloneth is comparing a worn guitar and a set of struck bars with new instruments. He needs a damaged part to sound the same when another player changes the order of events. Otherwise comparing two performances could mistake a change in the score for new damage. He reverses the requests and checks each type of wear separately.",
+  "implementation": "Resolve bar responses for MIDI 69 and 72 and render simultaneous open guitar courses 1 and 2. Sweep tuning, loss, exciter and structure plus guitar noise at zero, half and full severity using seed 17.",
+  "control": "Reverse requests and compare zero wear with seed 19. Exclude bar noise because there is no noise observation path.",
+  "validation": "Require exact repeat and zero-wear parity, and distinct results at all three levels within each domain.",
+  "sources": [
+    "src/submediant/luthier_strings.py",
+    "src/submediant/luthier_design.py",
+    "src/submediant/guitar_candidate.py"
+  ],
+  "steps": [
+    {
+      "do": "reorder_parts",
+      "with": {
+        "seed": 17,
+        "courses": [
+          1,
+          2
+        ],
+        "pitches": [
+          69,
+          72
+        ]
+      },
+      "expect": {
+        "guitar_cases": {
+          "eq": 15
+        },
+        "bar_cases": {
+          "eq": 12
+        },
+        "stable": {
+          "eq": true
+        },
+        "mint": {
+          "eq": true
+        },
+        "distinct": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 275 stages. New claims account for 3 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 294 stages. New claims account for 22 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -428,6 +428,86 @@ Require exactly three strict maxima between 2.5 and 1650 Hz at the analytical bi
 
 **Control** — Quarter-wave theory predicts odd multiples of 300 and 250 Hz. The P68a imposed pitches of 315 and 262.5 Hz must both miss the first peak.
 
+## Keep high bar resonances from sounding at the wrong octave
+
+Taloneth · [`taloneth_bar_octaves`](../../tests/fixtures/acceptance/bandwidth/bar_octaves.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding how to play the highest notes on a virtual xylophone. Some vibrations are too fast to reproduce at the output sample rate. Moving them down an octave would retain their strength but could add a false ringing pitch. He compares skipping them with repeatedly halving their frequencies and checks both against a faster simulation that removes unplayable energy before slowing the sample clock.
+
+### Implementation
+
+Measure the hard rubber response kernels from StruckBarRenderer before contact filtering on four bars. Use the existing level-only response with its free-bar shape weights. Add each missing mode analytically at a halved frequency below 12 kHz, keeping participation and decay fixed.
+
+[`struck_bar_response.py`](../../src/submediant/struck_bar_response.py) · [`mallet_response_graph.py`](../../src/submediant/mallet_response_graph.py) · [`xylophone_runtime.py`](../../src/submediant/xylophone_runtime.py)
+
+### Validation
+
+Require the two projections to differ by at most 1% of reference norm. Check exact parity at the lowest pitch and strictly smaller relative waveform error for omission on each other bar. This tests synthetic modal kernels, without claiming that measured xylophones follow these exact frequencies.
+
+**Control** — Project all four modes from 96 kHz onto frequencies below 12 kHz over one second. Repeat at 192 kHz. Freeze the native retained count, removed energy share and relative omission error in parts per million. Keep all modes on the lowest bar for a parity control.
+
+## Keep late hammer force after the contact solver stops
+
+Taloneth · [`taloneth_hammer_budget`](../../tests/fixtures/acceptance/bandwidth/hammer_budget.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is checking whether a simulated piano key receives the intended strike. The hammer calculation stops after a fixed time, but the filter that removes spurious high frequencies can still be releasing force. Cutting off those samples would make a slow strike weaker. He compares the complete and shortened impulses, then checks whether a sharper filter adds any extra delay or changes the simulated string motion.
+
+### Implementation
+
+Use HammerSessions to select the standard and equiripple HammerContact filters. At 55 Hz, normalized velocity 0.2, stiffness 1e8, exponent 2.8 and impedance 0.5 kg/s, retain the full convolution. Compute group delay with the bin average removed, stop response with it included and the relative signed difference in a 440 Hz mode over 100 ms.
+
+[`luthier_contact.py`](../../src/submediant/luthier_contact.py) · [`luthier_decimation.py`](../../src/submediant/luthier_decimation.py) · [`piano_hammer.py`](../../src/submediant/piano_hammer.py)
+
+### Validation
+
+Require both filters to emit sixteen extra frames, conserve impulse within relative error below 1e−12 and preserve eight frames of delay within 1e−8 frames. Require at least 6 dB rejection gain from 14 kHz up and at most 0.30 dB ripple through 8 kHz. The signed motion difference must exceed −120 dB relative to the standard response. This measures numerical change only. Human audibility remains untested.
+
+**Control** — Freeze the standard stop level in thousandths of a dB and the impulse fraction lost when cropped in parts per million. Test both filters against the unfiltered impulse. Cropping at frame 343 must remove over 0.01% even with the smaller loss.
+
+## Locate a missing decay even when the loud attack dominates
+
+Taloneth · [`taloneth_quiet_tail`](../../tests/fixtures/acceptance/bandwidth/quiet_tail.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing the start and end of a simulated percussion note. A loud strike can dominate a score for the whole note and hide the loss of a quiet decay. He needs to know which part of the instrument to revisit. He weakens just the tail of a synthetic test sound, blurs just the start of a separate copy and checks whether the measurements identify the affected interval each time.
+
+### Implementation
+
+Keep the whole-event FilterTransfer shape score in parts per million. Then use SpectralDistance separately on each half of a 2048-frame signal at 24 kHz with 64, 256 and 512 frame windows. Scale the reference tail by 1/1024. Use no realignment or gain fitting.
+
+[`spectral_distance.py`](../../src/submediant/spectral_distance.py) · [`filter_transfer.py`](../../src/submediant/filter_transfer.py)
+
+### Validation
+
+Require whole-event shape error below 1% for the weakened tail but natural-log tail error above 0.6 at every resolution. Require mean linear magnitude error above 0.01 for the blurred attack at every resolution. Check both seeds against frozen whole-event scores. The signals are controlled probes, not acoustic recordings.
+
+**Control** — Compare the attack with a two-sample average, halve the tail on a different copy and reverse polarity separately. Unaffected regions and the inverted copy must have zero magnitude difference. Keep the signed comparison to expose the polarity change.
+
+## Reproduce independent spectral distances on short and quiet sounds
+
+Taloneth · [`taloneth_spectral_windows`](../../tests/fixtures/acceptance/bandwidth/spectral_windows.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is choosing a measurement for comparing virtual instruments. A different window or a small change to the way silence is treated can change the apparent error in a quiet note. Before he relies on the measurement, he sends the same synthetic signals to a published analysis tool and to the local analyzer. He checks whether both agree on the beginning and the fading end of each sound.
+
+### Implementation
+
+Use SpectralDistance for periodic Hann transforms of 64, 256 and 512 frames with quarter hops and right padding. Compare linear and natural-log magnitude differences to the pinned Magenta DDSP SpectralLoss results in tests/fixtures/bandwidth/ddsp.json. Hold the second seed out of calibration.
+
+[`spectral_distance.py`](../../src/submediant/spectral_distance.py) · [`filter_transfer.py`](../../src/submediant/filter_transfer.py)
+
+### Validation
+
+For each seed require 36 observations and maximum absolute discrepancy at most 2e−5 from the float32 CPU reference. Check zero magnitude difference on unchanged regions and inverted polarity despite signed relative difference two. No perceptual agreement is inferred.
+
+**Control** — Check the source fixture hash and signed probe bytes. Compare the independently captured linear and log scores for a blurred attack, half-strength tail and polarity reversal on two separate 1024-sample intervals per seed.
+
 ## Locate quiet strike positions on a free bar
 
 Taloneth · [`taloneth_bar_nodes`](../../tests/fixtures/acceptance/body/bar_nodes.json) · [MOVE22 XK12 P38a — Play several mallets without impossible hand motion](../inspiration/luthier2-grip.md) · `luthier2_grip`
@@ -767,6 +847,66 @@ RosinContact warms under 1 N at 0.6 m/s for 400 ms, lifts for 10 or 480 ms, then
 Match all 16 archived S01 onsets. All eight torsional cases already have zero whole-frame error, leaving the proposed reduction inconclusive. Preserve the one-frame discrepancy at the cold boundary, zero force and displacement after lifting and cooling error within 1e−10.
 
 **Control** — Compare with the first frame ending at or after the intersection of the continuous sticking force and cooling cap. Snap roots within 1e−8 frame of an integer to that boundary. The cold 0.14 m/s zero-admittance crossing lies exactly on frame 15.
+
+## Preserve charge between two electronic hi-hat hits
+
+Taloneth · [`taloneth_paired_voltages`](../../tests/fixtures/acceptance/circuits/paired_voltages.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is evaluating a drum machine that changes its attack when a player repeats a hi-hat hit quickly. Its capacitors store charge, so the second electrical pulse can meet a different circuit even without physical cymbals touching. He compares pairs of unequal pulses with each pulse in a fresh circuit and observes the charge history and output voltage. He needs to know whether clearing the electronics at each hit would erase a real part of that response.
+
+### Implementation
+
+CapacitorBank advances three stored waves using four independent one-step unit responses of the WaveDigitalFilters hat resonator. Compare with its direct output and capacitor incident waves at 48 kHz. Follow 1 V with −0.375 or 0.625 V after 3, 11 or 23 frames. Reserve the positive second pulse and the longest gap as holdouts.
+
+[`circuit_response.py`](../../src/submediant/circuit_response.py)
+
+### Validation
+
+Require state, output and superposition errors within 5e-5 V for six pulse pairs and their isolated controls across 510 frames. The measured linear transition applies only to this fixed circuit. This cannot establish acoustic cymbal behavior.
+
+**Control** — Check the sum of two isolated external traces against each paired run. Require each retained pair to differ from the fresh second pulse by over 0.0001 V in both peak state difference and peak output difference from the second strike onward.
+
+## Check which organ signals each stereo channel selects
+
+Taloneth · [`taloneth_scanner_grid`](../../tests/fixtures/acceptance/circuits/scanner_grid.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to understand how a virtual organ makes a sustained note seem to move across the stereo field. Its scanner blends nine signals taken from different points along an electrical circuit. A shared sweep on both channels could erase that movement even if the signal level stays correct. He measures the fraction of each signal sent left and right as the scanner turns. This lets him check the electrical motion before introducing a rotating speaker.
+
+### Implementation
+
+TapScanner folds opposite phase sweeps over nine positions. Compare the two sets of linear blend weights with BYOD scanner functions evaluated at 14 of the 1024 table nodes, including the endpoints and changes in direction.
+
+[`circuit_response.py`](../../src/submediant/circuit_response.py)
+
+### Validation
+
+Require every dimensionless tap weight and both channel sums against unity within 3e-6 across all 14 positions. This covers discrete node selection only. Filtering, interpolation between nodes and rotating radiation remain separate questions.
+
+**Control** — Copy the left phase to the right. Require a weight error above 0.5 both on the even-indexed development nodes and the odd-indexed holdouts.
+
+## Change several circuit values on the same sample
+
+Taloneth · [`taloneth_series_changes`](../../tests/fixtures/acceptance/circuits/series_changes.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is testing an electronic instrument whose controls move together. The circuit remembers charge from the previous sound. If it calculates the next voltage using an old combined resistance, a player could hear a jump that depends on the order of software updates. He changes two resistors and a capacitor while charge remains, repeats every update order and compares the voltages and stored energy. This tells him whether a single gesture can safely change all three values at once.
+
+### Implementation
+
+SeriesCircuit applies one batch to a SeriesLoad and passes the incident wave into the next frame. Replay both eight-frame drives at 48 kHz against independent chowdsp_wdf measurements of immediate and explicitly refreshed propagation.
+
+[`circuit_response.py`](../../src/submediant/circuit_response.py)
+
+### Validation
+
+Across 12 cases require both parent impedances within 1e-9 Ω, incident and reflected waves within 1e-12 V and capacitor energy within 1e-19 J. This checks the stated series topology with retained wave history. Work done moving the controls remains unmeasured.
+
+**Control** — Check the initial charge by voltage division. Compare the two valid reference paths and all six orders. When the external parent update is omitted, every order must show over 1 Ω peak total impedance error and over 0.0001 V peak incident error.
 
 ## Distinguish a broad strike from a point impulse
 
@@ -2468,6 +2608,166 @@ Preserve the RE09 refutation across 96 pairs. Match all signed errors and primar
 
 **Control** — Use matched output interpolation, the previous paired-delay prediction and the separate-power correction alone. Compare each signed forecast error with the archived solver at dec7828 in seed then ramp order. Each triple gives 5%, 10% and 20% errors in microseconds, positive for late starts.
 
+## Recover both sides of a mechanical contact
+
+Taloneth · [`taloneth_attachment_record`](../../tests/fixtures/acceptance/history/attachment_record.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is repeating a soundboard test after moving the bridge. A recording of the final note cannot tell him which part supplied a push or whether the material changed. He saves the directed connection and its force history so he can replay the same load and recognize a different setup.
+
+### Implementation
+
+Serialize a spruce bridge-to-board attachment with three samples at 24 kHz, then reconstruct both nodal loads.
+
+[`contact_history.py`](../../src/submediant/contact_history.py)
+
+### Validation
+
+Require exact recovery of 0, 2 and −1 N at the receiver and opposite loads at the donor. All four records need different identities.
+
+**Control** — Reverse the endpoints, substitute steel and reverse the signed force sequence separately.
+
+## Tell a returning flute wave from the outgoing breath
+
+Taloneth · [`taloneth_bore_direction`](../../tests/fixtures/acceptance/history/bore_direction.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is investigating why a flute note sometimes starts late. Pressure near the player combines sound traveling down the tube and sound coming back. If the measurement mistakes a departing pulse for an echo, a timing correction might respond to the wrong event. He tests known pulses before drawing conclusions from a played note.
+
+### Implementation
+
+Average adjacent pressures at both ends of each tick on a staggered grid and combine them with signed volume flow. Use 288 ticks at 48 kHz, 19 mm bore, Courant 0.975 and pulse centers at 70 and 110.
+
+[`wind_feedback.py`](../../src/submediant/wind_feedback.py)
+
+### Validation
+
+Require correct peak ticks and at most 0.005 Pa error. Preserve failure on every five-sample width with error above 0.005 Pa and success at width 20. Reversing flow must miss by over 0.5 Pa.
+
+**Control** — Compare each direction with analytic Gaussian waves including no reflection, inversion and incoming only. Reverse the flow sign as a negative control.
+
+## Repeat the kit preview with both run orders
+
+Taloneth · [`taloneth_kit_balanced`](../../tests/fixtures/acceptance/history/kit_balanced.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a responsive drum kit preview when adjusting cymbal damping. A previous test accidentally used the same scratch buffer for both settings. He watches the block size during synthesis and reverses the order to check whether a smaller buffer preserves the ringing tail within two seconds.
+
+### Implementation
+
+Use fresh 24 kHz sessions with a 4800-frame score and full release. Repeat full, reduced, reduced and full. Compare 2048 and 1024 frames on a kick and ride at two velocities.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`luthier_compact_playback.py`](../../src/submediant/luthier_compact_playback.py) · [`percussion_preparation.py`](../../src/submediant/percussion_preparation.py)
+
+### Validation
+
+Require nonzero edits, whole error below 5% and edit error below 25%. Require exact PCM16 parity. All eight reduced sessions met the two-second gate on the recorded host. Live wall time is diagnostic only.
+
+**Control** — Check actual budgets, changed render IDs, unchanged gestures and live WAVs against frozen full renders and balanced trials. Compare the change between settings as well as entire PCM16 signals.
+
+## Let a silent resonator keep moving until reassignment
+
+Taloneth · [`taloneth_muted_loop`](../../tests/fixtures/acceptance/history/muted_loop.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is testing a bank of virtual strings. Turning down a string should let its vibration decay in time with the others. Reusing that voice for a new note at the same pitch should clear the old vibration without making the next pitch bend jump. He listens through a simulated mute and tracks the first bend after reassignment.
+
+### Implementation
+
+Drive a three-frame delay with one unit impulse and feedback 0.8, mute frames 2 through 5 and reassign at three frames before bending to five.
+
+[`contact_history.py`](../../src/submediant/contact_history.py)
+
+### Validation
+
+Require waveform and silence errors below 1e−12. Detect the paused loop and require delays of 3.5, 4, 4.5 and 5 ticks.
+
+**Control** — Check echoes at ticks 3, 6 and 9 against powers of 0.8 and compare with deliberately paused mechanics.
+
+## Keep wear with the physical part
+
+Taloneth · [`taloneth_part_wear`](../../tests/fixtures/acceptance/history/part_wear.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing a worn guitar and a set of struck bars with new instruments. He needs a damaged part to sound the same when another player changes the order of events. Otherwise comparing two performances could mistake a change in the score for new damage. He reverses the requests and checks each type of wear separately.
+
+### Implementation
+
+Resolve bar responses for MIDI 69 and 72 and render simultaneous open guitar courses 1 and 2. Sweep tuning, loss, exciter and structure plus guitar noise at zero, half and full severity using seed 17.
+
+[`luthier_strings.py`](../../src/submediant/luthier_strings.py) · [`luthier_design.py`](../../src/submediant/luthier_design.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py)
+
+### Validation
+
+Require exact repeat and zero-wear parity, and distinct results at all three levels within each domain.
+
+**Control** — Reverse requests and compare zero wear with seed 19. Exclude bar noise because there is no noise observation path.
+
+## Repeat the piano preview with both run orders
+
+Taloneth · [`taloneth_piano_balanced`](../../tests/fixtures/acceptance/history/piano_balanced.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to compare piano damping changes while he edits. Reducing the number of partials can alter the sound yet leave the expensive soundboard work unchanged. He tries both orders on two keys to see whether the reduced model reliably responds within two seconds.
+
+### Implementation
+
+Use fresh 24 kHz sessions with a 4800-frame score and full release. Repeat full, reduced, reduced and full. Compare 18 and 16 partial slots on two keys.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py)
+
+### Validation
+
+Require nonzero edits, whole error below 5% and edit error below 25%. All eight reduced sessions exceeded two seconds on the recorded host. Live wall time is diagnostic only.
+
+**Control** — Check actual budgets, changed render IDs, unchanged gestures and live WAVs against frozen full renders and balanced trials. Compare the change between settings as well as entire PCM16 signals.
+
+## Find where piano preview time goes
+
+Taloneth · [`taloneth_piano_stages`](../../tests/fixtures/acceptance/history/piano_stages.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth needs to hear the effect of piano edits quickly. Removing high partials changes the sound and might save little time if another part of the calculation dominates. He measures the work of the hammer, wires, sympathetic strings and radiating board before choosing where to optimize.
+
+### Implementation
+
+Time complete 18-slot gestures at velocity 0.45 with 0.009 damping. Subtract nested hammer time from wire time. Include route selection and receiver work in sympathy and the board kernel in radiation.
+
+[`piano_action.py`](../../src/submediant/piano_action.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py) · [`equipment_studio.py`](../../src/submediant/equipment_studio.py)
+
+### Validation
+
+Require nonzero stage coverage and exact WAV agreement. Preserve both archived radiation wins per key and zero wire wins.
+
+**Control** — Compare uninstrumented, measured, measured and uninstrumented renders at each pitch. Check archived WAVs against live measured renders and keep live time diagnostic.
+
+## Change wear while a string is still moving
+
+Taloneth · [`taloneth_wear_transition`](../../tests/fixtures/acceptance/history/wear_transition.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to audition a change in a virtual guitar while it rings. A click at the change could be mistaken for the effect of a worn part. He compares a gradual change with a direct splice both after one pluck and while a prescribed load is still acting.
+
+### Implementation
+
+Render open course 1 for 4800 held frames at 24 kHz and velocity 0.45. Apply full severity at frame 720 with a 480-frame cosine blend. Drive the two endpoint responses at 1/48 per tick for 1200 frames.
+
+[`luthier_fault.py`](../../src/submediant/luthier_fault.py) · [`luthier_strings.py`](../../src/submediant/luthier_strings.py) · [`contact_history.py`](../../src/submediant/contact_history.py)
+
+### Validation
+
+Require numerical agreement within 1e−12. Preserve the refutation. All maintained loads improved, but a single pluck improved only for structure and noise. The two histories do not model a changing nonlinear contact.
+
+**Control** — Compare against the abrupt endpoint difference and an independent sine-squared envelope, running sums and 127-frame blocks. Measure the peak contribution of changing the blend, excluding ordinary vibration.
+
 ## Compare soft and hard mallets on a flexible bar
 
 Taloneth · [`taloneth_moving_mallet`](../../tests/fixtures/acceptance/impact/moving_mallet.json) · [HIT02 — Change the hardness of a mallet](../inspiration/luthier2-mallet.md) · `luthier2_mallet`
@@ -3747,6 +4047,86 @@ FingerMotion uses leading sinusoidal strain and retains the bending stiffness of
 Require positive shifts within 1e-5 cent of quadrature, lower total error than fixed tension and both ratios within 0.01 of four. This is an instantaneous estimate and does not measure decay or perceived pitch.
 
 **Control** — Numerically integrate sinusoidal arc length and apply core area and Young’s modulus to estimate the frequency change independently. Fixed tension predicts zero cents.
+
+## Preserve pitch and timing while high and low strings ring together
+
+Taloneth · [`taloneth_held_bridge`](../../tests/fixtures/acceptance/ports/held_bridge.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is checking a virtual soundboard that carries low and high notes at the same time. Updating the motion just once per audio sample can make the high note go flat even when the bass sounds steady. He applies the same short pushes to three strings and compares how their vibrations line up as they fade. He wants to know if smaller internal time steps keep the high note in tune without adding energy or changing the sound when the computer divides the performance into different chunks.
+
+### Implementation
+
+Advance one 13-mode body at 24 kHz with MidpointBridge, four HeldMidpoint subdivisions and the exact BridgeSolver transition. Hold forces through each frame. Measure pitch from transition poles and driven peaks, phase from signed velocity, and work from force times displacement.
+
+[`luthier_bridge.py`](../../src/submediant/luthier_bridge.py) · [`string_response.py`](../../src/submediant/string_response.py) · [`modal_ports.py`](../../src/submediant/modal_ports.py)
+
+### Validation
+
+Require exact drift below 1e−6 Hz and one-step drift above 1 Hz. Four substeps must reduce maximum pole and phase errors at least fourfold. Bound unexplained gain and baseline work differences by 1e−10 J. Preserve positive injected work and a smaller peak shift on the 0.25 Hz scan. This is a numerical control on held forces.
+
+**Control** — Compare the exact transition with independent continuous generator eigenvalues. Retain the original one-step and exact work totals. Run the same 768-frame history in blocks of one and 37 with exact state equality.
+
+## Distinguish a wider strike from a change to the instrument
+
+Taloneth · [`taloneth_plate_footprint`](../../tests/fixtures/acceptance/ports/plate_footprint.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is designing a virtual metal plate for a percussionist. A broad mallet can make the plate sound darker because it pushes on neighboring regions that would otherwise vibrate in opposite directions. He wants a player to be able to change that color without retuning the instrument. He moves two widths of contact across the same plate and checks which vibrations the same total force excites and how sensitive they are to a small shift of the strike.
+
+### Implementation
+
+PlateContact distributes one newton across circular cosine patches of diameter 45 and 115 mm on a 400 by 300 mm plate. Project onto three fixed sine patterns and differentiate the normalized force with respect to horizontal position.
+
+[`modal_ports.py`](../../src/submediant/modal_ports.py)
+
+### Validation
+
+Require projection errors within 1e−11 N and total force errors within 1e−12 N. Bound derivative and difference-step errors by 1e−5 N/m. The wide strike must retain at most 80% of the absolute (8,6) response at both centers. This test isolates excitation and leaves geometric nonlinearities disabled.
+
+**Control** — Use jaxdiffmodal contact weights with centered differences at 1 and 0.5 µm at both centers including an unseen position. A position-independent derivative must miss by over 1 N/m on each contact.
+
+## Decide which bridge details to keep when simplifying a keyboard
+
+Taloneth · [`taloneth_register_supports`](../../tests/fixtures/acceptance/ports/register_supports.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a virtual keyboard in which striking two strings can set a third ringing through the wooden bridge. A faster preview might use fewer places where the bridge touches the board, or keep fewer patterns of board vibration. A quiet high string could lose nearly all of its response without much change in the overall chord. He drives the same pairs at three pitch ranges and listens through a simulated sensor on the third string, checking both directions of motion to decide which simplification risks losing that interaction.
+
+### Implementation
+
+BridgeAssembler crosses 64 and nine linear pins with all 13 modes and a ten-mode BridgeSolver preview. Apply simultaneous unit forces a quarter cycle apart at ports 0 and 3 and compare the complex response at 4 and 5. Separately test nine MomentBridge pins in the full basis.
+
+[`luthier_bridge.py`](../../src/submediant/luthier_bridge.py) · [`luthier_sparse_bridge.py`](../../src/submediant/luthier_sparse_bridge.py)
+
+### Validation
+
+Require relative agreement within 1e−6 on each dense norm and absolute agreement within 1e−6 on each frozen relative error. Keep cubic relative L2 error within 2% in every register. Preserve the refutation of greater loss from pruning by requiring both pruning minus thinning differences below zero. Performance is a separate host benchmark. Lower traced allocation did not guarantee faster assembly.
+
+**Control** — Keep the original full dense response norm and the error of nine linear pins. Recompute both for each register. Compare the effect of changing only pin count with the effect of changing only the retained basis, both before and after the other reduction.
+
+## Keep the loss per second steady when a sound path grows longer
+
+Taloneth · [`taloneth_wave_decay`](../../tests/fixtures/acceptance/ports/wave_decay.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is tuning the fading echoes around a simulated instrument. If the model removes the same amount of energy at each reflection, longer paths can keep ringing simply because they meet the wall less often. He needs to separate the effect of travel time from the way the returning waves mix. He sends one pulse down two paths, lengthens both and changes the mixing angle, then compares the remaining energy at equal times before choosing a loss model.
+
+### Implementation
+
+DelayLattice compares a lossless impulse and a 60 dB/s decay at 24 kHz. Use delays of 17 and 23 samples, then 31 and 43. Rotate by zero and 0.61 radians. Track total stored wave energy over 1200 frames.
+
+[`modal_ports.py`](../../src/submediant/modal_ports.py)
+
+### Validation
+
+Require absolute normalized wave and energy errors within 1e−10 and reference decay-rate error within 1e−6 dB/s. These are passive network measurements, independent of room geometry.
+
+**Control** — Close four pairs of pinned flamo impulse matrices in a separate recurrence. Compare the active returns above 1e−5 lossless amplitude with the theoretical decay. Using the same 17-sample loss on longer paths must miss by over 1 dB/s.
 
 ## Recognize previously tested marimba and xylophone notes
 

@@ -1,0 +1,56 @@
+{
+  "id": "taloneth_spectral_windows",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Reproduce independent spectral distances on short and quiet sounds",
+  "description": "Taloneth is choosing a measurement for comparing virtual instruments. A different window or a small change to the way silence is treated can change the apparent error in a quiet note. Before he relies on the measurement, he sends the same synthetic signals to a published analysis tool and to the local analyzer. He checks whether both agree on the beginning and the fading end of each sound.",
+  "implementation": "Use SpectralDistance for periodic Hann transforms of 64, 256 and 512 frames with quarter hops and right padding. Compare linear and natural-log magnitude differences to the pinned Magenta DDSP SpectralLoss results in tests/fixtures/bandwidth/ddsp.json. Hold the second seed out of calibration.",
+  "control": "Check the source fixture hash and signed probe bytes. Compare the independently captured linear and log scores for a blurred attack, half-strength tail and polarity reversal on two separate 1024-sample intervals per seed.",
+  "validation": "For each seed require 36 observations and maximum absolute discrepancy at most 2e−5 from the float32 CPU reference. Check zero magnitude difference on unchanged regions and inverted polarity despite signed relative difference two. No perceptual agreement is inferred.",
+  "sources": [
+    "src/submediant/spectral_distance.py",
+    "src/submediant/filter_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "localize_loss",
+      "with": {
+        "seed": 17
+      },
+      "expect": {
+        "reference_error": {
+          "lte": 2e-05
+        },
+        "observations": {
+          "eq": 36
+        },
+        "unchanged": {
+          "eq": 0
+        },
+        "sign_difference": {
+          "eq": 2
+        }
+      }
+    },
+    {
+      "do": "localize_loss",
+      "with": {
+        "seed": 91
+      },
+      "expect": {
+        "reference_error": {
+          "lte": 2e-05
+        },
+        "observations": {
+          "eq": 36
+        },
+        "unchanged": {
+          "eq": 0
+        },
+        "sign_difference": {
+          "eq": 2
+        }
+      }
+    }
+  ]
+}

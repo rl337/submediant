@@ -1,0 +1,191 @@
+{
+  "id": "taloneth_bore_direction",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Tell a returning flute wave from the outgoing breath",
+  "description": "Taloneth is investigating why a flute note sometimes starts late. Pressure near the player combines sound traveling down the tube and sound coming back. If the measurement mistakes a departing pulse for an echo, a timing correction might respond to the wrong event. He tests known pulses before drawing conclusions from a played note.",
+  "implementation": "Average adjacent pressures at both ends of each tick on a staggered grid and combine them with signed volume flow. Use 288 ticks at 48 kHz, 19 mm bore, Courant 0.975 and pulse centers at 70 and 110.",
+  "control": "Compare each direction with analytic Gaussian waves including no reflection, inversion and incoming only. Reverse the flow sign as a negative control.",
+  "validation": "Require correct peak ticks and at most 0.005 Pa error. Preserve failure on every five-sample width with error above 0.005 Pa and success at width 20. Reversing flow must miss by over 0.5 Pa.",
+  "sources": [
+    "src/submediant/wind_feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "split_pulse",
+      "with": {
+        "width": 5,
+        "outgoing": 1.0,
+        "reflection": 0.0
+      },
+      "expect": {
+        "lag": {
+          "eq": 0
+        },
+        "passes": {
+          "eq": false
+        },
+        "peak_error": {
+          "gt": 0.005
+        },
+        "reversed_error": {
+          "gt": 0.5
+        }
+      }
+    },
+    {
+      "do": "split_pulse",
+      "with": {
+        "width": 5,
+        "outgoing": 1.0,
+        "reflection": 0.75
+      },
+      "expect": {
+        "lag": {
+          "eq": 0
+        },
+        "passes": {
+          "eq": false
+        },
+        "peak_error": {
+          "gt": 0.005
+        },
+        "reversed_error": {
+          "gt": 0.5
+        }
+      }
+    },
+    {
+      "do": "split_pulse",
+      "with": {
+        "width": 5,
+        "outgoing": 1.0,
+        "reflection": -1.0
+      },
+      "expect": {
+        "lag": {
+          "eq": 0
+        },
+        "passes": {
+          "eq": false
+        },
+        "peak_error": {
+          "gt": 0.005
+        },
+        "reversed_error": {
+          "gt": 0.5
+        }
+      }
+    },
+    {
+      "do": "split_pulse",
+      "with": {
+        "width": 5,
+        "outgoing": 0.0,
+        "reflection": 1.0
+      },
+      "expect": {
+        "lag": {
+          "eq": 0
+        },
+        "passes": {
+          "eq": false
+        },
+        "peak_error": {
+          "gt": 0.005
+        },
+        "reversed_error": {
+          "gt": 0.5
+        }
+      }
+    },
+    {
+      "do": "split_pulse",
+      "with": {
+        "width": 20,
+        "outgoing": 1.0,
+        "reflection": 0.0
+      },
+      "expect": {
+        "lag": {
+          "eq": 0
+        },
+        "passes": {
+          "eq": true
+        },
+        "peak_error": {
+          "lte": 0.005
+        },
+        "reversed_error": {
+          "gt": 0.5
+        }
+      }
+    },
+    {
+      "do": "split_pulse",
+      "with": {
+        "width": 20,
+        "outgoing": 1.0,
+        "reflection": 0.75
+      },
+      "expect": {
+        "lag": {
+          "eq": 0
+        },
+        "passes": {
+          "eq": true
+        },
+        "peak_error": {
+          "lte": 0.005
+        },
+        "reversed_error": {
+          "gt": 0.5
+        }
+      }
+    },
+    {
+      "do": "split_pulse",
+      "with": {
+        "width": 20,
+        "outgoing": 1.0,
+        "reflection": -1.0
+      },
+      "expect": {
+        "lag": {
+          "eq": 0
+        },
+        "passes": {
+          "eq": true
+        },
+        "peak_error": {
+          "lte": 0.005
+        },
+        "reversed_error": {
+          "gt": 0.5
+        }
+      }
+    },
+    {
+      "do": "split_pulse",
+      "with": {
+        "width": 20,
+        "outgoing": 0.0,
+        "reflection": 1.0
+      },
+      "expect": {
+        "lag": {
+          "eq": 0
+        },
+        "passes": {
+          "eq": true
+        },
+        "peak_error": {
+          "lte": 0.005
+        },
+        "reversed_error": {
+          "gt": 0.5
+        }
+      }
+    }
+  ]
+}

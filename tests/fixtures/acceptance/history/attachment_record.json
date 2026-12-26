@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_attachment_record",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Recover both sides of a mechanical contact",
+  "description": "Taloneth is repeating a soundboard test after moving the bridge. A recording of the final note cannot tell him which part supplied a push or whether the material changed. He saves the directed connection and its force history so he can replay the same load and recognize a different setup.",
+  "implementation": "Serialize a spruce bridge-to-board attachment with three samples at 24 kHz, then reconstruct both nodal loads.",
+  "control": "Reverse the endpoints, substitute steel and reverse the signed force sequence separately.",
+  "validation": "Require exact recovery of 0, 2 and −1 N at the receiver and opposite loads at the donor. All four records need different identities.",
+  "sources": [
+    "src/submediant/contact_history.py"
+  ],
+  "steps": [
+    {
+      "do": "replay_attachment",
+      "with": {
+        "forces": [
+          0.0,
+          2.0,
+          -1.0
+        ]
+      },
+      "expect": {
+        "replayed": {
+          "eq": true
+        },
+        "identities": {
+          "eq": 4
+        },
+        "reversed": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

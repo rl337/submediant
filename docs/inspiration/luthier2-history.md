@@ -56,3 +56,16 @@ Independent references for P01b assign negative force to the donor
 and positive to the receiver. For P51a a linear three-tick recurrence
 puts 1, 0.8 and 0.64 at ticks 3, 6 and 9 before applying the mute.
 Verify that an unconsumed reset would jump to five on the first bend.
+
+### RE31 protocol after P03b
+
+[RE06](luthier2-minimax.md) already provides the missing offline
+bounded switch. Retest P03b once on both excitations in every domain
+at 720, with 721 and 911 as additional switch positions. Keep span
+480, first sample unchanged, last weight one, monotone increments
+bounded by 1/120 within 1e−14. Predict strictly smaller switch
+contribution than the abrupt splice for every comparison and no
+increase over the cosine peak above 1e−14. Require the independent
+capacity bound at the measured optimum to reach one within 1e−9
+and to miss at 99% of that peak. Save abrupt and cosine observations
+before applying the bounded law. No claim about real-time operation.

@@ -1,0 +1,152 @@
+{
+  "id": "taloneth_wear_transition",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Change wear while a string is still moving",
+  "description": "Taloneth wants to audition a change in a virtual guitar while it rings. A click at the change could be mistaken for the effect of a worn part. He compares a gradual change with a direct splice both after one pluck and while a prescribed load is still acting.",
+  "implementation": "Render open course 1 for 4800 held frames at 24 kHz and velocity 0.45. Apply full severity at frame 720 with a 480-frame cosine blend. Drive the two endpoint responses at 1/48 per tick for 1200 frames.",
+  "control": "Compare against the abrupt endpoint difference and an independent sine-squared envelope, running sums and 127-frame blocks. Measure the peak contribution of changing the blend, excluding ordinary vibration.",
+  "validation": "Require numerical agreement within 1e−12. Preserve the refutation. All maintained loads improved, but a single pluck improved only for structure and noise. The two histories do not model a changing nonlinear contact.",
+  "sources": [
+    "src/submediant/luthier_fault.py",
+    "src/submediant/luthier_strings.py",
+    "src/submediant/contact_history.py"
+  ],
+  "steps": [
+    {
+      "do": "switch_load",
+      "with": {
+        "domain": "tuning",
+        "start": 720,
+        "span": 480,
+        "expected_splice": 2.361180556456657e-06,
+        "expected_driven": 7.353848192477065e-05
+      },
+      "expect": {
+        "improved": {
+          "eq": false
+        },
+        "loaded_improved": {
+          "eq": true
+        },
+        "pluck_improved": {
+          "eq": false
+        },
+        "error": {
+          "lte": 1e-12
+        },
+        "baseline_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "switch_load",
+      "with": {
+        "domain": "loss",
+        "start": 720,
+        "span": 480,
+        "expected_splice": 7.953235834152752e-07,
+        "expected_driven": 3.068359687921629e-05
+      },
+      "expect": {
+        "improved": {
+          "eq": false
+        },
+        "loaded_improved": {
+          "eq": true
+        },
+        "pluck_improved": {
+          "eq": false
+        },
+        "error": {
+          "lte": 1e-12
+        },
+        "baseline_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "switch_load",
+      "with": {
+        "domain": "exciter",
+        "start": 720,
+        "span": 480,
+        "expected_splice": 3.1737200748031147e-06,
+        "expected_driven": 0.00014051298950694575
+      },
+      "expect": {
+        "improved": {
+          "eq": false
+        },
+        "loaded_improved": {
+          "eq": true
+        },
+        "pluck_improved": {
+          "eq": false
+        },
+        "error": {
+          "lte": 1e-12
+        },
+        "baseline_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "switch_load",
+      "with": {
+        "domain": "structure",
+        "start": 720,
+        "span": 480,
+        "expected_splice": 1.6416057957257849e-09,
+        "expected_driven": 2.946850556975744e-09
+      },
+      "expect": {
+        "improved": {
+          "eq": true
+        },
+        "loaded_improved": {
+          "eq": true
+        },
+        "pluck_improved": {
+          "eq": true
+        },
+        "error": {
+          "lte": 1e-12
+        },
+        "baseline_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "switch_load",
+      "with": {
+        "domain": "noise",
+        "start": 720,
+        "span": 480,
+        "expected_splice": 2.3509560386108768e-09,
+        "expected_driven": 1.7514151049585758e-09
+      },
+      "expect": {
+        "improved": {
+          "eq": true
+        },
+        "loaded_improved": {
+          "eq": true
+        },
+        "pluck_improved": {
+          "eq": true
+        },
+        "error": {
+          "lte": 1e-12
+        },
+        "baseline_error": {
+          "lte": 1e-12
+        }
+      }
+    }
+  ]
+}

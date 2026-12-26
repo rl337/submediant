@@ -1,0 +1,57 @@
+{
+  "id": "taloneth_piano_stages",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Find where piano preview time goes",
+  "description": "Taloneth needs to hear the effect of piano edits quickly. Removing high partials changes the sound and might save little time if another part of the calculation dominates. He measures the work of the hammer, wires, sympathetic strings and radiating board before choosing where to optimize.",
+  "implementation": "Time complete 18-slot gestures at velocity 0.45 with 0.009 damping. Subtract nested hammer time from wire time. Include route selection and receiver work in sympathy and the board kernel in radiation.",
+  "control": "Compare uninstrumented, measured, measured and uninstrumented renders at each pitch. Check archived WAVs against live measured renders and keep live time diagnostic.",
+  "validation": "Require nonzero stage coverage and exact WAV agreement. Preserve both archived radiation wins per key and zero wire wins.",
+  "sources": [
+    "src/submediant/piano_action.py",
+    "src/submediant/piano_equipment.py",
+    "src/submediant/equipment_studio.py"
+  ],
+  "steps": [
+    {
+      "do": "profile_piano",
+      "with": {
+        "pitch": 60
+      },
+      "expect": {
+        "wire_wins": {
+          "eq": 0
+        },
+        "radiation_wins": {
+          "eq": 2
+        },
+        "same_audio": {
+          "eq": true
+        },
+        "covered": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "profile_piano",
+      "with": {
+        "pitch": 67
+      },
+      "expect": {
+        "wire_wins": {
+          "eq": 0
+        },
+        "radiation_wins": {
+          "eq": 2
+        },
+        "same_audio": {
+          "eq": true
+        },
+        "covered": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

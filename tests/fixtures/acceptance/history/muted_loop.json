@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_muted_loop",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Let a silent resonator keep moving until reassignment",
+  "description": "Taloneth is testing a bank of virtual strings. Turning down a string should let its vibration decay in time with the others. Reusing that voice for a new note at the same pitch should clear the old vibration without making the next pitch bend jump. He listens through a simulated mute and tracks the first bend after reassignment.",
+  "implementation": "Drive a three-frame delay with one unit impulse and feedback 0.8, mute frames 2 through 5 and reassign at three frames before bending to five.",
+  "control": "Check echoes at ticks 3, 6 and 9 against powers of 0.8 and compare with deliberately paused mechanics.",
+  "validation": "Require waveform and silence errors below 1e−12. Detect the paused loop and require delays of 3.5, 4, 4.5 and 5 ticks.",
+  "sources": [
+    "src/submediant/contact_history.py"
+  ],
+  "steps": [
+    {
+      "do": "mute_and_bend",
+      "with": {
+        "feedback": 0.8
+      },
+      "expect": {
+        "error": {
+          "lt": 1e-12
+        },
+        "frozen_error": {
+          "gt": 0.5
+        },
+        "reset_error": {
+          "lt": 1e-12
+        },
+        "bend_error": {
+          "lt": 1e-12
+        }
+      }
+    }
+  ]
+}

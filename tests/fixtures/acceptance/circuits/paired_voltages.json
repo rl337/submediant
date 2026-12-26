@@ -1,0 +1,26 @@
+{
+  "id": "taloneth_paired_voltages",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Preserve charge between two electronic hi-hat hits",
+  "description": "Taloneth is evaluating a drum machine that changes its attack when a player repeats a hi-hat hit quickly. Its capacitors store charge, so the second electrical pulse can meet a different circuit even without physical cymbals touching. He compares pairs of unequal pulses with each pulse in a fresh circuit and observes the charge history and output voltage. He needs to know whether clearing the electronics at each hit would erase a real part of that response.",
+  "implementation": "CapacitorBank advances three stored waves using four independent one-step unit responses of the WaveDigitalFilters hat resonator. Compare with its direct output and capacitor incident waves at 48 kHz. Follow 1 V with −0.375 or 0.625 V after 3, 11 or 23 frames. Reserve the positive second pulse and the longest gap as holdouts.",
+  "control": "Check the sum of two isolated external traces against each paired run. Require each retained pair to differ from the fresh second pulse by over 0.0001 V in both peak state difference and peak output difference from the second strike onward.",
+  "validation": "Require state, output and superposition errors within 5e-5 V for six pulse pairs and their isolated controls across 510 frames. The measured linear transition applies only to this fixed circuit. This cannot establish acoustic cymbal behavior.",
+  "sources": ["src/submediant/circuit_response.py"],
+  "steps": [
+    {
+      "do": "paired_voltages",
+      "with": {},
+      "expect": {
+        "pairs": {"eq": 6},
+        "frames": {"eq": 510},
+        "state_error_v": {"lte": 5e-5},
+        "output_error_v": {"lte": 5e-5},
+        "linearity_v": {"lte": 5e-5},
+        "reset_state_v": {"gt": 0.0001},
+        "reset_output_v": {"gt": 0.0001}
+      }
+    }
+  ]
+}

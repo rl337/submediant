@@ -1,0 +1,82 @@
+{
+  "id": "taloneth_piano_balanced",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Repeat the piano preview with both run orders",
+  "description": "Taloneth wants to compare piano damping changes while he edits. Reducing the number of partials can alter the sound yet leave the expensive soundboard work unchanged. He tries both orders on two keys to see whether the reduced model reliably responds within two seconds.",
+  "implementation": "Use fresh 24 kHz sessions with a 4800-frame score and full release. Repeat full, reduced, reduced and full. Compare 18 and 16 partial slots on two keys.",
+  "control": "Check actual budgets, changed render IDs, unchanged gestures and live WAVs against frozen full renders and balanced trials. Compare the change between settings as well as entire PCM16 signals.",
+  "validation": "Require nonzero edits, whole error below 5% and edit error below 25%. All eight reduced sessions exceeded two seconds on the recorded host. Live wall time is diagnostic only.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/piano_equipment.py"
+  ],
+  "steps": [
+    {
+      "do": "balanced_sessions",
+      "with": {
+        "kind": "piano",
+        "pitch": 60,
+        "velocity": 0.45,
+        "values": [
+          0.009,
+          0.014
+        ],
+        "reduced": 16
+      },
+      "expect": {
+        "full": {
+          "eq": 18
+        },
+        "small": {
+          "eq": 16
+        },
+        "pairs": {
+          "eq": 4
+        },
+        "slow": {
+          "eq": 4
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "lt": 0.25
+        }
+      }
+    },
+    {
+      "do": "balanced_sessions",
+      "with": {
+        "kind": "piano",
+        "pitch": 67,
+        "velocity": 0.45,
+        "values": [
+          0.009,
+          0.014
+        ],
+        "reduced": 16
+      },
+      "expect": {
+        "full": {
+          "eq": 18
+        },
+        "small": {
+          "eq": 16
+        },
+        "pairs": {
+          "eq": 4
+        },
+        "slow": {
+          "eq": 4
+        },
+        "signal_error": {
+          "lt": 0.05
+        },
+        "edit_error": {
+          "lt": 0.25
+        }
+      }
+    }
+  ]
+}

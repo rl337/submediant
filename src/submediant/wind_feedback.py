@@ -125,6 +125,7 @@ class FeedbackCorrection:
 
 
 class FeedbackMeterConfig(WindAcousticsConfig):
+    def get_wave_separator_class(self): return WaveSeparator
     def get_feedback_correction_class(self): return FeedbackCorrection
     def get_feedback_meter_class(self): return FeedbackMeter
 
@@ -132,3 +133,26 @@ class FeedbackMeterConfig(WindAcousticsConfig):
         super().configure()
         self.register(FeedbackMeter, self.get_feedback_meter_class(), singleton=True)
         self.register(FeedbackCorrection, self.get_feedback_correction_class(), singleton=True)
+        self.register(WaveSeparator, self.get_wave_separator_class(), singleton=True)
+
+
+@dataclass(frozen=True)
+class InterfaceWaves:
+    outgoing_pa: np.ndarray
+    incoming_pa: np.ndarray
+
+
+class WaveSeparator:
+    """Plane-wave projection at the flow face and half tick of a staggered grid."""
+    def separate(self, pressure_pa: np.ndarray, flow_m3_s: np.ndarray,
+                 impedance_pa_s_m3: float) -> InterfaceWaves:
+        p = np.asarray(pressure_pa, dtype=float)
+        q = np.asarray(flow_m3_s, dtype=float)
+        require(q.ndim == 1 and q.size and p.shape == (len(q)+1, 2)
+                and np.isfinite(p).all() and np.isfinite(q).all()
+                and isfinite(impedance_pa_s_m3) and impedance_pa_s_m3 > 0,
+                'Expected pressures on both sides and intervening flows')
+        midpoint = p.mean(axis=1)
+        shared = (midpoint[1:]+midpoint[:-1])*.25
+        directed = q*(impedance_pa_s_m3*.5)
+        return InterfaceWaves(shared+directed, shared-directed)

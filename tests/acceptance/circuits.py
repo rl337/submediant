@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from submediant.component_model import require
+from submediant.circuit_response import CapacitorBank, SeriesCircuit, SeriesLoad, TapScanner
 
 
 REFERENCE = Path(__file__).resolve().parents[1]/'fixtures'/'circuits'/'reference.txt'
@@ -65,3 +66,60 @@ def hit_controls(hits):
                       for (gap, _), (pair, _, second) in zip(PULSES, hits, strict=True)])
     return dict(linearity_v=max(abs(pair-first-second).max() for pair, first, second in hits),
                 reset_state_v=delta[:, :3].max(axis=1).min(), reset_output_v=delta[:, 3].min())
+
+
+OBSERVATIONS = {
+    'series_changes': ('cases', 'resistance_ohm', 'wave_v', 'energy_j', 'stale_ohm', 'stale_v'),
+    'scanner_grid': ('nodes', 'channel_miss', 'sum_error', 'weight_error'),
+    'paired_voltages': ('pairs', 'frames', 'linearity_v', 'reset_state_v', 'reset_output_v',
+                        'state_error_v', 'output_error_v'),
+}
+
+
+class CircuitsActions:
+    def __init__(self, series: SeriesCircuit, scanner: TapScanner, bank: CapacitorBank):
+        self.series, self.scanner, self.bank = series, scanner, bank
+
+    def series_changes(self):
+        ports, _, _, _ = capture()
+        metrics = port_controls(ports)
+        errors = []
+        for scenarios, edits in zip(ports, ((2000., 500., 22e-9), (330., 820., 4.7e-9)), strict=True):
+            changes = list(zip((0, 1, None), edits, strict=True))
+            for target, order in zip(scenarios, ORDERS, strict=True):
+                load = SeriesLoad((1000., 2000.), 1e-8)
+                previous = 0.
+                trace = []
+                for frame, drive in enumerate((1., .5, 0., -.375, 0., 0., 0., 0.)):
+                    if frame == 3:
+                        load = self.series.update(load, [changes[int(k)] for k in order])
+                    row = self.series.step(load, 48000, drive, previous)
+                    previous = row.incident_v
+                    trace.append([row.resistance_ohm, row.impedance_ohm, row.incident_v,
+                                  row.reflected_v, row.energy_j])
+                errors.append(abs(target[:2]-trace))
+        peaks = np.max(errors, axis=(0, 1, 2))
+        return dict(metrics, cases=len(errors), resistance_ohm=peaks[:2].max(),
+                    wave_v=peaks[2:4].max(), energy_j=peaks[4])
+
+    def scanner_grid(self):
+        _, scan, _, _ = capture()
+        weights = np.array([self.scanner.weights(9, index/1023) for index in NODES])
+        require(weights.shape == scan.shape, 'Incomplete tap bank')
+        metrics = scanner_controls(scan)
+        return dict(metrics, nodes=len(scan), weight_error=abs(scan-weights).max(),
+                    sum_error=max(metrics['sum_error'], abs(weights.sum(axis=2)-1).max()))
+
+    def paired_voltages(self):
+        _, _, basis, hits = capture()
+        errors = []
+        for (gap, pulse), targets in zip(PULSES, hits, strict=True):
+            for row, (first, last) in zip(targets, ((1., pulse), (1., 0.), (0., pulse)), strict=True):
+                drive = np.zeros(len(row))
+                drive[0], drive[gap] = first, last
+                trace = self.bank.response(basis.copy(), drive)
+                require(trace.shape == row.shape, 'Incomplete circuit measurement')
+                errors.append(abs(row-trace))
+        delta = np.concatenate(errors)
+        return dict(hit_controls(hits), pairs=len(hits), frames=len(delta),
+                    state_error_v=delta[:, :3].max(), output_error_v=delta[:, 3].max())

@@ -1,0 +1,169 @@
+{
+  "id": "taloneth_hammer_budget",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep late hammer force after the contact solver stops",
+  "description": "Taloneth is checking whether a simulated piano key receives the intended strike. The hammer calculation stops after a fixed time, but the filter that removes spurious high frequencies can still be releasing force. Cutting off those samples would make a slow strike weaker. He compares the complete and shortened impulses, then checks whether a sharper filter adds any extra delay or changes the simulated string motion.",
+  "implementation": "Use HammerSessions to select the standard and equiripple HammerContact filters. At 55 Hz, normalized velocity 0.2, stiffness 1e8, exponent 2.8 and impedance 0.5 kg/s, retain the full convolution. Compute group delay with the bin average removed, stop response with it included and the relative signed difference in a 440 Hz mode over 100 ms.",
+  "control": "Freeze the standard stop level in thousandths of a dB and the impulse fraction lost when cropped in parts per million. Test both filters against the unfiltered impulse. Cropping at frame 343 must remove over 0.01% even with the smaller loss.",
+  "validation": "Require both filters to emit sixteen extra frames, conserve impulse within relative error below 1e−12 and preserve eight frames of delay within 1e−8 frames. Require at least 6 dB rejection gain from 14 kHz up and at most 0.30 dB ripple through 8 kHz. The signed motion difference must exceed −120 dB relative to the standard response. This measures numerical change only. Human audibility remains untested.",
+  "sources": [
+    "src/submediant/luthier_contact.py",
+    "src/submediant/luthier_decimation.py",
+    "src/submediant/piano_hammer.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_budget",
+      "with": {
+        "factor": 2
+      },
+      "expect": {
+        "budget": {
+          "eq": 343
+        },
+        "extra_bins": {
+          "eq": 16
+        },
+        "delay_error": {
+          "lte": 1e-08
+        },
+        "impulse_error": {
+          "lt": 1e-12
+        },
+        "cut_loss": {
+          "gt": 0.0001
+        },
+        "rejection_gain_db": {
+          "gte": 6
+        },
+        "ripple_db": {
+          "lte": 0.3
+        },
+        "motion_db": {
+          "gt": -120
+        },
+        "base_stop_millidb": {
+          "eq": -60185
+        },
+        "base_cut_ppm": {
+          "eq": 14035
+        }
+      }
+    },
+    {
+      "do": "compare_budget",
+      "with": {
+        "factor": 4
+      },
+      "expect": {
+        "budget": {
+          "eq": 343
+        },
+        "extra_bins": {
+          "eq": 16
+        },
+        "delay_error": {
+          "lte": 1e-08
+        },
+        "impulse_error": {
+          "lt": 1e-12
+        },
+        "cut_loss": {
+          "gt": 0.0001
+        },
+        "rejection_gain_db": {
+          "gte": 6
+        },
+        "ripple_db": {
+          "lte": 0.3
+        },
+        "motion_db": {
+          "gt": -120
+        },
+        "base_stop_millidb": {
+          "eq": -61933
+        },
+        "base_cut_ppm": {
+          "eq": 14491
+        }
+      }
+    },
+    {
+      "do": "compare_budget",
+      "with": {
+        "factor": 8
+      },
+      "expect": {
+        "budget": {
+          "eq": 343
+        },
+        "extra_bins": {
+          "eq": 16
+        },
+        "delay_error": {
+          "lte": 1e-08
+        },
+        "impulse_error": {
+          "lt": 1e-12
+        },
+        "cut_loss": {
+          "gt": 0.0001
+        },
+        "rejection_gain_db": {
+          "gte": 6
+        },
+        "ripple_db": {
+          "lte": 0.3
+        },
+        "motion_db": {
+          "gt": -120
+        },
+        "base_stop_millidb": {
+          "eq": -61608
+        },
+        "base_cut_ppm": {
+          "eq": 14491
+        }
+      }
+    },
+    {
+      "do": "compare_budget",
+      "with": {
+        "factor": 16
+      },
+      "expect": {
+        "budget": {
+          "eq": 343
+        },
+        "extra_bins": {
+          "eq": 16
+        },
+        "delay_error": {
+          "lte": 1e-08
+        },
+        "impulse_error": {
+          "lt": 1e-12
+        },
+        "cut_loss": {
+          "gt": 0.0001
+        },
+        "rejection_gain_db": {
+          "gte": 6
+        },
+        "ripple_db": {
+          "lte": 0.3
+        },
+        "motion_db": {
+          "gt": -120
+        },
+        "base_stop_millidb": {
+          "eq": -61373
+        },
+        "base_cut_ppm": {
+          "eq": 14605
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_scanner_grid",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check which organ signals each stereo channel selects",
+  "description": "Taloneth wants to understand how a virtual organ makes a sustained note seem to move across the stereo field. Its scanner blends nine signals taken from different points along an electrical circuit. A shared sweep on both channels could erase that movement even if the signal level stays correct. He measures the fraction of each signal sent left and right as the scanner turns. This lets him check the electrical motion before introducing a rotating speaker.",
+  "implementation": "TapScanner folds opposite phase sweeps over nine positions. Compare the two sets of linear blend weights with BYOD scanner functions evaluated at 14 of the 1024 table nodes, including the endpoints and changes in direction.",
+  "control": "Copy the left phase to the right. Require a weight error above 0.5 both on the even-indexed development nodes and the odd-indexed holdouts.",
+  "validation": "Require every dimensionless tap weight and both channel sums against unity within 3e-6 across all 14 positions. This covers discrete node selection only. Filtering, interpolation between nodes and rotating radiation remain separate questions.",
+  "sources": ["src/submediant/circuit_response.py"],
+  "steps": [
+    {
+      "do": "scanner_grid",
+      "with": {},
+      "expect": {
+        "nodes": {"eq": 14},
+        "weight_error": {"lte": 3e-6},
+        "sum_error": {"lte": 3e-6},
+        "channel_miss": {"gt": 0.5}
+      }
+    }
+  ]
+}

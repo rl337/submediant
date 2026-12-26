@@ -48,6 +48,16 @@ from . import junction
 from .junction import JunctionActions
 from . import joint
 from .joint import JointActions
+from . import ports
+from .ports import PortsActions
+from . import bandwidth
+from .bandwidth import BandwidthActions
+from . import circuits
+from .circuits import CircuitsActions
+from . import history
+from .history import HistoryActions
+from . import stages
+from .stages import StagesActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -127,6 +137,11 @@ class Runner:
                  provenance_actions: ProvenanceActions,
                  junction_actions: JunctionActions,
                  joint_actions: JointActions,
+                 ports_actions: PortsActions,
+                 bandwidth_actions: BandwidthActions,
+                 circuits_actions: CircuitsActions,
+                 history_actions: HistoryActions,
+                 stages_actions: StagesActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -175,6 +190,11 @@ class Runner:
                         (provenance_actions, provenance.OBSERVATIONS),
                         (junction_actions, junction.OBSERVATIONS),
                         (joint_actions, joint.OBSERVATIONS),
+                        (ports_actions, ports.OBSERVATIONS),
+                        (bandwidth_actions, bandwidth.OBSERVATIONS),
+                        (circuits_actions, circuits.OBSERVATIONS),
+                        (history_actions, history.OBSERVATIONS),
+                        (stages_actions, stages.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

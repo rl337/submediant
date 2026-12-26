@@ -1,0 +1,74 @@
+{
+  "id": "taloneth_quiet_tail",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Locate a missing decay even when the loud attack dominates",
+  "description": "Taloneth is comparing the start and end of a simulated percussion note. A loud strike can dominate a score for the whole note and hide the loss of a quiet decay. He needs to know which part of the instrument to revisit. He weakens just the tail of a synthetic test sound, blurs just the start of a separate copy and checks whether the measurements identify the affected interval each time.",
+  "implementation": "Keep the whole-event FilterTransfer shape score in parts per million. Then use SpectralDistance separately on each half of a 2048-frame signal at 24 kHz with 64, 256 and 512 frame windows. Scale the reference tail by 1/1024. Use no realignment or gain fitting.",
+  "control": "Compare the attack with a two-sample average, halve the tail on a different copy and reverse polarity separately. Unaffected regions and the inverted copy must have zero magnitude difference. Keep the signed comparison to expose the polarity change.",
+  "validation": "Require whole-event shape error below 1% for the weakened tail but natural-log tail error above 0.6 at every resolution. Require mean linear magnitude error above 0.01 for the blurred attack at every resolution. Check both seeds against frozen whole-event scores. The signals are controlled probes, not acoustic recordings.",
+  "sources": [
+    "src/submediant/spectral_distance.py",
+    "src/submediant/filter_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "localize_loss",
+      "with": {
+        "seed": 17
+      },
+      "expect": {
+        "smear_shape_ppm": {
+          "eq": 318478
+        },
+        "tail_shape_ppm": {
+          "eq": 246
+        },
+        "tail_shape_percent": {
+          "lt": 1
+        },
+        "smear_linear": {
+          "gt": 0.01
+        },
+        "tail_log": {
+          "gt": 0.6
+        },
+        "unchanged": {
+          "eq": 0
+        },
+        "sign_difference": {
+          "eq": 2
+        }
+      }
+    },
+    {
+      "do": "localize_loss",
+      "with": {
+        "seed": 91
+      },
+      "expect": {
+        "smear_shape_ppm": {
+          "eq": 312168
+        },
+        "tail_shape_ppm": {
+          "eq": 235
+        },
+        "tail_shape_percent": {
+          "lt": 1
+        },
+        "smear_linear": {
+          "gt": 0.01
+        },
+        "tail_log": {
+          "gt": 0.6
+        },
+        "unchanged": {
+          "eq": 0
+        },
+        "sign_difference": {
+          "eq": 2
+        }
+      }
+    }
+  ]
+}
