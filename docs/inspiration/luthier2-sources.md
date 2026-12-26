@@ -125,6 +125,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **[Batch 16](luthier2-pressure-controls.md).** XA07 borrowed the trumpet’s distinction between displacement and velocity. At matched aperture amplitude and zero swept flow, changing their phase mix moved the onset threshold by at least 128.84 Pa across two cup volumes in a reduced model. The earlier cello capture supplies no brass evidence.
 
+**[Batch 17](luthier2-reed-motion.md).** XA05 replayed slow breath wander inside a reduced reed and on output gain alone. At matched level variation the blade opening changed by over 0.085 of rest only under pressure modulation. Neither arm changed registers. Verify competing registers on held fingerings before claiming a gain advantage.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
@@ -187,7 +189,9 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **[Smooth transfer](luthier2-smooth-transfer.md).** Both [new phase forecasts](luthier2-jet-phase.md) failed despite accurate measurement. Two of six guitar cases passed both transfer gates. Check saddle distance at each fret.
 
-**[Batch 16](luthier2-wave-retry.md).** RE32 passed the known-pulse checks after correcting staggered pressure sampling. All 20 intact flute attacks confirmed the direction of energy flow, yet six exceeded the 0.05 rad return-phase tolerance. Hold RE29 and RE30 until finite-window phase is calibrated on growing waves.
+**[Batch 16](luthier2-wave-retry.md).** RE32 passed the known-pulse checks after correcting staggered pressure sampling. All 20 intact flute attacks confirmed the direction of energy flow, yet six exceeded the 0.05 rad return-phase tolerance. This blocked RE29 and RE30 pending a new phase calibration.
+
+**[Batch 17](luthier2-face-clock.md).** XA29 aligned the finite observation windows on growing traveling waves. Worst held synthetic phase error was below 0.00353 rad. RE39 retained the separator and recovered intact phase within 0.00975 rad across 32 host attacks. This qualifies the measurement for new prediction trials.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -492,7 +496,9 @@ Paul Dickens’ flute research includes a transfer-matrix impedance calculation 
 
 * The native modeler has no geometry-based check for chimney mass or cross-fingering. An effective length cannot capture the complete resonance pattern.
 
-**Next check.** Validate radius and diameter conventions, then compare upper peaks against OpenWInD at the same temperature and termination.
+**[Batch 17](luthier2-duct-studies.md).** P25a cropped the downstream head through the first open trill hole. The upper two peaks moved at least 113 Hz on removing the chimney. The four peak frequencies agreed with an independent finite element solve within 0.0061%. This checks the dimensional reading only.
+
+**Next check.** Add the upstream stub and a full fingering. Compare upper peaks with a second solver using identical end corrections and temperature.
 
 ### setBfree
 
@@ -716,7 +722,9 @@ A bamboo flute model by wrisyours. The jet and bore receive a filtered reflectio
 
 [WIND05](luthier2-jet-growth.md) separated an output-only membrane from a pressure return in an impulse probe. Sustained buzz and startup still need testing.
 
-**Next check.** Sweep membrane tension and breath with the hall bypassed. First verify that changing only the output branch leaves the bore trace unchanged. Then add a compliant side port. Reject that addition if held-out onset pressure and resonance errors against a measured flute fail to improve.
+**[Batch 17](luthier2-duct-studies.md).** P40a and P40b isolated the post-bore branch. The bore was unchanged and membrane output remained nonzero below the knee. The high-breath harmonic power ratio changed by about 0.0742. In a separate synthetic oscillator pair, reciprocal loading raised the dimensionless threshold by 0.00509. Neither test identifies an actual membrane stiffness.
+
+**Next check.** Measure a side-port load and held-out startup times at fixed jet geometry. Compare the two routing choices at matched radiation level.
 
 ### Openhorn
 
@@ -746,7 +754,9 @@ Manuel Planton's Pure Data study builds from Winfried Ritsch's acre/wg clarinet.
 * The [physical request set](../../src/submediant/physical_modeler.py#L87-L143) has no truncated cone geometry. A single fitted pitch cannot distinguish missing apex volume from a delay introduced by loss filtering.
 * The [family pole comparison](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/luthier_family_measurement.py#L25-L30) could be complemented by a frequency-dependent phase comparison before a reed enters the loop.
 
-**Next check.** Match the fundamental for a plain cone and a cone with the cylindrical correction. Vary cutoff without changing geometry. Reject the correction if it fails to reduce second and third peak errors against an independent transfer matrix. Compare fixed delay compensation and measured phase compensation separately.
+**[Batch 17](luthier2-duct-studies.md).** P42a found up to 2.96% difference in upper peaks after matching the fundamental of a missing-apex compliance and a narrow extension. P42b found at least 0.01035 rad residual with a fixed 35 µs correction. The frequency-aware correction matched the isolated filter. This does not reproduce the complete Pure Data patch.
+
+**Next check.** Separate missing-apex, bore loss and sampling delay with measured complex impedance and held-out fingerings.
 
 ### Aulos
 
@@ -1097,7 +1107,9 @@ An experimental trombone and oboe hybrid. Its [reed model](https://github.com/Ka
 
 **[Batch 16](luthier2-vent-controls.md).** P65a suppressed the low band by over 21 dB with under 10 cents drift of the tracked upper resonance. A louder competing peak would misidentify that resonance. IR65 matched the 3300 Pa holdout but missed the host spectral jump between 6000 and 6500 Pa at lower lip tension. Separate sustained regimes from decays before using this as a playing threshold.
 
-**Next check.** Compare frequency-dependent propagation with the lumped time delays and distinguish sustained modes from decaying attack peaks. Preserve the held pressure panel.
+**[Batch 17](luthier2-register-tracks.md).** XA28 distinguished dispersion and late decay from apparent early register changes. RE38 recovered the spectral crossover with a calibrated termination and distributed delay. The 40 Hz lip probes decay, so this result cannot establish sustained playing in a new register.
+
+**Next check.** Reserve a pressure sweep where competing registers persist through both late windows. Test dependence on vent opening and initial conditions.
 
 ## Flutes and pipes
 
@@ -1176,7 +1188,9 @@ Gary Scavone's MATLAB toolkit at McGill compares frequency-domain transfer matri
 
 **Local evidence.** [AIR01](luthier2-holes.md) validates ideal branch calculations against a nodal solve.
 
-**Next check.** Hold geometry and losses fixed. Compare independent holes with external coupling against measured complex impedance for adjacent and separated open pairs. Reject coupling if held-out phase and peak frequency errors fail to improve. With no open side holes the mutual terms must vanish.
+**[Batch 17](luthier2-hole-network.md).** REF04 checked the two versions independently. XA01 followed a moving junction at three lifts with fine-grid error below 0.027 Hz. XA04 found 5.17–5.50 Hz of broadening from the walls at matched gas absorption. P70a matched the directed end convention across three spacings within 5.15e−14 relative L2. P70b improved phase and minima against retuned independent holes but tied upper peak bins at 120 mm. The strict comparison failed.
+
+**Next check.** Compare interpolated peaks under frequency refinement. Use independent measured impedance to test physical accuracy of the exterior coupling.
 
 ### ClarinetModelling
 
@@ -1191,7 +1205,9 @@ Gary Scavone's MATLAB toolkit at McGill compares frequency-domain transfer matri
 
 [P71b](luthier2-reed-resolution.md) resolved grazing stop impulses with adaptive quadrature on prescribed loads.
 
-**Next check.** Compare fixed and adaptive steps against a converged fine-step trajectory for a grazing tongue release and a hard lay impact. Reject refinement if it misses a contact or fails to reduce impulse error at equal cost. Then isolate swept flow with the contact solver held fixed.
+**[Batch 17](luthier2-reed-motion.md).** P71a held the supply fixed and delayed tongue release. Both crossings shifted exactly 5 ms. Swept flow changed the peak by only 0.00323 to 0.00334 of closure pressure, missing the predicted 0.005. [REF04](luthier2-hole-network.md) separately checked fingerings and pitch indexing.
+
+**Next check.** Measure the swept area and opening trajectory independently before repeating the attack test. Keep a clamped control and distinguish crossing time from peak height.
 
 ### Sheng free-reed simulator
 
@@ -1205,6 +1221,8 @@ Zuyu Chen compares sheng and shō pipe variants with a common free reed. The sid
 * [Sustained harmonics](../../src/submediant/luthier_harmonic_detail.py#L1-L20) cannot tell whether brightness arose in the reed or at the slot. Log inlet flow, pipe pressure and slot radiation before comparing spectra.
 
 [AIR06](luthier2-clearance.md) — Free-reed side flow affected the reduced onset and bend limits.
+
+**[Batch 17](luthier2-reed-motion.md).** REF05 verified the constants file and its attribution. The quality factor is fitted, zero rest offset assumed and 353 Hz a target. The finger hole, slot and upper extension are assumed. No independently measured specimen follows from those settings.
 
 **Next check.** Check the open-slot low-frequency limit first. At matched first impedance peak and fixed pressure ramp compare tip-only and side-clearance laws across held-out rest offsets. Reject the extra law if it fails to reduce harmonic onset-time error against a separate measurement. Keep assumed slot dimensions in the uncertainty sweep.
 
@@ -1221,7 +1239,9 @@ Federico Tamburlin's University of Padova project reduces a cylindrical reed ins
 
 **Third batch.** [WIND02](luthier2-onset.md#growth-and-failed-starts) recovered the reduced stability crossing within 1.24 Pa and retained missed attacks for two seeds.
 
-**Next check.** Seed two small nonzero perturbations on each side of the predicted threshold. Fit early log-amplitude slopes before saturation. Reject the implementation if signs disagree with the linearization or the crossing fails to converge under step halving. This tests onset in the reduction only.
+**[Batch 17](luthier2-reed-motion.md).** REF05 recovered the sign change in equation 32 by differentiating the Bernoulli flow. Equation 27 uses 3γ−1 while the listing following equation 40 uses 2γ−1. The derivative supports the former. The single-mode calculation preserved eight growth signs.
+
+**Next check.** Measure the effect of finite reed resonance on the local threshold before extending the criterion to competing bore modes.
 
 ## Double reeds and narrow bores
 
@@ -1236,9 +1256,11 @@ The [physical wind table](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a
 * The [modeler request](../../src/submediant/physical_modeler.py#L87) lacks distinct controls for blade motion, reed cavity volume, staple pressure loss and vent geometry. Matching pitch with a length correction could hide an erroneous pressure–flow curve.
 * A single effective reed coordinate cannot establish separate blade motion or a collision force between blades. Smooth saturation approaches closure gradually. Test leakage before treating it as hard contact.
 
-[P74b](luthier2-reed-resolution.md) separated quasi-static stop reaction from residual slit flow. Dynamic blade impact remains open.
+[P74b](luthier2-reed-resolution.md) separated quasi-static stop reaction from residual slit flow. That study held blade motion fixed.
 
 **[Batch 13](luthier2-reed-geometry.md).** Blade and cone compliance diverged at resonance despite equal static loading. Keep staple loss separate.
+
+**[Batch 17](luthier2-reed-motion.md).** XA19 isolated two moving blades with a compliant stop. Worst relative impulse, rebound and loss error fell below 2.34e−7 under refinement. The prescribed bypass has no mechanical feedback. A coupled collision under varying pressure remains untested.
 
 **Next check.** With noise off, fix the opening and impose equal positive and negative pressure drops. Compare flow with an independent solution of the two pressure losses in series. Require recovery of the zero-loss law at ψ = 0 and equal magnitude on flow reversal. Then hold cone geometry fixed and compare pressure–flow error on withheld openings with and without loss. Keep the mouthpiece compliance unchanged.
 
@@ -1269,7 +1291,9 @@ Found by searching GitHub for bassoon impedance. A transfer matrix for a truncat
 
 * The [candidate families](../../src/submediant/instrument_candidate.py#L76) lack a passive bore with pressure and volume-flow observations at specified cross sections. Octave overblowing alone cannot establish that the spatial field or the reed model is correct.
 
-**Next check.** Compare a stepped-cylinder bore against the continuous conical solution using the same end load. Double the segment count twice. Reject convergence if error in the first three peak frequencies or normalized internal pressure over a fixed spatial grid fails to shrink beyond numerical uncertainty. Verify the zero-flare cylinder separately.
+**[Batch 17](luthier2-duct-studies.md).** NF76 compared internal cylinder and frustum pressures at 17 sections against the external calculation within 1.75e−15 relative L2. P76a reduced worst frustum field error from about 0.00730 to 0.000117 with 32 to 256 midpoint cylinders. These are ideal ducts.
+
+**Next check.** Add measured wall loss and a nonideal termination before evaluating real bore geometry or reed operation.
 
 ### ImpedanceCalculation
 
@@ -1495,9 +1519,11 @@ These are reproducible source inputs and paper leads. No measured pressure serie
 | --- | --- | --- |
 | [ACMT stepped tube](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/geometries/sevenCylinders.m#L1-L9) | `45f53c012a8dd0c1d5d8f3edd4b7c4cb74f9e2a4e70401f23e58f7257bd94771` | The comment says six cylinders. The array contains seven 100 mm sections with radii scaled to metres. Preserve duplicate axial positions at abrupt radius changes. For actual side holes follow the [solver schema](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/tmmi.m#L33-L41), where protrusion precedes state. |
 | [Clarinet dimensions](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/clarinet_parameters/get_clarinet_geometry.m#L5-L110) | `8f6b5977a432a8bb90b4bda2505bd70a586036318277f362a46cee16362adf81` | Rows alternate by type between bore segments and side holes. Convert millimetres once. Accumulate lengths only for bore rows. Verify the meaning of hole width before treating it as chimney height. |
-| [Clarinet fingerings](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/clarinet_parameters/get_clarinet_configurations.m#L5-L57) | `b1cf75f27c66abf4126919e32f2d9a403f6e0529d4893c23d6952a4cc457b7ff` | Match 24 positions to the geometry. Confirm open/closed encoding and sounding pitch independently. The first written E3 has a D♯3 comment. Preserve the original label and record the frequency used separately. |
+| [Clarinet fingerings](https://github.com/5aola/ClarinetModelling/blob/77c634017adbe9672aa712fada831639f0147c2c/clarinet_parameters/get_clarinet_configurations.m#L5-L57) | `b1cf75f27c66abf4126919e32f2d9a403f6e0529d4893c23d6952a4cc457b7ff` | Match 24 positions to the geometry. The exporter maps X to closed and O to open. Written E3 has a D♯3 comment and maps to 146.8 Hz (D3) in the frequency array. Keep the label and assigned frequency separate from measured pitch. |
 | [Sheng parameters](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/sheng_constants.m#L9-L38) | `c2d7a00dd53ec4dcdeab5fbe9745fdebd29ac5bb0fea55fccbfe707ad974a6c3` | 20 °C, 48 kHz, 470 Hz reed, 353 Hz target pipe peak. Chen attributes reed parameters to Hikichi et al. and marks finger hole, slot dimensions and upper extension as assumptions. See [paper citations](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/README.md#L75-L78). |
 | [Tamburlin report](https://github.com/fedetamburlin/Dynamical-System-Clarinet/blob/2f3501b1d0d1080cf18d94e6a4fa381641d4d6d7/Tamburlin%20Federico_DS_project.pdf) | `99f8bb16729a971a403204cbbe7e0422fa7a81edccf9b69da84500cfe38e0275` | Printed pp. 10 and 13 give a one-mode reduction and phase portrait setup. Use dimensionless stability checks. The plots cannot establish a calibrated real-world mouth pressure threshold. |
+
+**[REF04](luthier2-hole-network.md) and [REF05](luthier2-reed-motion.md).** Batch 17 checked all five file pins and separated geometry and solver settings from measured quantities. The report’s numerical listing and analytical expansion disagree on the incremental flow coefficient.
 
 **Version sensitivity.** Chen's [dependency note](https://github.com/zuyuchen/acmt-sheng/blob/f4885093cca8c24914446ea7688aca0808565cc2/README.md#L55-L61) describes an argument-order mismatch. In [ACMT 2a12c94](https://github.com/garyscavone/acmt/tree/2a12c94ebde6e71737bea5469ec938abe68b187d) the [call site](https://github.com/garyscavone/acmt/blob/2a12c94ebde6e71737bea5469ec938abe68b187d/tmm.m#L150) area occupies the [pressure argument](https://github.com/garyscavone/acmt/blob/2a12c94ebde6e71737bea5469ec938abe68b187d/sectionLosses.m#L1). The [reviewed revision](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/tmm.m#L150) supplies an empty pressure argument before area, consistent with its [signature](https://github.com/garyscavone/acmt/blob/1224538478969a7bbeef4eaecedde9d5e517f770/sectionLosses.m#L1). Record which version produced each reference curve. The reported percentage difference belongs to the earlier comparison.
 
