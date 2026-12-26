@@ -88,6 +88,14 @@ from . import felt
 from .felt import FeltActions
 from . import partials
 from .partials import PartialsActions
+from . import transfers
+from .transfers import TransfersActions
+from . import tines
+from .tines import TinesActions
+from . import pickups
+from .pickups import PickupsActions
+from . import releases
+from .releases import ReleasesActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -187,6 +195,10 @@ class Runner:
                  unison_actions: UnisonActions,
                  felt_actions: FeltActions,
                  partials_actions: PartialsActions,
+                 transfers_actions: TransfersActions,
+                 tines_actions: TinesActions,
+                 pickups_actions: PickupsActions,
+                 releases_actions: ReleasesActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -255,6 +267,10 @@ class Runner:
                         (unison_actions, unison.OBSERVATIONS),
                         (felt_actions, felt.OBSERVATIONS),
                         (partials_actions, partials.OBSERVATIONS),
+                        (transfers_actions, transfers.OBSERVATIONS),
+                        (tines_actions, tines.OBSERVATIONS),
+                        (pickups_actions, pickups.OBSERVATIONS),
+                        (releases_actions, releases.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

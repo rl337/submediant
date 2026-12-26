@@ -100,6 +100,11 @@ class WireMechanics:
 
     def axial(self, mass_kg: float, hz: float, length_m: float, spring_n_m: float, support_kg: float,
               speed_m_s: float, rate_hz: float, frames: int, substeps: int):
+        return self.axial_motion(mass_kg, hz, length_m, spring_n_m, support_kg,
+                                 speed_m_s, rate_hz, frames, substeps)[1:]
+
+    def axial_motion(self, mass_kg: float, hz: float, length_m: float, spring_n_m: float, support_kg: float,
+              speed_m_s: float, rate_hz: float, frames: int, substeps: int):
         """Integrate wire and support momenta with a quadratic change in length."""
         require(all(0 < x < np.inf for x in (mass_kg, hz, length_m, spring_n_m, support_kg, rate_hz))
                 and isfinite(speed_m_s) and type(frames) is int and frames > 0
@@ -128,7 +133,7 @@ class WireMechanics:
         reaction = spring_n_m*(z+shortening*q*q)
         transverse = .5*(momentum**2/mass_kg+mass_kg*(omega*q)**2)
         axial = .5*(support_momentum**2/support_kg+reaction**2/spring_n_m)
-        return reaction, transverse, axial
+        return q, reaction, transverse, axial
 
 
 class WireConfig(Config):

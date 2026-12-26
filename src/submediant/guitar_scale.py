@@ -116,3 +116,26 @@ class BridgeLoad:
         length = course.length_m*2**(-fret/12)
         force_scale = course.linear_density_kg_m*(2*length*hz/harmonic)**2
         return force_scale*sum(mode.conductance(hz,index) for mode in self.modes)/length
+
+
+class CourseFit:
+    """Infer bending rigidity from the slope of squared modal phase speed."""
+
+    def identify(self, length_m: float, mass_kg: float, young_pa: float,
+                 open_hz: tuple[float, ...], mode: int, bending_decay_s: float) -> StringCourse:
+        number(length_m, .3, 1.2, 'scale length')
+        number(mass_kg, 1e-6, .12, 'mass')
+        number(young_pa, 1e7, 4e11, 'Young modulus')
+        require(2 <= len(open_hz) <= 64 and all(0 < f < math.inf for f in open_hz),
+                'Expected consecutive positive partials')
+        integer(mode, 1, len(open_hz), 'decay mode')
+        require(0 <= bending_decay_s < math.inf, "Invalid bending decay")
+        density = mass_kg/length_m
+        squares = [(n*math.pi/length_m)**2 for n in range(1, len(open_hz)+1)]
+        center = sum(squares)/len(squares)
+        moment = sum((k-center)*(math.tau*f)**2/k for k, f in zip(squares, open_hz))
+        rigidity = density*moment/sum((k-center)**2 for k in squares)
+        require(rigidity > 0, 'No resolved bending stiffness')
+        diameter = (64*rigidity/(math.pi*young_pa))**.25
+        tangent = 2*bending_decay_s*density*math.tau*open_hz[mode-1]/(rigidity*squares[mode-1]**2)
+        return StringCourse(length_m, density, diameter, young_pa, tangent)

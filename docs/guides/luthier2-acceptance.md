@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 349 stages. New claims account for 77 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 364 stages. New claims account for 92 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -4128,6 +4128,86 @@ A tom alone leaves exact silence on the isolated snare. Directly striking the sn
 
 **Control** — A direct snare strike must expose the gain change so a dead wire path cannot pass the isolation test.
 
+## Check a string fitting method before weighing guitar strings
+
+Taloneth · [`taloneth_course_fit`](../../tests/fixtures/acceptance/pickups/course_fit.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is preparing to measure plain and wound guitar strings. The winding adds weight while the thinner core supplies most of the bending stiffness. If he infers diameter from weight alone, a model tuned on open notes could go sharp higher up the neck. He first needs to prove that his proposed measurements can separate stiffness from energy loss on simulated strings.
+
+### Implementation
+
+Use numerical mass, six open frequencies and one open bending decay to fit each effective core and loss tangent. Predict eight modes at frets five and twelve.
+
+[`guitar_scale.py`](../../src/submediant/guitar_scale.py) · [`pluck_motion.py`](../../src/submediant/pluck_motion.py)
+
+### Validation
+
+Keep worst pitch below 0.1 cent and relative decay error under 1%. Require solid steel to miss by over one cent and zero loss by over 50%. Physical calibration remains open.
+
+**Control** — Withhold all stopped measurements from an independent discrete string. Compare against a solid steel interpretation of the wound mass and zero bending loss.
+
+## Separate a short wire’s support from pickup clearance
+
+Taloneth · [`taloneth_grand_clearance`](../../tests/fixtures/acceptance/pickups/grand_clearance.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is exploring a noncontact pickup for a short electric grand string. Its second harmonic could come from the changing gap or from the support moving as the wire stretches. He needs to know which adjustment changes the sound without changing energy exchange before specifying a sensor.
+
+### Implementation
+
+Cross 2 and 4 mm gaps with two axial springs, compare voltage at twice the launch frequency and monitor displacement, reaction and both energies.
+
+[`pickup_observation.py`](../../src/submediant/pickup_observation.py) · [`wire_mechanics.py`](../../src/submediant/wire_mechanics.py)
+
+### Validation
+
+Require over double the harmonic, over 20% peak energy difference across springs, identical traces across gaps, drift below 1e-6, refinement below 1% and linear leakage below 10%.
+
+**Control** — Compare a linear sensor on the same displacement and double the integration resolution. Check mechanical traces across gaps at the finer resolution.
+
+## Hear why the same reed sounds brighter through a narrower slot
+
+Taloneth · [`taloneth_reed_bar`](../../tests/fixtures/acceptance/pickups/reed_bar.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is adjusting an electric piano whose metal reeds move inside charged pickup slots. A brighter chord could mean the player hit the keys harder or that the slots are narrower. He holds both reed motions steady and checks what reaches the common electrical connection so he can decide whether to adjust the pickup or the action.
+
+### Implementation
+
+Drive 200 and 350 Hz reeds at 0.12 mm through two slot widths. Sum current before the shared resistor and capacitor and measure the second harmonic relative to each fundamental.
+
+[`pickup_observation.py`](../../src/submediant/pickup_observation.py)
+
+### Validation
+
+Require growth over 20% for both reeds, current and voltage errors under 1e-5 relative, missing-key error over 20% and split-node disagreement under 1e-10.
+
+**Control** — Use finite differences of stored charge and an independent impulse convolution. Drop one key, then compare separately filtered keys with the shared result.
+
+## Locate stereo motion in an electric keyboard
+
+Taloneth · [`taloneth_scanner_orbit`](../../tests/fixtures/acceptance/pickups/scanner_orbit.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is tracing the stereo movement of an electric keyboard. A scanner selects delayed versions of the signal before a rotating speaker changes the distance to each microphone. He wants to hear whether the electrical channels already differ so he can avoid compensating for a wiring error by changing speaker speed.
+
+### Implementation
+
+Apply nine phased inputs at fourteen scanner positions and measure complex pressure at opposite microphones for four frozen speaker angles.
+
+[`pickup_observation.py`](../../src/submediant/pickup_observation.py) · [`circuit_response.py`](../../src/submediant/circuit_response.py)
+
+### Validation
+
+Require peak pressure error below 1e-5, both routing and motion controls above 0.1 and identical inputs within 1e-10 at each angle.
+
+**Control** — Use captured BYOD weights and independent path distances. Duplicate the left channel, park the speaker and try identical tap inputs separately.
+
 ## Check the register during a two-finger change
 
 Taloneth · [`taloneth_pad_order`](../../tests/fixtures/acceptance/pipe/pad_order.json) · [MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath](../inspiration/luthier2-wind-gesture.md) · `luthier2_wind_gesture`
@@ -5267,6 +5347,86 @@ ReferenceVoiceConfig supplies dry ReferenceVoices for the piano control pair. Co
 Require nonzero finite one-second signals at 24 kHz, identical fresh repeats and relative L2 change above 1e−5. This checks the native REF14/16 inputs only. Private calibration and transfer scores remain outside this test.
 
 **Control** — A repeated identical gesture in a separate session must match sample for sample. A renderer ignoring the edited control would fail the relative difference test.
+
+## Check whether attack brightness can identify a nail strike
+
+Taloneth · [`taloneth_bridge_contacts`](../../tests/fixtures/acceptance/releases/bridge_contacts.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is adjusting the first few milliseconds of a plucked guitar note. As the string slips free, the soundboard loses its load and the nail can hit the string. He keeps the pull identical and switches each impulse on separately. If one barely changes the balance of high and low frequencies, he needs a force measurement to tell those events apart.
+
+### Implementation
+
+Drive BridgeAttack with a half sine and compare no impulse, unloading, nail and both on a 220 Hz bridge. Repeat with a longer, stronger held-out pull.
+
+[`string_release.py`](../../src/submediant/string_release.py)
+
+### Validation
+
+Match eight signed impulses within 1e-10 N s and velocity power centroids within 0.01 Hz. Preserve the counterexamples where each isolated change falls below 0.1 Hz.
+
+**Control** — Compare against analytic impulse-response convolution at 48 kHz. Dropping the extra impulses must fail.
+
+## Keep a previous pluck from coloring a new harp note
+
+Taloneth · [`taloneth_course_landing`](../../tests/fixtures/acceptance/releases/course_landing.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is fitting a harp from notes played at different places along a string. A missing overtone can come from the original finger position. If he treats it as a permanent property of the wire, it will stay missing after the player moves. He combines two plucks, changes the string and pedal, then checks which overtones fade when a finger lands halfway along the string.
+
+### Implementation
+
+Use CourseTransfer to mask poorly excited modes and fit eight weights. Transfer them to a new pluck at 31 percent of length and compare before and after a 30 ms touch.
+
+[`string_release.py`](../../src/submediant/string_release.py)
+
+### Validation
+
+Across four tunings match normalized amplitudes within 1e-7, frequencies within 1e-8 Hz and energy ratios within 1e-10. Use ideal strings without body coupling.
+
+**Control** — Use numerical sine projection of triangular displacements and analytic odd and even energy ratios. Omitting landing damping must fail.
+
+## Separate a fret crossing from the speed of a finger lift
+
+Taloneth · [`taloneth_crown_commands`](../../tests/fixtures/acceptance/releases/crown_commands.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a guitar slide go dull as the player lifts a finger. A metal fret can briefly absorb high frequencies even when the finger stays down. He repeats the same slide with gentle and brisk lifts so he can shorten the ringing tail without accidentally moving that brief contact.
+
+### Implementation
+
+Drive CrownRelease with 512 pitches across one semitone at 48 kHz. Inspect both polarizations before smoothing.
+
+[`string_release.py`](../../src/submediant/string_release.py)
+
+### Validation
+
+Match the two fret edges exactly, decay within 1 microsecond and loss within 0.00001. Both decay caps must shorten by over 20 ms. This tests commands only.
+
+**Control** — Compare every command with the pinned GuitarPhys steel string at release speeds 0.2 and 0.9. Substituting a fixed lift speed must fail.
+
+## Check force and travel time at a movable string contact
+
+Taloneth · [`taloneth_pick_tipping`](../../tests/fixtures/acceptance/releases/pick_tipping.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth needs the same string to respond to picking and bowing. A pick that pushes the string without feeling the opposite force will release incorrectly. Moving a bow toward the bridge should change the timing of nearby echoes while preserving the pitch set by the whole string. He checks both constraints before comparing the two playing techniques.
+
+### Implementation
+
+Use StringJunction to push from either endpoint through the tipping distance. Then partition a 120 sample path at three positions.
+
+[`string_release.py`](../../src/submediant/string_release.py)
+
+### Validation
+
+Both normalized reactions and net imbalance must agree within 1e-12. Check both returns and the full 240 sample loop exactly. Exclude solver and filter delays.
+
+**Control** — Use hand arithmetic from Faust pluck slopes and independent path counts. Replacing the bow position with the midpoint must fail.
 
 ## Tell a change in bar response from an equivalent setting
 
@@ -6408,6 +6568,86 @@ Require 18 opposite-signed pairs with impulse and timing errors below 1e-12 N s 
 
 **Control** — Compare with momentum and distance divided by speed, then with the analytic acceleration of an underdamped oscillator. Double the listening distance. Reverse travel across the midpoint in both switch states and repeat with a single threshold.
 
+## Separate tine decay from tonebar beating
+
+Taloneth · [`taloneth_tine_bar`](../../tests/fixtures/acceptance/tines/tine_bar.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a pulsing fade on a modeled electric piano. Each struck metal tine moves along two axes and drives a nearby tonebar. Their combined motion can make a note sound shorter even if the tine itself loses energy at the same rate. He disconnects the bar before the magnetic pickup so he can decide whether to change the tine damping or the bar response.
+
+### Implementation
+
+Ring two axes and an independently damped bar for two seconds. Compare the summed motion over the first ten 50 ms RMS windows and compare first and last half-second energy.
+
+[`tine_response.py`](../../src/submediant/tine_response.py)
+
+### Validation
+
+Require peak axis difference below 1e-9 normalized displacement. Both notes must change first-half-second beat depth and decay loss by over 0.02 dB apiece and match every host reading within 1e-6 dB.
+
+**Control** — Use isolated Pajupilli mode rotations with and without bar drive as independent targets at 220 and 440 Hz. Check that a one-way drive leaves both tine axes alone.
+
+## Tune a short feedback loop with its damping filter active
+
+Taloneth · [`taloneth_tine_delay`](../../tests/fixtures/acceptance/tines/tine_delay.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is modeling high notes with a short delay that feeds each vibration back through a damping filter. A fractional delay blends two neighboring samples, and the filter adds its own lag. He measures each stage and retunes the delay with the filter active so that changing the decay need not move the intended pitch.
+
+### Implementation
+
+Predict tap and pole delay and gain separately. Solve for a full cycle of phase at the target frequency. Measure equivalent cents as 1200 times the absolute log base two of observed delay divided by target period.
+
+[`tine_response.py`](../../src/submediant/tine_response.py)
+
+### Validation
+
+Across sixteen cases require stage predictions within 1e-7 sample and 1e-7 dB. Require uncorrected filtered phase error above 50 equivalent cents and all corrected errors below 0.001 equivalent cent. This measures a single pass at target frequency.
+
+**Control** — Pass settled complex carriers through actual adjacent samples and a one-pole recurrence, with and without filtering. Check both the original period and the solved delay at two sample rates.
+
+## Locate a pickup using known tine motion
+
+Taloneth · [`taloneth_tine_pickup`](../../tests/fixtures/acceptance/tines/tine_pickup.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to brighten a modeled electric piano without inventing extra vibrations in its tine. The magnetic pickup can generate upper harmonics all by itself as the tine moves through a changing field. He fits its gap and offset using known motion and checks a third excursion before deciding how much brightness to attribute to the sensor.
+
+### Implementation
+
+Estimate positive inverse-quadratic flux geometry and a common gain from the first five harmonics of 0.8 and 0.3 mm sinusoidal excursions. Predict 0.5 mm with no refit.
+
+[`tine_response.py`](../../src/submediant/tine_response.py)
+
+### Validation
+
+On both synthetic keys require relative gap and offset errors below 2 percent and all held levels within 0.1 dB. The largest held linear error on each key must exceed 10 dB.
+
+**Control** — Use two independent Pajupilli pickup settings. A linear velocity sensor on the same pure motion can produce only the fundamental. Score its missing harmonics at a floor of −120 dB.
+
+## Check strike dynamics after balancing individual keys
+
+Taloneth · [`taloneth_tine_strikes`](../../tests/fixtures/acceptance/tines/tine_strikes.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is balancing a virtual electric piano. A volume adjustment on each key can make medium strikes sound right even when the hammer drives the tine too far on quiet notes. He locks those adjustments and compares softer and harder strikes so that the player can rely on the response across the keyboard.
+
+### Implementation
+
+Convert normalized strength to tine excursion with a calibrated exponent and a 1 mm maximum. Compute magnetic fundamental levels at two known geometries. Fit one gain per key and law at 0.6 only.
+
+[`tine_response.py`](../../src/submediant/tine_response.py)
+
+### Validation
+
+Both laws must match both anchors within 1e-6 dB. Across four held readings require linear error above 0.5 dB each and calibrated error below 0.05 dB each. This tests synthetic strike sensitivities.
+
+**Control** — Compare a linear law and a calibrated law on independent Pajupilli sensor readings at prescribed displacements. Reserve strengths 0.25 and 1 for scoring.
+
 ## Tell a sustained tone from the last trace of an attack
 
 Taloneth · [`taloneth_breath_persistence`](../../tests/fixtures/acceptance/tracks/breath_persistence.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -6507,6 +6747,66 @@ Pajupilli and PMS motivated separate wire motion and one-sided contact. WireCoup
 At both tunings match first contact within 1 ms and contact fraction within 0.05. Preserve the recorded onset frames 5 for direct and 110 for linked strikes. Require positive wire displacement magnitude and integrated absolute contact power. The isolated tom must leave exactly zero motion, work and contact with onset sentinel −1. This tests mechanical excitation only. Shell and air paths remain unresolved.
 
 **Control** — Strike the isolated snare directly, then strike the tom with and without a 6000 N/m link. Independently solve the continuous equations with DOP853, halving the maximum step from 200 to 100 µs. Reject a change over 50 µs in first contact or 0.002 in the fraction of frames touching.
+
+## Move a gayageum bridge while a pluck rings
+
+Taloneth · [`taloneth_anjok_move`](../../tests/fixtures/acceptance/transfers/anjok_move.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is modeling a gayageum, a Korean zither with an adjustable bridge under each string. Moving that bridge changes the vibrating length. Retuning only at the next pluck would leave a ringing note at its old pitch. He compares the sound during two bridge moves with the same moves in a reference synthesizer to decide whether his model follows the change while preserving the ringing string.
+
+### Implementation
+
+Pluck at 220 Hz and move the bridge after 1024 samples. Compare two delay sweeps with direct GayageumSynth captures including a reserved 0.72 m setting.
+
+[`pluck_transfer.py`](../../src/submediant/pluck_transfer.py)
+
+### Validation
+
+Keep relative waveform error below 0.01 across both whole clips and both post-move tails without level or time adjustment.
+
+**Control** — Require each reference tail to differ from the unmoved host by over 0.05 relative error and all reference RMS levels above 0.001.
+
+## Recover harmonics hidden by the original plucking hand
+
+Taloneth · [`taloneth_contact_nodes`](../../tests/fixtures/acceptance/transfers/contact_nodes.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a virtual string whose player can move a finger along it. A pluck cannot excite a harmonic at a point where that vibration stands still. If he treats a missing harmonic as a property of the wood or string, it will stay silent even when the hand moves. He combines measurements at two positions and compares the predicted harmonics at a third position with an independent measurement to decide which gaps he can safely fill.
+
+### Implementation
+
+Estimate signed string response from two simulated spectra, excluding contact weights below 0.05. Predict a third contact from the recovered bins.
+
+[`pluck_transfer.py`](../../src/submediant/pluck_transfer.py)
+
+### Validation
+
+Require missing modes 4, 8, 12, 16, 20 and 24 initially and only 20 together. Relative errors across the 23 observable modes and the five recovered modes must each be below 1e-8.
+
+**Control** — Use independently integrated contact patches and projected audio. Applying another hand to the first spectrum must exceed 0.2 relative error.
+
+## Distinguish bridge motion from pickup sensitivity
+
+Taloneth · [`taloneth_pick_load`](../../tests/fixtures/acceptance/transfers/pick_load.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is adjusting a virtual electric guitar. A louder signal could mean the pick pushed the string farther or the magnet that senses it was closer. The support under the string can also move sideways when pushed down. He changes the pick stiffness, string tension and magnet clearance separately and reverses that sideways motion. Comparing force and displacement with magnetic response tells him whether to adjust the support or the pickup.
+
+### Implementation
+
+Apply a one millimetre stroke in a static midpoint model. Measure support and string travel, pick force and normalized change of magnetic flux.
+
+[`pluck_transfer.py`](../../src/submediant/pluck_transfer.py)
+
+### Validation
+
+Keep force error below 1e-9 N, displacement error below 1e-12 m and normalized flux error below 1e-9.
+
+**Control** — Compare all sixteen settings with a coupled equilibrium solve and field integration. Require eight lateral reversals, over 0.001 N change for every stiffness and tension pair and over 0.001 flux change for each gap pair with unchanged mechanics.
 
 ## Check whether a longer air path delays a flute entrance
 

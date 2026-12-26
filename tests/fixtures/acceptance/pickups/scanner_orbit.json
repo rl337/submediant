@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_scanner_orbit",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Locate stereo motion in an electric keyboard",
+  "description": "Taloneth is tracing the stereo movement of an electric keyboard. A scanner selects delayed versions of the signal before a rotating speaker changes the distance to each microphone. He wants to hear whether the electrical channels already differ so he can avoid compensating for a wiring error by changing speaker speed.",
+  "implementation": "Apply nine phased inputs at fourteen scanner positions and measure complex pressure at opposite microphones for four frozen speaker angles.",
+  "control": "Use captured BYOD weights and independent path distances. Duplicate the left channel, park the speaker and try identical tap inputs separately.",
+  "validation": "Require peak pressure error below 1e-5, both routing and motion controls above 0.1 and identical inputs within 1e-10 at each angle.",
+  "sources": [
+    "src/submediant/pickup_observation.py",
+    "src/submediant/circuit_response.py"
+  ],
+  "steps": [
+    {
+      "do": "orbit_scanner",
+      "with": {},
+      "expect": {
+        "pressure": {
+          "lt": 1e-05
+        },
+        "mono": {
+          "gt": 0.1
+        },
+        "parked": {
+          "gt": 0.1
+        },
+        "flat": {
+          "lt": 1e-10
+        }
+      }
+    }
+  ]
+}

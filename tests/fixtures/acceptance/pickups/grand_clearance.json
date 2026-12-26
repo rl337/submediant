@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_grand_clearance",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate a short wire\u2019s support from pickup clearance",
+  "description": "Taloneth is exploring a noncontact pickup for a short electric grand string. Its second harmonic could come from the changing gap or from the support moving as the wire stretches. He needs to know which adjustment changes the sound without changing energy exchange before specifying a sensor.",
+  "implementation": "Cross 2 and 4 mm gaps with two axial springs, compare voltage at twice the launch frequency and monitor displacement, reaction and both energies.",
+  "control": "Compare a linear sensor on the same displacement and double the integration resolution. Check mechanical traces across gaps at the finer resolution.",
+  "validation": "Require over double the harmonic, over 20% peak energy difference across springs, identical traces across gaps, drift below 1e-6, refinement below 1% and linear leakage below 10%.",
+  "sources": [
+    "src/submediant/pickup_observation.py",
+    "src/submediant/wire_mechanics.py"
+  ],
+  "steps": [
+    {
+      "do": "cross_clearance",
+      "with": {},
+      "expect": {
+        "growth": {
+          "gt": 2
+        },
+        "energy_ratio": {
+          "gt": 1.2
+        },
+        "motion": {
+          "eq": 0
+        },
+        "drift": {
+          "lt": 1e-06
+        },
+        "refinement": {
+          "lt": 0.01
+        },
+        "linear": {
+          "lt": 0.1
+        }
+      }
+    }
+  ]
+}

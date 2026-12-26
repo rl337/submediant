@@ -11,7 +11,7 @@ from pyiv import Config
 from scipy.optimize import brentq
 
 from .component_model import RATE, require
-from .guitar_scale import StringCourse
+from .guitar_scale import CourseFit, StringCourse
 
 
 @dataclass(frozen=True)
@@ -188,12 +188,14 @@ class FingerMotion:
 
 
 class PluckConfig(Config):
+    def get_course_fit_class(self): return CourseFit
     def get_pick_motion_class(self): return PickMotion
     def get_fret_motion_class(self): return FretMotion
     def get_finger_motion_class(self): return FingerMotion
 
     def configure(self):
         super().configure()
+        self.register(CourseFit, self.get_course_fit_class(), singleton=True)
         self.register(PickMotion, self.get_pick_motion_class(), singleton=True)
         self.register(FretMotion, self.get_fret_motion_class(), singleton=True)
         self.register(FingerMotion, self.get_finger_motion_class(), singleton=True)

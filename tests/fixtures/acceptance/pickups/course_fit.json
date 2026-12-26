@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_course_fit",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check a string fitting method before weighing guitar strings",
+  "description": "Taloneth is preparing to measure plain and wound guitar strings. The winding adds weight while the thinner core supplies most of the bending stiffness. If he infers diameter from weight alone, a model tuned on open notes could go sharp higher up the neck. He first needs to prove that his proposed measurements can separate stiffness from energy loss on simulated strings.",
+  "implementation": "Use numerical mass, six open frequencies and one open bending decay to fit each effective core and loss tangent. Predict eight modes at frets five and twelve.",
+  "control": "Withhold all stopped measurements from an independent discrete string. Compare against a solid steel interpretation of the wound mass and zero bending loss.",
+  "validation": "Keep worst pitch below 0.1 cent and relative decay error under 1%. Require solid steel to miss by over one cent and zero loss by over 50%. Physical calibration remains open.",
+  "sources": [
+    "src/submediant/guitar_scale.py",
+    "src/submediant/pluck_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "fit_courses",
+      "with": {},
+      "expect": {
+        "pitch": {
+          "lt": 0.1
+        },
+        "decay": {
+          "lt": 0.01
+        },
+        "solid": {
+          "gt": 1
+        },
+        "lossless": {
+          "gt": 0.5
+        }
+      }
+    }
+  ]
+}

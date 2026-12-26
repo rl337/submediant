@@ -53,6 +53,10 @@ from submediant.piano_support import PianoSupportConfig
 from submediant.unison_work import UnisonWorkConfig
 from submediant.felt_contact import FeltContactConfig
 from submediant.partial_motion import PartialMotionConfig
+from submediant.pluck_transfer import PluckTransferConfig
+from submediant.tine_response import TineResponseConfig
+from submediant.pickup_observation import PickupObservationConfig
+from submediant.string_release import StringReleaseConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -96,6 +100,10 @@ from .support import SupportActions
 from .unison import UnisonActions
 from .felt import FeltActions
 from .partials import PartialsActions
+from .transfers import TransfersActions
+from .tines import TinesActions
+from .pickups import PickupsActions
+from .releases import ReleasesActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -160,6 +168,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        UnisonWorkConfig,
                        FeltContactConfig,
                        PartialMotionConfig,
+                       PluckTransferConfig,
+                       TineResponseConfig,
+                       PickupObservationConfig,
+                       StringReleaseConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -210,6 +222,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_unison_actions_class(self): return UnisonActions
     def get_felt_actions_class(self): return FeltActions
     def get_partials_actions_class(self): return PartialsActions
+    def get_transfers_actions_class(self): return TransfersActions
+    def get_tines_actions_class(self): return TinesActions
+    def get_pickups_actions_class(self): return PickupsActions
+    def get_releases_actions_class(self): return ReleasesActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -308,6 +324,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(UnisonActions, self.get_unison_actions_class(), singleton=True)
         self.register(FeltActions, self.get_felt_actions_class(), singleton=True)
         self.register(PartialsActions, self.get_partials_actions_class(), singleton=True)
+        self.register(TransfersActions, self.get_transfers_actions_class(), singleton=True)
+        self.register(TinesActions, self.get_tines_actions_class(), singleton=True)
+        self.register(PickupsActions, self.get_pickups_actions_class(), singleton=True)
+        self.register(ReleasesActions, self.get_releases_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

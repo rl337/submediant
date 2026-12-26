@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_reed_bar",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Hear why the same reed sounds brighter through a narrower slot",
+  "description": "Taloneth is adjusting an electric piano whose metal reeds move inside charged pickup slots. A brighter chord could mean the player hit the keys harder or that the slots are narrower. He holds both reed motions steady and checks what reaches the common electrical connection so he can decide whether to adjust the pickup or the action.",
+  "implementation": "Drive 200 and 350 Hz reeds at 0.12 mm through two slot widths. Sum current before the shared resistor and capacitor and measure the second harmonic relative to each fundamental.",
+  "control": "Use finite differences of stored charge and an independent impulse convolution. Drop one key, then compare separately filtered keys with the shared result.",
+  "validation": "Require growth over 20% for both reeds, current and voltage errors under 1e-5 relative, missing-key error over 20% and split-node disagreement under 1e-10.",
+  "sources": [
+    "src/submediant/pickup_observation.py"
+  ],
+  "steps": [
+    {
+      "do": "reed_pair",
+      "with": {},
+      "expect": {
+        "growth": {
+          "gt": 1.2
+        },
+        "current": {
+          "lt": 1e-05
+        },
+        "voltage": {
+          "lt": 1e-05
+        },
+        "missing": {
+          "gt": 0.2
+        },
+        "split": {
+          "lt": 1e-10
+        }
+      }
+    }
+  ]
+}
