@@ -41,6 +41,7 @@ from submediant.spectral_distance import SpectralDistanceConfig
 from submediant.circuit_response import CircuitConfig
 from submediant.contact_history import ContactHistoryConfig
 from submediant.dispersion_meter import DispersionConfig
+from submediant.saddle_control import SaddleConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -70,6 +71,7 @@ from .circuits import CircuitsActions
 from .history import HistoryActions
 from .stages import StageBench, StageSessions, StagesActions
 from .dispersion import DispersionActions
+from .saddle import SaddleActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -122,6 +124,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        CircuitConfig,
                        ContactHistoryConfig,
                        DispersionConfig,
+                       SaddleConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -158,6 +161,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_stage_bench_class(self): return StageBench
     def get_stages_actions_class(self): return StagesActions
     def get_dispersion_actions_class(self): return DispersionActions
+    def get_saddle_actions_class(self): return SaddleActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -242,6 +246,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(StageBench, self.get_stage_bench_class(), singleton=True)
         self.register(StagesActions, self.get_stages_actions_class(), singleton=True)
         self.register(DispersionActions, self.get_dispersion_actions_class(), singleton=True)
+        self.register(SaddleActions, self.get_saddle_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

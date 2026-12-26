@@ -1,0 +1,272 @@
+[
+  {
+    "pitch": 45,
+    "course": 2,
+    "fret": 0,
+    "fraction": 0.2,
+    "source": "03c0a96e3a1eea30c5a771cd56d47c8c01b179adbb83a92a9be0bfbebc3b7be7",
+    "target": "dbf010a4dacac7924b60832a0311fb05fbf183a38676972c16f6c07120aa94d9",
+    "power": 0.027393690713217574,
+    "dry": {
+      "audio": "cb60c3d5685192ae1b525fdc200aa7a7116419a8e4f9c883f82af4212b66c4cf",
+      "power": 0.031615599333031895,
+      "overlap": 0.025687523925708253,
+      "shape": 35.656226234106406,
+      "magnitude": 52.790733073347084
+    },
+    "fixed": {
+      "audio": "b2166510962ad74f3ff3cd6aa12a865b1b0455d41c4e4e2392216355f962a75e",
+      "power": 0.02726999285552005,
+      "overlap": 0.02720484773515323,
+      "shape": 6.814564441039465,
+      "magnitude": 9.629004934336608
+    },
+    "smooth": {
+      "audio": "3fe8fc18072f64e19cdb0760022b9bc314a232f79608178b054a1cc1deb59732",
+      "power": 0.03258989636658802,
+      "overlap": 0.028984817430085515,
+      "shape": 17.299816820179448,
+      "magnitude": 27.114356844618605
+    }
+  },
+  {
+    "pitch": 53,
+    "course": 1,
+    "fret": 13,
+    "fraction": 0.2,
+    "source": "fd624f9e9a0861389c02b15710fcbf488151aae624d3631be01df4d55734f252",
+    "target": "8c9830dfe66f9e28d2982d265a48bcd21633749d282463a6fb21a83c59b79a52",
+    "power": 0.044364533726853776,
+    "dry": {
+      "audio": "330705c24376f407d36d2930d5f79e0523849c79616836fe4e31b14172abc781",
+      "power": 0.036352345311402134,
+      "overlap": 0.03452678677567809,
+      "shape": 37.45001948187336,
+      "magnitude": 51.27348828014856
+    },
+    "fixed": {
+      "audio": "eb2f8d81443308a0d0bc87c2b2ec9525b0111fc8ff81084359495fa2de797465",
+      "power": 0.025166634759470417,
+      "overlap": 0.031132506180950748,
+      "shape": 26.131209199176276,
+      "magnitude": 40.470111585102295
+    },
+    "smooth": {
+      "audio": "b72af3657250b013c02310624c27a99da3ab9fb94030a7324cb9748cc0fca7f0",
+      "power": 0.029770827716916824,
+      "overlap": 0.03473699442773034,
+      "shape": 21.01762020865712,
+      "magnitude": 32.41447173765346
+    }
+  },
+  {
+    "pitch": 53,
+    "course": 3,
+    "fret": 3,
+    "fraction": 0.2,
+    "source": "ac00fc23284ed4d9771a941c727dfd40a2b03bb1f2f84750d0f5696c5885b2d3",
+    "target": "f19b80e9a7b00a63d760c9c4374b1690f1831930c023feb1a89a8dad07f20189",
+    "power": 0.04163645215786885,
+    "dry": {
+      "audio": "078b5c081f1acc8536d0727393f4715bf175eaf58e0f05f65d2e256910aa5218",
+      "power": 0.0359682307459297,
+      "overlap": 0.027286173101236787,
+      "shape": 54.3053657176957,
+      "magnitude": 74.37588428386228
+    },
+    "fixed": {
+      "audio": "28f3f0ee1469474206fdf41f87f8ff3915f6c3e240fdff220992cc51f1819134",
+      "power": 0.027143979916750792,
+      "overlap": 0.027900995614272884,
+      "shape": 41.23847449677182,
+      "magnitude": 55.83087096316164
+    },
+    "smooth": {
+      "audio": "29c85463aa047f414ed6c49c7474fb2ba11e4ea404074546d7b6cab222adaa5a",
+      "power": 0.029455579423695793,
+      "overlap": 0.02939897806825415,
+      "shape": 40.064648818643,
+      "magnitude": 54.33892956166155
+    }
+  },
+  {
+    "pitch": 56,
+    "course": 2,
+    "fret": 11,
+    "fraction": 0.2,
+    "source": "db41320039723e1e4aa32d3717aa6ec81f9f9fc3009f1b25b306f8b08ff4f299",
+    "target": "49c27018eee891ed3bdc69168a086871fe8c48468707bbd89bf82fc986a1b594",
+    "power": 0.02966234630450235,
+    "dry": {
+      "audio": "3052872ce33fbdfd37bce11e85f005c4b8ea3c3a1e53bd950a26aa73b30ba51d",
+      "power": 0.036199284720494,
+      "overlap": 0.025745022798210827,
+      "shape": 46.29571676881207,
+      "magnitude": 69.60646683939615
+    },
+    "fixed": {
+      "audio": "7b193f53baf5e0d352d82af5e64f71e5a4647af04f479a35c48db90803780dff",
+      "power": 0.03493702807835511,
+      "overlap": 0.0319766773424661,
+      "shape": 8.175330228500698,
+      "magnitude": 14.757749344214982
+    },
+    "smooth": {
+      "audio": "31dc96f826443e0684e176ad1ea7c6242753c75ad4867ef26828acdaa87d8d27",
+      "power": 0.035900345208057946,
+      "overlap": 0.03175247906220163,
+      "shape": 16.422992211086008,
+      "magnitude": 26.33854632354997
+    }
+  },
+  {
+    "pitch": 56,
+    "course": 4,
+    "fret": 1,
+    "fraction": 0.2,
+    "source": "3ec28d9f2c26f4e7a599206624a6c6876e8279d5cdb38b80cc4a74831f122e01",
+    "target": "d939687db9101f53474316a1f16d932a448639d53de43d51c29635b56ed0d587",
+    "power": 0.034808341028589554,
+    "dry": {
+      "audio": "76538f3c4f511cc20d29f792aa0598e105213ae5f46d68a4055f8dbd8b8513c4",
+      "power": 0.032951903522514286,
+      "overlap": 0.019572793703036044,
+      "shape": 64.96735879809276,
+      "magnitude": 90.66770245164784
+    },
+    "fixed": {
+      "audio": "50f6e27757c3ee8a172556a7a4682ff85023b27e20df475cd8cb07cd59231f39",
+      "power": 0.03123965846106509,
+      "overlap": 0.017871734300535198,
+      "shape": 67.6782224864463,
+      "magnitude": 93.30654751488592
+    },
+    "smooth": {
+      "audio": "525ed315b04ac1d74a052897f66dd96facee7286e155cf1f1f93afb57ff5a86b",
+      "power": 0.03032989121434749,
+      "overlap": 0.022146489426952375,
+      "shape": 56.427191082587136,
+      "magnitude": 77.38591584070784
+    }
+  },
+  {
+    "pitch": 60,
+    "course": 3,
+    "fret": 10,
+    "fraction": 0.2,
+    "source": "c18ca16f5a59ffb24c2799688b334d2a0005b57134b94daf2500bace0c827dc4",
+    "target": "71a445504a41ebfc1f8be29de3ebaa301f11727fd7c0ad79aae7a8310e9907c4",
+    "power": 0.01119815957494423,
+    "dry": {
+      "audio": "15a7e5bc7caf7493ca94ea7ef2e271b9a4a4ecca7fbeefd3ba11aadec92b407f",
+      "power": 0.036091667685592604,
+      "overlap": 0.01613961977623861,
+      "shape": 44.40530538492431,
+      "magnitude": 115.77786114952808
+    },
+    "fixed": {
+      "audio": "c1a56b0d63006cdde08683aaa5098b477817a1db6d13ec3dacf709528c1f959d",
+      "power": 0.016173498338994015,
+      "overlap": 0.011450491855774035,
+      "shape": 38.62100099750854,
+      "magnitude": 63.184882916704744
+    },
+    "smooth": {
+      "audio": "d0afb368efe626749e53dc27694cd9fa4d9955685ac1a70d1cfaacf90c87a445",
+      "power": 0.030785829067223193,
+      "overlap": 0.014503098959068633,
+      "shape": 46.7857085428642,
+      "magnitude": 107.6532281409267
+    }
+  },
+  {
+    "pitch": 60,
+    "course": 5,
+    "fret": 1,
+    "fraction": 0.2,
+    "source": "446209a06e602c152e8bb02bb20c8b815bd4913dbc5b5846e94d09fbeb633627",
+    "target": "e758c1fe4aa6e364f6819266e2313771da7568bfeb2c092193af893679209d04",
+    "power": 0.008385150006471272,
+    "dry": {
+      "audio": "52c3fa878b4dd182a3239d6e6e406b58cd2b1b2b8478898147de5170c6667ded",
+      "power": 0.03303894680591062,
+      "overlap": 0.012862035911604048,
+      "shape": 47.67033729979914,
+      "magnitude": 136.8342303179746
+    },
+    "fixed": {
+      "audio": "caf8a323992044f270ce7f8b78750cbd245158357ac045e6f2cd8bfd346ace58",
+      "power": 0.017237238974163186,
+      "overlap": 0.009713025505922901,
+      "shape": 43.82759017135764,
+      "magnitude": 85.96311227278693
+    },
+    "smooth": {
+      "audio": "d615c298b33d9810ed7454e2f7b481a1334760195ff9efed779adf5e8670c5a2",
+      "power": 0.023929962801922052,
+      "overlap": 0.010219579375793835,
+      "shape": 52.77778062345631,
+      "magnitude": 119.00873427183787
+    }
+  },
+  {
+    "pitch": 66,
+    "course": 4,
+    "fret": 11,
+    "fraction": 0.2,
+    "source": "06b4cb503036714cda975d5a86a608b047f3181af4e0063a18736fe90b95b470",
+    "target": "2600b391b3242bfc86df2f2be097abe8152cfd8617a866983227edb9e93dcdcb",
+    "power": 0.011065995080959956,
+    "dry": {
+      "audio": "a7426f360a0791eb55179aa80c08bd205e926eba2cd7dfcf34f8e94f402c1eff",
+      "power": 0.03509514214158476,
+      "overlap": 0.015956214055448625,
+      "shape": 43.626171387605076,
+      "magnitude": 113.47299657619725
+    },
+    "fixed": {
+      "audio": "adf8c9765afad7ae0008dfe00f834f69161959813b1139b5dada077eccbe8a88",
+      "power": 0.0051997387854869565,
+      "overlap": 0.005779750506461222,
+      "shape": 48.79097588433557,
+      "magnitude": 65.21409461314364
+    },
+    "smooth": {
+      "audio": "041eb7340081cac624e0e47abcd03db18587130c55e5c1dbdfbcca1e71358148",
+      "power": 0.01862084131936081,
+      "overlap": 0.010550193361985304,
+      "shape": 51.48173492458268,
+      "magnitude": 88.08695105581573
+    }
+  },
+  {
+    "pitch": 66,
+    "course": 6,
+    "fret": 2,
+    "fraction": 0.2,
+    "source": "caf0636e426452ca1ba4ba4e953a4332c5637827927f8a12dedcffb1056d67e6",
+    "target": "e74af2a9dac589abd618f513eca66b5e602b0d402153970b105beb10a338ecef",
+    "power": 0.00913451866004947,
+    "dry": {
+      "audio": "117e9e872ad6446bbd74db4c1adc8f3b4984a8cebfebfc29c9a0bae238ee0cb2",
+      "power": 0.03207127883778934,
+      "overlap": 0.01399773266356566,
+      "shape": 42.68277077452878,
+      "magnitude": 120.2580161933837
+    },
+    "fixed": {
+      "audio": "7f9a0ec8f779a9e1fc96353e699bf3ffb4cf23d660dc679e1320524fb72cac98",
+      "power": 0.003855644837517146,
+      "overlap": 0.004787986432158136,
+      "shape": 43.95543552417549,
+      "magnitude": 61.13656720583847
+    },
+    "smooth": {
+      "audio": "564ee136ccc5901158730f14d44a1e157d1fd9b9031bdd71ed19792200bc8fb1",
+      "power": 0.008520083402110749,
+      "overlap": 0.006401891988443109,
+      "shape": 52.37581695448363,
+      "magnitude": 72.87266636609891
+    }
+  }
+]
