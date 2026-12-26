@@ -1,0 +1,341 @@
+{
+  "id": "taloneth_bounded_wear",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Choose an offline transition that protects a ringing string",
+  "description": "Taloneth is editing a virtual guitar after recording the performance. A gradual fade can create a sharper click than an immediate change when the two versions happen to agree at the edit point. He can inspect both versions in advance. He wants to move more of the transition to moments when the waveforms are close without concentrating the whole change in a single frame.",
+  "implementation": "Compare one pluck and a maintained drive on open course 1 at velocity 0.45 and 24 kHz for five kinds of wear. Place a bounded 480-frame transition at ticks 720, 721 and 911, with increments no greater than 1/120.",
+  "control": "Replay each abrupt step and cosine peak within 1e−12. Independently sum the increments allowed by the measured peak. Check capacity within 1e−9 of one and show that 99% of the peak cannot complete the transition.",
+  "validation": "Beat the abrupt splice in every case and exceed no cosine peak by more than 1e−14. Require a monotone blend ending at one with the increment bound within 1e−14. This measures the switch contribution with advance knowledge of both histories.",
+  "sources": [
+    "src/submediant/luthier_fault.py",
+    "src/submediant/luthier_strings.py"
+  ],
+  "steps": [
+    {
+      "do": "bound_load",
+      "with": {
+        "domain": "tuning",
+        "starts": [
+          720,
+          721,
+          911
+        ],
+        "baseline": [
+          [
+            [
+              2.361180556456657e-06,
+              2.590085835520461e-05
+            ],
+            [
+              7.353848192477065e-05,
+              3.602198034953915e-06
+            ]
+          ],
+          [
+            [
+              6.368079283070705e-06,
+              2.5798697517077317e-05
+            ],
+            [
+              7.340581360637186e-05,
+              3.5963790818027804e-06
+            ]
+          ],
+          [
+            [
+              9.066777461128744e-07,
+              3.814459652981406e-05
+            ],
+            [
+              0.0011347941724661782,
+              4.860188228215196e-06
+            ]
+          ]
+        ],
+        "span": 480,
+        "cap": 0.008333333333333333
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "wins": {
+          "eq": 6
+        },
+        "max_ratio": {
+          "lt": 1.0
+        },
+        "excess": {
+          "lte": 1e-14
+        },
+        "valid": {
+          "eq": true
+        },
+        "control_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "bound_load",
+      "with": {
+        "domain": "loss",
+        "starts": [
+          720,
+          721,
+          911
+        ],
+        "baseline": [
+          [
+            [
+              7.953235834152752e-07,
+              8.839338905631282e-07
+            ],
+            [
+              3.068359687921629e-05,
+              4.259251676153708e-07
+            ]
+          ],
+          [
+            [
+              1.5319337007612374e-06,
+              8.826257671606844e-07
+            ],
+            [
+              3.0715512164649836e-05,
+              4.2419519497191005e-07
+            ]
+          ],
+          [
+            [
+              0.00017050480561551888,
+              1.0438892187943066e-06
+            ],
+            [
+              2.379444999229749e-05,
+              6.42706536998079e-07
+            ]
+          ]
+        ],
+        "span": 480,
+        "cap": 0.008333333333333333
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "wins": {
+          "eq": 6
+        },
+        "max_ratio": {
+          "lt": 1.0
+        },
+        "excess": {
+          "lte": 1e-14
+        },
+        "valid": {
+          "eq": true
+        },
+        "control_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "bound_load",
+      "with": {
+        "domain": "exciter",
+        "starts": [
+          720,
+          721,
+          911
+        ],
+        "baseline": [
+          [
+            [
+              3.1737200748031147e-06,
+              3.405871915899352e-06
+            ],
+            [
+              0.00014051298950694575,
+              8.059940648747695e-07
+            ]
+          ],
+          [
+            [
+              6.208814236113382e-06,
+              3.400831605977446e-06
+            ],
+            [
+              0.00014064233980353238,
+              8.048735579138519e-07
+            ]
+          ],
+          [
+            [
+              3.5057577130858525e-06,
+              3.4183590000254107e-06
+            ],
+            [
+              0.00014057357569437386,
+              7.703167558772978e-07
+            ]
+          ]
+        ],
+        "span": 480,
+        "cap": 0.008333333333333333
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "wins": {
+          "eq": 6
+        },
+        "max_ratio": {
+          "lt": 1.0
+        },
+        "excess": {
+          "lte": 1e-14
+        },
+        "valid": {
+          "eq": true
+        },
+        "control_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "bound_load",
+      "with": {
+        "domain": "structure",
+        "starts": [
+          720,
+          721,
+          911
+        ],
+        "baseline": [
+          [
+            [
+              1.6416057957257849e-09,
+              6.06939547948628e-12
+            ],
+            [
+              2.946850556975744e-09,
+              7.692081862965834e-12
+            ]
+          ],
+          [
+            [
+              1.5502219386021504e-09,
+              6.050477516971685e-12
+            ],
+            [
+              2.979146845882852e-09,
+              7.714926640034436e-12
+            ]
+          ],
+          [
+            [
+              1.7294913851745308e-09,
+              1.6857449764648222e-11
+            ],
+            [
+              1.7870676639886174e-10,
+              1.4915955340964023e-11
+            ]
+          ]
+        ],
+        "span": 480,
+        "cap": 0.008333333333333333
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "wins": {
+          "eq": 6
+        },
+        "max_ratio": {
+          "lt": 1.0
+        },
+        "excess": {
+          "lte": 1e-14
+        },
+        "valid": {
+          "eq": true
+        },
+        "control_error": {
+          "lte": 1e-12
+        }
+      }
+    },
+    {
+      "do": "bound_load",
+      "with": {
+        "domain": "noise",
+        "starts": [
+          720,
+          721,
+          911
+        ],
+        "baseline": [
+          [
+            [
+              2.3509560386108768e-09,
+              1.0120669211695536e-11
+            ],
+            [
+              1.7514151049585758e-09,
+              9.40689123868601e-12
+            ]
+          ],
+          [
+            [
+              2.3105414038890023e-09,
+              1.0135668869235409e-11
+            ],
+            [
+              1.7995513829083265e-09,
+              9.448707958298144e-12
+            ]
+          ],
+          [
+            [
+              4.333640217513146e-11,
+              1.3773047655772686e-11
+            ],
+            [
+              2.7325722743581915e-09,
+              1.2516783008487017e-11
+            ]
+          ]
+        ],
+        "span": 480,
+        "cap": 0.008333333333333333
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "wins": {
+          "eq": 6
+        },
+        "max_ratio": {
+          "lt": 1.0
+        },
+        "excess": {
+          "lte": 1e-14
+        },
+        "valid": {
+          "eq": true
+        },
+        "control_error": {
+          "lte": 1e-12
+        }
+      }
+    }
+  ]
+}

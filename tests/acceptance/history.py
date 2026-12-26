@@ -9,7 +9,7 @@ from submediant.contact_history import Attachment, DelayFactory, DrivenResponse
 from submediant.wind_feedback import WaveSeparator
 from submediant.guitar_candidate import GuitarPhysicsModel
 from submediant.luthier_design import FamilyDesigner
-from submediant.luthier_fault import FaultChange, SmoothSwitch
+from submediant.luthier_fault import BoundedSwitch, FaultChange, SmoothSwitch
 from submediant.luthier_strings import InstrumentCondition
 from submediant.performance_model import Note
 from submediant.sonic_model import SonicModel, SonicNote
@@ -37,6 +37,7 @@ def splice(a, b, frame):
 
 
 OBSERVATIONS = {
+    'bound_load': ('cases', 'wins', 'max_ratio', 'excess', 'valid', 'control_error'),
     'reorder_parts': ('guitar_cases', 'bar_cases', 'stable', 'mint', 'distinct'),
     'switch_load': ('abrupt', 'driven_abrupt', 'step', 'driven_step', 'improved', 'error', 'baseline_error', 'loaded_improved', 'pluck_improved'),
     'replay_attachment': ('replayed', 'identities', 'reversed'),
@@ -47,7 +48,9 @@ OBSERVATIONS = {
 
 class HistoryActions:
     def __init__(self, sessions: StringSessions, designer: FamilyDesigner, response: DrivenResponse,
-                 delays: DelayFactory, waves: WaveSeparator, switch: SmoothSwitch):
+                 delays: DelayFactory, waves: WaveSeparator, switch: SmoothSwitch,
+                 optimizer: BoundedSwitch):
+        self.optimizer = optimizer
         self.sessions, self.designer, self.response = sessions, designer, response
         self.delays, self.waves, self.switch = delays, waves, switch
 
@@ -168,3 +171,26 @@ class HistoryActions:
                   for x, y in zip(truth, result) if x.any())
         return dict(peak_error=error, lag=int(lag), reversed_error=np.max(abs(estimate(-flow)-truth)),
                     passes=bool(error <= .005 and lag == 0))
+
+    def bound_load(self, *, domain: str, starts: list, baseline: list, span: int, cap: float):
+        _, _, _, _, a, b = endpoints(self.sessions, domain)
+        ratios, errors, excess = [], [], []
+        valid = True
+        weights = self.switch.weights(np.arange(span+1), 0, span)
+        for start, controls in zip(starts, baseline, strict=True):
+            for (x, y), (abrupt, cosine) in zip(((a, b), (sustained(a), sustained(b))), controls, strict=True):
+                distance = abs((x-y)[start+1:start+span+1])
+                require(len(distance) == span and min(distance) > 0 and abrupt > 0, 'Unresolved control')
+                errors.extend([abs(abrupt-splice(x, y, start)), abs(cosine-max(np.diff(weights)*distance))])
+                curve = self.optimizer.weights(distance.copy(), cap)
+                jumps = np.diff(np.r_[0., curve])
+                peak = max(jumps*distance)
+                # At a proposed peak each increment is independently bounded.
+                capacity = np.minimum(peak/distance, cap).sum()
+                lower = np.minimum(.99*peak/distance, cap).sum()
+                valid &= bool(curve[-1] == 1 and jumps.min() >= -1e-14 and jumps.max() <= cap+1e-14
+                              and abs(capacity-1.) <= 1e-9 and lower < 1.)
+                ratios.append(peak/abrupt)
+                excess.append(peak-cosine)
+        return dict(cases=len(ratios), wins=sum(int(r < 1) for r in ratios), max_ratio=max(ratios),
+                    excess=max(excess), valid=valid, control_error=max(errors))

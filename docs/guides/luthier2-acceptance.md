@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 294 stages. New claims account for 22 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 295 stages. New claims account for 23 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -2647,6 +2647,26 @@ Average adjacent pressures at both ends of each tick on a staggered grid and com
 Require correct peak ticks and at most 0.005 Pa error. Preserve failure on every five-sample width with error above 0.005 Pa and success at width 20. Reversing flow must miss by over 0.5 Pa.
 
 **Control** — Compare each direction with analytic Gaussian waves including no reflection, inversion and incoming only. Reverse the flow sign as a negative control.
+
+## Choose an offline transition that protects a ringing string
+
+Taloneth · [`taloneth_bounded_wear`](../../tests/fixtures/acceptance/history/bounded_wear.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is editing a virtual guitar after recording the performance. A gradual fade can create a sharper click than an immediate change when the two versions happen to agree at the edit point. He can inspect both versions in advance. He wants to move more of the transition to moments when the waveforms are close without concentrating the whole change in a single frame.
+
+### Implementation
+
+Compare one pluck and a maintained drive on open course 1 at velocity 0.45 and 24 kHz for five kinds of wear. Place a bounded 480-frame transition at ticks 720, 721 and 911, with increments no greater than 1/120.
+
+[`luthier_fault.py`](../../src/submediant/luthier_fault.py) · [`luthier_strings.py`](../../src/submediant/luthier_strings.py)
+
+### Validation
+
+Beat the abrupt splice in every case and exceed no cosine peak by more than 1e−14. Require a monotone blend ending at one with the increment bound within 1e−14. This measures the switch contribution with advance knowledge of both histories.
+
+**Control** — Replay each abrupt step and cosine peak within 1e−12. Independently sum the increments allowed by the measured peak. Check capacity within 1e−9 of one and show that 99% of the peak cannot complete the transition.
 
 ## Repeat the kit preview with both run orders
 
