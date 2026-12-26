@@ -23,6 +23,11 @@ The [baseline](https://github.com/rl337/submediant/blob/dec7828bb17822aa3d16089f
 | 100 | off | 1.064 → 1.342 | 0.468 → 0.429 | 1.272 → 1.418 | 0.591 → 0.605 | 1.405 → 1.475 |
 | 100 | on | 1.128 → 1.450 | 0.554 → 0.512 | 1.236 → 1.397 | 0.595 → 0.609 | 1.478 → 1.457 |
 
+Replay note — For the 100 µm dry row, the archived solver gives
+1.2714943226 ms for the 6 mm secondary comparator. The executable check
+uses 1.271 ms to the nearest microsecond. The original table above retains
+1.272 ms. Either value gives the same decision.
+
 For 6 mm with hiss, RE07 → direct alone → both terms gave 1.387 → 1.453 → 1.329 ms at zero aim and 1.345 → 1.514 → 1.450 ms at 100 µm. The signed term helped relative to direct alone at both aims. Only zero aim improved over RE07. Every short-edge group lost to matched output and exceeded the permitted secondary regression. At 10 mm the dry 100 µm improvement fell below two frames. All absolute limits held with zero ties, sign errors or register misses.
 
 The unchanged short dry forecast already loses at both aims. XA22 should separate pressure and lag errors by ramp and seed, using observed pressure only as a diagnostic control. Require a dry predictor that beats matched output on independent attacks before retrying RE09. Keep these held-out rows out of the next validation set.

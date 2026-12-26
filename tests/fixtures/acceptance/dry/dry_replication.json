@@ -1,0 +1,261 @@
+{
+  "id": "taloneth_dry_replication",
+  "archive": "luthier2_dry_replication",
+  "persona": "taloneth",
+  "title": "Check a flute entrance rule on a larger set of breaths",
+  "description": "Taloneth needs to know whether a player can rely on the predicted delay between blowing and hearing a flute note. A smooth timing rule worked better for some practice breaths than for others. He keeps the rule unchanged and tests it on a larger group of new simulated notes with the added hiss switched off. He also checks all the notes together, keeping both ways of aiming the breath separate. A good average cannot justify using the rule if it consistently misses new entrances.",
+  "implementation": "Use the same five calibration ramps, two seeds and 6 mm edge in every DryTiming fit. Read 48 kHz Pajupilli data through EnergyCrossing. Score the two earlier sets separately, then 24 fresh seeds at seven new ramps, then the union. Never center or refit on the evaluation sets.",
+  "control": "Keep the sound-only interpolation and the separate curved pressure and lag forecasts from WindEnvelope. The measured pressure substitution is diagnostic only. Both new and pooled comparisons must pass at both aims. The new set changes both turbulence and ramp duration.",
+  "validation": "Check 54, 80, 168 and 302 attacks per aim with separate pressure and lag residuals. Compare median absolute errors to the nearest tenth of a microsecond on a 48 kHz clock. Pin every signed error in capture and threshold order to 0.001 frame against the archived solver at dec7828. At 10% strength require over two frames of improvement over direct interpolation, lower error than the earlier pressure forecast and at most 2 ms error. Pool the 5% and 20% readings and allow at most two frames of regression. Preserve the RE13 refutation. Both new and pooled samples miss the primary improvement at both aims despite passing the secondary guard.",
+  "sources": [
+    "src/submediant/wind_dry.py",
+    "src/submediant/wind_envelope.py",
+    "src/submediant/wind_lag.py"
+  ],
+  "steps": [
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 0,
+        "validation": [
+          "xa22"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 54},
+        "seeds": {"eq": 6},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "a2fbbd76dc77bed7616e3c75ad9957d309f0d75b1ace9a88d2b0aa68866b9731"},
+        "pressure_sha256": {"eq": "00e52def1b273a911ccfd79bb3d9835910ad672418e440e372e3557565709b8e"},
+        "lag_sha256": {"eq": "ec53532c61cdacc143a69322a51cd17535efab4d32af581a9746e32dd1ad158c"},
+        "controls_sha256": {"eq": "e22f9b286d00b5472a8275bdbe2961c54e9341dfd0ef5c609067a9d811f599da"},
+        "candidate_primary": {"eq": 14425},
+        "candidate_secondary": {"eq": 11995},
+        "direct_primary": {"eq": 14912},
+        "direct_secondary": {"eq": 14860},
+        "previous_primary": {"eq": 14978},
+        "previous_secondary": {"eq": 15686},
+        "diagnostic_primary": {"eq": 8965},
+        "diagnostic_secondary": {"eq": 10212},
+        "gain_frames": {"gt": 2},
+        "previous_gain_frames": {"gt": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 100,
+        "validation": [
+          "xa22"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 54},
+        "seeds": {"eq": 6},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "489281f9375ce7bb9d42fe02fa1d58d52aed3ffb53b7a5b78b41582df5a314f3"},
+        "pressure_sha256": {"eq": "c4cc88dfbb81d6e1d2af8054b799bd13df5e21012e15176d36b497fb2539e1b9"},
+        "lag_sha256": {"eq": "595bb719fcfe7d5f90e8d9bd77d725cbc6803ebad37a5282ac40a38afe8f1cff"},
+        "controls_sha256": {"eq": "30cd626d422aad9664f511c8ef081b3d8bd6edb4bc56405613056e05953e675b"},
+        "candidate_primary": {"eq": 14596},
+        "candidate_secondary": {"eq": 11415},
+        "direct_primary": {"eq": 14879},
+        "direct_secondary": {"eq": 14602},
+        "previous_primary": {"eq": 14469},
+        "previous_secondary": {"eq": 15041},
+        "diagnostic_primary": {"eq": 9282},
+        "diagnostic_secondary": {"eq": 9988},
+        "gain_frames": {"lte": 2},
+        "previous_gain_frames": {"lte": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 0,
+        "validation": [
+          "re12"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 80},
+        "seeds": {"eq": 8},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "1900fd6e3f84b996fd308a0697eabcd7e8842670a71812e9ca77b410cee8a470"},
+        "pressure_sha256": {"eq": "edb1d1f3fdfbd7b16a90d89ef615bd23e40653af3bd39c0def280fcbeb7add95"},
+        "lag_sha256": {"eq": "edd506639b10f9d19adf2116f130cb24242dc67c8e8f99f0a86a2dfa3e1a859b"},
+        "controls_sha256": {"eq": "2f6c427278a56e34ca34fe31e53e59cb6f7ac1e68a86dd7ba284fe0df69b0506"},
+        "candidate_primary": {"eq": 11434},
+        "candidate_secondary": {"eq": 14035},
+        "direct_primary": {"eq": 14832},
+        "direct_secondary": {"eq": 16302},
+        "previous_primary": {"eq": 14373},
+        "previous_secondary": {"eq": 16925},
+        "diagnostic_primary": {"eq": 6768},
+        "diagnostic_secondary": {"eq": 10667},
+        "gain_frames": {"gt": 2},
+        "previous_gain_frames": {"gt": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 100,
+        "validation": [
+          "re12"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 80},
+        "seeds": {"eq": 8},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "8e9e77eb61b4332e13acafc46693f35e45a454989bf81cd1927b3a14a0dae58a"},
+        "pressure_sha256": {"eq": "769c164152ce710583e8a3efe635489cf6f7e922a9ba4c8b6a23565ae21d9bf5"},
+        "lag_sha256": {"eq": "fbbaa17a3d367c57b56f83482b33eae04f7207ea490dcf4af505b1b2efde353f"},
+        "controls_sha256": {"eq": "e15c436f9022c13a66349d23e54376e79c47cafc3f826cd00c0c7f423d54a5d1"},
+        "candidate_primary": {"eq": 11241},
+        "candidate_secondary": {"eq": 14688},
+        "direct_primary": {"eq": 15286},
+        "direct_secondary": {"eq": 15049},
+        "previous_primary": {"eq": 14956},
+        "previous_secondary": {"eq": 14539},
+        "diagnostic_primary": {"eq": 7217},
+        "diagnostic_secondary": {"eq": 11010},
+        "gain_frames": {"gt": 2},
+        "previous_gain_frames": {"gt": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 0,
+        "validation": [
+          "re13"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 168},
+        "seeds": {"eq": 24},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "51762a914414ad81c7b02c576e818a5797a715833a60048fad9d4bfe324cecd7"},
+        "pressure_sha256": {"eq": "13a26e46e541cbfb3a0c20c5a8afd31a7f838d1f6a3bd988e05f409ba02b505b"},
+        "lag_sha256": {"eq": "4023c7d56c474826c8290b1916958055f307f40468b9e4894761231b38485cdd"},
+        "controls_sha256": {"eq": "77fcd8d03d511685172792b2fe0568bf2060a251d17f79e9231f4656c731643e"},
+        "candidate_primary": {"eq": 17555},
+        "candidate_secondary": {"eq": 15302},
+        "direct_primary": {"eq": 14408},
+        "direct_secondary": {"eq": 15552},
+        "previous_primary": {"eq": 15429},
+        "previous_secondary": {"eq": 16143},
+        "diagnostic_primary": {"eq": 11281},
+        "diagnostic_secondary": {"eq": 10834},
+        "gain_frames": {"lte": 2},
+        "previous_gain_frames": {"lte": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 100,
+        "validation": [
+          "re13"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 168},
+        "seeds": {"eq": 24},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "a5637ff647b355da47ad7cae919802996ee7f1ed6aa65516c8e445b7f63b2f49"},
+        "pressure_sha256": {"eq": "eac3a165c4fa1d6ae143572cc1c9b9b845d5733c991165c52957e39908a60d86"},
+        "lag_sha256": {"eq": "754b067f58e057e3aba7d497a6a3721866ad0129582bc47d1ed0768b93aa3d58"},
+        "controls_sha256": {"eq": "cb846abfb91c7ef581318e69d9cf06e06d0def824f9e1fefbd98e8e7e95e431a"},
+        "candidate_primary": {"eq": 16747},
+        "candidate_secondary": {"eq": 16005},
+        "direct_primary": {"eq": 13221},
+        "direct_secondary": {"eq": 15802},
+        "previous_primary": {"eq": 14340},
+        "previous_secondary": {"eq": 16288},
+        "diagnostic_primary": {"eq": 11970},
+        "diagnostic_secondary": {"eq": 11354},
+        "gain_frames": {"lte": 2},
+        "previous_gain_frames": {"lte": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 0,
+        "validation": [
+          "xa22",
+          "re12",
+          "re13"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 302},
+        "seeds": {"eq": 38},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "c7c76227d7090d91ed1cd7816607304cda5a3192ec7412412a6bada7d47e22c2"},
+        "pressure_sha256": {"eq": "7057ed8962c4fc7a0fa67be2f7398638f1edb655789859ee9066672e9cdd25a2"},
+        "lag_sha256": {"eq": "3e0369e1a8429f58edd1fb644ec569268da23ea5874db2d42fc9b8ed6ab472b4"},
+        "controls_sha256": {"eq": "ce17460e990129e9fea3962fb256a26cba50f2b768ad62d38f1f7d0b91cdc14f"},
+        "candidate_primary": {"eq": 15354},
+        "candidate_secondary": {"eq": 14354},
+        "direct_primary": {"eq": 14808},
+        "direct_secondary": {"eq": 15552},
+        "previous_primary": {"eq": 14863},
+        "previous_secondary": {"eq": 16248},
+        "diagnostic_primary": {"eq": 9937},
+        "diagnostic_secondary": {"eq": 10813},
+        "gain_frames": {"lte": 2},
+        "previous_gain_frames": {"lte": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 100,
+        "validation": [
+          "xa22",
+          "re12",
+          "re13"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 302},
+        "seeds": {"eq": 38},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "8f02c0279899a901651191e0c0b6d90748cfa3238dad24b4cffc12ae8675c590"},
+        "pressure_sha256": {"eq": "38a6ac767eca348743d3cc96368242372d9ed405631d6675f02cec418730fb1a"},
+        "lag_sha256": {"eq": "30084541622dec18b1835a4e3f64f008377eb3d3b4a34369247757aea4632103"},
+        "controls_sha256": {"eq": "88bfbe3edbdee1fb57d01d4bea4187ff9cc7160f372fbd3441adfd846ec85d1b"},
+        "candidate_primary": {"eq": 14793},
+        "candidate_secondary": {"eq": 15125},
+        "direct_primary": {"eq": 13548},
+        "direct_secondary": {"eq": 15197},
+        "previous_primary": {"eq": 14823},
+        "previous_secondary": {"eq": 16081},
+        "diagnostic_primary": {"eq": 10576},
+        "diagnostic_secondary": {"eq": 11182},
+        "gain_frames": {"lte": 2},
+        "previous_gain_frames": {"gt": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    }
+  ]
+}

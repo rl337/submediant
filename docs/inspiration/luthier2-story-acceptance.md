@@ -303,3 +303,43 @@ Reviewed the [user story](../../.cursor/skills/user-stories/SKILL.md),
 Added checklist links to the three story and modeling workflows. Existing
 procedures cover independent evidence, substitutions and scoped conclusions.
 No behavioral skill change or isolated skill evaluation is claimed.
+
+## Seventh migration and skill review
+
+Starting from `ee479a9`, eight new stages add 35 steps. The
+[catalog](../guides/luthier2-acceptance.md) now has 129 stages and 720 steps
+across 96 of 101 entries. Five entries still need a first stage. The
+[scope checklist](../guides/luthier2-partial-migrations.md) records 50
+partial, 36 awaiting review and 10 reviewed. XA21 and XA23 now include
+the historical observations alongside the earlier synthetic checks.
+
+Seven [scalar captures](../../tests/fixtures/wind) come from
+[dec7828](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/data/luthier).
+Credit to the [Pajupilli flute](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/flute.cc)
+(Apache-2.0). The [reader](../../tests/acceptance/captures.py) checks file
+digests before decoding. The archived calculations supplied independent
+expected values. This replay uses no fresh simulator runs or recordings
+of players. The new providers are opt-in.
+
+| Protocol | What the replay establishes |
+|---|---|
+| [XA21](luthier2-residual.md) | The signed product restores all 200 energies and removes 11 and 2 classification errors. The largest 10% crossing shift is 48.559 frames. |
+| [RE09](luthier2-hiss.md) | On 96 held-out pairs all four short-edge groups lose to matched output. See the protocol note about rounding one secondary median. |
+| [XA22, RE12 and RE13](luthier2-dry-onset.md) | The off-center gain is only 1.36 frames. Centering worsens both aims. Both new and pooled replications miss the primary gain at both aims. |
+| [XA23](luthier2-turbulence.md) | All 714 paired prefixes agree. The smallest lead over the first crossing bracket is 76 frames. Shuffling separates the controls. |
+| [RE14 and RE15](luthier2-jet-forecast.md) | Across 1,408 held-out pairs neither jet strength nor direction qualifies the timing model. RE11 still needs a qualifying dry predictor. |
+
+A reviewer working from the requirements, protocols, fixtures and code
+found that a wrong dry control could leave its median unchanged. The
+[adapter](../../tests/acceptance/dry.py) now checks signed control errors
+in alphabetical control order, then capture and threshold order, to
+0.001 frame. A [substitution test](../../tests/test_wind_dry.py) changes
+one secondary prediction without changing the candidate. The same review
+prompted checks at all three XA21 crossing levels and explicit common
+gates in both jet stories. Held-out predictors receive only the ramp and
+the early dry velocity features after calibration.
+
+Reviewed the user story, acceptance, modeling, DI ownership and fresh
+review skills. The existing independent-control and narrative requirements
+cover these cases. Added navigation to the acceptance skill for the two
+latest reviews. No workflow change or new skill evaluation was needed.

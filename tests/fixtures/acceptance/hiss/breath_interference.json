@@ -1,0 +1,173 @@
+{
+  "id": "taloneth_breath_interference",
+  "archive": "luthier2_residual",
+  "persona": "taloneth",
+  "title": "Explain a false start in a breathy flute note",
+  "description": "Taloneth is checking why a virtual flute sometimes appears to start before a player expects to hear the note. Hiss from air striking the flute’s edge can strengthen the tone or partially cancel it. A detector that simply adds their loudness contributions might call the same entrance early or late. He compares both ways of combining the sounds with measured levels from the simulator and shifts the listening windows by half a millisecond. He needs to see which method consistently identifies a sounding note before using it to judge a player’s timing.",
+  "implementation": "Check the crossing meter against three known offsets, 360 brackets and 64 earlier pressure and sound readings. Use 20 paired Pajupilli attacks at 6 mm, 48 kHz, aligned to the dry 10% crossing. WindHiss.energy combines normalized mean squares and twice the mean product in five windows per attack on each of two grids.",
+  "control": "Adding powers separately omits the signed product. Compare both estimates with recorded wet power and a 0.01 energy threshold. Check the separate-power timing shift against the full persistent crossing scan independently of the local windows.",
+  "validation": "Match 58 positive and 42 negative products on the first grid, then 54 and 46. Require summed absolute errors to fall from 0.06650149 and 0.08191238 (rounded to units of 1e−8) to below 1e−10 per grid. Remove all 11 and 2 classification misses respectively. Match the largest shifts at 5%, 10% and 20% of 4.672, 48.559 and 14.737 frames to 0.001 frame. This explains captured energy and cannot establish forecast accuracy.",
+  "sources": [
+    "src/submediant/wind_hiss.py",
+    "src/submediant/wind_lag.py"
+  ],
+  "steps": [
+    {
+      "do": "fractional_crossing",
+      "with": {
+        "fraction": 0.25,
+        "slope": 0.02
+      },
+      "expect": {
+        "error": {
+          "lte": 0.01
+        },
+        "rounded_error": {
+          "gte": 0.25
+        }
+      }
+    },
+    {
+      "do": "fractional_crossing",
+      "with": {
+        "fraction": 0.5,
+        "slope": 0.02
+      },
+      "expect": {
+        "error": {
+          "lte": 0.01
+        },
+        "rounded_error": {
+          "gte": 0.25
+        }
+      }
+    },
+    {
+      "do": "fractional_crossing",
+      "with": {
+        "fraction": 0.75,
+        "slope": 0.02
+      },
+      "expect": {
+        "error": {
+          "lte": 0.01
+        },
+        "rounded_error": {
+          "gte": 0.25
+        }
+      }
+    },
+    {
+      "do": "compare_crossings",
+      "with": {},
+      "expect": {
+        "count": {
+          "eq": 360
+        },
+        "matched": {
+          "eq": 64
+        },
+        "coarse_error": {
+          "eq": 17446
+        },
+        "outside": {
+          "eq": 0
+        },
+        "shift_us": {
+          "eq": 3834
+        },
+        "near_range_us": {
+          "eq": 6030
+        },
+        "far_range_us": {
+          "eq": 51034
+        },
+        "phase_spread_us": {
+          "eq": 6604
+        }
+      }
+    },
+    {
+      "do": "interference_grid",
+      "with": {
+        "shift": 0
+      },
+      "expect": {
+        "anchors": {
+          "eq": 20
+        },
+        "positive": {
+          "eq": 58
+        },
+        "negative": {
+          "eq": 42
+        },
+        "baseline_misses": {
+          "eq": 11
+        },
+        "baseline_error_units": {
+          "eq": 6650149
+        },
+        "misses": {
+          "eq": 0
+        },
+        "largest_milliframes": {
+          "eq": 48559
+        },
+        "peak_error": {
+          "lte": 1e-10
+        },
+        "total_error": {
+          "lt": 1e-10
+        },
+        "low_milliframes": {
+          "eq": 4672
+        },
+        "high_milliframes": {
+          "eq": 14737
+        }
+      }
+    },
+    {
+      "do": "interference_grid",
+      "with": {
+        "shift": 24
+      },
+      "expect": {
+        "anchors": {
+          "eq": 20
+        },
+        "positive": {
+          "eq": 54
+        },
+        "negative": {
+          "eq": 46
+        },
+        "baseline_misses": {
+          "eq": 2
+        },
+        "baseline_error_units": {
+          "eq": 8191238
+        },
+        "misses": {
+          "eq": 0
+        },
+        "largest_milliframes": {
+          "eq": 48559
+        },
+        "peak_error": {
+          "lte": 1e-10
+        },
+        "total_error": {
+          "lt": 1e-10
+        },
+        "low_milliframes": {
+          "eq": 4672
+        },
+        "high_milliframes": {
+          "eq": 14737
+        }
+      }
+    }
+  ]
+}

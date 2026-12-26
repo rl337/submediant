@@ -1,0 +1,93 @@
+{
+  "id": "taloneth_seed_balance",
+  "archive": "luthier2_seed_clock",
+  "persona": "taloneth",
+  "title": "Test a timing correction on unfamiliar breaths",
+  "description": "Taloneth is checking a virtual flute whose notes were predicted too early on several practice takes. A fixed offset might help a player place the next entrance, but one pattern of air turbulence could dominate the correction if it was tried more often. He gives each pattern equal weight and tries the correction on new breaths with the extra hiss disabled. He compares two ways of aiming at the edge and checks whether a simpler forecast benefits just as much from the same training.",
+  "implementation": "EnergyCrossing supplies paired pressure and sound times from Pajupilli at a 6 mm gap. DryTiming.offset takes the median signed correction across ramps within each seed and then across twelve development seeds. Validate ten unseen durations and eight new seeds per aim.",
+  "control": "Apply the same centering procedure independently to the sound-only WindEnvelope interpolation. Retain both original forecasts and the earlier pressure and lag interpolation. Forecasts receive only the commanded ramp after calibration.",
+  "validation": "Check 80 attacks per aim and both primary shifts to 0.001 frame. Compare median absolute errors to the nearest tenth of a microsecond on a 48 kHz clock. Pin every signed error in capture and threshold order to 0.001 frame against the archived solver at dec7828. At 10% strength require over two frames of improvement over direct interpolation, lower error than the earlier pressure forecast and at most 2 ms error. Pool the 5% and 20% readings and allow at most two frames of regression. Apply the same improvement and regression limits against centered sound. Preserve RE12 failure. Centering worsens the straight-line prediction at both aims and loses to centered sound off center.",
+  "sources": [
+    "src/submediant/wind_dry.py",
+    "src/submediant/wind_envelope.py",
+    "src/submediant/wind_lag.py"
+  ],
+  "steps": [
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 0,
+        "validation": [
+          "re12"
+        ],
+        "development": [
+          "re07",
+          "re09",
+          "xa22"
+        ]
+      },
+      "expect": {
+        "attacks": {"eq": 80},
+        "seeds": {"eq": 8},
+        "training_seeds": {"eq": 12},
+        "errors_sha256": {"eq": "51148c8f4779d365fcfc590be9c2882bf4b76f7503fa3bb6aa36f33ff989680b"},
+        "correction_milliframes": {"eq": 54145},
+        "control_milliframes": {"eq": 56453},
+        "controls_sha256": {"eq": "8f10c85b14902f46cfab227e44e8c19b28bc23457ff3c07bd38dfc22cadf71c2"},
+        "candidate_primary": {"eq": 14499},
+        "candidate_secondary": {"eq": 15358},
+        "direct_primary": {"eq": 14832},
+        "direct_secondary": {"eq": 16302},
+        "previous_primary": {"eq": 14373},
+        "previous_secondary": {"eq": 16925},
+        "matched_primary": {"eq": 15500},
+        "matched_secondary": {"eq": 16353},
+        "affine_primary": {"eq": 11434},
+        "affine_secondary": {"eq": 14035},
+        "gain_frames": {"lte": 2},
+        "previous_gain_frames": {"lte": 0},
+        "secondary_cost": {"lte": 2},
+        "matched_gain_frames": {"gt": 2},
+        "matched_secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 100,
+        "validation": [
+          "re12"
+        ],
+        "development": [
+          "re07",
+          "re09",
+          "xa22"
+        ]
+      },
+      "expect": {
+        "attacks": {"eq": 80},
+        "seeds": {"eq": 8},
+        "training_seeds": {"eq": 12},
+        "errors_sha256": {"eq": "b3915c3a2f7bf2e72757d7f731262ff01efcf14b48d26ecded5a42ff7bc70679"},
+        "correction_milliframes": {"eq": 45547},
+        "control_milliframes": {"eq": 36728},
+        "controls_sha256": {"eq": "3645e324292a8118073717aadb706b507dedb11858009e3865f9e241bcfdca9f"},
+        "candidate_primary": {"eq": 14030},
+        "candidate_secondary": {"eq": 16597},
+        "direct_primary": {"eq": 15286},
+        "direct_secondary": {"eq": 15049},
+        "previous_primary": {"eq": 14956},
+        "previous_secondary": {"eq": 14539},
+        "matched_primary": {"eq": 13401},
+        "matched_secondary": {"eq": 16554},
+        "affine_primary": {"eq": 11241},
+        "affine_secondary": {"eq": 14688},
+        "gain_frames": {"gt": 2},
+        "previous_gain_frames": {"gt": 0},
+        "secondary_cost": {"gt": 2},
+        "matched_gain_frames": {"lte": 2},
+        "matched_secondary_cost": {"lte": 2}
+      }
+    }
+  ]
+}

@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-121 executable stages cover specific behaviors from 91 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+129 executable stages cover specific behaviors from 96 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.
 
@@ -688,6 +688,66 @@ Reject both cross-role duplicates and the reserved read with the specified error
 
 **Control** — Allow a renamed duplicate inside training. Reversing the samples preserves the amplitude histogram but changes the digest. Its declared prior exposure must survive.
 
+## Check whether smoothing the pressure rise helps a flute entrance
+
+Taloneth · [`taloneth_dry_attack`](../../tests/fixtures/acceptance/dry/dry_attack.json) · [XA22 — Forecast a clean onset before adding hiss](../inspiration/luthier2-dry-onset.md) · `luthier2_dry_onset`
+
+### Description
+
+Taloneth wants to tell a flutist when to start blowing so the note lands on the beat. Small, random differences in the first puffs of air can make a prediction follow the quirks of the practice takes. He tries a smooth trend for the time it takes pressure to rise and the delay until the note sounds. With the extra breath hiss turned off, he compares the predicted starts with new notes blown straight ahead and slightly off center. He needs both positions to work before recommending the simpler rule.
+
+### Implementation
+
+EnergyCrossing locates the first persistent rise in pinned Pajupilli observations at a 6 mm gap. DryTiming fits separate straight lines to median pressure and paired delay at five breath durations with two training seeds. Validate nine other durations and six new seeds per aim.
+
+[`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Check 54 attacks per aim, including separate pressure and lag residuals. Compare median absolute errors to the nearest tenth of a microsecond on a 48 kHz clock. Pin every signed error in capture and threshold order to 0.001 frame against the archived solver at dec7828. At 10% strength require over two frames of improvement over direct interpolation, lower error than the earlier pressure forecast and at most 2 ms error. Pool the 5% and 20% readings and allow at most two frames of regression. Preserve the XA22 refutation. At 100 micrometres the gain is only 1.36 frames and the earlier pressure forecast wins.
+
+**Control** — WindEnvelope interpolates sound alone and separately interpolates pressure and paired lag. The diagnostic replaces predicted pressure with its measured value only after forecasting. Better diagnostic timing cannot qualify the predictor.
+
+## Check a flute entrance rule on a larger set of breaths
+
+Taloneth · [`taloneth_dry_replication`](../../tests/fixtures/acceptance/dry/dry_replication.json) · [RE13 — Check whether an onset result repeats](../inspiration/luthier2-dry-onset.md) · `luthier2_dry_replication`
+
+### Description
+
+Taloneth needs to know whether a player can rely on the predicted delay between blowing and hearing a flute note. A smooth timing rule worked better for some practice breaths than for others. He keeps the rule unchanged and tests it on a larger group of new simulated notes with the added hiss switched off. He also checks all the notes together, keeping both ways of aiming the breath separate. A good average cannot justify using the rule if it consistently misses new entrances.
+
+### Implementation
+
+Use the same five calibration ramps, two seeds and 6 mm edge in every DryTiming fit. Read 48 kHz Pajupilli data through EnergyCrossing. Score the two earlier sets separately, then 24 fresh seeds at seven new ramps, then the union. Never center or refit on the evaluation sets.
+
+[`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Check 54, 80, 168 and 302 attacks per aim with separate pressure and lag residuals. Compare median absolute errors to the nearest tenth of a microsecond on a 48 kHz clock. Pin every signed error in capture and threshold order to 0.001 frame against the archived solver at dec7828. At 10% strength require over two frames of improvement over direct interpolation, lower error than the earlier pressure forecast and at most 2 ms error. Pool the 5% and 20% readings and allow at most two frames of regression. Preserve the RE13 refutation. Both new and pooled samples miss the primary improvement at both aims despite passing the secondary guard.
+
+**Control** — Keep the sound-only interpolation and the separate curved pressure and lag forecasts from WindEnvelope. The measured pressure substitution is diagnostic only. Both new and pooled comparisons must pass at both aims. The new set changes both turbulence and ramp duration.
+
+## Test a timing correction on unfamiliar breaths
+
+Taloneth · [`taloneth_seed_balance`](../../tests/fixtures/acceptance/dry/seed_balance.json) · [RE12 — Avoid fitting the noise seed](../inspiration/luthier2-dry-onset.md) · `luthier2_seed_clock`
+
+### Description
+
+Taloneth is checking a virtual flute whose notes were predicted too early on several practice takes. A fixed offset might help a player place the next entrance, but one pattern of air turbulence could dominate the correction if it was tried more often. He gives each pattern equal weight and tries the correction on new breaths with the extra hiss disabled. He compares two ways of aiming at the edge and checks whether a simpler forecast benefits just as much from the same training.
+
+### Implementation
+
+EnergyCrossing supplies paired pressure and sound times from Pajupilli at a 6 mm gap. DryTiming.offset takes the median signed correction across ramps within each seed and then across twelve development seeds. Validate ten unseen durations and eight new seeds per aim.
+
+[`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Check 80 attacks per aim and both primary shifts to 0.001 frame. Compare median absolute errors to the nearest tenth of a microsecond on a 48 kHz clock. Pin every signed error in capture and threshold order to 0.001 frame against the archived solver at dec7828. At 10% strength require over two frames of improvement over direct interpolation, lower error than the earlier pressure forecast and at most 2 ms error. Pool the 5% and 20% readings and allow at most two frames of regression. Apply the same improvement and regression limits against centered sound. Preserve RE12 failure. Centering worsens the straight-line prediction at both aims and loses to centered sound off center.
+
+**Control** — Apply the same centering procedure independently to the sound-only WindEnvelope interpolation. Retain both original forecasts and the earlier pressure and lag interpolation. Forecasts receive only the commanded ramp after calibration.
+
 ## Test a pressure forecast on unfamiliar flute breaths
 
 Taloneth · [`taloneth_breath_curve`](../../tests/fixtures/acceptance/envelope/taloneth_breath_curve.json) · [RE05 — Predict onset on an unseen breath ramp](../inspiration/luthier2-curvature.md) · `luthier2_curvature`
@@ -807,6 +867,46 @@ PhysicalModeler.run reads a round-tripped request. CandidateFactory reloads the 
 Require exact identity comparisons, preserved profiles and identical native and portable samples for each export. This traces CORE07 provenance. The archived selection guard is outside this check.
 
 **Control** — Repeating the original must preserve all identities. A description edit must separate requests and candidates without changing the body profile or samples. A pluck change must separate both.
+
+## Check whether the direction of a puff predicts a flute entrance
+
+Taloneth · [`taloneth_jet_direction`](../../tests/fixtures/acceptance/forecast/jet_direction.json) · [RE14 RE15 — Predict onset from early air motion](../inspiration/luthier2-jet-forecast.md) · `luthier2_jet_forecast`
+
+### Description
+
+Taloneth is deciding whether a virtual flute needs to track the way air changes direction just after a player starts blowing. A timing estimate based only on how quickly breath pressure rises may miss why one note starts later than another. He measures the direction of air movement in each of the first six milliseconds and compares predicted note starts with measurements from unfamiliar breaths. He swaps those readings between breaths to see if the match matters and checks whether adding earlier test takes would change his decision.
+
+### Implementation
+
+Fit JetCorrection to 55 attacks per aim using six signed means normalized by total RMS. Remove within-ramp means and use a unit ridge penalty on the unaveraged sum of squared errors. Correct DryTiming affine estimates with training-centered inputs. Score 384 fresh breaths per aim and a pool of 686 including 302 older held takes. Use pinned Pajupilli 6 mm measurements at 48 kHz. Targets are dry onset crossings at 5%, 10% and 20% of final RMS strength.
+
+[`wind_forecast.py`](../../src/submediant/wind_forecast.py) · [`wind_turbulence.py`](../../src/submediant/wind_turbulence.py) · [`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Keep the RE15 refutation. Both fresh and pooled primary medians stay below 2 ms but lose to the sound-only, paired delay and unchanged estimates at each aim. Only the pooled centered aim beats swapped inputs. Secondary error stays within two frames of sound-only. At each aim require 10% median absolute error at most 2 ms, more than two frames better than sound-only and lower than RE07. Allow at most two frames of pooled secondary loss against sound-only. Beat unchanged and swapped forecasts on both fresh and pooled rows. Match archived median absolute errors at 10% and pooled 5% and 20% to 0.1 µs in control order. Require the dec7828 SHA-256 of all signed errors rounded to microseconds as little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order, fresh rows first. Each fresh aim uses 64 seeds repeated across ramps.
+
+**Control** — Verify the historical jet measurements first. Require all prefixes to precede every crossing bracket, match hiss-on measurements within 1e−10 m/s and miss by over 1e−6 m/s after rotating seeds within each ramp and aim. Compare all six predictions in order of sound alone, balanced sound alone where applicable, paired pressure and delay, unchanged, swapped and corrected.
+
+## Check whether a stronger initial puff helps a flute enter on time
+
+Taloneth · [`taloneth_jet_strength`](../../tests/fixtures/acceptance/forecast/jet_strength.json) · [RE14 RE15 — Predict onset from early air motion](../inspiration/luthier2-jet-forecast.md) · `luthier2_jet_forecast`
+
+### Description
+
+Taloneth is evaluating whether a virtual flute player can use the strength of a breath to anticipate the start of a note. Two breaths can build at the same speed but have different tiny disturbances. If the first six milliseconds reveal whether the note will be early or late, the player might be able to enter more precisely. He adjusts a timing estimate using that early strength and repeats the test with the reading from another breath. He needs the actual breath to beat both the original estimate and the swap before recommending the change.
+
+### Implementation
+
+Fit JetCorrection on log RMS speed for 99 attacks per aim. Remove mean differences within each ramp and estimate the expected log strength from training ramp durations alone. Apply corrections to DryTiming predictions centered by training seed. Score 320 fresh breaths per aim at five ramps. Use pinned Pajupilli 6 mm measurements at 48 kHz. Targets are dry onset crossings at 5%, 10% and 20% of final RMS strength.
+
+[`wind_forecast.py`](../../src/submediant/wind_forecast.py) · [`wind_turbulence.py`](../../src/submediant/wind_turbulence.py) · [`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Keep the RE14 refutation. At the main threshold the correction gains less than two frames over the unchanged estimate and loses to swapped breaths at both aims. At 100 µm it also exceeds the two-frame secondary loss budget against the balanced sound-only and unchanged estimates. At each aim require 10% median absolute error at most 2 ms, more than two frames better than sound-only and lower than RE07. Allow at most two frames of pooled secondary loss against sound-only. Also require more than two frames of gain over unchanged and swapped forecasts, with at most two frames of secondary loss against unchanged. Apply both sound-only limits to centered sound too. Match archived median absolute errors at 10% and pooled 5% and 20% to 0.1 µs in control order. Require the dec7828 SHA-256 of all signed errors rounded to microseconds as little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order, fresh rows first. Each fresh aim uses 64 seeds repeated across ramps.
+
+**Control** — Verify the historical jet measurements first. Require all prefixes to precede every crossing bracket, match hiss-on measurements within 1e−10 m/s and miss by over 1e−6 m/s after rotating seeds within each ramp and aim. Compare all six predictions in order of sound alone, balanced sound alone where applicable, paired pressure and delay, unchanged, swapped and corrected.
 
 ## Keep a held pair of pitches on separate strings
 
@@ -1227,6 +1327,46 @@ PianoStringScale.properties returns density and bending stiffness. Subtract two 
 Match eighth-partial stretches of 1.545, 4.873 and 11.849 cents rounded to millicents. Limit pitch error to 0.0001 cent and density error to 1e−12 kg/m. Exclude bending loss, axial transfer and listening judgments.
 
 **Control** — Keep line mass at 25 g/m. Use the pinned second-difference dispersion at 131072 cells and the frozen XK04 stretch values at three core diameters.
+
+## Explain a false start in a breathy flute note
+
+Taloneth · [`taloneth_breath_interference`](../../tests/fixtures/acceptance/hiss/breath_interference.json) · [XA21 — Explain a noisy onset](../inspiration/luthier2-residual.md) · `luthier2_residual`
+
+### Description
+
+Taloneth is checking why a virtual flute sometimes appears to start before a player expects to hear the note. Hiss from air striking the flute’s edge can strengthen the tone or partially cancel it. A detector that simply adds their loudness contributions might call the same entrance early or late. He compares both ways of combining the sounds with measured levels from the simulator and shifts the listening windows by half a millisecond. He needs to see which method consistently identifies a sounding note before using it to judge a player’s timing.
+
+### Implementation
+
+Check the crossing meter against three known offsets, 360 brackets and 64 earlier pressure and sound readings. Use 20 paired Pajupilli attacks at 6 mm, 48 kHz, aligned to the dry 10% crossing. WindHiss.energy combines normalized mean squares and twice the mean product in five windows per attack on each of two grids.
+
+[`wind_hiss.py`](../../src/submediant/wind_hiss.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Match 58 positive and 42 negative products on the first grid, then 54 and 46. Require summed absolute errors to fall from 0.06650149 and 0.08191238 (rounded to units of 1e−8) to below 1e−10 per grid. Remove all 11 and 2 classification misses respectively. Match the largest shifts at 5%, 10% and 20% of 4.672, 48.559 and 14.737 frames to 0.001 frame. This explains captured energy and cannot establish forecast accuracy.
+
+**Control** — Adding powers separately omits the signed product. Compare both estimates with recorded wet power and a 0.01 energy threshold. Check the separate-power timing shift against the full persistent crossing scan independently of the local windows.
+
+## Test whether breath noise improves the timing of unfamiliar flute notes
+
+Taloneth · [`taloneth_hiss_transfer`](../../tests/fixtures/acceptance/hiss/hiss_transfer.json) · [RE09 — Forecast hiss on new attacks](../inspiration/luthier2-hiss.md) · `luthier2_hiss`
+
+### Description
+
+Taloneth wants a virtual flutist to enter on the beat even when the player changes the speed or direction of a breath. Hiss can reinforce a tone or cancel part of it, but the pattern heard in one note might be misleading on the next. He learns how much the hiss moved the start of earlier notes and predicts new entrances with two different gaps between the lips and flute edge. He compares those predictions with a simpler estimate based on earlier sound levels alone. He checks each gap separately so a gain at one playing position cannot hide a worse result at the other.
+
+### Implementation
+
+First check the crossing meter and the signed energy diagnostic on both grids. Fit paired pressure and output delays with RampCurve at five training ramps and two seeds. For the 6 mm hiss channel only, WindHiss.predict_ms adds the separate power shift and then the interference shift to the predicted dry arrival. WindEnvelope interpolates the two median shifts separately. Keep dry and 10 mm predictions unchanged. Score eight unseen ramp durations at three new seeds, two aims and two hiss settings using pinned Pajupilli observations at 48 kHz.
+
+[`wind_hiss.py`](../../src/submediant/wind_hiss.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py)
+
+### Validation
+
+Preserve the RE09 refutation across 96 pairs. Match all signed errors and primary, pooled secondary and lead medians to the nearest microsecond. All four 6 mm groups lose to matched output at 10% and exceed the two-frame secondary allowance. At 10 mm only the dry offset group misses the two-frame improvement gate. The correction beats separate power at both aims but improves the previous hiss forecast only at centered aim. Keep primary errors within 2 and 1 ms respectively, lead within 2 ms and zero ties, sign errors or half-octave misses at 1310 Hz. This replays held-out captures.
+
+**Control** — Use matched output interpolation, the previous paired-delay prediction and the separate-power correction alone. Compare each signed forecast error with the archived solver at dec7828 in seed then ramp order. Each triple gives 5%, 10% and 20% errors in microseconds, positive for late starts.
 
 ## Spot a lost rib edit in a reduced preview
 
@@ -2328,6 +2468,26 @@ In each group require six held attacks, three earlier long-gap observations agai
 
 **Control** — Keep the calibration pitch and a constant 14 ms offset for the fixed prediction. The recorded onset order at 6 and 10 mm checks the sign of the travel effect independently of the pooled error.
 
+## Identify a breath before the flute begins to sound
+
+Taloneth · [`taloneth_jet_prefix`](../../tests/fixtures/acceptance/turbulence/prefixes.json) · [XA23 — Observe turbulence before onset](../inspiration/luthier2-turbulence.md) · `luthier2_turbulence`
+
+### Description
+
+Taloneth wants to know whether a flute simulator can distinguish two breaths that build at the same speed. A timing forecast would be useless to a player trying to enter on the beat if it depended on hearing the note first. He measures the direction and strength of tiny air disturbances during the first six milliseconds of each breath. He looks for the same pattern in a second run with added hiss, then deliberately pairs different breaths. He checks that only the right pair matches and that the measurements end before the earliest sign of the note.
+
+### Implementation
+
+JetSignature converts dry velocity sums and squared sums from six successive 48-frame windows at 48 kHz into signed means and RMS speeds. Match the Pajupilli 6 mm observations by grid, aim, seed and ramp. Compare the cutoff separately with the left ends of the pressure, dry sound and hiss-on sound crossing brackets at 5%, 10% and 20%.
+
+[`wind_turbulence.py`](../../src/submediant/wind_turbulence.py)
+
+### Validation
+
+Require all 714 pairs across 92 conditions to agree within 1e−10 m/s. Every rotated match must miss by over 1e−6 m/s and all 12 groups must improve over their average. The earliest brackets begin at frames 364, 521 and 476, leaving at least 76 frames after the cutoff. This checks measurement on the original development set. It cannot establish predictive accuracy.
+
+**Control** — Use independent hiss-on means and RMS speeds. Within each aim and ramp, rotate the breaths by one position and compare with the average dry signature. Keep separate totals for each grid and aim.
+
 ## Measure the effect of sealing the middle hole
 
 Taloneth · [`taloneth_fingered_bore`](../../tests/fixtures/acceptance/wind/fingered_bore.json) · [AIR01 — Change fingering without rescaling the tube](../inspiration/luthier2-holes.md) · `luthier2_holes`
@@ -2435,8 +2595,3 @@ WIND01 predicts three strict peaks between 20 and 1100 Hz. Check all peak bins a
 - [ ] [AIR09 — Keep feedback stable across audio blocks](../inspiration/luthier2-feedback.md) · `luthier2_feedback`
 - [ ] [MOVE05 — Check the stick after the first hit](../inspiration/luthier2-rebound.md) · `luthier2_rebound`
 - [ ] [MOVE04 MOVE06 MOVE07 — Check clearance along an entire stroke](../inspiration/luthier2-stroke.md) · `luthier2_stroke`
-- [ ] [RE09 — Forecast hiss on new attacks](../inspiration/luthier2-hiss.md) · `luthier2_hiss`
-- [ ] [XA22 — Forecast a clean onset before adding hiss](../inspiration/luthier2-dry-onset.md) · `luthier2_dry_onset`
-- [ ] [RE12 — Avoid fitting the noise seed](../inspiration/luthier2-dry-onset.md) · `luthier2_seed_clock`
-- [ ] [RE13 — Check whether an onset result repeats](../inspiration/luthier2-dry-onset.md) · `luthier2_dry_replication`
-- [ ] [RE14 RE15 — Predict onset from early air motion](../inspiration/luthier2-jet-forecast.md) · `luthier2_jet_forecast`

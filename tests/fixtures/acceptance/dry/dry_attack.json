@@ -1,0 +1,77 @@
+{
+  "id": "taloneth_dry_attack",
+  "archive": "luthier2_dry_onset",
+  "persona": "taloneth",
+  "title": "Check whether smoothing the pressure rise helps a flute entrance",
+  "description": "Taloneth wants to tell a flutist when to start blowing so the note lands on the beat. Small, random differences in the first puffs of air can make a prediction follow the quirks of the practice takes. He tries a smooth trend for the time it takes pressure to rise and the delay until the note sounds. With the extra breath hiss turned off, he compares the predicted starts with new notes blown straight ahead and slightly off center. He needs both positions to work before recommending the simpler rule.",
+  "implementation": "EnergyCrossing locates the first persistent rise in pinned Pajupilli observations at a 6 mm gap. DryTiming fits separate straight lines to median pressure and paired delay at five breath durations with two training seeds. Validate nine other durations and six new seeds per aim.",
+  "control": "WindEnvelope interpolates sound alone and separately interpolates pressure and paired lag. The diagnostic replaces predicted pressure with its measured value only after forecasting. Better diagnostic timing cannot qualify the predictor.",
+  "validation": "Check 54 attacks per aim, including separate pressure and lag residuals. Compare median absolute errors to the nearest tenth of a microsecond on a 48 kHz clock. Pin every signed error in capture and threshold order to 0.001 frame against the archived solver at dec7828. At 10% strength require over two frames of improvement over direct interpolation, lower error than the earlier pressure forecast and at most 2 ms error. Pool the 5% and 20% readings and allow at most two frames of regression. Preserve the XA22 refutation. At 100 micrometres the gain is only 1.36 frames and the earlier pressure forecast wins.",
+  "sources": [
+    "src/submediant/wind_dry.py",
+    "src/submediant/wind_envelope.py",
+    "src/submediant/wind_lag.py"
+  ],
+  "steps": [
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 0,
+        "validation": [
+          "xa22"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 54},
+        "seeds": {"eq": 6},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "a2fbbd76dc77bed7616e3c75ad9957d309f0d75b1ace9a88d2b0aa68866b9731"},
+        "pressure_sha256": {"eq": "00e52def1b273a911ccfd79bb3d9835910ad672418e440e372e3557565709b8e"},
+        "lag_sha256": {"eq": "ec53532c61cdacc143a69322a51cd17535efab4d32af581a9746e32dd1ad158c"},
+        "controls_sha256": {"eq": "e22f9b286d00b5472a8275bdbe2961c54e9341dfd0ef5c609067a9d811f599da"},
+        "candidate_primary": {"eq": 14425},
+        "candidate_secondary": {"eq": 11995},
+        "direct_primary": {"eq": 14912},
+        "direct_secondary": {"eq": 14860},
+        "previous_primary": {"eq": 14978},
+        "previous_secondary": {"eq": 15686},
+        "diagnostic_primary": {"eq": 8965},
+        "diagnostic_secondary": {"eq": 10212},
+        "gain_frames": {"gt": 2},
+        "previous_gain_frames": {"gt": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    },
+    {
+      "do": "dry_attacks",
+      "with": {
+        "aim_um": 100,
+        "validation": [
+          "xa22"
+        ],
+        "development": []
+      },
+      "expect": {
+        "attacks": {"eq": 54},
+        "seeds": {"eq": 6},
+        "training_seeds": {"eq": 0},
+        "errors_sha256": {"eq": "489281f9375ce7bb9d42fe02fa1d58d52aed3ffb53b7a5b78b41582df5a314f3"},
+        "pressure_sha256": {"eq": "c4cc88dfbb81d6e1d2af8054b799bd13df5e21012e15176d36b497fb2539e1b9"},
+        "lag_sha256": {"eq": "595bb719fcfe7d5f90e8d9bd77d725cbc6803ebad37a5282ac40a38afe8f1cff"},
+        "controls_sha256": {"eq": "30cd626d422aad9664f511c8ef081b3d8bd6edb4bc56405613056e05953e675b"},
+        "candidate_primary": {"eq": 14596},
+        "candidate_secondary": {"eq": 11415},
+        "direct_primary": {"eq": 14879},
+        "direct_secondary": {"eq": 14602},
+        "previous_primary": {"eq": 14469},
+        "previous_secondary": {"eq": 15041},
+        "diagnostic_primary": {"eq": 9282},
+        "diagnostic_secondary": {"eq": 9988},
+        "gain_frames": {"lte": 2},
+        "previous_gain_frames": {"lte": 0},
+        "secondary_cost": {"lte": 2}
+      }
+    }
+  ]
+}

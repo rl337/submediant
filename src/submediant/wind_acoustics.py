@@ -10,6 +10,10 @@ from typing import Iterable, Sequence
 from pyiv import Config
 
 from .component_model import number, require
+from .wind_turbulence import JetSignature
+from .wind_dry import DryTiming
+from .wind_forecast import JetCorrection
+from .wind_hiss import WindHiss
 from .wind_envelope import WindEnvelope
 from .wind_lag import EnergyCrossing, RampCurve
 
@@ -204,6 +208,10 @@ class JetClock:
 
 
 class WindAcousticsConfig(Config):
+    def get_jet_signature_class(self): return JetSignature
+    def get_dry_timing_class(self): return DryTiming
+    def get_jet_correction_class(self): return JetCorrection
+    def get_wind_hiss_class(self): return WindHiss
     def get_jet_transit(self): return JetTransit(.175)
     def get_jet_clock_class(self): return JetClock
     def get_wind_envelope_class(self): return WindEnvelope
@@ -216,6 +224,10 @@ class WindAcousticsConfig(Config):
 
     def configure(self):
         super().configure()
+        self.register(JetSignature, self.get_jet_signature_class(), singleton=True)
+        self.register(DryTiming, self.get_dry_timing_class(), singleton=True)
+        self.register(JetCorrection, self.get_jet_correction_class(), singleton=True)
+        self.register(WindHiss, self.get_wind_hiss_class(), singleton=True)
         self.register_instance(JetTransit, self.get_jet_transit())
         self.register(JetClock, self.get_jet_clock_class(), singleton=True)
         self.register(WindEnvelope, self.get_wind_envelope_class(), singleton=True)

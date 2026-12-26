@@ -1,0 +1,474 @@
+{
+  "id": "taloneth_hiss_transfer",
+  "archive": "luthier2_hiss",
+  "persona": "taloneth",
+  "title": "Test whether breath noise improves the timing of unfamiliar flute notes",
+  "description": "Taloneth wants a virtual flutist to enter on the beat even when the player changes the speed or direction of a breath. Hiss can reinforce a tone or cancel part of it, but the pattern heard in one note might be misleading on the next. He learns how much the hiss moved the start of earlier notes and predicts new entrances with two different gaps between the lips and flute edge. He compares those predictions with a simpler estimate based on earlier sound levels alone. He checks each gap separately so a gain at one playing position cannot hide a worse result at the other.",
+  "implementation": "First check the crossing meter and the signed energy diagnostic on both grids. Fit paired pressure and output delays with RampCurve at five training ramps and two seeds. For the 6 mm hiss channel only, WindHiss.predict_ms adds the separate power shift and then the interference shift to the predicted dry arrival. WindEnvelope interpolates the two median shifts separately. Keep dry and 10 mm predictions unchanged. Score eight unseen ramp durations at three new seeds, two aims and two hiss settings using pinned Pajupilli observations at 48 kHz.",
+  "control": "Use matched output interpolation, the previous paired-delay prediction and the separate-power correction alone. Compare each signed forecast error with the archived solver at dec7828 in seed then ramp order. Each triple gives 5%, 10% and 20% errors in microseconds, positive for late starts.",
+  "validation": "Preserve the RE09 refutation across 96 pairs. Match all signed errors and primary, pooled secondary and lead medians to the nearest microsecond. All four 6 mm groups lose to matched output at 10% and exceed the two-frame secondary allowance. At 10 mm only the dry offset group misses the two-frame improvement gate. The correction beats separate power at both aims but improves the previous hiss forecast only at centered aim. Keep primary errors within 2 and 1 ms respectively, lead within 2 ms and zero ties, sign errors or half-octave misses at 1310 Hz. This replays held-out captures.",
+  "sources": [
+    "src/submediant/wind_hiss.py",
+    "src/submediant/wind_lag.py",
+    "src/submediant/wind_envelope.py"
+  ],
+  "steps": [
+    {
+      "do": "fractional_crossing",
+      "with": {
+        "fraction": 0.25,
+        "slope": 0.02
+      },
+      "expect": {
+        "error": {
+          "lte": 0.01
+        },
+        "rounded_error": {
+          "gte": 0.25
+        }
+      }
+    },
+    {
+      "do": "fractional_crossing",
+      "with": {
+        "fraction": 0.5,
+        "slope": 0.02
+      },
+      "expect": {
+        "error": {
+          "lte": 0.01
+        },
+        "rounded_error": {
+          "gte": 0.25
+        }
+      }
+    },
+    {
+      "do": "fractional_crossing",
+      "with": {
+        "fraction": 0.75,
+        "slope": 0.02
+      },
+      "expect": {
+        "error": {
+          "lte": 0.01
+        },
+        "rounded_error": {
+          "gte": 0.25
+        }
+      }
+    },
+    {
+      "do": "compare_crossings",
+      "with": {},
+      "expect": {
+        "count": {
+          "eq": 360
+        },
+        "matched": {
+          "eq": 64
+        },
+        "coarse_error": {
+          "eq": 17446
+        },
+        "outside": {
+          "eq": 0
+        },
+        "shift_us": {
+          "eq": 3834
+        },
+        "near_range_us": {
+          "eq": 6030
+        },
+        "far_range_us": {
+          "eq": 51034
+        },
+        "phase_spread_us": {
+          "eq": 6604
+        }
+      }
+    },
+    {
+      "do": "interference_grid",
+      "with": {
+        "shift": 0
+      },
+      "expect": {
+        "anchors": {
+          "eq": 20
+        },
+        "positive": {
+          "eq": 58
+        },
+        "negative": {
+          "eq": 42
+        },
+        "baseline_misses": {
+          "eq": 11
+        },
+        "baseline_error_units": {
+          "eq": 6650149
+        },
+        "misses": {
+          "eq": 0
+        },
+        "largest_milliframes": {
+          "eq": 48559
+        },
+        "peak_error": {
+          "lte": 1e-10
+        },
+        "total_error": {
+          "lt": 1e-10
+        },
+        "low_milliframes": {
+          "eq": 4672
+        },
+        "high_milliframes": {
+          "eq": 14737
+        }
+      }
+    },
+    {
+      "do": "interference_grid",
+      "with": {
+        "shift": 24
+      },
+      "expect": {
+        "anchors": {
+          "eq": 20
+        },
+        "positive": {
+          "eq": 54
+        },
+        "negative": {
+          "eq": 46
+        },
+        "baseline_misses": {
+          "eq": 2
+        },
+        "baseline_error_units": {
+          "eq": 8191238
+        },
+        "misses": {
+          "eq": 0
+        },
+        "largest_milliframes": {
+          "eq": 48559
+        },
+        "peak_error": {
+          "lte": 1e-10
+        },
+        "total_error": {
+          "lt": 1e-10
+        },
+        "low_milliframes": {
+          "eq": 4672
+        },
+        "high_milliframes": {
+          "eq": 14737
+        }
+      }
+    },
+    {
+      "do": "forecast_hiss",
+      "with": {
+        "aim_um": 0,
+        "hiss": false
+      },
+      "expect": {
+        "pairs": {
+          "eq": 24
+        },
+        "sign_errors": {
+          "eq": 0
+        },
+        "ties": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        },
+        "near_signed_us": {
+          "eq": "1538:180:2495,1170:-234:487,1545:2578:2849,3019:2639:4459,3289:2075:606,1001:-1424:-835,-2805:-2359:-2250,-1701:-2871:-1867,873:29:715,-924:237:-6225,2652:-2158:-8343,4368:982:2732,-68:1745:3181,909:583:1136,-1896:-1400:151,-2222:-306:507,551:624:2054,459:-2773:-7115,-216:408:2552,1825:1351:3625,562:1402:1052,81:-354:-35,-1494:-1461:-2428,-1296:-2626:-629"
+        },
+        "near_us": {
+          "eq": 1401
+        },
+        "near_matched_us": {
+          "eq": 1298
+        },
+        "near_secondary_us": {
+          "eq": 1542
+        },
+        "near_matched_secondary_us": {
+          "eq": 1490
+        },
+        "previous_us": {
+          "eq": 1401
+        },
+        "separate_us": {
+          "eq": 1401
+        },
+        "far_signed_us": {
+          "eq": "446:154:499,67:-843:-836,-78:-169:-494,146:-219:-534,-1020:-1187:-793,575:346:489,626:937:1098,1328:932:1133,-78:655:746,741:269:384,410:647:686,595:432:304,671:382:1151,757:929:1127,708:398:598,250:404:-361,118:876:1378,568:217:679,380:431:471,-211:183:-80,-907:-1316:-833,-2056:-2815:-2593,-300:141:-96,951:1054:535"
+        },
+        "far_us": {
+          "eq": 431
+        },
+        "far_matched_us": {
+          "eq": 520
+        },
+        "far_secondary_us": {
+          "eq": 585
+        },
+        "far_matched_secondary_us": {
+          "eq": 586
+        },
+        "lead_us": {
+          "eq": 1686
+        },
+        "matched_lead_us": {
+          "eq": 1585
+        },
+        "near_gain_frames": {
+          "lt": 0
+        },
+        "far_gain_frames": {
+          "gt": 2
+        },
+        "near_cost_frames": {
+          "gt": 2
+        },
+        "far_cost_frames": {
+          "lte": 2
+        }
+      }
+    },
+    {
+      "do": "forecast_hiss",
+      "with": {
+        "aim_um": 0,
+        "hiss": true
+      },
+      "expect": {
+        "pairs": {
+          "eq": 24
+        },
+        "sign_errors": {
+          "eq": 0
+        },
+        "ties": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        },
+        "near_signed_us": {
+          "eq": "1741:552:2457,933:-224:1460,373:3340:2871,1191:2724:4475,2484:2150:629,825:-951:-824,-2812:-1917:-2309,-1680:-2572:-1983,921:541:690,1101:309:-6283,1472:-2171:-8338,2743:1045:3075,-827:1916:3162,1188:1040:1152,-881:-1237:101,-2208:23:407,512:1463:2003,678:-2550:-6349,-1409:389:2560,-137:1421:3654,-446:1597:1086,34:274:-24,-1403:-1013:-2455,-1200:-2139:-730"
+        },
+        "near_us": {
+          "eq": 1329
+        },
+        "near_matched_us": {
+          "eq": 1136
+        },
+        "near_secondary_us": {
+          "eq": 1302
+        },
+        "near_matched_secondary_us": {
+          "eq": 1111
+        },
+        "previous_us": {
+          "eq": 1387
+        },
+        "separate_us": {
+          "eq": 1453
+        },
+        "far_signed_us": {
+          "eq": "491:152:481,70:-854:-423,-91:-170:-495,138:-243:-526,-1086:-1193:-788,276:336:485,383:936:1098,1326:910:1136,-69:655:735,770:-222:379,415:652:682,599:430:311,603:381:1150,450:922:1125,461:394:600,246:404:-364,113:870:1374,576:219:676,397:442:457,-203:164:-82,-983:-1328:-834,-2351:-2261:-2594,-535:148:-99,943:1045:536"
+        },
+        "far_us": {
+          "eq": 436
+        },
+        "far_matched_us": {
+          "eq": 490
+        },
+        "far_secondary_us": {
+          "eq": 511
+        },
+        "far_matched_secondary_us": {
+          "eq": 504
+        },
+        "lead_us": {
+          "eq": 1411
+        },
+        "matched_lead_us": {
+          "eq": 1410
+        },
+        "near_gain_frames": {
+          "lt": 0
+        },
+        "far_gain_frames": {
+          "gt": 2
+        },
+        "near_cost_frames": {
+          "gt": 2
+        },
+        "far_cost_frames": {
+          "lte": 2
+        }
+      }
+    },
+    {
+      "do": "forecast_hiss",
+      "with": {
+        "aim_um": 100,
+        "hiss": false
+      },
+      "expect": {
+        "pairs": {
+          "eq": 24
+        },
+        "sign_errors": {
+          "eq": 0
+        },
+        "ties": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        },
+        "near_signed_us": {
+          "eq": "1650:93:2541,1025:-236:410,483:2574:2642,1440:2637:4340,1949:2129:722,881:-874:-886,-2725:-2196:-2199,-1640:-2871:-2004,986:26:768,-1064:238:-6304,1591:-2156:-8535,2800:988:2620,-1416:1891:3245,1218:135:1097,-1820:-1527:-180,-2203:-316:382,662:619:2122,316:-2769:-8581,-1278:402:2357,240:1359:3520,-786:1537:1171,-292:195:-66,-1420:-1325:-2411,-1259:-2636:-1282"
+        },
+        "near_us": {
+          "eq": 1342
+        },
+        "near_matched_us": {
+          "eq": 1064
+        },
+        "near_secondary_us": {
+          "eq": 1418
+        },
+        "near_matched_secondary_us": {
+          "eq": 1271
+        },
+        "previous_us": {
+          "eq": 1342
+        },
+        "separate_us": {
+          "eq": 1342
+        },
+        "far_signed_us": {
+          "eq": "435:161:583,99:-839:-790,-8:-160:-513,187:-217:-568,-1073:-1636:-744,567:388:539,646:979:1148,1383:985:1187,-86:683:832,750:-204:429,468:647:677,633:430:261,623:399:1207,757:952:1145,732:428:611,307:413:-328,95:873:1472,600:224:712,446:424:-44,-172:192:-100,-954:-1296:-754,-2045:-2775:-2576,-280:131:-37,1025:1082:555"
+        },
+        "far_us": {
+          "eq": 429
+        },
+        "far_matched_us": {
+          "eq": 468
+        },
+        "far_secondary_us": {
+          "eq": 605
+        },
+        "far_matched_secondary_us": {
+          "eq": 591
+        },
+        "lead_us": {
+          "eq": 1475
+        },
+        "matched_lead_us": {
+          "eq": 1405
+        },
+        "near_gain_frames": {
+          "lt": 0
+        },
+        "far_gain_frames": {
+          "lt": 2
+        },
+        "near_cost_frames": {
+          "gt": 2
+        },
+        "far_cost_frames": {
+          "lte": 2
+        }
+      }
+    },
+    {
+      "do": "forecast_hiss",
+      "with": {
+        "aim_um": 100,
+        "hiss": true
+      },
+      "expect": {
+        "pairs": {
+          "eq": 24
+        },
+        "sign_errors": {
+          "eq": 0
+        },
+        "ties": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        },
+        "near_signed_us": {
+          "eq": "1850:536:2500,866:-223:1387,317:3346:2679,1180:2723:4379,2475:2171:768,798:-894:-870,-2735:-2134:-2271,-1626:-2519:-1963,1031:533:737,1047:310:-6357,1417:-2164:-8514,2734:1052:2965,-840:1955:3285,1169:99:1116,-806:-1471:-229,-2213:64:259,618:1502:2074,636:-2547:-7201,-1465:395:2382,-153:1429:3575,-459:1636:1230,8:201:-49,-1406:-1252:-2449,-1154:-2264:-1428"
+        },
+        "near_us": {
+          "eq": 1450
+        },
+        "near_matched_us": {
+          "eq": 1128
+        },
+        "near_secondary_us": {
+          "eq": 1397
+        },
+        "near_matched_secondary_us": {
+          "eq": 1236
+        },
+        "previous_us": {
+          "eq": 1345
+        },
+        "separate_us": {
+          "eq": 1514
+        },
+        "far_signed_us": {
+          "eq": "482:159:476,100:-855:-793,-23:-196:-514,179:-268:-561,-1074:-1561:-745,573:541:532,644:1037:1148,1397:963:1190,-75:676:735,794:-218:426,473:617:673,638:402:266,620:476:1201,752:1109:1143,726:483:613,324:419:-330,92:868:1385,605:222:712,460:404:-43,-164:147:-103,-967:-1230:-760,-2037:-2616:-2580,-274:182:-42,1035:1079:556"
+        },
+        "far_us": {
+          "eq": 512
+        },
+        "far_matched_us": {
+          "eq": 554
+        },
+        "far_secondary_us": {
+          "eq": 609
+        },
+        "far_matched_secondary_us": {
+          "eq": 595
+        },
+        "lead_us": {
+          "eq": 1457
+        },
+        "matched_lead_us": {
+          "eq": 1478
+        },
+        "near_gain_frames": {
+          "lt": 0
+        },
+        "far_gain_frames": {
+          "gt": 2
+        },
+        "near_cost_frames": {
+          "gt": 2
+        },
+        "far_cost_frames": {
+          "lte": 2
+        }
+      }
+    }
+  ]
+}

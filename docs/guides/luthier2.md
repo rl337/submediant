@@ -22,6 +22,18 @@ is a pinned set of [numerical observations](../../tests/fixtures/wind)
 from simulator `066976b` (Apache-2.0). See the
 [replay and validation notes](../inspiration/luthier2-story-acceptance.md#sixth-migration-and-skill-review).
 
+For a flute entrance, [WindHiss](../../src/submediant/wind_hiss.py)
+includes the signed interaction of hiss and tone. Compare against adding
+their powers separately. [DryTiming](../../src/submediant/wind_dry.py)
+fits pressure and lag from paired attacks and gives each seed equal weight
+when estimating a correction. [JetSignature](../../src/submediant/wind_turbulence.py)
+extracts early velocity means and RMS values. [JetCorrection](../../src/submediant/wind_forecast.py)
+uses those values to estimate timing errors on unfamiliar breaths.
+Override `get_wind_hiss_class`, `get_dry_timing_class`,
+`get_jet_signature_class` or `get_jet_correction_class` in `WindAcousticsConfig`
+to compare implementations. The [archived trials](../inspiration/luthier2-story-acceptance.md#seventh-migration-and-skill-review)
+support the energy measurement. None of the forecasts qualified for playback.
+
 [TravelingBore](../../src/submediant/wind_locking.py) propagates waves in
 both directions through unvented cylinders with integral sample delays.
 [Virtual Trumpet and Raul Pulsar Ortiz’s synthesizer](../inspiration/luthier2-locking.md)
@@ -37,6 +49,7 @@ locking or change any equipment default.
 | Dry reference audio | ReferenceVoiceConfig | ReferenceVoices, GrooveProbe |
 | Wind mechanics | WindAcousticsConfig | BoreSolver, ReedSolver, JetQuadrature |
 | Flute timing | WindAcousticsConfig | JetClock, JetTransit, WindEnvelope, EnergyCrossing, RampCurve |
+| Flute onset diagnostics | WindAcousticsConfig | WindHiss, DryTiming, JetSignature, JetCorrection |
 | Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope, TravelingBore |
 | Player motion | PlayerReachConfig | LimbPlanner, StraightReach |
 | Compact bar playback | CompactBarsConfig | XylophoneKernelProvider |

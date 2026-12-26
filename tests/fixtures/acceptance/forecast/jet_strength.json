@@ -1,0 +1,162 @@
+{
+  "id": "taloneth_jet_strength",
+  "archive": "luthier2_jet_forecast",
+  "persona": "taloneth",
+  "title": "Check whether a stronger initial puff helps a flute enter on time",
+  "description": "Taloneth is evaluating whether a virtual flute player can use the strength of a breath to anticipate the start of a note. Two breaths can build at the same speed but have different tiny disturbances. If the first six milliseconds reveal whether the note will be early or late, the player might be able to enter more precisely. He adjusts a timing estimate using that early strength and repeats the test with the reading from another breath. He needs the actual breath to beat both the original estimate and the swap before recommending the change.",
+  "implementation": "Fit JetCorrection on log RMS speed for 99 attacks per aim. Remove mean differences within each ramp and estimate the expected log strength from training ramp durations alone. Apply corrections to DryTiming predictions centered by training seed. Score 320 fresh breaths per aim at five ramps. Use pinned Pajupilli 6 mm measurements at 48 kHz. Targets are dry onset crossings at 5%, 10% and 20% of final RMS strength.",
+  "control": "Verify the historical jet measurements first. Require all prefixes to precede every crossing bracket, match hiss-on measurements within 1e−10 m/s and miss by over 1e−6 m/s after rotating seeds within each ramp and aim. Compare all six predictions in order of sound alone, balanced sound alone where applicable, paired pressure and delay, unchanged, swapped and corrected.",
+  "validation": "Keep the RE14 refutation. At the main threshold the correction gains less than two frames over the unchanged estimate and loses to swapped breaths at both aims. At 100 µm it also exceeds the two-frame secondary loss budget against the balanced sound-only and unchanged estimates. At each aim require 10% median absolute error at most 2 ms, more than two frames better than sound-only and lower than RE07. Allow at most two frames of pooled secondary loss against sound-only. Also require more than two frames of gain over unchanged and swapped forecasts, with at most two frames of secondary loss against unchanged. Apply both sound-only limits to centered sound too. Match archived median absolute errors at 10% and pooled 5% and 20% to 0.1 µs in control order. Require the dec7828 SHA-256 of all signed errors rounded to microseconds as little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order, fresh rows first. Each fresh aim uses 64 seeds repeated across ramps.",
+  "sources": [
+    "src/submediant/wind_forecast.py",
+    "src/submediant/wind_turbulence.py",
+    "src/submediant/wind_dry.py",
+    "src/submediant/wind_envelope.py",
+    "src/submediant/wind_lag.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_prefixes",
+      "with": {},
+      "expect": {
+        "pairs": {
+          "eq": 714
+        },
+        "conditions": {
+          "eq": 92
+        },
+        "groups": {
+          "eq": 12
+        },
+        "pressure_frame": {
+          "eq": 364
+        },
+        "dry_frame": {
+          "eq": 521
+        },
+        "wet_frame": {
+          "eq": 476
+        },
+        "margin": {
+          "eq": 76
+        },
+        "max_error": {
+          "lte": 1e-10
+        },
+        "min_shuffled": {
+          "gt": 1e-06
+        },
+        "min_gain": {
+          "gt": 0
+        },
+        "total_gain": {
+          "gt": 2.19
+        }
+      }
+    },
+    {
+      "do": "forecast_jet",
+      "with": {
+        "aim_um": 0,
+        "seeds": [
+          1101,
+          1165
+        ],
+        "ramps_ms": [
+          18.5,
+          26.5,
+          34.5,
+          42.5,
+          50.5
+        ],
+        "training": [
+          "re07",
+          "re09",
+          "xa22"
+        ],
+        "pool": [],
+        "signed": false,
+        "penalty": 0,
+        "balanced": true
+      },
+      "expect": {
+        "training": {
+          "eq": 99
+        },
+        "margin_frames": {
+          "gt": 0
+        },
+        "paired_error": {
+          "lte": 1e-10
+        },
+        "rotated_error": {
+          "gt": 1e-06
+        },
+        "fresh_rows": {
+          "eq": 320
+        },
+        "fresh_primary": {
+          "eq": "15989,15923,16528,13071,12760,13017"
+        },
+        "fresh_secondary": {
+          "eq": "16392,15827,16681,15008,14537,15105"
+        },
+        "fresh_residual_digest": {
+          "eq": "91b2f5763c1aee2ee1d6b0b60c03d71e464b815559c0ba1c039aa0bc73f65ba6"
+        }
+      }
+    },
+    {
+      "do": "forecast_jet",
+      "with": {
+        "aim_um": 100,
+        "seeds": [
+          1101,
+          1165
+        ],
+        "ramps_ms": [
+          18.5,
+          26.5,
+          34.5,
+          42.5,
+          50.5
+        ],
+        "training": [
+          "re07",
+          "re09",
+          "xa22"
+        ],
+        "pool": [],
+        "signed": false,
+        "penalty": 0,
+        "balanced": true
+      },
+      "expect": {
+        "training": {
+          "eq": 99
+        },
+        "margin_frames": {
+          "gt": 0
+        },
+        "paired_error": {
+          "lte": 1e-10
+        },
+        "rotated_error": {
+          "gt": 1e-06
+        },
+        "fresh_rows": {
+          "eq": 320
+        },
+        "fresh_primary": {
+          "eq": "15709,16106,15630,13213,12851,13135"
+        },
+        "fresh_secondary": {
+          "eq": "16210,15177,16646,15172,14487,15709"
+        },
+        "fresh_residual_digest": {
+          "eq": "e73beb1c05b004952a8ea50fa894088f7d1b7abacf06a3b3770db9dd6d609ada"
+        }
+      }
+    }
+  ]
+}

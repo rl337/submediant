@@ -3,16 +3,14 @@
 Source, license, capture details and row schema: docs/inspiration/luthier2-lag.md.
 The 48 kHz observations are in frames, with 5%, 10% and 20% RMS thresholds.
 """
-from hashlib import sha256
-import json
 from math import expm1
-from pathlib import Path
 
 import numpy as np
 from scipy.interpolate import PchipInterpolator
 
 from submediant.component_model import require
 from submediant.wind_lag import EnergyCrossing, RampCurve
+from .captures import capture
 
 
 OBSERVATIONS = {
@@ -24,18 +22,11 @@ OBSERVATIONS = {
                      "register_misses", "near_errors_us", "far_errors_us"),
 }
 
-DIRECTORY = Path(__file__).resolve().parents[1]/"fixtures"/"wind"
 FRAMES_PER_MS = 48
 
 
-def read_capture(name, digest):
-    raw = (DIRECTORY/(name+"-pajupilli.json")).read_bytes()
-    require(sha256(raw).hexdigest() == digest, "Changed onset capture")
-    return json.loads(raw)
-
-
 def calibration():
-    return read_capture("xa20", "e1289628a0d6701cd357834a3f74ac5b2741dda399378df15ea99bfe0d156a93")
+    return capture("xa20")
 
 
 def microseconds(frames):
@@ -53,7 +44,7 @@ class LagActions:
         observed = self.crossings.frame(1, left, right)
         return dict(error=abs(observed-fraction), rounded_error=abs(round(observed)-fraction))
 
-    def _read(self, rows):
+    def read_crossings(self, rows):
         # Arrays indexed by take, channel (pressure, dry, hiss) and threshold.
         require(all(row[4] == 0 and row[5] > 0 for row in rows), "Unpaired noise control")
         data = np.array([row[6:9] for row in rows])
@@ -69,9 +60,9 @@ class LagActions:
 
     def compare_crossings(self):
         rows = calibration()
-        times, coarse, first, last = self._read(rows)
+        times, coarse, first, last = self.read_crossings(rows)
         indices = {tuple(row[:4]): i for i, row in enumerate(rows)}
-        old = read_capture("re04", "51ea3fe6883dbe9f76b08a260bf005202c9c9068489f3f7787cd84197a7646ed")
+        old = capture("re04")
         matched = 0
         for hiss, aim, seed, ramp, edge, _, onset, _, _, late, *_ in old:
             readings = coarse[indices[aim, seed, ramp, edge], :, 1]
@@ -91,13 +82,13 @@ class LagActions:
             return [row for row in rows if row[0] == aim_um]
 
         train = subset(calibration())
-        test = subset(read_capture("re07", "756a514311d58a51ab69514b822479419fd98c8eb040cb6d4f1273f9cdf76e65"))
+        test = subset(capture("re07"))
         channel = 2 if hiss else 1
         require(set(r[1] for r in train).isdisjoint(r[1] for r in test), "Overlapping seeds")
         knots = tuple(sorted(set(r[2] for r in train)))
         queries = sorted(set(r[2] for r in test))
         require(set(queries).isdisjoint(knots), "Overlapping ramps")
-        times = self._read(train)[0]/FRAMES_PER_MS
+        times = self.read_crossings(train)[0]/FRAMES_PER_MS
         estimates, direct = {}, {}
         for mm in (6, 10):
             groups = [[i for i, row in enumerate(train) if row[2:4] == [ramp, mm]] for ramp in knots]
@@ -113,7 +104,7 @@ class LagActions:
         # Score only after prediction. Both edges must refer to the same unseen breath.
         require(all(a[:3] == b[:3] and (a[3], b[3]) == (6, 10)
                     for a, b in zip(test[::2], test[1::2], strict=True)), "Unmatched edges")
-        target = self._read(test)[0][:, channel]
+        target = self.read_crossings(test)[0][:, channel]
 
         def errors(predictions):
             values = np.array([[predictions[r[3], r[2], level] for level in range(3)] for r in test])

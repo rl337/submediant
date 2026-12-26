@@ -1,21 +1,16 @@
 """Score paired flute attacks against pinned Pajupilli scalar measurements."""
 from dataclasses import dataclass
-from hashlib import sha256
 from itertools import product
-import json
 from math import isfinite, log2
-from pathlib import Path
 from statistics import median
 
 from submediant.component_model import require
 from submediant.wind_acoustics import JetAperture, JetTransit
 from submediant.wind_envelope import PressureRise, WindEnvelope
 
+from .captures import capture
 
-FILES = {
-    "re04-pajupilli.json": "51ea3fe6883dbe9f76b08a260bf005202c9c9068489f3f7787cd84197a7646ed",
-    "re05-pajupilli.json": "731c945b6f0a865bb641ef2cd1e455c0eef872606c6018bf3616652d7701bf42",
-}
+
 OBSERVATIONS = {
     "pressure_timing": (
         "pairs", "ties", "register_misses", "pooled_us", "near_us", "far_us", "wrong_sign",
@@ -35,11 +30,11 @@ class Attack:
 
 
 def attacks(filename, hiss, aim_um):
-    digest = FILES[filename]
-    raw = (Path(__file__).resolve().parents[1]/"fixtures"/"wind"/filename).read_bytes()
-    require(sha256(raw).hexdigest() == digest, "Unverified attack fixture")
+    if filename not in ("re04-pajupilli.json", "re05-pajupilli.json"):
+        raise ValueError("Unexpected pressure timing capture")
+    rows = capture(filename.removesuffix("-pajupilli.json"))
     records = {}
-    for noise, aim, seed, ramp, edge, speed, onset, peak, early, late, plus, minus in json.loads(raw):
+    for noise, aim, seed, ramp, edge, speed, onset, peak, early, late, plus, minus in rows:
         if (noise, aim) != (hiss, aim_um):
             continue
         key = seed, ramp, edge

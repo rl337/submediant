@@ -6,8 +6,12 @@ from math import isfinite
 from numbers import Real
 
 from . import (air, attack, body, bow, contact, corpus, export, gesture, guitar, hammer,
-               keyboard, mechanical, pipe, lag, locking, envelope, transit,
-               percussion, playback, player, reference, room, strings, wind)
+               turbulence, dry, forecast, hiss, keyboard, mechanical, pipe, lag, locking, envelope,
+               transit, percussion, playback, player, reference, room, strings, wind)
+from .turbulence import TurbulenceActions
+from .dry import DryActions
+from .forecast import ForecastActions
+from .hiss import HissActions
 from .transit import TransitActions
 from .envelope import EnvelopeActions
 from .locking import LockingActions
@@ -52,6 +56,10 @@ class Runner:
                  space: RoomActions, handling: StringActions, bodies: BodyActions,
                  gestures: GestureActions, kits: PercussionActions,
                  attacks: AttackActions, ducts: PipeActions, keyboards: KeyboardActions,
+                 jets: TurbulenceActions,
+                 breaths: DryActions,
+                 forecasts: ForecastActions,
+                 noise: HissActions,
                  flight: TransitActions,
                  pressure: EnvelopeActions,
                  feedback: LockingActions,
@@ -69,6 +77,10 @@ class Runner:
                         (surfaces, contact.OBSERVATIONS),
                         (recordings, corpus.OBSERVATIONS),
                         (keyboards, keyboard.OBSERVATIONS),
+                        (jets, turbulence.OBSERVATIONS),
+                        (breaths, dry.OBSERVATIONS),
+                        (forecasts, forecast.OBSERVATIONS),
+                        (noise, hiss.OBSERVATIONS),
                         (flight, transit.OBSERVATIONS),
                         (pressure, envelope.OBSERVATIONS),
                         (feedback, locking.OBSERVATIONS),

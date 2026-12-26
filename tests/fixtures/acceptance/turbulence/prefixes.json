@@ -1,0 +1,18 @@
+{
+  "id": "taloneth_jet_prefix",
+  "archive": "luthier2_turbulence",
+  "persona": "taloneth",
+  "title": "Identify a breath before the flute begins to sound",
+  "description": "Taloneth wants to know whether a flute simulator can distinguish two breaths that build at the same speed. A timing forecast would be useless to a player trying to enter on the beat if it depended on hearing the note first. He measures the direction and strength of tiny air disturbances during the first six milliseconds of each breath. He looks for the same pattern in a second run with added hiss, then deliberately pairs different breaths. He checks that only the right pair matches and that the measurements end before the earliest sign of the note.",
+  "implementation": "JetSignature converts dry velocity sums and squared sums from six successive 48-frame windows at 48 kHz into signed means and RMS speeds. Match the Pajupilli 6 mm observations by grid, aim, seed and ramp. Compare the cutoff separately with the left ends of the pressure, dry sound and hiss-on sound crossing brackets at 5%, 10% and 20%.",
+  "control": "Use independent hiss-on means and RMS speeds. Within each aim and ramp, rotate the breaths by one position and compare with the average dry signature. Keep separate totals for each grid and aim.",
+  "validation": "Require all 714 pairs across 92 conditions to agree within 1e−10 m/s. Every rotated match must miss by over 1e−6 m/s and all 12 groups must improve over their average. The earliest brackets begin at frames 364, 521 and 476, leaving at least 76 frames after the cutoff. This checks measurement on the original development set. It cannot establish predictive accuracy.",
+  "sources": ["src/submediant/wind_turbulence.py"],
+  "steps": [
+    {
+      "do": "compare_prefixes",
+      "with": {},
+      "expect": {"pairs": {"eq": 714}, "conditions": {"eq": 92}, "groups": {"eq": 12}, "pressure_frame": {"eq": 364}, "dry_frame": {"eq": 521}, "wet_frame": {"eq": 476}, "margin": {"eq": 76}, "max_error": {"lte": 1e-10}, "min_shuffled": {"gt": 1e-6}, "min_gain": {"gt": 0}, "total_gain": {"gt": 2.19}}
+    }
+  ]
+}

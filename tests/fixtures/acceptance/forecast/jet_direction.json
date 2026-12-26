@@ -1,0 +1,196 @@
+{
+  "id": "taloneth_jet_direction",
+  "archive": "luthier2_jet_forecast",
+  "persona": "taloneth",
+  "title": "Check whether the direction of a puff predicts a flute entrance",
+  "description": "Taloneth is deciding whether a virtual flute needs to track the way air changes direction just after a player starts blowing. A timing estimate based only on how quickly breath pressure rises may miss why one note starts later than another. He measures the direction of air movement in each of the first six milliseconds and compares predicted note starts with measurements from unfamiliar breaths. He swaps those readings between breaths to see if the match matters and checks whether adding earlier test takes would change his decision.",
+  "implementation": "Fit JetCorrection to 55 attacks per aim using six signed means normalized by total RMS. Remove within-ramp means and use a unit ridge penalty on the unaveraged sum of squared errors. Correct DryTiming affine estimates with training-centered inputs. Score 384 fresh breaths per aim and a pool of 686 including 302 older held takes. Use pinned Pajupilli 6 mm measurements at 48 kHz. Targets are dry onset crossings at 5%, 10% and 20% of final RMS strength.",
+  "control": "Verify the historical jet measurements first. Require all prefixes to precede every crossing bracket, match hiss-on measurements within 1e−10 m/s and miss by over 1e−6 m/s after rotating seeds within each ramp and aim. Compare all six predictions in order of sound alone, balanced sound alone where applicable, paired pressure and delay, unchanged, swapped and corrected.",
+  "validation": "Keep the RE15 refutation. Both fresh and pooled primary medians stay below 2 ms but lose to the sound-only, paired delay and unchanged estimates at each aim. Only the pooled centered aim beats swapped inputs. Secondary error stays within two frames of sound-only. At each aim require 10% median absolute error at most 2 ms, more than two frames better than sound-only and lower than RE07. Allow at most two frames of pooled secondary loss against sound-only. Beat unchanged and swapped forecasts on both fresh and pooled rows. Match archived median absolute errors at 10% and pooled 5% and 20% to 0.1 µs in control order. Require the dec7828 SHA-256 of all signed errors rounded to microseconds as little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order, fresh rows first. Each fresh aim uses 64 seeds repeated across ramps.",
+  "sources": [
+    "src/submediant/wind_forecast.py",
+    "src/submediant/wind_turbulence.py",
+    "src/submediant/wind_dry.py",
+    "src/submediant/wind_envelope.py",
+    "src/submediant/wind_lag.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_prefixes",
+      "with": {},
+      "expect": {
+        "pairs": {
+          "eq": 714
+        },
+        "conditions": {
+          "eq": 92
+        },
+        "groups": {
+          "eq": 12
+        },
+        "pressure_frame": {
+          "eq": 364
+        },
+        "dry_frame": {
+          "eq": 521
+        },
+        "wet_frame": {
+          "eq": 476
+        },
+        "margin": {
+          "eq": 76
+        },
+        "max_error": {
+          "lte": 1e-10
+        },
+        "min_shuffled": {
+          "gt": 1e-06
+        },
+        "min_gain": {
+          "gt": 0
+        },
+        "total_gain": {
+          "gt": 2.19
+        }
+      }
+    },
+    {
+      "do": "forecast_jet",
+      "with": {
+        "aim_um": 0,
+        "seeds": [
+          1201,
+          1265
+        ],
+        "ramps_ms": [
+          16.5,
+          24.5,
+          32.5,
+          40.5,
+          48.5,
+          56.5
+        ],
+        "training": [
+          "xa20",
+          "re07",
+          "re09"
+        ],
+        "pool": [
+          "xa22",
+          "re12",
+          "re13"
+        ],
+        "signed": true,
+        "penalty": 1,
+        "balanced": false
+      },
+      "expect": {
+        "training": {
+          "eq": 55
+        },
+        "margin_frames": {
+          "gt": 0
+        },
+        "paired_error": {
+          "lte": 1e-10
+        },
+        "rotated_error": {
+          "gt": 1e-06
+        },
+        "fresh_rows": {
+          "eq": 384
+        },
+        "fresh_primary": {
+          "eq": "16999,16999,17283,16873,17884,18354"
+        },
+        "fresh_secondary": {
+          "eq": "16584,16584,16803,14437,15066,14531"
+        },
+        "fresh_residual_digest": {
+          "eq": "95f7689dcd0d572ca713ce63543667d4340f8c3478da90f9eeddb722eb2eac30"
+        },
+        "pool_rows": {
+          "eq": 686
+        },
+        "pool_primary": {
+          "eq": "15433,15433,16130,15985,17331,17231"
+        },
+        "pool_secondary": {
+          "eq": "16154,16154,16577,14370,15021,14448"
+        },
+        "pool_residual_digest": {
+          "eq": "b6ba3920eea9e5cdd82129f78c3066d734eff9bab0e7ebd435f8d144d7a993d3"
+        }
+      }
+    },
+    {
+      "do": "forecast_jet",
+      "with": {
+        "aim_um": 100,
+        "seeds": [
+          1201,
+          1265
+        ],
+        "ramps_ms": [
+          16.5,
+          24.5,
+          32.5,
+          40.5,
+          48.5,
+          56.5
+        ],
+        "training": [
+          "xa20",
+          "re07",
+          "re09"
+        ],
+        "pool": [
+          "xa22",
+          "re12",
+          "re13"
+        ],
+        "signed": true,
+        "penalty": 1,
+        "balanced": false
+      },
+      "expect": {
+        "training": {
+          "eq": 55
+        },
+        "margin_frames": {
+          "gt": 0
+        },
+        "paired_error": {
+          "lte": 1e-10
+        },
+        "rotated_error": {
+          "gt": 1e-06
+        },
+        "fresh_rows": {
+          "eq": 384
+        },
+        "fresh_primary": {
+          "eq": "15621,15621,16805,16117,17242,18330"
+        },
+        "fresh_secondary": {
+          "eq": "15944,15944,16512,15331,16206,15514"
+        },
+        "fresh_residual_digest": {
+          "eq": "a8dc1c6643774a6f8e48c67c1d1664d0155d892551a221d162e929f26c7f0ce7"
+        },
+        "pool_rows": {
+          "eq": 686
+        },
+        "pool_primary": {
+          "eq": "14750,14750,15657,15712,17026,17239"
+        },
+        "pool_secondary": {
+          "eq": "15508,15508,16221,15216,15672,15292"
+        },
+        "pool_residual_digest": {
+          "eq": "bb5b0e42ab8df18f56ae1fb9de26ef54ba12afe2482935196f9ef5b4d6ceb7b3"
+        }
+      }
+    }
+  ]
+}

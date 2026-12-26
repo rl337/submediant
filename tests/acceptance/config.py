@@ -11,6 +11,10 @@ from submediant.luthier_room import GroupedRoom
 from submediant.percussion_config import PercussionConfig
 from submediant.physical_modeler import CorpusReader
 from submediant.signal_spool import SpoolOptions
+from .turbulence import TurbulenceActions
+from .dry import DryActions
+from .forecast import ForecastActions
+from .hiss import HissActions
 from .transit import TransitActions
 from .envelope import EnvelopeActions
 from .locking import LockingActions
@@ -41,6 +45,10 @@ from .wind import WindActions
 class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
                        PerformanceRoomConfig, PercussionConfig):
     def get_spool_options(self): return SpoolOptions()
+    def get_turbulence_actions_class(self): return TurbulenceActions
+    def get_dry_actions_class(self): return DryActions
+    def get_forecast_actions_class(self): return ForecastActions
+    def get_hiss_actions_class(self): return HissActions
     def get_transit_actions_class(self): return TransitActions
     def get_envelope_actions_class(self): return EnvelopeActions
     def get_locking_actions_class(self): return LockingActions
@@ -80,6 +88,10 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def configure(self):
         super().configure()
         self.register_instance(SpoolOptions, self.get_spool_options())
+        self.register(TurbulenceActions, self.get_turbulence_actions_class(), singleton=True)
+        self.register(DryActions, self.get_dry_actions_class(), singleton=True)
+        self.register(ForecastActions, self.get_forecast_actions_class(), singleton=True)
+        self.register(HissActions, self.get_hiss_actions_class(), singleton=True)
         self.register(TransitActions, self.get_transit_actions_class(), singleton=True)
         self.register(EnvelopeActions, self.get_envelope_actions_class(), singleton=True)
         self.register(LockingActions, self.get_locking_actions_class(), singleton=True)
