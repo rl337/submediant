@@ -1,0 +1,7 @@
+# Bore and aperture controls
+
+## Preregistered protocol against 88c1144
+
+- NF57 and P57a. On a 1 m exponential horn with a pressure release, doubling the entrance radius at fixed logarithmic area slope should quarter absolute impedance while leaving the first three roots unchanged. First test cylinders, then slopes 2 and unseen 1.25 per metre. Check reactance at 0.5 and 1 rad/m against numerical integration within 1e−9 relative and roots within 1e−7 rad/m including refinement from 512 to 1024 steps. The first root should rise by over 0.1 rad/m with flare. Compare with the existing cylindrical bore and an area-blind response.
+- NF58. Two coupled aperture modes should predict the pressures under a separate combined velocity drive within 1e−8 Pa and mean power within 1e−10 W. Diagonal loads must miss by over 0.01 Pa. Test 1800 and 2600 Hz, reject over 10% relative matrix change between 16 and 24 radial panels, enforce upstream residual and reciprocity limits and check joint passivity.
+- P60a and REF01. With explicit air and entrance area, normalized Cartesian columns should recover direct impedance within 1e−6 relative L2 while a polar reading or reversed phase misses by over 1%. Recalculate the hose with P14. Independently verify stepped lossless cylinders against a transfer solver within 1e−6 relative L2 including 360 and 640 Hz reserved for validation. Removing both steps must miss by over 10%. Keep REF02 geometry and response qualifications separate from calibration.
