@@ -51,3 +51,81 @@ For RE25 readiness also fit the first and last three windows separately.
 Compare final to initial amplitude ratios within 1e−8 relative or
 absolute error, using the same floor on the denominator. A doubled
 sinusoid must give two. Silence must give no ratio.
+
+## Verified for the intact simulation and controlled disconnections
+
+The [protocol](https://github.com/rl337/submediant/blob/205c8a7fed8c93ed48365ba3180013d76754f0c4/docs/inspiration/luthier2-bore-return.md)
+precedes the [direct reference](https://github.com/rl337/submediant/blob/8f9fb453732b14808a7d2fc91172d40d32885b1a/scripts/xa25/reference.py)
+and the [paired meter](https://github.com/rl337/submediant/blob/f8cb3f7f397dc2bcc3136c92af64bb8f7e71fe5e/src/submediant/wind_feedback.py).
+The host runs in a private copy of the pinned source with one fresh
+flute per condition. It samples the same `turb` as XA24. Opening the
+return sets `jIn` to zero after sampling its uncut value. Disabling
+feedback removes the window velocity input to acoustic displacement
+and jet history while the window and bore still evolve. Both cuts leave
+the turbulent drive identical to the intact one. The simulation remains
+a numerical reference with no microphone, room or performer validation.
+
+For every attack, the original jet fit agreed within 1.48e−17 m/s.
+All twenty dry pressure and output onset pairs matched XA20. The first
+pressure crossing was at frame 384 and the first sound crossing at
+522. The last admissible frame before the earliest pressure crossing
+was 383, leaving 95 frames between the exclusive cutoff and that bound.
+The pressure balance residual stayed below 2.45e−15 Pa over 23,040
+samples. Opening the return produced zero applied contribution with
+uncut peaks of at least 0.09465 Pa. Removing feedback changed the
+pressure trace by at least 9.959e−6 Pa in peak absolute difference.
+
+| Measurement over 80 rows | Worst error |
+|---|---:|
+| Jet components and RMS | 5.21e−18 m/s |
+| Pressure components and RMS | 4.45e−16 Pa |
+| Wrapped pressure lead where defined | 1.78e−15 rad |
+| Growth divided by max(1, target growth) | 2.28e−15 |
+
+All twenty intact phases resolved. Silence and the zeroed return
+had no pressure phase or pressure growth. The four 8 ms ramps in
+each cut crossed the relative pressure threshold within the first
+288 frames. These eight rows test disconnection only. Use independent
+intact grids for RE25 and RE26 and recheck the cutoff on every attack.
+RE18 and RE19 remain refuted. RE11 still needs a verified forecast.
+
+The first calibration applied a twofold amplitude step while checking
+a steady sinusoid's phase. The finite-window fit missed the ideal
+delay by 0.000788 radians. Separating the stationary delay control
+from the growth control gave errors below 2.78e−17 radians and
+4.45e−16 in growth. No external target, timing or gate changed.
+The phase of a changing envelope remains a windowed estimate.
+
+## Replay
+
+Use the [executable story](../../tests/fixtures/acceptance/junction/bore_contribution.json)
+with research dependencies. For exact replay use `f8cb3f7f397dc2bcc3136c92af64bb8f7e71fe5e`.
+
+```sh
+PYTHONPATH=src:tests python -m acceptance run taloneth_bore_contribution
+```
+
+For external regeneration use a fresh destination and GCC 14.2.0 on
+Linux. Set `PJ` to a checkout containing Pajupilli revision
+`066976b4340ef19eb4c53dccdb098b36f41644bf` with matching source files.
+The [host recipe](https://github.com/rl337/submediant/blob/8f9fb453732b14808a7d2fc91172d40d32885b1a/scripts/xa25/probe.sh)
+uses the archived attack and crossing controls from `dec7828`. It
+checks source blobs, compiles in the destination and compares two
+independent runs. Keep the full records local. Only window moments,
+reference fits, onset times and diagnostics are in the public fixture.
+
+```sh
+rev=8f9fb453732b14808a7d2fc91172d40d32885b1a
+d=build/xa25-replay
+mkdir -p build && mkdir "$d"
+git show "$rev:scripts/xa25/probe.sh" > "$d/probe.sh"
+git show "$rev:scripts/xa25/reference.py" > "$d/reference.py"
+PJ="$PJ" bash "$d/probe.sh" "$d/run"
+OPENBLAS_NUM_THREADS=1 python "$d/reference.py" "$d/run"
+cmp "$d/run/xa25-pajupilli.json" tests/fixtures/wind/xa25-pajupilli.json
+```
+
+Both raw observations had SHA-256
+`770721a666434e2bebcffb10e556009d85678d58429f1da935538acf76df55d5`.
+The public fixture had SHA-256
+`80653fa3154233bfb27b120f13c7504e834928f23a2811460336cc0d238cd4c8`.

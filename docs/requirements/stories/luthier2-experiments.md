@@ -2,7 +2,15 @@
 
 Each story describes a decision a player, builder or researcher needs to make. The linked record owns its hypothesis, fixture, tolerances, paired observations, verdict and limitations. A failed hypothesis is a valid outcome. A missing reference leaves the question open. The [investigation plan](../../inspiration/luthier2-plan.md) tracks dependencies and retests.
 
-See [executable acceptance stories](../../guides/luthier2-acceptance.md) for current behavior, independent checks and remaining migration work.
+See [executable acceptance stories](../../guides/luthier2-acceptance.md) for current behavior, independent checks and scope limits.
+
+### Current investigations
+
+[XA25 — Separate the flute jet from returning bore pressure](../../../tests/fixtures/acceptance/junction/bore_contribution.json)
+links to LUT-10 as a new claim. The [protocol, paired controls and evidence](../../inspiration/luthier2-bore-return.md)
+record the pre-onset limit and diagnostic exclusions. Replay the
+[story at f8cb3f7](https://github.com/rl337/submediant/blob/f8cb3f7f397dc2bcc3136c92af64bb8f7e71fe5e/tests/fixtures/acceptance/junction/bore_contribution.json)
+without adding an entry to the 101 retired investigations.
 
 ## Replay a historical experiment
 

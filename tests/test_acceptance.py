@@ -101,7 +101,7 @@ class AcceptanceTests(unittest.TestCase):
             [stage] = read_stories(Path(tmp))
             self.assertIsNone(stage.archive)
             rendered = guide([replace(stage, path=sample.path)])
-            self.assertIn("from 0 of", rendered)
+            self.assertIn("New claims account for 1 stage. Historical comparisons account for 0 stages from 0 of", rendered)
             self.assertIn("luthier.md#lut-11--native-family-integration-and-attribution", rendered)
             row["requirement"] = "LUT-99999"
             path.write_text(json.dumps(row), encoding="utf-8")

@@ -155,6 +155,7 @@ predicts which flute edge sounds first but misses its accuracy target.
 | Guitar transitions | SwitchConfig | SmoothSwitch, BoundedSwitch |
 | Selection replay | UkuleleSelectionConfig | UkuleleSelectionGuard |
 | Mode tracking | FamilyCandidateConfig | ModalAlignment |
+| Paired pressure and jet observations | FeedbackMeterConfig | FeedbackMeter, ModeWindow |
 | Flute timing | WindAcousticsConfig | JetClock, JetTransit, WindEnvelope, EnergyCrossing, RampCurve |
 | Flute onset diagnostics | WindAcousticsConfig | WindHiss, DryTiming, JetSignature, JetCorrection |
 | Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope, TravelingBore |
@@ -522,6 +523,16 @@ Reviewed Luthier modeling, DI ownership, equipment studio development, studio de
 * Check [archival partitions](../inspiration/luthier2-legacy-evidence.md) across protocols as well as within one study. A second microphone on one hit or another study of the same keys cannot supply new independent takes.
 
 The installed Linux wheel exposed help for all six commands, rejected an incompatible baseline without publication and reproduced the five deterministic paired reports byte for byte. Playback times varied. The audio evidence and verdicts matched.
+
+### Batch fifteen · flute measurement
+
+Reviewed modeling, user stories, acceptance, studio and DI guidance for
+[XA25](../inspiration/luthier2-bore-return.md). Existing rules cover
+synchronized references, substitutions and new requirement-linked
+stories. No skill procedure changed. Independent review prompted checks
+of absolute gain, RMS, sample rate and projection frequency in addition
+to phase. Keep the two pressure and velocity floors in their own units.
+Playback and the historical archive inventory are unchanged.
 
 ### Future skill evaluation cases
 

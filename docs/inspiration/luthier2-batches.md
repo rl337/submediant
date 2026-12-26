@@ -43,6 +43,13 @@ Run these alongside the original allocation as rights and build evidence permit.
 * [RE20](luthier2-playback-fidelity.md) verified the floating-point guitar edit, preserving CORE08's PCM16 failure. CORE11 passed. CORE10 missed the piano budget. Both kit paths used the same block size. Repeat kit timing in RE24. Profile stages in CORE13 in batch 15 before RE24. Continue CORE12 for new playback exports.
 * [XA02, XA03 and XA24](luthier2-flute-boundary.md) passed. [RE18 and RE19](luthier2-jet-phase.md) advanced from batch 15 and failed. Substitute XA25 in batch 15. Reserve RE25 and RE26 for the next fresh grids after XA25. RE11 still requires a verified dry forecast.
 
+## Batch 15 progress
+
+[XA25](luthier2-bore-return.md) qualified the synchronized bore and jet
+measurement. RE25 and RE26 can now use fresh intact attacks. Reserve
+separate seeds and ramps before measurement and keep the eight early
+diagnostic controls out of forecasting. The other workstreams remain open.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

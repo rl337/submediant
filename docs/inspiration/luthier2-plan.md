@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-XA25 on `9c58455`. The probe worker owns Pajupilli capture, the controls reviewer checks timing and sign, and the integrator owns the [meter and evidence](luthier2-bore-return.md). Freeze the paired observations under `build/xa25` before implementing the meter.
+No active assignments.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -485,7 +485,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 
 - [x] XA24 Validate sine and cosine projections of the fixed jet prefix against direct integration, known phases and shuffled seed controls before prediction. [Verified](luthier2-flute-boundary.md)
 
-- [ ] XA25 Capture returning bore pressure alongside jet motion strictly before onset. Include silence, open return and feedback-off controls.
+- [x] XA25 Capture returning bore pressure alongside jet motion strictly before onset. Include silence, open return and feedback-off controls. [Verified for the net junction contribution](luthier2-bore-return.md)
 
 ## Project gaps
 

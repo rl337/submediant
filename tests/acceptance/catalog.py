@@ -144,13 +144,19 @@ def guide(stories):
     people, entries = personas(), archive_entries()
     current = requirements()
     linked = {s.archive for s in stories if s.archive}
+    archived = sum(bool(s.archive) for s in stories)
+
+    def count(n):
+        return f"{n} stage" if n == 1 else f"{n} stages"
+
     lines = ["# Luthier2 acceptance stories", "",
              "Generated from [authored stages](../../tests/fixtures/acceptance). "
              "Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.", "",
-             f"{len(stories)} executable stages cover specific behaviors from {len(linked)} of "
+             f"The suite contains {count(len(stories))}. New claims account for {count(len(stories)-archived)}. "
+             f"Historical comparisons account for {count(archived)} from {len(linked)} of "
              f"{len(entries)} [historical entries](../requirements/stories/luthier2-experiments.md). "
              "Passing a stage establishes only its stated claim. Historical verdicts remain separate.", "",
-             "See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.", "",
+             "See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.", "",
              "Run `PYTHONPATH=src:tests python -m acceptance run` to exercise all stages. "
              "Append a stage ID to select one.", ""]
     for story in stories:
@@ -171,7 +177,7 @@ def guide(stories):
     lines.extend(["## Archive entries awaiting a first stage", ""])
     if linked == set(entries):
         lines.append("Every historical entry has a first stage. See the [partial migration checklist]"
-                     "(luthier2-partial-migrations.md) for outstanding comparisons.")
+                     "(luthier2-partial-migrations.md) for comparison details.")
     for key, (title, evidence) in entries.items():
         if key not in linked:
             lines.append(f"- [ ] [{title}]({evidence}) · `{key}`")

@@ -2,9 +2,9 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-273 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 273 stages. New claims account for 1 stage. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
-See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.
+See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
 Run `PYTHONPATH=src:tests python -m acceptance run` to exercise all stages. Append a stage ID to select one.
 
@@ -5470,4 +5470,4 @@ Require maximum pitch error below 0.001 cent and mass error below 1e−10 kg/m o
 
 ## Archive entries awaiting a first stage
 
-Every historical entry has a first stage. See the [partial migration checklist](luthier2-partial-migrations.md) for outstanding comparisons.
+Every historical entry has a first stage. See the [partial migration checklist](luthier2-partial-migrations.md) for comparison details.
