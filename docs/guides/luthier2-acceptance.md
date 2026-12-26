@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-272 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+273 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.
 
@@ -2467,6 +2467,26 @@ HarpMotion carries displacement and velocity across midpoint stiffness changes a
 Require settled and free pitch within one cent, bit-identical traces on all four excluded courses, displacement and velocity error below 2e−5 in normalized Euclidean distance through travel, and work agreeing with energy change within 1e−9 of initial energy. Lossless independent courses only.
 
 **Control** — Compare with free trajectories and explicit target frequencies. Only courses 7 and 14 change. Indices 0 and 21 lack discs and 1 and 8 have other letters. Integrate a continuous stiffness ramp independently with DOP853 from the analytical free phase.
+
+## Separate the flute’s returning pressure from the player’s air jet
+
+Taloneth · [`taloneth_bore_contribution`](../../tests/fixtures/acceptance/junction/bore_contribution.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is investigating why a virtual flute sometimes takes longer to speak even when the player blows the same way. The air jet starts moving before a clear note sounds, and air already inside the tube can push back. Measuring the jet alone missed some differences between attacks. He measures both signals on the same clock and compares the normal instrument with silence, a disconnected pressure input and a jet that cannot respond to the tube. He needs to see which signal changes and which leads before using either to predict the start of a note.
+
+### Implementation
+
+FeedbackMeter uses JetQuadrature on six synchronized 48-frame windows at 48 kHz. At 1310 Hz it measures pressure and jet components, RMS, pressure phase relative to the jet and second-half to first-half amplitude ratios. Replay the Pajupilli 066976b net bore-flow contribution to the midpoint equation for each XA24 attack. The measurement combines both sides of the junction.
+
+[`wind_feedback.py`](../../src/submediant/wind_feedback.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`wind_turbulence.py`](../../src/submediant/wind_turbulence.py)
+
+### Validation
+
+Require 20 intact phases at least 95 frames before the onset bracket. Across 80 cases require pressure balance and component and RMS errors within 1e-10 Pa or m/s, circular phase error within 1e-8 radians and growth error within 1e-8 scaled by the larger of one and the target. Below or at 1e-12 amplitude leave phase and ratios with unresolved denominators undefined. Opening the return must remove pressure despite upstream flow. Disabling feedback must change pressure. Eight early control crossings exclude those cases from forecast use. This tests measurement only.
+
+**Control** — Calibrate a one-frame pressure delay on steady sinusoids, a twofold amplitude change separately and silence. Compare with direct least squares on the jet and a pressure balance reconstructed from the updated cell and window flow. Check the original pressure and sound crossings and retain all diagnostic cuts.
 
 ## Spot a lost rib edit in a reduced preview
 

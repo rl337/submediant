@@ -44,6 +44,8 @@ from . import outlet
 from .outlet import OutletActions
 from . import provenance
 from .provenance import ProvenanceActions
+from . import junction
+from .junction import JunctionActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -121,6 +123,7 @@ class Runner:
                  filters_actions: FiltersActions,
                  outlet_actions: OutletActions,
                  provenance_actions: ProvenanceActions,
+                 junction_actions: JunctionActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -167,6 +170,7 @@ class Runner:
                         (filters_actions, filters.OBSERVATIONS),
                         (outlet_actions, outlet.OBSERVATIONS),
                         (provenance_actions, provenance.OBSERVATIONS),
+                        (junction_actions, junction.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),
