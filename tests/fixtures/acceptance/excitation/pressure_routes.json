@@ -1,0 +1,112 @@
+{
+  "id": "taloneth_pressure_routes",
+  "archive": "luthier2_jet_growth",
+  "persona": "taloneth",
+  "title": "Tell a vibrating membrane from a change to the air column",
+  "description": "Taloneth is deciding where a vibrating membrane belongs in a virtual flute. It can color the sound reaching the listener while leaving the pressure inside the flute unchanged. It can also push back on the air and affect what the player feels. He sends two strengths of air pulse down different paths and measures the returning wave separately from the sound leaving the flute.",
+  "implementation": "PressureLine compares direct returns and returns passing through a saturated JetAperture at 48 kHz. A unit-mass membrane with stiffness 0.04 and damping 0.12 radiates 0.1 times its velocity. Couple the previous velocity back at −0.1.",
+  "control": "With no coupling the pressure must be identical to bypass. Check first arrival and echo by adding the 13 or 21 jet frames and 37 or 53 bore frames. The nonlinear route adds another jet delay.",
+  "validation": "At levels 0.2 and 0.8 require exact arrival frames, bypass gain change at most 1e−10 and nonlinear change above 0.01. Both radiation and pressure loading must change peak differences by more than 1e−4 without shifting the launch in any of eight cases. This isolates routing only.",
+  "sources": [
+    "src/submediant/wind_excitation.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "pressure_routes",
+      "expect": {
+        "probes": {
+          "eq": 2
+        },
+        "bypass_change": {
+          "lte": 1e-10
+        },
+        "through_change": {
+          "gt": 0.01
+        },
+        "radiation": {
+          "gt": 0.0001
+        },
+        "loading": {
+          "gt": 0.0001
+        }
+      },
+      "with": {
+        "jet": 13,
+        "bore": 37
+      }
+    },
+    {
+      "do": "pressure_routes",
+      "expect": {
+        "probes": {
+          "eq": 2
+        },
+        "bypass_change": {
+          "lte": 1e-10
+        },
+        "through_change": {
+          "gt": 0.01
+        },
+        "radiation": {
+          "gt": 0.0001
+        },
+        "loading": {
+          "gt": 0.0001
+        }
+      },
+      "with": {
+        "jet": 13,
+        "bore": 53
+      }
+    },
+    {
+      "do": "pressure_routes",
+      "expect": {
+        "probes": {
+          "eq": 2
+        },
+        "bypass_change": {
+          "lte": 1e-10
+        },
+        "through_change": {
+          "gt": 0.01
+        },
+        "radiation": {
+          "gt": 0.0001
+        },
+        "loading": {
+          "gt": 0.0001
+        }
+      },
+      "with": {
+        "jet": 21,
+        "bore": 37
+      }
+    },
+    {
+      "do": "pressure_routes",
+      "expect": {
+        "probes": {
+          "eq": 2
+        },
+        "bypass_change": {
+          "lte": 1e-10
+        },
+        "through_change": {
+          "gt": 0.01
+        },
+        "radiation": {
+          "gt": 0.0001
+        },
+        "loading": {
+          "gt": 0.0001
+        }
+      },
+      "with": {
+        "jet": 21,
+        "bore": 53
+      }
+    }
+  ]
+}

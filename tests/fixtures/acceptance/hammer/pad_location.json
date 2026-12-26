@@ -1,0 +1,24 @@
+{
+  "id": "taloneth_pad_location",
+  "archive": "luthier2_damper",
+  "title": "Decide when a single release rate misses a piano overtone",
+  "persona": "taloneth",
+  "description": "Taloneth wants to know whether a single release envelope can represent a piano damper. A pianist holding the pedal halfway down may still hear one overtone after the others fade because the felt rests where that vibration barely moves. He compares uniform damping with a small pad in three positions and checks that lifting the pad restores every vibration to its natural decay.",
+  "implementation": "BridgeSolver advances four separate launches over 50 ms at 24 kHz with the same velocity weights used to return the contact force. At half, quarter and eighth length compare open, half and fully engaged pads.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "control": "Use the digest-checked dec7828 DOP853 reference at 250 and 125 µs step ceilings. Compare with a scalar envelope adding 0, 5 or 10 per second to every free decay.",
+  "validation": "Require reference refinement below 0.001 per second and all 36 launched-mode rates within 5% of the refined values. Preserve open rates within 1e−6 per second. At each of six engaged settings require lower mean absolute error than uniform loss. Only stationary contacts are covered.",
+  "steps": [
+    {"do": "pad_decay", "with": {"position": 0.5, "pedal": 1.0}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "free_error": {"lte": 1e-06}}},
+    {"do": "pad_decay", "with": {"position": 0.5, "pedal": 0.5}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "improvement": {"gt": 0}}},
+    {"do": "pad_decay", "with": {"position": 0.5, "pedal": 0.0}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "improvement": {"gt": 0}}},
+    {"do": "pad_decay", "with": {"position": 0.25, "pedal": 1.0}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "free_error": {"lte": 1e-06}}},
+    {"do": "pad_decay", "with": {"position": 0.25, "pedal": 0.5}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "improvement": {"gt": 0}}},
+    {"do": "pad_decay", "with": {"position": 0.25, "pedal": 0.0}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "improvement": {"gt": 0}}},
+    {"do": "pad_decay", "with": {"position": 0.125, "pedal": 1.0}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "free_error": {"lte": 1e-06}}},
+    {"do": "pad_decay", "with": {"position": 0.125, "pedal": 0.5}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "improvement": {"gt": 0}}},
+    {"do": "pad_decay", "with": {"position": 0.125, "pedal": 0.0}, "expect": {"reference_change": {"lt": 0.001}, "rate_error": {"lte": 0.05}, "improvement": {"gt": 0}}}
+  ]
+}

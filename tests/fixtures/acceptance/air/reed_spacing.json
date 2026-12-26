@@ -1,0 +1,213 @@
+{
+  "id": "taloneth_reed_spacing",
+  "archive": "luthier2_reed_geometry",
+  "persona": "taloneth",
+  "title": "Test whether retuning can stand in for a changed bassoon bore",
+  "description": "Taloneth is designing a virtual bassoon. A narrow inlet, a wider return bend and longer passages to the finger holes can all shift its lowest resonance. Retuning a plain tube to match that resonance might still leave the upper notes out of tune. He changes the sections separately and together, repeats the comparison with a finger hole open and closed, and checks how the higher resonances line up before deciding whether to simplify the bore.",
+  "implementation": "BoreSolver.impedance propagates pressure and flow along six cylindrical sections with two side holes over 2.4 m. Compare a uniform tube, a narrower inlet, a wider return, longer chimneys and all changes together at 4096 frequencies from 20.125 Hz in 0.25 Hz steps.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Independently solve the flow balance at seven junctions. Scale the uniform response to match only the first peak. Check its mean absolute error for peaks two through five against the archived hundredths of a cent.",
+  "validation": "Keep relative complex error within 1e−8 and all five peaks within 0.25 Hz. Require neutral agreement within 1e−8 and strictly lower complex and higher-peak pitch errors than retuning in every changed case. The unfolded model excludes bend losses and measured instruments.",
+  "steps": [
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.007,
+        "boot_m": 0.007,
+        "chimneys_m": [
+          0.015,
+          0.015
+        ],
+        "opened": false
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 0},
+        "neutral_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.003,
+        "boot_m": 0.007,
+        "chimneys_m": [
+          0.015,
+          0.015
+        ],
+        "opened": false
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 3433},
+        "complex_improvement": {"gt": 0},
+        "pitch_improvement": {"gt": 0}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.007,
+        "boot_m": 0.01,
+        "chimneys_m": [
+          0.015,
+          0.015
+        ],
+        "opened": false
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 2717},
+        "complex_improvement": {"gt": 0},
+        "pitch_improvement": {"gt": 0}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.007,
+        "boot_m": 0.007,
+        "chimneys_m": [
+          0.045,
+          0.065
+        ],
+        "opened": false
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 872},
+        "complex_improvement": {"gt": 0},
+        "pitch_improvement": {"gt": 0}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.003,
+        "boot_m": 0.01,
+        "chimneys_m": [
+          0.045,
+          0.065
+        ],
+        "opened": false
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 6407},
+        "complex_improvement": {"gt": 0},
+        "pitch_improvement": {"gt": 0}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.007,
+        "boot_m": 0.007,
+        "chimneys_m": [
+          0.015,
+          0.015
+        ],
+        "opened": true
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 0},
+        "neutral_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.003,
+        "boot_m": 0.007,
+        "chimneys_m": [
+          0.015,
+          0.015
+        ],
+        "opened": true
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 15861},
+        "complex_improvement": {"gt": 0},
+        "pitch_improvement": {"gt": 0}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.007,
+        "boot_m": 0.01,
+        "chimneys_m": [
+          0.015,
+          0.015
+        ],
+        "opened": true
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 13246},
+        "complex_improvement": {"gt": 0},
+        "pitch_improvement": {"gt": 0}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.007,
+        "boot_m": 0.007,
+        "chimneys_m": [
+          0.045,
+          0.065
+        ],
+        "opened": true
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 17056},
+        "complex_improvement": {"gt": 0},
+        "pitch_improvement": {"gt": 0}
+      }
+    },
+    {
+      "do": "reed_bore",
+      "with": {
+        "bocal_m": 0.003,
+        "boot_m": 0.01,
+        "chimneys_m": [
+          0.045,
+          0.065
+        ],
+        "opened": true
+      },
+      "expect": {
+        "relative_error": {"lte": 1e-08},
+        "peak_error_hz": {"lte": 0.25},
+        "matched_first": {"eq": true},
+        "control_cents": {"eq": 9896},
+        "complex_improvement": {"gt": 0},
+        "pitch_improvement": {"gt": 0}
+      }
+    }
+  ]
+}

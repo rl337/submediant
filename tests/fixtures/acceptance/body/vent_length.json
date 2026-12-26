@@ -5,8 +5,8 @@
   "title": "Predict how two cavity resonances move",
   "description": "Taloneth is evaluating how to tune a hollow instrument by changing the length of its air vent. Air moving through the vent can drive the flexible front plate, so a prediction that assumes rigid walls may miss a second pitch that also shifts. He doubles the vent length at two opening sizes and compares the strongest vibration frequencies with the plate fixed and free to move.",
   "implementation": "FiniteWidthBridge supplies the plug mass and cavity stiffness. Scale the first panel mode to the equivalent swept area for a two-coordinate MechanicalSystem. BridgeSolver.compile gives the sampled poles for a moving plate and air plug, the isolated plug and the isolated plate.",
-  "control": "Compare with the rounded BODY02 determinant roots. The fixed short neck would miss the lower root by over 30 Hz for each doubled length. Removing cavity pressure leaves the solid at 260 Hz.",
-  "validation": "Require both coupled roots and the rigid-wall resonance within 0.01 Hz and the solid within 1e-7 Hz. This undamped lumped model excludes radiation and end correction.",
+  "control": "Bracket the two roots of the pressure determinant in a 13 L cavity on 1 Hz and 0.125 Hz grids. Compare both with a fixed 50 mm neck and the rounded BODY02 values. Removing cavity pressure leaves the solid at 260 Hz.",
+  "validation": "Require bracket refinement below 1e−8 Hz, both coupled roots and the rigid-wall resonance within 0.01 Hz and the solid within 1e−7 Hz. At each doubled length require both poles to improve over a fixed neck and the rigid frequency ratio to be within 1% of 1/√2. This undamped lumped model excludes radiation and end correction.",
   "sources": [
     "src/submediant/luthier_bridge.py",
     "src/submediant/luthier_panel.py"
@@ -35,6 +35,12 @@
         },
         "solid_error_hz": {
           "lt": 1e-07
+        },
+        "refinement_hz": {
+          "lt": 1e-08
+        },
+        "root_error_hz": {
+          "lte": 0.01
         }
       }
     },
@@ -61,6 +67,18 @@
         },
         "solid_error_hz": {
           "lt": 1e-07
+        },
+        "refinement_hz": {
+          "lt": 1e-08
+        },
+        "root_error_hz": {
+          "lte": 0.01
+        },
+        "min_gain_hz": {
+          "gt": 0
+        },
+        "ratio_error": {
+          "lt": 0.01
         }
       }
     },
@@ -87,6 +105,12 @@
         },
         "solid_error_hz": {
           "lt": 1e-07
+        },
+        "refinement_hz": {
+          "lt": 1e-08
+        },
+        "root_error_hz": {
+          "lte": 0.01
         }
       }
     },
@@ -113,6 +137,18 @@
         },
         "solid_error_hz": {
           "lt": 1e-07
+        },
+        "refinement_hz": {
+          "lt": 1e-08
+        },
+        "root_error_hz": {
+          "lte": 0.01
+        },
+        "min_gain_hz": {
+          "gt": 0
+        },
+        "ratio_error": {
+          "lt": 0.01
         }
       }
     }

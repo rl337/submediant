@@ -4,14 +4,17 @@
   "persona": "taloneth",
   "title": "Test a pressure forecast on unfamiliar flute breaths",
   "description": "Taloneth is evaluating whether a flute player needs extra pressure measurements to plan a reliable entrance. A simpler method could predict the start of a note from the sound of previous breaths alone. Using a simulated flute, he trains both methods on the same five breath speeds and compares them on new, unevenly disturbed breaths. He checks which distance from the blowing edge makes the note sound first, since getting that order wrong could make a player adjust in the wrong direction.",
-  "implementation": "WindEnvelope.curved interpolates the early pressure crossing and growth separately, adding the median delay to audible onset. Use five RE04 training ramps at seed 17. Score 18 new paired Pajupilli RE05 attacks per hiss and aim setting at 6 and 10 mm. JetAperture checks nominal aim.",
+  "implementation": "First replay PressureLine with matched breath noise and signed JetAperture calibration. WindEnvelope.curved interpolates the early pressure crossing and growth separately, adding the median delay to audible onset. Use five RE04 training ramps at seed 17. Score 18 new paired Pajupilli RE05 attacks per hiss and aim setting at 6 and 10 mm. JetAperture checks nominal aim.",
   "control": "Compare against WindEnvelope.curve on sound onset alone with the same five ramps, and WindEnvelope.linear using the two endpoint pressure rises. Check signed lead against paired recorded times. Only the commanded ramp enters prediction after calibration.",
-  "validation": "Reproduce the refutation. Match published median absolute errors to the nearest microsecond from 1 ms bins. The candidate misses the 2 ms near, 1 ms far and 2 ms lead limits in every group. It reverses six of 18 orders while output timing reverses none. Require no ties or half-octave misses at 1310 Hz. This checks historical scalar observations, excluding new simulator captures and human trials. Require finite forecasts and match every signed prediction minus onset in seed then ramp order at both edges, rounded to microseconds against the archived dec7828 predictor.",
+  "validation": "Require all 12 paired attacks to advance by at least 1 ms at higher gain and all 24 static settings to recover aim within 1e−10. Reproduce the refutation. Match published median absolute errors to the nearest microsecond from 1 ms bins. The candidate misses the 2 ms near, 1 ms far and 2 ms lead limits in every group. It reverses six of 18 orders while output timing reverses none. Require no ties or half-octave misses at 1310 Hz. This checks historical scalar observations, excluding new simulator captures and human trials. Require finite forecasts and match every signed prediction minus onset in seed then ramp order at both edges, rounded to microseconds against the archived dec7828 predictor.",
   "sources": [
+    "src/submediant/wind_excitation.py",
     "src/submediant/wind_envelope.py",
     "src/submediant/wind_acoustics.py"
   ],
   "steps": [
+    {"do": "paired_attacks", "expect": {"cells": {"eq": 12}, "advance_ms": {"gte": 1}, "changed": {"eq": 10}, "onsets_ms": {"eq": "74/41/42 84/48/49 92/60/57 103/64/65 76/42/41 88/48/49 91/58/58 103/65/63 73/41/40 88/48/48 92/58/59 103/64/66"}}, "with": {"seeds": [11, 23, 47], "delays": [40, 48], "ramps_ms": [10, 30]}},
+    {"do": "signed_deflections", "expect": {"cases": {"eq": 24}, "pair_error": {"lte": 1e-10}, "bias_error": {"lte": 1e-10}, "improvement": {"gt": 0}, "separation": {"gt": 0.001}}, "with": {}},
     {
       "do": "pressure_timing",
       "with": {"hiss": 4, "aim_um": 0, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 18, 32, 46, 60], "validation": "re05-pajupilli.json", "seeds": [43, 71, 101], "ramps_ms": [14, 22, 28, 38, 42, 54], "register_hz": 1310, "reference": []},

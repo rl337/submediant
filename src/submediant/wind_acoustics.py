@@ -3,6 +3,7 @@
 Pressure and volume flow use exp(+i omega t), positive flow toward the foot.
 The bore uses lossless cylindrical sections with explicit chimney branches.
 """
+from cmath import rect
 from dataclasses import dataclass
 from math import atanh, copysign, cos, isfinite, pi, sin, sqrt, tanh, tau
 from typing import Iterable, Sequence
@@ -58,12 +59,73 @@ class BoreSection:
                 (self.port is None or isinstance(self.port,SidePort)), 'Invalid bore section')
 
 
+class ImpedanceReader:
+    """Read positive Hz and absolute impedance in Pa s/m³ with explicit phase units."""
+    def read(self, text: str, columns: str) -> tuple[tuple[float, complex], ...]:
+        require(columns in ('real-imag', 'magnitude-deg', 'magnitude-rad'),
+                'Explicit impedance columns required')
+        rows = []
+        previous = 0.
+        for line in text.splitlines():
+            if not line.strip():
+                continue
+            hz, x, y = map(float, line.split())
+            require(all(map(isfinite, (hz, x, y))) and hz > previous,
+                    'Expected increasing positive frequency and finite measurements')
+            if columns == 'real-imag':
+                impedance = complex(x, y)
+            else:
+                require(x >= 0, 'Negative impedance magnitude')
+                impedance = rect(x, y*(pi/180) if columns == 'magnitude-deg' else y)
+            rows.append((hz, impedance))
+            previous = hz
+        require(rows, 'Expected impedance measurements')
+        return tuple(rows)
+
+
+@dataclass(frozen=True)
+class SideCavity:
+    """Lumped compliance with a lossy neck. Zero throat area disconnects the branch."""
+    volume_m3: float
+    neck_m: float
+    throat_m2: float
+    resistance_pa_s_m3: float
+
+    def __post_init__(self):
+        require(all(isfinite(v) and v > 0 for v in (self.volume_m3, self.neck_m))
+                and all(isfinite(v) and v >= 0 for v in (self.throat_m2, self.resistance_pa_s_m3)),
+                'Invalid side cavity')
+
+
 class BoreSolver:
     def __init__(self, air: AirProperties):
         self.air = air
 
     def characteristic(self, tube: Cylinder) -> float:
         return self.air.density_kg_m3*self.air.speed_m_s/(pi*tube.radius_m**2)
+
+    def outlet_flow(self, inlet: Cylinder, outlet: Cylinder, branch: SideCavity,
+                    hz: float, load_pa_s_m3: float) -> complex:
+        """Outlet flow per unit inlet flow for two ducts joined at a cavity neck."""
+        require(isfinite(hz) and hz > 0 and isfinite(load_pa_s_m3) and load_pa_s_m3 >= 0,
+                'Invalid flow frequency or load')
+        omega = tau*hz
+        k = omega/self.air.speed_m_s
+        angle = k*outlet.length_m
+        z = self.characteristic(outlet)
+        pressure = load_pa_s_m3*cos(angle) + 1j*z*sin(angle)
+        flow = cos(angle) + 1j*load_pa_s_m3*sin(angle)/z
+        if branch.throat_m2:
+            mass = self.air.density_kg_m3*branch.neck_m/branch.throat_m2
+            stiffness = self.air.density_kg_m3*self.air.speed_m_s**2/branch.volume_m3
+            neck = branch.resistance_pa_s_m3 + 1j*(omega*mass-stiffness/omega)
+            if neck == 0:
+                return 0j
+            flow += pressure/neck
+        angle = k*inlet.length_m
+        drive = flow*cos(angle) + 1j*pressure*sin(angle)/self.characteristic(inlet)
+        require(drive != 0 and isfinite(abs(drive)), 'Unresolved inlet flow')
+        return 1/drive
 
     def impedance(self, sections: Sequence[BoreSection], hz: float, load_pa_s_m3: complex) -> complex:
         """Return inlet pressure divided by flow for an ordered inlet-to-foot path."""
@@ -105,6 +167,17 @@ class ReedSolver:
     def __init__(self, air: AirProperties):
         self.air = air
 
+    def diffuser(self, flow_m3_s: float, inlet_m: float, tap: float, loss: float) -> tuple[float, float]:
+        """Static rise and total loss in Pa along a diffuser doubling in radius linearly.
+
+        Tap is fractional length. Loss is per unit fractional length in local dynamic heads.
+        """
+        require(all(isfinite(v) for v in (flow_m3_s, inlet_m, tap, loss)) and flow_m3_s >= 0
+                and inlet_m > 0 and 0 <= tap <= 1 and loss >= 0, 'Invalid diffuser geometry or flow')
+        pressure = .5*self.air.density_kg_m3*(flow_m3_s/(pi*inlet_m**2))**2
+        dissipated = pressure*loss*(1-(1+tap)**-3)/3
+        return pressure*(1-(1+tap)**-4)-dissipated, dissipated
+
     def flow(self, area_m2: float, drop_pa: float, loss_per_m4: float = 0.) -> float:
         """Volume flow in m³/s including a quadratic series pressure loss."""
         require(isfinite(drop_pa) and all(isfinite(v) and v>=0 for v in (area_m2,loss_per_m4)),
@@ -126,18 +199,27 @@ class JetAperture:
     """Static edge response to normalized transverse displacement."""
     scale: float
     offset: float = 0.
+    law: str = "tanh"
 
     def __post_init__(self):
+        require(self.law in ("tanh", "cubic"), "Unknown aperture transfer")
         require(isfinite(self.scale) and self.scale>0 and isfinite(self.offset), 'Invalid jet geometry')
 
     def transfer(self, displacement: float) -> float:
         require(isfinite(displacement), 'Invalid jet displacement')
-        return tanh(self.scale*displacement+self.offset)-tanh(self.offset)
+        if self.law == "tanh" and self.offset == 0.:
+            return tanh(self.scale*displacement)
+        u = self.scale*displacement+self.offset
+        if self.law == "cubic":
+            return (u-u**3/3)-(self.offset-self.offset**3/3)
+        return tanh(u)-tanh(self.offset)
 
     def offset_from_pair(self, displacement: float, positive: float, negative: float) -> float:
         """Infer bias from equal and opposite deflections at the known scale."""
         require(isfinite(displacement) and displacement>0 and positive>0>negative,
                 'Unresolved jet deflections')
+        if self.law == "cubic":
+            return -(positive+negative)/(2*(self.scale*displacement)**2)
         value = -(positive+negative)/(positive-negative)/tanh(self.scale*displacement)
         require(abs(value)<1, 'Unresolved jet bias')
         return atanh(value)
@@ -218,6 +300,7 @@ class WindAcousticsConfig(Config):
     def get_ramp_curve_class(self): return RampCurve
     def get_energy_crossing_class(self): return EnergyCrossing
     def get_air_properties(self): return AirProperties()
+    def get_impedance_reader_class(self): return ImpedanceReader
     def get_bore_solver_class(self): return BoreSolver
     def get_reed_solver_class(self): return ReedSolver
     def get_jet_quadrature_class(self): return JetQuadrature
@@ -234,6 +317,7 @@ class WindAcousticsConfig(Config):
         self.register(RampCurve, self.get_ramp_curve_class(), singleton=True)
         self.register(EnergyCrossing, self.get_energy_crossing_class(), singleton=True)
         self.register_instance(AirProperties,self.get_air_properties())
+        self.register(ImpedanceReader, self.get_impedance_reader_class(), singleton=True)
         self.register(BoreSolver,self.get_bore_solver_class(),singleton=True)
         self.register(ReedSolver,self.get_reed_solver_class(),singleton=True)
         self.register(JetQuadrature,self.get_jet_quadrature_class(),singleton=True)

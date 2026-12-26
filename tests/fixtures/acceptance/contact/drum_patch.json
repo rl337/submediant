@@ -5,7 +5,7 @@
   "title": "Distinguish a broad strike from a point impulse",
   "description": "Taloneth is evaluating whether a virtual drum can distinguish a broad mallet from a pointed stick. Both can deliver the same total push, yet a wide tip spreads it across parts of the head that may move in opposite directions. He varies the size and location of the strike and checks which vibration patterns weaken or reverse direction. This tells him whether the model preserves the differences a drummer expects when choosing a mallet.",
   "implementation": "MembraneProjection returns mass-normalized sine and cosine weights for a fixed unit disk. Use two radial roots per angular order from zero through three, at 0, 0.7 and 1.4 radians.",
-  "control": "Integrate the normalized modes over the patch with 32 radial and 64 angular samples. The point limit catches a spurious attenuation. Off-axis signed weights expose reversed orientation even when energy agrees.",
+  "control": "Integrate the normalized modes over the patch with 10 radial and 40 angular samples, then 20 radial and 80 angular samples. Require signed changes at most 1e−10. The point limit catches a spurious attenuation. Off-axis signed weights expose reversed orientation even when energy agrees.",
   "validation": "Require absolute signed errors at most 1e−8, pair energy fraction errors at most 0.01 and rotation drift at most 1e−12. At center require angular energy below 1e−6 of axisymmetric energy. This checks HIT03 projection only, outside the kit renderer.",
   "sources": [
     "src/submediant/luthier_acoustic_models.py"
@@ -25,6 +25,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },
@@ -53,6 +54,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },
@@ -81,6 +83,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },
@@ -109,6 +112,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },
@@ -134,6 +138,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },
@@ -159,6 +164,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },
@@ -184,6 +190,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },
@@ -209,6 +216,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },
@@ -234,6 +242,7 @@
         "radial_count": 2
       },
       "expect": {
+        "refinement": {"lte": 1e-10},
         "signed_error": {
           "lte": 1e-08
         },

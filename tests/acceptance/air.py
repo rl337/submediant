@@ -3,6 +3,7 @@ from cmath import exp
 from math import pi, tan, tau
 
 import numpy as np
+from scipy.integrate import quad
 
 from submediant.component_model import require
 from submediant.luthier_acoustic_models import PipeBoundary
@@ -16,6 +17,9 @@ OBSERVATIONS = {
     "single_route": ("relative_error", "peak_magnitude"),
     "area_step": ("reflection_error", "transmission_error", "power_error_w"),
     "aperture_flow": ("flow_nl_s", "parallel_error_m3_s", "main_nl_s"),
+    "diffuser_taps": ("pressure_error_pa", "improved", "static_rises", "loss_rises", "peak_loss_pa"),
+    "reed_bore": ("relative_error", "peak_error_hz", "matched_first", "control_cents",
+                  "complex_improvement", "pitch_improvement", "neutral_error"),
     "blade_loading": ("normalized_error", "static_error", "separation"),
 }
 
@@ -120,3 +124,73 @@ class AirActions:
         target = complex(*reference)
         return {"normalized_error": abs(normalized-target), "static_error": abs(static-target),
                 "separation": abs(normalized-static)}
+
+    def diffuser_taps(self, *, flow_m3_s: float, loss: float, taps: list):
+        head = .6*(flow_m3_s/(pi*.001**2))**2
+        static, total = np.array([self.reed.diffuser(flow_m3_s, .001, x, loss) for x in taps]).T
+        expected = [quad(lambda t: head*(4/(1+t)**5-loss/(1+t)**4), 0., x)[0] for x in taps]
+        dissipated = [quad(lambda t: head*loss/(1+t)**4, 0., x)[0] for x in taps]
+        return dict(pressure_error_pa=np.max([abs(static-expected), abs(total-dissipated)]),
+                    improved=np.count_nonzero(abs(total-dissipated) < abs(-np.array(expected)-dissipated)),
+                    static_rises=bool((np.diff(static) > 0).all()),
+                    loss_rises=bool((np.diff(total) > 0).all()), peak_loss_pa=max(abs(total)))
+
+    def reed_bore(self, *, bocal_m: float, boot_m: float, chimneys_m: list, opened: bool):
+        hz = np.arange(20.125, 1044., .25)
+        lengths = (.25, .40, .45, .20, .15, .95)
+        radii = (bocal_m, .007, .007, boot_m, .007, .007)
+        ports = {2: SidePort(Cylinder(chimneys_m[0], .0025), False),
+                 5: SidePort(Cylinder(chimneys_m[1], .0025), opened)}
+        sections = [BoreSection(Cylinder(length, radius), ports.get(i))
+                    for i, (length, radius) in enumerate(zip(lengths, radii, strict=True))]
+        zc = 1.2*344/(pi*.007**2)
+        measured = np.array([self.bore.impedance(sections, f, zc/9) for f in hz])
+        target = _nodal_inlet(hz, lengths, radii, ports)
+
+        def peaks(values):
+            a = abs(values)
+            indices = np.flatnonzero((a[1:-1] > a[:-2]) & (a[1:-1] > a[2:]))[:5]+1
+            require(len(indices) == 5 and np.isfinite(a).all(), "Unresolved bore peaks")
+            return hz[indices]
+
+        neutral = {2: SidePort(Cylinder(.015, .0025), False),
+                   5: SidePort(Cylinder(.015, .0025), opened)}
+
+        def uniform(frequencies):
+            return _nodal_inlet(frequencies, lengths, (.007,)*6, neutral)
+
+        expected = peaks(target)
+        scale = peaks(uniform(hz))[0]/expected[0]
+        baseline = uniform(hz*scale)
+
+        def score(value):
+            error = np.linalg.norm(value-target)/np.linalg.norm(target)
+            cents = np.mean(abs(1200*np.log2(peaks(value)[1:]/expected[1:])))
+            return error, cents
+
+        before, cents = score(baseline)
+        error, after = score(measured)
+        return dict(relative_error=error, peak_error_hz=max(abs(peaks(measured)-expected)),
+                    matched_first=bool(peaks(baseline)[0] == expected[0]), control_cents=round(cents*100),
+                    complex_improvement=before-error, pitch_improvement=cents-after, neutral_error=before)
+
+
+def _nodal_inlet(hz, lengths, radii, ports):
+    """Independent conservation of volume flow at seven junctions under unit inlet flow."""
+    k = tau*hz/344
+    nodes = len(lengths)+1
+    y = np.zeros((len(hz), nodes, nodes), complex)
+    for i, (length, radius) in enumerate(zip(lengths, radii, strict=True)):
+        scale = pi*radius**2/(1.2*344)
+        phase = k*length
+        y[:, i, i] -= 1j*scale/np.tan(phase)
+        y[:, i+1, i+1] -= 1j*scale/np.tan(phase)
+        y[:, i, i+1] = y[:, i+1, i] = 1j*scale/np.sin(phase)
+    y[:, -1, -1] += 9*pi*radii[-1]**2/(1.2*344)
+    for i, port in ports.items():
+        side = port.chimney
+        t = np.tan(k*side.length_m)
+        y[:, i, i] += 1j*pi*side.radius_m**2/(1.2*344)*(-1/t if port.opened else t)
+    drive = np.zeros((len(hz), nodes, 1))
+    drive[:, 0, 0] = 1.
+    return np.linalg.solve(y, drive)[:, 0, 0]

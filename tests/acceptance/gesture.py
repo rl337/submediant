@@ -1,5 +1,9 @@
 """Observe prescribed bow motion, independent string modes and authored plucks."""
 import numpy as np
+from math import cos, exp, sin, tau
+from scipy.optimize import brentq
+
+from submediant.board_contact import BoardContact, Fingerboard
 
 from submediant.bowed_equipment import CelloDefinition
 from submediant.bowed_performance import BowDirection, BowedNote, BowedPerformer, BowStyle, BowTechnique
@@ -14,9 +18,10 @@ from .bow import BowSessions
 
 
 OBSERVATIONS = {
+    "board_motion": ("hits", "free", "refinement", "timing_frames", "free_error", "loss_basis_points"),
     "stroke_plan": ("stroke_windows", "handoff", "directions"),
     "traction_limit": ("load_uN", "onset_frame", "plateau_uN", "lift_n", "residual_m"),
-    "free_pair": ("null_frames", "minimum_gain", "peak_null_gain", "energy_drift"),
+    "free_pair": ("null_frames", "minimum_gain", "gain_error", "peak_null_gain", "energy_drift"),
     "free_clearance": ("first_crossing", "maximum_overlap_um"),
     "pluck_spectrum": ("signed_gain", "magnitude", "fundamental"),
     "course_assignment": ("admitted", "frequencies_millihz", "courses"),
@@ -25,7 +30,8 @@ OBSERVATIONS = {
 
 class GestureActions:
     def __init__(self, bow: BowSessions, solver: BridgeSolver, compiler: GuitarPhysicsCompiler,
-                 factory: GuitarCandidateFactory, performer: BowedPerformer):
+                 factory: GuitarCandidateFactory, performer: BowedPerformer, board: BoardContact):
+        self.board = board
         self.performer = performer
         self.bow, self.solver = bow, solver
         self.compiler, self.factory = compiler, factory
@@ -74,7 +80,7 @@ class GestureActions:
                                 & (gain[1:-1] <= gain[2:])) + 1
         energies = np.einsum("ij,ij->i", q @ system.stiffness, q) + np.einsum("ij,ij->i", v @ system.mass, v)
         return {"null_frames": ",".join(map(str, minima)) or "none",
-                "minimum_gain": min(gain), "peak_null_gain": max(gain[minima], default=0.),
+                "gain_error": np.max(abs(gain-1)), "minimum_gain": min(gain), "peak_null_gain": max(gain[minima], default=0.),
                 "energy_drift": max(abs(energies / energies[0] - 1))}
 
     def free_clearance(self, *, hz: float, mass_g: float, decay_per_s: float, release_mm: float,
@@ -129,3 +135,42 @@ class GestureActions:
         return {"stroke_windows": ",".join(f"{g.start}-{g.stop}" for g in plan.gestures),
                 "directions": ",".join(g.direction for g in plan.gestures),
                 "handoff": ",".join(t.kind.value for t in plan.transitions) or "none"}
+
+    def board_motion(self, *, retreat_m_s: float, releases_mm: list):
+        board = Fingerboard(.001, retreat_m_s, 1e6, 1.8)
+        w, gamma = 55*tau, 1.5
+        stiffness = w*w+gamma*gamma
+        times, errors, losses, changes = [], [], [], []
+        for mm in releases_mm:
+            amplitude = mm/1000
+
+            def free(t):
+                x = -amplitude*exp(-gamma*t)
+                return x*(cos(w*t)+gamma*sin(w*t)/w), -x*stiffness*sin(w*t)/w
+
+            peak = brentq(lambda t: free(t)[1]-retreat_m_s, .25/55, .5/55+1e-12)
+
+            def gap(t):
+                return free(t)[0]-.001-retreat_m_s*t
+
+            x0, v0 = free(.08)
+            reference = (x0*x0+v0*v0/stiffness)/amplitude**2
+            energies = []
+            for rate in (48000, 96000):
+                trace = np.array(list(self.board.motion(board, .012, 55., gamma, -amplitude, rate, rate*2//25)))
+                require(trace.shape == (rate*2//25+1, 3) and np.isfinite(trace).all()
+                        and np.all(trace[:, 2] >= 0) and trace[-1, 2] == 0, "Invalid board reaction")
+                x, v, _ = trace[-1]
+                energies.append((x*x+v*v/stiffness)/amplitude**2)
+            changes.append(abs(energies[0]-energies[1]))
+            hits = np.flatnonzero(trace[:, 2])
+            if gap(peak) > 0:
+                require(len(hits) and trace[:, 2].sum()/rate > 0 and energies[1] < reference,
+                        "Missing impact or energy loss")
+                times.append(abs(hits[0]/rate-brentq(gap, 0., peak))*RATE)
+                losses.append(reference-energies[1])
+            else:
+                require(not len(hits), "Unexpected contact")
+                errors.append(max(abs(x-x0)/amplitude, abs(energies[1]-reference)))
+        return dict(hits=len(times), free=len(errors), refinement=max(changes),
+                    timing_frames=max(times), free_error=max(errors), loss_basis_points=round(losses[-1]*1e4))

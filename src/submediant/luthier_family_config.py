@@ -3,6 +3,7 @@ from .instrument_candidate import CandidateConfig
 from .luthier_contact import ContactResolution, HammerContact
 from .luthier_design import FamilyDesigner
 from .luthier_bridge import BridgeAssembler, BridgeSolver
+from .luthier_panel import ModalAlignment
 from .luthier_strings import FamilyGuitarFactory, HardwareModes, SaddlePickup, GuitarBridge, GuitarAssembly
 
 
@@ -19,6 +20,7 @@ class ContactBindings:
 class FamilyBindings(ContactBindings):
     """Cooperative pyiv hooks. The host config provides GuitarPhysicsCompiler."""
     def get_family_designer_class(self): return FamilyDesigner
+    def get_modal_alignment_class(self): return ModalAlignment
     def get_bridge_solver_class(self): return BridgeSolver
     def get_bridge_assembler_class(self): return BridgeAssembler
     def get_hardware_modes_class(self): return HardwareModes
@@ -29,6 +31,7 @@ class FamilyBindings(ContactBindings):
     def configure(self):
         super().configure()
         self.register(FamilyDesigner,self.get_family_designer_class(),singleton=True)
+        self.register(ModalAlignment, self.get_modal_alignment_class(), singleton=True)
         self.register(BridgeSolver, self.get_bridge_solver_class(), singleton=True)
         self.register(BridgeAssembler, self.get_bridge_assembler_class(), singleton=True)
         self.register(HardwareModes, self.get_hardware_modes_class(), singleton=True)

@@ -1,0 +1,334 @@
+{
+  "id": "taloneth_pick_distance",
+  "archive": "luthier2_hand",
+  "persona": "taloneth",
+  "title": "Keep the picking point fixed as the fretting hand moves",
+  "description": "Taloneth is checking a virtual guitarist who holds the pick near the bridge while shortening the strings with the other hand. Keeping the pick at a fixed fraction of the sounding length would move it toward the bridge on high notes. That unintended movement can strengthen a vibration the player meant to suppress. He compares both choices on every string to confirm that the stationary hand changes which vibrations start without changing their pitch or lifetime.",
+  "implementation": "GuitarPhysicsCompiler compares a fractional pluck at 0.1 with a saddle distance of 64.8 mm on the six unloaded 648 mm courses. Undo the damped velocity and pickup aperture gains above 1e−5 to recover the first eight signed displacement coefficients.",
+  "control": "Integrate a triangular initial shape with 32 and 64 Gauss–Legendre nodes on each side of the stationary pick. Compare all 24 positions at frets 0, 5, 12 and 24. Preserve exact open displacement and pickup coefficients.",
+  "validation": "Require quadrature changes below 1e−12 and signed errors below 1e−8, including the fifth harmonic against zero at fret 12. Cut summed absolute error by at least 90% in each fretted case and preserve all frequencies and decay rates. This verifies prescribed hand geometry only.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 1,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "open_match": {"eq": true}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 1,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 1,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1},
+        "node": {"lt": 1e-08}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 1,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 2,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "open_match": {"eq": true}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 2,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 2,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1},
+        "node": {"lt": 1e-08}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 2,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 3,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "open_match": {"eq": true}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 3,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 3,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1},
+        "node": {"lt": 1e-08}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 3,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 4,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "open_match": {"eq": true}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 4,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 4,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1},
+        "node": {"lt": 1e-08}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 4,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 5,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "open_match": {"eq": true}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 5,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 5,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1},
+        "node": {"lt": 1e-08}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 5,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 6,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "open_match": {"eq": true}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 6,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 6,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1},
+        "node": {"lt": 1e-08}
+      }
+    },
+    {
+      "do": "stationary_pick",
+      "with": {
+        "course": 6,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 1e-12},
+        "signed_error": {"lt": 1e-08},
+        "same_modes": {"eq": true},
+        "error_ratio": {"lte": 0.1}
+      }
+    }
+  ]
+}

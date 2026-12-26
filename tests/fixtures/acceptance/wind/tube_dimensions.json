@@ -4,10 +4,12 @@
   "persona": "taloneth",
   "title": "Distinguish a wider tube from a longer one",
   "description": "Taloneth needs to choose which dimension to change when tuning a virtual wind instrument. A stronger pressure response can make a resonance more prominent without changing its pitch. He doubles the radius of an ideal tube, then restores the radius and adds a quarter to the length. He checks that the wider tube weakens the pressure peaks while the longer tube moves them to lower frequencies.",
-  "implementation": "BoreSolver.impedance in submediant.wind_acoustics measures a cylindrical BoreSection with a resistive foot load equal to one ninth of its characteristic impedance.",
-  "validation": "WIND01 predicts three strict peaks between 20 and 1100 Hz. Check all peak bins and the first magnitude rounded to the nearest Pa s/m³. Doubling radius quarters the magnitude. Lengthening lowers each frequency by 20%. This stage excludes file import and phase.",
-  "sources": ["src/submediant/wind_acoustics.py"],
-  "control": "Doubling the radius must quarter the peak magnitude. Compare the resonance bins to the frozen tube predictions.",
+  "implementation": "BoreSolver.impedance in submediant.wind_acoustics measures a cylindrical BoreSection with a resistive foot load equal to one ninth of its characteristic impedance. ImpedanceReader imports the response with real and imaginary columns or magnitude with phase in degrees or radians.",
+  "validation": "WIND01 predicts three strict peaks between 20 and 1100 Hz. Check all peak bins and the first magnitude rounded to the nearest Pa s/m³. Doubling radius quarters the magnitude. Lengthening lowers each frequency by 20%. Require identical peaks, maximum complex error at most 1e−6 Pa s/m³ and phase error at most 1e−12 rad in all three column formats and directly. Require area scaling error within 1e−12 and reject undeclared columns.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "A traveling wave reflected at the foot with coefficient −0.8 gives the full complex reference. Doubling radius must quarter impedance at every frequency.",
   "steps": [
     {
       "do": "bore_peaks",
@@ -20,7 +22,8 @@
         "load_fraction": 0.1111111111111111,
         "start_hz": 20,
         "step_hz": 1,
-        "bins": 1081
+        "bins": 1081,
+        "check_columns": true
       },
       "expect": {
         "peak_count": {
@@ -37,6 +40,21 @@
         },
         "peak_3_hz": {
           "eq": 1000
+        },
+        "peak_match": {
+          "eq": true
+        },
+        "complex_error": {
+          "lte": 1e-06
+        },
+        "phase_error": {
+          "lte": 1e-12
+        },
+        "area_error": {
+          "lte": 1e-12
+        },
+        "ambiguous_rejected": {
+          "eq": true
         }
       }
     },
@@ -51,7 +69,8 @@
         "load_fraction": 0.1111111111111111,
         "start_hz": 20,
         "step_hz": 1,
-        "bins": 1081
+        "bins": 1081,
+        "check_columns": true
       },
       "expect": {
         "peak_count": {
@@ -68,6 +87,21 @@
         },
         "peak_3_hz": {
           "eq": 1000
+        },
+        "peak_match": {
+          "eq": true
+        },
+        "complex_error": {
+          "lte": 1e-06
+        },
+        "phase_error": {
+          "lte": 1e-12
+        },
+        "area_error": {
+          "lte": 1e-12
+        },
+        "ambiguous_rejected": {
+          "eq": true
         }
       }
     },
@@ -82,7 +116,8 @@
         "load_fraction": 0.1111111111111111,
         "start_hz": 20,
         "step_hz": 1,
-        "bins": 1081
+        "bins": 1081,
+        "check_columns": true
       },
       "expect": {
         "peak_count": {
@@ -99,6 +134,21 @@
         },
         "peak_3_hz": {
           "eq": 800
+        },
+        "peak_match": {
+          "eq": true
+        },
+        "complex_error": {
+          "lte": 1e-06
+        },
+        "phase_error": {
+          "lte": 1e-12
+        },
+        "area_error": {
+          "lte": 1e-12
+        },
+        "ambiguous_rejected": {
+          "eq": true
         }
       }
     }

@@ -59,17 +59,51 @@ stroke and the signed time from head to rim contact. A negative time
 means the rim intercepts the shaft first. These are separate idealized
 calculations. See the [controls and limits](../inspiration/luthier2-story-acceptance.md#eighth-migration-and-skill-review).
 
+## Replaying instrument behavior
+
+Use the [scope checklist](luthier2-partial-migrations.md) to find the
+specific controls each story exercises. A reviewed result can be a
+refutation. For example, the pressure model in [RE01](../inspiration/luthier2-jet-growth.md)
+predicts which flute edge sounds first but misses its accuracy target.
+
+- [PressureLine](../../src/submediant/wind_excitation.py) accepts a signed
+  reflection and input blocks. Use `jet_response` for separate jet and
+  bore delays. `WindMode` estimates growth under constant pressure and
+  `WindRegister` checks the resulting pressure windows for shorter periods.
+- [ValveScattering](../../src/submediant/wind_valve.py) models parallel
+  branches. Measure their inlet spectrum before using `ResonancePeaks`
+  for interpolation. [WindRadiation](../../src/submediant/wind_radiation.py)
+  separates loading at the bell from changes at a distant microphone.
+- [HarpMotion](../../src/submediant/harp_motion.py) retains string state
+  as a pedal changes tuning. [BoardContact](../../src/submediant/board_contact.py)
+  returns force, displacement and velocity for one bass partial.
+  [WireMechanics](../../src/submediant/wire_mechanics.py) exposes piano
+  winding, bending and axial motion for separate comparisons.
+- [BoundedSwitch](../../src/submediant/luthier_fault.py) needs the future
+  absolute difference between two rendered histories. It is an offline
+  comparison with the cosine fade. [UkuleleSelectionGuard](../../src/submediant/ukulele_selection.py)
+  checks an uncalibrated selection against the request, exported candidate
+  and native device before replay. A matching slot alone is insufficient.
+
 ## Which config to use
 
 | Purpose | Composition root | Resolved types |
 |---|---|---|
 | Signal comparison | LuthierConfig | LuthierComparison |
 | Dry reference audio | ReferenceVoiceConfig | ReferenceVoices, GrooveProbe |
-| Wind mechanics | WindAcousticsConfig | BoreSolver, ReedSolver, JetQuadrature |
+| Wind mechanics | WindAcousticsConfig | BoreSolver, ReedSolver, JetQuadrature, ImpedanceReader |
+| Pulse and register | WindExcitationConfig | PressureLine, WindMode, WindRegister |
+| Branches, radiation and contact | AcousticModelConfig | ValveScattering, ResonancePeaks, WindRadiation, BoardContact, SurfaceTravel |
+| Piano wire | WireConfig | WireMechanics |
+| Harp pedal | HarpConfig | HarpMotion |
+| Bar contact | MalletConfig | MalletContact |
+| Guitar transitions | SwitchConfig | SmoothSwitch, BoundedSwitch |
+| Selection replay | UkuleleSelectionConfig | UkuleleSelectionGuard |
+| Mode tracking | FamilyCandidateConfig | ModalAlignment |
 | Flute timing | WindAcousticsConfig | JetClock, JetTransit, WindEnvelope, EnergyCrossing, RampCurve |
 | Flute onset diagnostics | WindAcousticsConfig | WindHiss, DryTiming, JetSignature, JetCorrection |
 | Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope, TravelingBore |
-| Player motion | PlayerReachConfig | LimbPlanner, StraightReach |
+| Player motion | PlayerReachConfig | LimbPlanner, StraightReach, StickPreparation |
 | Organ rotation | TonewheelConfig | TonewheelBank |
 | Two-operator synthesis | FeedbackConfig | OperatorPair |
 | Hi-hat impact | RimContactConfig | RimContact |

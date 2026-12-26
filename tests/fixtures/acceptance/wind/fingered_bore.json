@@ -5,9 +5,11 @@
   "title": "Measure the effect of sealing the middle hole",
   "description": "Taloneth is checking whether a virtual woodwind gives the player distinct tuning choices. Opening a finger hole changes how far a pressure wave travels even though the instrument stays the same length. He tries three holes open, all closed and only the middle one closed. He compares the five lowest resonances in each case with independent predictions so that a plausible lowest note cannot hide a mistake in the higher notes.",
   "implementation": "BoreSolver.impedance in submediant.wind_acoustics receives four BoreSection values with SidePort chimneys at 220, 280 and 340 mm.",
-  "validation": "Match the first five strict maxima in order on the AIR01 quarter-hertz grid. Targets come from the independent nodal solver in luthier_holes_study.target at dec7828. The comparison covers peak locations only.",
-  "sources": ["src/submediant/wind_acoustics.py"],
-  "control": "Use peak locations frozen from the independent nodal solution across different fingerings.",
+  "validation": "Match the first five strict maxima in order on the AIR01 quarter-hertz grid. Targets come from the independent nodal solver in luthier_holes_study.target at dec7828. Require relative complex L2 error at most 1e−9, no additional first-peak error and lower mean absolute cents error on peaks two through five. With branches removed require relative L2 agreement within 1e−10 and first three ideal closed and open inlet frequencies within 1%.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Solve all junction pressures simultaneously and fit a plain tube to its first peak. Check the unbranched solution against a reflected wave. With a perfectly open foot check both impedance and admittance peaks.",
   "steps": [
     {
       "do": "bore_peaks",
@@ -29,7 +31,8 @@
         "load_fraction": 0.1111111111111111,
         "start_hz": 20.125,
         "step_hz": 0.25,
-        "bins": 12720
+        "bins": 12720,
+        "check_fingering": true
       },
       "expect": {
         "peak_1_hz": {
@@ -46,6 +49,21 @@
         },
         "peak_5_hz": {
           "eq": 1862.875
+        },
+        "ideal_error": {
+          "lte": 0.01
+        },
+        "plain_error": {
+          "lte": 1e-10
+        },
+        "nodal_l2": {
+          "lte": 1e-09
+        },
+        "first_cost_cents": {
+          "lte": 0
+        },
+        "upper_gain_cents": {
+          "gt": 0
         }
       }
     },
@@ -69,7 +87,8 @@
         "load_fraction": 0.1111111111111111,
         "start_hz": 20.125,
         "step_hz": 0.25,
-        "bins": 12720
+        "bins": 12720,
+        "check_fingering": true
       },
       "expect": {
         "peak_1_hz": {
@@ -86,6 +105,21 @@
         },
         "peak_5_hz": {
           "eq": 1776.375
+        },
+        "ideal_error": {
+          "lte": 0.01
+        },
+        "plain_error": {
+          "lte": 1e-10
+        },
+        "nodal_l2": {
+          "lte": 1e-09
+        },
+        "first_cost_cents": {
+          "lte": 0
+        },
+        "upper_gain_cents": {
+          "gt": 0
         }
       }
     },
@@ -109,7 +143,8 @@
         "load_fraction": 0.1111111111111111,
         "start_hz": 20.125,
         "step_hz": 0.25,
-        "bins": 12720
+        "bins": 12720,
+        "check_fingering": true
       },
       "expect": {
         "peak_1_hz": {
@@ -126,6 +161,21 @@
         },
         "peak_5_hz": {
           "eq": 1808.125
+        },
+        "ideal_error": {
+          "lte": 0.01
+        },
+        "plain_error": {
+          "lte": 1e-10
+        },
+        "nodal_l2": {
+          "lte": 1e-09
+        },
+        "first_cost_cents": {
+          "lte": 0
+        },
+        "upper_gain_cents": {
+          "gt": 0
         }
       }
     }

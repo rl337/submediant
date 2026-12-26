@@ -15,6 +15,16 @@ from submediant.feedback import FeedbackConfig
 from submediant.rim_contact import RimContactConfig
 from submediant.stick_motion import StickMotionConfig
 from submediant.tonewheel import TonewheelConfig
+from submediant.mallet_contact import MalletConfig
+from submediant.luthier_fault import SwitchConfig
+from submediant.harp_motion import HarpConfig
+from submediant.ukulele_selection import UkuleleSelectionConfig
+from submediant.wind_excitation import WindExcitationConfig
+from submediant.wire_mechanics import WireConfig
+from .wire import WireActions
+from .radiation import RadiationActions
+from .impact import ImpactActions
+from .excitation import ExcitationActions
 from .feedback import FeedbackActions
 from .hats import HatsActions
 from .stick import StickActions
@@ -51,9 +61,15 @@ from .wind import WindActions
 
 
 class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
+                       WireConfig, UkuleleSelectionConfig, SwitchConfig,
+                       MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
     def get_spool_options(self): return SpoolOptions()
+    def get_wire_actions_class(self): return WireActions
+    def get_radiation_actions_class(self): return RadiationActions
+    def get_impact_actions_class(self): return ImpactActions
+    def get_excitation_actions_class(self): return ExcitationActions
     def get_stick_actions_class(self): return StickActions
     def get_hats_actions_class(self): return HatsActions
     def get_wheel_actions_class(self): return WheelActions
@@ -101,6 +117,10 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def configure(self):
         super().configure()
         self.register_instance(SpoolOptions, self.get_spool_options())
+        self.register(WireActions, self.get_wire_actions_class(), singleton=True)
+        self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
+        self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
+        self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)
         self.register(StickActions, self.get_stick_actions_class(), singleton=True)
         self.register(HatsActions, self.get_hats_actions_class(), singleton=True)
         self.register(WheelActions, self.get_wheel_actions_class(), singleton=True)

@@ -168,6 +168,21 @@ class RoomCaptureCompiler:
     """Compile geometry into bounded direct/reflected paths, replacing old capture."""
     implementation_id='submediant.shoebox-early-images-v1'
 
+    def emission_position(self, source: Point3, receiver: Point3, velocity_m_s: Point3) -> Point3:
+        """Direct-path emission point for constant velocity and a stationary receiver.
+
+        Source coordinates specify position at reception. No Doppler amplitude correction.
+        """
+        require(math.hypot(*velocity_m_s.xyz) < SOUND_SPEED_M_S, 'Expected subsonic motion')
+        point = source
+        for _ in range(64):
+            delay = math.dist(point.xyz, receiver.xyz)/SOUND_SPEED_M_S
+            earlier = Point3(*(p-delay*v for p, v in zip(source.xyz, velocity_m_s.xyz)))
+            if math.dist(earlier.xyz, point.xyz) < 1e-13:
+                return earlier
+            point = earlier
+        raise ValueError("Emission position did not converge")
+
     def compile(self,template: RecordingStudioDefinition,scene: RoomScene):
         require(isinstance(template,RecordingStudioDefinition) and isinstance(scene,RoomScene),'Expected typed recording and room scene')
         mics=tuple(d for d in template.devices if isinstance(d,MicrophoneDefinition))

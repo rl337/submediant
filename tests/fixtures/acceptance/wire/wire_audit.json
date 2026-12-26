@@ -1,0 +1,26 @@
+{
+  "id": "taloneth_wire_audit",
+  "archive": "luthier2_piano_wire",
+  "persona": "taloneth",
+  "title": "Catch wire measurements that look plausible but disagree",
+  "description": "Taloneth is importing a piano scale. A number can fall inside the allowed range and still describe the wrong string, especially if the diameter includes a copper winding or a measurement was entered in millimetres. He compares line mass and tension against independent measurements to catch mistakes before they change the tuning.",
+  "implementation": "Check 18 synthetic rows with PianoWire bounds and WireMechanics.audit at MIDI 38–41. All cores are 1.20 mm and all lengths 1.45 m. For the two lower keys use 1.50 mm and 7000 kg/m³ for mass only.",
+  "control": "Inject eight length or diameter unit errors, four 3% tension increases and two bulk steel density substitutions. Native bounds alone miss six faults.",
+  "validation": "Accept four clean rows within 1e−8 relative mass and tension error. Reject all 14 faults. Real measurements would need separate uncertainty limits.",
+  "sources": [
+    "src/submediant/wire_mechanics.py",
+    "src/submediant/piano_string_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "wire_import",
+      "with": {},
+      "expect": {
+        "clean": {"eq": 4},
+        "faults": {"eq": 14},
+        "range_misses": {"eq": 6},
+        "mismatches": {"eq": 0}
+      }
+    }
+  ]
+}

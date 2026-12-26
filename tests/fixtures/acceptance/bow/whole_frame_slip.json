@@ -1,0 +1,287 @@
+{
+  "id": "taloneth_whole_frame_slip",
+  "archive": "luthier2_rosin",
+  "persona": "taloneth",
+  "title": "Recognize when the bow clock hides a timing change",
+  "description": "Taloneth is checking whether twisting a string affects how soon a bow begins to slip when the player reverses direction. Counting only complete samples might report the same time for two different grips. He repeats two reversal speeds with and without heating and gives the bow two different rests. He needs to know if the original timing measurement leaves any room to demonstrate an improvement before changing the friction model.",
+  "implementation": "RosinContact warms under 1 N at 0.6 m/s for 400 ms, lifts for 10 or 480 ms, then reverses at 0.09 or 0.14 m/s for 20 ms. Record the first capped frame at 24 kHz for heating gains 0 and 6 and admittances 0 and 0.08.",
+  "control": "Compare with the first frame ending at or after the intersection of the continuous sticking force and cooling cap. Snap roots within 1e−8 frame of an integer to that boundary. The cold 0.14 m/s zero-admittance crossing lies exactly on frame 15.",
+  "validation": "Match all 16 archived S01 onsets. All eight torsional cases already have zero whole-frame error, leaving the proposed reduction inconclusive. Preserve the one-frame discrepancy at the cold boundary, zero force and displacement after lifting and cooling error within 1e−10.",
+  "sources": [
+    "src/submediant/luthier_equipment.py"
+  ],
+  "steps": [
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 0,
+        "admittance": 0,
+        "speed": 0.09,
+        "rest_s": 0.01
+      },
+      "expect": {
+        "frame": {"eq": 24},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 0,
+        "admittance": 0,
+        "speed": 0.09,
+        "rest_s": 0.48
+      },
+      "expect": {
+        "frame": {"eq": 24},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 0,
+        "admittance": 0,
+        "speed": 0.14,
+        "rest_s": 0.01
+      },
+      "expect": {
+        "frame": {"eq": 16},
+        "frame_error": {"eq": 1},
+        "boundary": {"eq": true},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 0,
+        "admittance": 0,
+        "speed": 0.14,
+        "rest_s": 0.48
+      },
+      "expect": {
+        "frame": {"eq": 16},
+        "frame_error": {"eq": 1},
+        "boundary": {"eq": true},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 0,
+        "admittance": 0.08,
+        "speed": 0.09,
+        "rest_s": 0.01
+      },
+      "expect": {
+        "frame": {"eq": 37},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 0,
+        "admittance": 0.08,
+        "speed": 0.09,
+        "rest_s": 0.48
+      },
+      "expect": {
+        "frame": {"eq": 37},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 0,
+        "admittance": 0.08,
+        "speed": 0.14,
+        "rest_s": 0.01
+      },
+      "expect": {
+        "frame": {"eq": 20},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 0,
+        "admittance": 0.08,
+        "speed": 0.14,
+        "rest_s": 0.48
+      },
+      "expect": {
+        "frame": {"eq": 20},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 6,
+        "admittance": 0,
+        "speed": 0.09,
+        "rest_s": 0.01
+      },
+      "expect": {
+        "frame": {"eq": 21},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 6,
+        "admittance": 0,
+        "speed": 0.09,
+        "rest_s": 0.48
+      },
+      "expect": {
+        "frame": {"eq": 24},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 6,
+        "admittance": 0,
+        "speed": 0.14,
+        "rest_s": 0.01
+      },
+      "expect": {
+        "frame": {"eq": 14},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 6,
+        "admittance": 0,
+        "speed": 0.14,
+        "rest_s": 0.48
+      },
+      "expect": {
+        "frame": {"eq": 15},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 6,
+        "admittance": 0.08,
+        "speed": 0.09,
+        "rest_s": 0.01
+      },
+      "expect": {
+        "frame": {"eq": 31},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 6,
+        "admittance": 0.08,
+        "speed": 0.09,
+        "rest_s": 0.48
+      },
+      "expect": {
+        "frame": {"eq": 37},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 6,
+        "admittance": 0.08,
+        "speed": 0.14,
+        "rest_s": 0.01
+      },
+      "expect": {
+        "frame": {"eq": 17},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    },
+    {
+      "do": "slip_resolution",
+      "with": {
+        "heat_gain": 6,
+        "admittance": 0.08,
+        "speed": 0.14,
+        "rest_s": 0.48
+      },
+      "expect": {
+        "frame": {"eq": 20},
+        "frame_error": {"eq": 0},
+        "boundary": {"eq": false},
+        "cooling_error": {"lte": 1e-10},
+        "lift_force": {"eq": 0},
+        "lift_residual": {"eq": 0}
+      }
+    }
+  ]
+}

@@ -1,0 +1,266 @@
+{
+  "id": "pete_translating_patches",
+  "archive": "luthier2_direction",
+  "persona": "pete",
+  "title": "Check cancellation while an instrument moves",
+  "description": "Pete is placing a microphone in front of an instrument that moves sideways as the musician plays. Two parts of the vibrating surface can push air in opposite directions. Even when the instrument is centered at the moment of recording, the waves left those parts earlier, when one was closer to the microphone. Pete checks whether this small difference leaves a faint signal where a single centered source would predict silence.",
+  "implementation": "RoomCaptureCompiler.emission_position iterates the travel time for each patch at 0.5 m/s. Compile direct paths to an omnidirectional microphone one metre ahead and combine the full-precision delays and gains with unchanged signs.",
+  "control": "Solve the positive travel distance from the quadratic for each patch and for a collapsed pair at the moving center. Check the center response to 1e−10 before comparing the two representations.",
+  "validation": "At five offsets and both sign choices, beat the collapsed error at 137, 681 and 2100 Hz. Require complex error below 1e−9 relative to one patch and delay error below 1e−10 frame. This models phase and spreading alone, without motion-dependent gain.",
+  "sources": [
+    "src/submediant/room_capture.py",
+    "src/submediant/room_capture_model.py"
+  ],
+  "steps": [
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": -0.5,
+        "half_span_m": 0.125,
+        "sign": -1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": -0.5,
+        "half_span_m": 0.125,
+        "sign": 1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": -0.25,
+        "half_span_m": 0.125,
+        "sign": -1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": -0.25,
+        "half_span_m": 0.125,
+        "sign": 1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": 0,
+        "half_span_m": 0.125,
+        "sign": -1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": 0,
+        "half_span_m": 0.125,
+        "sign": 1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": 0.25,
+        "half_span_m": 0.125,
+        "sign": -1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": 0.25,
+        "half_span_m": 0.125,
+        "sign": 1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": 0.5,
+        "half_span_m": 0.125,
+        "sign": -1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    },
+    {
+      "do": "patch_response",
+      "with": {
+        "center_m": 0.5,
+        "half_span_m": 0.125,
+        "sign": 1,
+        "frequencies_hz": [
+          137,
+          681,
+          2100
+        ],
+        "velocity_m_s": 0.5
+      },
+      "expect": {
+        "worst_error": {
+          "lt": 1e-09
+        },
+        "delay_error": {
+          "lt": 1e-10
+        },
+        "least_improvement": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

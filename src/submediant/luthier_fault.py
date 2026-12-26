@@ -3,6 +3,7 @@ from copy import copy
 from dataclasses import dataclass, replace
 
 import numpy as np
+from pyiv import Config
 
 from .audio_component import DeviceAudio
 from .component_model import RATE, identity, integer, require
@@ -108,3 +109,40 @@ class FaultCandidateConfig(FamilyCandidateConfig):
         super().configure()
         self.register_instance(FaultChange,self.get_fault_change())
         self.register(SmoothSwitch,self.get_fault_switch_class(),singleton=True)
+
+
+class BoundedSwitch:
+    """Offline monotone blend for two known histories under a per-frame slew limit."""
+    def weights(self, distance: np.ndarray, cap: float):
+        cost = np.asarray(distance, dtype=float)
+        require(cost.ndim == 1 and np.isfinite(cost).all() and (cost >= 0).all()
+                and 0 < cap <= 1 and len(cost)*cap >= 1., "Infeasible transition")
+        silent = cost == 0.
+        if silent.sum()*cap >= 1:
+            increments = silent/silent.sum()
+        else:
+            increments = silent.astype(float)*cap
+            active = ~silent
+            # Equalize the remaining contribution, reserving saturated frames first.
+            while active.any():
+                remaining = 1.-increments[~active].sum()
+                inverse = cost[active].min()/cost[active]
+                increments[active] = remaining*inverse/inverse.sum()
+                full = active & (increments > cap)
+                if not full.any():
+                    break
+                increments[full] = cap
+                active[full] = False
+        result = np.minimum(1., np.cumsum(increments))
+        result[-1] = 1.
+        return result
+
+
+class SwitchConfig(Config):
+    def get_bounded_switch_class(self): return BoundedSwitch
+    def get_smooth_switch_class(self): return SmoothSwitch
+
+    def configure(self):
+        super().configure()
+        self.register(BoundedSwitch, self.get_bounded_switch_class(), singleton=True)
+        self.register(SmoothSwitch, self.get_smooth_switch_class(), singleton=True)

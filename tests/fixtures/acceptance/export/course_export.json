@@ -1,0 +1,330 @@
+{
+  "id": "taloneth_course_export",
+  "archive": "luthier2_scale",
+  "persona": "taloneth",
+  "title": "Keep each guitar course intact when exporting a model",
+  "description": "Taloneth is sending a virtual guitar to another workstation. Its six strings differ in thickness and mass, so a saved model that keeps only the note name could make two fingerings sound identical. He saves and reloads the instrument, then plays each open string and three stopped notes on it. He needs the receiver to hear exactly what he heard when choosing the fingering.",
+  "implementation": "Run PhysicalModeler on the unloaded six-course modeler-stiff-guitar request. Serialize and parse the InstrumentCandidate. Create a new playback component through a fresh modeler for every note and inspect all modes and 4096 samples.",
+  "control": "Play the original request profile directly through GuitarCandidateFactory before comparing the reloaded component. Every waveform must have nonzero finite samples within full scale.",
+  "validation": "On all six strings at frets 0, 5, 12 and 24 require identical request identity, model values, runtime inventory, mode tuples and bit-identical audio at 24 kHz. This covers the portable physical guitar without bridge loading.",
+  "sources": [
+    "src/submediant/physical_modeler.py",
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 1,
+        "fret": 0
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 1,
+        "fret": 5
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 1,
+        "fret": 12
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 1,
+        "fret": 24
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 2,
+        "fret": 0
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 2,
+        "fret": 5
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 2,
+        "fret": 12
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 2,
+        "fret": 24
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 3,
+        "fret": 0
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 3,
+        "fret": 5
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 3,
+        "fret": 12
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 3,
+        "fret": 24
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 4,
+        "fret": 0
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 4,
+        "fret": 5
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 4,
+        "fret": 12
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 4,
+        "fret": 24
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 5,
+        "fret": 0
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 5,
+        "fret": 5
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 5,
+        "fret": 12
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 5,
+        "fret": 24
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 6,
+        "fret": 0
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 6,
+        "fret": 5
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 6,
+        "fret": 12
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    },
+    {
+      "do": "stiff_export",
+      "with": {
+        "course": 6,
+        "fret": 24
+      },
+      "expect": {
+        "same_model": {"eq": true},
+        "same_runtime": {"eq": true},
+        "same_modes": {"eq": true},
+        "same_audio": {"eq": true}
+      }
+    }
+  ]
+}

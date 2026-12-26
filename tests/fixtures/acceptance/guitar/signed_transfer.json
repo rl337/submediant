@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_signed_transfer",
+  "archive": "luthier2_transfer",
+  "persona": "taloneth",
+  "title": "Trace vibration through the saddle to a silent guitar string",
+  "description": "Taloneth wants to know why damping a guitar string that was never plucked can change a note on another string. The two strings push on the same support, so vibration can travel in either direction. A model that only adds sound from the second string could miss the effect on the player’s first note. He compares two nearly coincident vibrations, reverses one attachment and then damps the receiving string. This tells him whether the model preserves both the direction of the transferred motion and the reaction at the plucked string.",
+  "implementation": "GuitarPhysicsCompiler supplies the third partial of open course two and first partial of open course six. BridgeAssembler.partials couples their signed end forces to one 330 Hz mode of 90 g and Q 14. Sweep 320 through 340 Hz every 0.25 Hz. BridgeSolver evolves the response for 1200 unforced frames after a one-frame unit force at 24 kHz.",
+  "control": "Eliminate the shared support analytically using string tension and flexural rigidity. Compare with independent oscillators at the loaded decay rates. Record the separate GuitarBridge pickup response at native scale for both attachment signs without adding it to the force response.",
+  "validation": "Require every path within 1% of its reference peak, using the global peak for silent paths. Beat isolated oscillators in all three connected cases. Limit reciprocity and reversal errors to 1e−6. Adding 75/s of receiver damping must change the driving response by at least 1e−4. With receiver detached and driver coupling at 1%, match added loss within 1%. Limit each energy rise to 1e−12 of initial energy and final energy to its initial value. Check both overlay peaks against 1.3241e−10 in units of 1e−14. This tests one polarization without radiation.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py",
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/luthier_strings.py"
+  ],
+  "steps": [
+    {
+      "do": "partial_transfer",
+      "with": {
+        "ports": [[2, 3], [6, 1]], "body_index": 1,
+        "mute_per_s": 75, "weak_scale": 0.01, "grid_hz": [320, 340.125, 0.25], "decay_frames": 1200
+      },
+      "expect": {
+        "reversal": {"lte": 1e-06}, "reciprocity": {"lte": 1e-06}, "error": {"lt": 0.01},
+        "improved": {"eq": 3}, "mute_fraction": {"gte": 0.0001}, "weak_error": {"lt": 0.01},
+        "rise": {"lte": 1e-12}, "decay": {"lte": 1}, "overlay_peak": {"eq": "13241,13241"}
+      }
+    }
+  ]
+}

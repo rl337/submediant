@@ -1,5 +1,8 @@
 """Observe binned piano contact, passive modal systems and synthetic wire scales."""
 from dataclasses import replace
+from hashlib import sha256
+import json
+from pathlib import Path
 from math import log, log2, pi, sin, sqrt, tau
 
 import numpy as np
@@ -18,6 +21,10 @@ from submediant.piano_string_scale import PianoStringScale, PianoWire
 
 
 OBSERVATIONS = {
+    "wire_crossing": ("relative_error", "error_ratio", "reference_change_ns", "rest_parity"),
+    "wire_work": ("rate_error", "receiver_error", "improved", "peak_receiver_j",
+                  "work_error", "peak_gain"),
+    "pad_decay": ("reference_change", "rate_error", "improvement", "free_error"),
     "hammer_bins": ("clock_hz", "baseline_error", "force_ratio", "impulse_error",
                     "reference_delta"),
     "hammer_reset": ("fresh_error_ns", "opposing_error", "following_error"),
@@ -160,3 +167,112 @@ class HammerActions:
         return dict(mass_error_kg_m=abs(density - mass_kg_m),
                     pitch_error_cents=abs(1200*log2(measured/reference)),
                     stretch_millicents=round(1.2e6*log2(measured/(partial*hz))))
+
+    def wire_crossing(self, *, hz: float, velocity: float, speed_m_s: float):
+        hammer = PianoHammer()
+        require(self.contact.resolution == ContactResolution(), "Expected unfiltered 96 kHz contact")
+        resting = self.contact.force(hammer, hz, velocity)
+        trace = self.contact.force(hammer, hz, velocity, crossing_m_s=speed_m_s)
+        require(np.isfinite(trace).all() and trace.min() >= 0, "Invalid force trace")
+        same = np.array_equal(resting, _resting_force(hammer, hz, velocity))
+        if not speed_m_s:
+            return dict(rest_parity=same and np.array_equal(resting, trace))
+        coarse, target = [_crossing_impulse(hammer, hz, velocity, speed_m_s, tol)
+                          for tol in (1e-9, 1e-11)]
+        error = abs(trace.sum()/RATE-target)
+        baseline = abs(resting.sum()/RATE-target)
+        require(target > 0 and baseline > 1e-8, "Unresolved moving-wire comparison")
+        return dict(rest_parity=same, relative_error=error/target, error_ratio=error/baseline,
+                    reference_change_ns=abs(coarse-target))
+
+    def wire_work(self, *, detune_hz: float, resistance: float):
+        cases = _baseline("unison", "333d201883668fabd0f27c5252a503b6a4534c9fc168799b7a7e3685b3538d6c")
+        row, = [r for r in cases if r["pair"]["detune_hz"] == detune_hz
+                and r["pair"]["bridge_ns_m"] == resistance]
+        target = row["target"]
+        omega = tau*np.array([220., 220.+detune_hz])
+        mass = .003*np.eye(2)
+        port = np.ones((2, 1))
+        body = MechanicalSystem(mass, mass*omega**2, 3*mass+resistance*(port @ port.T), port)
+        transition = self.solver.compile(body).transition
+        path = np.zeros((3601, 4, 3))
+        path[0, 2:] = np.array([[1., 1., 1.], [1., -1., 0.]])/np.sqrt([2., 2., 1.])
+        for i in range(3600):
+            path[i+1] = transition @ path[i]
+        q, v = np.split(path, 2, axis=1)
+        energy = .0015*((omega[:, None]*q)**2+v**2)
+        total = energy.sum(axis=1)
+        rates = -np.log(total[-1, :2]/.0015)/.30
+        fraction = energy[-1, 1, 2]/total[-1, 2]
+        power = resistance*v.sum(axis=1)**2
+        work = ((power[1:]+power[:-1])/2).sum(axis=0)/RATE
+        error = abs(fraction-target["receiver_fraction"])
+        previous = abs(row["independent"]["receiver_fraction"]-target["receiver_fraction"])
+        return dict(rate_error=np.max(abs(rates/target["decay_per_s"]-1)),
+                    receiver_error=error, improved=bool(error < previous),
+                    peak_receiver_j=np.max(energy[:, 1, 2]),
+                    work_error=np.max(abs(work-target["bridge_j"]))/.0015,
+                    peak_gain=np.max(np.diff(total, axis=0))/.0015)
+
+    def pad_decay(self, *, position: float, pedal: float):
+        cases = _baseline("damper", "2dab334f379d4b5290d824526df8c944f38779fbc1ca11bed10e1591fdcb463d")
+        row, = [r for r in cases if r["pad"] == dict(position=position, pedal=pedal)]
+        target, scalar = np.array(row["reference_per_s"]), np.array(row["scalar_per_s"])
+        omega = tau*110*np.arange(1, 5)
+        shape = np.sin(pi*position*np.arange(1, 5))
+        mass = .003*np.eye(4)
+        damping = mass*[3., 4., 5., 6.]+.06*(1-pedal)*np.outer(shape, shape)
+        body = MechanicalSystem(mass, mass*omega**2, damping, np.eye(4))
+        state = np.linalg.matrix_power(self.solver.compile(body).transition, 1200)
+        energy = np.diag(state[4:, 4:])**2+(omega*np.diag(state[:4, 4:]))**2
+        rates = -10*np.log(energy)
+        return dict(reference_change=row["uncertainty_per_s"], rate_error=np.max(abs(rates/target-1)),
+                    improvement=abs(scalar-target).mean()-abs(rates-target).mean(),
+                    free_error=np.max(abs(rates-scalar)))
+
+
+def _baseline(name, digest):
+    raw = (Path(__file__).resolve().parents[1]/"fixtures/mechanics"/(name+".json")).read_bytes()
+    require(sha256(raw).hexdigest() == digest, "Changed modal reference")
+    return json.loads(raw)["cases"]
+
+
+def _resting_force(hammer, hz, velocity):
+    """Original H01 four-step midpoint arithmetic, independent of the active provider."""
+    mass, stiffness = hammer.effective_parameters(hz)
+    impedance = hammer.tension_n/(2*hammer.speaking_length(hz)*hz)
+    speed = .25+3.7*velocity
+    depth, dt = 0., 1/(4*RATE)
+    forces = np.zeros(4*RATE//70)
+    for i in range(len(forces)):
+        first = stiffness*max(0., depth)**hammer.felt_exponent
+        mid_speed = speed-.5*dt*first/mass
+        mid_depth = depth+.5*dt*(speed-first/(2*impedance))
+        forces[i] = stiffness*max(0., mid_depth)**hammer.felt_exponent
+        depth += dt*(mid_speed-forces[i]/(2*impedance))
+        speed -= dt*forces[i]/mass
+        if depth <= 0 and speed < 0:
+            forces = forces[:i+1]
+            break
+    return np.pad(forces, (0, -len(forces)%4)).reshape(-1, 4).mean(axis=1)
+
+
+def _crossing_impulse(hammer, hz, velocity, speed, tol):
+    mass, stiffness = hammer.effective_parameters(hz)
+    impedance = hammer.tension_n/(2*hammer.speaking_length(hz)*hz)
+    launch = .25+3.7*velocity
+
+    def derivative(_, state):
+        x, v, free, rate, driven = state
+        force = stiffness*max(x-free-driven, 0.)**hammer.felt_exponent
+        return v, -force/mass, rate, -(tau*hz)**2*free, force/(2*impedance)
+
+    def leaves(_, state):
+        return state[0]-state[2]-state[4]
+
+    leaves.direction = -1
+    leaves.terminal = True
+    solution = solve_ivp(derivative, (0., (4*RATE//70)/(4*RATE)), [0., launch, 0., speed, 0.],
+                         method="DOP853", events=leaves, max_step=1/(32*hz), rtol=tol, atol=tol*1e-4)
+    require(solution.success, "Unresolved crossing")
+    return mass*(launch-solution.y[1, -1])

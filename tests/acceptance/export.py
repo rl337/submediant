@@ -1,4 +1,5 @@
 """Portable model identity and playback across fresh component boundaries."""
+from dataclasses import replace
 from hashlib import sha256
 
 import numpy as np
@@ -16,9 +17,15 @@ from submediant.sonic_model import SonicModel, SonicNote
 from submediant.struck_bar_response import EffectiveMode, StruckBarResponse
 from submediant.ukulele_equipment import UkuleleDefinition
 from submediant.ukulele_profile import UkuleleProfile
+from submediant.ukulele_selection import UkuleleSelection, UkuleleSelectionGuard
+
+from .catalog import ROOT
 
 
 OBSERVATIONS = {
+    "stiff_export": ("same_model", "same_modes", "same_audio", "same_runtime"),
+    "same_slot_selection": ("slot_matches", "candidates", "requests", "profiles", "swaps", "replays",
+                            "description_only", "pluck_changed"),
     "trace_request": ("same_slot", "same_request", "same_candidate", "same_profile", "same_audio"),
     "play_exports": ("peak_delta", "pcm_changed", "scale_error", "partition_error", "same_pcm", "replayed"),
 }
@@ -55,7 +62,8 @@ def checked_blocks(blocks, size, frames):
 
 
 class ExportActions:
-    def __init__(self, sessions: ExportSessions, options: SpoolOptions):
+    def __init__(self, sessions: ExportSessions, options: SpoolOptions, guard: UkuleleSelectionGuard):
+        self.guard = guard
         self.options = options
         self.sessions = sessions
 
@@ -148,3 +156,79 @@ class ExportActions:
                     pcm_changed=not np.array_equal(np.rint(a*32767), np.rint(b*32767)),
                     scale_error=np.max(abs(b-scale*a)),
                     partition_error=max(errors), same_pcm=all(pcm), replayed=np.array_equal(a, replay))
+
+    def stiff_export(self, *, course: int, fret: int):
+        path = ROOT / "examples/instruments/modeler-stiff-guitar.json"
+        source = ModelingRequest.parse(path.read_text(encoding="utf-8"))
+        original = replace(source.hypothesis, bridge_load=None)
+        request = replace(source, hypothesis=original)
+        events = (Note("probe", 0, 480, original.tuning[course-1]+fret, .4, f"string-{course}"),)
+        modeler = self.sessions.open()
+        candidate, _ = modeler.run(ModelingRequest.parse(request.to_json()))
+        restored = reload_candidate(candidate)
+        factory = self.sessions.open().factory
+
+        def render(component):
+            state = component.block_state(events, 4096)
+            try:
+                modes = state["entries"][0][1]
+            finally:
+                component.release_block_state(state)
+            return modes, waveform(component, events, 4096)
+
+        before, direct = render(modeler.factory.guitars.create(original))
+        after, replay = render(factory.create_audio_component(restored))
+        return dict(same_model=restored.model == original and restored.request_identity == request.identity,
+                    same_runtime=restored.runtime_identity == factory.runtime_identity(original),
+                    same_modes=before == after, same_audio=direct.tobytes() == replay.tobytes())
+
+    def same_slot_selection(self, *, position: float, pitch: int, frames: int):
+        base = ModelingRequest("lineage-probe", "Local provenance control", UkuleleProfile(),
+                               "Effective dimensions only", "none", "identity", 40)
+        requests = (base, base.derive({"hypothesis": {"profile": {"pluck_fraction": position}}}),
+                    replace(base, description="Same physical assembly, distinct request"))
+        events = (Note("probe", 0, 480, pitch, .4, "string-1"),)
+
+        def digest(component):
+            return sha256(waveform(component, events, frames).astype("<f8").tobytes()).hexdigest()
+
+        def build(request):
+            service = self.sessions.open()
+            restored = ModelingRequest.parse(request.to_json())
+            candidate, _ = service.run(restored)
+            exported = reload_candidate(candidate)
+            device = service.factory.create_equipment_definition(exported, "same-slot", "Test")
+            if (restored != request or exported.request_identity != request.identity
+                    or not device.body_profile == exported.model == request.hypothesis
+                    or exported.runtime_identity != service.factory.runtime_identity(request.hypothesis)):
+                raise ValueError("Selection provenance lost")
+            expected = digest(service.factory.create_audio_component(exported))
+            if digest(service.factory.ukulele.create(device)) != expected:
+                raise ValueError("Native adapter changed the response")
+            return exported, device, expected
+
+        records = [build(r) for r in requests]
+        candidates, metadata, profiles = [], [], []
+        swaps = slots = replays = 0
+        for request, (candidate, device, expected) in zip(requests, records, strict=True):
+            pin = UkuleleSelection(request.identity, candidate.identity, request.hypothesis.identity, "same-slot")
+
+            def accepted(r=request, c=candidate, d=device):
+                return self.guard.matches(pin, r, c, d)
+
+            for other, (c, d, _) in zip(requests, records, strict=True):
+                slots += int(pin.slot == d.id)
+                candidates.append(int(accepted(c=c, d=d)))
+                metadata.append(int(accepted(r=other)))
+                profiles.append(int(accepted(d=d)))
+            for alternative in (replace(device, body="bright"), replace(device, level=.5),
+                                replace(device, id="other-slot")):
+                swaps += int(accepted(d=alternative))
+            swaps += int(accepted(c=replace(candidate, runtime_identity=("changed",))))
+            if accepted() and digest(self.sessions.open().factory.ukulele.create(device)) == expected:
+                replays += 1
+
+        return dict(slot_matches=slots, candidates="".join(map(str, candidates)),
+                    requests="".join(map(str, metadata)), profiles="".join(map(str, profiles)),
+                    swaps=swaps, replays=replays, description_only=records[0][2] == records[2][2],
+                    pluck_changed=records[0][2] != records[1][2])

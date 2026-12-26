@@ -3,10 +3,10 @@
   "archive": "luthier2_minimax",
   "persona": "taloneth",
   "title": "Check whether a switch has enough lookahead",
-  "description": "Taloneth is assessing whether a guitar recording can blend into a version with a fault while the same note keeps ringing. If the two recordings differ sharply, forcing a quick blend can create a sudden jump. Before choosing a switch time, he examines the upcoming samples of both recordings to see whether a complete blend can fit within a limit on each step. He shortens the window until the available time is insufficient.",
-  "implementation": "StringSessions resolves fresh family and fault guitar candidate factories. Apply SmoothSwitch weights offline at each absolute start to two independent filtered recordings. This measures the envelope separately from scheduled playback. For each upcoming sample divide one tenth of the abrupt contribution by the absolute history difference and cap at 1/120. A zero difference admits the full cap.",
+  "description": "Taloneth is assessing whether a guitar recording can blend into a version with a fault while the same note keeps ringing. If the two recordings differ sharply, forcing a quick blend can create a sudden jump. Before choosing a switch time, he examines the upcoming samples of both recordings to see whether a complete blend can fit within a limit on each step. He shortens the window until the available time is insufficient. He then checks whether an automatic blend can reach that bound without introducing a larger jump than the existing fade.",
+  "implementation": "StringSessions resolves fresh family and fault guitar candidate factories. Apply SmoothSwitch weights offline at each absolute start to two independent filtered recordings. This measures the envelope separately from scheduled playback. For each upcoming sample divide one tenth of the abrupt contribution by the absolute history difference and cap at 1/120. A zero difference admits the full cap. BoundedSwitch allocates larger weight increments at smaller differences. Check both endpoint histories, then use independent bisection on total capacity to locate the smallest feasible peak.",
   "control": "With only 119 samples even a free transition has capacity below one. Check the incumbent cosine against the independently archived CORE05 relative counts.",
-  "validation": "Require capacity above one at all 320 RE06 positions with 480 frames of lookahead and below one on the short control. This checks offline feasibility on live histories only. The optimizer and its achieved peak remain archived.",
+  "validation": "Require capacity above one at all 320 RE06 positions with 480 frames of lookahead and below one on the short control. At each full window require monotone completion, increments at most 1/120 within 1e−14 and peak within 1e−14 full scale of the bound. Never exceed 0.0001 full scale, one tenth of the abrupt jump or the cosine peak plus 1e−14. Require a strict improvement in each condition. This assumes offline access to both histories.",
   "sources": [
     "src/submediant/luthier_fault.py",
     "src/submediant/luthier_strings.py",
@@ -15,58 +15,651 @@
   "steps": [
     {
       "do": "switch_sweep",
-      "with": {"course": 1, "seed": 17, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 9}}
+      "with": {
+        "course": 1,
+        "seed": 17,
+        "domain": "tuning",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 9
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 66006098
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 1, "seed": 17, "domain": "loss", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 13}}
+      "with": {
+        "course": 1,
+        "seed": 17,
+        "domain": "loss",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 13
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 99365078
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 1, "seed": 17, "domain": "exciter", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 5}}
+      "with": {
+        "course": 1,
+        "seed": 17,
+        "domain": "exciter",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 5
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 29300026
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 1, "seed": 17, "domain": "noise", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 32}}
+      "with": {
+        "course": 1,
+        "seed": 17,
+        "domain": "noise",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 32
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 851
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 1, "seed": 17, "domain": "structure", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 30}}
+      "with": {
+        "course": 1,
+        "seed": 17,
+        "domain": "structure",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 30
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 565
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 4, "seed": 41, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 10}}
+      "with": {
+        "course": 4,
+        "seed": 41,
+        "domain": "tuning",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 10
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 3895015
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 4, "seed": 41, "domain": "loss", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 14}}
+      "with": {
+        "course": 4,
+        "seed": 41,
+        "domain": "loss",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 14
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 236075319
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 4, "seed": 41, "domain": "exciter", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 9}}
+      "with": {
+        "course": 4,
+        "seed": 41,
+        "domain": "exciter",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 9
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 10943900
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 4, "seed": 41, "domain": "noise", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 31}}
+      "with": {
+        "course": 4,
+        "seed": 41,
+        "domain": "noise",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 31
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 68
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 4, "seed": 41, "domain": "structure", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 480, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "valid_weights": {"eq": true}, "min_capacity": {"gt": 1}, "relative_passes": {"eq": 32}}
+      "with": {
+        "course": 4,
+        "seed": 41,
+        "domain": "structure",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 480,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1,
+        "optimize": true
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "valid_weights": {
+          "eq": true
+        },
+        "min_capacity": {
+          "gt": 1
+        },
+        "relative_passes": {
+          "eq": 32
+        },
+        "same_hashes": {
+          "eq": true
+        },
+        "mint_unchanged": {
+          "eq": true
+        },
+        "abrupt_pico": {
+          "eq": 700
+        },
+        "optimized": {
+          "eq": 32
+        },
+        "optimum_error": {
+          "lte": 1e-14
+        },
+        "absolute_peak": {
+          "lte": 0.0001
+        },
+        "max_ratio": {
+          "lte": 0.1
+        },
+        "cosine_excess": {
+          "lte": 1e-14
+        },
+        "strict_gain": {
+          "gt": 1e-14
+        }
+      }
     },
     {
       "do": "switch_sweep",
-      "with": {"course": 1, "seed": 17, "domain": "tuning", "severity": 0.8, "duration": 3600, "velocity": 0.45, "frames": 6144, "epochs": [601, 2401], "phases": 16, "span": 119, "max_increment": 0.008333333333333333, "ratio": 0.1},
-      "expect": {"positions": {"eq": 32}, "min_capacity": {"lt": 1}}
+      "with": {
+        "course": 1,
+        "seed": 17,
+        "domain": "tuning",
+        "severity": 0.8,
+        "duration": 3600,
+        "velocity": 0.45,
+        "frames": 6144,
+        "epochs": [
+          601,
+          2401
+        ],
+        "phases": 16,
+        "span": 119,
+        "max_increment": 0.008333333333333333,
+        "ratio": 0.1
+      },
+      "expect": {
+        "positions": {
+          "eq": 32
+        },
+        "min_capacity": {
+          "lt": 1
+        }
+      }
     }
   ]
 }

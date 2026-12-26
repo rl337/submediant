@@ -1,0 +1,60 @@
+{
+  "id": "taloneth_axial_work",
+  "archive": "luthier2_piano_scale",
+  "persona": "taloneth",
+  "title": "Distinguish a vibrating support from a doubled frequency",
+  "description": "Taloneth hears a component at twice the frequency of a piano note. Squaring the sideways displacement can create the same frequency without moving the support. He checks whether the support actually draws energy from the string by comparing the force and remaining sideways motion at three playing strengths.",
+  "implementation": "WireMechanics.axial couples a 55 Hz mode on a 1.65 m wire to one 125 Hz support using quadratic shortening. Integrate momenta by fourth-order Runge–Kutta with four substeps per sample. Observe four cycles at 128 samples per cycle.",
+  "control": "Compare with the force-free quadratic output and independent DOP853 velocity integration at relative tolerances 1e−10 and 1e−12. Include axial kinetic and spring energy in the work balance.",
+  "validation": "At 0.15, 0.30 and 0.60 m/s require refinement below 1e−7, lower relative force L2 and peak transverse energy errors below 1e−5 of their reference scales, drift below 1e−7 and peak transfer above 1e−6 of launch. Both 110 Hz amplitudes must exceed 1e−5 N. No soundboard or radiated sound claim.",
+  "sources": [
+    "src/submediant/wire_mechanics.py"
+  ],
+  "steps": [
+    {
+      "do": "support_work",
+      "with": {
+        "speed": 0.15
+      },
+      "expect": {
+        "refinement": {"lt": 1e-07},
+        "force": {"lt": 1e-05},
+        "energy": {"lt": 1e-05},
+        "drift": {"lt": 1e-07},
+        "transfer": {"gt": 1e-06},
+        "peak": {"gt": 1e-05},
+        "improved": {"eq": true}
+      }
+    },
+    {
+      "do": "support_work",
+      "with": {
+        "speed": 0.3
+      },
+      "expect": {
+        "refinement": {"lt": 1e-07},
+        "force": {"lt": 1e-05},
+        "energy": {"lt": 1e-05},
+        "drift": {"lt": 1e-07},
+        "transfer": {"gt": 1e-06},
+        "peak": {"gt": 1e-05},
+        "improved": {"eq": true}
+      }
+    },
+    {
+      "do": "support_work",
+      "with": {
+        "speed": 0.6
+      },
+      "expect": {
+        "refinement": {"lt": 1e-07},
+        "force": {"lt": 1e-05},
+        "energy": {"lt": 1e-05},
+        "drift": {"lt": 1e-07},
+        "transfer": {"gt": 1e-06},
+        "peak": {"gt": 1e-05},
+        "improved": {"eq": true}
+      }
+    }
+  ]
+}

@@ -1,0 +1,358 @@
+{
+  "id": "taloneth_stiff_courses",
+  "archive": "luthier2_scale",
+  "persona": "taloneth",
+  "title": "Check the pitch and pickup of every fretted string",
+  "description": "Taloneth is evaluating whether a virtual guitarist can choose which string to play a note on. A thick string stopped high on the neck may share a low note with a thinner one but its higher vibrations can drift further from exact multiples of that note. A fixed pickup also hears a different part of each vibrating length. He checks the tuning, fading and signed pickup response across the neck before trusting the model to distinguish these fingerings.",
+  "implementation": "GuitarCandidateFactory creates a GuitarPhysicsBank for the pitch-only control and a second bank using the six 648 mm courses of modeler-stiff-guitar without bridge loading. Read six modes per note at frets 0, 5, 12 and 24.",
+  "control": "Use independent second-difference meshes of 65,536 and 131,072 cells for the tension and bending terms. Hold tension fixed after open tuning. Integrate pickup response at 32 points across the aperture.",
+  "validation": "On all 24 cases require mesh change below 0.0001 cent, RMS pitch error reduction of at least 95%, each pitch error at most 0.0001 cent and open anchor error at most 1e−8 cent. Bound absolute decay and velocity coefficient errors by 1e−5 per second and 1e−8 respectively. These are synthetic courses.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 1,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08},
+        "anchor_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 1,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 1,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 1,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 2,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08},
+        "anchor_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 2,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 2,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 2,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 3,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08},
+        "anchor_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 3,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 3,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 3,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 4,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08},
+        "anchor_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 4,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 4,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 4,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 5,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08},
+        "anchor_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 5,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 5,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 5,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 6,
+        "fret": 0
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08},
+        "anchor_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 6,
+        "fret": 5
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 6,
+        "fret": 12
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    },
+    {
+      "do": "course_mesh",
+      "with": {
+        "course": 6,
+        "fret": 24
+      },
+      "expect": {
+        "uncertainty": {"lt": 0.0001},
+        "pitch_ratio": {"lte": 0.05},
+        "pitch_error": {"lte": 0.0001},
+        "loss_error": {"lte": 1e-05},
+        "gain_error": {"lte": 1e-08}
+      }
+    }
+  ]
+}

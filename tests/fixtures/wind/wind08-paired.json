@@ -1,0 +1,198 @@
+{
+  "protocol": {
+    "id": "WIND08-v1",
+    "tube": {
+      "length_m": 0.43,
+      "radius_m": 0.008
+    },
+    "rate_hz": 24000,
+    "pulse_frames": 9600,
+    "grid_hz": [
+      22.5,
+      497.5,
+      5.0
+    ],
+    "speed_m_s": 344.0,
+    "density_kg_m3": 1.2,
+    "drive": "One Pa forward at inlet per active bin, positive flow towards bell, exp(+i omega t)",
+    "hypothesis": "Loaded bore return and downstream observation can vary independently. Compact mutual radiation requires a joint power check.",
+    "rule": "P62a improve both worst normalized resistance and reactance errors per boundary within 0.01, reflection magnitude <=1+1e-12. WIND08 require distinct pulse returns and changed inlet impedance with load, identical returns across listener controls, two-radius observation within 1e-10 relative. P75a change spectral shape at least 6 dB under identical pressure. P58a reject both faulty matrices, converge the mutual load and pass reciprocity and positive power checks within 1e-12 normalized.",
+    "distances_m": [
+      1.0,
+      2.0
+    ],
+    "filter_hz": 252.5,
+    "quality": 4.0,
+    "min_pulse_delta": 0.001,
+    "quadrature_orders": [
+      2,
+      4,
+      8
+    ],
+    "intervals": [
+      8,
+      16,
+      32
+    ],
+    "separation_radii": 50,
+    "mutual_kd": [
+      1.0,
+      4.0
+    ],
+    "max_angular_error": 1e-07,
+    "max_grid_error": 0.005
+  },
+  "implementation": "BellLoadSolver",
+  "controls": {
+    "release": {
+      "resistance_error": 10279.44409079191,
+      "reactance_error": 1.5627456253171017e-14,
+      "peak_reflection": 0.8000000000000003,
+      "inlet_sha256": "eecd963022f3704011ac712abc4dc0e4f12c498b0f2371b77e77bbe34b826050",
+      "return_sha256": "45434b9c9148bd956f2ecbf41cc0bcd166ed464fda6a7ae820eb9e6f41bde5a8",
+      "last_bin_load": [
+        0.11111111111111115,
+        -2.7512163656597205e-16
+      ]
+    },
+    "unflanged": {
+      "resistance_error": 10279.19409079191,
+      "reactance_error": 0.6133000000000156,
+      "peak_reflection": 0.8000000000000003,
+      "inlet_sha256": "eecd963022f3704011ac712abc4dc0e4f12c498b0f2371b77e77bbe34b826050",
+      "return_sha256": "45434b9c9148bd956f2ecbf41cc0bcd166ed464fda6a7ae820eb9e6f41bde5a8",
+      "last_bin_load": [
+        0.11111111111111115,
+        -2.7512163656597205e-16
+      ]
+    },
+    "baffled": {
+      "resistance_error": 10278.94409079191,
+      "reactance_error": 0.8488263631567908,
+      "peak_reflection": 0.8000000000000003,
+      "inlet_sha256": "eecd963022f3704011ac712abc4dc0e4f12c498b0f2371b77e77bbe34b826050",
+      "return_sha256": "45434b9c9148bd956f2ecbf41cc0bcd166ed464fda6a7ae820eb9e6f41bde5a8",
+      "last_bin_load": [
+        0.11111111111111115,
+        -2.7512163656597205e-16
+      ]
+    }
+  },
+  "diagonal_only": [
+    true,
+    true,
+    true
+  ],
+  "reference": [
+    true,
+    false,
+    false
+  ],
+  "fixed_return_change": 0.0,
+  "fixed_colour_db": 0.0,
+  "measurement_sha256": "864107c4e39f1588a4888b285067f10deb87552a1edcdc4976f85c6df733e253",
+  "cases": [
+    {
+      "kind": "release",
+      "after": {
+        "resistance_error": 3.4378903498964096e-12,
+        "reactance_error": 1.020040559059956e-14,
+        "peak_reflection": 1.0000000000000002,
+        "inlet_sha256": "d8d244ff18ff5ec2bea8a2221e3576e10e85c5e6d340d8840c3f8204a14b13d9",
+        "return_sha256": "ed80da13e41181b832a03b4f26659cbac86cb7912fcf0d477bc4117d568499e8",
+        "last_bin_load": [
+          5.5511151231257815e-17,
+          -1.2168921795552293e-16
+        ]
+      },
+      "delta": {
+        "resistance_error": -10279.444090791907,
+        "reactance_error": -5.427050662571456e-15
+      },
+      "passed": true
+    },
+    {
+      "kind": "unflanged",
+      "after": {
+        "resistance_error": 0.000497442312965668,
+        "reactance_error": 0.00040560600788297485,
+        "peak_reflection": 0.9999945954854232,
+        "inlet_sha256": "a2fab29662e8199202c539f12546a78101554a4beca36e1653345bd0b4898630",
+        "return_sha256": "0b27bd9747c314b16d13774a31b46c175a4b9db48f9c5f4e1e9ebb85e6aefd25",
+        "last_bin_load": [
+          0.0013237692592152595,
+          0.04461332460894723
+        ]
+      },
+      "delta": {
+        "resistance_error": -10279.193593349597,
+        "reactance_error": -0.6128943939921326
+      },
+      "passed": true
+    },
+    {
+      "kind": "baffled",
+      "after": {
+        "resistance_error": 0.0004401862814112367,
+        "reactance_error": 0.0011954579493147488,
+        "peak_reflection": 0.9999891911037062,
+        "inlet_sha256": "126a39f15f4bcd8dcbeebf2f01063f1cbb27abeab93b173852746dd2afa45014",
+        "return_sha256": "35c5da5fff8151538bed8d60a27f111dc8ac57bd4fdaf35c24bd883be5482803",
+        "last_bin_load": [
+          0.002639954797277946,
+          0.06161852254957319
+        ]
+      },
+      "delta": {
+        "resistance_error": -10278.94365060563,
+        "reactance_error": -0.8476309052074761
+      },
+      "passed": true
+    }
+  ],
+  "pulse_deltas": [
+    0.05276545870024114,
+    0.07286085042692876,
+    0.020166540795218922
+  ],
+  "propagation_error": 4.741772803560189e-16,
+  "colour_span_db": 21.42425400013988,
+  "exterior": {
+    "checks": [
+      true,
+      false,
+      false
+    ],
+    "admissible": true,
+    "angular_errors": [
+      0.48405628352634694,
+      0.006310496981454694,
+      3.82361309281265e-09
+    ],
+    "frequency_errors": [
+      0.026312157925128865,
+      0.007875913906541765,
+      0.0021876024195177993
+    ],
+    "passed": true
+  },
+  "verdicts": {
+    "P62a": "verified",
+    "P58a": "verified",
+    "WIND08": "verified",
+    "P75a": "verified"
+  },
+  "inlet_hashes": [
+    "56c8afdf1c585a45f8ce390180a774dd8cfc38c2148122de9e5ec95f8c7b990b",
+    "56c8afdf1c585a45f8ce390180a774dd8cfc38c2148122de9e5ec95f8c7b990b",
+    "56c8afdf1c585a45f8ce390180a774dd8cfc38c2148122de9e5ec95f8c7b990b"
+  ],
+  "observed_hashes": [
+    "a5f8769f2b6b57645a0abaea54a50e16195def13e69577320997686856fce6df",
+    "b9c7df880aa650f2766dad1333e048aeb28ddabe4b47a82db84d8b65cf980a2d",
+    "98ed65d1c505283fddb8d5f9d7903894fad5a9bf7e8b116691d582998b07f6e7"
+  ],
+  "verdict": "verified",
+  "baseline_sha256": "542e64052b8e87a729c517e46e91e298743b36f0d5d92e566efd1fcb2a081525",
+  "trial_sha256": "af0c0c8fac3098a770407a1e414321e5a25560c524dfcad6282b618ea95e0013"
+}

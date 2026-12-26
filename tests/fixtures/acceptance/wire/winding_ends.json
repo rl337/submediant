@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_winding_ends",
+  "archive": "luthier2_piano_wire",
+  "persona": "taloneth",
+  "title": "Measure the effect of moving the winding along a piano string",
+  "description": "Taloneth needs to know whether a piano model can spread the winding evenly over a bass string. Two wires with identical mass and tuning can have different bare lengths at their ends. He moves the winding while keeping its length fixed, then checks the sideways motion at both joins and the force the bridge must withstand.",
+  "implementation": "WireMechanics tunes three pinned segments at MIDI 39 and solves for the response to 0.1 mm drive at 0.35, 1.35 and 2.35 times the fundamental. The winding covers 75% of 1.45 m starting at 1/16, 2/16 and 3/16 with mass and rigidity factors 1.6 and 1.4.",
+  "control": "Compare with the uniform core at equal mass and an independent cubic Hermite beam at 64 and 128 elements. Double the mesh and check all channels and tension.",
+  "validation": "Require refinement and relative L2 errors below 0.001, strict reduction on every channel and position, relative tension error below 1e−5, mass error below 1e−10 kg and displacement, slope, moment and force jumps below 1e−8 in SI units. Require over 1% change from centered reaction and mirror error below 1e−6 relative. Synthetic lossless sections only.",
+  "sources": [
+    "src/submediant/wire_mechanics.py",
+    "src/submediant/piano_string_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "winding_joins",
+      "with": {},
+      "expect": {
+        "grid": {"lt": 0.001},
+        "relative": {"lt": 0.001},
+        "reduction": {"lt": 0},
+        "mass": {"lt": 1e-10},
+        "tension": {"lt": 1e-05},
+        "gap": {"lt": 1e-08},
+        "change": {"gt": 0.01},
+        "mirror": {"lt": 1e-06}
+      }
+    }
+  ]
+}

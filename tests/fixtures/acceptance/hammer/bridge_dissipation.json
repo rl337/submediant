@@ -1,0 +1,19 @@
+{
+  "id": "taloneth_bridge_dissipation",
+  "archive": "luthier2_unison",
+  "title": "Account for energy lost at the piano bridge",
+  "persona": "taloneth",
+  "description": "Taloneth is checking why a pair of piano wires can start loudly and leave a soft ringing tail. He wants to distinguish energy lost at their shared support from motion that simply passes to the other wire. He launches the pair together, in opposition and one wire at a time, compares matched and slightly different tunings, then disconnects the bridge to check that it cannot transfer energy.",
+  "implementation": "BridgeSolver advances two 3 g wires at 220 Hz with detuning of 0 or 0.7 Hz for 150 ms. Integrate shared resistance times the square of summed velocities by trapezoids at 24 kHz. Compare zero and 0.024 N s/m resistance.",
+  "sources": [
+    "src/submediant/luthier_bridge.py"
+  ],
+  "control": "Use the digest-checked continuous eigensolution at dec7828 with power integrated analytically over all pairs of complex exponents. A disconnected receiver must remain silent throughout a single-wire launch.",
+  "validation": "Match common and opposing decay within 5% and transferred energy fraction within 0.01. Require a smaller connected fraction error than independent wires. For all 12 launches match bridge work within 0.001 of 1.5 mJ and allow at most 1e−10 of that energy as step gain. This isolates passive resistance.",
+  "steps": [
+    {"do": "wire_work", "with": {"detune_hz": 0, "resistance": 0}, "expect": {"rate_error": {"lte": 0.05}, "receiver_error": {"lte": 0.01}, "work_error": {"lte": 0.001}, "peak_gain": {"lte": 1e-10}, "peak_receiver_j": {"eq": 0}}},
+    {"do": "wire_work", "with": {"detune_hz": 0, "resistance": 0.024}, "expect": {"rate_error": {"lte": 0.05}, "receiver_error": {"lte": 0.01}, "work_error": {"lte": 0.001}, "peak_gain": {"lte": 1e-10}, "improved": {"eq": true}}},
+    {"do": "wire_work", "with": {"detune_hz": 0.7, "resistance": 0}, "expect": {"rate_error": {"lte": 0.05}, "receiver_error": {"lte": 0.01}, "work_error": {"lte": 0.001}, "peak_gain": {"lte": 1e-10}, "peak_receiver_j": {"eq": 0}}},
+    {"do": "wire_work", "with": {"detune_hz": 0.7, "resistance": 0.024}, "expect": {"rate_error": {"lte": 0.05}, "receiver_error": {"lte": 0.01}, "work_error": {"lte": 0.001}, "peak_gain": {"lte": 1e-10}, "improved": {"eq": true}}}
+  ]
+}

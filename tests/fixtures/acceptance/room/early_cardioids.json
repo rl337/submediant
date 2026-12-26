@@ -1,0 +1,238 @@
+{
+  "id": "pete_early_cardioids",
+  "archive": "luthier2_room",
+  "persona": "pete",
+  "title": "Preserve the room response when a player rolls a chord",
+  "description": "Pete is choosing a microphone setup for a player who spreads some chords across several strings. The notes of a rolled chord arrive a few milliseconds apart, and counting them as separate beats can make the recording system choose a different room for the same rhythm. He checks how a short pulse sounds to microphones facing opposite directions when the same chords are played together or rolled. He needs consistent reflections without losing the distinction between slow and fast playing.",
+  "implementation": "GroupedRoom selects absorption from five attacks spaced 100, 280, 550 or 1000 ms apart. RoomCaptureCompiler and RoomFieldArrivalAudio process a unit impulse for 40 ms through opposed cardioids at the same point. Retain the directional source and all first-order image delays in the 8 × 12 × 6 m room.",
+  "control": "Compare simultaneous attacks with offsets of 0, 6, 16 ms and 0, 12, 28 ms under the original PerformanceRoom selector. Match archived relative response errors to a basis point and compare against one onset per group.",
+  "validation": "For all twelve cases require relative early waveform error at most 1e−10 and at most 10% of the original, preserving exact matches. Keep dry samples, microphone identity, angles and direct bands unchanged, delay error at most 1e−10 frame and distinct responses at the two extreme spacings. This checks selection stability only.",
+  "sources": [
+    "src/submediant/luthier_room.py",
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/room_capture.py",
+    "src/submediant/room_field_dsp.py"
+  ],
+  "steps": [
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 100,
+        "offsets_ms": [
+          0
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 0},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 100,
+        "offsets_ms": [
+          0,
+          6,
+          16
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 0},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 100,
+        "offsets_ms": [
+          0,
+          12,
+          28
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 0},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 280,
+        "offsets_ms": [
+          0
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 0},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 280,
+        "offsets_ms": [
+          0,
+          6,
+          16
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 228},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 280,
+        "offsets_ms": [
+          0,
+          12,
+          28
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 228},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 550,
+        "offsets_ms": [
+          0
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 0},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 550,
+        "offsets_ms": [
+          0,
+          6,
+          16
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 496},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 550,
+        "offsets_ms": [
+          0,
+          12,
+          28
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 496},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 1000,
+        "offsets_ms": [
+          0
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 0},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 1000,
+        "offsets_ms": [
+          0,
+          6,
+          16
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 847},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    },
+    {
+      "do": "early_capture",
+      "with": {
+        "spacing_ms": 1000,
+        "offsets_ms": [
+          0,
+          12,
+          28
+        ]
+      },
+      "expect": {
+        "baseline_basis_points": {"eq": 847},
+        "error": {"lte": 1e-10},
+        "reduced": {"eq": true},
+        "delay": {"lte": 1e-10},
+        "directional": {"eq": true},
+        "distinct": {"eq": true}
+      }
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "taloneth_aged_decay",
+  "archive": "luthier2_family",
+  "persona": "taloneth",
+  "title": "Test how string wear shortens a note",
+  "description": "Taloneth wants to give a virtual guitarist the option of using worn strings for a part with short, restrained notes. He first checks how long each new string rings, then repeats the same notes after adding a controlled amount of energy loss. He needs every string to decay sooner while keeping the original sustain available when the wear setting is off.",
+  "implementation": "SaddlePickup computes signed velocity coefficients and decay for the original pitch-only guitar model at frets 0, 5 and 12 on all six strings. Use seed 17 with loss wear set to zero and 0.5.",
+  "control": "Use GuitarPhysicsCompiler as the nominal control and 24-point spatial quadrature over the fixed aperture for the independent pickup estimate. Decay time is inversely proportional to the positive fundamental loss rate.",
+  "validation": "Require the fundamental time to fade by 60 dB to equal the original in mint condition and decrease at half loss in each of the 18 cases. This tests the authored loss law only.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/luthier_strings.py"
+  ],
+  "steps": [
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 1,
+        "fret": 0
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 1,
+        "fret": 5
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 1,
+        "fret": 12
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 2,
+        "fret": 0
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 2,
+        "fret": 5
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 2,
+        "fret": 12
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 3,
+        "fret": 0
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 3,
+        "fret": 5
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 3,
+        "fret": 12
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 4,
+        "fret": 0
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 4,
+        "fret": 5
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 4,
+        "fret": 12
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 5,
+        "fret": 0
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 5,
+        "fret": 5
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 5,
+        "fret": 12
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 6,
+        "fret": 0
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 6,
+        "fret": 5
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    },
+    {
+      "do": "saddle_hardware",
+      "with": {
+        "course": 6,
+        "fret": 12
+      },
+      "expect": {
+        "same_decay": {"eq": true},
+        "shorter": {"eq": true}
+      }
+    }
+  ]
+}

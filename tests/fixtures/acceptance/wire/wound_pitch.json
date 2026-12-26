@@ -1,0 +1,62 @@
+{
+  "id": "taloneth_wound_pitch",
+  "archive": "luthier2_piano_wire",
+  "persona": "taloneth",
+  "title": "Check partials across the wound-to-plain break",
+  "description": "Taloneth is comparing neighboring notes where a piano switches from wound to plain strings. Treating the winding as solid steel can make the upper tones too sharp even if the note itself is tuned. He keeps total mass and pitch fixed and checks whether using only the steel core for bending corrects both bass notes without changing the plain notes.",
+  "implementation": "WireMechanics.partials compares the 1.20 mm core with the mass-equivalent diameter on MIDI 38–41. Keep 39 and 40 out of any tuning of model parameters.",
+  "control": "Use a 65,536-cell second difference for partials 2–8 and match the fundamental tension for each diameter. Compare equal mass at 1.45 m.",
+  "validation": "Require maximum pitch error below 0.001 cent and mass error below 1e−10 kg/m on every key. Improve both wound keys and preserve both plain results exactly. These are assumed dimensions.",
+  "sources": [
+    "src/submediant/wire_mechanics.py",
+    "src/submediant/piano_string_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "wound_pitch",
+      "with": {
+        "key": 38
+      },
+      "expect": {
+        "error": {"lt": 0.001},
+        "mass_error": {"lt": 1e-10},
+        "same": {"eq": false},
+        "improved": {"eq": true}
+      }
+    },
+    {
+      "do": "wound_pitch",
+      "with": {
+        "key": 41
+      },
+      "expect": {
+        "error": {"lt": 0.001},
+        "mass_error": {"lt": 1e-10},
+        "same": {"eq": true}
+      }
+    },
+    {
+      "do": "wound_pitch",
+      "with": {
+        "key": 39
+      },
+      "expect": {
+        "error": {"lt": 0.001},
+        "mass_error": {"lt": 1e-10},
+        "same": {"eq": false},
+        "improved": {"eq": true}
+      }
+    },
+    {
+      "do": "wound_pitch",
+      "with": {
+        "key": 40
+      },
+      "expect": {
+        "error": {"lt": 0.001},
+        "mass_error": {"lt": 1e-10},
+        "same": {"eq": true}
+      }
+    }
+  ]
+}

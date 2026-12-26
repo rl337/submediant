@@ -1,5 +1,6 @@
 """Local high-rate contact inspired by DustyTable. Submediant owns the felt law."""
 from dataclasses import dataclass
+from math import cos, tau
 import numpy as np
 from scipy.signal import firwin
 
@@ -33,7 +34,12 @@ class HammerContact:
         return firwin(16*factor+1,.9/factor)
 
     def force(self, hammer: PianoHammer, hz, velocity, shifted=False, *, impedance=None,
-              pitch=None, reflected_strike=None, reflection_t60=1.):
+              pitch=None, reflected_strike=None, reflection_t60=1., crossing_m_s=0.):
+        """Mean force bins at a displacement zero crossing of the free fundamental.
+
+        Positive wire velocity points along the strike. The wire's free motion
+        continues during contact alongside the incremental outgoing waves.
+        """
         number(hz, 10, 8000, 'hammer frequency')
         number(velocity, 0, 1, 'hammer velocity')
         require(reflected_strike is None, 'Reflected strikes require the native contact solver')
@@ -44,17 +50,22 @@ class HammerContact:
         factor = self.resolution.factor
         dt = 1/(RATE*factor)
         speed = .19+2.8*velocity if shifted else .25+3.7*velocity
+        require(np.isfinite(crossing_m_s) and crossing_m_s < speed,
+                'Expected closing motion at impact')
+        phase_step = tau*hz*dt
         stiffness *= .72 if shifted else 1.
         compression = 0.
         forces = np.zeros(RATE*factor//70)
         for i in range(len(forces)):
             initial = stiffness*max(0., compression)**hammer.felt_exponent
             mid_speed = speed-.5*dt*initial/mass
-            mid_compression = compression+.5*dt*(speed-initial/(2*impedance))
+            relative = speed-crossing_m_s*cos(i*phase_step)
+            mid_relative = mid_speed-crossing_m_s*cos((i+.5)*phase_step)
+            mid_compression = compression+.5*dt*(relative-initial/(2*impedance))
             forces[i] = stiffness*max(0., mid_compression)**hammer.felt_exponent
-            compression += dt*(mid_speed-forces[i]/(2*impedance))
+            compression += dt*(mid_relative-forces[i]/(2*impedance))
             speed -= dt*forces[i]/mass
-            if compression <= 0 and speed < 0:
+            if compression <= 0 and (mid_relative if crossing_m_s else speed) < 0:
                 forces = forces[:i+1]
                 break
         if self.resolution.lowpass:

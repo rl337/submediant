@@ -11,7 +11,10 @@ from scipy.ndimage import gaussian_filter1d, median_filter
 from scipy.special import j1, jn_zeros, jv, struve
 
 from .component_model import RATE, integer, number, require
+from .board_contact import BoardContact
 from .wind_locking import TravelingBore
+from .wind_valve import ResonancePeaks, ValveScattering
+from .wind_radiation import WindRadiation
 from .wind_acoustics import AirProperties, WindAcousticsConfig
 
 
@@ -78,18 +81,21 @@ class PipeBoundary:
 
     NONE releases pressure. BUFFLE uses the baffled piston result. PIPE uses
     the source's approximate unflanged resistance and reactance scales.
+    UNFLANGED applies the low-frequency end correction of 0.6133 radii.
     """
 
     def __init__(self, air: AirProperties):
         self.air = air
 
     def reflection(self, mode, hz, *, radius_m=.01):
-        require(mode in ('NONE','PIPE','BUFFLE'), 'Unknown boundary')
+        require(mode in ('NONE','PIPE','BUFFLE','UNFLANGED'), 'Unknown boundary')
         number(hz, 0., RATE/2, 'boundary frequency')
         number(radius_m, 1e-6, 10., 'bore radius')
         if mode == 'NONE' or hz == 0:
             return -1.+0j
         x = 2*np.pi*hz*radius_m/self.air.speed_m_s
+        if mode == 'UNFLANGED':
+            return -np.exp(-.5*x*x-2j*.6133*x)
         resistance = 1-j1(2*x)/x
         reactance = struve(1,2*x)/x
         if mode == 'PIPE':
@@ -141,6 +147,26 @@ class SurfaceTravel:
     """Positions crossed in travel order, excluding departure and including arrival."""
     implementation_id = "submediant.periodic-surface-travel-v1"
 
+    def engaged(self, mark: SurfaceMark, blocks, press: float, release: float):
+        """Accumulate signed travel even while disengaged. Update contact before each move."""
+        require(0 <= release < press <= 1, "Invalid engagement thresholds")
+        position = frame = 0
+        down = False
+        toggles, marks = [], []
+        for block in blocks:
+            for velocity, pressure in block:
+                require(type(velocity) is int and 0 <= pressure <= 1, "Invalid surface motion")
+                frame += 1
+                if (not down and pressure >= press) or (down and pressure <= release):
+                    down = not down
+                    toggles.append(frame)
+                end = position+velocity
+                if down:
+                    marks.extend((frame, point, 1 if velocity > 0 else -1)
+                                 for point in self.crossings(mark, position, end))
+                position = end
+        return toggles, marks
+
     def crossings(self, mark: SurfaceMark, start_um: int, end_um: int) -> range:
         require(type(start_um) is int and type(end_um) is int, "Expected integral travel")
         step = mark.spacing_um if end_um >= start_um else -mark.spacing_um
@@ -151,18 +177,26 @@ class SurfaceTravel:
 class AcousticModelConfig(WindAcousticsConfig):
     """Bind standalone models without changing equipment playback defaults."""
 
+    def get_board_contact_class(self): return BoardContact
     def get_traveling_bore_class(self): return TravelingBore
     def get_membrane_projection_class(self): return MembraneProjection
     def get_surface_travel_class(self): return SurfaceTravel
     def get_stationary_envelope_class(self): return StationaryEnvelope
     def get_split_bow_class(self): return SplitBow
+    def get_valve_scattering_class(self): return ValveScattering
+    def get_resonance_peaks_class(self): return ResonancePeaks
+    def get_wind_radiation_class(self): return WindRadiation
     def get_pipe_boundary_class(self): return PipeBoundary
 
     def configure(self):
         super().configure()
+        self.register(BoardContact, self.get_board_contact_class(), singleton=True)
         self.register(TravelingBore, self.get_traveling_bore_class(), singleton=True)
         self.register(MembraneProjection, self.get_membrane_projection_class(), singleton=True)
         self.register(SurfaceTravel, self.get_surface_travel_class(), singleton=True)
         self.register(StationaryEnvelope, self.get_stationary_envelope_class(), singleton=True)
         self.register(SplitBow, self.get_split_bow_class(), singleton=True)
+        self.register(ValveScattering, self.get_valve_scattering_class(), singleton=True)
+        self.register(ResonancePeaks, self.get_resonance_peaks_class(), singleton=True)
+        self.register(WindRadiation, self.get_wind_radiation_class(), singleton=True)
         self.register(PipeBoundary, self.get_pipe_boundary_class(), singleton=True)

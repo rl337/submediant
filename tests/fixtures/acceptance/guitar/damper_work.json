@@ -1,0 +1,304 @@
+{
+  "id": "taloneth_damper_work",
+  "archive": "luthier2_loading",
+  "persona": "taloneth",
+  "title": "Check the energy lost through each saddle",
+  "description": "Taloneth is trying to explain why some notes on a simulated guitar die away faster than their neighbors. When a vibration lies near a body resonance, the body can draw energy from the string. He compares every string with and without that connection. He wants the faster fading to correspond to real work in the model, without shifting the pitch or creating energy on another vibration.",
+  "implementation": "GuitarPhysicsCompiler computes eight modes per course at frets 0, 5 and 12 with the three weak body loads of modeler-stiff-guitar. Compare added decay to the mean power absorbed by each damper divided by twice the stored string energy.",
+  "control": "Solve the forced response of each damper in real sine and cosine coordinates. Double the phase samples from 128 to 256. Remove the load for the original decay and separately zero all coupling shapes.",
+  "validation": "Require harmonics 1–8 in order and match all unloaded, silent and loaded frequencies to an independent pinned-string calculation within 1e−8 Hz. Require phase refinement below 1e−10 per second. In all 18 cases cut RMS loss error by at least 95% with absolute error at most 1e−8 per second, nonnegative added decay, unchanged pitch and exact mode parity at zero coupling. Strong coupling and reactive detuning remain outside the model.",
+  "sources": [
+    "src/submediant/guitar_candidate.py",
+    "src/submediant/guitar_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 1,
+        "fret": 0
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 1,
+        "fret": 5
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 1,
+        "fret": 12
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 2,
+        "fret": 0
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 2,
+        "fret": 5
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 2,
+        "fret": 12
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 3,
+        "fret": 0
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 3,
+        "fret": 5
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 3,
+        "fret": 12
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 4,
+        "fret": 0
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 4,
+        "fret": 5
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 4,
+        "fret": 12
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 5,
+        "fret": 0
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 5,
+        "fret": 5
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 5,
+        "fret": 12
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 6,
+        "fret": 0
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 6,
+        "fret": 5
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    },
+    {
+      "do": "damper_power",
+      "with": {
+        "course": 6,
+        "fret": 12
+      },
+      "expect": {
+        "reference_hz_error": {"lte": 1e-08},
+        "uncertainty": {"lt": 1e-10},
+        "loss_ratio": {"lte": 0.05},
+        "loss_error": {"lte": 1e-08},
+        "same_pitch": {"eq": true},
+        "silent_match": {"eq": true},
+        "minimum_loss": {"gte": 0}
+      }
+    }
+  ]
+}

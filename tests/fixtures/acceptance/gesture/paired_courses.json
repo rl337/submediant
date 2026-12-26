@@ -9,12 +9,12 @@
     "src/submediant/luthier_bridge.py"
   ],
   "control": "Equal frequencies stay in phase. A two hertz difference puts the pair half a turn apart at 0.25 s and every 0.5 s thereafter. Lossless mechanical energy is constant.",
-  "validation": "Require no minima below half gain and gain above 0.999999999 in unison. Require all four predicted nulls on the exact frames below 1e−7 of launch. Allow 1e−9 relative energy drift throughout. STR07 pedal selection is separate.",
+  "validation": "Require no minima below half gain and gain within 1e−9 of one in unison. Require all four predicted nulls on the exact frames below 1e−7 of launch. Allow 1e−9 relative energy drift throughout. STR07 pedal selection is separate.",
   "steps": [
     {
       "do": "free_pair",
       "with": {"first_hz": 220.0, "second_hz": 220.0, "mass_g": 3.0, "amplitude_mm": 0.1, "frames": 48000},
-      "expect": {"null_frames": {"eq": "none"}, "energy_drift": {"lte": 1e-09}, "minimum_gain": {"gt": 0.999999999}}
+      "expect": {"null_frames": {"eq": "none"}, "energy_drift": {"lte": 1e-09}, "gain_error": {"lte": 1e-09}}
     },
     {
       "do": "free_pair",

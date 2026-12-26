@@ -1,0 +1,198 @@
+{
+  "id": "taloneth_moving_mallet",
+  "archive": "luthier2_mallet",
+  "persona": "taloneth",
+  "title": "Compare soft and hard mallets on a flexible bar",
+  "description": "Taloneth is choosing how to simulate a player switching between soft and hard mallets. A preset force pulse can fit one strike, yet the time a mallet stays against the bar depends on how fast it arrives and how the bar moves beneath it. He fits a pulse for each tip, then changes the speed and striking position. He checks whether following the moving tip improves the balance between upper vibrations and the lowest one without getting the release time wrong.",
+  "implementation": "MalletContact uses velocity Verlet at 1.536 MHz to advance a 24 g mallet and four 50 g modes of a 440 Hz bar to first separation. Use stiffness 500,000 and 6,000,000 N/m^1.5. Fit contact_pulse once per tip at 1.4 m/s and position 0.37 over 201 logarithmic time constants from 10 µs to 1 ms. Resolve ties toward shorter pulses. Reject first-mode participation squared below 0.01.",
+  "control": "Compare with an independent DOP853 integration in absolute modal coordinates. Halving the step ceiling from 20 to 10 µs must change the upper-to-first energy ratio by at most 1e−5 dB and duration by at most 1e−6 relative. Require relative energy drift at most 1e−6.",
+  "validation": "Match both 1 ms fits, their 288-frame support at 24 kHz and each archived pulse error to 0.001 dB. On all twelve held strikes reduce the absolute ratio error by at least 25% and match duration within 5%. The pulse duration describes kernel support only. This checks a synthetic elastic law without hysteresis.",
+  "sources": [
+    "src/submediant/mallet_contact.py",
+    "src/submediant/struck_bar_response.py",
+    "src/submediant/xylophone_compiler.py",
+    "src/submediant/xylophone_runtime.py"
+  ],
+  "steps": [
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 500000,
+        "position": 0.32,
+        "speed": 0.6
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 2391},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 500000,
+        "position": 0.32,
+        "speed": 1.2
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 13019},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 500000,
+        "position": 0.32,
+        "speed": 2.4
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 22755},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 500000,
+        "position": 0.44,
+        "speed": 0.6
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 7349},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 500000,
+        "position": 0.44,
+        "speed": 1.2
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 14878},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 500000,
+        "position": 0.44,
+        "speed": 2.4
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 23040},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 6000000,
+        "position": 0.32,
+        "speed": 0.6
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 21191},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 6000000,
+        "position": 0.32,
+        "speed": 1.2
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 19993},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 6000000,
+        "position": 0.32,
+        "speed": 2.4
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 8950},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 6000000,
+        "position": 0.44,
+        "speed": 0.6
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 24635},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 6000000,
+        "position": 0.44,
+        "speed": 1.2
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 17976},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    },
+    {
+      "do": "strike_bar",
+      "with": {
+        "stiffness": 6000000,
+        "position": 0.44,
+        "speed": 2.4
+      },
+      "expect": {
+        "fit_us": {"eq": 1000},
+        "support_frames": {"eq": 288},
+        "pulse_error_mdb": {"eq": 10006},
+        "relative_error": {"lte": 0.75},
+        "duration_error": {"lte": 0.05}
+      }
+    }
+  ]
+}

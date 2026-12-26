@@ -5,11 +5,12 @@ import numpy as np
 
 from submediant.component_model import RATE, require
 from submediant.wind_acoustics import Cylinder
+from submediant.wind_excitation import WindRegister
 from submediant.wind_locking import MouthResponse, TravelingBore
 
 
 OBSERVATIONS = {
-    "imposed_pitch": ("arrival", "pitch_hz", "drive_error_pa", "incoming_error_pa", "outgoing_peak_pa"),
+    "imposed_pitch": ("arrival", "pitch_hz", "register", "drive_error_pa", "incoming_error_pa", "outgoing_peak_pa"),
     "pressure_echo": ("arrival", "response", "incoming_error_pa", "outgoing_error_pa", "serial_error_pa"),
 }
 
@@ -20,7 +21,8 @@ def onset(signal):
 
 
 class LockingActions:
-    def __init__(self, bore: TravelingBore):
+    def __init__(self, bore: TravelingBore, register: WindRegister):
+        self.register = register
         self.bore = bore
 
     def _trace(self, length_m, radii_mm, bell, drive, mouth):
@@ -38,7 +40,8 @@ class LockingActions:
         # The second bell echo has not yet returned. This control uses a uniform tube.
         require(len(set(radii_mm)) == 1 and 0 < 2*delay <= frames, "Expected a full first echo")
         expected = (bells[1]-bells[0])*drive[:delay]
-        return dict(arrival=onset(y-x), pitch_hz=np.argmax(abs(np.fft.rfft(a)))*RATE/frames,
+        label = self.register.classify(a, round(RATE/pitch_hz), .001, .96)
+        return dict(register=label, arrival=onset(y-x), pitch_hz=np.argmax(abs(np.fft.rfft(a)))*RATE/frames,
                     drive_error_pa=max(np.max(abs(a-drive)), np.max(abs(b-drive))),
                     incoming_error_pa=np.max(abs((y-x)[delay:2*delay]-expected)),
                     outgoing_peak_pa=np.max(abs(b-a)))

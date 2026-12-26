@@ -1,0 +1,56 @@
+{
+  "id": "taloneth_wind_register",
+  "archive": "luthier2_onset",
+  "persona": "taloneth",
+  "title": "Hear when a wind player starts in the wrong register",
+  "description": "Taloneth is checking a practice tool that tells a wind player whether a note began at the intended pitch. An octave above the note repeats at the expected interval too, so a simple repetition check can congratulate the player for a wrong start. He compares steady notes, silence, unstable pitches and attacks that settle back onto the requested note. He needs the tool to recognize a recovery without mistaking a strong overtone for a mistake.",
+  "implementation": "WindRegister measures pressure RMS and correlations at a full period of 200 Hz, a third period and half a period. Use a 0.001 Pa floor and 0.96 correlation threshold in 40 ms windows.",
+  "control": "The full period alone misses eight wrong windows per sample rate. Add a strong second harmonic to a valid note to challenge the shorter lags. The swept pitch should be unstable.",
+  "validation": "At 24 and 48 kHz require all 24 labels per rate, including both 40 ms recoveries, with no false alarms. These are prescribed windows, excluding spontaneous register changes.",
+  "sources": [
+    "src/submediant/wind_excitation.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "register_windows",
+      "expect": {
+        "count": {
+          "eq": 24
+        },
+        "missed_before": {
+          "eq": 8
+        },
+        "errors": {
+          "eq": 0
+        },
+        "recoveries_ms": {
+          "eq": "40,40"
+        }
+      },
+      "with": {
+        "rate": 24000
+      }
+    },
+    {
+      "do": "register_windows",
+      "expect": {
+        "count": {
+          "eq": 24
+        },
+        "missed_before": {
+          "eq": 8
+        },
+        "errors": {
+          "eq": 0
+        },
+        "recoveries_ms": {
+          "eq": "40,40"
+        }
+      },
+      "with": {
+        "rate": 48000
+      }
+    }
+  ]
+}

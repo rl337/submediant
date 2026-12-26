@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_coupled_openings",
+  "archive": "luthier2_bell_load",
+  "persona": "taloneth",
+  "title": "Check that two openings cannot create energy",
+  "description": "Taloneth wants to model two wind instrument openings that radiate into the same space. Air moved by one opening can push back on the other. Testing them separately could miss an impossible gain in energy when they move in opposite directions. He checks whether the openings respond equally to each other and whether the pair stays passive, then increases the number of directions and frequencies sampled to check that the calculation settles.",
+  "implementation": "WindRadiation.mutual integrates the real coupling over directions. WindRadiation.reciprocal_passive checks complex symmetry and the minimum eigenvalue of the power matrix at 257 products of wavenumber and separation from 1 to 4. Separate the openings by 50 radii.",
+  "sources": [
+    "src/submediant/wind_radiation.py"
+  ],
+  "control": "Compare with the exact half-space point-source expression. All three unit-diagonal fixtures pass separate tests. Only the symmetric 0.4i coupling may pass the joint test. Reject real coupling 1.2 and unequal 0.4i and 0.1i couplings.",
+  "validation": "Require all 257 pairs to pass within 1e−12. Maximum absolute coupling errors must decrease at every refinement and finish below 1e−7 at eight directions and 0.005 at 32 frequency intervals. This assumes two compact baffled openings.",
+  "steps": [
+    {
+      "do": "couple_apertures",
+      "with": {
+        "spacing_radii": 50,
+        "orders": [
+          2,
+          4,
+          8
+        ],
+        "intervals": [
+          8,
+          16,
+          32
+        ]
+      },
+      "expect": {
+        "diagonal": {"eq": 3},
+        "decisions": {"eq": "100"},
+        "admissible": {"eq": 257},
+        "angular_decreases": {"eq": true},
+        "grid_decreases": {"eq": true},
+        "angular_error": {"lt": 1e-07},
+        "grid_error": {"lt": 0.005}
+      }
+    }
+  ]
+}

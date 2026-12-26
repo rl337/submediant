@@ -3,10 +3,10 @@
   "archive": "luthier2_tracking",
   "persona": "taloneth",
   "title": "Spot misleading changes in panel pitch order",
-  "description": "Taloneth is evaluating how a reinforcing strip changes the way a soundboard vibrates. Two vibration patterns can trade places in pitch as the strip gets wider. If he follows pitch order alone, he could credit the strip with a change that belongs to a different pattern. He widens the strip a millimetre at a time and checks how often the shape of the vibration disagrees with its place in pitch order.",
-  "implementation": "FiniteWidthBridge assembles an unloaded panel at each width. BridgeSolver.basis exposes seven modes in frequency order. The two even longitudinal coordinates distinguish reflection sectors. Each identity combines sector and rank within that sector.",
-  "control": "Compare each slot with its identity at 1 mm. BODY01 independently solved the two symmetry blocks to count errors from frequency sorting.",
-  "validation": "Match 76 and 79 mislabeled slots out of 420 at the two stations, with under 1e-10 of squared shape in the opposite sector. This checks symmetric crossings only and excludes automatic tracking of avoided crossings.",
+  "description": "Taloneth is evaluating how a reinforcing strip changes the way a soundboard vibrates. Two vibration patterns can trade places in pitch as the strip gets wider. If he follows pitch order alone, he could credit the strip with a change that belongs to a different pattern. He widens the strip a millimetre at a time and checks how often the shape of the vibration disagrees with its place in pitch order. He then follows each shape across the crossing to check whether comparing the same pattern restores its identity without changing how the panel responds to a force.",
+  "implementation": "FiniteWidthBridge assembles an unloaded panel at each width. BridgeSolver.basis exposes seven modes in frequency order. The two even longitudinal coordinates distinguish reflection sectors. Each identity combines sector and rank within that sector. ModalAlignment matches shapes by mass-weighted overlap, aligns their signs and measures the angle between two spans.",
+  "control": "Solve the two reflection sectors separately every 0.25 mm and require distinct frequencies more than 1e−6 Hz apart. At whole millimetres compare the original pitch order and the aligned labels with sector identities from the first sample. Rotate a synthetic pair to check its span.",
+  "validation": "Reduce 76 and 79 mislabeled slots out of 420 to zero within 1e−6 Hz, with under 1e−10 of squared shape in the opposite sector and positive overlap. Require relative mobility change below 1e−10 from 20 through 1800 Hz in 5 Hz steps and rotated span angle below 1e−7 rad. This checks symmetric crossings only.",
   "sources": [
     "src/submediant/luthier_bridge.py",
     "src/submediant/luthier_panel.py"
@@ -31,6 +31,18 @@
         },
         "rank_changes": {
           "eq": 76
+        },
+        "wrong": {
+          "eq": 0
+        },
+        "flips": {
+          "eq": 0
+        },
+        "mobility_change": {
+          "lt": 1e-10
+        },
+        "span_rad": {
+          "lt": 1e-07
         }
       }
     },
@@ -53,6 +65,18 @@
         },
         "rank_changes": {
           "eq": 79
+        },
+        "wrong": {
+          "eq": 0
+        },
+        "flips": {
+          "eq": 0
+        },
+        "mobility_change": {
+          "lt": 1e-10
+        },
+        "span_rad": {
+          "lt": 1e-07
         }
       }
     }

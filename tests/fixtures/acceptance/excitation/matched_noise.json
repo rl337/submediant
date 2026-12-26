@@ -1,0 +1,48 @@
+{
+  "id": "taloneth_matched_noise",
+  "archive": "luthier2_excitation",
+  "persona": "taloneth",
+  "title": "Compare two flute attacks with the same breath",
+  "description": "Taloneth wants a virtual flute to respond sooner without asking the player to start blowing earlier. Increasing the amount of pressure fed back into the pipe might help, but a random puff of air might also start a note sooner. He repeats each comparison with exactly the same air fluctuations so he can attribute any timing change to the feedback setting.",
+  "implementation": "PressureLine.noise streams uniform samples within ±0.003. PressureLine.response applies JetAperture saturation to a ramped difference between breath and delayed pressure at 48 kHz. Compare gains 1.10 and 1.22 over 250 ms. Onset starts three consecutive millisecond bins with RMS at least 0.15.",
+  "control": "Independently calculate both pressure traces using full history. Compare against advancing the random stream between gains. The archived onset triples give low, paired high and independent high in seed, ramp and delay order.",
+  "validation": "Check exact excitation and pressure bytes across full and 127-frame blocks for 12 conditions. Require at least 1 ms advance at high gain in every pair. Match all onset triples in ms from dec7828, including ten changed high-gain onsets with independent draws. These are synthetic pressure loops.",
+  "sources": [
+    "src/submediant/wind_excitation.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "paired_attacks",
+      "expect": {
+        "cells": {
+          "eq": 12
+        },
+        "advance_ms": {
+          "gte": 1
+        },
+        "changed": {
+          "eq": 10
+        },
+        "onsets_ms": {
+          "eq": "74/41/42 84/48/49 92/60/57 103/64/65 76/42/41 88/48/49 91/58/58 103/65/63 73/41/40 88/48/48 92/58/59 103/64/66"
+        }
+      },
+      "with": {
+        "seeds": [
+          11,
+          23,
+          47
+        ],
+        "delays": [
+          40,
+          48
+        ],
+        "ramps_ms": [
+          10,
+          30
+        ]
+      }
+    }
+  ]
+}

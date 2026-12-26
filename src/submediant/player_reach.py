@@ -100,11 +100,61 @@ class LimbPlanner:
         return LimbPlan(tuple(path for path, _ in frontier))
 
 
+@dataclass(frozen=True)
+class LiftLimits:
+    """Prepared hands, symmetric lift and descent, with a fixed post-hit recovery."""
+    height_mm: int
+    speed_mm_s: int
+    recovery_frames: int
+
+    def __post_init__(self):
+        require(all(type(value) is int and value > 0 for value in (self.height_mm, self.speed_mm_s))
+                and type(self.recovery_frames) is int and self.recovery_frames >= 0,
+                'Invalid stick preparation limits')
+
+    def available(self, gap_frames: int) -> float:
+        free = max(0, gap_frames-self.recovery_frames)
+        return min(self.height_mm, free*self.speed_mm_s/(2*RATE))
+
+
+class StickPreparation:
+    """Minimize missed heights, then favor a high final accent and preferred hands."""
+    def plan(self, preferred: str, frames: tuple[int, ...], heights_mm: tuple[int, ...],
+             limits: LiftLimits) -> str:
+        require(len(frames) == len(preferred) == len(heights_mm) > 0
+                and set(preferred) <= {'L', 'R'}, 'Expected paired hands and strokes')
+        require(all(type(f) is int and f >= 0 for f in frames)
+                and all(a <= b for a, b in zip(frames, frames[1:]))
+                and all(type(h) is int and h >= 0 for h in heights_mm), 'Invalid stroke demands')
+        # Equivalent pairs of last contacts admit the same suffixes. Keep the
+        # cheapest prefix for each pair, fixing the opening hand as authored.
+        frontier = {(None, None): (0, 0, '')}
+        for i, (frame, height, want) in enumerate(zip(frames, heights_mm, preferred)):
+            following = {}
+            finals = []
+            for last, (missed, changes, path) in frontier.items():
+                for j, hand in enumerate('LR'):
+                    if i == 0 and hand != want:
+                        continue
+                    lift = limits.height_mm if last[j] is None else limits.available(frame-last[j])
+                    cost = missed + (lift < height), changes + (hand != want), path + hand
+                    if i == len(frames)-1:
+                        finals.append((cost[0], -lift, cost[1], cost[2]))
+                    else:
+                        key = (frame, last[1]) if j == 0 else (last[0], frame)
+                        if key not in following or cost < following[key]:
+                            following[key] = cost
+            frontier = following
+        return min(finals)[-1]
+
+
 class PlayerReachConfig(Config):
+    def get_stick_preparation_class(self): return StickPreparation
     def get_reach_policy_class(self): return StraightReach
     def get_limb_planner_class(self): return LimbPlanner
 
     def configure(self):
         super().configure()
+        self.register(StickPreparation, self.get_stick_preparation_class(), singleton=True)
         self.register(StraightReach, self.get_reach_policy_class(), singleton=True)
         self.register(LimbPlanner, self.get_limb_planner_class(), singleton=True)

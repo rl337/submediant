@@ -1,0 +1,38 @@
+{
+  "id": "taloneth_ukulele_selection",
+  "archive": "luthier2_lineage",
+  "persona": "taloneth",
+  "title": "Reject a different ukulele saved in the same slot",
+  "description": "Taloneth is preparing to replay a recording session. Three saved ukuleles share one equipment slot. One changes where the player plucks, and another sounds identical to the original but belongs to a different request. Choosing by slot or sound alone could attach the wrong history to the recording. He keeps the intended request and instrument identities and checks every pairing before using the instrument.",
+  "implementation": "PhysicalModeler exports the original ukulele, a derived profile with pluck fraction 0.32 instead of 0.20, and a description-only edit. Reload each InstrumentCandidate, convert it to native equipment and call UkuleleSelectionGuard against the trusted request, candidate, assembly and slot. Compare portable and native response hashes over 5000 frames at MIDI 67.",
+  "control": "Slot names alone admit all nine pairs. Only the original and description edit share a response. Swap requests and candidates separately, swap resolved profiles, then change body, level, slot and runtime inventory.",
+  "validation": "Require diagonal acceptance for all nine candidate and request comparisons. In row order original, pluck edit and description edit, equipment profile matches must be 101, 010 and 101. Reject every other swap and preserve three valid response hashes. This offline check assumes a trusted selection record.",
+  "sources": [
+    "src/submediant/physical_modeler.py",
+    "src/submediant/instrument_candidate.py",
+    "src/submediant/ukulele_selection.py",
+    "src/submediant/ukulele_dsp.py",
+    "src/submediant/ukulele_equipment.py",
+    "src/submediant/ukulele_profile.py"
+  ],
+  "steps": [
+    {
+      "do": "same_slot_selection",
+      "with": {
+        "position": 0.32,
+        "pitch": 67,
+        "frames": 5000
+      },
+      "expect": {
+        "slot_matches": {"eq": 9},
+        "candidates": {"eq": "100010001"},
+        "requests": {"eq": "100010001"},
+        "profiles": {"eq": "101010101"},
+        "swaps": {"eq": 0},
+        "replays": {"eq": 3},
+        "description_only": {"eq": true},
+        "pluck_changed": {"eq": true}
+      }
+    }
+  ]
+}

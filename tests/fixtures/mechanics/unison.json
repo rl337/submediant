@@ -1,0 +1,145 @@
+{
+  "protocol": {
+    "id": "HIT04-v1",
+    "rate_hz": 24000,
+    "frames": 3600,
+    "hypothesis": "A common resistive bridge loads common motion, spares differential motion at unison and transfers energy to the idle wire.",
+    "rule": "Match receiver fraction within .01 and both effective rates within 5%. Improve connected receiver fractions and match bridge work within .001 of input. No growth over 1e-10 of input, receiver exactly silent when detached.",
+    "reference": "Local mass-normalized continuous eigensolution. Velocity impulses, no forcing after start."
+  },
+  "cases": [
+    {
+      "pair": {
+        "detune_hz": 0.0,
+        "bridge_ns_m": 0.0,
+        "mass_kg": 0.003,
+        "free_per_s": 1.5,
+        "fundamental_hz": 220.0
+      },
+      "target": {
+        "receiver_fraction": 0.0,
+        "decay_per_s": [
+          1.4999991168406694,
+          1.4999991168406694
+        ],
+        "bridge_j": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "independent": {
+        "receiver_fraction": 0.0,
+        "decay_per_s": [
+          1.4999991168406694,
+          1.4999991168406694
+        ],
+        "bridge_j": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "pair": {
+        "detune_hz": 0.0,
+        "bridge_ns_m": 0.024,
+        "mass_kg": 0.003,
+        "free_per_s": 1.5,
+        "fundamental_hz": 220.0
+      },
+      "target": {
+        "receiver_fraction": 0.2238523536481946,
+        "decay_per_s": [
+          9.499775640654324,
+          1.499999116841493
+        ],
+        "bridge_j": [
+          0.0011900864660462636,
+          5.05983422786838e-30,
+          0.0005950432330230883
+        ]
+      },
+      "independent": {
+        "receiver_fraction": 0.0,
+        "decay_per_s": [
+          1.4999991168406694,
+          1.4999991168406694
+        ],
+        "bridge_j": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "pair": {
+        "detune_hz": 0.7,
+        "bridge_ns_m": 0.0,
+        "mass_kg": 0.003,
+        "free_per_s": 1.5,
+        "fundamental_hz": 220.0
+      },
+      "target": {
+        "receiver_fraction": 0.0,
+        "decay_per_s": [
+          1.5017446450186094,
+          1.5017446450186094
+        ],
+        "bridge_j": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "independent": {
+        "receiver_fraction": 0.0,
+        "decay_per_s": [
+          1.5017446450186094,
+          1.5017446450186094
+        ],
+        "bridge_j": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "pair": {
+        "detune_hz": 0.7,
+        "bridge_ns_m": 0.024,
+        "mass_kg": 0.003,
+        "free_per_s": 1.5,
+        "fundamental_hz": 220.0
+      },
+      "target": {
+        "receiver_fraction": 0.219611328539214,
+        "decay_per_s": [
+          8.813406527884021,
+          1.6310752410411304
+        ],
+        "bridge_j": [
+          0.001166799003331445,
+          4.1674307672110257e-05,
+          0.000603789885230727
+        ]
+      },
+      "independent": {
+        "receiver_fraction": 0.0,
+        "decay_per_s": [
+          1.5017446450186094,
+          1.5017446450186094
+        ],
+        "bridge_j": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "measurement_sha256": "bba6e4f968770e562676974b4844e36c79be26cdcb7c86abdaf3c491e413b6d6"
+}

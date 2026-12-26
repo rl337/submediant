@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_pipe_driver",
+  "archive": "luthier2_excitation",
+  "persona": "taloneth",
+  "title": "Distinguish the whistle from the pipe",
+  "description": "Taloneth hears a virtual pipe playing sharp. Shortening or lengthening the pipe would change its natural pitch, but a whistle driving the pipe might be imposing its own pitch instead. He drives two pipes with deliberately sharp tones and then removes the whistle and taps each pipe once. He wants to find out whether to tune the pipe or the source.",
+  "implementation": "PressureLine returns pressure with a sign change after twice the one-way delay at 48 kHz. Use a 0.97 return for the whistle and an ideal return for the impulse. Discard 400 ms of driven settling and analyze 400 ms in each case.",
+  "control": "For a stopped pipe the first three passive peaks are odd multiples of the quarter-wave fundamental. A tone 5% above it should dominate while the whistle is connected.",
+  "validation": "Match the 315 and 262.5 Hz forced peaks and the first three passive maxima at 300, 900, 1500 and 250, 750, 1250 Hz on the 2.5 Hz grid. Exact bins satisfy the one-bin driver and 1% passive limits. This does not establish autonomous locking.",
+  "sources": [
+    "src/submediant/wind_excitation.py"
+  ],
+  "steps": [
+    {
+      "do": "pipe_modes",
+      "expect": {
+        "forced_hz": {
+          "eq": 315
+        },
+        "passive_hz": {
+          "eq": "300.0,900.0,1500.0"
+        }
+      },
+      "with": {
+        "delay": 40,
+        "driver_hz": 315
+      }
+    },
+    {
+      "do": "pipe_modes",
+      "expect": {
+        "forced_hz": {
+          "eq": 262.5
+        },
+        "passive_hz": {
+          "eq": "250.0,750.0,1250.0"
+        }
+      },
+      "with": {
+        "delay": 48,
+        "driver_hz": 262.5
+      }
+    }
+  ]
+}

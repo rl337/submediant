@@ -1,0 +1,221 @@
+{
+  "id": "taloneth_ramp_growth",
+  "archive": "luthier2_jet_growth",
+  "persona": "taloneth",
+  "title": "Test whether pressure buildup explains an early flute entrance",
+  "description": "Taloneth is trying to tell a flutist when to start blowing so a note lands on cue. In earlier simulator measurements the note often began sooner when the air had farther to travel. He checks whether accounting for pressure buildup explains that reversal and whether the new forecast is accurate enough to use on unfamiliar breaths.",
+  "implementation": "Run the pressure routing checks before comparing JetClock with WindEnvelope.integrated. Use the archived Pajupilli 20 ms, 8 mm calibration. Keep the development ramps separate from the 12, 35 and 65 ms validation ramps. Score both hiss settings at 6 and 10 mm.",
+  "control": "Compare signed errors against the archived transit forecast and the integrated pressure formula. Use only the calibration onset, ramp, edge distance and measured jet speed as inputs. Keep the 12 ms tie.",
+  "validation": "First require exact jet and echo arrivals, bypass gain variation at most 1e−10, nonlinear variation above 0.01 and both membrane differences above 1e−4. Require the same signed errors to the nearest microsecond. Preserve all five correct non-tied directions on validation and zero half-octave misses. Neither hiss group beats the original median error by more than 1 ms, reproducing the refutation on the archived observations.",
+  "sources": [
+    "src/submediant/wind_excitation.py",
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/wind_envelope.py"
+  ],
+  "steps": [
+    {
+      "do": "pressure_routes",
+      "expect": {
+        "probes": {
+          "eq": 2
+        },
+        "bypass_change": {
+          "lte": 1e-10
+        },
+        "through_change": {
+          "gt": 0.01
+        },
+        "radiation": {
+          "gt": 0.0001
+        },
+        "loading": {
+          "gt": 0.0001
+        }
+      },
+      "with": {
+        "jet": 13,
+        "bore": 37
+      }
+    },
+    {
+      "do": "pressure_routes",
+      "expect": {
+        "probes": {
+          "eq": 2
+        },
+        "bypass_change": {
+          "lte": 1e-10
+        },
+        "through_change": {
+          "gt": 0.01
+        },
+        "radiation": {
+          "gt": 0.0001
+        },
+        "loading": {
+          "gt": 0.0001
+        }
+      },
+      "with": {
+        "jet": 13,
+        "bore": 53
+      }
+    },
+    {
+      "do": "pressure_routes",
+      "expect": {
+        "probes": {
+          "eq": 2
+        },
+        "bypass_change": {
+          "lte": 1e-10
+        },
+        "through_change": {
+          "gt": 0.01
+        },
+        "radiation": {
+          "gt": 0.0001
+        },
+        "loading": {
+          "gt": 0.0001
+        }
+      },
+      "with": {
+        "jet": 21,
+        "bore": 37
+      }
+    },
+    {
+      "do": "pressure_routes",
+      "expect": {
+        "probes": {
+          "eq": 2
+        },
+        "bypass_change": {
+          "lte": 1e-10
+        },
+        "through_change": {
+          "gt": 0.01
+        },
+        "radiation": {
+          "gt": 0.0001
+        },
+        "loading": {
+          "gt": 0.0001
+        }
+      },
+      "with": {
+        "jet": 21,
+        "bore": 53
+      }
+    },
+    {
+      "do": "ramp_growth",
+      "expect": {
+        "errors_us": {
+          "eq": "6334 9713 3747 8068 3133 14377 10090 7460 7502 5530 5624 8133"
+        },
+        "baseline_us": {
+          "eq": 7201
+        },
+        "growth_us": {
+          "eq": 7481
+        },
+        "ties": {
+          "eq": 0
+        },
+        "wrong": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        }
+      },
+      "with": {
+        "hiss": 4,
+        "development": true
+      }
+    },
+    {
+      "do": "ramp_growth",
+      "expect": {
+        "errors_us": {
+          "eq": "4569 6105 3679 8954 -6392 17836 8324 3851 7339 5306 -5968 8299"
+        },
+        "baseline_us": {
+          "eq": 6248
+        },
+        "growth_us": {
+          "eq": 6654
+        },
+        "ties": {
+          "eq": 1
+        },
+        "wrong": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        }
+      },
+      "with": {
+        "hiss": 4,
+        "development": false
+      }
+    },
+    {
+      "do": "ramp_growth",
+      "expect": {
+        "errors_us": {
+          "eq": "6334 9713 3747 8068 3133 14377 10090 7460 7502 5530 5624 8133"
+        },
+        "baseline_us": {
+          "eq": 7201
+        },
+        "growth_us": {
+          "eq": 7481
+        },
+        "ties": {
+          "eq": 0
+        },
+        "wrong": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        }
+      },
+      "with": {
+        "hiss": 0,
+        "development": true
+      }
+    },
+    {
+      "do": "ramp_growth",
+      "expect": {
+        "errors_us": {
+          "eq": "3569 6105 1679 8954 -6392 17836 7324 3851 5339 5306 -5968 8299"
+        },
+        "baseline_us": {
+          "eq": 6248
+        },
+        "growth_us": {
+          "eq": 5654
+        },
+        "ties": {
+          "eq": 0
+        },
+        "wrong": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        }
+      },
+      "with": {
+        "hiss": 0,
+        "development": false
+      }
+    }
+  ]
+}

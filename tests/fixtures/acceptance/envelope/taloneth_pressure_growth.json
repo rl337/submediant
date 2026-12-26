@@ -4,14 +4,17 @@
   "persona": "taloneth",
   "title": "Check whether a flute timing improvement holds at both blowing distances",
   "description": "Taloneth is helping a flutist judge how early to start blowing so a note lands on the beat. A shorter gap between the lips and the flute’s edge can change when the air starts to vibrate. He uses the pressure rise from two practice breaths to predict when a note will sound for other breaths in a flute simulation. He checks each gap separately because a better average could hide a worse prediction for the way the player holds the flute.",
-  "implementation": "WindEnvelope.linear interpolates pressure crossings from seed 17 at 8 and 60 ms. Compare 6 and 10 mm edges against pinned Pajupilli RE04 observations at 48 kHz and 500 Pa. JetAperture checks nominal aim. Each pair shares a ramp and seed.",
+  "implementation": "First replay PressureLine with matched breath noise and signed JetAperture calibration. WindEnvelope.linear interpolates pressure crossings from seed 17 at 8 and 60 ms. Compare 6 and 10 mm edges against pinned Pajupilli RE04 observations at 48 kHz and 500 Pa. JetAperture checks nominal aim. Each pair shares a ramp and seed.",
   "control": "WindEnvelope.integrated and JetTransit replay the RE01 proxy at convection fraction 0.175. Its AIR02 calibration is a 20 ms ramp, 8 mm gap, speed 16.72064526 m/s and onset at 24 ms. Neither predictor receives held pressure or sound onset.",
-  "validation": "Match published median absolute errors rounded to microseconds from 1 ms bins. Each hiss and aim group must gain over 1 ms overall, with six correct orders and no ties or half-octave misses at the fixed 1310 Hz reference. Retain the 83 µs regression at 6 mm and 6732 µs improvement at 10 mm. This replays timing from archived observations without rerunning the simulator or excitation prerequisites. Require finite forecasts and match every signed prediction minus onset in seed then ramp order at both edges, rounded to microseconds against the archived dec7828 predictor.",
+  "validation": "Require all 12 paired attacks to advance by at least 1 ms at higher gain and all 24 static settings to recover aim within 1e−10. Match published median absolute errors rounded to microseconds from 1 ms bins. Each hiss and aim group must gain over 1 ms overall, with six correct orders and no ties or half-octave misses at the fixed 1310 Hz reference. Retain the 83 µs regression at 6 mm and 6732 µs improvement at 10 mm. This replays timing from archived observations without rerunning the simulator. Require finite forecasts and match every signed prediction minus onset in seed then ramp order at both edges, rounded to microseconds against the archived dec7828 predictor.",
   "sources": [
+    "src/submediant/wind_excitation.py",
     "src/submediant/wind_envelope.py",
     "src/submediant/wind_acoustics.py"
   ],
   "steps": [
+    {"do": "paired_attacks", "expect": {"cells": {"eq": 12}, "advance_ms": {"gte": 1}, "changed": {"eq": 10}, "onsets_ms": {"eq": "74/41/42 84/48/49 92/60/57 103/64/65 76/42/41 88/48/49 91/58/58 103/65/63 73/41/40 88/48/48 92/58/59 103/64/66"}}, "with": {"seeds": [11, 23, 47], "delays": [40, 48], "ramps_ms": [10, 30]}},
+    {"do": "signed_deflections", "expect": {"cases": {"eq": 24}, "pair_error": {"lte": 1e-10}, "bias_error": {"lte": 1e-10}, "improvement": {"gt": 0}, "separation": {"gt": 0.001}}, "with": {}},
     {
       "do": "pressure_timing",
       "with": {"hiss": 4, "aim_um": 0, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 60], "validation": "re04-pajupilli.json", "seeds": [17, 29], "ramps_ms": [18, 32, 46], "register_hz": 1310, "reference": [20, 8, 16.72064526, 24]},

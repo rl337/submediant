@@ -383,3 +383,55 @@ Reviewed user stories, acceptance tests, Luthier modeling, DI ownership
 and fresh-context review. The existing procedures cover these changes.
 Added an acceptance skill link to the examples. No behavioral skill
 change or isolated skill evaluation is claimed.
+
+## Ninth migration and skill review
+
+Starting from `e6f9b35`, three independent inventories compared 12
+unclassified investigations each with their protocols. Eight already
+supported the archived decisions. The other 28 needed further controls.
+Those controls and 14 previously identified partial migrations bring the
+[checklist](../guides/luthier2-partial-migrations.md) to 65 reviewed, 36
+partial and none awaiting scope review. The [guide](../guides/luthier2-acceptance.md)
+now has 178 stages and 1,060 steps, up by 40 and 290. Each checked row
+links its evidence and the original scope. Refuted and inconclusive
+decisions remain in force.
+
+| Comparison | Controls restored or verified |
+|---|---|
+| String motion and wear | Reload all 24 course exports, compare signed displacement and pickup coefficients, check bridge loss, drive a silent string, retune a ringing harp and measure board impacts against the free orbit. |
+| Switch timing | Compare histories with fresh static banks. All 320 offline transitions attain the independently bisected bound. The original cosine fade still fails the relative criterion at some phases. |
+| Contact and preparation | Compare analytical bow crossings at matched heat, mallet separation at two hardnesses, moving wire restrikes, grip and travel limits and the original greedy and fixed-delay hand assignments. |
+| Wind | Recover all 136 growth trajectories and 48 register windows. Check pressure feedback, membrane routing, all 101 valve positions, bell loading and radiation, reed losses and pipe and cavity impedances. RE01 and RE05 retain their timing refutations. |
+| Body and room | Track modes across rib scans, solve the aperture determinant, compare opposed pickups and moving patches, and require contact pressure before a moving mark can trigger. |
+| Piano | Check a silent wire, pad placement, support motion, winding transitions, import guards and bending loss. REF09 matches five bibliographic leads only. Primary measurements and rights remain unverified. |
+| Selection | Check nine request and export pairings at one slot and challenge profile, level, body, slot and runtime independently. |
+
+The per-investigation protocols credit upstream work and link to the
+[historical implementation](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant).
+The [bow baseline](../../tests/fixtures/bow/s01-before.json),
+[mechanical references](../../tests/fixtures/mechanics) and
+[wind evidence](../../tests/fixtures/wind) preserve scalar data for replay.
+For AIR04 the strict tied endpoint decisions come from the hashed Linux
+report. Interior peaks, power and interpolated frequencies are evaluated
+locally. Current audio hashes compare providers on the same platform.
+No new simulator captures, player recordings or playback defaults were
+introduced.
+
+Fresh review found missing guitar export replay, a shared source of
+frequency errors, incomplete peak checks and a jet delay supplied by the
+test. We now reload the stiff model, derive tension and eight frequencies
+from the stated physical inputs, check three peaks against local parabolas
+and send the initial pulse at frame zero. A second review prompted an
+independent membrane convolution, distinct seeds even on the first
+course and an explicit batch axis for the cavity solve. Substitution tests
+include muted radiation, a missing peak and a dropped transit delay.
+
+Reviewed the [story](../../.cursor/skills/user-stories/SKILL.md),
+[acceptance](../../.cursor/skills/acceptance-tests/SKILL.md),
+[modeling](../../.cursor/skills/luthier-modeling/SKILL.md),
+[DI](../../.cursor/skills/di-config-ownership/SKILL.md) and
+[fresh review](../../.cursor/skills/fresh-context-review/SKILL.md)
+guidance. The existing requirements cover independent references,
+adverse substitutions and explicit evidence limits. The acceptance
+skill links here for examples. No procedural skill change or new skill
+evaluation is claimed.

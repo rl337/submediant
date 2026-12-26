@@ -5,9 +5,11 @@
   "title": "Reverse a pressure drop across a clamped reed",
   "description": "Taloneth is testing how a virtual reed mouthpiece resists airflow. A pressure wave returning toward the player can reverse the flow, and a model that always pushes air forward would give the wrong response. He fixes the opening at several widths, reverses the pressure and adds resistance. The flow should change direction without changing magnitude on reversal, and the resistance should slow it equally both ways.",
   "implementation": "ReedSolver.flow in submediant.wind_acoustics computes volume flow for a signed pressure drop and a quadratic series loss.",
-  "validation": "For P74a, bracket the sum of pressure losses at density 1.2 kg/m³. Require exact reversal, so the two signed lower bounds together enforce relative error at most 1e−10. Compare zero and positive losses at each opening. Blade motion and bore loading are outside this check.",
-  "sources": ["src/submediant/wind_acoustics.py"],
-  "control": "Use the signed analytical pressure-loss bounds, including a no-loss reference and reversed pressure.",
+  "validation": "For P74a, bracket the sum of pressure losses at density 1.2 kg/m³. Require exact reversal, so the two signed lower bounds together enforce relative error at most 1e−10. Check all 24 combinations of opening, loss and signed drop. Positive loss must improve on the zero-loss law at every opening and pressure. Blade motion and bore loading are outside this check.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Use the archived bracketed pressure-loss roots at both signs and the no-loss Bernoulli reference for each opening.",
   "steps": [
     {
       "do": "reed_flow",
@@ -17,15 +19,22 @@
         "loss_per_m4": 0.0
       },
       "expect": {
-        "forward_m3_s": {
-          "gte": 2.2360679772761826e-05
-        },
-        "reverse_m3_s": {
-          "gte": -2.2360679777233966e-05
-        },
-        "symmetry_error_m3_s": {
-          "eq": 0
-        }
+        "forward_m3_s": {"gte": 2.236067977276183e-05},
+        "reverse_m3_s": {"gte": -2.2360679777233966e-05},
+        "symmetry_error_m3_s": {"eq": 0}
+      }
+    },
+    {
+      "do": "reed_flow",
+      "with": {
+        "area_m2": 1e-06,
+        "drop_pa": 1200,
+        "loss_per_m4": 0.0
+      },
+      "expect": {
+        "forward_m3_s": {"gte": 4.472135954552366e-05},
+        "reverse_m3_s": {"gte": -4.472135955446793e-05},
+        "symmetry_error_m3_s": {"eq": 0}
       }
     },
     {
@@ -36,15 +45,35 @@
         "loss_per_m4": 400000000000.0
       },
       "expect": {
-        "forward_m3_s": {
-          "gte": 1.8898223648571536e-05
-        },
-        "reverse_m3_s": {
-          "gte": -1.8898223652351184e-05
-        },
-        "symmetry_error_m3_s": {
-          "eq": 0
-        }
+        "forward_m3_s": {"gte": 1.8898223648571536e-05},
+        "reverse_m3_s": {"gte": -1.889822365235118e-05},
+        "symmetry_error_m3_s": {"eq": 0}
+      }
+    },
+    {
+      "do": "reed_flow",
+      "with": {
+        "area_m2": 1e-06,
+        "drop_pa": 1200,
+        "loss_per_m4": 400000000000.0
+      },
+      "expect": {
+        "forward_m3_s": {"gte": 3.779644729714307e-05},
+        "reverse_m3_s": {"gte": -3.779644730470236e-05},
+        "symmetry_error_m3_s": {"eq": 0}
+      }
+    },
+    {
+      "do": "reed_flow",
+      "with": {
+        "area_m2": 5.5e-07,
+        "drop_pa": 300,
+        "loss_per_m4": 0.0
+      },
+      "expect": {
+        "forward_m3_s": {"gte": 1.2298373875019006e-05},
+        "reverse_m3_s": {"gte": -1.2298373877478681e-05},
+        "symmetry_error_m3_s": {"eq": 0}
       }
     },
     {
@@ -55,15 +84,22 @@
         "loss_per_m4": 0.0
       },
       "expect": {
-        "forward_m3_s": {
-          "gte": 2.459674775003801e-05
-        },
-        "reverse_m3_s": {
-          "gte": -2.4596747754957365e-05
-        },
-        "symmetry_error_m3_s": {
-          "eq": 0
-        }
+        "forward_m3_s": {"gte": 2.459674775003801e-05},
+        "reverse_m3_s": {"gte": -2.4596747754957362e-05},
+        "symmetry_error_m3_s": {"eq": 0}
+      }
+    },
+    {
+      "do": "reed_flow",
+      "with": {
+        "area_m2": 5.5e-07,
+        "drop_pa": 300,
+        "loss_per_m4": 400000000000.0
+      },
+      "expect": {
+        "forward_m3_s": {"gte": 1.1615686583965003e-05},
+        "reverse_m3_s": {"gte": -1.161568658628814e-05},
+        "symmetry_error_m3_s": {"eq": 0}
       }
     },
     {
@@ -74,15 +110,9 @@
         "loss_per_m4": 400000000000.0
       },
       "expect": {
-        "forward_m3_s": {
-          "gte": 2.3231373167930006e-05
-        },
-        "reverse_m3_s": {
-          "gte": -2.3231373172576284e-05
-        },
-        "symmetry_error_m3_s": {
-          "eq": 0
-        }
+        "forward_m3_s": {"gte": 2.3231373167930006e-05},
+        "reverse_m3_s": {"gte": -2.323137317257628e-05},
+        "symmetry_error_m3_s": {"eq": 0}
       }
     },
     {
@@ -93,15 +123,22 @@
         "loss_per_m4": 0.0
       },
       "expect": {
-        "forward_m3_s": {
-          "gte": 3.577708763641892e-05
-        },
-        "reverse_m3_s": {
-          "gte": -3.577708764357435e-05
-        },
-        "symmetry_error_m3_s": {
-          "eq": 0
-        }
+        "forward_m3_s": {"gte": 3.577708763641892e-05},
+        "reverse_m3_s": {"gte": -3.5777087643574344e-05},
+        "symmetry_error_m3_s": {"eq": 0}
+      }
+    },
+    {
+      "do": "reed_flow",
+      "with": {
+        "area_m2": 1.6e-06,
+        "drop_pa": 1200,
+        "loss_per_m4": 0.0
+      },
+      "expect": {
+        "forward_m3_s": {"gte": 7.155417527283784e-05},
+        "reverse_m3_s": {"gte": -7.155417528714869e-05},
+        "symmetry_error_m3_s": {"eq": 0}
       }
     },
     {
@@ -112,15 +149,22 @@
         "loss_per_m4": 400000000000.0
       },
       "expect": {
-        "forward_m3_s": {
-          "gte": 2.5147784535962475e-05
-        },
-        "reverse_m3_s": {
-          "gte": -2.514778454099204e-05
-        },
-        "symmetry_error_m3_s": {
-          "eq": 0
-        }
+        "forward_m3_s": {"gte": 2.514778453596248e-05},
+        "reverse_m3_s": {"gte": -2.514778454099204e-05},
+        "symmetry_error_m3_s": {"eq": 0}
+      }
+    },
+    {
+      "do": "reed_flow",
+      "with": {
+        "area_m2": 1.6e-06,
+        "drop_pa": 1200,
+        "loss_per_m4": 400000000000.0
+      },
+      "expect": {
+        "forward_m3_s": {"gte": 5.029556907192496e-05},
+        "reverse_m3_s": {"gte": -5.029556908198408e-05},
+        "symmetry_error_m3_s": {"eq": 0}
       }
     }
   ]

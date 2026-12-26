@@ -10,7 +10,7 @@
     "src/submediant/luthier_contact.py"
   ],
   "control": "Use the frozen HIT01 continuous moving-wire targets at −0.4 and +0.4 m/s. Compare the same fresh strike with both targets at each pitch.",
-  "validation": "Require fresh impulse within 5e−11 N·s of the published HIT01 resting-wire baseline, more than 2% relative error against every negative-velocity target and more than 1% against each positive-velocity target. This documents the limitation of the reset control. The moving-wire intervention remains archived.",
+  "validation": "Require fresh impulse within 5e−11 N·s of the published HIT01 resting-wire baseline, more than 2% relative error against every negative-velocity target and more than 1% against each positive-velocity target. This documents the limitation of the reset control. The separate moving-wire story checks the intervention.",
   "steps": [
     {
       "do": "hammer_reset",

@@ -1,0 +1,129 @@
+{
+  "id": "taloneth_velum_flow",
+  "archive": "luthier2_tract",
+  "persona": "taloneth",
+  "title": "Follow the missing frequency as a side cavity opens",
+  "description": "Taloneth wants to model how a player can change the color of a sustained drone by opening the passage between the mouth and the nasal cavity. A narrow connecting passage diverts air away from the outlet at certain frequencies. He varies the opening while keeping the incoming flow the same, then repeats the comparison with a longer outlet. This lets him check whether the change comes from the side cavity even when the drone tube stays fixed.",
+  "implementation": "BoreSolver.outlet_flow propagates pressure and flow through two cylinders. SideCavity adds a 55 cm³ compliance, 12 mm neck and resistance of one two-hundredth of the characteristic impedance. Terminate the outlet at one third of that impedance.",
+  "control": "Solve four nodal pressures independently. Disconnect the side branch to recover the analytical plain tube and retain its minimum even at the edge of the measured band.",
+  "validation": "Across twelve cases on a quarter-hertz grid from 150.125 to 819.875 Hz require relative complex L2 errors at most 1e−9. For each geometry verify the three increasing interior minima against the archived AIR07 bins in millihertz, within 0.25 Hz of the nodal solution and closer than the disconnected prediction. This is a passive duct comparison without player anatomy.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "cavity_flow",
+      "with": {
+        "inlet_m": 0.075,
+        "outlet_m": 0.095,
+        "areas_mm2": [
+          15,
+          45,
+          95
+        ],
+        "radius_m": 0.008,
+        "volume_m3": 5.5e-05,
+        "neck_m": 0.012
+      },
+      "expect": {
+        "complex_error": {
+          "lte": 1e-09
+        },
+        "closed_error": {
+          "lte": 1e-09
+        },
+        "notch_error_hz": {
+          "lte": 0.25
+        },
+        "notches_millihz": {
+          "eq": "261125,452125,656875"
+        },
+        "min_gain_hz": {
+          "gt": 0
+        },
+        "interior": {
+          "eq": true
+        },
+        "rising": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "cavity_flow",
+      "with": {
+        "inlet_m": 0.075,
+        "outlet_m": 0.43,
+        "areas_mm2": [
+          15,
+          45,
+          95
+        ],
+        "radius_m": 0.008,
+        "volume_m3": 5.5e-05,
+        "neck_m": 0.012
+      },
+      "expect": {
+        "complex_error": {
+          "lte": 1e-09
+        },
+        "closed_error": {
+          "lte": 1e-09
+        },
+        "notch_error_hz": {
+          "lte": 0.25
+        },
+        "notches_millihz": {
+          "eq": "261125,452125,656625"
+        },
+        "min_gain_hz": {
+          "gt": 0
+        },
+        "interior": {
+          "eq": true
+        },
+        "rising": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "cavity_flow",
+      "with": {
+        "inlet_m": 0.105,
+        "outlet_m": 0.43,
+        "areas_mm2": [
+          15,
+          45,
+          95
+        ],
+        "radius_m": 0.008,
+        "volume_m3": 5.5e-05,
+        "neck_m": 0.012
+      },
+      "expect": {
+        "complex_error": {
+          "lte": 1e-09
+        },
+        "closed_error": {
+          "lte": 1e-09
+        },
+        "notch_error_hz": {
+          "lte": 0.25
+        },
+        "notches_millihz": {
+          "eq": "260875,452125,656375"
+        },
+        "min_gain_hz": {
+          "gt": 0
+        },
+        "interior": {
+          "eq": true
+        },
+        "rising": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

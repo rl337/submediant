@@ -1,0 +1,37 @@
+{
+  "id": "taloneth_signed_aim",
+  "archive": "luthier2_offset",
+  "persona": "taloneth",
+  "title": "Separate flute aim from the shape of the air response",
+  "description": "Taloneth is adjusting a virtual flute whose air jet may be aimed to one side of the edge. The pressure response can also change when the model uses a different curve for strong deflections. He moves the jet equally far in both directions and checks whether he can recover the original aim when he knows which curve and scale were used. Otherwise a change of curve could be mistaken for a change in the player’s technique.",
+  "implementation": "PressureLine launches ±0.5 through JetAperture at scales 0.5 and 1, offsets −0.2, 0 and 0.2, with tanh or cubic response and bypass or coefficient 0.4. Recover the offset from each pair using the known scale and law.",
+  "control": "Compare with logistic differences and the expanded cubic polynomial. The fixed centered tanh response at unit scale must lose on worst signed error.",
+  "validation": "Check 24 settings to 1e−10 for signed pressure, recovered offset and reversal of the even component. Require a zero even component at center, opposite sign to the offset elsewhere and centered law separation above 0.001 at unit scale. Static calibration only.",
+  "sources": [
+    "src/submediant/wind_excitation.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "signed_deflections",
+      "expect": {
+        "cases": {
+          "eq": 24
+        },
+        "pair_error": {
+          "lte": 1e-10
+        },
+        "bias_error": {
+          "lte": 1e-10
+        },
+        "improvement": {
+          "gt": 0
+        },
+        "separation": {
+          "gt": 0.001
+        }
+      },
+      "with": {}
+    }
+  ]
+}

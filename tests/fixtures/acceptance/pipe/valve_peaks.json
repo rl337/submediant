@@ -3,33 +3,148 @@
   "archive": "luthier2_peak",
   "persona": "taloneth",
   "title": "Resolve resonances between two equal bins",
-  "description": "Taloneth is checking the tuning of a brass instrument whose valve sends air through a longer tube. A resonance can fall midway between two measured frequencies, making two equally strong readings look like two notes or shifting the apparent pitch. He estimates the first three peaks on both routes using neighboring readings and compares them with the pitches predicted from tube length. This helps him decide whether a small tuning discrepancy comes from the instrument or the measurement.",
-  "implementation": "BoreSolver.impedance sweeps the two isolated routes with foot resistance one ninth of the tube impedance. The observer retains each maximum once and interpolates the neighboring magnitudes with a parabola.",
-  "control": "At 344 m/s a single route resonates at odd multiples of 86 divided by its length in metres. Shift the estimates by 0.02 Hz to check that the same limit catches a biased readout.",
-  "validation": "Require worst error below 0.005 Hz before bias and above 0.015 Hz with bias. Require raw error above 0.24 Hz, normalized peaks above 8.9 and three or one adjacent ties within 1e−10. This revisits RE03 endpoints only. AIR04 remains refuted.",
+  "description": "Taloneth is checking the tuning of a brass instrument whose valve sends air through a longer tube. A resonance can fall midway between two measured frequencies, making two equally strong readings look like two notes or shifting the apparent pitch. He estimates the first three peaks on both routes using neighboring readings and compares them with the pitches predicted from tube length. This helps him decide whether a small tuning discrepancy comes from the instrument or the measurement. He also checks that two independent ways of computing the pressure wave agree throughout the valve movement.",
+  "implementation": "BoreSolver.impedance sweeps the two isolated routes with foot resistance one ninth of the tube impedance. ResonancePeaks retains each maximum once and interpolates the neighboring magnitudes with a parabola. ValveScattering supplies all 101 stationary openings on the 0.5 Hz grid. Compare each against a four-node flow balance.",
+  "control": "At 344 m/s a single route resonates at odd multiples of 86 divided by its length in metres. Shift the estimates by 0.02 Hz to check that the same limit catches a biased readout. Verify the pinned AIR04 paired and RE03 baseline reports. All 101 response hashes must agree between them. Save both live spectra before estimating peaks and reject any change to their bytes.",
+  "validation": "Require worst error below 0.005 Hz before bias and above 0.015 Hz with bias. Require raw error above 0.24 Hz, normalized peaks above 8.9 and three or one adjacent ties within 1e−10. Beat both archived endpoint errors. Across 303 interpolated peaks require solver differences below 0.001 Hz, complex error within 1e−8 and normalized power residual within 1e−9. Require matching strict peaks at all 99 interior openings and retain both archived endpoint failures. AIR04 remains refuted.",
   "sources": [
-    "src/submediant/wind_acoustics.py"
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/wind_valve.py"
   ],
   "steps": [
     {
       "do": "endpoint_modes",
-      "with": {"lengths_m": [0.31, 0.2, 0.49], "radius_m": 0.006, "grid_hz": [20.25, 1000, 0.5], "reference_hz": [86.0, 258.0, 430.0], "offset_hz": 0},
-      "expect": {"error_hz": {"lt": 0.005}, "bin_error_hz": {"gt": 0.24}, "peak_gain": {"gt": 8.9}, "tied_pairs": {"eq": 3}}
+      "with": {
+        "lengths_m": [
+          0.31,
+          0.2,
+          0.49
+        ],
+        "radius_m": 0.006,
+        "grid_hz": [
+          20.25,
+          1000,
+          0.5
+        ],
+        "reference_hz": [
+          86.0,
+          258.0,
+          430.0
+        ],
+        "offset_hz": 0
+      },
+      "expect": {
+        "error_hz": {"lt": 0.005},
+        "bin_error_hz": {"gt": 0.24},
+        "peak_gain": {"gt": 8.9},
+        "tied_pairs": {"eq": 3}
+      }
     },
     {
       "do": "endpoint_modes",
-      "with": {"lengths_m": [0.31, 0.2, 0.49], "radius_m": 0.006, "grid_hz": [20.25, 1000, 0.5], "reference_hz": [86.0, 258.0, 430.0], "offset_hz": 0.02},
-      "expect": {"error_hz": {"gt": 0.015}, "bin_error_hz": {"gt": 0.24}, "peak_gain": {"gt": 8.9}, "tied_pairs": {"eq": 3}}
+      "with": {
+        "lengths_m": [
+          0.31,
+          0.2,
+          0.49
+        ],
+        "radius_m": 0.006,
+        "grid_hz": [
+          20.25,
+          1000,
+          0.5
+        ],
+        "reference_hz": [
+          86.0,
+          258.0,
+          430.0
+        ],
+        "offset_hz": 0.02
+      },
+      "expect": {
+        "error_hz": {"gt": 0.015},
+        "bin_error_hz": {"gt": 0.24},
+        "peak_gain": {"gt": 8.9},
+        "tied_pairs": {"eq": 3}
+      }
     },
     {
       "do": "endpoint_modes",
-      "with": {"lengths_m": [0.31, 0.4, 0.49], "radius_m": 0.006, "grid_hz": [20.25, 1000, 0.5], "reference_hz": [71.66666666666666, 214.99999999999997, 358.33333333333326], "offset_hz": 0},
-      "expect": {"error_hz": {"lt": 0.005}, "bin_error_hz": {"gt": 0.24}, "peak_gain": {"gt": 8.9}, "tied_pairs": {"eq": 1}}
+      "with": {
+        "lengths_m": [
+          0.31,
+          0.4,
+          0.49
+        ],
+        "radius_m": 0.006,
+        "grid_hz": [
+          20.25,
+          1000,
+          0.5
+        ],
+        "reference_hz": [
+          71.66666666666666,
+          214.99999999999997,
+          358.33333333333326
+        ],
+        "offset_hz": 0
+      },
+      "expect": {
+        "error_hz": {"lt": 0.005},
+        "bin_error_hz": {"gt": 0.24},
+        "peak_gain": {"gt": 8.9},
+        "tied_pairs": {"eq": 1}
+      }
     },
     {
       "do": "endpoint_modes",
-      "with": {"lengths_m": [0.31, 0.4, 0.49], "radius_m": 0.006, "grid_hz": [20.25, 1000, 0.5], "reference_hz": [71.66666666666666, 214.99999999999997, 358.33333333333326], "offset_hz": 0.02},
-      "expect": {"error_hz": {"gt": 0.015}, "bin_error_hz": {"gt": 0.24}, "peak_gain": {"gt": 8.9}, "tied_pairs": {"eq": 1}}
+      "with": {
+        "lengths_m": [
+          0.31,
+          0.4,
+          0.49
+        ],
+        "radius_m": 0.006,
+        "grid_hz": [
+          20.25,
+          1000,
+          0.5
+        ],
+        "reference_hz": [
+          71.66666666666666,
+          214.99999999999997,
+          358.33333333333326
+        ],
+        "offset_hz": 0.02
+      },
+      "expect": {
+        "error_hz": {"gt": 0.015},
+        "bin_error_hz": {"gt": 0.24},
+        "peak_gain": {"gt": 8.9},
+        "tied_pairs": {"eq": 1}
+      }
+    },
+    {
+      "do": "valve_sweep",
+      "with": {
+        "refined": true
+      },
+      "expect": {
+        "power_error": {"lte": 1e-09},
+        "control_loss": {"eq": 1.0},
+        "differential_error": {"lte": 1e-09},
+        "complex_error": {"lte": 1e-08},
+        "endpoint_l2": {"lte": 1e-09},
+        "interior_strict": {"eq": 99},
+        "archived_failures": {"eq": "0,100"},
+        "control_mae": {"gt": 0},
+        "matched_hashes": {"eq": 101},
+        "preserved": {"eq": 101},
+        "pair_error": {"lt": 0.001},
+        "endpoint_error": {"lt": 0.005},
+        "improved": {"eq": 2},
+        "offset_error": {"gte": 0.005}
+      }
     }
   ]
 }

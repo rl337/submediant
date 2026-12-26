@@ -1,0 +1,26 @@
+{
+  "id": "taloneth_plan_accent",
+  "archive": "luthier2_sticking",
+  "persona": "taloneth",
+  "title": "Leave enough lift for the last accent",
+  "description": "Taloneth is checking an eight-hit drum fill that ends with a strong accent. If a drummer uses the same hand too recently, that hand has little time to lift the stick for the louder final note. Choosing a hand that works for the next hit alone can leave the accent underprepared. He keeps the first hand fixed, varies the tempo and allows later hits to change hands. He wants to preserve the preferred pattern whenever it leaves enough room for the accent and to flag passages where neither hand can meet every demand.",
+  "implementation": "StickPreparation.plan keeps one best prefix for each pair of last hand contacts. LiftLimits allows 40 ms of recovery and a symmetric ascent and descent at 2 mm/ms up to 150 mm. Require 30 mm for ordinary hits and 130 mm for the last one.",
+  "control": "Enumerate 128 choices of left and right hands per phrase. Minimize misses, maximize final height, minimize deviations from the preferred pattern and break ties alphabetically. Compare with choosing the preferred hand whenever it meets the next demand.",
+  "validation": "Match all 18 optimal paths across three patterns and six gaps. Reduce total misses from six to three without increasing any individual count. Gain 500 mm of final preparation summed over all phrases. These synthetic strokes exclude horizontal travel, pedal work and rebound.",
+  "sources": ["src/submediant/player_reach.py"],
+  "steps": [
+    {
+      "do": "prepare_sticks",
+      "with": {
+        "preferences": ["RLRLRLRL", "RRLLRRLL", "RLRRLRLL"],
+        "gaps_ms": [60, 75, 90, 110, 140, 180],
+        "recovery_ms": 40, "speed_mm_ms": 2, "cap_mm": 150,
+        "ordinary_mm": 30, "accent_mm": 130
+      },
+      "expect": {
+        "cases": {"eq": 18}, "matches": {"eq": 18}, "greedy_misses": {"eq": 6},
+        "misses": {"eq": 3}, "worse": {"eq": 0}, "gain_mm": {"eq": 500}
+      }
+    }
+  ]
+}

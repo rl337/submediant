@@ -1,0 +1,27 @@
+{
+  "id": "taloneth_pad_nodes",
+  "archive": "luthier2_piano_scale",
+  "persona": "taloneth",
+  "title": "Locate a damper that can stop the fourth vibration",
+  "description": "Taloneth is checking why a piano note keeps a high ringing tone when a player partly releases the pedal. A felt pad may sit where that vibration barely moves. He holds pedal depth fixed and moves the pad to three locations to tell a placement problem from a change in the wire itself.",
+  "implementation": "BridgeSolver advances four coupled 3 g coordinates for 1200 frames at 24 kHz under the half-pedal resistance. Test positions 1/2, 1/4 and 1/8 independently of bending and axial return.",
+  "control": "Compare launch-mode energy decay against a uniform scalar envelope and a DOP853 pad reference with step ceilings of 250 and 125 µs.",
+  "validation": "Require refinement below 0.001 per second, relative rate errors within 5% and lower mean absolute error at every position. Fourth-mode rates at the two nodes must agree within 1e−6 per second and decay fastest at 1/8. The pad, bending and axial checks run separately.",
+  "sources": [
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/piano_action.py"
+  ],
+  "steps": [
+    {
+      "do": "pad_location",
+      "with": {},
+      "expect": {
+        "refinement": {"lt": 0.001},
+        "relative": {"lte": 0.05},
+        "reduction": {"gt": 0},
+        "node_spread": {"lt": 1e-06},
+        "fastest": {"eq": true}
+      }
+    }
+  ]
+}

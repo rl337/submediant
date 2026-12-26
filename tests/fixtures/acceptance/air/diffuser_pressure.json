@@ -1,0 +1,99 @@
+{
+  "id": "taloneth_diffuser_pressure",
+  "archive": "luthier2_reed_geometry",
+  "persona": "taloneth",
+  "title": "Distinguish pressure recovery from a gain in energy",
+  "description": "Taloneth sees a higher pressure farther along the widening passage of a virtual reed instrument. He wants to know whether the model is creating energy or the air is simply slowing down. He compares pressure readings at five positions for two flow rates, first with a smooth lossless passage and then with resistance. He needs a way to identify real losses before using pressure readings to tune the instrument.",
+  "implementation": "ReedSolver.diffuser returns static pressure rise and total pressure loss in a passage whose radius increases linearly from 1 to 2 mm. Impose steady flows of 20 and 40 cm³/s. Compare zero and 0.6 local dynamic heads of loss per unit fractional length.",
+  "sources": [
+    "src/submediant/wind_acoustics.py"
+  ],
+  "control": "Integrate the static pressure gradient and total loss independently. Treating a static rise as a negative loss must give a worse estimate at all four nonzero taps on each branch.",
+  "validation": "Across 20 taps match both pressures within 1e−9 Pa. Require increasing static pressure in every case, increasing total loss with resistance and loss within 1e−9 Pa of zero otherwise. No transient flow or measured bore is involved.",
+  "steps": [
+    {
+      "do": "diffuser_taps",
+      "with": {
+        "flow_m3_s": 2e-05,
+        "loss": 0.0,
+        "taps": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "expect": {
+        "pressure_error_pa": {"lte": 1e-09},
+        "improved": {"eq": 4},
+        "static_rises": {"eq": true},
+        "loss_rises": {"eq": false},
+        "peak_loss_pa": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "diffuser_taps",
+      "with": {
+        "flow_m3_s": 2e-05,
+        "loss": 0.6,
+        "taps": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "expect": {
+        "pressure_error_pa": {"lte": 1e-09},
+        "improved": {"eq": 4},
+        "static_rises": {"eq": true},
+        "loss_rises": {"eq": true},
+        "peak_loss_pa": {"gt": 0}
+      }
+    },
+    {
+      "do": "diffuser_taps",
+      "with": {
+        "flow_m3_s": 4e-05,
+        "loss": 0.0,
+        "taps": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "expect": {
+        "pressure_error_pa": {"lte": 1e-09},
+        "improved": {"eq": 4},
+        "static_rises": {"eq": true},
+        "loss_rises": {"eq": false},
+        "peak_loss_pa": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "diffuser_taps",
+      "with": {
+        "flow_m3_s": 4e-05,
+        "loss": 0.6,
+        "taps": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ]
+      },
+      "expect": {
+        "pressure_error_pa": {"lte": 1e-09},
+        "improved": {"eq": 4},
+        "static_rises": {"eq": true},
+        "loss_rises": {"eq": true},
+        "peak_loss_pa": {"gt": 0}
+      }
+    }
+  ]
+}

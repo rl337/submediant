@@ -1,0 +1,38 @@
+{
+  "id": "taloneth_core_loss",
+  "archive": "luthier2_piano_scale",
+  "persona": "taloneth",
+  "title": "Compare the ringing of piano wires with different cores",
+  "description": "Taloneth is investigating why the high vibrations of two equally tuned piano strings fade at different rates. Changing the core alters how much energy goes into bending. He holds the total mass fixed and checks whether the added loss explains faster fading on thicker cores while preserving the expected pitch of every vibration.",
+  "implementation": "WireMechanics.partials adds a bending loss tangent of 0.002 to the first eight modes of a 1.65 m wire at 55 Hz and 25 g/m. Compare radii 0.45, 0.60 and 0.75 mm. The original decay law uses 8 s to fall 60 dB and slope 0.001.",
+  "control": "Compare with 65,536 and 131,072-cell difference operators and the original decay without bending. Check the five REF09 citation mappings in the archived evidence. Primary texts, measurements and reuse rights remain unverified.",
+  "validation": "Require all five mappings. For each radius bound mesh changes and errors below 0.0001 cent and 1e−5 per second. Keep tuning within 1e−8 cent, density within 1e−12 kg/m and frequencies identical after adding loss. Improve every maximum decay error. Eighth partial stretch and added loss must increase with radius.",
+  "sources": [
+    "src/submediant/wire_mechanics.py",
+    "src/submediant/piano_string_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "source_mapping",
+      "with": {},
+      "expect": {
+        "mapped": {"eq": 5}
+      }
+    },
+    {
+      "do": "core_losses",
+      "with": {},
+      "expect": {
+        "grid_cents": {"lt": 0.0001},
+        "grid_loss": {"lt": 1e-05},
+        "pitch": {"lt": 0.0001},
+        "anchor": {"lt": 1e-08},
+        "density": {"lt": 1e-12},
+        "loss": {"lt": 1e-05},
+        "improved": {"eq": true},
+        "unchanged": {"eq": true},
+        "increasing": {"eq": true}
+      }
+    }
+  ]
+}

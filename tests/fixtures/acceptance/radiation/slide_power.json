@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_slide_power",
+  "archive": "luthier2_valve",
+  "persona": "taloneth",
+  "title": "Account for energy returning through a partly open valve",
+  "description": "Taloneth is testing a virtual brass instrument while the player presses a valve. The air column can split between the ordinary tube and a longer slide. Waves coming back from the two branches may cancel at the join. Simply blending the two sounds can then make energy vanish. He tracks how much returns along the branches and checks which resonances the player would encounter as the valve opens.",
+  "implementation": "ValveScattering.junction returns the branch waves. ValveScattering.impedance sums repeated returns for a 310 mm lead, 200 and 400 mm branches and a 490 mm tail of radius 6 mm. Sweep 101 area fractions and four incident pairs. Use 1960 frequencies from 20.25 to 999.75 Hz at 0.5 Hz intervals.",
+  "sources": [
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/wind_valve.py"
+  ],
+  "control": "Compare with a four-pressure nodal solve and an area-weighted blend of straight tubes from BoreSolver. The blend loses all power for opposite equal pressures at half travel. Require the joint solution to send the missing differential power back. Check exact peak decisions at the tied endpoints in the pinned Linux report because roundoff changes strict ties.",
+  "validation": "Match all 99 interior sets of three strict peaks, improving on positive mean error for the blend. Keep normalized power errors within 1e−9, relative complex errors within 1e−8 and endpoint cylinder errors within 1e−9. Verify all 101 archived hashes carry into RE03 and preserve the live responses. The two archived endpoint mismatches keep AIR04 refuted. The model describes static openings only.",
+  "steps": [
+    {
+      "do": "valve_sweep",
+      "with": {
+        "refined": false
+      },
+      "expect": {
+        "power_error": {"lte": 1e-09},
+        "control_loss": {"eq": 1.0},
+        "differential_error": {"lte": 1e-09},
+        "complex_error": {"lte": 1e-08},
+        "endpoint_l2": {"lte": 1e-09},
+        "interior_strict": {"eq": 99},
+        "archived_failures": {"eq": "0,100"},
+        "control_mae": {"gt": 0},
+        "matched_hashes": {"eq": 101},
+        "preserved": {"eq": 101}
+      }
+    }
+  ]
+}

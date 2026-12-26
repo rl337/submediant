@@ -1,0 +1,85 @@
+{
+  "id": "taloneth_board_impact",
+  "archive": "luthier2_collision",
+  "persona": "taloneth",
+  "title": "Check the energy lost when a bass string hits the fingerboard",
+  "description": "Taloneth is adjusting a virtual bass for quiet notes and hard plucks. A string that just clears the fingerboard should keep ringing, while a harder pluck can strike the board and lose energy. He compares a fixed clearance with a board moving away from the string to see when a small movement prevents the impact and how much energy remains after a stronger hit.",
+  "implementation": "BoardContact integrates a 12 g partial at a damped frequency of 55 Hz with loss 1.5 per second for 80 ms. Fingerboard applies a repulsive compression force with additional loss on approach. Release each of seven amplitudes against a 1 mm gap, fixed or retreating at 5 mm/s.",
+  "control": "Find the first crossing of the free damped orbit and the moving gap by bracketing on the first lobe. Compare with free position and energy, then double the integration rate from 48 to 96 kHz.",
+  "validation": "Require four fixed and three retreating impacts within one 24 kHz frame, positive impulse and reduced energy. No tensile force. Free trajectories must stay within 1e−8 of initial energy and displacement scales. Require energy refinement below 1e−5 of initial energy. At 2 mm the additional losses round to 37.17% and 29.51% respectively. This is a single mode.",
+  "sources": [
+    "src/submediant/board_contact.py"
+  ],
+  "steps": [
+    {
+      "do": "board_motion",
+      "with": {
+        "retreat_m_s": 0,
+        "releases_mm": [
+          0.5,
+          0.95,
+          1,
+          1.03,
+          1.12,
+          1.5,
+          2
+        ]
+      },
+      "expect": {
+        "hits": {
+          "eq": 4
+        },
+        "free": {
+          "eq": 3
+        },
+        "refinement": {
+          "lt": 1e-05
+        },
+        "timing_frames": {
+          "lte": 1
+        },
+        "free_error": {
+          "lt": 1e-08
+        },
+        "loss_basis_points": {
+          "eq": 3717
+        }
+      }
+    },
+    {
+      "do": "board_motion",
+      "with": {
+        "retreat_m_s": 0.005,
+        "releases_mm": [
+          0.5,
+          0.95,
+          1,
+          1.03,
+          1.12,
+          1.5,
+          2
+        ]
+      },
+      "expect": {
+        "hits": {
+          "eq": 3
+        },
+        "free": {
+          "eq": 4
+        },
+        "refinement": {
+          "lt": 1e-05
+        },
+        "timing_frames": {
+          "lte": 1
+        },
+        "free_error": {
+          "lt": 1e-08
+        },
+        "loss_basis_points": {
+          "eq": 2951
+        }
+      }
+    }
+  ]
+}

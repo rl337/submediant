@@ -1,0 +1,98 @@
+{
+  "id": "taloneth_pressure_marks",
+  "persona": "taloneth",
+  "archive": "luthier2_defect",
+  "title": "Stop a lifted stylus from triggering surface marks",
+  "description": "Taloneth is testing a virtual record player. A scratch should return when the same part of the record passes under the stylus. A timer can produce clicks even while the record is stopped, and a position tracker alone can trigger them while the stylus is lifted. He lowers the stylus, doubles the speed, pauses and reverses the record, then lifts the stylus to check which scratches should still register.",
+  "implementation": "SurfaceTravel.engaged updates the pressure latch before each signed move at 24 kHz. Pressure rises and falls over 1000 frames with thresholds of 0.6 and 0.4. SmoothSwitch blends a unit contrast over 480 frames.",
+  "control": "Intersect each constant-speed segment with marks spaced 1200 µm apart, admitting only frames 600 through 11599. A constant travel clock fires twice during the stop on each surface. An abrupt unit switch jumps by one.",
+  "validation": "At both seeded offsets require nine crossings within one frame, exact positions and directions, no stopped events and pressure changes at 600 and 11600. Require identical results across blocks of 1, 127, 512 and 12000 frames. Check a monotone switch with exact endpoints and maximum step at most 0.004 full scale. No wear or sound synthesis is inferred.",
+  "sources": [
+    "src/submediant/luthier_acoustic_models.py",
+    "src/submediant/luthier_fault.py"
+  ],
+  "steps": [
+    {
+      "do": "surface_pressure",
+      "with": {
+        "seed": 17,
+        "blocks": [
+          1,
+          127,
+          512,
+          12000
+        ]
+      },
+      "expect": {
+        "offset": {
+          "eq": 840
+        },
+        "changes": {
+          "eq": "600,11600"
+        },
+        "events": {
+          "eq": 9
+        },
+        "clock_at_rest": {
+          "eq": 2
+        },
+        "error_frames": {
+          "lte": 1
+        },
+        "partitions_match": {
+          "eq": true
+        },
+        "peak_fs": {
+          "lte": 0.004
+        },
+        "monotone": {
+          "eq": true
+        },
+        "endpoints": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "surface_pressure",
+      "with": {
+        "seed": 41,
+        "blocks": [
+          1,
+          127,
+          512,
+          12000
+        ]
+      },
+      "expect": {
+        "offset": {
+          "eq": 764
+        },
+        "changes": {
+          "eq": "600,11600"
+        },
+        "events": {
+          "eq": 9
+        },
+        "clock_at_rest": {
+          "eq": 2
+        },
+        "error_frames": {
+          "lte": 1
+        },
+        "partitions_match": {
+          "eq": true
+        },
+        "peak_fs": {
+          "lte": 0.004
+        },
+        "monotone": {
+          "eq": true
+        },
+        "endpoints": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

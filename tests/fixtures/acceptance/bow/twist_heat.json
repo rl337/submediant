@@ -1,0 +1,74 @@
+{
+  "id": "taloneth_twist_heat",
+  "persona": "taloneth",
+  "archive": "luthier2_cold",
+  "title": "Measure the effect of string twist at equal bow temperature",
+  "description": "Taloneth is checking why a bow reversal feels different after a short pause. A string can twist under the bow, and the sticky coating on the hair can cool while the bow is lifted. Either effect can change when the hair starts slipping. He gives both strings the same starting heat, then compares a short and a long pause with heating switched on and off. He also checks the work done by each stroke so a change in force cannot masquerade as better timing.",
+  "implementation": "BowSessions resolves RosinContact and ExponentialRosin at 24 kHz. Interpolate the force crossing for each of 16 S01 cases with the archived heat of the untwisted counterpart. Separately warm each candidate for 400 ms before lifting for 10 or 480 ms and reversing at 0.09 or 0.14 m/s.",
+  "control": "Check the pinned S01 input from dec7828. Solve the continuous sticking force and cooling friction limit independently. Compare both heating groups against implicit stepping with an error sum above 1e−6 frame. Keep the original whole-frame result inconclusive.",
+  "validation": "Require positive delay with twist and at least halve summed torsion error in each heating group. Keep each error within 0.01 frame, untwisted movement within 1e−8 frame, work change within 2% and cooling error within 1e−10. A longer rest must delay slip by at least one frame with heating and change timing by at most 1e−8 frame without it. These are prescribed synthetic reversals.",
+  "sources": [
+    "src/submediant/luthier_equipment.py",
+    "src/submediant/luthier_rosin.py"
+  ],
+  "steps": [
+    {
+      "do": "matched_cooling",
+      "with": {
+        "heat_gain": 0
+      },
+      "expect": {
+        "cases": {
+          "eq": 8
+        },
+        "delay_frames": {
+          "gt": 0
+        },
+        "error_ratio": {
+          "lte": 0.5
+        },
+        "change_frames": {
+          "lte": 1e-08
+        },
+        "work_change": {
+          "lte": 0.02
+        },
+        "cooling_error": {
+          "lte": 1e-10
+        },
+        "max_shift": {
+          "lte": 1e-08
+        }
+      }
+    },
+    {
+      "do": "matched_cooling",
+      "with": {
+        "heat_gain": 6
+      },
+      "expect": {
+        "cases": {
+          "eq": 8
+        },
+        "delay_frames": {
+          "gt": 0
+        },
+        "error_ratio": {
+          "lte": 0.5
+        },
+        "change_frames": {
+          "lte": 1e-08
+        },
+        "work_change": {
+          "lte": 0.02
+        },
+        "cooling_error": {
+          "lte": 1e-10
+        },
+        "minimum_shift": {
+          "gte": 1
+        }
+      }
+    }
+  ]
+}

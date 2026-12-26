@@ -1,0 +1,124 @@
+{
+  "id": "taloneth_growing_attacks",
+  "archive": "luthier2_onset",
+  "persona": "taloneth",
+  "title": "Distinguish a growing vibration from a timely entrance",
+  "description": "Taloneth is planning an entrance for a reed or brass player. The air pressure inside the instrument can begin growing yet still be too weak to establish a note before the next beat. He varies blowing pressure and the initial disturbance, listening through the same short interval in each case. He wants to know how often a promising growth estimate would leave a gap in the part.",
+  "implementation": "WindMode advances the pressure and its quadrature at 200 Hz with an inward reed or an outward lip resonating at 160 Hz. At 24 and 48 kHz sweep 300 through 2700 Pa in 150 Pa steps from 10 and 100 µPa. Fit peak growth after 100 ms. WindRegister labels four 40 ms windows for each attack.",
+  "control": "Check signs and growth rates against the reed slope and the largest real part of the lip characteristic roots. Compare all quiet and intended window labels to the archived dec7828 runs. Count growing trials with no intended window.",
+  "validation": "Across 136 trajectories require growth error at most 0.02 per second, pressure crossing error at most 2 Pa and change on doubling sample rate at most 0.2 Pa. At the smaller seed every attack must fail within 160 ms, including 22 growing trials per rate. At the larger seed require 12 reed and 11 lip failures per rate. This assumes a linearized player and one bore mode.",
+  "sources": [
+    "src/submediant/wind_excitation.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "wind_growth",
+      "expect": {
+        "labels": {
+          "eq": "qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq"
+        },
+        "failed": {
+          "eq": 34
+        },
+        "growing_failures": {
+          "eq": 18
+        },
+        "growth_error": {
+          "lte": 0.02
+        },
+        "crossing_error_pa": {
+          "lte": 2
+        },
+        "refinement_pa": {
+          "lte": 0.2
+        }
+      },
+      "with": {
+        "lip": false,
+        "seed_pa": 1e-05
+      }
+    },
+    {
+      "do": "wind_growth",
+      "expect": {
+        "labels": {
+          "eq": "qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqi qqqi qqii qqii qqii qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqi qqqi qqii qqii qqii"
+        },
+        "failed": {
+          "eq": 24
+        },
+        "growing_failures": {
+          "eq": 8
+        },
+        "growth_error": {
+          "lte": 0.02
+        },
+        "crossing_error_pa": {
+          "lte": 2
+        },
+        "refinement_pa": {
+          "lte": 0.2
+        }
+      },
+      "with": {
+        "lip": false,
+        "seed_pa": 0.0001
+      }
+    },
+    {
+      "do": "wind_growth",
+      "expect": {
+        "labels": {
+          "eq": "qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq"
+        },
+        "failed": {
+          "eq": 34
+        },
+        "growing_failures": {
+          "eq": 26
+        },
+        "growth_error": {
+          "lte": 0.02
+        },
+        "crossing_error_pa": {
+          "lte": 2
+        },
+        "refinement_pa": {
+          "lte": 0.2
+        }
+      },
+      "with": {
+        "lip": true,
+        "seed_pa": 1e-05
+      }
+    },
+    {
+      "do": "wind_growth",
+      "expect": {
+        "labels": {
+          "eq": "qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqi qqqi qqqi qqii qqii qqii qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqq qqqi qqqi qqqi qqii qqii qqii"
+        },
+        "failed": {
+          "eq": 22
+        },
+        "growing_failures": {
+          "eq": 14
+        },
+        "growth_error": {
+          "lte": 0.02
+        },
+        "crossing_error_pa": {
+          "lte": 2
+        },
+        "refinement_pa": {
+          "lte": 0.2
+        }
+      },
+      "with": {
+        "lip": true,
+        "seed_pa": 0.0001
+      }
+    }
+  ]
+}

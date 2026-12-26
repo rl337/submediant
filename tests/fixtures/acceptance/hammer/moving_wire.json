@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_moving_wire",
+  "archive": "luthier2_restrike",
+  "title": "Strike a ringing piano wire at its resting position",
+  "persona": "taloneth",
+  "description": "Taloneth is testing a fast repeated piano note. The wire can pass through its resting position while moving toward the hammer or away from it. A fresh attack on a stationary wire would erase this difference and could give a pianist the wrong accent. He repeats the same blow in both directions at three pitches, then checks that the change leaves ordinary strikes on still wires untouched.",
+  "implementation": "HammerContact.force subtracts the free fundamental velocity during compression at 96 kHz. Sum mean force bins at 24 kHz up to separation or the contact budget. Use normalized hammer velocity 0.6 at 110, 220 and 440 Hz with incoming wire speeds ±0.4 m/s.",
+  "sources": [
+    "src/submediant/luthier_contact.py",
+    "src/submediant/piano_hammer.py"
+  ],
+  "control": "Integrate absolute hammer position and free and driven displacements independently with DOP853. Recover impulse from momentum change. At rest compare all force bins to the original midpoint calculation on four pitches at velocities 0.3 and 0.8.",
+  "validation": "Require exact resting bins on all eight probes. Tightening relative tolerance from 1e−9 to 1e−11 must change impulse by at most 1e−8 N s. Halve every fresh error above that floor and remain within 2% of all six targets. The prior blow is represented only by its crossing velocity.",
+  "steps": [
+    {"do": "wire_crossing", "with": {"hz": 130, "velocity": 0.3, "speed_m_s": 0.0}, "expect": {"rest_parity": {"eq": true}}},
+    {"do": "wire_crossing", "with": {"hz": 130, "velocity": 0.8, "speed_m_s": 0.0}, "expect": {"rest_parity": {"eq": true}}},
+    {"do": "wire_crossing", "with": {"hz": 330, "velocity": 0.3, "speed_m_s": 0.0}, "expect": {"rest_parity": {"eq": true}}},
+    {"do": "wire_crossing", "with": {"hz": 330, "velocity": 0.8, "speed_m_s": 0.0}, "expect": {"rest_parity": {"eq": true}}},
+    {"do": "wire_crossing", "with": {"hz": 880, "velocity": 0.3, "speed_m_s": 0.0}, "expect": {"rest_parity": {"eq": true}}},
+    {"do": "wire_crossing", "with": {"hz": 880, "velocity": 0.8, "speed_m_s": 0.0}, "expect": {"rest_parity": {"eq": true}}},
+    {"do": "wire_crossing", "with": {"hz": 1560, "velocity": 0.3, "speed_m_s": 0.0}, "expect": {"rest_parity": {"eq": true}}},
+    {"do": "wire_crossing", "with": {"hz": 1560, "velocity": 0.8, "speed_m_s": 0.0}, "expect": {"rest_parity": {"eq": true}}},
+    {"do": "wire_crossing", "with": {"hz": 110, "velocity": 0.6, "speed_m_s": -0.4}, "expect": {"rest_parity": {"eq": true}, "relative_error": {"lte": 0.02}, "error_ratio": {"lte": 0.5}, "reference_change_ns": {"lte": 1e-08}}},
+    {"do": "wire_crossing", "with": {"hz": 110, "velocity": 0.6, "speed_m_s": 0.4}, "expect": {"rest_parity": {"eq": true}, "relative_error": {"lte": 0.02}, "error_ratio": {"lte": 0.5}, "reference_change_ns": {"lte": 1e-08}}},
+    {"do": "wire_crossing", "with": {"hz": 220, "velocity": 0.6, "speed_m_s": -0.4}, "expect": {"rest_parity": {"eq": true}, "relative_error": {"lte": 0.02}, "error_ratio": {"lte": 0.5}, "reference_change_ns": {"lte": 1e-08}}},
+    {"do": "wire_crossing", "with": {"hz": 220, "velocity": 0.6, "speed_m_s": 0.4}, "expect": {"rest_parity": {"eq": true}, "relative_error": {"lte": 0.02}, "error_ratio": {"lte": 0.5}, "reference_change_ns": {"lte": 1e-08}}},
+    {"do": "wire_crossing", "with": {"hz": 440, "velocity": 0.6, "speed_m_s": -0.4}, "expect": {"rest_parity": {"eq": true}, "relative_error": {"lte": 0.02}, "error_ratio": {"lte": 0.5}, "reference_change_ns": {"lte": 1e-08}}},
+    {"do": "wire_crossing", "with": {"hz": 440, "velocity": 0.6, "speed_m_s": 0.4}, "expect": {"rest_parity": {"eq": true}, "relative_error": {"lte": 0.02}, "error_ratio": {"lte": 0.5}, "reference_change_ns": {"lte": 1e-08}}}
+  ]
+}

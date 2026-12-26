@@ -1,0 +1,111 @@
+{
+  "id": "taloneth_pedal_retuning",
+  "archive": "luthier2_harp",
+  "persona": "taloneth",
+  "title": "Retune only the ringing harp strings linked to a pedal",
+  "description": "Taloneth is arranging a harp chord that changes while the strings are still ringing. A pedal turns discs on strings sharing a letter across octaves. Some strings lack those discs. Restarting a note to change its pitch would lose its place in the vibration, and moving the wrong strings could alter the harmony. He raises one pedal setting by a semitone and follows each of six strings through the move and into the next sustained sound.",
+  "implementation": "HarpMotion carries displacement and velocity across midpoint stiffness changes at 24 kHz. Start 3 g modes at 0.1 mm with zero velocity. At frame 913 raise letter zero over 240 frames. Observe another 2400 frames and estimate pitch from rising displacement crossings. Sum work added at each stiffness switch.",
+  "control": "Compare with free trajectories and explicit target frequencies. Only courses 7 and 14 change. Indices 0 and 21 lack discs and 1 and 8 have other letters. Integrate a continuous stiffness ramp independently with DOP853 from the analytical free phase.",
+  "validation": "Require settled and free pitch within one cent, bit-identical traces on all four excluded courses, displacement and velocity error below 2e−5 in normalized Euclidean distance through travel, and work agreeing with energy change within 1e−9 of initial energy. Lossless independent courses only.",
+  "sources": [
+    "src/submediant/harp_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "pedal_motion",
+      "with": {
+        "index": 0,
+        "hz": 55,
+        "discs": false,
+        "target_hz": 55
+      },
+      "expect": {
+        "unchanged": {"eq": true},
+        "cents_error": {"lte": 1},
+        "free_error": {"lte": 1},
+        "state_error": {"lt": 2e-05},
+        "work_residual": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "pedal_motion",
+      "with": {
+        "index": 1,
+        "hz": 61.74,
+        "discs": true,
+        "target_hz": 61.74
+      },
+      "expect": {
+        "unchanged": {"eq": true},
+        "cents_error": {"lte": 1},
+        "free_error": {"lte": 1},
+        "state_error": {"lt": 2e-05},
+        "work_residual": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "pedal_motion",
+      "with": {
+        "index": 7,
+        "hz": 110,
+        "discs": true,
+        "target_hz": 116.54094037952248
+      },
+      "expect": {
+        "unchanged": {"eq": false},
+        "cents_error": {"lte": 1},
+        "free_error": {"lte": 1},
+        "state_error": {"lt": 2e-05},
+        "work_residual": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "pedal_motion",
+      "with": {
+        "index": 8,
+        "hz": 123.48,
+        "discs": true,
+        "target_hz": 123.48
+      },
+      "expect": {
+        "unchanged": {"eq": true},
+        "cents_error": {"lte": 1},
+        "free_error": {"lte": 1},
+        "state_error": {"lt": 2e-05},
+        "work_residual": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "pedal_motion",
+      "with": {
+        "index": 14,
+        "hz": 220,
+        "discs": true,
+        "target_hz": 233.08188075904496
+      },
+      "expect": {
+        "unchanged": {"eq": false},
+        "cents_error": {"lte": 1},
+        "free_error": {"lte": 1},
+        "state_error": {"lt": 2e-05},
+        "work_residual": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "pedal_motion",
+      "with": {
+        "index": 21,
+        "hz": 440,
+        "discs": false,
+        "target_hz": 440
+      },
+      "expect": {
+        "unchanged": {"eq": true},
+        "cents_error": {"lte": 1},
+        "free_error": {"lte": 1},
+        "state_error": {"lt": 2e-05},
+        "work_residual": {"lte": 1e-09}
+      }
+    }
+  ]
+}

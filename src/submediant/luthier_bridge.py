@@ -9,6 +9,7 @@ from scipy.linalg import eigh, expm
 
 from .component_model import RATE, integer, number, require
 from .luthier_geometry_body import PlateGeometry
+from .guitar_scale import BridgeMode
 
 
 @dataclass(frozen=True)
@@ -148,8 +149,41 @@ class BridgeSolver:
         return self.project(system, self.basis(system,centers_hz,count))
 
 
+@dataclass(frozen=True)
+class PartialPort:
+    """A pinned partial with intrinsic amplitude loss and signed saddle participation."""
+    hz: float
+    mass_kg: float
+    gamma_per_s: float
+    length_m: float
+    harmonic: int
+    participation: float
+
+    def __post_init__(self):
+        require(all(np.isfinite(x) and x > 0 for x in (self.hz, self.mass_kg, self.length_m))
+                and np.isfinite(self.gamma_per_s) and self.gamma_per_s >= 0
+                and type(self.harmonic) is int and self.harmonic > 0
+                and abs(self.participation) <= 1, "Invalid partial port")
+
+
 class BridgeAssembler:
     implementation_id = 'submediant.ribbed-bridge-v1'
+
+    def partials(self, ports: tuple[PartialPort, ...], body: BridgeMode) -> MechanicalSystem:
+        """Couple modal coordinates to one resonant support by signed end shear."""
+        count = len(ports)
+        require(1 <= count <= 64, "Invalid partial count")
+        mass = np.diag([p.mass_kg for p in ports]+[body.mass_kg])
+        omega = 2*np.pi*np.array([p.hz for p in ports]+[body.hz])
+        stiffness = mass*omega**2
+        for i, port in enumerate(ports):
+            # For a pinned wave, end shear per displacement is density times omega²/k.
+            density = 2*port.mass_kg/port.length_m
+            k = np.pi*port.harmonic/port.length_m
+            shear = port.participation*density*omega[i]**2/k
+            stiffness[i, -1] = stiffness[-1, i] = -shear
+        losses = np.array([2*p.gamma_per_s for p in ports]+[omega[-1]/body.q])
+        return MechanicalSystem(mass, stiffness, mass*losses, np.eye(count+1, count))
 
     def pin_masses(self, board):
         return (board.bridge_kg/board.pins,)*board.pins

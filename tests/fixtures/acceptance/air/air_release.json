@@ -3,24 +3,102 @@
   "archive": "luthier2_bell_load_study_refine",
   "persona": "taloneth",
   "title": "Reject a false improvement at zero reactance",
-  "description": "Taloneth is checking the measuring tool he uses to judge how the ends of virtual wind instruments affect tuning. A tiny error introduced by the tool could look like a real change at the opening. He starts with an ideal open tube whose end cannot build up pressure, then adds a small known effect from moving air. He checks that the tool reads zero in the first case and detects the change in the second.",
-  "implementation": "PipeBoundary.reflection supplies the exit load. BoreSolver.impedance propagates through the 430 mm cylinder. Removing the round trip recovers the normalized resistance and reactance scaled by (ka)² and ka respectively.",
+  "description": "Taloneth is checking the measuring tool he uses to judge how the ends of virtual wind instruments affect tuning. A tiny error introduced by the tool could look like a real change at the opening. He starts with an ideal open tube whose end cannot build up pressure, then adds a small known effect from moving air. He checks that the tool reads zero in the first case and detects the change in the second. He repeats the measurement for a plain pipe and an opening set into a flat plate to ensure the same tool still distinguishes real changes.",
+  "implementation": "PipeBoundary.reflection supplies the exit load. BoreSolver.impedance propagates through the 430 mm cylinder. Removing the round trip recovers the normalized resistance and reactance scaled by (ka)² and ka respectively. WindRadiation.observe repeats all three boundary sweeps and the adapter directly inverts the pressure and flow transfer.",
   "sources": [
     "src/submediant/wind_acoustics.py",
-    "src/submediant/luthier_acoustic_models.py"
+    "src/submediant/luthier_acoustic_models.py",
+    "src/submediant/wind_radiation.py"
   ],
-  "control": "Compare the ideal response with i tan(kL). Inject an imaginary load of 1e−6 times ka and require a detectable failure of the analytical zero.",
-  "validation": "Across 96 bins from 22.5 to 497.5 Hz require RE10 scaled inversion errors at most 1e−9. Without bias require scaled components below 1e−9 and inlet error below 1e−10 relative. This isolates the release null without replaying the original paired report.",
+  "control": "Compare the ideal response with i tan(kL). Inject an imaginary load of 1e−6 times ka and require a detectable failure of the analytical zero. Verify the digest of the original paired WIND08 report and compare each boundary with its fixed-load errors.",
+  "validation": "Across 96 bins from 22.5 to 497.5 Hz require RE10 scaled inversion errors at most 1e−9. Without bias require scaled components below 1e−9 and inlet error below 1e−10 relative. Retain the original strict reductions in the pinned report. Require lower resistance error on all three loads and lower reactance error on nonzero loads, both within 0.01. Keep original and current release reactance errors within 1e−9. Limit reflection magnitude to 1 + 1e−12. This tests numerical resolution only.",
   "steps": [
     {
       "do": "terminal_sweep",
-      "with": {"mode": "NONE", "length_m": 0.43, "radius_m": 0.008, "start_hz": 22.5, "step_hz": 5, "bins": 96, "resistance": 0, "end_correction": 0, "bias": 0.0},
-      "expect": {"inversion_error": {"lte": 1e-09}, "max_reflection": {"lte": 1.0}, "reactance_error": {"lt": 1e-09}, "resistance_error": {"lt": 1e-09}, "release_error": {"lt": 1e-10}}
+      "with": {
+        "mode": "NONE",
+        "length_m": 0.43,
+        "radius_m": 0.008,
+        "start_hz": 22.5,
+        "step_hz": 5,
+        "bins": 96,
+        "resistance": 0,
+        "end_correction": 0,
+        "bias": 0.0
+      },
+      "expect": {
+        "inversion_error": {"lte": 1e-09},
+        "max_reflection": {"lte": 1.0},
+        "reactance_error": {"lt": 1e-09},
+        "resistance_error": {"lt": 1e-09},
+        "release_error": {"lt": 1e-10}
+      }
     },
     {
       "do": "terminal_sweep",
-      "with": {"mode": "NONE", "length_m": 0.43, "radius_m": 0.008, "start_hz": 22.5, "step_hz": 5, "bins": 96, "resistance": 0, "end_correction": 0, "bias": 1e-06},
-      "expect": {"inversion_error": {"lte": 1e-09}, "max_reflection": {"lte": 1.0}, "reactance_error": {"gt": 9e-07}, "release_error": {"gt": 1e-10}}
+      "with": {
+        "mode": "NONE",
+        "length_m": 0.43,
+        "radius_m": 0.008,
+        "start_hz": 22.5,
+        "step_hz": 5,
+        "bins": 96,
+        "resistance": 0,
+        "end_correction": 0,
+        "bias": 1e-06
+      },
+      "expect": {
+        "inversion_error": {"lte": 1e-09},
+        "max_reflection": {"lte": 1.0},
+        "reactance_error": {"gt": 9e-07},
+        "release_error": {"gt": 1e-10}
+      }
+    },
+    {
+      "do": "recover_boundary",
+      "with": {
+        "mode": "NONE"
+      },
+      "expect": {
+        "prior_decrease": {"eq": true},
+        "resistance_error": {"lte": 0.01},
+        "reactance_error": {"lte": 0.01},
+        "resistance_gain": {"gt": 0},
+        "reflection": {"lte": 1.000000000001},
+        "inversion_error": {"lte": 1e-09},
+        "ideal_error": {"lte": 1e-10},
+        "null_error": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "recover_boundary",
+      "with": {
+        "mode": "UNFLANGED"
+      },
+      "expect": {
+        "prior_decrease": {"eq": true},
+        "resistance_error": {"lte": 0.01},
+        "reactance_error": {"lte": 0.01},
+        "resistance_gain": {"gt": 0},
+        "reflection": {"lte": 1.000000000001},
+        "inversion_error": {"lte": 1e-09},
+        "reactance_gain": {"gt": 0}
+      }
+    },
+    {
+      "do": "recover_boundary",
+      "with": {
+        "mode": "BUFFLE"
+      },
+      "expect": {
+        "prior_decrease": {"eq": true},
+        "resistance_error": {"lte": 0.01},
+        "reactance_error": {"lte": 0.01},
+        "resistance_gain": {"gt": 0},
+        "reflection": {"lte": 1.000000000001},
+        "inversion_error": {"lte": 1e-09},
+        "reactance_gain": {"gt": 0}
+      }
     }
   ]
 }

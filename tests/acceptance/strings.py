@@ -13,7 +13,7 @@ from submediant.guitar_candidate import (
     GuitarCandidateFactory, GuitarCandidateOptions, GuitarPhysicsCompiler, GuitarPhysicsModel,
 )
 from submediant.luthier_family_config import FamilyCandidateConfig
-from submediant.luthier_fault import FaultCandidateConfig, FaultChange
+from submediant.luthier_fault import BoundedSwitch, FaultCandidateConfig, FaultChange
 from submediant.luthier_strings import InstrumentCondition
 from submediant.performance_model import BendPoint, Note
 from submediant.physical_modeler import ModelingRequest
@@ -25,7 +25,8 @@ from .catalog import ROOT
 OBSERVATIONS = {
     "condition_switch": ("changed", "mint_unchanged", "repeatable", "partition_error",
                          "mix_error", "tail_matches", "step_reduction_percent"),
-    "switch_sweep": ("positions", "valid_weights", "largest_step_fs", "smaller_maximum",
+    "switch_sweep": ("positions", "valid_weights", "same_hashes", "abrupt_pico", "mint_unchanged",
+                     "optimized", "optimum_error", "absolute_peak", "max_ratio", "cosine_excess", "strict_gain", "largest_step_fs", "smaller_maximum",
                      "relative_passes", "worse_than_splice", "min_capacity"),
     "finger_path": ("pitch_thresholds", "movement_frames", "separate_contacts",
                     "phase_error_rad", "age_end", "final_pitch"),
@@ -58,7 +59,8 @@ def _probe(course, duration, velocity, seed, domain, severity):
 
 class StringActions:
     def __init__(self, sessions: StringSessions, handling: StringHandlingRenderer,
-                 compiler: GuitarPhysicsCompiler, options: GuitarCandidateOptions):
+                 compiler: GuitarPhysicsCompiler, options: GuitarCandidateOptions, optimizer: BoundedSwitch):
+        self.optimizer = optimizer
         self.sessions, self.handling = sessions, handling
         self.compiler, self.options = compiler, options
 
@@ -91,7 +93,8 @@ class StringActions:
 
     def switch_sweep(self, *, course: int, seed: int, domain: str, severity: float,
                      duration: int, velocity: float, frames: int, epochs: list[int],
-                     phases: int, span: int, max_increment: float, ratio: float) -> dict:
+                     phases: int, span: int, max_increment: float, ratio: float,
+                     optimize: bool = False) -> dict:
         model, note, mint, worn = _probe(course, duration, velocity, seed, domain, severity)
         a, b = [self.sessions.bank(model, c).process((note,), {}, frames).outputs["out"]
                 for c in (mint, worn)]
@@ -112,7 +115,28 @@ class StringActions:
         caps = np.full(cost.shape, max_increment, dtype=float)
         np.divide(budget, cost, where=cost>0, out=caps)
         capacity = np.minimum(caps, max_increment).sum(axis=1)
-        return dict(positions=len(starts), valid_weights=bool(np.all(weights[:, 0] == 0) and np.all(weights[:, -1] == 1)
+        control = self.endpoint_control(model, note, mint, worn, frames, a, b, epochs[0])
+        if optimize:
+            optimized = np.stack([self.optimizer.weights(row.copy(), max_increment) for row in cost])
+            increments = np.diff(optimized, axis=1, prepend=0.)
+            require(optimized.shape == cost.shape and np.all(optimized[:, -1] == 1.)
+                    and np.all(increments >= 0.) and np.max(increments) <= max_increment+1e-14,
+                    "Invalid optimized switch")
+            actual = np.max(increments*cost, axis=1)
+            # Independent bisection on attainable total weight at a proposed peak.
+            low, high = np.zeros(len(starts)), cost.max(axis=1)
+            for _ in range(50):
+                limit = (low+high)/2
+                caps.fill(max_increment)
+                np.divide(limit[:, None], cost, where=cost>0, out=caps)
+                feasible = np.minimum(caps, max_increment).sum(axis=1) >= 1.
+                high[feasible] = limit[feasible]
+                low[~feasible] = limit[~feasible]
+            require(np.all(splice > 0.), "Silent switch reference")
+            control.update(optimized=len(actual), optimum_error=np.max(abs(high-actual)),
+                           absolute_peak=actual.max(), max_ratio=np.max(actual/splice),
+                           cosine_excess=np.max(actual-peak), strict_gain=np.max(peak-actual))
+        return dict(**control, positions=len(starts), valid_weights=bool(np.all(weights[:, 0] == 0) and np.all(weights[:, -1] == 1)
                     and np.all(steps >= 0)), largest_step_fs=peak.max(),
                     smaller_maximum=bool(peak.max() < splice.max()),
                     relative_passes=int(np.count_nonzero(peak <= ratio*splice)),
@@ -172,3 +196,26 @@ class StringActions:
 
         return dict(frequency_millihz=round(1000*partial.frequency_hz),
                     incoming_pj=energy_pj(age), remaining_pj=energy_pj(age+interval))
+
+    def endpoint_control(self, model, note, mint, worn, frames, a, b, start):
+        """Match factory output to independent static banks on this numerical platform."""
+        from hashlib import sha256
+        from submediant.luthier_strings import FamilyGuitarBank, HardwareModes, GuitarBridge
+
+        def reference(condition):
+            class Static(FamilyCandidateConfig):
+                def get_guitar_assembly(self):
+                    return replace(super().get_guitar_assembly(), condition=condition)
+
+            injector = get_injector(Static())
+            bank = FamilyGuitarBank(model, self.compiler, self.options,
+                                    injector.inject(HardwareModes), injector.inject(GuitarBridge))
+            return bank.process((note,), {}, frames).outputs['out']
+
+        def digest(x):
+            return sha256(x.astype('<f8').tobytes()).digest()
+
+        require(np.any(a != b), 'Inactive condition')
+        return dict(same_hashes=digest(a)==digest(reference(mint)) and digest(b)==digest(reference(worn)),
+                    mint_unchanged=np.array_equal(a, reference(replace(mint, seed=mint.seed ^ 1))),
+                    abrupt_pico=round(abs(b[start]-a[start])*1e12))

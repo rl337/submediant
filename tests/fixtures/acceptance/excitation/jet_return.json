@@ -1,0 +1,37 @@
+{
+  "id": "taloneth_jet_return",
+  "archive": "luthier2_offset",
+  "persona": "taloneth",
+  "title": "Preserve the first flute echo across reload",
+  "description": "Taloneth is saving a virtual flute for another session. The initial puff can sound the same even when a lost setting changes the timing of pressure returning from the pipe. He reloads each setup and checks the first echo on two different paths so the player can rely on the saved instrument responding the same way.",
+  "implementation": "Round-trip each JetPath through JSON and PressureLine.restore. Send a 0.5 impulse through tanh and cubic apertures, two scales and three aim settings. Reflect 45% after 37 bore frames plus 13 or 21 jet frames at 48 kHz. Apply bypass or a first-order allpass with coefficient 0.4 to returning pressure only.",
+  "control": "Compare with direct convolution using analytical allpass coefficients and independent nonlinear transfer values. The original unit-scale centered tanh bypass must retain its exact echo.",
+  "validation": "Preserve all four settings exactly. Match six samples per echo within 1e−10 over 48 probes and reduce worst error relative to fixed centered bypass. This tests only the first return.",
+  "sources": [
+    "src/submediant/wind_excitation.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "filtered_echo",
+      "expect": {
+        "echoes": {
+          "eq": 48
+        },
+        "echo_error": {
+          "lte": 1e-10
+        },
+        "improvement": {
+          "gt": 0
+        }
+      },
+      "with": {
+        "delays": [
+          13,
+          21
+        ],
+        "return_frames": 37
+      }
+    }
+  ]
+}

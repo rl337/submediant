@@ -7,7 +7,7 @@
   "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
   "validation": "Expect both hand orders for four contacts, a conflict at the fifth and both orders again with the additional player. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
   "sources": ["src/submediant/player_reach.py"],
-  "control": "Exhaust available limbs, then add a player and require both hand orders again.",
+  "control": "Exhaust available limbs, then add a player and require both hand orders again. Also check the first eligible free limb in declared order at each hit.",
   "steps": [
     {
       "do": "assign_limbs",
@@ -17,7 +17,7 @@
         {"event": {"id": "k","frame": 0,"piece": "kick","velocity": 0.8,"type": "drum"},"reachable": ["RF"],"occupied_frames": 480,"required": "RF"},
         {"event": {"id": "h","frame": 0,"piece": "hi-hat","state": "closed","type": "hat"},"reachable": ["LF"],"occupied_frames": 4800,"required": "LF"}
       ]},
-      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LF LH RH RF | LF RH LH RF"},"consistent": {"eq": true},"preserved": {"eq": true}}
+      "expect": {"greedy": {"eq": "feasible"},"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LF LH RH RF | LF RH LH RF"},"consistent": {"eq": true},"preserved": {"eq": true}}
     },
     {
       "do": "assign_limbs",
@@ -28,7 +28,7 @@
         {"event": {"id": "h","frame": 0,"piece": "hi-hat","state": "closed","type": "hat"},"reachable": ["LF"],"occupied_frames": 4800,"required": "LF"},
         {"event": {"id": "t","frame": 0,"piece": "floor-tom","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 480}
       ]},
-      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "t"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+      "expect": {"greedy": {"eq": "infeasible"},"status": {"eq": "infeasible"},"conflict": {"eq": "t"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
     },
     {
       "do": "assign_limbs",
@@ -39,7 +39,7 @@
         {"event": {"id": "h","frame": 0,"piece": "hi-hat","state": "closed","type": "hat"},"reachable": ["LF"],"occupied_frames": 4800,"required": "LF"},
         {"event": {"id": "t","frame": 0,"piece": "floor-tom","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH","P2-RH"],"occupied_frames": 480}
       ]},
-      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LF LH RH RF P2-RH | LF RH LH RF P2-RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+      "expect": {"greedy": {"eq": "feasible"},"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LF LH RH RF P2-RH | LF RH LH RF P2-RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
     }
   ]
 }

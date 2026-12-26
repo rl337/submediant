@@ -1,0 +1,79 @@
+{
+  "id": "taloneth_bell_response",
+  "archive": "luthier2_bell_load",
+  "persona": "taloneth",
+  "title": "Separate the instrument opening from the microphone",
+  "description": "Taloneth is trying to explain a change in the sound of a virtual wind instrument. A new bell can send a different wave back to the player. A more distant microphone or a filter can change the recorded sound without changing what the player feels. He compares three pipe endings, then keeps one ending fixed while moving the microphone and applying a resonant filter. He needs to know which adjustments belong on the instrument and which belong in the recording chain.",
+  "implementation": "PipeBoundary supplies an ideal release, an unflanged reflection with a 0.6133-radius end correction and a baffled piston. WindRadiation.observe uses BoreSolver to find the inlet response of a 430 mm cylinder of radius 8 mm. Drive 96 bins from 22.5 to 497.5 Hz with a unit forward wave. Invert the reflected spectrum at 24 kHz over 9600 frames. Move the baffled receiver from 1 to 2 m and separately apply a 252.5 Hz filter with quality factor 4.",
+  "sources": [
+    "src/submediant/wind_radiation.py",
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "control": "The pinned WIND08 paired report preserves the original strict reduction relative to constant resistance. Check compact limits independently by removing the round trip. Recover terminal flow from the inlet by the inverse pressure and flow transfer. A receiver that changes the inlet fails even when the recorded spectrum is correct.",
+  "validation": "Require both scaled load errors within 0.01 and lower than the fixed control except for the ideal reactive null, judged within 1e−9 under RE10. Check direct inversion within 1e−9, ideal inlet within 1e−10 relative and reflection magnitude at most 1 + 1e−12. Require three distinct inlets and every relative pulse change above 0.001. Match pressure and propagation within 1e−10 relative, at least 6 dB of filter contrast and unchanged inlet samples. This is an isolated linear probe.",
+  "steps": [
+    {
+      "do": "recover_boundary",
+      "with": {
+        "mode": "NONE"
+      },
+      "expect": {
+        "prior_decrease": {"eq": true},
+        "resistance_error": {"lte": 0.01},
+        "reactance_error": {"lte": 0.01},
+        "resistance_gain": {"gt": 0},
+        "reflection": {"lte": 1.000000000001},
+        "inversion_error": {"lte": 1e-09},
+        "ideal_error": {"lte": 1e-10},
+        "null_error": {"lte": 1e-09}
+      }
+    },
+    {
+      "do": "recover_boundary",
+      "with": {
+        "mode": "UNFLANGED"
+      },
+      "expect": {
+        "prior_decrease": {"eq": true},
+        "resistance_error": {"lte": 0.01},
+        "reactance_error": {"lte": 0.01},
+        "resistance_gain": {"gt": 0},
+        "reflection": {"lte": 1.000000000001},
+        "inversion_error": {"lte": 1e-09},
+        "reactance_gain": {"gt": 0}
+      }
+    },
+    {
+      "do": "recover_boundary",
+      "with": {
+        "mode": "BUFFLE"
+      },
+      "expect": {
+        "prior_decrease": {"eq": true},
+        "resistance_error": {"lte": 0.01},
+        "reactance_error": {"lte": 0.01},
+        "resistance_gain": {"gt": 0},
+        "reflection": {"lte": 1.000000000001},
+        "inversion_error": {"lte": 1e-09},
+        "reactance_gain": {"gt": 0}
+      }
+    },
+    {
+      "do": "move_receiver",
+      "with": {
+        "far_m": 2.0,
+        "resonance_hz": 252.5,
+        "quality": 4.0
+      },
+      "expect": {
+        "distinct": {"eq": 3},
+        "minimum_change": {"gt": 0.001},
+        "fixed_inlet": {"eq": true},
+        "pressure_error": {"lte": 1e-10},
+        "propagation_error": {"lte": 1e-10},
+        "contrast_db": {"gte": 6}
+      }
+    }
+  ]
+}

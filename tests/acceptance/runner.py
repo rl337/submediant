@@ -8,7 +8,12 @@ from numbers import Real
 from . import (air, attack, body, bow, contact, corpus, export, gesture, guitar, hammer,
                turbulence, dry, forecast, hiss, keyboard, mechanical, pipe, lag, locking, envelope,
                transit, percussion, playback, player, reference, room, strings, wind,
-               stick, hats, wheel, feedback)
+               stick, hats, wheel, feedback, excitation, impact, radiation)
+from . import wire
+from .wire import WireActions
+from .radiation import RadiationActions
+from .excitation import ExcitationActions
+from .impact import ImpactActions
 from .stick import StickActions
 from .hats import HatsActions
 from .wheel import WheelActions
@@ -61,6 +66,8 @@ class Runner:
                  space: RoomActions, handling: StringActions, bodies: BodyActions,
                  gestures: GestureActions, kits: PercussionActions,
                  attacks: AttackActions, ducts: PipeActions, keyboards: KeyboardActions,
+                 wire_actions: WireActions,
+                 loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
                  wheel_actions: WheelActions,
@@ -86,6 +93,9 @@ class Runner:
                         (surfaces, contact.OBSERVATIONS),
                         (recordings, corpus.OBSERVATIONS),
                         (keyboards, keyboard.OBSERVATIONS),
+                        (wire_actions, wire.OBSERVATIONS),
+                        (loads, radiation.OBSERVATIONS),
+                        (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),
                         (hats_actions, hats.OBSERVATIONS),
                         (wheel_actions, wheel.OBSERVATIONS),

@@ -7,7 +7,7 @@
   "implementation": "MusicalPart orders the events and RockDrumKitDefinition validates the phrase. The injected LimbPlanner in submediant.player_reach assigns the prepared limbs.",
   "validation": "The left hand must play the snare. Forcing the right hand blocks the ride. An unreachable hand must fail while missing reach information must yield an unknown result. Compare all paths and first conflicts with the frozen MOVE01 exhaustive results. Preserve every input across block widths 1, 127, 512 and 4096.",
   "sources": ["src/submediant/player_reach.py"],
-  "control": "A forced assignment blocks the ride. Compare it with the free assignment and the unknown layout.",
+  "control": "A forced assignment blocks the ride. Compare it with the free assignment and the unknown layout. Also check the first eligible free limb in declared order at each hit. Right-first allocation loses the unpinned snare and ride sequence.",
   "steps": [
     {
       "do": "assign_limbs",
@@ -15,7 +15,7 @@
         {"event": {"id": "s","frame": 0,"piece": "snare","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 2880},
         {"event": {"id": "r","frame": 1000,"piece": "ride","velocity": 0.6,"type": "cymbal"},"reachable": ["RH"],"occupied_frames": 480}
       ]},
-      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+      "expect": {"greedy": {"eq": "infeasible"},"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
     },
     {
       "do": "assign_limbs",
@@ -23,7 +23,7 @@
         {"event": {"id": "s","frame": 0,"piece": "snare","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 2880,"required": "RH"},
         {"event": {"id": "r","frame": 1000,"piece": "ride","velocity": 0.6,"type": "cymbal"},"reachable": ["RH"],"occupied_frames": 480}
       ]},
-      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "r"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+      "expect": {"greedy": {"eq": "infeasible"},"status": {"eq": "infeasible"},"conflict": {"eq": "r"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
     },
     {
       "do": "assign_limbs",
@@ -31,21 +31,21 @@
         {"event": {"id": "s","frame": 0,"piece": "snare","velocity": 0.7,"type": "drum"},"reachable": ["RH","LH"],"occupied_frames": 2880,"required": "LH"},
         {"event": {"id": "r","frame": 1000,"piece": "ride","velocity": 0.6,"type": "cymbal"},"reachable": ["RH"],"occupied_frames": 480}
       ]},
-      "expect": {"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
+      "expect": {"greedy": {"eq": "feasible"},"status": {"eq": "feasible"},"conflict": {"eq": "none"},"paths": {"eq": "LH RH"},"consistent": {"eq": true},"preserved": {"eq": true}}
     },
     {
       "do": "assign_limbs",
       "with": {"blocks": [1, 127, 512, 4096], "demands": [
         {"event": {"id": "t","frame": 0,"piece": "floor-tom","velocity": 0.7,"type": "drum"},"reachable": ["RH"],"occupied_frames": 480,"required": "LH"}
       ]},
-      "expect": {"status": {"eq": "infeasible"},"conflict": {"eq": "t"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+      "expect": {"greedy": {"eq": "infeasible"},"status": {"eq": "infeasible"},"conflict": {"eq": "t"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
     },
     {
       "do": "assign_limbs",
       "with": {"blocks": [1, 127, 512, 4096], "demands": [
         {"event": {"id": "t","frame": 0,"piece": "floor-tom","velocity": 0.7,"type": "drum"},"reachable": null,"occupied_frames": 480}
       ]},
-      "expect": {"status": {"eq": "unknown"},"conflict": {"eq": "none"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
+      "expect": {"greedy": {"eq": "unknown"},"status": {"eq": "unknown"},"conflict": {"eq": "none"},"paths": {"eq": "none"},"consistent": {"eq": true},"preserved": {"eq": true}}
     }
   ]
 }
