@@ -47,9 +47,9 @@ def rotate(takes):
     return indices
 
 
-def summarize(prefix, predictions, target, indices):
+def summarize(prefix, predictions, target, indices, clocks=CLOCKS):
     # Digest signed errors at every threshold so individual outliers cannot hide behind medians.
-    residual = np.stack([predictions[key]-target for key in CLOCKS], axis=1)[indices]
+    residual = np.stack([predictions[key]-target for key in clocks], axis=1)[indices]
     require(np.isfinite(residual).all(), "Invalid forecast")
     absolute = abs(residual)
     primary = np.median(absolute[:, :, 1], axis=0)
@@ -116,8 +116,6 @@ class ForecastActions:
         takes = train+held
         split = len(train)
         ramps = np.array([t.ramp_ms for t in takes])
-        calibration = dry_calibration(self.meter, aim_um)
-        clocks = {r: self.timing.predict(*calibration, r) for r in set(ramps)}
         signals = np.array([t.signature for t in takes])
         wet = np.array([t.wet for t in takes])
         rotated = signals[rotate(takes)]
@@ -126,21 +124,9 @@ class ForecastActions:
                         paired_error=np.max(abs(signals-wet)),
                         rotated_error=np.min(np.max(abs(rotated-wet), axis=(1, 2))))
 
-        def clock(field):
-            return np.array([getattr(clocks[r], field) for r in ramps])
-
-        def centered(times):
-            if not balanced:
-                return times
-            return times + self.timing.offset(np.array([t.seed for t in train]),
-                                              target[:split].copy(), times[:split].copy())
-
-        raw = clock("matched")
-        base = centered(clock("affine"))
+        base, predictions = self.controls(aim_um, ramps, train, target[:split], balanced)
         fit = self.correction.fit(ramps[:split].copy(), signals[:split].copy(), target[:split]-base[:split],
                                   signed=signed, penalty=penalty)
-        predictions = dict(output=raw[split:], matched=centered(raw)[split:],
-                           previous=clock("previous")[split:], unchanged=base[split:])
         for key, inputs in (("candidate", signals), ("shuffled", rotated)):
             correction = self.correction.predict(fit, ramps[split:].copy(), inputs[split:].copy())
             require(correction.shape == base[split:].shape, "Missing onset correction")
@@ -150,3 +136,24 @@ class ForecastActions:
         if pool:
             observed.update(summarize("pool", predictions, target[split:], np.arange(len(held))))
         return observed
+
+    def controls(self, aim_um, ramps, train, training_targets, balanced):
+        """Reproduce the shared timing controls with training-only offsets."""
+        split = len(train)
+        calibration = dry_calibration(self.meter, aim_um)
+        clocks = {r: self.timing.predict(*calibration, r) for r in set(ramps)}
+
+        def clock(field):
+            return np.array([getattr(clocks[r], field) for r in ramps])
+
+        def centered(times):
+            if not balanced:
+                return times
+            return times + self.timing.offset(np.array([t.seed for t in train]),
+                                              training_targets.copy(), times[:split].copy())
+
+        raw = clock("matched")
+        base = centered(clock("affine"))
+        predictions = dict(output=raw[split:], matched=centered(raw)[split:],
+                           previous=clock("previous")[split:], unchanged=base[split:])
+        return base, predictions

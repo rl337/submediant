@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-196 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+202 executable stages cover specific behaviors from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.
 
@@ -284,7 +284,7 @@ JetQuadrature.measure fits 1310 Hz over a 288-frame prefix of synthetic Gaussian
 
 ### Validation
 
-Require 288 measured frames, amplitude and RMS errors below 1e−10 m/s and normalized signed component errors below 1e−10. This tests the RE18 and RE19 feature inputs. The external timing forecasts and pooled verdicts remain unchanged.
+Require 288 measured frames, amplitude and RMS errors below 1e−10 m/s and normalized signed component errors below 1e−10. This tests the RE18 and RE19 feature inputs. Separate stories compare both forecasts against held and pooled attacks.
 
 **Control** — Solve the two-column least squares problem independently by matrix factorization. A projection assuming whole cycles must miss a coefficient by over 1e−4 m/s on each fractional-cycle trace.
 
@@ -788,6 +788,86 @@ Reject both cross-role duplicates and the reserved read with the specified error
 
 **Control** — Allow a renamed duplicate inside training. Reversing the samples preserves the amplitude histogram but changes the digest. Its declared prior exposure must survive.
 
+## Refine piano energy calculations without moving a pedal or a finger
+
+Taloneth · [`taloneth_damper_refinement`](../../tests/fixtures/acceptance/damper/damper_refinement.json) · [RE08 — Check energy at a finer clock](../inspiration/luthier2-keyboard.md#replay) · `luthier2_keyboard_study_refine`
+
+### Description
+
+Taloneth is checking a virtual piano where a pedal catches selected notes just as a pianist releases a chord. Although the felt pads land on schedule, the calculated energy left in the strings disagrees with a solution he can work out independently. Before changing how the pianist plays or how the instrument loses energy, he repeats each gesture with shorter calculation steps. He needs to know whether that alone restores the energy balance without shifting a single finger or pedal event.
+
+### Implementation
+
+Recheck hand substitution and repeat readiness with KeyMotion. Feed the same PedalTravel crossings to the C5 piano action for both calculations. Hold each contact window fixed at 24 kHz while DamperEnergy composes one or four implicit midpoint steps per frame. Start three strings at 1 mJ each and the soundboard at 0.1 mJ for 50 ms with transfer, additional pad loss and board loss of 4, 80 and 12 per second respectively.
+
+[`damper_motion.py`](../../src/submediant/damper_motion.py) · [`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py) · [`piano_action.py`](../../src/submediant/piano_action.py) · [`struck_string_keyboard.py`](../../src/submediant/struck_string_keyboard.py)
+
+### Validation
+
+Require unchanged hand labels and deadlines with hammer speed within 1e-9 m/s, exact pedal control and damper windows, and zero pad work on the high key. Every refined row must meet 1e-10 J separately for summed absolute key errors, absolute board error and summed absolute pad work errors. Each maximum must fall at least eightfold and match the four-step result rounded to 0.01 pJ. This checks numerical convergence on inspected synthetic inputs only.
+
+**Control** — Check the original 36 hand schedules against analytical travel times and native gate validation. Compare the 36 pedal schedules against half-depth crossings, exact exponential loss and analytical transfer to the board. Reproduce all one-step failures and the archived peak errors rounded to 0.01 pJ before evaluating the finer step.
+
+## Change fingers on a held piano key before striking again
+
+Taloneth · [`taloneth_key_substitution`](../../tests/fixtures/acceptance/damper/key_substitution.json) · [MOVE20 MOVE21 XK06 — Coordinate hand movement with pedal release](../inspiration/luthier2-keyboard.md) · `luthier2_keyboard`
+
+### Description
+
+Taloneth is checking a piano fingering that asks the player to keep the top of a chord sounding while changing fingers on the lower key. A score can leave room for the next note even if the hand cannot span the chord, the lower key briefly comes free during the swap or the mechanism has too little time to reset. He shifts the handover and the repeat around their deadlines and compares a quick strike with a slower press to see which versions he can keep in the part.
+
+### Implementation
+
+Validate C4 paired with D5 or E5 and a repeated C4. KeyMotion integrates a 0.4 m/s strike or acceleration from rest at 10 m/s² up to that speed. Check hammer speed at 8 mm with a 5 to 1 lever, bottom at 10 mm, 190 mm reach at 23.5 mm per white key and 3 mm return at 200 mm/s after release at frame 1200.
+
+[`damper_motion.py`](../../src/submediant/damper_motion.py) · [`struck_string_keyboard.py`](../../src/submediant/struck_string_keyboard.py)
+
+### Validation
+
+Require all 28 false acceptances to be resolved, exact bottom and reset frames and all three feasibility labels for every schedule. Hammer speed must match 2 m/s within 1e-9 m/s. This checks prescribed geometry and motion without escapement dynamics.
+
+**Control** — Native keyboard gates admit all 36 schedules. At 24 kHz the strike bottoms at 600 and the press at 1080. Only the narrower chord fits. The thumb leaves at 1120 and a replacement must already be present on that frame. The key resets at 1560.
+
+## Check energy transferred to the piano soundboard during pedal changes
+
+Taloneth · [`taloneth_key_transfer`](../../tests/fixtures/acceptance/damper/key_transfer.json) · [MOVE20 MOVE21 XK06 — Coordinate hand movement with pedal release](../inspiration/luthier2-keyboard.md) · `luthier2_keyboard`
+
+### Description
+
+Taloneth wants a virtual piano to sustain a chord naturally after the player lifts their fingers. A vibrating string transfers some energy to the soundboard and loses more when a felt pad lands. Getting the timing right may still leave the wrong amount of energy in the instrument. He compares instant pedal switches with pedals that take time to move and checks the energy left in each string, the soundboard and the pads before trusting this calculation.
+
+### Implementation
+
+Apply PedalTravel to three staggered releases and use C5 damper windows for 36 combinations of pedal depth, speed and timing. From frames 1200 to 2400 at 24 kHz, DamperEnergy advances one implicit midpoint step per frame. Each key starts at 1 mJ and the board at 0.1 mJ. Key transfer is 4/s, additional closed-pad loss 80/s and board loss 12/s.
+
+[`damper_motion.py`](../../src/submediant/damper_motion.py) · [`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py) · [`piano_action.py`](../../src/submediant/piano_action.py)
+
+### Validation
+
+Require exact labels and separate reductions in total key and board errors. Reproduce the XK06 refutation with all 36 rows missing the 1e-10 J limit on at least one of summed absolute key errors, absolute board error and summed absolute pad work errors. Match the original peak errors to 0.01 pJ. This is one-way energy transfer in a synthetic instrument.
+
+**Control** — Use exponential string decay and analytical convolution into the board for the prescribed contact windows and for the native binary pedal comparator. Preserve the undamped treble indicated by the C5 profile. Resonant Grand inspired local pad loss and Pajupilli the undamped high register.
+
+## Check which piano strings keep ringing when a pedal catches late
+
+Taloneth · [`taloneth_pedal_travel`](../../tests/fixtures/acceptance/damper/pedal_travel.json) · [MOVE20 MOVE21 XK06 — Coordinate hand movement with pedal release](../inspiration/luthier2-keyboard.md) · `luthier2_keyboard`
+
+### Description
+
+Taloneth is planning a piano passage where one foot must leave the soft pedal to press a second pedal that holds only the notes still depressed. The other foot briefly lifts the dampers from all strings. Treating each pedal as an instant switch can hold the wrong note or hide a need to move the same foot twice at once. He varies travel speed, depth and timing to find out which strings stay free and how much energy the felt pads remove when they return.
+
+### Implementation
+
+PedalTravel maps each stroke to a half-depth crossing interval and compares left-foot occupancy through full return. The C5 piano action applies those intervals to MIDI keys 60, 61 and 96 struck at frame 600 and released at 1200, 1201 and 1202. DamperEnergy measures pad work with one midpoint step per frame at 24 kHz.
+
+[`damper_motion.py`](../../src/submediant/damper_motion.py) · [`instrument_candidate.py`](../../src/submediant/instrument_candidate.py) · [`piano_equipment.py`](../../src/submediant/piano_equipment.py) · [`piano_action.py`](../../src/submediant/piano_action.py)
+
+### Validation
+
+Across 36 synthetic gestures require 78 initial label mismatches, zero remaining mismatches and exact open windows. Retain the MOVE21 refutation because the sum of absolute pad work errors exceeds 1e-10 J on every row, peaking at 603.78 pJ rounded to 0.01 pJ. The undamped high key must lose zero energy to the pad.
+
+**Control** — Compare against the native binary commands and independent half-travel deadlines. Move the capture around frame 1200 and soft shift around 600 by the same offset. The late catch holds only key 61. Sustain starts moving at 1440 and returns from 1920. Quarter depth must never lift a damper. Compare pad work with exact exponential loss over each contact interval.
+
 ## Check whether smoothing the pressure rise helps a flute entrance
 
 Taloneth · [`taloneth_dry_attack`](../../tests/fixtures/acceptance/dry/dry_attack.json) · [XA22 — Forecast a clean onset before adding hiss](../inspiration/luthier2-dry-onset.md) · `luthier2_dry_onset`
@@ -1247,6 +1327,46 @@ Fit JetCorrection on log RMS speed for 99 attacks per aim. Remove mean differenc
 Keep the RE14 refutation. At the main threshold the correction gains less than two frames over the unchanged estimate and loses to swapped breaths at both aims. At 100 µm it also exceeds the two-frame secondary loss budget against the balanced sound-only and unchanged estimates. At each aim require 10% median absolute error at most 2 ms, more than two frames better than sound-only and lower than RE07. Allow at most two frames of pooled secondary loss against sound-only. Also require more than two frames of gain over unchanged and swapped forecasts, with at most two frames of secondary loss against unchanged. Apply both sound-only limits to centered sound too. Match archived median absolute errors at 10% and pooled 5% and 20% to 0.1 µs in control order. Require the dec7828 SHA-256 of all signed errors rounded to microseconds as little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order, fresh rows first. Each fresh aim uses 64 seeds repeated across ramps.
 
 **Control** — Verify the historical jet measurements first. Require all prefixes to precede every crossing bracket, match hiss-on measurements within 1e−10 m/s and miss by over 1e−6 m/s after rotating seeds within each ramp and aim. Compare all six predictions in order of sound alone, balanced sound alone where applicable, paired pressure and delay, unchanged, swapped and corrected.
+
+## Check whether the direction of an early air vibration predicts a flute entrance
+
+Taloneth · [`taloneth_modal_direction`](../../tests/fixtures/acceptance/forecast/modal_direction.json) · [RE18 RE19 — Use jet phase to forecast an attack](../inspiration/luthier2-jet-phase.md) · `luthier2_jet_phase`
+
+### Description
+
+Taloneth is trying to align the first audible sound of a virtual flute with the rest of an ensemble. Two breaths of the same strength can start with air moving in opposite directions. He tests whether the direction and timing of a particular vibration in the first six milliseconds reveal which breath will sound first. He repeats the comparison on unfamiliar breath ramps and older examples to see whether the same rule is reliable across playing conditions.
+
+### Implementation
+
+For each aim fit JetCorrection once on 55 historical attacks. Normalize both signed components by prefix RMS speed and use a ridge penalty of one after centering within ramps. Correct the affine DryTiming estimate. Compare with the older six-window signed predictor. Score 384 held attacks per aim and a pool of 1390 per aim including those attacks and excluding RE18. JetQuadrature reconstructs the 1310 Hz component from six local windows of 48 samples in pinned Pajupilli simulations at 48 kHz. Test 64 new seeds at each ramp and both jet offsets.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`wind_forecast.py`](../../src/submediant/wind_forecast.py) · [`wind_turbulence.py`](../../src/submediant/wind_turbulence.py) · [`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Require the dry 10% crossing median absolute error within 2 ms, over two frames better than output and lower than the previous clock and incumbent. Allow at most two frames of combined 5% and 20% median loss against output. Beat the unchanged and shuffled predictions strictly. Preserve the RE19 refutation in all four groups. Output interpolation, the previous clock and unchanged timing win every primary comparison against the trial. Shuffling also wins at 100 µm in the pool. Match the exact failed checks, both median vectors in tenths of a microsecond and the archived signed errors rounded to microseconds. Hash little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order. These simulated trials do not establish player timing.
+
+**Control** — Check the original velocity signatures and the direct hiss-on fit before forecasting. Require positive margins to all pressure, dry and hiss-on crossing brackets, agreement within 1e−10 m/s and a mismatch above 1e−6 m/s when rotating seeds within each ramp and aim. Score output interpolation, matched output, the previous pressure and lag clock, unchanged timing, shuffled inputs, trial and incumbent in that order.
+
+## Test whether one early vibration predicts when a flute note will sound
+
+Taloneth · [`taloneth_modal_strength`](../../tests/fixtures/acceptance/forecast/modal_strength.json) · [RE18 RE19 — Use jet phase to forecast an attack](../inspiration/luthier2-jet-phase.md) · `luthier2_jet_phase`
+
+### Description
+
+Taloneth is scheduling a virtual flute entrance. A breath starts before the note becomes audible, and repeating the same breath ramp can still produce a late entrance. He measures how strongly the air vibrates at one frequency during the first six milliseconds, then checks whether that reading predicts the delay better than overall breath strength. He swaps readings between otherwise similar breaths to see whether the prediction really depends on the individual performance.
+
+### Implementation
+
+For each aim fit JetCorrection once on 99 historical attacks. Use log amplitude, a training-only log ramp trend and within-ramp least squares. Correct DryTiming after balancing training seeds. Compare with the older log RMS predictor on 320 held attacks per aim. JetQuadrature reconstructs the 1310 Hz component from six local windows of 48 samples in pinned Pajupilli simulations at 48 kHz. Test 64 new seeds at each ramp and both jet offsets.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`wind_forecast.py`](../../src/submediant/wind_forecast.py) · [`wind_turbulence.py`](../../src/submediant/wind_turbulence.py) · [`wind_dry.py`](../../src/submediant/wind_dry.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Require the dry 10% crossing median absolute error within 2 ms, over two frames better than output and lower than the previous clock and incumbent. Allow at most two frames of combined 5% and 20% median loss against output. Gain over two frames against balanced output, unchanged and shuffled timing. Limit secondary loss against balanced output and unchanged timing to two frames. Preserve the RE18 refutation. Shuffling beats the trial at both aims and balanced output beats it at 100 µm. Match the exact failed checks, both median vectors in tenths of a microsecond and the archived signed errors rounded to microseconds. Hash little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order. These simulated trials do not establish player timing.
+
+**Control** — Check the original velocity signatures and the direct hiss-on fit before forecasting. Require positive margins to all pressure, dry and hiss-on crossing brackets, agreement within 1e−10 m/s and a mismatch above 1e−6 m/s when rotating seeds within each ramp and aim. Score output interpolation, matched output, the previous pressure and lag clock, unchanged timing, shuffled inputs, trial and incumbent in that order.
 
 ## Keep a held pair of pitches on separate strings
 
@@ -2024,7 +2144,7 @@ Use C5 sostenuto availability at release with the pedal held through the observa
 
 ### Validation
 
-Check initial energy within 1e−14 J and all 1201 matched samples within 1e−10 J of the exponential at one and four steps per frame. Round final energy to 0.01 microjoules. This checks constant-contact key losses only. RE08 midpoint refinement, changing sustain depth, board and pad work remain archived.
+Check initial energy within 1e−14 J and all 1201 matched samples within 1e−10 J of the exponential at one and four steps per frame. Round final energy to 0.01 microjoules. This checks constant-contact key losses only. The separate damper refinement story checks changing sustain depth, board energy and pad work.
 
 **Control** — With 1 mJ at release the analytical energy is exp(−rate × seconds) mJ. Loss is 4/s when open and 84/s under the pad. A late catch closes C4 while the undamped high key stays open. The target after 50 ms is 818.73 or 15.00 microjoules.
 

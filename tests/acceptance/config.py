@@ -25,6 +25,7 @@ from submediant.string_contact import StringContactConfig
 from submediant.reed_motion import ReedMotionConfig
 from submediant.bow_motion import BowMotionConfig
 from submediant.pedal_motion import PedalConfig
+from submediant.damper_motion import DamperConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -32,6 +33,7 @@ from .reed import ReedActions
 from .slip import SlipActions
 from .pedal import PedalActions
 from .kick import KickActions
+from .damper import DamperActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -41,6 +43,8 @@ from .stick import StickActions
 from .wheel import WheelActions
 from .turbulence import TurbulenceActions
 from .dry import DryActions
+from .phase import PhaseActions
+from .phase_capture import PhaseCapture
 from .forecast import ForecastActions
 from .hiss import HissActions
 from .transit import TransitActions
@@ -72,7 +76,7 @@ from .wind import WindActions
 
 class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
                        WireConfig, StringContactConfig, ReedMotionConfig, BowMotionConfig,
-                       PedalConfig, KickConfig, UkuleleSelectionConfig, SwitchConfig,
+                       PedalConfig, KickConfig, DamperConfig, UkuleleSelectionConfig, SwitchConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -83,6 +87,7 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def get_slip_actions_class(self): return SlipActions
     def get_pedal_actions_class(self): return PedalActions
     def get_kick_actions_class(self): return KickActions
+    def get_damper_actions_class(self): return DamperActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -92,6 +97,8 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def get_feedback_actions_class(self): return FeedbackActions
     def get_turbulence_actions_class(self): return TurbulenceActions
     def get_dry_actions_class(self): return DryActions
+    def get_phase_actions_class(self): return PhaseActions
+    def get_phase_capture_class(self): return PhaseCapture
     def get_forecast_actions_class(self): return ForecastActions
     def get_hiss_actions_class(self): return HissActions
     def get_transit_actions_class(self): return TransitActions
@@ -139,6 +146,7 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
         self.register(SlipActions, self.get_slip_actions_class(), singleton=True)
         self.register(PedalActions, self.get_pedal_actions_class(), singleton=True)
         self.register(KickActions, self.get_kick_actions_class(), singleton=True)
+        self.register(DamperActions, self.get_damper_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)
@@ -148,6 +156,8 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
         self.register(FeedbackActions, self.get_feedback_actions_class(), singleton=True)
         self.register(TurbulenceActions, self.get_turbulence_actions_class(), singleton=True)
         self.register(DryActions, self.get_dry_actions_class(), singleton=True)
+        self.register(PhaseActions, self.get_phase_actions_class(), singleton=True)
+        self.register(PhaseCapture, self.get_phase_capture_class(), singleton=True)
         self.register(ForecastActions, self.get_forecast_actions_class(), singleton=True)
         self.register(HissActions, self.get_hiss_actions_class(), singleton=True)
         self.register(TransitActions, self.get_transit_actions_class(), singleton=True)

@@ -1,0 +1,18 @@
+{
+  "id": "taloneth_key_substitution",
+  "archive": "luthier2_keyboard",
+  "persona": "taloneth",
+  "title": "Change fingers on a held piano key before striking again",
+  "description": "Taloneth is checking a piano fingering that asks the player to keep the top of a chord sounding while changing fingers on the lower key. A score can leave room for the next note even if the hand cannot span the chord, the lower key briefly comes free during the swap or the mechanism has too little time to reset. He shifts the handover and the repeat around their deadlines and compares a quick strike with a slower press to see which versions he can keep in the part.",
+  "implementation": "Validate C4 paired with D5 or E5 and a repeated C4. KeyMotion integrates a 0.4 m/s strike or acceleration from rest at 10 m/s² up to that speed. Check hammer speed at 8 mm with a 5 to 1 lever, bottom at 10 mm, 190 mm reach at 23.5 mm per white key and 3 mm return at 200 mm/s after release at frame 1200.",
+  "control": "Native keyboard gates admit all 36 schedules. At 24 kHz the strike bottoms at 600 and the press at 1080. Only the narrower chord fits. The thumb leaves at 1120 and a replacement must already be present on that frame. The key resets at 1560.",
+  "validation": "Require all 28 false acceptances to be resolved, exact bottom and reset frames and all three feasibility labels for every schedule. Hammer speed must match 2 m/s within 1e-9 m/s. This checks prescribed geometry and motion without escapement dynamics.",
+  "sources": ["src/submediant/damper_motion.py", "src/submediant/struck_string_keyboard.py"],
+  "steps": [
+    {
+      "do": "check_substitution",
+      "with": {"transfers": [1119,1120,1121], "gaps": [359,360,480]},
+      "expect": {"hand_cases": {"eq": 36}, "hand_errors": {"eq": 0}, "false_accepts": {"eq": 28}, "speed_error": {"lte": 1e-9}}
+    }
+  ]
+}

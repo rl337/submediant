@@ -1,0 +1,155 @@
+{
+  "id": "taloneth_modal_strength",
+  "archive": "luthier2_jet_phase",
+  "persona": "taloneth",
+  "title": "Test whether one early vibration predicts when a flute note will sound",
+  "description": "Taloneth is scheduling a virtual flute entrance. A breath starts before the note becomes audible, and repeating the same breath ramp can still produce a late entrance. He measures how strongly the air vibrates at one frequency during the first six milliseconds, then checks whether that reading predicts the delay better than overall breath strength. He swaps readings between otherwise similar breaths to see whether the prediction really depends on the individual performance.",
+  "implementation": "For each aim fit JetCorrection once on 99 historical attacks. Use log amplitude, a training-only log ramp trend and within-ramp least squares. Correct DryTiming after balancing training seeds. Compare with the older log RMS predictor on 320 held attacks per aim. JetQuadrature reconstructs the 1310 Hz component from six local windows of 48 samples in pinned Pajupilli simulations at 48 kHz. Test 64 new seeds at each ramp and both jet offsets.",
+  "control": "Check the original velocity signatures and the direct hiss-on fit before forecasting. Require positive margins to all pressure, dry and hiss-on crossing brackets, agreement within 1e−10 m/s and a mismatch above 1e−6 m/s when rotating seeds within each ramp and aim. Score output interpolation, matched output, the previous pressure and lag clock, unchanged timing, shuffled inputs, trial and incumbent in that order.",
+  "validation": "Require the dry 10% crossing median absolute error within 2 ms, over two frames better than output and lower than the previous clock and incumbent. Allow at most two frames of combined 5% and 20% median loss against output. Gain over two frames against balanced output, unchanged and shuffled timing. Limit secondary loss against balanced output and unchanged timing to two frames. Preserve the RE18 refutation. Shuffling beats the trial at both aims and balanced output beats it at 100 µm. Match the exact failed checks, both median vectors in tenths of a microsecond and the archived signed errors rounded to microseconds. Hash little-endian 64-bit integers in grid, ramp, seed, prediction and threshold order. These simulated trials do not establish player timing.",
+  "sources": [
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/wind_forecast.py",
+    "src/submediant/wind_turbulence.py",
+    "src/submediant/wind_dry.py",
+    "src/submediant/wind_envelope.py",
+    "src/submediant/wind_lag.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_prefixes",
+      "with": {},
+      "expect": {
+        "pairs": {
+          "eq": 714
+        },
+        "conditions": {
+          "eq": 92
+        },
+        "groups": {
+          "eq": 12
+        },
+        "pressure_frame": {
+          "eq": 364
+        },
+        "dry_frame": {
+          "eq": 521
+        },
+        "wet_frame": {
+          "eq": 476
+        },
+        "margin": {
+          "eq": 76
+        },
+        "max_error": {
+          "lte": 1e-10
+        },
+        "min_shuffled": {
+          "gt": 1e-06
+        },
+        "min_gain": {
+          "gt": 0
+        },
+        "total_gain": {
+          "gt": 2.19
+        }
+      }
+    },
+    {
+      "do": "forecast_mode",
+      "with": {
+        "aim_um": 0,
+        "training": [
+          "re07",
+          "re09",
+          "xa22"
+        ],
+        "pool": [],
+        "fresh": "re18",
+        "signed": false,
+        "penalty": 0,
+        "balanced": true
+      },
+      "expect": {
+        "pairs": {
+          "eq": 1765
+        },
+        "training": {
+          "eq": 99
+        },
+        "margin_frames": {
+          "eq": 76
+        },
+        "paired_error": {
+          "lte": 1e-10
+        },
+        "rotated_error": {
+          "gt": 1e-06
+        },
+        "fresh_rows": {
+          "eq": 320
+        },
+        "fresh_primary": {
+          "eq": "16904,15145,16953,14860,13719,14188,14754"
+        },
+        "fresh_secondary": {
+          "eq": "17621,17265,17950,15489,16197,15783,15971"
+        },
+        "fresh_residual_digest": {
+          "eq": "4603146036045a93bae68831f84bb09bf8b3babb151843e6d58fd76d230af6d1"
+        },
+        "fresh_failures": {
+          "eq": "shuffled"
+        }
+      }
+    },
+    {
+      "do": "forecast_mode",
+      "with": {
+        "aim_um": 100,
+        "training": [
+          "re07",
+          "re09",
+          "xa22"
+        ],
+        "pool": [],
+        "fresh": "re18",
+        "signed": false,
+        "penalty": 0,
+        "balanced": true
+      },
+      "expect": {
+        "pairs": {
+          "eq": 1765
+        },
+        "training": {
+          "eq": 99
+        },
+        "margin_frames": {
+          "eq": 76
+        },
+        "paired_error": {
+          "lte": 1e-10
+        },
+        "rotated_error": {
+          "gt": 1e-06
+        },
+        "fresh_rows": {
+          "eq": 320
+        },
+        "fresh_primary": {
+          "eq": "16361,14390,16376,15033,14217,14472,14725"
+        },
+        "fresh_secondary": {
+          "eq": "17598,17161,18392,15571,16661,15501,16034"
+        },
+        "fresh_residual_digest": {
+          "eq": "740ce9ca0372c6b578760b8722a1e69fc0f8a3c4a906885a7e658a6094cca956"
+        },
+        "fresh_failures": {
+          "eq": "matched,shuffled"
+        }
+      }
+    }
+  ]
+}

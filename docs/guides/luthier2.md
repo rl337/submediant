@@ -34,6 +34,16 @@ Override `get_wind_hiss_class`, `get_dry_timing_class`,
 to compare implementations. The [archived trials](../inspiration/luthier2-story-acceptance.md#seventh-migration-and-skill-review)
 support the energy measurement. None of the forecasts qualified for playback.
 
+When only local velocity projections are available, use
+[JetQuadrature.resolve](../../src/submediant/wind_acoustics.py) with
+equal window lengths. Each window starts its cosine and sine at phase
+zero. Supply the recovered cosine, sine and full prefix RMS speed in
+that order to `JetCorrection.fit` with `modal=True`. Use `signed=False`
+for log amplitude or `signed=True` for normalized components. Keep the
+prefix duration, frequency and sample rate fixed across the fit and
+held attacks. [Both historical predictions](../inspiration/luthier2-story-acceptance.md#flute-forecasts)
+failed their timing comparisons.
+
 [TravelingBore](../../src/submediant/wind_locking.py) propagates waves in
 both directions through unvented cylinders with integral sample delays.
 [Virtual Trumpet and Raul Pulsar Ortiz’s synthesizer](../inspiration/luthier2-locking.md)
@@ -42,6 +52,13 @@ This observes feedback at 24 kHz. It does not establish sustained pitch
 locking or change any equipment default.
 
 ## Keyboard and percussion comparisons
+
+For a [piano pedal comparison](../../src/submediant/damper_motion.py),
+check repeat readiness with `KeyMotion`, then use `PedalTravel` to turn
+pedal strokes into half-depth intervals. Pass the resulting open damper
+windows from the piano action to `DamperEnergy.advance`. Keep those
+windows fixed while varying `substeps` to separate control timing from
+[numerical error](../inspiration/luthier2-keyboard.md).
 
 For overlapping organ keys, supply one [TonewheelBank](../../src/submediant/tonewheel.py)
 mix with all contacts on the same sample clock. The two columns separate
@@ -110,6 +127,7 @@ predicts which flute edge sounds first but misses its accuracy target.
 | Moving reed | ReedMotionConfig | ProgressiveLay, ReedResonator, ContactImpulse |
 | Hi-hat and hand effort | PedalConfig | PedalMotion, HandRecovery |
 | Bass drum beater | KickConfig | KickMotion |
+| Piano travel and damper losses | DamperConfig | KeyMotion, PedalTravel, DamperEnergy |
 | Piano wire | WireConfig | WireMechanics |
 | Harp pedal | HarpConfig | HarpMotion |
 | Bar contact | MalletConfig | MalletContact |

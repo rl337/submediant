@@ -1,0 +1,18 @@
+{
+  "id": "taloneth_pedal_travel",
+  "archive": "luthier2_keyboard",
+  "persona": "taloneth",
+  "title": "Check which piano strings keep ringing when a pedal catches late",
+  "description": "Taloneth is planning a piano passage where one foot must leave the soft pedal to press a second pedal that holds only the notes still depressed. The other foot briefly lifts the dampers from all strings. Treating each pedal as an instant switch can hold the wrong note or hide a need to move the same foot twice at once. He varies travel speed, depth and timing to find out which strings stay free and how much energy the felt pads remove when they return.",
+  "implementation": "PedalTravel maps each stroke to a half-depth crossing interval and compares left-foot occupancy through full return. The C5 piano action applies those intervals to MIDI keys 60, 61 and 96 struck at frame 600 and released at 1200, 1201 and 1202. DamperEnergy measures pad work with one midpoint step per frame at 24 kHz.",
+  "control": "Compare against the native binary commands and independent half-travel deadlines. Move the capture around frame 1200 and soft shift around 600 by the same offset. The late catch holds only key 61. Sustain starts moving at 1440 and returns from 1920. Quarter depth must never lift a damper. Compare pad work with exact exponential loss over each contact interval.",
+  "validation": "Across 36 synthetic gestures require 78 initial label mismatches, zero remaining mismatches and exact open windows. Retain the MOVE21 refutation because the sum of absolute pad work errors exceeds 1e-10 J on every row, peaking at 603.78 pJ rounded to 0.01 pJ. The undamped high key must lose zero energy to the pad.",
+  "sources": ["src/submediant/damper_motion.py", "src/submediant/instrument_candidate.py", "src/submediant/piano_equipment.py", "src/submediant/piano_action.py"],
+  "steps": [
+    {
+      "do": "move_pedals",
+      "with": {"offsets": [-1,0,1], "travel_frames": [240,480], "depths": [0.25,0.75,1], "soft_returns": [960,1200], "substeps": 1},
+      "expect": {"pedal_cases": {"eq": 36}, "timing_errors": {"eq": 0}, "gate_errors": {"eq": 78}, "work_misses": {"eq": 36}, "coarse_work_pj": {"eq": 603.78}, "treble_work_j": {"eq": 0}}
+    }
+  ]
+}

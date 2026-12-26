@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_damper_refinement",
+  "archive": "luthier2_keyboard_study_refine",
+  "persona": "taloneth",
+  "title": "Refine piano energy calculations without moving a pedal or a finger",
+  "description": "Taloneth is checking a virtual piano where a pedal catches selected notes just as a pianist releases a chord. Although the felt pads land on schedule, the calculated energy left in the strings disagrees with a solution he can work out independently. Before changing how the pianist plays or how the instrument loses energy, he repeats each gesture with shorter calculation steps. He needs to know whether that alone restores the energy balance without shifting a single finger or pedal event.",
+  "implementation": "Recheck hand substitution and repeat readiness with KeyMotion. Feed the same PedalTravel crossings to the C5 piano action for both calculations. Hold each contact window fixed at 24 kHz while DamperEnergy composes one or four implicit midpoint steps per frame. Start three strings at 1 mJ each and the soundboard at 0.1 mJ for 50 ms with transfer, additional pad loss and board loss of 4, 80 and 12 per second respectively.",
+  "control": "Check the original 36 hand schedules against analytical travel times and native gate validation. Compare the 36 pedal schedules against half-depth crossings, exact exponential loss and analytical transfer to the board. Reproduce all one-step failures and the archived peak errors rounded to 0.01 pJ before evaluating the finer step.",
+  "validation": "Require unchanged hand labels and deadlines with hammer speed within 1e-9 m/s, exact pedal control and damper windows, and zero pad work on the high key. Every refined row must meet 1e-10 J separately for summed absolute key errors, absolute board error and summed absolute pad work errors. Each maximum must fall at least eightfold and match the four-step result rounded to 0.01 pJ. This checks numerical convergence on inspected synthetic inputs only.",
+  "sources": ["src/submediant/damper_motion.py", "src/submediant/instrument_candidate.py", "src/submediant/piano_equipment.py", "src/submediant/piano_action.py", "src/submediant/struck_string_keyboard.py"],
+  "steps": [
+    {
+      "do": "check_substitution",
+      "with": {"transfers": [1119,1120,1121], "gaps": [359,360,480]},
+      "expect": {"hand_cases": {"eq": 36}, "hand_errors": {"eq": 0}, "false_accepts": {"eq": 28}, "speed_error": {"lte": 1e-9}}
+    },
+    {
+      "do": "move_pedals",
+      "with": {"offsets": [-1,0,1], "travel_frames": [240,480], "depths": [0.25,0.75,1], "soft_returns": [960,1200], "substeps": 4},
+      "expect": {"pedal_cases": {"eq": 36}, "timing_errors": {"eq": 0}, "gate_errors": {"eq": 78}, "coarse_key_pj": {"eq": 634.91}, "coarse_board_pj": {"eq": 42.07}, "coarse_work_pj": {"eq": 603.78}, "coarse_misses": {"eq": 36}, "work_misses": {"eq": 36}, "key_error_j": {"lte": 1e-10}, "board_error_j": {"lte": 1e-10}, "work_error_j": {"lte": 1e-10}, "min_gain": {"gte": 8}, "fine_key_pj": {"eq": 39.68}, "fine_board_pj": {"eq": 2.63}, "fine_work_pj": {"eq": 37.74}, "treble_work_j": {"eq": 0}}
+    }
+  ]
+}

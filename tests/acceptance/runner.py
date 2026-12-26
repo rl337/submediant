@@ -16,6 +16,8 @@ from .reed import ReedActions
 from .slip import SlipActions
 from .pedal import PedalActions
 from .kick import KickActions
+from . import damper
+from .damper import DamperActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -25,6 +27,8 @@ from .wheel import WheelActions
 from .feedback import FeedbackActions
 from .turbulence import TurbulenceActions
 from .dry import DryActions
+from . import phase
+from .phase import PhaseActions
 from .forecast import ForecastActions
 from .hiss import HissActions
 from .transit import TransitActions
@@ -77,6 +81,7 @@ class Runner:
                  slip_actions: SlipActions,
                  pedal_actions: PedalActions,
                  kick_actions: KickActions,
+                 damper_actions: DamperActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -84,7 +89,7 @@ class Runner:
                  feedback_actions: FeedbackActions,
                  jets: TurbulenceActions,
                  breaths: DryActions,
-                 forecasts: ForecastActions,
+                 phases: PhaseActions, forecasts: ForecastActions,
                  noise: HissActions,
                  flight: TransitActions,
                  pressure: EnvelopeActions,
@@ -109,6 +114,7 @@ class Runner:
                         (slip_actions, slip.OBSERVATIONS),
                         (pedal_actions, pedal.OBSERVATIONS),
                         (kick_actions, kick.OBSERVATIONS),
+                        (damper_actions, damper.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),
@@ -117,6 +123,7 @@ class Runner:
                         (feedback_actions, feedback.OBSERVATIONS),
                         (jets, turbulence.OBSERVATIONS),
                         (breaths, dry.OBSERVATIONS),
+                        (phases, phase.OBSERVATIONS),
                         (forecasts, forecast.OBSERVATIONS),
                         (noise, hiss.OBSERVATIONS),
                         (flight, transit.OBSERVATIONS),

@@ -488,3 +488,69 @@ tests verify the adapters and do not measure reviewer performance.
 
 A second fresh reviewer reproduced the bow flight and vent return stages
 from the guide in the project environment. No further blockers were found.
+
+## Eleventh migration and skill review
+
+Six new stories bring the [executable catalog](../guides/luthier2-acceptance.md)
+to 202 stories and 1,126 steps. The [scope checklist](../guides/luthier2-partial-migrations.md)
+has 78 reviewed investigations and 23 partials. The three newly reviewed
+entries cover the two jet predictions, the original keyboard experiment and
+its refinement.
+
+### Flute forecasts
+
+We ran the [archived comparison](luthier2-jet-phase.md) at `dec7828` to
+freeze the expected errors independently of the current implementation.
+Both the baseline and paired report matched the published SHA-256 values.
+The stories use the same [Pajupilli measurements](../../tests/fixtures/wind/re18-re19-pajupilli.json).
+They check the 2,122 historical signatures, all 3,530 local fits against
+direct fits and a seed rotation within every ramp and aim. The last prefix
+sample precedes the earliest crossing bracket by at least 76 frames.
+Fresh denotes held attacks in the historical study. These are simulated
+observations and no new capture was made.
+
+| Prediction | Held comparison | Decision |
+|---|---|---|
+| RE18, log amplitude | 320 attacks per aim | Refuted. Swapped breaths beat the measured breath at both aims. At 100 µm balanced output also won. |
+| RE19, normalized signed components | 384 attacks per aim and 1,390 per aim in the pool | Refuted. The trial beat the earlier signed predictor but lost to interpolation, RE07 and unchanged timing in all four groups. The pooled 100 µm group also lost to shuffling. |
+
+The [forecast checks](../../tests/acceptance/phase.py) compare individual
+signed errors as well as medians and the exact failed conditions. The RE19
+pool excludes RE18. The threshold for promoting a forecast in RE11 remains
+unmet. A future comparison needs paired pressure returning from the bore
+and jet velocity within the same prefix, including disabled feedback and
+shuffled controls.
+
+### Keyboard refinement
+
+The [keyboard comparison](luthier2-keyboard.md) repeats 36 hand schedules
+and 36 pedal schedules. Key motion resolved 28 false acceptances. Pedal
+travel corrected 78 timing labels. The original single-step midpoint
+calculation still exceeded the energy limit in every pedal schedule.
+With the same control windows, four steps per frame reduced peak errors
+from 634.91 to 39.68 pJ for keys, 42.07 to 2.63 pJ for the board and
+603.78 to 37.74 pJ for pad work. All now meet the 100 pJ limit.
+RE08 verifies numerical resolution for these synthetic motions. Playback
+defaults are unchanged.
+
+### Review and skills
+
+The independent review used the source and tests over `4805749`, the story
+requirements and the two cited protocols with their pinned implementations.
+We accepted both findings. A soft pedal returning 60 frames early could
+leave its strike label unchanged. We now check both ends of the soft and
+sostenuto control intervals alongside the damper masks. Decimal depths
+such as 0.8 could add an unintended frame to release. Travel now uses
+the authored decimal value until the final frame rounding.
+[Regression tests](../../tests/test_damper_motion.py) cover both failures
+and reject substitution of an eight-step solver even though its errors
+are smaller.
+
+Reviewed story, acceptance, modeling, DI and fresh review guidance. Existing
+rules cover frozen controls, clock qualification, independent references
+and adverse substitutions. The acceptance skill links here as a worked
+example. No procedural change or skill effectiveness claim is made.
+
+A second independent reviewer ran the catalog check and all six stages
+from the revised checkout, confirmed the wind capture digest and checked
+the numerical gates against the two protocols. No further blockers surfaced.

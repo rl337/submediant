@@ -269,6 +269,26 @@ class JetMoments:
 
 
 class JetQuadrature:
+    def resolve(self, projections: Sequence[Sequence[float]], window_frames: int,
+                rate_hz: float, frequency_hz: float) -> tuple[float, float]:
+        """Recover a continuous-phase fit from equal windows of local dot products.
+
+        Each pair is the sum of velocity times cosine and sine respectively,
+        with phase reset at the beginning of that window.
+        """
+        require(type(window_frames) is int and window_frames > 0
+                and isfinite(rate_hz) and 0 < frequency_hz < rate_hz/2, "Invalid jet clock")
+        step = tau*frequency_hz/rate_hz
+        total = 0j
+        for i, pair in enumerate(projections):
+            require(len(pair) == 2 and all(map(isfinite, pair)), "Invalid local projection")
+            total += complex(*pair)*rect(1., step*window_frames*i)
+        frames = len(projections)*window_frames
+        # Sum exp(2i*phase) geometrically to recover both norms and the cross term.
+        double = rect(sin(frames*step)/sin(step), (frames-1)*step)
+        return self._solve(frames, (frames+double.real)/2, (frames-double.real)/2,
+                           double.imag/2, total.real, total.imag)
+
     def measure(self, blocks_m_s: Iterable[Iterable[float]], rate_hz: float, frequency_hz: float) -> JetMoments:
         """Fit cosine and sine over the supplied prefix, including fractional cycles."""
         require(isfinite(rate_hz) and 0<frequency_hz<rate_hz/2, 'Invalid jet frequency')
@@ -286,10 +306,16 @@ class JetQuadrature:
                 y += v*s
                 energy += v*v
                 frames += 1
+        require(isfinite(energy), 'Unresolved jet quadrature')
+        a, b = self._solve(frames, cc, ss, cs, x, y)
+        return JetMoments(frames, a, b, sqrt(energy/frames))
+
+    @staticmethod
+    def _solve(frames, cc, ss, cs, x, y):
         # The two basis vectors need not be orthogonal on this interval.
         det = cc*ss-cs*cs
-        require(det>1e-14*frames**2 and isfinite(energy), 'Unresolved jet quadrature')
-        return JetMoments(frames,(x*ss-y*cs)/det,(y*cc-x*cs)/det,sqrt(energy/frames))
+        require(det>1e-14*frames**2 and isfinite(x) and isfinite(y), 'Unresolved jet quadrature')
+        return (x*ss-y*cs)/det, (y*cc-x*cs)/det
 
 
 @dataclass(frozen=True)

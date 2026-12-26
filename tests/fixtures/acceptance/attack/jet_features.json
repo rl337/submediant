@@ -9,7 +9,7 @@
     "src/submediant/wind_acoustics.py"
   ],
   "control": "Solve the two-column least squares problem independently by matrix factorization. A projection assuming whole cycles must miss a coefficient by over 1e−4 m/s on each fractional-cycle trace.",
-  "validation": "Require 288 measured frames, amplitude and RMS errors below 1e−10 m/s and normalized signed component errors below 1e−10. This tests the RE18 and RE19 feature inputs. The external timing forecasts and pooled verdicts remain unchanged.",
+  "validation": "Require 288 measured frames, amplitude and RMS errors below 1e−10 m/s and normalized signed component errors below 1e−10. This tests the RE18 and RE19 feature inputs. Separate stories compare both forecasts against held and pooled attacks.",
   "steps": [
     {
       "do": "velocity_phase",

@@ -1,0 +1,18 @@
+{
+  "id": "taloneth_key_transfer",
+  "archive": "luthier2_keyboard",
+  "persona": "taloneth",
+  "title": "Check energy transferred to the piano soundboard during pedal changes",
+  "description": "Taloneth wants a virtual piano to sustain a chord naturally after the player lifts their fingers. A vibrating string transfers some energy to the soundboard and loses more when a felt pad lands. Getting the timing right may still leave the wrong amount of energy in the instrument. He compares instant pedal switches with pedals that take time to move and checks the energy left in each string, the soundboard and the pads before trusting this calculation.",
+  "implementation": "Apply PedalTravel to three staggered releases and use C5 damper windows for 36 combinations of pedal depth, speed and timing. From frames 1200 to 2400 at 24 kHz, DamperEnergy advances one implicit midpoint step per frame. Each key starts at 1 mJ and the board at 0.1 mJ. Key transfer is 4/s, additional closed-pad loss 80/s and board loss 12/s.",
+  "control": "Use exponential string decay and analytical convolution into the board for the prescribed contact windows and for the native binary pedal comparator. Preserve the undamped treble indicated by the C5 profile. Resonant Grand inspired local pad loss and Pajupilli the undamped high register.",
+  "validation": "Require exact labels and separate reductions in total key and board errors. Reproduce the XK06 refutation with all 36 rows missing the 1e-10 J limit on at least one of summed absolute key errors, absolute board error and summed absolute pad work errors. Match the original peak errors to 0.01 pJ. This is one-way energy transfer in a synthetic instrument.",
+  "sources": ["src/submediant/damper_motion.py", "src/submediant/instrument_candidate.py", "src/submediant/piano_equipment.py", "src/submediant/piano_action.py"],
+  "steps": [
+    {
+      "do": "move_pedals",
+      "with": {"offsets": [-1,0,1], "travel_frames": [240,480], "depths": [0.25,0.75,1], "soft_returns": [960,1200], "substeps": 1},
+      "expect": {"pedal_cases": {"eq": 36}, "timing_errors": {"eq": 0}, "coarse_key_pj": {"eq": 634.91}, "coarse_board_pj": {"eq": 42.07}, "coarse_work_pj": {"eq": 603.78}, "coarse_misses": {"eq": 36}, "key_gain_j": {"gt": 0}, "board_gain_j": {"gt": 0}, "treble_work_j": {"eq": 0}}
+    }
+  ]
+}
