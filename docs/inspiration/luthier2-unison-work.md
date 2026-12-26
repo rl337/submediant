@@ -77,3 +77,74 @@ above 1e−10 J per step. Require each attachment and coarse grid to change
 both readings by more than 1e−6/s and 1e−10 J. Require the finer grid to
 reduce both absolute deviations from continuous attachment. Disconnect
 all support springs as a zero-transfer control.
+
+## Reference and scope
+
+The [frozen comparison](https://github.com/rl337/submediant/tree/9bbd7d03b3e0d7657287472e4e234e33599a8c4f/scripts/unison)
+contains the standalone targets.py control. Run with NumPy, SciPy and
+one BLAS thread at that revision and compare to
+[the stored observations](../../tests/fixtures/unison/controls.json)
+numerically. The adaptive solve limited steps to 1/96000 s and used
+relative tolerances 1e−9 and 1e−11. Both runs selected the same frames
+and all impulses agreed within 2.67e−10 N s. The zero-state impact is
+the reset comparator for each subsequent blow. Only one speaking mode
+per wire is retained. Agreement measures discretization and state
+handling rather than realism.
+
+The candidate uses classical fourth-order Runge–Kutta at 96 kHz for
+the 192-frame hammer window and the injected BridgeSolver at 24 kHz
+for free evolution. For a spring with relative extension e and stiffness
+k, power into the wire is −k e times the wire velocity. Keep this term
+signed. The control computes receiver work from stored energy plus
+integrated loss on a 96 kHz grid for the longer support test.
+
+## XK01 verified
+
+The [shifted hammer](../../tests/fixtures/acceptance/unison/shifted_hammer.json)
+changed the 220 Hz impulse vector from (13.521, 13.028, 12.541) to
+(0, 18.050, 17.664) mN s. The skipped wire received 11.589 µJ of
+bridge work and no contact impulse. Removing the bridge produced zero
+receiver energy. Both the reference and energy balance agreed within
+3.45e−13 J. Even the narrowest range of nonzero impulses was over
+0.357 mN s. The maximum per-wire error was below 1.27e−9 N s.
+
+## P02a verified
+
+The [restrike](../../tests/fixtures/acceptance/unison/ringing_restrike.json)
+tests these reference frames and total impulses in mN s. Signs refer to
+mean velocity in the direction of hammer travel at the new launch.
+
+| Hz | Reset | Positive frame | Positive impulse | Negative frame | Negative impulse |
+|---:|---:|---:|---:|---:|---:|
+| 110 | 43.0066 | 1472 | 37.6509 | 1737 | 41.2297 |
+| 220 | 39.0901 | 1765 | 39.0633 | 1712 | 39.0195 |
+| 440 | 33.2984 | 1459 | 30.9306 | 1486 | 34.2618 |
+
+All six pairs resolved. The largest total impulse error fell to under
+0.000024 times the corresponding reset error. Relative discrepancy
+stayed below 1.07e−7. Per-wire errors were below 2.18e−8 N s and
+hammer momentum balance in both contact studies was within 1e−16 N s.
+A negative velocity at launch did not always increase impulse over
+reset. Displacement and phase both evolve before the face arrives.
+
+## XK03 verified
+
+[Support motion](../../tests/fixtures/acceptance/unison/support_motion.json)
+gives the following continuous-time reference. The rate compares two
+energy windows. It can include beating and is not a modal loss factor.
+
+| Change | Window rate per second | Net work into first wire, µJ |
+|---|---:|---:|
+| Continuous attachment | 3.472183 | 223.4776 |
+| Sideways motion | 3.451167 | 208.6020 |
+| Rear duplex | 3.502732 | 193.5229 |
+| Four intervals | 3.455573 | 228.2767 |
+| Sixteen intervals | 3.472131 | 224.6061 |
+| Disconnected | 2.999903 | 0 |
+
+Worst rate error was under 1.19e−11/s. Trapezoidal signed work on
+the audio grid differed by up to 9.52e−9 J, close to the 1e−8 J limit.
+No step gained energy. With sixteen intervals both deviations fell
+below 24% of their four-interval values. The coarse grid changed
+the rate nearly as much as adding the lateral oscillator. These cases
+do not identify a particular piano's dominant aftersound mechanism.

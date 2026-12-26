@@ -1,0 +1,49 @@
+{
+  "id": "taloneth_winding_setback",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Predict bass partials away from the tuning anchor",
+  "description": "Taloneth is deciding whether winding detail belongs in a virtual bass string. A plain length at either end lets the wire turn around its supports. A single stiffness setting might match one measured partial while missing changes higher in the tone. He tests a different length of bare wire at each end on three keys.",
+  "implementation": "Use a sine basis for distributed stiffness and mass. Fit only the sixteenth partial from the declared stiffness. Compare the remaining ratios on MIDI 29, 33 and 37 with Open Grand, moving the front and rear setbacks from 16 and 10 mm to 24 and 14 mm.",
+  "control": "Compare a uniform wire against the withheld setback. Independently compare the first eight modes with interior spectral peaks in the corresponding one-second rendered events.",
+  "validation": "Require six cases within 0.3 cent, each setback change above 0.001 cent on some partial and a uniform-wire miss above 0.01 cent. Require at least four resolved partials with median error below 12 cents on every event.",
+  "sources": [
+    "src/submediant/winding_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "move_jacket",
+      "with": {
+        "terms": 160,
+        "partials": [
+          2,
+          4,
+          8,
+          12,
+          20,
+          24
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "cents": {
+          "lt": 0.3
+        },
+        "shift": {
+          "gt": 0.001
+        },
+        "uniform": {
+          "gt": 0.01
+        },
+        "peaks": {
+          "gte": 4
+        },
+        "sound": {
+          "lt": 12
+        }
+      }
+    }
+  ]
+}

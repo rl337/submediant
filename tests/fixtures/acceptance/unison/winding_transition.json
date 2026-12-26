@@ -1,0 +1,47 @@
+{
+  "id": "taloneth_winding_transition",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Keep the jump between wound and plain strings",
+  "description": "Taloneth is building a keyboard scale for a virtual concert grand. The copper wrap on a bass string lets a shorter wire carry extra mass. Extending the plain wire length curve across the transition can give a believable pitch with the wrong dimensions. He checks both sides of the change before trusting the simulated load.",
+  "implementation": "Probe the unsampled-piano Rust engine for MIDI 38 through 43 with the concert scale. Predict lengths from the wound and plain laws, then recover line mass and 16 stiff modes from tension, flexible frequency and stiffness.",
+  "control": "Withhold keys 40 and 41 from the smooth interpolation between 39 and 42. Check the first eight modes against resolved peaks in the held one-second notes. The scale parameters are model inputs.",
+  "validation": "Require six lengths within 1e-10 m, relative mass within 1e-9 and frequencies within 0.001 cent. The step must exceed 0.25 m and smooth interpolation must miss by over 0.1 m. Require four or more resolved lines with median error below 12 cents per note.",
+  "sources": [
+    "src/submediant/winding_scale.py"
+  ],
+  "steps": [
+    {
+      "do": "span_scale",
+      "with": {
+        "first_plain": 41
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "length": {
+          "lt": 1e-10
+        },
+        "mass": {
+          "lt": 1e-09
+        },
+        "pitch": {
+          "lt": 0.001
+        },
+        "jump": {
+          "gt": 0.25
+        },
+        "smooth": {
+          "gt": 0.1
+        },
+        "peaks": {
+          "gte": 4
+        },
+        "sound": {
+          "lt": 12
+        }
+      }
+    }
+  ]
+}

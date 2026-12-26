@@ -1,0 +1,53 @@
+{
+  "id": "taloneth_ringing_restrike",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Strike a ringing piano course in opposite phases",
+  "description": "Taloneth is modeling repeated notes on a piano. A player can deliver two equal blows while the wires are still moving toward the hammer or away from it. If every repetition starts from silence, the instrument loses the difference between those attacks. He tests whether keeping the motion of every wire gives the right second impulse.",
+  "implementation": "Launch the same 2 m/s hammer twice. Preserve the three wires and two board modes through the release interval. At each pitch use the reference times of opposite peak mean velocities between 60 and 90 ms.",
+  "control": "Compare second impulses against the independent adaptive solver. Repeat with a fresh state as the baseline. Exclude baseline errors at or below 1e-6 N s from improvement ratios.",
+  "validation": "Require six pairs with correct velocity signs, at least one resolved pair per pitch, reference stability within 1e-7 N s and individual agreement within 1e-6 N s. Require momentum balance within 1e-9 N s, total error below 2% and at least 50% improvement.",
+  "sources": [
+    "src/submediant/unison_work.py",
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/piano_hammer.py"
+  ],
+  "steps": [
+    {
+      "do": "restrike_course",
+      "with": {
+        "pitches_hz": [
+          110,
+          220,
+          440
+        ]
+      },
+      "expect": {
+        "pairs": {
+          "eq": 6
+        },
+        "opposite": {
+          "eq": true
+        },
+        "resolved": {
+          "gte": 1
+        },
+        "error": {
+          "lt": 1e-06
+        },
+        "ratio": {
+          "lte": 0.5
+        },
+        "momentum": {
+          "lt": 1e-09
+        },
+        "relative": {
+          "lt": 0.02
+        },
+        "reference_change": {
+          "lt": 1e-07
+        }
+      }
+    }
+  ]
+}

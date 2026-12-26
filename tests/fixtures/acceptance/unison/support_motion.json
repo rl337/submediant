@@ -1,0 +1,51 @@
+{
+  "id": "taloneth_support_motion",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Separate aftersound from bridge sampling error",
+  "description": "Taloneth hears a piano note change as it fades. Wires can vibrate sideways, and the short length behind the bridge can ring too. A coarse model of the bridge might produce a similar change. He needs to distinguish those effects before attributing the decay to a particular part of the instrument.",
+  "implementation": "Give the middle wire 1 m/s. Change one mechanism at a time by adding a sideways layer, a rear duplex layer, or interpolated board modes on four then sixteen intervals. Compare speaking energy decline over 0.28 s and signed work into the first wire.",
+  "control": "Use a continuous modal reference and infer receiver work from its energy and loss independently of force integration. Disconnect the bridge to check that no other path can drive the receiver.",
+  "validation": "Require six cases, errors below 1e-5/s and 1e-8 J, no growth above 1e-10 J per step, positive work only when connected and both interpolation errors smaller with more pins. Each change must exceed 1e-6/s and 1e-10 J at coarse resolution.",
+  "sources": [
+    "src/submediant/unison_work.py",
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "trace_support",
+      "with": {
+        "hz": 220
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "decay_error": {
+          "lt": 1e-05
+        },
+        "work_error": {
+          "lt": 1e-08
+        },
+        "gain": {
+          "lte": 1e-10
+        },
+        "silent": {
+          "eq": 0
+        },
+        "received": {
+          "gt": 0
+        },
+        "rate_shift": {
+          "gt": 1e-06
+        },
+        "work_shift": {
+          "gt": 1e-10
+        },
+        "grid_ratio": {
+          "lt": 1
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "id": "taloneth_shifted_hammer",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Trace energy into a wire missed by the hammer",
+  "description": "Taloneth is adjusting the soft pedal of a virtual grand. One key sounds three wires together. Moving the hammer sideways can leave one of them untouched, yet the shared bridge can still set it vibrating. He needs to know whether its sound comes from the bridge or from an accidental blow before he adjusts the pedal.",
+  "implementation": "Start from rest and launch one common hammer at 2 m/s. Resolve the 8 ms impulse of each wire with and without lateral shift, then disconnect the support springs. Measure net bridge work on the omitted wire.",
+  "control": "Compare against an independent adaptive integration and account for mechanical energy and free loss. Uniform division of the total impulse among equal impedances would hide differences between struck wires.",
+  "validation": "Require 3, 2 and 2 hits. Resolve an impulse range over 1e-6 N s on each blow and individual impulses within 1e-6 N s. Require momentum balance within 1e-9 N s, no skipped impulse, over 1e-10 J of receiver work balanced to 1e-9 J and silence after disconnecting.",
+  "sources": [
+    "src/submediant/unison_work.py",
+    "src/submediant/luthier_bridge.py",
+    "src/submediant/piano_hammer.py"
+  ],
+  "steps": [
+    {
+      "do": "shift_wire",
+      "with": {
+        "hz": 220
+      },
+      "expect": {
+        "contacted": {
+          "eq": 7
+        },
+        "spread": {
+          "gt": 1e-06
+        },
+        "skipped": {
+          "eq": 0
+        },
+        "receiver": {
+          "gt": 1e-10
+        },
+        "balance": {
+          "lt": 1e-09
+        },
+        "disconnected": {
+          "eq": 0
+        },
+        "impulse_error": {
+          "lt": 1e-06
+        },
+        "momentum": {
+          "lt": 1e-09
+        }
+      }
+    }
+  ]
+}
