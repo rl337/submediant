@@ -23,8 +23,8 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 |---|---|---|---|---|---|
 | P01 | [FrankenSim](luthier2-sources.md#frankensim) | `f6740452b0c1` | Hold | Rider | Restricted concepts only. Exclude from builds and sample targets. |
 | P02 | [Resonant Grand](luthier2-sources.md#resonant-grand) | `1f0ba8f7daed` | Replay | MIT | Grand C++ host. Pin the generated board table independently of key controls. |
-| P03 | [PMS](luthier2-sources.md#pms) | `e788369a3627` | Replay | MIT or Apache-2.0 | Rust cello. Separate dry string and player hypotheses from the single R01 observation. |
-| P04 | [Pajupilli](luthier2-sources.md#pajupilli) | `066976b4340e` | Replay | Apache-2.0 | Guitar and flute probes share one engine. Keep jet and pluck targets separate. |
+| P03 | [PMS](luthier2-sources.md#pms) | `e788369a3627` | Replay | MIT or Apache-2.0 | Rust cello replay. XA07 separately tested a local lip mechanism with swept flow disabled. |
+| P04 | [Pajupilli](luthier2-sources.md#pajupilli) | `066976b4340e` | Replay | Apache-2.0 | Guitar and flute share one engine. RE32 failed the intact flute check despite passing known pulses. |
 | P05 | [DustyTable](luthier2-sources.md#dustytable) | `95db756f1563` | Replay | MIT DSP | Standalone mechanics and vinyl DSP only. No music or bundled assets. |
 | P06 | [stk](luthier2-sources.md#stk) | `6aacd357d762` | Engine | STK notice | Build a bowed loop without sample assets. Group STK-inspired junctions with P29. |
 | P07 | [BowedStringJUCE](luthier2-sources.md#bowedstringjuce) | `e1d701beb5ab` | Hold | Unknown | JUCE friction demonstration. Check project rights separately from JUCE. |
@@ -32,9 +32,9 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P09 | [faustlibraries](luthier2-sources.md#faustlibraries) | `ed5bc32ef5f6` | Hold | Per file | Faust pluck ports. Resolve library exceptions and generated DSP terms first. |
 | P10 | [ddsp-piano](luthier2-sources.md#ddsp-piano) | `e868b7ccd3fe` | Engine | Apache-2.0 | DDSP piano family with P17. Verify checkpoint rights separately. |
 | P11 | [Moan](luthier2-sources.md#moan) | `9019bcb0ac50` | Hold | Mixed | Check ProWave and workstation terms separately before reed comparison. |
-| P12 | [cppBrass](luthier2-sources.md#cppbrass) | `40be9586d73f` | Hold | Unknown | Moving-grid trombone. Isolate remeshing with a local control. |
+| P12 | [cppBrass](luthier2-sources.md#cppbrass) | `40be9586d73f` | Hold | Unknown | P12a verified local spatial interpolation only. No upstream build or dynamic remeshing. |
 | P13 | [Ness-Brass-Interface](luthier2-sources.md#ness-brass-interface) | `09ffe84648f2` | Hold | Unknown | NESS input generator only. Do not count as a second renderer. |
-| P14 | [OpenWInD](luthier2-sources.md#openwind) | `0.12.4` | Tool | GPLv3 | Impedance solver, release 0.12.4. P60 uses its output. |
+| P14 | [OpenWInD](luthier2-sources.md#openwind) | `0.12.4` | Tool | GPLv3 | REF01 regenerated hose columns. P60a tested steps. NF14 still needs an unseen fingering. |
 | P15 | [jaxdiffmodal](luthier2-sources.md#jaxdiffmodal) | `6980979dfb8a` | Tool | GPLv3 | Spatial modal gradients. Keep VKPlate and VKGong reference links explicit. |
 | P16 | [flamo](luthier2-sources.md#flamo) | `bf93df28b3aa` | Tool | MIT | Delay and scattering attenuation. Use an impulse response. |
 | P17 | [ddsp](luthier2-sources.md#ddsp) | `676aa9d8016e` | Tool | Apache-2.0 | Spectral analysis on synthetic signals. P10 belongs to this method family. |
@@ -61,7 +61,7 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P38 | [synxylo](luthier2-sources.md#synxylo) | `d0c3d0b73c65` | Hold | MIT wrapper | Node syntax only. Check stmlib, Csound mode and Elements ancestry before execution. |
 | P39 | [Voc](luthier2-sources.md#voc) | `35b38ac3f7f9` | Engine | MIT core | Voc follows Pink Trombone. Keep CWEB, generated C and documentation terms distinct. |
 | P40 | [Dizi Modeler](luthier2-sources.md#dizi-modeler) | `39400601cd54` | Hold | Unknown | Dizi membrane. Isolate reciprocal feedback from the radiation path. |
-| P41 | [Openhorn](luthier2-sources.md#openhorn) | `7dbf224c3fbf` | Engine | Apache-2.0 | Openhorn register test. Separate start from steady pitch. |
+| P41 | [Openhorn](luthier2-sources.md#openhorn) | `7dbf224c3fbf` | Engine | Apache-2.0 | IR41 passed three trumpet starts using settled pressure. No full signal-chain comparison. |
 | P42 | [Physical Modeling Saxophone](luthier2-sources.md#physical-modeling-saxophone) | `a9218f6fa32f` | Hold | Unknown | Pure Data sax derived from acre/wg clarinet. Verify upstream patch scope. |
 | P43 | [Aulos](luthier2-sources.md#aulos) | `2423fea3e269` | Engine | AGPLv3 port | CV funk derivative. Verify MIT DSP boundary before a standalone build. |
 | P44 | [Tao](luthier2-sources.md#tao) | `2b0941882bd5` | Engine | GPLv2 text | Grid motion and interior contacts. Measure contact work. |
@@ -74,18 +74,18 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P51 | [Resonarium](luthier2-sources.md#resonarium) | `a4004aa67f15` | Engine | GPLv3 | Waveguide bank. Track silent advancement across reassignment. |
 | P52 | [GutterSynth](luthier2-sources.md#guttersynth) | `fb481d47336c` | Engine | GPLv3 | SuperCollider feedback. Separate resets from stable limit cycles. |
 | P53 | [Bing Bong](luthier2-sources.md#bing-bong) | `59fe2a46a1b4` | Hold | Unknown | Embedded FM drum. Separate modulation sidebands from glide. |
-| P54 | [Chimera Brass](luthier2-sources.md#chimera-brass) | `bae38435424b` | Engine | MIT code | Browser valve and slide paths only. Exclude separately licensed assets. |
-| P55 | [Margaret Hopkins’ trumpet continuation examples](luthier2-sources.md#margaret-hopkins-trumpet-continuation-examples) | `31da66f5a3c7` | Hold | Unknown | Continuation examples. Check Manlab dependency and thesis rights. |
-| P56 | [PeakPickingTools](luthier2-sources.md#peakpickingtools) | `89485c46ae52` | Tool | MIT code | Synthetic peak residues only. Exclude supplied datasets. |
-| P57 | [SlideGuide](luthier2-sources.md#slideguide) | `9bed57cab850` | Tool | MIT | Webster solver. Match absolute area and reference plane. |
-| P58 | [Gabriel’s Horn](luthier2-sources.md#gabriels-horn) | `fba660ed673d` | Tool | MIT | Rust exterior load. Confirm joint passivity before comparison. |
-| P59 | [Brazz](luthier2-sources.md#brazz) | `5c122f1f166f` | Engine | MIT | Brass delay and saturation. Use brightness as a control only. |
-| P60 | [Simplified Trumpet Lab](luthier2-sources.md#simplified-trumpet-lab) | `17bdf7805593` | Hold | Unknown | OpenWInD teaching data. Group with P14, check units and provenance. |
-| P61 | [calcimp-python](luthier2-sources.md#calcimp-python) | `2f31dd9bf513` | Hold | Unknown | Python wrapper. Check common C impedance core with P62. |
+| P54 | [Chimera Brass](luthier2-sources.md#chimera-brass) | `bae38435424b` | Engine | MIT code | IR54 matched pressure summaries at both ports after two waits. Piston only, no assets. |
+| P55 | [Margaret Hopkins’ trumpet continuation examples](luthier2-sources.md#margaret-hopkins-trumpet-continuation-examples) | `31da66f5a3c7` | Hold | Unknown | P55a verified growth and delayed attack locally. Manlab dependency and thesis rights unresolved. |
+| P56 | [PeakPickingTools](luthier2-sources.md#peakpickingtools) | `89485c46ae52` | Tool | MIT code | NF56 prescribed poles. P56a identified both pairs on synthetic responses. No measured fit. |
+| P57 | [SlideGuide](luthier2-sources.md#slideguide) | `9bed57cab850` | Tool | MIT | NF57 verified the first three roots and absolute impedance scaling under matched slope. |
+| P58 | [Gabriel’s Horn](luthier2-sources.md#gabriels-horn) | `fba660ed673d` | Tool | MIT | NF58 passed two-mode pressure and power on a disk. Diagonal loads failed. |
+| P59 | [Brazz](luthier2-sources.md#brazz) | `5c122f1f166f` | Engine | MIT | IR59 failed high-band power on all three starts. P59a verified an independent pre-shock control. |
+| P60 | [Simplified Trumpet Lab](luthier2-sources.md#simplified-trumpet-lab) | `17bdf7805593` | Hold | Unknown | REF01 used P14 for a fresh calculation. Historical table rights and provenance remain open. |
+| P61 | [calcimp-python](luthier2-sources.md#calcimp-python) | `2f31dd9bf513` | Hold | Unknown | REF02 confirmed diameters. Branch closure and common C core with P62 remain unverified. |
 | P62 | [calcimp-R](luthier2-sources.md#calcimp-r) | `8d4b96f608fa` | Tool | MIT wrapper | R terminations. Confirm underlying solver terms and lineage with P61. |
 | P63 | [Virtual Trumpet](luthier2-sources.md#virtual-trumpet) | `8695404f5137` | Hold | Unknown | Design bibliography. Sine output is unsuitable as a physical brass target. |
 | P64 | [Woodwind and Brass Physical Modelling Synthesizer](luthier2-sources.md#woodwind-and-brass-physical-modelling-synthesizer) | `f9734fe18603` | Hold | Unknown | Plugin winds. Separate mouthpiece and resonator assumptions. |
-| P65 | [Trombolese](luthier2-sources.md#trombolese) | `f57b50fae197` | Engine | GPLv3 text | Trombone and oboe hybrid. Check register suppression at matched pitch. |
+| P65 | [Trombolese](luthier2-sources.md#trombolese) | `f57b50fae197` | Engine | GPLv3 text | P65a verified passive mode tracking. IR65 missed the pressure crossover in the outward lip test. |
 | P66 | [Flute Physical Modelling](luthier2-sources.md#flute-physical-modelling) | `d0fbe3c1f943` | Engine | MIT subset | Brochec flute. Exclude third-party files. Check shared literature with P85. |
 | P67 | [Flute_DigitalWaveguide](luthier2-sources.md#flute_digitalwaveguide) | `5818e83915a2` | Engine | GPLv3 text | JUCE flute. Isolate the cubic return and check framework terms. |
 | P68 | [ts-flute](luthier2-sources.md#ts-flute) | `a3358fc5ed93` | Hold | Unknown | Pan flute. Separate oscillator tuning from pipe tuning. |
@@ -97,13 +97,13 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P74 | [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) | `10a1536a099b` | Engine | Apache-2.0 | Oboe staple. Group Almeida citation with P83 and P84, enable loss explicitly. |
 | P75 | [Breathz](luthier2-sources.md#breathz) | `669972be48e3` | Engine | MIT | Shared reed loop. Treat its presets as related targets. |
 | P76 | [Yvhann bassoon and clarinet acoustics](luthier2-sources.md#yvhann-bassoon-and-clarinet-acoustics) | `7e579adbf5c5` | Tool | MIT | Ideal cone. Measure pressure against the cylindrical limit. |
-| P77 | [ImpedanceCalculation](luthier2-sources.md#impedancecalculation) | `aeb4f10df492` | Hold | Unknown | Probe calibration. Verify reference plane and calibration data rights. |
+| P77 | [ImpedanceCalculation](luthier2-sources.md#impedancecalculation) | `aeb4f10df492` | Hold | Unknown | P77a verified synthetic calibration with known states. External data rights remain unresolved. |
 | P78 | [unsampled-piano](luthier2-sources.md#unsampled-piano) | `e1d7886ec9e3` | Engine | [GPLv3 text](https://github.com/mgth/unsampled-piano/blob/e1d7886ec9e357394f0749daed931e8ee9bc6109/LICENSE) | Documentation only. Shared RT-0425 scale with P82. Verify implementation first. |
 | P79 | [open_grand](luthier2-sources.md#open_grand) | `f1e77c0a900c` | Engine | [MIT](https://github.com/o-zhu/open_grand/blob/f1e77c0a900c6841f443ee666dc9ec5cda4cb781/LICENSE) | Documentation only. Inspect winding joins before selecting a host. |
 | P80 | [forte](luthier2-sources.md#forte) | `6428c4d0b9e2` | Engine | [MIT](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/LICENSE) | Documentation only. Keep electric grand and tine pickup mechanisms distinct. |
 | P81 | [bBpiano](luthier2-sources.md#bbpiano) | `3df959f31081` | Hold | [Custom CLI license](https://github.com/opus-arc/bBpiano/blob/3df959f310811a2c2cfcf6116568b697834ff8be/LICENSE) | Bibliography only. Qualify separate Plath dataset terms. |
 | P82 | [soundgen](luthier2-sources.md#soundgen) | `4f2723c55373` | Hold | Apache-2.0 plus Klang | RT-0425 transcription shared with P78. Original data rights unverified. |
-| P83 | [LumiViz](luthier2-sources.md#lumiviz) | `299866174dbb` | Hold | MIT or Apache plus dependencies | BASS dependency and unresolved array terms. Almeida citation overlaps P74 and P84. |
+| P83 | [LumiViz](luthier2-sources.md#lumiviz) | `299866174dbb` | Hold | MIT or Apache plus dependencies | P83a remains open. Secondary geometry only, unverified file terms and separate BASS dependency. |
 | P84 | [cantus-daw](luthier2-sources.md#cantus-daw) | `9a0a1cdde517` | Hold | MPL and GPL by crate | Design notes only. Shared Almeida reference with P74 and P83. |
 | P85 | [flute-lv2](luthier2-sources.md#flute-lv2) | `f9c46c8a4a38` | Hold | Unknown | Faust flute. Separate shared literature with P66 from code lineage. |
 | P86 | [synthetic-instruments](luthier2-sources.md#synthetic-instruments) | `a4edc872ce74` | Engine | MIT | Source review only. Compare finite apex return with P74. Shared Almeida citation. |
@@ -121,3 +121,13 @@ The [delay and dispersion study](luthier2-dispersion.md) covers NF89.
 Each used two matching process captures of the pinned calculation.
 These isolated probes do not establish equivalence of the surrounding
 plugins. Eight numerical fixtures and 31 instrument comparisons remain.
+
+Batch 16 ran four new instrument comparisons and two numerical fixtures.
+[IR41 and IR59](luthier2-brass-starts.md) separated register agreement
+from missing high-frequency power. [IR54 and IR65](luthier2-vent-controls.md)
+tested a sealed piston return and a register crossover. [NF57 and NF58](luthier2-bore-controls.md)
+covered ideal flare and coupled aperture loads. The fresh OpenWInD column
+check reuses P14 and leaves NF14 open. The [RE32 retry](luthier2-wave-retry.md)
+uses the existing P04 engine. Six numerical fixtures and 27 instrument
+comparisons remain before counting retries. Route labels preserve the
+original audit and do not confer redistribution rights.

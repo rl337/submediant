@@ -566,6 +566,26 @@ No new command was added. For the additional comparisons, mask unresolved
 phase bins and check effective pluck coordinates in metres before scoring.
 Retain the limits of the external measurements with the replay revision.
 
+### Batch sixteen · brass, probes and bore geometry
+
+Reviewed the modeling, DI, studio, story and acceptance skills against
+[batch 16](../inspiration/luthier2-batches.md#batch-16-closeout).
+The existing rules cover these opt-in measurements and frozen controls.
+No new authoring procedure, playback preset or public CLI was introduced.
+Checked installed `luthier list --json`, `luthier compare --help` and
+missing arguments. Run test_pressure_analysis, test_bore_geometry,
+test_vent_response and test_brass_attack for provider substitutions.
+
+| Owner | Mechanism, upstream revisions and limits |
+|---|---|
+| BoreGeometryConfig | [SlideGuide, Gabriel’s Horn and OpenWInD](../inspiration/luthier2-bore-controls.md) supply exponential flare, mixed aperture and stepped-column controls. Keep radii distinct from diameters. |
+| BrassAttackConfig | [Openhorn and Brazz](../inspiration/luthier2-brass-starts.md) motivate attack metering, reduced voices and transport. Preserve failed high-band comparisons. |
+| VentConfig | [Chimera Brass, cppBrass and Trombolese](../inspiration/luthier2-vent-controls.md) motivate loop switching, grid probes and register tests. A quiet spectral maximum cannot establish sustained oscillation. |
+| PressureConfig | [PMS, Hopkins, PeakPickingTools and ImpedanceCalculation](../inspiration/luthier2-pressure-controls.md) motivate analytical lip, complex identification and calibration tests. [Pajupilli](../inspiration/luthier2-wave-retry.md) tests curvature correction. Require matched temporal support before using its return phase. |
+
+Keep the [project revisions](../inspiration/luthier2-sources.md) and
+independent controls with any reuse. No skill effectiveness claim.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

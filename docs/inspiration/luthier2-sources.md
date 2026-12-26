@@ -121,9 +121,11 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **[Batch 14](luthier2-flute-boundary.md).** Aperture and offset separated passive tuning from even flow in the synthetic tilt study.
 
-**Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
-
 **[Batch 15](luthier2-history.md).** P03b failed on three single-pluck changes. RE31 improved all 30 offline cases, including prescribed maintained loads. Continuous nonlinear wear remains untested.
+
+**[Batch 16](luthier2-pressure-controls.md).** XA07 borrowed the trumpet’s distinction between displacement and velocity. At matched aperture amplitude and zero swept flow, changing their phase mix moved the onset threshold by at least 128.84 Pa across two cup volumes in a reduced model. The earlier cello capture supplies no brass evidence.
+
+**Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 ### Pajupilli
 
@@ -184,6 +186,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **[Batch 14](luthier2-flute-boundary.md).** Jet phase can be recovered before onset under the fixed cutoff with matched and swapped controls.
 
 **[Smooth transfer](luthier2-smooth-transfer.md).** Both [new phase forecasts](luthier2-jet-phase.md) failed despite accurate measurement. Two of six guitar cases passed both transfer gates. Check saddle distance at each fret.
+
+**[Batch 16](luthier2-wave-retry.md).** RE32 passed the known-pulse checks after correcting staggered pressure sampling. All 20 intact flute attacks confirmed the direction of energy flow, yet six exceeded the 0.05 rad return-phase tolerance. Hold RE29 and RE30 until finite-window phase is calibrated on growing waves.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -300,7 +304,9 @@ A trombone simulation with staggered bore updates and changes to the grid as the
 
 * We cannot yet represent a moving bore or distinguish pressure loss at a moving boundary from a lip transient.
 
-**Next check.** Compare staggered pressure and velocity updates. At a [moving grid boundary](https://github.com/SilvinWillemsen/cppBrass/blob/40be9586d73fa2655d402f982980bbaf09830c6b/Trombone/Source/Tube.cpp#L560) inspect artificial pressure jumps independently of lip motion.
+**[Batch 16](luthier2-vent-controls.md).** P12a recovered a 0.2 Pa pressure increment across a moving probe on a manufactured staggered field. The nearest-cell readout introduced a 0.057 Pa step. No upstream code ran. Dynamic remeshing and a live lip boundary remain open.
+
+**Next check.** Couple time-staggered pressure and velocity updates to moving lips. At a [moving grid boundary](https://github.com/SilvinWillemsen/cppBrass/blob/40be9586d73fa2655d402f982980bbaf09830c6b/Trombone/Source/Tube.cpp#L560) inspect artificial pressure jumps independently of lip motion.
 
 ### Ness-Brass-Interface
 
@@ -331,6 +337,8 @@ An Inria wind acoustics solver with multi-fingering impedance and separate reson
 [P14a](luthier2-vent.md) recovered two complex maxima and minima under partial opening and cross fingering in a local network.
 
 [MOVE23](luthier2-wind-gesture.md) found an intermediate passive peak selection under staggered pad travel.
+
+**[Batch 16](luthier2-bore-controls.md).** REF01 used 0.12.4 to regenerate the hose response. The normalized Cartesian convention recovered the solver impedance. P60a also preserved both steps in an independent tube test. [REF03](luthier2-brass-evidence.md) found different low-frequency slopes for flanged and unflanged ends in the implementation. The paper and correction still need review. NF14 still needs an unseen fingering.
 
 **Next check.** Inspect input impedance over fingerings. Match dips as well as peaks before adding a reed. See release details below.
 
@@ -723,6 +731,8 @@ A wind-controller instrument collection by gazillion101 with a useful test for f
 
 **Third batch.** [WIND02](luthier2-onset.md#register-controls) resolved all octave and twelfth errors on aligned windows, retaining quiet and unstable controls.
 
+**[Batch 16](luthier2-brass-starts.md).** IR41 used gazillion101’s trumpet voice with the output chain off. With settled host pressure, the local oscillator passed onset, register and high-band fraction gates at all three breath controls, including the withheld 80/127. The tone remained darker and the locked mode cannot test overblowing.
+
 **Next check.** Before building a reed, supply numeric fixtures at the intended period, half and third periods, plus silence, a strong second harmonic and short wrong-register intervals. Compare period-only and multi-lag classification at two sample rates with equal window durations. Require fewer missed register errors without more false alarms on valid attacks.
 
 ### Physical Modeling Saxophone
@@ -907,7 +917,7 @@ A browser trumpet and trombone laboratory. The trumpet closes the current ports 
 * Our [brass proposal](luthier2-review-air.md#brass-and-lip-driven-drones) needs an alternative to lossless scattering during constriction. At equal impedances the matrix has eigenvalues 1 and 2r−1. At r = ½ it eliminates the differential wave. A passive valve can therefore lose energy even without a leak.
 * A pitch curve alone has no memory of air trapped in a bypass. Clearing the unused path will alter a rapid second press.
 
-**Third batch.** [P54a](luthier2-valve.md#p54a--common-and-differential-power) verifies common and differential power at fixed openings. Reopening remains untested.
+**Third batch.** [P54a](luthier2-valve.md#p54a--common-and-differential-power) verifies common and differential power at fixed openings. That test excluded reopening.
 
 [RE03](luthier2-peak.md) — Plateau-aware peak estimation resolved the static AIR04 endpoint ties.
 
@@ -915,7 +925,9 @@ A browser trumpet and trombone laboratory. The trumpet closes the current ports 
 
 [MOVE24](luthier2-wind-gesture.md) tested slide timing independently of tongue and lip timing in prescribed envelopes.
 
-**Next check.** Drive common and differential pulses separately. Account for incident, returned, stored and dissipated energy at both ports. Reopen a preloaded loop after two waits. Check the first return against a sealed-delay control. For trombone, 10 mm of hand travel must add 20 mm of acoustic path before end corrections.
+**[Batch 16](luthier2-vent-controls.md).** IR54 matched both ports of the isolated third piston after two waits. Clearing the trapped wave lost over 0.0023 Pa at each reopening. No separately licensed assets or full voice were used.
+
+**Next check.** Measure incident, returned, stored and dissipated energy during simultaneous slide and piston motion. Separate common and differential drives.
 
 ### Margaret Hopkins’ trumpet continuation examples
 
@@ -927,9 +939,11 @@ The [2023 thesis examples](https://github.com/MargaretHopkins/MA_thesis_2023/blo
 
 * A detector that waits for an audible attack mixes growth time, noise floor and ramp speed with the pressure where an oscillation first becomes unstable. These are distinct observables for lip and reed models.
 
-**Third batch.** [WIND02](luthier2-onset.md) checks small-signal lip growth against characteristic roots. Full continuation and ramp controls remain open.
+**Third batch.** [WIND02](luthier2-onset.md) checks small-signal lip growth against characteristic roots. That experiment did not address continuation or ramps.
 
-**Next check.** Compare the sign of small perturbation growth on either side of a continued threshold. Reduce ramp speed and seed amplitude separately. Report the stable register as well as threshold pressure and distinguish hysteresis from finite attack delay.
+**[Batch 16](luthier2-pressure-controls.md).** P55a verified the sign change of perturbation growth and periodic closure in a synthetic saturating model. Attack lagged the continued equilibrium threshold by at least 277 ms. The ramp and seed effects alone cannot establish hysteresis. The study used no upstream code or data.
+
+**Next check.** Continue a nonlinear lip model with register competition. Compare ascending and descending pressure ramps at multiple rates before attributing a threshold gap to hysteresis.
 
 ### PeakPickingTools
 
@@ -941,9 +955,11 @@ Frédéric Ablitzer’s MATLAB identification toolbox uses real and imaginary re
 
 * The [air study](luthier2-review-air.md#ranked-experiments) needs complex residues and losses before a peak list can drive a feedback bore. A magnitude-only fit can get the phase at a reed or lip wrong.
 
-**[Batch 14](luthier2-reference-controls.md).** The local partial fraction solve matched all four prescribed-pole residues. Blind pole location remains open.
+**[Batch 14](luthier2-reference-controls.md).** The local partial fraction solve matched all four prescribed-pole residues. That solve required supplied pole locations.
 
-**Next check.** Recover two deliberately overlapping modes with known damping and complex residues. Hold out the intervening notch. Compare residuals on real and imaginary parts separately. Reject improvements confined to the fitted maxima.
+**[Batch 16](luthier2-pressure-controls.md).** P56a recovered both pole pairs without their locations and predicted the withheld notch to within 5.46e−12 of peak modulus per component. A one-pair fit missed by at least 37%. This verifies local identification at known order without noise. [REF02](luthier2-bore-controls.md) confirmed the cylinder format but could not establish units or reference plane.
+
+**Next check.** Vary measurement noise and model order. Preserve the withheld notch and score the Cartesian residuals separately.
 
 ### SlideGuide
 
@@ -957,7 +973,9 @@ A trombone position tool solves the Webster equation using logarithmic area slop
 
 **Local evidence.** [WIND01](luthier2-bore.md) separates area and length on ideal cylinders.
 
-**Next check.** Multiply all areas by four with the same ideal terminations. The logarithmic slope and frequencies should stay fixed while the characteristic pressure-to-volume-flow impedance falls fourfold. Then vary flare alone and track the same partial.
+**[Batch 16](luthier2-bore-controls.md).** NF57 and P57a matched the pinned Webster calculation, including an unseen flare slope. Quadrupling area at fixed slope left the first three roots unchanged and quartered pressure per volume flow. These ideal ends exclude radiation.
+
+**Next check.** Repeat with radiation and track whether flare and entrance area still separate when the end correction depends on outlet radius.
 
 ### Gabriel’s Horn
 
@@ -971,6 +989,8 @@ This Rust horn solver forms an exterior impedance matrix, checks reciprocity, th
 
 [P58a](luthier2-bell-load.md) checked joint passivity and convergence in a compact projection. Full bell geometry remains open.
 
+**[Batch 16](luthier2-bore-controls.md).** NF58 compared two aperture modes with the Rust solver at 1800 and 2600 Hz. The full load predicted pressure and mean power on the held combination. Removing off-diagonal terms missed pressure by 147–201 Pa. This qualifies a disk, with no complete bell or listener model.
+
 **Next check.** Inject a two-mode test impedance with positive diagonals and excessive mutual resistance. Require rejection on the negative-power eigenvector. Refine panels and frequency spacing before accepting a real bell load. Treat listener position separately.
 
 ### Brazz
@@ -983,7 +1003,9 @@ A hybrid synthesizer approximates brass brightness with a modulated delay, sampl
 
 * Our [instrument requests](../../src/submediant/physical_modeler.py#L101) have no way to separate brightness generated at the lips from amplitude-dependent travel inside a long bore. A final spectrum cannot localize the effect.
 
-**Next check.** Use the same entrance pulse at multiple amplitudes and lengths. Measure crest arrival relative to a low-amplitude control and harmonic buildup at intermediate stations. Reject an output-only effect as a propagation model if it fails the distance trend.
+**[Batch 16](luthier2-brass-starts.md).** IR59 refuted the local hybrid at all three drive settings. It matched onset and register but fell short in power above 2 kHz. P59a matched crest advance and harmonic growth in a separate pre-shock analytical tube. The host’s final spectrum cannot identify where that brightness arose.
+
+**Next check.** Separate excitation spectrum from nonlinear transport on the same hybrid attack. Keep the three missed drive settings and measure intermediate stations.
 
 ### Simplified Trumpet Lab
 
@@ -995,7 +1017,9 @@ An OpenWInD teaching example pairs a mouthpiece spline and segmented hose with a
 
 * An importer that merges equal axial coordinates can silently remove a radius jump. Confusing radius and diameter preserves some pitch ratios while corrupting the load felt by a player.
 
-**Next check.** Round-trip both radii at each junction. Compare stepped and smoothed profiles against an independently specified transfer matrix. Withhold absolute comparison until solver version, normalization and column meanings are confirmed.
+**[Batch 16](luthier2-bore-controls.md).** REF01 resolved the new OpenWInD calculation with normalized real and imaginary columns. The original solver revision and table provenance remain uncertain. P60a verified a separate stepped geometry including withheld frequencies. Keep the teaching table out of calibration.
+
+**Next check.** Establish the original writer version, normalization and air parameters before assigning physical units to the archived response.
 
 ### calcimp-python
 
@@ -1010,6 +1034,8 @@ A Python front end for a C wind impedance engine. Its [valve fixture](https://gi
 **Third batch.** [P61a](luthier2-valve.md#p61a--individual-assembled-tubes) verified both endpoint impedances against individually assembled cylinders.
 
 [RE03](luthier2-peak.md) — Plateau-aware peak estimation resolved the static AIR04 endpoint ties.
+
+**[Batch 16](luthier2-bore-controls.md).** REF02 confirmed the flare diameters and the 150 mm span between valve markers. The separate 300 mm path ends in OPEN_END. We cannot infer added length or flow through both paths until the solver’s routing semantics are known.
 
 **Next check.** Verify the graph and dimensions first. Compare fully selected paths against separately assembled tubes with equivalent terminations. Report unsupported syntax instead of silently replacing a branch with a straight pipe.
 
@@ -1069,7 +1095,9 @@ An experimental trombone and oboe hybrid. Its [reed model](https://github.com/Ka
 
 * An open vent might appear to improve upper-register attacks simply by detuning the target. Our [proposed fingering comparison](luthier2-review-air.md#ranked-experiments) needs mode tracking through opening, including a nearly invisible shut vent.
 
-**Next check.** Track the original upper pole continuously as the vent opens. Require suppression of the unwanted pole and bounded cents drift of the target. Check the reciprocal shunt determinant independently. A passing determinant does not guarantee low loss.
+**[Batch 16](luthier2-vent-controls.md).** P65a suppressed the low band by over 21 dB with under 10 cents drift of the tracked upper resonance. A louder competing peak would misidentify that resonance. IR65 matched the 3300 Pa holdout but missed the host spectral jump between 6000 and 6500 Pa at lower lip tension. Separate sustained regimes from decays before using this as a playing threshold.
+
+**Next check.** Compare frequency-dependent propagation with the lumped time delays and distinguish sustained modes from decaying attack peaks. Preserve the held pressure panel.
 
 ## Flutes and pipes
 
@@ -1253,7 +1281,9 @@ Found by searching GitHub for bassoon impedance. This Detmold project estimates 
 
 * [LUT-10](../requirements/luthier.md#lut-10--luthier2-experiments) needs a comparable observable. A microphone spectrum cannot replace complex input impedance. Narrow input adapters and the distance from probe to reed seat can shift the apparent resonance before the simulated instrument enters the comparison.
 
-**Next check.** Inject synthetic microphone observations for known calibration loads and withhold a closed tube. Recover complex pressure divided by volume flow at the specified plane. Reject the calibration if the recovered curve misses its propagated uncertainty or an intentionally rank-deficient calibration passes unflagged.
+**[Batch 16](luthier2-pressure-controls.md).** P77a used a local three-channel simulation. The largest ratio error consumed 44.13% of the propagated bound. Both rank-deficient calibrations were rejected. The result depends on exact calibration states and known planes. The study used no Detmold code or measurements.
+
+**Next check.** Propagate uncertainty in the calibration states and the physical distance to the reed seat before interpreting measured spectra.
 
 ## Piano bibliography leads
 
@@ -1338,6 +1368,8 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 **Submediant gaps**
 
 * A single microphone spectrum cannot tell us whether a resonance disappears at other angles. Before using array measurements we need channel geometry and rights for the specific edition.
+
+**[Batch 16](luthier2-brass-evidence.md).** P83a found secondary documentation of a 32-channel array for guitar and harp. The reported diameter and integration area imply a 5.96 dB difference in power normalization. Verify channel positions and file-specific terms separately before using any recordings. No held-angle test ran.
 
 **Next check.** Verify the archive version, terms and array calibration. If qualified, hold out directions and compare angular nulls at constant source excitation.
 
@@ -1432,19 +1464,23 @@ For each authorized Jamaican account record participant role, locality, period, 
 
 ### Brass geometry and response data
 
-These are candidate inputs from GitHub. Retrieve the pinned file and compare the SHA-256 of its original bytes before interpretation. The calculations below read numbers directly. No upstream solver was executed. Redistribution terms for these data require separate review.
+**[Batch 16](luthier2-bore-controls.md).** REF02 recovered the registered files and qualified each input separately. Use the cylinder for detector stress, the valve for dimensions only and the hose for a new calculation. Preserve the two step radii at each hose joint and convert the valve diameters to radii once.
+
+These are candidate inputs from GitHub. Retrieve the pinned file and compare the SHA-256 of its original bytes before interpretation. The calculations below read numbers directly. The initial audit used no upstream solver. [Batch 16](luthier2-bore-controls.md) regenerated the hose with OpenWInD 0.12.4. Redistribution terms for these data require separate review.
 
 | Source | SHA-256 | Use and limits |
 |---|---|---|
 | [Hose geometry](https://github.com/drewsday/Simplified_Trumpet_Lab/blob/17bdf78055933df1a04ff564e603d651a76b98af/hose-o-phone.txt) | `2c78b326acea581fa0c8420a59880778ec16a68fc3ac728d5e41b2deb0e3ff58` | Six sections. Preserve the step from radius 0.00425 to 0.00582 at axial coordinate 0.088. Confirm metre convention on import. |
 | [OpenWInD notebook](https://github.com/drewsday/Simplified_Trumpet_Lab/blob/17bdf78055933df1a04ff564e603d651a76b98af/Simplified%20Trumpet%20Impedance%20Calculations%20-%20for%20class%20use.ipynb) | `9978cffc755a11271814ae0f0d89834546c15c00e27382ec1acdcfce0aa9b426` | Reports a default of 25 °C. No exact solver version established. Inspect the write and read cells separately. |
 | [Calculated response](https://github.com/drewsday/Simplified_Trumpet_Lab/blob/17bdf78055933df1a04ff564e603d651a76b98af/hose-o-phone-calculated-impedance.csv) | `e285cd38066639be8ac201716eff479cfc9219512902764e3f303d8862999798` | 1,980 whitespace-separated rows, 20 through 1,999 Hz. Simulated. Column ambiguity below precludes calibration. |
-| [Ablitzer cylinder example](https://github.com/FredericAblitzer/PeakPickingTools/blob/89485c46ae5287f5248b9983a706f129877a24b0/data/cylinder_holes_01.dat) | `3425f6027e94d5ba47fb9f48713d79cd365be299260061bcbfd1b6a5225656b9` | 5,981 Cartesian response rows with frequency 20 through 6,000 in steps of one. No calibrated units or physical provenance assumed. Useful for rejecting naive peak counters. |
-| [Valve description](https://github.com/Yoshinobu-Ishizaki/calcimp-python/blob/2f31dd9bf51315858ff46847012564eece89e164/sample/trumpet_valve.xmen) | `895e2c9665e7d146c5b5fc176131d73b497ed1f2428b4bb83b71e5ab597e1cdd` | Example with 11.5 mm bore diameter and 300 mm branch. Confirm connectivity before using it for a valve comparison. |
+| [Ablitzer cylinder example](https://github.com/FredericAblitzer/PeakPickingTools/blob/89485c46ae5287f5248b9983a706f129877a24b0/data/cylinder_holes_01.dat) | `3425f6027e94d5ba47fb9f48713d79cd365be299260061bcbfd1b6a5225656b9` | 5,981 Cartesian response rows with frequency 20 through 6,000 in steps of one. REF02 confirmed the Cartesian layout only. No calibrated units or physical provenance assumed. Useful for rejecting naive peak counters. |
+| [Valve description](https://github.com/Yoshinobu-Ishizaki/calcimp-python/blob/2f31dd9bf51315858ff46847012564eece89e164/sample/trumpet_valve.xmen) | `895e2c9665e7d146c5b5fc176131d73b497ed1f2428b4bb83b71e5ab597e1cdd` | Example with 11.5 mm bore diameter and 300 mm branch. REF02 found no verified reconnection rule. Keep it out of valve comparisons. |
 
-**Column audit.** The teaching notebook names the columns frequency, impedance and phase. The inspected OpenWInD 0.12.4 writer in `openwind/impedance_computation.py` describes frequency, real and imaginary components. Even the requested delimiter differs from the stored file. For columns f, b, c, count only interior values strictly above both neighbors without smoothing. The first eight maxima of |b| are 59, 180, 299, 415, 520, 607, 686 and 767 Hz. With √(b²+c²) they are 59, 180, 299, 414, 520, 608, 688 and 771 Hz. Matching the first three peaks would miss this ambiguity. Regenerate with an explicit format and verify complex values before using the table. The same Cartesian magnitude rule on Ablitzer’s example yields 541 local maxima. These counts measure the behavior of the detector, not the number of physical resonances.
+**Column audit.** The teaching notebook names the columns frequency, impedance and phase. The inspected OpenWInD 0.12.4 writer in `openwind/impedance_computation.py` describes frequency, real and imaginary components. Even the requested delimiter differs from the stored file. For columns f, b, c, count only interior values strictly above both neighbors without smoothing. The first eight maxima of |b| are 59, 180, 299, 415, 520, 607, 686 and 767 Hz. With √(b²+c²) they are 59, 180, 299, 414, 520, 608, 688 and 771 Hz. Matching the first three peaks would miss this ambiguity. [REF01](luthier2-bore-controls.md) verified normalized Cartesian output against a fresh 0.12.4 solve to 1.13e−7 relative error. It leaves the archived table uncalibrated. The same Cartesian magnitude rule on Ablitzer’s example yields 541 local maxima. These counts measure the behavior of the detector, not the number of physical resonances.
 
 ### Brass literature to verify
+
+**[Batch 16](luthier2-brass-evidence.md).** REF03 remains open. The workspace proxy returned HTTP 403 for the primary literature. The local propagation and load checks cannot verify the assumptions or limits of the primary studies below.
 
 * [SlideGuide’s bibliography](https://github.com/dwiddows/slideguide/blob/9bed57cab850e547f79215e1fd3a8e15780355b0/README.md#L133-L142) points to [Benade on trumpet acoustics](https://ccrma.stanford.edu/marl/Benade/documents/Benade-Trumpet-1973.pdf) for flare shape and [Braden on bore optimisation](https://www.acoustics.ed.ac.uk/wp-content/uploads/Theses/Braden_Alistair__PhDThesis_UniversityOfEdinburgh_2006.pdf) for fitted profiles. Check the coordinate origin and whether each dimension is a radius or diameter.
 * [Chimera Brass](https://github.com/Alchemist-Aloha/Chimera-Brass/blob/bae38435424bce955c88c377db1a4185c93597cd/README.md#L227-L233) cites [Silva et al.](https://doi.org/10.1016/j.jsv.2008.11.008) on cylindrical radiation. Establish the simple pipe limit before applying a bell correction.
@@ -1521,6 +1557,8 @@ The archive records baseline identifier `e45f2f1942445ad173600e0fb8b0324e2704784
 * [Marimba transfer](marimba-transfer-v1.protocol.json), [validation](marimba-validation-v1.protocol.json) and [xylophone mallet v1](xylophone-mallet-transfer-v1.protocol.json) and [v2](xylophone-mallet-transfer-v2.protocol.json) retain trial controls and holdout policies. Keep their original partitions when reusing results.
 
 ### Wind data and software leads
+
+**[Batch 16](luthier2-brass-evidence.md).** REF08 remains open. Neither dataset has a verified reference plane, calibrated values and reuse terms for our comparison.
 
 The [PMS dataset list](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/docs/CHIMERAX_DEEP_LEADS_WOODWINDS_BRASS.md#L26-L30) names [UNSW](https://www.music.unsw.edu.au/) for impedance by fingering and [Edinburgh](https://www.acoustics.ed.ac.uk/) for bore profiles and brassiness. Leads only. Acquire calibrated units, version, fingering metadata, rights and checksums before treating either as a comparator.
 

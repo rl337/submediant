@@ -77,6 +77,32 @@ checks bring this group to 28 entries. Seven missed at least one limit.
 Continue batch 16 with brass and calibrated bores. The original schedule
 below records dispatch order. P15a, P16a and RE28 advanced from later batches.
 
+## Batch 16 closeout
+
+Closed 18 investigations with 16 executable stages. Fifteen met their
+stated limits and three refuted the hypothesis. The remaining three
+source investigations stay open. This batch did not change playback.
+
+* [Bores](luthier2-bore-controls.md) covered REF01 REF02 P60a NF57
+  NF58 P57a. Use the new writer only. The historical hose and valve
+  routing are still unsuitable for calibration.
+* [Pressure](luthier2-pressure-controls.md) covered XA07 P55a P56a
+  P77a with mathematical controls. [REF03 REF08 P83a](luthier2-brass-evidence.md)
+  still need primary sources, verified reference planes or array rights.
+* [Brass starts](luthier2-brass-starts.md) verified IR41 and P59a.
+  IR59 missed brightness. Run XA27 before RE37.
+* [Valve and vent](luthier2-vent-controls.md) verified IR54 P65a P12a
+  within the isolated switch, tracked band and manufactured grid tests.
+  IR65 missed the register transition. Run XA28 before RE38.
+* [Flute retry](luthier2-wave-retry.md) improved all five widths. RE32
+  failed intact phase. Run XA29 and then RE39 before RE29 and RE30.
+
+Next is batch 17, woodwind networks. Include XA28 and XA29 as supporting
+controls. No new independent cello, piano receiver or guitar transfer
+measurements arrived. RE33 still needs cached mass and geometry factors,
+RE34 needs receiver-based mode selection and RE35 needs a cheaper
+radiation path from CORE15. Keep those numerical tasks in the queue.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

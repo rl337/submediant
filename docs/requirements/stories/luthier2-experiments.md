@@ -33,6 +33,19 @@ reports link each original host, controls and numerical evidence.
 | [Guitar position](../../../tests/fixtures/acceptance/saddle) | [Fixed saddle distance and held-out courses](../../inspiration/luthier2-saddle-distance.md) |
 | [History](../../../tests/fixtures/acceptance/history) | [Wear, replay, muting and balanced timing](../../inspiration/luthier2-history.md) and [flute wave separation](../../inspiration/luthier2-bore-waves.md) |
 
+The [batch 16 executable revision](https://github.com/rl337/submediant/tree/1e1df5a6f0ca940e70c82585f9fa9d570904b268/tests/fixtures/acceptance)
+adds 16 LUT-10 stages. At that revision use `PYTHONPATH=src:tests python -m acceptance run`
+with an exact stage ID from the [guide](../../guides/luthier2-acceptance.md).
+A successful replay includes reproducing the three recorded failures.
+
+| Directory | Investigations and controls |
+|---|---|
+| [bores](../../../tests/fixtures/acceptance/bores) | [REF01 REF02 P60a NF57 NF58 P57a](../../inspiration/luthier2-bore-controls.md) including the separate file qualifications |
+| [pressure](../../../tests/fixtures/acceptance/pressure) | [XA07 P55a P56a P77a](../../inspiration/luthier2-pressure-controls.md) with analytical targets only |
+| [starts](../../../tests/fixtures/acceptance/starts) | [IR41 IR59 P59a](../../inspiration/luthier2-brass-starts.md) including the brightness miss |
+| [vents](../../../tests/fixtures/acceptance/vents) | [IR54 IR65 P12a P65a](../../inspiration/luthier2-vent-controls.md) including the missed transition |
+| [returnflow](../../../tests/fixtures/acceptance/returnflow) | [RE32](../../inspiration/luthier2-wave-retry.md) including intact phase failures |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.
