@@ -58,6 +58,7 @@ paired deltas, failures and a scoped verdict. Keep exploratory probes separate.
 
 Start Luthier2 work from the [investigation plan](../../../docs/inspiration/luthier2-plan.md).
 See the [experiment stories and replay revisions](../../../docs/requirements/stories/luthier2-experiments.md) and [batch skill reviews](../../../docs/guides/luthier2.md#batch-skill-reviews).
+For piano work see [contact, support and partial measurements](../../../docs/guides/luthier2.md#batch-eighteen--piano-contact-and-support).
 When authorized, dispatch independent subagents early for related investigations.
 Give each a separate question, fixed base and isolated workspace or file scope.
 Keep references and baselines independent of candidate edits. One integrator

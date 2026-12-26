@@ -608,6 +608,27 @@ test_register_tracks and test_feedback_forecast for adverse provider
 checks. The [source inventory](../inspiration/luthier2-comparison-inventory.md)
 retains restrictions on upstream reuse.
 
+### Batch eighteen · piano contact and support
+
+Reviewed modeling, user story, acceptance, DI and studio skills against
+[batch 18](../inspiration/luthier2-batches.md#batch-18-closeout).
+Added navigation to this review from the modeling skill. The existing
+experiment workflow applies. No new public CLI, preset or playback
+default. Checked installed `luthier list --json`, `luthier compare --help`,
+rejection of missing comparison inputs and fresh cross-family playback.
+
+| Owner | Source, mechanism and scope |
+|---|---|
+| UnisonWorkConfig | [Resonant Grand](../inspiration/luthier2-unison-work.md) motivates coupled hammer and wire states. Preserve bridge work on skipped wires and return velocity on restrike. [unsampled-piano and Open Grand](../inspiration/luthier2-winding-probes.md) supply separate keyboard and winding models. Keep the flexible frequency distinct from the first stiff partial. |
+| FeltContactConfig | [qiano and Tao](../inspiration/luthier2-felt-contact.md) separate escape, rate sensitivity and collision count. Report transferred work alongside width, loop area and rebound. A spatial average alone does not predict the coupled force spectrum. |
+| PianoSupportConfig | [fan455 and DustyTable](../inspiration/luthier2-piano-support.md) motivate tag-specific shear assembly and speed-dependent stop impulses. Validate integrated mass at each layer and distinguish the mechanical source from housing radiation. |
+| PartialMotionConfig | [DDSP-Piano, Magenta and forte](../inspiration/luthier2-piano-partials.md) supply stretch, oscillator and piezo references. Check drift and damping separately on withheld keys. A small fitted residual does not qualify a decay estimate. |
+
+Use test_unison_work, test_felt_contact, test_piano_support and
+test_partial_motion to check injected alternatives. The reports link
+pinned inputs and independent comparisons. No skill effectiveness
+or physical instrument calibration is claimed.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

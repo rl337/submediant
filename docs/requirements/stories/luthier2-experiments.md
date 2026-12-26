@@ -60,6 +60,19 @@ The stages preserve five refutations alongside the successful checks.
 | [face_clock](../../../tests/fixtures/acceptance/face_clock) | [XA29 RE39](../../inspiration/luthier2-face-clock.md) using old and fresh attacks |
 | [incoming](../../../tests/fixtures/acceptance/incoming) | [RE29 RE30](../../inspiration/luthier2-incoming-forecast.md) comparing net and directional pressure |
 
+The [batch 18 executable revision](https://github.com/rl337/submediant/tree/fc3f3120eda08422f25fd2a9773df0204cb66ed9/tests/fixtures/acceptance)
+adds 15 LUT-10 stages. Use `PYTHONPATH=src:tests python -m acceptance run`
+followed by an exact story ID in the [guide](../../guides/luthier2-acceptance.md).
+The hammer width and treble decay stages retain the missed limits.
+No earlier failure was reopened in this batch.
+
+| Directory | Investigations and controls |
+|---|---|
+| [unison](../../../tests/fixtures/acceptance/unison) | [XK01 P02a XK03](../../inspiration/luthier2-unison-work.md) for direct impulse, moving wires and bridge work, and [IR78 IR79](../../inspiration/luthier2-winding-probes.md) for the winding break and two end setbacks |
+| [felt](../../../tests/fixtures/acceptance/felt) | [XK02 P34a P34b P44b IR34](../../inspiration/luthier2-felt-contact.md) for matched work, escape, felt memory and contact counts |
+| [support](../../../tests/fixtures/acceptance/support) | [P35a NF35 XK07](../../inspiration/luthier2-piano-support.md) for mass location, grain orientation and stop impulses |
+| [partials](../../../tests/fixtures/acceptance/partials) | [XK10 P10a IR10 P80b](../../inspiration/luthier2-piano-partials.md) for stiffness, pitch drift, decay, residual noise and directional force |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

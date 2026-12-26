@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-Batch 18 on c4a743f. wires18 owns XK01 P02a XK03 IR78 IR79, felt18 owns XK02 P34a P34b P44b IR34, support18 owns P35a XK07 NF35. The integrator owns XK10 P10a IR10 and IR80 eligibility. Scratch under build/luthier2 in wires18, felt18, support18 and partials18. Freeze comparisons before intervention. No retries this batch. P87a remains gated by P81a.
+No active assignments. See the [batch 18 closeout](luthier2-batches.md#batch-18-closeout). Retests remain on hold.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -104,6 +104,10 @@ These are proposed reuse relationships, not restrictions on independent research
 | RE12 | RE13 | Independent seed offset comparison |
 | RE13 | XA23 RE15 | Fresh and pooled dry failures |
 | RE12 | RE14 | Seed calibration errors |
+| XK02 | XK31 | Separate the force spectrum and modal truncation from patch geometry |
+| XK31 | RE45 | Require a resolved width comparison before retrying |
+| XK10 | XK32 | Bound drift-induced amplitude bias |
+| XK32 | RE46 | Require a qualified decay estimator |
 | XK30 | RE16 | Keyboard cleanup and numerical parity |
 | XS01 | RE17 | Independent block sizes and PCM parity |
 | XA23 | RE14 RE15 | Independent pre-onset jet controls |
@@ -217,6 +221,8 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [ ] RE42 Revisit `P70b` after XA32 with all original phase, minimum and upper peak requirements, plus unseen spacing.
 - [ ] RE43 Revisit `RE29` after XA33 with delay-aligned incoming growth on fresh attacks. Preserve net pressure, rotated, ramp and jet controls at both aims.
 - [ ] RE44 Revisit `RE30` after XA33 with a tracked return carrier. Require both aims and both fresh and pooled success before RE11.
+- [ ] RE45 Revisit `XK02` after XK31 with independent pitches, modal convergence and matched transferred work. Keep the original upper-band and felt-memory gates.
+- [ ] RE46 Revisit `XK10` after XK32 with carrier tracking, the original matched-band controls and additional unseen keys and noise seeds.
 
 - [CORE04](luthier2-cold.md) revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. [CORE05](luthier2-fade.md) revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
@@ -387,7 +393,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] IR05 [DustyTable](luthier2-sources.md#dustytable) — Empty groove at 33⅓ and 45 rpm. [Calibration reproduced](luthier2-holdouts.md)
 - [x] IR06 [stk](luthier2-sources.md#stk) — Bowed string, change pressure at fixed bow speed. [Verified](luthier2-reference-controls.md)
 - [ ] IR08 [ness](luthier2-sources.md#ness) — String network, hold out a moving finger trajectory.
-- [ ] IR10 [ddsp-piano](luthier2-sources.md#ddsp-piano) — Piano note with unseen strike intensity and register.
+- [x] IR10 [ddsp-piano](luthier2-sources.md#ddsp-piano) — Piano note with unseen strike intensity and register. [Verified](luthier2-piano-partials.md)
 - [ ] NF14 [OpenWInD](luthier2-sources.md#openwind) — Impedance extrema with an unseen fingering.
 - [x] NF15 [jaxdiffmodal](luthier2-sources.md#jaxdiffmodal) — Modal gradient with an unseen contact position. [Verified](luthier2-ports.md)
 - [x] NF16 [flamo](luthier2-sources.md#flamo) — Delay network decay per second after changing lengths. [Verified](luthier2-ports.md)
@@ -405,8 +411,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] IR29 [violino](luthier2-sources.md#violino) — Bow junction, sweep sticking pressure alongside P06.
 - [ ] IR30 [GuitarPhys](luthier2-sources.md#guitarphys) — Guitar slide at two release speeds across a fret.
 - [ ] IR31 [GayageumSynth](luthier2-sources.md#gayageumsynth) — Gayageum pluck with a held-out movable bridge setting.
-- [ ] IR34 [qiano](luthier2-sources.md#qiano) — Hammer contact, hold out escape time at fixed impact.
-- [ ] NF35 [fan455 piano synthesis](luthier2-sources.md#fan455-piano-synthesis) — Board force and velocity at held-out mesh positions.
+- [x] IR34 [qiano](luthier2-sources.md#qiano) — Hammer contact, hold out escape time at fixed impact. [Verified](luthier2-felt-contact.md)
+- [x] NF35 [fan455 piano synthesis](luthier2-sources.md#fan455-piano-synthesis) — Board force and velocity at held-out mesh positions. [Verified](luthier2-piano-support.md)
 - [ ] IR39 [Voc](luthier2-sources.md#voc) — Vocal tract, hold out an obstruction release time.
 - [x] IR41 [Openhorn](luthier2-sources.md#openhorn) — Wind start at a held-out pressure with register checks. [Verified](luthier2-brass-starts.md)
 - [ ] IR43 [Aulos](luthier2-sources.md#aulos) — Wind pipe re-entry with residual motion.
@@ -428,9 +434,9 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] IR74 [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) — Oboe with a nonzero staple loss setting.
 - [ ] IR75 [Breathz](luthier2-sources.md#breathz) — Bassoon with independently varied radiation resonance.
 - [x] NF76 [Yvhann bassoon and clarinet acoustics](luthier2-sources.md#yvhann-bassoon-and-clarinet-acoustics) — Cylinder and cone internal pressure on a withheld length. [Verified](luthier2-duct-studies.md)
-- [ ] IR78 [unsampled-piano](luthier2-sources.md#unsampled-piano) — Grand piano across a winding transition after implementation review.
-- [ ] IR79 [open_grand](luthier2-sources.md#open_grand) — Wound string with a held-out winding setback.
-- [ ] IR80 [forte](luthier2-sources.md#forte) — Electric grand short string with a held-out pickup clearance.
+- [x] IR78 [unsampled-piano](luthier2-sources.md#unsampled-piano) — Grand piano across a winding transition after implementation review. [Verified](luthier2-winding-probes.md)
+- [x] IR79 [open_grand](luthier2-sources.md#open_grand) — Wound string with a held-out winding setback. [Verified](luthier2-winding-probes.md)
+- [ ] IR80 [forte](luthier2-sources.md#forte) — Electric grand short string with a held-out pickup clearance. [Held](luthier2-piano-partials.md) until an electric grand exposes actual pickup clearance. The pinned piezo exposes directional sensitivity only.
 - [ ] IR86 [synthetic-instruments](luthier2-sources.md#synthetic-instruments) — Oboe with an apex delay change and tuning corrections disabled.
 
 - [ ] IR88 [FastBowedString](luthier2-sources.md#fastbowedstring) — Bow feedback at fixed pressure and speed on an unseen bow position.
@@ -466,16 +472,16 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 
 #### [Keyboards and wire contact](luthier2-review-struck.md#piano-mechanisms-worth-separating)
 
-- [ ] XK01 Resolve per-wire forces under one hammer. Shift the hammer and check that the skipped wire receives only bridge work.
-- [ ] XK02 Hold impact work fixed and vary contact width. Then hold width fixed and vary felt memory. Compare upper partials, force–compression loop area and rebound.
-- [ ] XK03 Isolate sideways motion, duplex resonance and bridge attachment resolution one at a time. Track late decay and silent-wire work.
+- [x] XK01 Resolve per-wire forces under one hammer. Shift the hammer and check that the skipped wire receives only bridge work. [Verified](luthier2-unison-work.md)
+- [x] XK02 Hold impact work fixed and vary contact width. Then hold width fixed and vary felt memory. Compare upper partials, force–compression loop area and rebound. [Refuted](luthier2-felt-contact.md)
+- [x] XK03 Isolate sideways motion, duplex resonance and bridge attachment resolution one at a time. Track late decay and silent-wire work. [Verified](luthier2-unison-work.md)
 - [x] XK04 Vary wound-wire core radius at fixed line density and tuned fundamental. Measure partial stretch separately from decay. [Verified](luthier2-piano-evidence.md)
 - [x] XK05 Compare axial coupling with quadratic output coloration. Require axial bridge force and corresponding transverse energy exchange. [Verified](luthier2-piano-evidence.md)
 - [x] XK06 Exercise sostenuto capture, re-pedaling and undamped treble during adjacent key releases. Track retained energy by key and board. [Refuted](luthier2-keyboard.md)
-- [ ] XK07 Separate key and pedal stop impulses from housing radiation. Sweep press and return speeds and test distinct switching thresholds.
+- [x] XK07 Separate key and pedal stop impulses from housing radiation. Sweep press and return speeds and test distinct switching thresholds. [Verified](luthier2-piano-support.md)
 - [ ] XK08 Disconnect the tonebar from a two-axis tine. Measure changes in beating and mechanical decay upstream of the pickup.
 - [ ] XK09 Vary capacitive reed pickup gap at fixed motion. Compare harmonic asymmetry and shared RC current across simultaneous keys.
-- [ ] XK10 [Separate drift, decay and residual noise](luthier2-review-struck.md#following-the-references) on held-out piano keys under matched bandwidth. Check whether parameter errors survive residual fitting.
+- [x] XK10 [Separate drift, decay and residual noise](luthier2-review-struck.md#following-the-references) on held-out piano keys under matched bandwidth. Check whether parameter errors survive residual fitting. [Refuted](luthier2-piano-partials.md)
 
 #### [Bars and struck metal](luthier2-review-struck.md#bars-plates-and-mallets)
 
@@ -502,6 +508,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XK28 Double scraper speed at fixed ridge spacing. Distinguish tooth-rate changes from stick-slip and rattling pin events at unchanged resonator pitch.
 - [ ] XK29 [Check mesh dispersion and air loading](luthier2-review-struck.md#following-the-references) separately. Refine a rectangular mesh at matched supports, then compare dry and air-loaded plate poles.
 - [x] XK30 [Check exported behavior](luthier2-review-struck.md#where-state-survives-today) for retained bar mobility, keyboard coupling and kit event order across block sizes. Preserve Pocket and Rock v1 replay and Rock v2 controls. [Refuted](luthier2-playback-coverage.md)
+- [ ] XK31 [Hammer footprint](luthier2-felt-contact.md) Check convergence with mode count and replay the same measured force through different spatial patches before allowing force feedback.
+- [ ] XK32 [Drift and damping](luthier2-piano-partials.md) Quantify the amplitude bias of fixed and moving analysis windows on constant-energy chirps and independently damped tones.
 
 ### Additional investigations for air, voice and electronic instruments
 
@@ -553,7 +561,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 
 - [ ] P01a [FrankenSim](luthier2-sources.md#frankensim) — Measure donor loading when an idle receiver is damped and disconnected.
 - [x] P01b [FrankenSim](luthier2-sources.md#frankensim) — Record attachment direction, material and contact history for replay. [Verified](luthier2-history.md)
-- [ ] P02a [Resonant Grand](luthier2-sources.md#resonant-grand) — Return unison motion to the hammer on restrike.
+- [x] P02a [Resonant Grand](luthier2-sources.md#resonant-grand) — Return unison motion to the hammer on restrike. [Verified](luthier2-unison-work.md)
 - [x] P02b [Resonant Grand](luthier2-sources.md#resonant-grand) — Separate pin density from mode pruning across registers. [Refuted](luthier2-ports.md)
 - [x] P02c [Resonant Grand](luthier2-sources.md#resonant-grand) — Isolate wound-wire rigidity, longitudinal coupling and damper location in separate runs. [Verified](luthier2-piano-evidence.md)
 - [ ] P03a [PMS](luthier2-sources.md#pms) — Close the bow loop with nut and bridge returns before adding torsion or thermal history.
@@ -575,7 +583,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P07a [BowedStringJUCE](luthier2-sources.md#bowedstringjuce) — Measure friction root choice, residual and failure count at reversal.
 - [ ] P08a [ness](luthier2-sources.md#ness) — Validate moving obstacles, two-axis bowed traces and nonlinear air-loaded plates against spatial solves.
 - [ ] P09a [faustlibraries](luthier2-sources.md#faustlibraries) — Match pick force and reaction at tipping, then hold total delay fixed while moving the bow.
-- [ ] P10a [ddsp-piano](luthier2-sources.md#ddsp-piano) — Normalize stretch to the measured first partial and hold out drift, decay and noise.
+- [x] P10a [ddsp-piano](luthier2-sources.md#ddsp-piano) — Normalize stretch to the measured first partial and hold out drift, decay and noise. [Verified](luthier2-piano-partials.md)
 - [ ] P11a [Moan](luthier2-sources.md#moan) — Compare nonlinear conversion per reed versus after summation using intermodulation products.
 - [x] P12a [cppBrass](luthier2-sources.md#cppbrass) — Separate a moving-grid pressure discontinuity from true lip motion. [Verified](luthier2-vent-controls.md)
 - [x] P13a [Ness-Brass-Interface](luthier2-sources.md#ness-brass-interface) — Replay the same valve trajectory across independently specified bore geometries. [Verified](luthier2-trombone.md)
@@ -607,9 +615,9 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P32b [Yaybahar](luthier2-sources.md#yaybahar) — Compare dispersive branch propagation with an independently driven bridge overlay.
 - [ ] P33a [cellophysicalmodelling](luthier2-sources.md#cellophysicalmodelling) — Verify that vibrato changes the delay actually read.
 - [ ] P33b [cellophysicalmodelling](luthier2-sources.md#cellophysicalmodelling) — Separate continued friction from freely ringing release.
-- [ ] P34a [qiano](luthier2-sources.md#qiano) — Vary hammer escape time and count reflected-wave recontacts.
-- [ ] P34b [qiano](luthier2-sources.md#qiano) — Vary felt rate sensitivity at fixed escape policy.
-- [ ] P35a [fan455 piano synthesis](luthier2-sources.md#fan455-piano-synthesis) — Audit rib and bridge mesh tags before varying grain angle at fixed mass.
+- [x] P34a [qiano](luthier2-sources.md#qiano) — Vary hammer escape time and count reflected-wave recontacts. [Verified](luthier2-felt-contact.md)
+- [x] P34b [qiano](luthier2-sources.md#qiano) — Vary felt rate sensitivity at fixed escape policy. [Verified](luthier2-felt-contact.md)
+- [x] P35a [fan455 piano synthesis](luthier2-sources.md#fan455-piano-synthesis) — Audit rib and bridge mesh tags before varying grain angle at fixed mass. [Verified](luthier2-piano-support.md)
 - [ ] P36a [jstolberg rhodes](luthier2-sources.md#jstolberg-rhodes) — Fit tine pickup geometry separately from mechanical harmonics.
 - [ ] P36b [jstolberg rhodes](luthier2-sources.md#jstolberg-rhodes) — Hold out strike strengths to expose per-key gain compensation.
 - [ ] P37a [Tines](luthier2-sources.md#tines) — Separate delay interpolation error from filter phase in a reduced loop.
@@ -632,7 +640,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 ### Percussion and resonator discoveries
 
 - [ ] P44a [Tao](luthier2-sources.md#tao) — Balance contact and nodal power at interpolated interior and boundary points.
-- [ ] P44b [Tao](luthier2-sources.md#tao) — Count converged recontacts after separation.
+- [x] P44b [Tao](luthier2-sources.md#tao) — Count converged recontacts after separation. [Verified](luthier2-felt-contact.md)
 - [x] P45a [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Hold finger pressure at a separate head position during a strike. [Verified](luthier2-coordination.md)
 - [ ] P45b [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Cross gesture force and convolution independently.
 - [x] P46a [Los Platos](luthier2-sources.md#los-platos) — Measure sustained grip effects on wash and ping decay. [Verified](luthier2-pedal.md)
@@ -691,13 +699,13 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P78a [unsampled-piano](luthier2-sources.md#unsampled-piano) — Hold out keys around a scale break and compare equivalent and physical wire sections. [Synthetic only](luthier2-piano-wire.md)
 - [ ] P79a [open_grand](luthier2-sources.md#open_grand) — Move a wound center section at fixed mass and pitch. Test both joins and bridge force. [Synthetic only](luthier2-piano-wire.md)
 - [ ] P80a [forte](luthier2-sources.md#forte) — Separate pickup clearance and axial return on short electric grand strings.
-- [ ] P80b [forte](luthier2-sources.md#forte) — Isolate sideways sensitivity from longitudinal and vertical force on the electric grand. Hold out sensitivity at fixed strike.
+- [x] P80b [forte](luthier2-sources.md#forte) — Isolate sideways sensitivity from longitudinal and vertical force on the electric grand. Hold out sensitivity at fixed strike. [Verified](luthier2-piano-partials.md)
 - [ ] P81a [bBpiano](luthier2-sources.md#bbpiano) — Qualify Plath archive rights, measurement channels and alignment for joint response tests. [Primary access blocked](luthier2-piano-wire.md)
 - [x] P82a [soundgen](luthier2-sources.md#soundgen) — Detect mixed units and density substitutions with scale consistency controls. [Verified on synthetic controls](luthier2-piano-wire.md)
 - [ ] P83a [LumiViz](luthier2-sources.md#lumiviz) — Qualify array geometry and rights, then withhold observation angles at fixed excitation. [Partial](luthier2-brass-evidence.md)
 - [x] P84a [cantus-daw](luthier2-sources.md#cantus-daw) — Move the pressure tap while preserving flow and separate static pressure recovery from total pressure loss. [Verified on synthetic controls](luthier2-reed-geometry.md)
 - [ ] P85a [flute-lv2](luthier2-sources.md#flute-lv2) — Separate tap compensation from DC blocker phase and jet delay in the passive period.
 - [ ] P86a [synthetic-instruments](luthier2-sources.md#synthetic-instruments) — Compare finite and lumped apex returns at fixed low-frequency response with tuning corrections disabled. Hold out upper peaks and move the register vent.
-- [ ] P87a [algo-piano](luthier2-sources.md#algo-piano) — Compare changes in late/attack power between local bridge velocity and binaural pressure on force-aligned strikes. Withhold sessions.
+- [ ] P87a [algo-piano](luthier2-sources.md#algo-piano) — Compare changes in late/attack power between local bridge velocity and binaural pressure on force-aligned strikes. Withhold sessions. [Held behind P81a](luthier2-piano-wire.md) pending original channel and rights evidence.
 - [ ] P88a [FastBowedString](luthier2-sources.md#fastbowedstring) — Compare rank-one and dense implicit friction updates through zero and negative slopes at fixed mode count.
 - [x] P89a [diff-apf](luthier2-sources.md#diff-apf) — Distinguish dispersion from pure delay at matched magnitudes and test phase near spectral nulls. [Verified](luthier2-dispersion.md)

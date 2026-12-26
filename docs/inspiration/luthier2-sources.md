@@ -1337,6 +1337,8 @@ The concert grand notes trace per-key speaking lengths and homogenized diameters
 
 **[Batch 14](luthier2-piano-wire.md).** Physical core bending improved held-out partials in the synthetic scale.
 
+**[Batch 18](luthier2-winding-probes.md).** IR78 reproduced the 0.453597 m speaking-length step on the held pair 40 and 41 using the concert scale and the pinned Rust host. The largest median sounding discrepancy was under 0.35 cent. Independent core and wrap dimensions remain unmeasured.
+
 **Next check.** Withhold keys adjacent to a winding transition. Compare line mass and partial stretch for equivalent and physical sections at matched tuning.
 
 ### open_grand
@@ -1350,6 +1352,8 @@ The method notes describe bare ends and a wound center on the lowest 20 keys. Bo
 * The uniform XK04 wire cannot distinguish equal amounts of bare wire placed symmetrically or near one support.
 
 **[Batch 14](luthier2-piano-wire.md).** Winding placement mattered at fixed mass and fundamental in a synthetic wire.
+
+**[Batch 18](luthier2-winding-probes.md).** IR79 checked both end setbacks at three bass keys. A distributed model matched the held ratios within 0.00048 cent using the sixteenth partial as the anchor. The largest sounding median discrepancy was below 1.44 cents. The host does not establish an actual wire's dimensions or bridge force.
 
 **Next check.** Shift the wound section at fixed total mass and fundamental. Compare mode shapes and bridge force after checking continuity at both joins.
 

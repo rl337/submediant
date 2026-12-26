@@ -130,6 +130,31 @@ and check the independent receiver evidence for RE27. This batch did
 not provide cached geometry, receiver-aware mode selection, course
 transfer measurements or cello calibration for other pending retries.
 
+## Batch 18 closeout
+
+The 11 primary investigations and five additional comparisons reached
+verdicts. One new comparison, P80b, measured the actual electric grand
+sensor. Together these give 15 verified and two refuted investigations
+across 15 executable stages. No previous failures were retried.
+
+* [Unison and support work](luthier2-unison-work.md) verified XK01,
+  P02a and XK03. Keep the unstruck wire and its bridge work observable.
+* [Hammer contact](luthier2-felt-contact.md) verified P34a, IR34, P34b
+  and P44b. XK02 missed the predicted decrease in upper energy. Record
+  XK31 and RE45 for later.
+* [Soundboard and stops](luthier2-piano-support.md) verified P35a, NF35
+  and XK07 with explicit tag routing and constrained shear. The upstream
+  rib selector failed the mass location control.
+* [Partial tracking and piezo force](luthier2-piano-partials.md)
+  verified P10a, IR10 and P80b. XK10 missed decay on key 79. Reserve
+  XK32 and RE46. IR80 still needs a clearance control. P87a still
+  requires P81a to qualify the original force and receiver channels.
+* [Winding probes](luthier2-winding-probes.md) verified IR78 and IR79
+  against independent simulation hosts. Real wire calibration remains open.
+
+The next scheduled group is batch 19, electric and plucked strings.
+Keep the retry queue separate while the hold is in effect.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

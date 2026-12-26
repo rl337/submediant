@@ -98,8 +98,8 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P75 | [Breathz](luthier2-sources.md#breathz) | `669972be48e3` | Engine | MIT | Shared reed loop. Treat its presets as related targets. |
 | P76 | [Yvhann bassoon and clarinet acoustics](luthier2-sources.md#yvhann-bassoon-and-clarinet-acoustics) | `7e579adbf5c5` | Tool | MIT | NF76 compared cylinder and frustum pressure fields. P76a checked stepped-field convergence and peak spacing. |
 | P77 | [ImpedanceCalculation](luthier2-sources.md#impedancecalculation) | `aeb4f10df492` | Hold | Unknown | P77a verified synthetic calibration with known states. External data rights remain unresolved. |
-| P78 | [unsampled-piano](luthier2-sources.md#unsampled-piano) | `e1d7886ec9e3` | Engine | [GPLv3 text](https://github.com/mgth/unsampled-piano/blob/e1d7886ec9e357394f0749daed931e8ee9bc6109/LICENSE) | Documentation only. Shared RT-0425 scale with P82. Verify implementation first. |
-| P79 | [open_grand](luthier2-sources.md#open_grand) | `f1e77c0a900c` | Engine | [MIT](https://github.com/o-zhu/open_grand/blob/f1e77c0a900c6841f443ee666dc9ec5cda4cb781/LICENSE) | Documentation only. Inspect winding joins before selecting a host. |
+| P78 | [unsampled-piano](luthier2-sources.md#unsampled-piano) | `e1d7886ec9e3` | Engine | [GPLv3 text](https://github.com/mgth/unsampled-piano/blob/e1d7886ec9e357394f0749daed931e8ee9bc6109/LICENSE) | IR78 reproduced the concert scale transition on the pinned Rust engine. Verify actual wire sections separately. |
+| P79 | [open_grand](luthier2-sources.md#open_grand) | `f1e77c0a900c` | Engine | [MIT](https://github.com/o-zhu/open_grand/blob/f1e77c0a900c6841f443ee666dc9ec5cda4cb781/LICENSE) | IR79 matched the independently rendered bass setback comparison. Physical setbacks remain unverified. |
 | P80 | [forte](luthier2-sources.md#forte) | `6428c4d0b9e2` | Engine | [MIT](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/LICENSE) | IR80 clearance unsupported on the grand. P80b checks horizontal sensitivity of the bridge piezo. |
 | P81 | [bBpiano](luthier2-sources.md#bbpiano) | `3df959f31081` | Hold | [Custom CLI license](https://github.com/opus-arc/bBpiano/blob/3df959f310811a2c2cfcf6116568b697834ff8be/LICENSE) | Bibliography only. Qualify separate Plath dataset terms. |
 | P82 | [soundgen](luthier2-sources.md#soundgen) | `4f2723c55373` | Hold | Apache-2.0 plus Klang | RT-0425 transcription shared with P78. Original data rights unverified. |
@@ -141,3 +141,10 @@ probes of P70 and P40. Their original Hold status remains in place for
 the direct comparison campaign. Neither probe establishes redistribution
 rights for a source tree or instrument recording. The [reed tests](luthier2-reed-motion.md)
 use analytical controls independently of external build eligibility.
+
+Batch 18 closed [IR10](luthier2-piano-partials.md), [IR34](luthier2-felt-contact.md),
+[NF35](luthier2-piano-support.md) and [IR78 and IR79](luthier2-winding-probes.md).
+Four numerical fixtures and 23 instrument comparisons remain before
+retries. IR80 is one of these. The grand engine senses force beneath
+the bridge, so [P80b](luthier2-piano-partials.md) tests a distinct
+pickup question and does not close IR80.
