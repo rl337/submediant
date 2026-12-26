@@ -1,0 +1,97 @@
+{
+  "id": "taloneth_hybrid_start",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Identify the missing brilliance of a hybrid brass attack",
+  "description": "Taloneth wants a virtual brass voice that responds to saturation like the Brazz synthesizer. A note that arrives on time but loses its bright edge can disappear under a loud ensemble. He compares the start and upper spectrum at several drive settings to decide whether the local hybrid voice can substitute for that reference.",
+  "implementation": "Render the local lip and ramp hybrid at drive 0.2, 0.8 and held-out 0.5. Measure a half-second middle C against the dry Brazz voice before master effects.",
+  "control": "Reduce drive by 10% to check sensitivity and compare the original output with frozen independent Brazz attacks.",
+  "validation": "Preserve the refutation on all three rows. The local power fraction above 2 kHz falls short by more than 0.05 absolute despite onset within 10 ms, four of five early labels matching, no adjacent wrong harmonics and five intended final windows on each side.",
+  "sources": [
+    "src/submediant/brass_attack.py",
+    "src/submediant/wind_excitation.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_start",
+      "with": {
+        "voice": "brazz",
+        "level": 0.2
+      },
+      "expect": {
+        "onset_error_ms": {
+          "lte": 10
+        },
+        "aligned": {
+          "gte": 4
+        },
+        "register_ok": {
+          "eq": true
+        },
+        "responsive": {
+          "eq": true
+        },
+        "fraction_error": {
+          "gt": 0.05
+        },
+        "darker": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_start",
+      "with": {
+        "voice": "brazz",
+        "level": 0.8
+      },
+      "expect": {
+        "onset_error_ms": {
+          "lte": 10
+        },
+        "aligned": {
+          "gte": 4
+        },
+        "register_ok": {
+          "eq": true
+        },
+        "responsive": {
+          "eq": true
+        },
+        "fraction_error": {
+          "gt": 0.05
+        },
+        "darker": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_start",
+      "with": {
+        "voice": "brazz",
+        "level": 0.5
+      },
+      "expect": {
+        "onset_error_ms": {
+          "lte": 10
+        },
+        "aligned": {
+          "gte": 4
+        },
+        "register_ok": {
+          "eq": true
+        },
+        "responsive": {
+          "eq": true
+        },
+        "fraction_error": {
+          "gt": 0.05
+        },
+        "darker": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

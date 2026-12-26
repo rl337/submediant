@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 298 stages. New claims account for 26 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 314 stages. New claims account for 42 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -647,6 +647,66 @@ FiniteWidthBridge supplies the plug mass and cavity stiffness. Scale the first p
 Require bracket refinement below 1e−8 Hz, both coupled roots and the rigid-wall resonance within 0.01 Hz and the solid within 1e−7 Hz. At each doubled length require both poles to improve over a fixed neck and the rigid frequency ratio to be within 1% of 1/√2. This undamped lumped model excludes radiation and end correction.
 
 **Control** — Bracket the two roots of the pressure determinant in a 13 L cavity on 1 Hz and 0.125 Hz grids. Compare both with a fixed 50 mm neck and the rounded BODY02 values. Removing cavity pressure leaves the solid at 260 Hz.
+
+## Predict how two air motions share a bell opening
+
+Taloneth · [`taloneth_aperture_pressure`](../../tests/fixtures/acceptance/bores/aperture_pressure.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth models the pressure that pushes back on air leaving a brass bell. Air near the rim can move differently from air in the middle. Treating these motions separately could hide how one motion changes the pressure felt by the other, or even let the opening add energy to a sustained note. He checks a mixed motion against an independent pressure calculation before trusting the load on an instrument.
+
+### Implementation
+
+ApertureLoad checks reciprocity and joint passivity of two coupled velocity patterns on a 60 mm radius disk. Apply peak velocities of 1 and 0.25 + 0.5i m/s at 1800 and 2600 Hz. Recover modal pressure and area integrated mean power.
+
+[`bore_geometry.py`](../../src/submediant/bore_geometry.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+All four combinations require pressure within 1e−8 Pa, power within 1e−10 W and positive mean power. Require mesh change at most 10%, relative residual below 0.08 and reciprocity error below 0.15. These decisions apply to the two modes on the disk.
+
+**Control** — Use separate direct mixed solves from Gabriel’s Horn on 16 and 24 radial panels. Omitting cross coupling must miss by over 0.01 Pa in each case.
+
+## Separate the pressure a brass player feels from the pitch of the tube
+
+Taloneth · [`taloneth_flare_response`](../../tests/fixtures/acceptance/bores/flare_response.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth designs virtual brass instruments for performers. Two tubes can resonate at the same pitches yet need very different breath pressure for the same flow. If he checks only tuning, a wide instrument can feel just as hard to play as a narrow one. He doubles the radius throughout a tube, then changes the rate at which it widens to distinguish the effects on pressure and pitch.
+
+### Implementation
+
+ExponentialBore solves a lossless one metre tube with an open end, entrance radii of 6 and 12 mm, and logarithmic area slopes of 0, 2 and 1.25 per metre. Compare the first three closed inlet resonances and the pressure per volume flow at 0.5 and 1 rad/m.
+
+[`bore_geometry.py`](../../src/submediant/bore_geometry.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require all twelve reactances and their refinement within 1e−9 relative, resonances and refinement within 1e−7 rad/m and quarter scaling within 1e−9 relative. Each flare raises the fundamental by over 0.1 rad/m. This test excludes lip motion and radiation.
+
+**Control** — Use SlideGuide pressure integration with 512 and 1024 steps, reserving slope 1.25. A cylinder must miss every flared response and reusing the narrow entrance impedance must miss every wide response.
+
+## Keep sudden changes in bore width when reading a pressure reference
+
+Taloneth · [`taloneth_resolve_steps`](../../tests/fixtures/acceptance/bores/resolve_steps.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth builds brass models from measurements of how much pressure is needed to drive air through a tube. A joint between two parts can abruptly change the bore width and reflect a wave. Misreading two columns of a measurement can also change the apparent reflection. He checks both the joint and the file convention on a known tube so that he can recognize a data error before reshaping a virtual instrument.
+
+### Implementation
+
+NormalizedImpedance restores inlet pressure per volume flow using the declared scale. BoreSolver keeps separate radii of 6, 8 and 5 mm across adjacent lengths of 200, 250 and 150 mm. Match wavenumber and normalize by inlet impedance for lossless transfer to a pressure release.
+
+[`bore_geometry.py`](../../src/submediant/bore_geometry.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require relative complex L2 error at most 1e−6 overall and on the held pair, over 10% for a straight tube and over 1% for either column mistake. This check qualifies a declared convention and leaves historical tables without provenance out of calibration.
+
+**Control** — Use a fresh OpenWInD calculation at 25 °C with Cartesian columns. Check 40, 60, 110 and 200 Hz and reserve 360 and 640 Hz. Remove both steps, read magnitude and radians, and reverse the imaginary sign as separate controls.
 
 ## Locate slip between samples on a cold surface
 
@@ -4168,6 +4228,86 @@ Require absolute normalized wave and energy errors within 1e−10 and reference 
 
 **Control** — Close four pairs of pinned flamo impulse matrices in a separate recurrence. Compare the active returns above 1e−5 lossless amplitude with the theoretical decay. Using the same 17-sample loss on longer paths must miss by over 1 dB/s.
 
+## Predict a missing dip in a bore spectrum
+
+Taloneth · [`taloneth_hidden_notch`](../../tests/fixtures/acceptance/pressure/hidden_notch.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is fitting a virtual horn from a frequency sweep. Two resonances close together can look like one peak, yet cancel between them. A missed cancellation would give a player the wrong resistance at that pitch. He hides the middle of the sweep to see whether the fitted model predicts the dip.
+
+### Implementation
+
+Fit two stable pole pairs to noiseless complex samples from 350 through 475 Hz with the central third between the modes removed. Use the known order alone.
+
+[`pressure_analysis.py`](../../src/submediant/pressure_analysis.py) · [`reference_outlet.py`](../../src/submediant/reference_outlet.py)
+
+### Validation
+
+Recover four pairs within 1e-4 rad/s and residues within 1e-5. Each held component must miss by less than 1e-6 of peak and locate both minima exactly. The single pair must miss by more than 1%.
+
+**Control** — Compare with exact poles, derivative residues and the pinned known-pole estimates. Repeat the fit with one pair.
+
+## Distinguish instability from the first audible rise
+
+Taloneth · [`taloneth_lip_growth`](../../tests/fixtures/acceptance/pressure/lip_growth.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is choosing how much breath a player must supply to start a simulated brass note. An initially tiny vibration takes time to grow. If he treats a later recording threshold as the point where vibration first becomes self sustaining, a slow breath and a fast breath could produce incompatible instrument settings. He measures growth and the later pressure crossing separately.
+
+### Implementation
+
+Continue the equilibrium and saturated cycle of a reduced lip model. Check 24 kHz perturbations at offsets of −100, 100 and 200 Pa and integrate each positive cycle for one period. Ramp from −100 to 500 Pa relative to onset and record the first absolute 0.01 Pa crossing.
+
+[`pressure_analysis.py`](../../src/submediant/pressure_analysis.py) · [`wind_excitation.py`](../../src/submediant/wind_excitation.py)
+
+### Validation
+
+Require correct growth signs, growth errors below 0.02/s, cycle closure below 1e-5, frequency above 200 Hz, all four delays above 10 ms and earlier crossings with larger seeds.
+
+**Control** — Compare with characteristic roots and the existing outward lip simulation. Vary ramp duration and initial vibration independently. Saturation is synthetic.
+
+## Separate lip timing from aperture strength
+
+Taloneth · [`taloneth_lip_phase`](../../tests/fixtures/acceptance/pressure/lip_phase.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to understand why a virtual trumpet starts too easily after a mouthpiece change. Lip motion can open the air passage at different moments in the pressure cycle. He keeps the opening amplitude fixed while changing its timing so he can distinguish a timing effect from a stronger drive.
+
+### Implementation
+
+Force a 160 Hz lip at 200 Hz for 200 ms at 48 kHz. Project the final 50 ms and follow the leading eigenvalue across supply pressure at each cup volume.
+
+[`pressure_analysis.py`](../../src/submediant/pressure_analysis.py) · [`wind_excitation.py`](../../src/submediant/wind_excitation.py)
+
+### Validation
+
+Require complex relative and phase errors below 1e-5, onset within 0.1 Pa and 0.01 Hz and a shift above 20 Pa at each cup.
+
+**Control** — Compare a displacement opening with a displacement and velocity mixture without swept flow. Use the exact phasor and imaginary-axis polynomial as controls.
+
+## Check where the microphone array measures impedance
+
+Taloneth · [`taloneth_probe_plane`](../../tests/fixtures/acceptance/pressure/probe_plane.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing horn responses measured through a short adapter. Even a small length of extra tubing changes the resistance a player feels at the mouthpiece. Before adjusting the virtual horn to match the data, he needs to know whether the microphones can distinguish pressure from flow at the intended plane.
+
+### Implementation
+
+Calibrate three synthetic channels with four exact states. Recover a closed cylinder at 21 frequencies with and without an extension and deterministic noise. Propagate the channel error through the inverse and the pressure to flow ratio.
+
+[`pressure_analysis.py`](../../src/submediant/pressure_analysis.py) · [`reference_outlet.py`](../../src/submediant/reference_outlet.py)
+
+### Validation
+
+Require all 42 exact ratios within 1e-11 relative to their scale, noisy errors within the bound, two rejections and a normalized shift above 0.1.
+
+**Control** — Repeat calibration with identical states and proportional microphones. Compare against the analytic tube using characteristic impedance at exact pressure nulls.
+
 ## Recognize previously tested marimba and xylophone notes
 
 Fangore · [`fangore_bar_exposure`](../../tests/fixtures/acceptance/provenance/fangore_bar_exposure.json) · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · `luthier2_legacy_evidence`
@@ -4908,6 +5048,46 @@ All six launches must keep the direct traces identical when moving the listener 
 
 **Control** — Compare seven instants against matrix exponentials and spatial integration. Holding the mount still during the shake must introduce over 0.0099 m/s discrepancy.
 
+## Avoid inventing a reflection in a virtual flute
+
+Taloneth · [`taloneth_pulse_curvature`](../../tests/fixtures/acceptance/returnflow/pulse_curvature.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to understand how a returning wave helps a player start a flute note. His virtual instrument records air flow between pressure samples, so a short outgoing pulse can look like a reflection even when the tube absorbs all the sound. He checks a correction on tubes with known returns before using that measurement to judge a player’s attack.
+
+### Implementation
+
+Separate opposite pressure waves using a causal curvature correction and the previous midpoint meter. Replay Gaussian pulses at five widths including unseen widths of 4, 8 and 12 ticks.
+
+[`pressure_analysis.py`](../../src/submediant/pressure_analysis.py) · [`wind_feedback.py`](../../src/submediant/wind_feedback.py)
+
+### Validation
+
+Require all 20 corrected cases within 0.005 Pa, no peak shifts, reversed errors above 0.5 Pa and a smaller worst error at every width.
+
+**Control** — Include an absorbing end, two signed reflections and an incoming wave alone. Reverse the flow to expose a sign error.
+
+## Detect an unreliable flute return before forecasting onset
+
+Taloneth · [`taloneth_return_phase`](../../tests/fixtures/acceptance/returnflow/return_phase.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is trying to predict when a breath will turn into a clear note on a virtual flute. A returning pressure wave can reinforce or oppose the air jet depending on its timing. A meter that passes isolated pulse tests could still report the wrong timing during a real simulation. He checks intact Pajupilli attacks so that a phase discrepancy cannot be mistaken for a change in playing technique.
+
+### Implementation
+
+Separate outgoing and returning pressure from 288 staggered face samples on each of 20 intact prefixes. Compare pressure and flow work with the difference in wave energy.
+
+[`pressure_analysis.py`](../../src/submediant/pressure_analysis.py) · [`wind_feedback.py`](../../src/submediant/wind_feedback.py)
+
+### Validation
+
+Require positive margins, positive work, pressure errors at most 1e−10 Pa and relative work error at most 1e−9. Preserve the failed timing check with six return errors above 0.05 rad and a relative phase miss even against the outgoing wave.
+
+**Control** — Recheck archived onset brackets and independently project the original pressure and flow onto cosine and sine at 1310 Hz on their own clocks.
+
 ## Preserve the room response when a player rolls a chord
 
 Pete · [`pete_early_cardioids`](../../tests/fixtures/acceptance/room/early_cardioids.json) · [A01 — Choose a room for a spread chord](../inspiration/luthier2-experiments.md) · `luthier2_room`
@@ -5328,6 +5508,66 @@ Require at least 18 stable cells out of 24, at least 90% agreement there and zer
 
 **Control** — Read labels by increasing load, then speed, then distance. N means fewer than 11 releases, O means 19–23 with exactly one release in at least 18 cycles, M means more than 23, and I covers the rest. The archived STR04 table fixes the reference labels independently of the candidate.
 
+## Locate brightness added along a brass tube
+
+Taloneth · [`taloneth_crest_travel`](../../tests/fixtures/acceptance/starts/crest_travel.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is designing a virtual brass instrument that becomes brighter when a player blows hard. The lips can already produce that brightness before sound enters the tube. He tracks a pressure crest inside the bore to learn whether travel itself can explain harmonic growth and to avoid adding the same effect twice.
+
+### Implementation
+
+Transmit one 500 Hz cycle at 100, 2000 and 4000 Pa to four stations from zero to two metres. Measure peak timing after subtracting linear flight time and the second harmonic relative to the first.
+
+[`brass_attack.py`](../../src/submediant/brass_attack.py)
+
+### Validation
+
+Across 12 pre-shock cases require rising harmonic ratio with distance, error at most 0.0001 in amplitude ratio and 2 samples in crest position at 512 kHz.
+
+**Control** — Compare against frozen lossless Bessel–Fubini predictions. Match the exit ratio with brightness at the lips alone and at the exit alone. Both must miss all six intermediate ratios.
+
+## Identify the missing brilliance of a hybrid brass attack
+
+Taloneth · [`taloneth_hybrid_start`](../../tests/fixtures/acceptance/starts/hybrid_start.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a virtual brass voice that responds to saturation like the Brazz synthesizer. A note that arrives on time but loses its bright edge can disappear under a loud ensemble. He compares the start and upper spectrum at several drive settings to decide whether the local hybrid voice can substitute for that reference.
+
+### Implementation
+
+Render the local lip and ramp hybrid at drive 0.2, 0.8 and held-out 0.5. Measure a half-second middle C against the dry Brazz voice before master effects.
+
+[`brass_attack.py`](../../src/submediant/brass_attack.py) · [`wind_excitation.py`](../../src/submediant/wind_excitation.py)
+
+### Validation
+
+Preserve the refutation on all three rows. The local power fraction above 2 kHz falls short by more than 0.05 absolute despite onset within 10 ms, four of five early labels matching, no adjacent wrong harmonics and five intended final windows on each side.
+
+**Control** — Reduce drive by 10% to check sensitivity and compare the original output with frozen independent Brazz attacks.
+
+## Check the first breath of a trumpet
+
+Taloneth · [`taloneth_lip_start`](../../tests/fixtures/acceptance/starts/lip_start.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a virtual trumpet for a breath controller. A player can land on an upper harmonic and recover so quickly that a check of the sustained note alone would miss the mistake. He compares the first moments at several blowing pressures with the Openhorn trumpet simulation to decide whether a simpler lip model is useful for rehearsing clean entrances.
+
+### Implementation
+
+Drive the reduced lip mode at the measured mouth pressures for breath 64, 96 and held-out 80. Measure the onset, 25 ms register labels and late high-frequency power for a half-second middle C.
+
+[`brass_attack.py`](../../src/submediant/brass_attack.py) · [`wind_excitation.py`](../../src/submediant/wind_excitation.py)
+
+### Validation
+
+All three onsets must agree within 10 ms and the fraction above 2 kHz within 0.05 absolute. Record the darker local tone. Match four of five early labels, reject adjacent wrong harmonics and require the final five intended on each side.
+
+**Control** — Compare with independent Openhorn renders and reduce each pressure by 10% to detect an unresponsive oscillator.
+
 ## Check the drumstick after a hit
 
 Taloneth · [`taloneth_checked_tip`](../../tests/fixtures/acceptance/stick/checked_tip.json) · [MOVE05 — Check the stick after the first hit](../inspiration/luthier2-rebound.md) · `luthier2_rebound`
@@ -5707,6 +5947,86 @@ JetSignature converts dry velocity sums and squared sums from six successive 48-
 Require all 714 pairs across 92 conditions to agree within 1e−10 m/s. Every rotated match must miss by over 1e−6 m/s and all 12 groups must improve over their average. The earliest brackets begin at frames 364, 521 and 476, leaving at least 76 frames after the cutoff. This checks measurement on the original development set. It cannot establish predictive accuracy.
 
 **Control** — Use independent hiss-on means and RMS speeds. Within each aim and ramp, rotate the breaths by one position and compare with the average dry signature. Keep separate totals for each grid and aim.
+
+## Distinguish a grid step from a change at the lips
+
+Taloneth · [`taloneth_grid_tap`](../../tests/fixtures/acceptance/vents/grid_tap.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a click as he changes the length of a virtual trombone. The simulation stores air pressure and air speed at alternating points along its tube. Switching to the nearest point as the slide moves could create a false click. He moves the pickup across a known wave, first with steady lips and then with a brief pressure change. He wants a reading that follows the wave smoothly while keeping the real pressure change audible.
+
+### Implementation
+
+Use StaggeredProbe.sample across one cell of a frozen 440 Hz travelling wave on a 48 kHz grid. At the midpoint repeat with a uniform 0.2 Pa pressure increment.
+
+[`vent_response.py`](../../src/submediant/vent_response.py)
+
+### Validation
+
+Require pressure and impedance-scaled velocity errors below 0.001 Pa and recovered increment error below 1e−12 Pa. The nearest-cell jump must exceed 0.01 Pa. This validates spatial remapping in a manufactured field only.
+
+**Control** — Compare with exact sine values and sample the nearest pressure cell to demonstrate a false step.
+
+## Check whether harder blowing changes the dominant register
+
+Taloneth · [`taloneth_pressure_break`](../../tests/fixtures/acceptance/vents/pressure_break.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a player to be able to switch the register of a virtual brass instrument by blowing harder. A model can sound the right pitch at one setting yet miss the pressure where the sound jumps to another register. He compares isolated breaths on the same vented tube in two simulations, then lowers lip tension to expose a jump. If the simulations disagree he cannot use the faster one to choose that playing threshold.
+
+### Implementation
+
+Use RegisterResponse.blow for 16384 samples at 48 kHz per breath. Measure the strongest 20–300 Hz bin in the last 8192 samples, testing three vent positions at 85 Hz lip frequency and one eighth opening at 40 Hz.
+
+[`vent_response.py`](../../src/submediant/vent_response.py)
+
+### Validation
+
+Require pitch errors below 100 cents at 85 Hz. Preserve the refutation of transition prediction at 40 Hz. The external peak first crosses 60 Hz at 6500 Pa, the native model never crosses (zero sentinel) and one held pressure disagrees. This measures a spectral crossover, not sustained playing.
+
+**Control** — Compare with pinned Trombolese voice measurements. Hold out 3300 Pa at 85 Hz and four interior pressures from 5000 to 6500 Pa at 40 Hz.
+
+## Hear pressure left in a disconnected valve slide
+
+Taloneth · [`taloneth_sealed_slide`](../../tests/fixtures/acceptance/vents/sealed_slide.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a virtual trumpet. A piston routes air through an extra loop of tubing to lower the note. When the player lets go, both ends of that loop close. Taloneth sends a short pressure pulse into the closing valve and presses it again after two different waits. He wants to know whether the faint returning sound comes from air still moving in the loop, so that he can decide whether to keep simulating the disconnected tube.
+
+### Implementation
+
+Use SlideLoop.scatter with opposite incident waves at 48 kHz and an 18 ms stroke. Release valve three and subsequently press it at frame 864 or 981.
+
+[`vent_response.py`](../../src/submediant/vent_response.py)
+
+### Validation
+
+Require absolute errors below 1e−8 in signed sums, squared sums and absolute peaks of both pressure ports before and after frame 864 in each case. Flushing must lose a return above 1e−6 Pa on both trials. This excludes the bell and exciter.
+
+**Control** — Compare with isolated Chimera Brass ports at the pinned revision in the vent controls study. Deliberately flush the slide on disconnection.
+
+## Follow the intended resonance as a register hole opens
+
+Taloneth · [`taloneth_vent_track`](../../tests/fixtures/acceptance/vents/vent_track.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is designing a virtual wind instrument that can play in two registers. Opening a small hole should weaken the low note while keeping the upper note in tune. Another resonance may become louder as the hole opens and mislead a tuner. He follows the original resonance through several hole openings and checks whether a player could still rely on its pitch.
+
+### Implementation
+
+Use RegisterResponse.impedance and shunt on a 2.8 m cylinder with the vent at one third length. Track the closest local maximum from 90 Hz through ten vent areas.
+
+[`vent_response.py`](../../src/submediant/vent_response.py)
+
+### Validation
+
+For both pipes require shut drift below 10 cents, upper drift below 60 cents and upper peak loss below 3 dB. Full opening must suppress the 20–50 Hz maximum by over 6 dB. Require native determinant error below 1e−12 and upper track within 10 cents of the host. No claim about sounding pitch.
+
+**Control** — Use a plain cylinder and independent Trombolese impedance sweeps. Choosing the loudest peak instead must cause over 100 cents of error on both sweeps.
 
 ## Keep an organ tone turning across overlapping keys
 

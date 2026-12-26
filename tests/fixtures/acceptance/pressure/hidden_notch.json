@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_hidden_notch",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Predict a missing dip in a bore spectrum",
+  "description": "Taloneth is fitting a virtual horn from a frequency sweep. Two resonances close together can look like one peak, yet cancel between them. A missed cancellation would give a player the wrong resistance at that pitch. He hides the middle of the sweep to see whether the fitted model predicts the dip.",
+  "implementation": "Fit two stable pole pairs to noiseless complex samples from 350 through 475 Hz with the central third between the modes removed. Use the known order alone.",
+  "control": "Compare with exact poles, derivative residues and the pinned known-pole estimates. Repeat the fit with one pair.",
+  "validation": "Recover four pairs within 1e-4 rad/s and residues within 1e-5. Each held component must miss by less than 1e-6 of peak and locate both minima exactly. The single pair must miss by more than 1%.",
+  "sources": [
+    "src/submediant/pressure_analysis.py",
+    "src/submediant/reference_outlet.py"
+  ],
+  "steps": [
+    {
+      "do": "predict_notch",
+      "with": {
+        "spacings_hz": [
+          10,
+          24
+        ]
+      },
+      "expect": {
+        "pairs": {
+          "eq": 4
+        },
+        "pole": {
+          "lt": 0.0001
+        },
+        "residue": {
+          "lt": 1e-05
+        },
+        "error": {
+          "lt": 1e-06
+        },
+        "minimum": {
+          "eq": 0
+        },
+        "single": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}

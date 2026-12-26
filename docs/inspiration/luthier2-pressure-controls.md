@@ -84,3 +84,71 @@ and 600 Hz. Use characteristic impedance as the error scale at an
 exact null, where relative error to the target is undefined. At
 all other bins retain the stated relative tolerance. The P56a
 minimum is the minimum over the withheld samples, endpoints included.
+
+## Captures and decisions
+
+The [design](https://github.com/rl337/submediant/tree/9c9f80f/docs/inspiration)
+precedes the [unchanged capture and analytical controls](https://github.com/rl337/submediant/tree/5a442373067075cb14f00066aad478c59d0a4cf0/scripts/pressure).
+At that revision run the baseline from the project root with src and
+tests on PYTHONPATH and one OpenBLAS thread. Compare to before.json
+numerically. The frozen file includes full tube states, predicted
+thresholds and the final pressures from the existing time stepper.
+See the [four executable stages](../../tests/fixtures/acceptance/pressure).
+All are measurement studies. None licenses assigning these parameters
+to a particular physical horn.
+
+### P56a verified for noiseless data
+
+The known-pole control recovered residues within 4.83e−15. The unknown
+fit uses a real monic fourth-order denominator scaled to the mean
+observed frequency, then delegates residue recovery to ModalSeparation.
+Maximum pole and residue errors were 7.91e−10 rad/s and 3.62e−11.
+The worst held component error was 5.45e−12 of peak. Both minima
+were located exactly at 406 and 414 Hz. A single fitted pair missed
+by at least 37.4% in complex modulus. This does not identify the
+order from data or test noise robustness.
+
+### P77a verified with exact calibration
+
+Use microphone rows (1, 0.4i), (0.7i, 1), (0.5−0.1i, 0.6+0.2i).
+Rotate the observation error by one radian per channel in row-major
+order. For a smallest singular value σ, the recovered state error is
+at most ε = √3 × 1e−7 / σ. For recovered scaled flow u and ratio r,
+bound normalized impedance error by ε(1+|r|)/(|u|−ε), rejecting
+unresolved denominators. Maximum scaled exact error was 3.19e−15
+over 42 observations. Perturbations consumed at most 44.13% of the
+bound. Both deficient calibrations were rejected. The largest
+normalized change with the adapter was 12.548. This cannot fill
+[REF08](luthier2-brass-evidence.md).
+
+### XA07 verified for the reduced system
+
+| Cup ml | Angle degrees | Threshold Pa | Frequency Hz |
+|---:|---:|---:|---:|
+| 0 | 0 | 892.553 | 201.6433 |
+| 0 | −30 | 763.705 | 199.8967 |
+| 10 | 0 | 676.794 | 184.7896 |
+| 10 | −30 | 523.189 | 183.2155 |
+
+Worst complex relative and phase errors were 1.07e−9 and 9.07e−10
+rad. Onset differed from the polynomial by under 2e−11 Pa and
+3e−13 Hz. Timing alone lowered onset by 128.848 and 153.605 Pa.
+
+### P55a verified locally
+
+After discarding eight initial pressure peaks for transient settling,
+the existing linear solver tracked −2.076, +2.039 and +4.042 per
+second within 0.00051/s. For the nonlinear orbit solve for periodic
+inverse squared amplitude along each leading eigenvector, then
+independently integrate the original four equations. Periodic
+frequencies were 201.834 and 202.026 Hz and relative closure error
+was at most 4.72e−12.
+
+| Ramp ms | Equilibrium crossing ms | Small seed crossing ms | Large seed crossing ms |
+|---:|---:|---:|---:|
+| 100 | 16.67 | 528.28 | 293.86 |
+| 400 | 66.67 | 706.82 | 472.39 |
+
+All four crossed. The delay depends on the seed even at fixed ramp
+time. The pressure criterion is a numerical marker, with no inference
+about perceptual onset, complex bifurcations or a musician's lips.

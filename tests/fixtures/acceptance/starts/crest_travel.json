@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_crest_travel",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Locate brightness added along a brass tube",
+  "description": "Taloneth is designing a virtual brass instrument that becomes brighter when a player blows hard. The lips can already produce that brightness before sound enters the tube. He tracks a pressure crest inside the bore to learn whether travel itself can explain harmonic growth and to avoid adding the same effect twice.",
+  "implementation": "Transmit one 500 Hz cycle at 100, 2000 and 4000 Pa to four stations from zero to two metres. Measure peak timing after subtracting linear flight time and the second harmonic relative to the first.",
+  "control": "Compare against frozen lossless Bessel–Fubini predictions. Match the exit ratio with brightness at the lips alone and at the exit alone. Both must miss all six intermediate ratios.",
+  "validation": "Across 12 pre-shock cases require rising harmonic ratio with distance, error at most 0.0001 in amplitude ratio and 2 samples in crest position at 512 kHz.",
+  "sources": [
+    "src/submediant/brass_attack.py"
+  ],
+  "steps": [
+    {
+      "do": "track_crests",
+      "with": {
+        "samples": 1024,
+        "hz": 500
+      },
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "peak_error": {
+          "lte": 2
+        },
+        "ratio_error": {
+          "lte": 0.0001
+        },
+        "growing": {
+          "eq": true
+        },
+        "source_misses": {
+          "eq": 6
+        },
+        "exit_misses": {
+          "eq": 6
+        },
+        "matched_exits": {
+          "eq": 3
+        }
+      }
+    }
+  ]
+}

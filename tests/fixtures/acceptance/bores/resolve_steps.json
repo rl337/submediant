@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_resolve_steps",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep sudden changes in bore width when reading a pressure reference",
+  "description": "Taloneth builds brass models from measurements of how much pressure is needed to drive air through a tube. A joint between two parts can abruptly change the bore width and reflect a wave. Misreading two columns of a measurement can also change the apparent reflection. He checks both the joint and the file convention on a known tube so that he can recognize a data error before reshaping a virtual instrument.",
+  "implementation": "NormalizedImpedance restores inlet pressure per volume flow using the declared scale. BoreSolver keeps separate radii of 6, 8 and 5 mm across adjacent lengths of 200, 250 and 150 mm. Match wavenumber and normalize by inlet impedance for lossless transfer to a pressure release.",
+  "control": "Use a fresh OpenWInD calculation at 25 °C with Cartesian columns. Check 40, 60, 110 and 200 Hz and reserve 360 and 640 Hz. Remove both steps, read magnitude and radians, and reverse the imaginary sign as separate controls.",
+  "validation": "Require relative complex L2 error at most 1e−6 overall and on the held pair, over 10% for a straight tube and over 1% for either column mistake. This check qualifies a declared convention and leaves historical tables without provenance out of calibration.",
+  "sources": [
+    "src/submediant/bore_geometry.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "resolve_steps",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "relative_error": {
+          "lte": 1e-06
+        },
+        "held_error": {
+          "lte": 1e-06
+        },
+        "straight_error": {
+          "gt": 0.1
+        },
+        "polar_error": {
+          "gt": 0.01
+        },
+        "sign_error": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}

@@ -42,6 +42,10 @@ from submediant.circuit_response import CircuitConfig
 from submediant.contact_history import ContactHistoryConfig
 from submediant.dispersion_meter import DispersionConfig
 from submediant.saddle_control import SaddleConfig
+from submediant.bore_geometry import BoreGeometryConfig
+from submediant.vent_response import VentConfig
+from submediant.brass_attack import BrassAttackConfig
+from submediant.pressure_analysis import PressureConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -72,6 +76,11 @@ from .history import HistoryActions
 from .stages import StageBench, StageSessions, StagesActions
 from .dispersion import DispersionActions
 from .saddle import SaddleActions
+from .bores import BoresActions
+from .vents import VentsActions
+from .starts import StartsActions
+from .returnflow import ReturnflowActions
+from .pressure import PressureActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -125,6 +134,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        ContactHistoryConfig,
                        DispersionConfig,
                        SaddleConfig,
+                       BoreGeometryConfig,
+                       VentConfig,
+                       BrassAttackConfig,
+                       PressureConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -162,6 +175,11 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_stages_actions_class(self): return StagesActions
     def get_dispersion_actions_class(self): return DispersionActions
     def get_saddle_actions_class(self): return SaddleActions
+    def get_bores_actions_class(self): return BoresActions
+    def get_vents_actions_class(self): return VentsActions
+    def get_starts_actions_class(self): return StartsActions
+    def get_returnflow_actions_class(self): return ReturnflowActions
+    def get_pressure_actions_class(self): return PressureActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -247,6 +265,11 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(StagesActions, self.get_stages_actions_class(), singleton=True)
         self.register(DispersionActions, self.get_dispersion_actions_class(), singleton=True)
         self.register(SaddleActions, self.get_saddle_actions_class(), singleton=True)
+        self.register(BoresActions, self.get_bores_actions_class(), singleton=True)
+        self.register(VentsActions, self.get_vents_actions_class(), singleton=True)
+        self.register(StartsActions, self.get_starts_actions_class(), singleton=True)
+        self.register(ReturnflowActions, self.get_returnflow_actions_class(), singleton=True)
+        self.register(PressureActions, self.get_pressure_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

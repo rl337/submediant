@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_probe_plane",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check where the microphone array measures impedance",
+  "description": "Taloneth is comparing horn responses measured through a short adapter. Even a small length of extra tubing changes the resistance a player feels at the mouthpiece. Before adjusting the virtual horn to match the data, he needs to know whether the microphones can distinguish pressure from flow at the intended plane.",
+  "implementation": "Calibrate three synthetic channels with four exact states. Recover a closed cylinder at 21 frequencies with and without an extension and deterministic noise. Propagate the channel error through the inverse and the pressure to flow ratio.",
+  "control": "Repeat calibration with identical states and proportional microphones. Compare against the analytic tube using characteristic impedance at exact pressure nulls.",
+  "validation": "Require all 42 exact ratios within 1e-11 relative to their scale, noisy errors within the bound, two rejections and a normalized shift above 0.1.",
+  "sources": [
+    "src/submediant/pressure_analysis.py",
+    "src/submediant/reference_outlet.py"
+  ],
+  "steps": [
+    {
+      "do": "recover_plane",
+      "with": {
+        "extension_mm": 15,
+        "noise_pa": 1e-07
+      },
+      "expect": {
+        "bins": {
+          "eq": 42
+        },
+        "error": {
+          "lt": 1e-11
+        },
+        "fraction": {
+          "lte": 1.0
+        },
+        "shift": {
+          "gt": 0.1
+        },
+        "rejections": {
+          "eq": 2
+        }
+      }
+    }
+  ]
+}

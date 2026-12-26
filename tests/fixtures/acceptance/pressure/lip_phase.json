@@ -1,0 +1,43 @@
+{
+  "id": "taloneth_lip_phase",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate lip timing from aperture strength",
+  "description": "Taloneth wants to understand why a virtual trumpet starts too easily after a mouthpiece change. Lip motion can open the air passage at different moments in the pressure cycle. He keeps the opening amplitude fixed while changing its timing so he can distinguish a timing effect from a stronger drive.",
+  "implementation": "Force a 160 Hz lip at 200 Hz for 200 ms at 48 kHz. Project the final 50 ms and follow the leading eigenvalue across supply pressure at each cup volume.",
+  "control": "Compare a displacement opening with a displacement and velocity mixture without swept flow. Use the exact phasor and imaginary-axis polynomial as controls.",
+  "validation": "Require complex relative and phase errors below 1e-5, onset within 0.1 Pa and 0.01 Hz and a shift above 20 Pa at each cup.",
+  "sources": [
+    "src/submediant/pressure_analysis.py",
+    "src/submediant/wind_excitation.py"
+  ],
+  "steps": [
+    {
+      "do": "rotate_aperture",
+      "with": {
+        "cups_ml": [
+          0,
+          10
+        ],
+        "degrees": -30
+      },
+      "expect": {
+        "gain": {
+          "lt": 1e-05
+        },
+        "phase": {
+          "lt": 1e-05
+        },
+        "pressure": {
+          "lt": 0.1
+        },
+        "frequency": {
+          "lt": 0.01
+        },
+        "change": {
+          "gt": 20
+        }
+      }
+    }
+  ]
+}

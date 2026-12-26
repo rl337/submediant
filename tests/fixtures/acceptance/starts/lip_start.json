@@ -1,0 +1,97 @@
+{
+  "id": "taloneth_lip_start",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check the first breath of a trumpet",
+  "description": "Taloneth is building a virtual trumpet for a breath controller. A player can land on an upper harmonic and recover so quickly that a check of the sustained note alone would miss the mistake. He compares the first moments at several blowing pressures with the Openhorn trumpet simulation to decide whether a simpler lip model is useful for rehearsing clean entrances.",
+  "implementation": "Drive the reduced lip mode at the measured mouth pressures for breath 64, 96 and held-out 80. Measure the onset, 25 ms register labels and late high-frequency power for a half-second middle C.",
+  "control": "Compare with independent Openhorn renders and reduce each pressure by 10% to detect an unresponsive oscillator.",
+  "validation": "All three onsets must agree within 10 ms and the fraction above 2 kHz within 0.05 absolute. Record the darker local tone. Match four of five early labels, reject adjacent wrong harmonics and require the final five intended on each side.",
+  "sources": [
+    "src/submediant/brass_attack.py",
+    "src/submediant/wind_excitation.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_start",
+      "with": {
+        "voice": "openhorn",
+        "level": 64
+      },
+      "expect": {
+        "onset_error_ms": {
+          "lte": 10
+        },
+        "aligned": {
+          "gte": 4
+        },
+        "register_ok": {
+          "eq": true
+        },
+        "responsive": {
+          "eq": true
+        },
+        "fraction_error": {
+          "lte": 0.05
+        },
+        "darker": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_start",
+      "with": {
+        "voice": "openhorn",
+        "level": 96
+      },
+      "expect": {
+        "onset_error_ms": {
+          "lte": 10
+        },
+        "aligned": {
+          "gte": 4
+        },
+        "register_ok": {
+          "eq": true
+        },
+        "responsive": {
+          "eq": true
+        },
+        "fraction_error": {
+          "lte": 0.05
+        },
+        "darker": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "compare_start",
+      "with": {
+        "voice": "openhorn",
+        "level": 80
+      },
+      "expect": {
+        "onset_error_ms": {
+          "lte": 10
+        },
+        "aligned": {
+          "gte": 4
+        },
+        "register_ok": {
+          "eq": true
+        },
+        "responsive": {
+          "eq": true
+        },
+        "fraction_error": {
+          "lte": 0.05
+        },
+        "darker": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

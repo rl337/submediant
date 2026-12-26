@@ -1,0 +1,49 @@
+{
+  "id": "taloneth_flare_response",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate the pressure a brass player feels from the pitch of the tube",
+  "description": "Taloneth designs virtual brass instruments for performers. Two tubes can resonate at the same pitches yet need very different breath pressure for the same flow. If he checks only tuning, a wide instrument can feel just as hard to play as a narrow one. He doubles the radius throughout a tube, then changes the rate at which it widens to distinguish the effects on pressure and pitch.",
+  "implementation": "ExponentialBore solves a lossless one metre tube with an open end, entrance radii of 6 and 12 mm, and logarithmic area slopes of 0, 2 and 1.25 per metre. Compare the first three closed inlet resonances and the pressure per volume flow at 0.5 and 1 rad/m.",
+  "control": "Use SlideGuide pressure integration with 512 and 1024 steps, reserving slope 1.25. A cylinder must miss every flared response and reusing the narrow entrance impedance must miss every wide response.",
+  "validation": "Require all twelve reactances and their refinement within 1e−9 relative, resonances and refinement within 1e−7 rad/m and quarter scaling within 1e−9 relative. Each flare raises the fundamental by over 0.1 rad/m. This test excludes lip motion and radiation.",
+  "sources": [
+    "src/submediant/bore_geometry.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "flare_response",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "reactance_error": {
+          "lte": 1e-09
+        },
+        "root_error": {
+          "lte": 1e-07
+        },
+        "scale_error": {
+          "lte": 1e-09
+        },
+        "rise_rad_m": {
+          "gt": 0.1
+        },
+        "blind_error": {
+          "gt": 0
+        },
+        "cylinder_error": {
+          "gt": 0
+        },
+        "grid_error": {
+          "lte": 1e-09
+        },
+        "grid_rad_m": {
+          "lte": 1e-07
+        }
+      }
+    }
+  ]
+}

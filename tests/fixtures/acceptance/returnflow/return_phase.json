@@ -1,0 +1,27 @@
+{
+  "id": "taloneth_return_phase",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Detect an unreliable flute return before forecasting onset",
+  "description": "Taloneth is trying to predict when a breath will turn into a clear note on a virtual flute. A returning pressure wave can reinforce or oppose the air jet depending on its timing. A meter that passes isolated pulse tests could still report the wrong timing during a real simulation. He checks intact Pajupilli attacks so that a phase discrepancy cannot be mistaken for a change in playing technique.",
+  "implementation": "Separate outgoing and returning pressure from 288 staggered face samples on each of 20 intact prefixes. Compare pressure and flow work with the difference in wave energy.",
+  "control": "Recheck archived onset brackets and independently project the original pressure and flow onto cosine and sine at 1310 Hz on their own clocks.",
+  "validation": "Require positive margins, positive work, pressure errors at most 1e−10 Pa and relative work error at most 1e−9. Preserve the failed timing check with six return errors above 0.05 rad and a relative phase miss even against the outgoing wave.",
+  "sources": ["src/submediant/pressure_analysis.py", "src/submediant/wind_feedback.py"],
+  "steps": [
+    {
+      "do": "face_projection",
+      "with": {"aims_um": [0, 100], "seeds": [17, 29], "ramps_ms": [8, 18, 32, 46, 60], "hz": 1310},
+      "expect": {
+        "cases": {"eq": 20},
+        "margin": {"gt": 0},
+        "positive": {"eq": 20},
+        "balance_pa": {"lte": 1e-10},
+        "work_error": {"lte": 1e-9},
+        "phase_error": {"gt": 0.05},
+        "misses": {"eq": 6},
+        "relative_error": {"gt": 0.05}
+      }
+    }
+  ]
+}

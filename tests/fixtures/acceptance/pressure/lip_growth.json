@@ -1,0 +1,52 @@
+{
+  "id": "taloneth_lip_growth",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish instability from the first audible rise",
+  "description": "Taloneth is choosing how much breath a player must supply to start a simulated brass note. An initially tiny vibration takes time to grow. If he treats a later recording threshold as the point where vibration first becomes self sustaining, a slow breath and a fast breath could produce incompatible instrument settings. He measures growth and the later pressure crossing separately.",
+  "implementation": "Continue the equilibrium and saturated cycle of a reduced lip model. Check 24 kHz perturbations at offsets of \u2212100, 100 and 200 Pa and integrate each positive cycle for one period. Ramp from \u2212100 to 500 Pa relative to onset and record the first absolute 0.01 Pa crossing.",
+  "control": "Compare with characteristic roots and the existing outward lip simulation. Vary ramp duration and initial vibration independently. Saturation is synthetic.",
+  "validation": "Require correct growth signs, growth errors below 0.02/s, cycle closure below 1e-5, frequency above 200 Hz, all four delays above 10 ms and earlier crossings with larger seeds.",
+  "sources": [
+    "src/submediant/pressure_analysis.py",
+    "src/submediant/wind_excitation.py"
+  ],
+  "steps": [
+    {
+      "do": "continue_onset",
+      "with": {
+        "ramps_ms": [
+          100,
+          400
+        ],
+        "seeds_pa": [
+          0.0001,
+          0.001
+        ]
+      },
+      "expect": {
+        "growth": {
+          "lt": 0.02
+        },
+        "sign": {
+          "eq": true
+        },
+        "closure": {
+          "lt": 1e-05
+        },
+        "frequency": {
+          "gt": 200
+        },
+        "delay": {
+          "gte": 0.01
+        },
+        "earlier": {
+          "eq": true
+        },
+        "missed": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

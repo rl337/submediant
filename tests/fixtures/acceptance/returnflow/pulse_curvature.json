@@ -1,0 +1,24 @@
+{
+  "id": "taloneth_pulse_curvature",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Avoid inventing a reflection in a virtual flute",
+  "description": "Taloneth wants to understand how a returning wave helps a player start a flute note. His virtual instrument records air flow between pressure samples, so a short outgoing pulse can look like a reflection even when the tube absorbs all the sound. He checks a correction on tubes with known returns before using that measurement to judge a player’s attack.",
+  "implementation": "Separate opposite pressure waves using a causal curvature correction and the previous midpoint meter. Replay Gaussian pulses at five widths including unseen widths of 4, 8 and 12 ticks.",
+  "control": "Include an absorbing end, two signed reflections and an incoming wave alone. Reverse the flow to expose a sign error.",
+  "validation": "Require all 20 corrected cases within 0.005 Pa, no peak shifts, reversed errors above 0.5 Pa and a smaller worst error at every width.",
+  "sources": ["src/submediant/pressure_analysis.py", "src/submediant/wind_feedback.py"],
+  "steps": [
+    {
+      "do": "separate_pulses",
+      "with": {"widths": [5, 20, 4, 8, 12]},
+      "expect": {
+        "cases": {"eq": 20},
+        "improvements": {"eq": 5},
+        "worst_pa": {"lte": 0.005},
+        "shift": {"eq": 0},
+        "reversed_pa": {"gt": 0.5}
+      }
+    }
+  ]
+}

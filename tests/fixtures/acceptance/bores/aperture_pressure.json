@@ -1,0 +1,46 @@
+{
+  "id": "taloneth_aperture_pressure",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Predict how two air motions share a bell opening",
+  "description": "Taloneth models the pressure that pushes back on air leaving a brass bell. Air near the rim can move differently from air in the middle. Treating these motions separately could hide how one motion changes the pressure felt by the other, or even let the opening add energy to a sustained note. He checks a mixed motion against an independent pressure calculation before trusting the load on an instrument.",
+  "implementation": "ApertureLoad checks reciprocity and joint passivity of two coupled velocity patterns on a 60 mm radius disk. Apply peak velocities of 1 and 0.25 + 0.5i m/s at 1800 and 2600 Hz. Recover modal pressure and area integrated mean power.",
+  "control": "Use separate direct mixed solves from Gabriel’s Horn on 16 and 24 radial panels. Omitting cross coupling must miss by over 0.01 Pa in each case.",
+  "validation": "All four combinations require pressure within 1e−8 Pa, power within 1e−10 W and positive mean power. Require mesh change at most 10%, relative residual below 0.08 and reciprocity error below 0.15. These decisions apply to the two modes on the disk.",
+  "sources": [
+    "src/submediant/bore_geometry.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "aperture_pressure",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 4
+        },
+        "pressure_pa": {
+          "lte": 1e-08
+        },
+        "power_w": {
+          "lte": 1e-10
+        },
+        "blind_pa": {
+          "gt": 0.01
+        },
+        "mesh_change": {
+          "lte": 0.1
+        },
+        "residual": {
+          "lt": 0.08
+        },
+        "reciprocity": {
+          "lt": 0.15
+        },
+        "minimum_power_w": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

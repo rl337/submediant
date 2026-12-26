@@ -46,9 +46,66 @@ class BrassMeter:
         return int(y.argmax()), float(spectrum[2]/spectrum[1])
 
 
+class BrassVoices:
+    """Reduced brass references for isolated starts, with fresh state per call."""
+    def _clock(self, pitch_hz, rate_hz, frames):
+        require(type(rate_hz) is int and type(frames) is int and frames > 0
+                and 0 < pitch_hz < rate_hz / 4, 'Invalid brass clock')
+        return np.arange(frames) / rate_hz
+
+    def lip(self, pressure_pa: float, pitch_hz: float, rate_hz: int, frames: int) -> np.ndarray:
+        """Single locked mode with saturating growth and unilateral lip closure."""
+        require(0 < pressure_pa < np.inf, 'Invalid blowing pressure')
+        t = self._clock(pitch_hz, rate_hz, frames)
+        # Normal form dr/dt = (growth - r²)r in units of 3 ms.
+        growth = pressure_pa/2000 - .5
+        inverse = .025**-2
+        if growth == 0:
+            amplitude = (inverse + 2*t/.003)**-.5
+        else:
+            decay = np.exp(np.minimum(0., 2*growth*t/.003))
+            back = np.exp(np.minimum(0., -2*growth*t/.003))
+            amplitude = np.sqrt(decay/(inverse*back+(decay-back)/growth))
+        aperture = np.maximum(-.4, amplitude*np.sin(2*np.pi*pitch_hz*t))
+        return aperture*np.sqrt(2*pressure_pa/1.2)
+
+    def hybrid(self, drive: float, pitch_hz: float, rate_hz: int, frames: int) -> np.ndarray:
+        """Combine a lip and a band-limited ramp into a saturating resonant delay."""
+        require(0 <= drive <= 1, 'Invalid brass drive')
+        t = self._clock(pitch_hz, rate_hz, frames)
+        lip = self.lip(3000., pitch_hz, rate_hz, frames) / np.sqrt(2*3000./1.2)
+        ramp = sum(np.sin(2*np.pi*n*pitch_hz*t)/n
+                   for n in range(1, min(40, int(rate_hz/(2*pitch_hz)))))
+        y = (lip*.4+ramp*.6)*(1-np.exp(-t/.02))
+        period = round(rate_hz/pitch_hz)
+        for i in range(period, frames):
+            y[i] += .3*y[i-period]
+        return np.tanh((1+drive)*y)
+
+
+class BoreTransport:
+    """Lossless plane wave propagation sampled relative to linear flight time."""
+    def transmit(self, pressure_pa, rate_hz: float, distance_m: float, *,
+                 speed_ms: float, density: float, beta: float) -> np.ndarray:
+        wave = np.asarray(pressure_pa, dtype=float)
+        require(wave.ndim == 1 and len(wave) >= 2 and np.isfinite(wave).all()
+                and wave[0] == wave[-1] == 0, 'Expected a pressure pulse with quiet endpoints')
+        require(0 <= distance_m < np.inf and all(0 < v < np.inf for v in
+                (rate_hz, speed_ms, density, beta)), 'Invalid medium or distance')
+        ticks = np.arange(len(wave))
+        arrival = ticks - (rate_hz * beta * distance_m / (density * speed_ms**3)) * wave
+        require(np.all(np.diff(arrival) > 0), 'Crossed characteristics require a shock solver')
+        return np.interp(ticks, arrival, wave)
+
+
 class BrassAttackConfig(Config):
     def get_brass_meter_class(self): return BrassMeter
+
+    def get_brass_voices_class(self): return BrassVoices
+    def get_bore_transport_class(self): return BoreTransport
 
     def configure(self):
         super().configure()
         self.register(BrassMeter, self.get_brass_meter_class(), singleton=True)
+        self.register(BrassVoices, self.get_brass_voices_class(), singleton=True)
+        self.register(BoreTransport, self.get_bore_transport_class(), singleton=True)
