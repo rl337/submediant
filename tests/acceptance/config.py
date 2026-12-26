@@ -46,6 +46,9 @@ from submediant.bore_geometry import BoreGeometryConfig
 from submediant.vent_response import VentConfig
 from submediant.brass_attack import BrassAttackConfig
 from submediant.pressure_analysis import PressureConfig
+from submediant.register_tracks import RegisterTracksConfig
+from submediant.duct_response import DuctConfig
+from submediant.hole_network import HoleNetworkConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -82,6 +85,9 @@ from .starts import StartsActions
 from .returnflow import ReturnflowActions
 from .pressure import PressureActions
 from .face_clock import FaceClockActions
+from .tracks import TracksActions
+from .duct import DuctActions
+from .holes import HolesActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -139,6 +145,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        VentConfig,
                        BrassAttackConfig,
                        PressureConfig,
+                       RegisterTracksConfig,
+                       DuctConfig,
+                       HoleNetworkConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -182,6 +191,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_returnflow_actions_class(self): return ReturnflowActions
     def get_pressure_actions_class(self): return PressureActions
     def get_face_clock_actions_class(self): return FaceClockActions
+    def get_tracks_actions_class(self): return TracksActions
+    def get_duct_actions_class(self): return DuctActions
+    def get_holes_actions_class(self): return HolesActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -273,6 +285,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(ReturnflowActions, self.get_returnflow_actions_class(), singleton=True)
         self.register(PressureActions, self.get_pressure_actions_class(), singleton=True)
         self.register(FaceClockActions, self.get_face_clock_actions_class(), singleton=True)
+        self.register(TracksActions, self.get_tracks_actions_class(), singleton=True)
+        self.register(DuctActions, self.get_duct_actions_class(), singleton=True)
+        self.register(HolesActions, self.get_holes_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

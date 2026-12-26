@@ -1,0 +1,49 @@
+{
+  "id": "taloneth_cone_field",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Preserve the pressure pattern as the bore widens",
+  "description": "Taloneth is approximating a tapered bassoon with straight pipe segments. A model can play the right first note while placing a pressure minimum on the wrong side of a finger hole. He compares pressure along the tube and the gaps between resonances before deciding how many segments to use.",
+  "implementation": "March from the open end at 91, 233 and 401 Hz. Compare pressure and flow at 17 positions per case. Approximate both cones with equal midpoint cylinders and measure the first five peaks every 0.1 Hz.",
+  "control": "Compare the 2.5 m and withheld 1.75 m cone and cylinder fields with the Yvhann solver. Compare stepped pressure and spacing against exact propagation.",
+  "validation": "Require 12 fields within 1e-9 relative, monotonically falling worst pressure error to below 1%, and final spacing errors at most 0.2 Hz. Retain coarse errors.",
+  "sources": [
+    "src/submediant/duct_response.py"
+  ],
+  "steps": [
+    {
+      "do": "sample_duct",
+      "with": {
+        "counts": [
+          32,
+          64,
+          128,
+          256
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "exact": {
+          "lt": 1e-09
+        },
+        "coarse": {
+          "gt": 0.005
+        },
+        "final": {
+          "lt": 0.01
+        },
+        "decreasing": {
+          "eq": true
+        },
+        "spacing": {
+          "lte": 0.2
+        },
+        "initial_spacing": {
+          "gt": 0.2
+        }
+      }
+    }
+  ]
+}

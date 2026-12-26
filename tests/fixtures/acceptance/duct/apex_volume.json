@@ -1,0 +1,32 @@
+{
+  "id": "taloneth_apex_volume",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Identify a missing mouthpiece volume by its upper resonances",
+  "description": "Taloneth is tuning a virtual saxophone whose narrow end stops short of the tip of a complete cone. He could add length to bring the lowest note into tune. He needs to know whether that shortcut also preserves the higher notes a player reaches by changing breath.",
+  "implementation": "Model the missing air as a compliance at a 4 mm inlet in a cone ending at 16 mm. Find four resonances with an ideal open end.",
+  "control": "Independently tune an inlet cylinder to the same first resonance. Check the missing volume by direct cone geometry.",
+  "validation": "Require volume error below 1e-12 relative and fundamental mismatch below 0.1 Hz, with an upper resonance differing by more than 1%.",
+  "sources": [
+    "src/submediant/duct_response.py"
+  ],
+  "steps": [
+    {
+      "do": "close_apex",
+      "with": {
+        "length_m": 0.6
+      },
+      "expect": {
+        "fundamental": {
+          "lt": 0.1
+        },
+        "upper": {
+          "gt": 0.01
+        },
+        "volume_error": {
+          "lt": 1e-12
+        }
+      }
+    }
+  ]
+}

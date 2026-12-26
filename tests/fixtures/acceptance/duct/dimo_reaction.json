@@ -1,0 +1,59 @@
+{
+  "id": "taloneth_dimo_reaction",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate bamboo flute buzz from a change in breath response",
+  "description": "Taloneth is giving a bamboo flute its characteristic membrane buzz. A filter can make a sustained note brighter without changing how hard a musician must blow to start it. He compares a membrane heard only in the output with one that pushes back on the bore, and measures the first vibration separately from the sustained tone.",
+  "implementation": "Compare the isolated Dizi render loop at three breath settings with membrane off and on. In a separate normalized pair of oscillators compare bypass, one-way and reciprocal coupling over 200 periods. Measure growth threshold, first 0.01 bore crossing and second harmonic over the last 64 periods.",
+  "control": "Use the external dry bore and a linear characteristic equation. Retain the missed external membrane crossing at low breath and the high-drive startup lag. The normalized model is independent of the host pressure scale.",
+  "validation": "Require identical external bore, nonzero low membrane and changed high-drive harmonic ratio. Require bypass parity within 1e-6, reaction over 1%, onset shift above 0.001 within 1e-6 of theory, later starts and second harmonic above 1e-6.",
+  "sources": [
+    "src/submediant/duct_response.py"
+  ],
+  "steps": [
+    {
+      "do": "load_membrane",
+      "with": {
+        "drives": [
+          0.55,
+          0.7
+        ]
+      },
+      "expect": {
+        "post": {
+          "lt": 1e-06
+        },
+        "reaction": {
+          "gt": 0.01
+        },
+        "onset_lag": {
+          "gt": 0
+        },
+        "second": {
+          "gt": 1e-06
+        },
+        "threshold_error": {
+          "lt": 1e-06
+        },
+        "rise": {
+          "gt": 0.001
+        },
+        "external_parity": {
+          "eq": 0
+        },
+        "below": {
+          "gt": 0
+        },
+        "harmonics": {
+          "gt": 0
+        },
+        "missing": {
+          "eq": 1
+        },
+        "startup": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

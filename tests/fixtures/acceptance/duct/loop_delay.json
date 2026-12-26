@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_loop_delay",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Retune a filtered wind loop across the register",
+  "description": "Taloneth darkens a virtual saxophone by filtering the wave that returns to the reed. A filter also delays that wave and can detune the note. He wants to preserve the tuning as the player changes pitch and the filter changes strength.",
+  "implementation": "Measure the phase of a 512-sample impulse response for each one-pole filter at 48 kHz. Compensate using its frequency-dependent delay.",
+  "control": "Repeat with a fixed 35 microsecond correction inspired by the saxophone patch.",
+  "validation": "Require all six fixed errors above 0.01 radian and all adjusted residuals below 1e-6 radian.",
+  "sources": [
+    "src/submediant/duct_response.py"
+  ],
+  "steps": [
+    {
+      "do": "correct_filter",
+      "with": {
+        "corners_hz": [
+          1500,
+          3000
+        ],
+        "tones_hz": [
+          200,
+          450,
+          900
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "fixed": {
+          "gt": 0.01
+        },
+        "adjusted": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}

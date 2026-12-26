@@ -1,0 +1,82 @@
+{
+  "id": "taloneth_intact_window",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Verify the direction of a flute reflection during attack",
+  "description": "Taloneth is predicting when a player\u2019s breath becomes a clear flute tone. A returning wave can reinforce or oppose the jet, so a timing error could reverse his interpretation of the player\u2019s attack. He wants the same answer from two independent pressure measurements on the intact instrument before he uses that signal to predict onset.",
+  "implementation": "Retain the five pulse widths and causal curvature separator. Compare its first 288 ticks to pressure and flow observed on a common interval for 20 previous and 12 new Pajupilli attacks at two aim positions.",
+  "control": "Recheck old onset scans, positive time margins, reversed-flow controls, local reconstruction, work and incoming phase in absolute terms and relative to the outgoing wave.",
+  "validation": "Require all pulse gates, 32 positive work readings and positive lead. Limit work error to 1e-9 relative, pressure residuals to 1e-10 Pa and both phase errors to 0.05 radian.",
+  "sources": [
+    "src/submediant/pressure_analysis.py",
+    "src/submediant/wind_feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "separate_pulses",
+      "with": {
+        "widths": [
+          5,
+          20,
+          4,
+          8,
+          12
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 20
+        },
+        "improvements": {
+          "eq": 5
+        },
+        "worst_pa": {
+          "lte": 0.005
+        },
+        "shift": {
+          "eq": 0
+        },
+        "reversed_pa": {
+          "gt": 0.5
+        }
+      }
+    },
+    {
+      "do": "verify_direction",
+      "with": {
+        "seeds": [
+          37,
+          43
+        ],
+        "ramps_ms": [
+          12,
+          28,
+          52
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 32
+        },
+        "margin": {
+          "gt": 0
+        },
+        "work": {
+          "lte": 1e-09
+        },
+        "balance": {
+          "lte": 1e-10
+        },
+        "positive": {
+          "eq": 32
+        },
+        "absolute": {
+          "lte": 0.05
+        },
+        "relative": {
+          "lte": 0.05
+        }
+      }
+    }
+  ]
+}

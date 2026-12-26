@@ -1,0 +1,35 @@
+{
+  "id": "taloneth_trill_chimney",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check the effect of a flute hole through a thick wall",
+  "description": "Taloneth is importing flute measurements into a virtual instrument. A tone hole through the wall contains moving air. If he treats that hole as an opening with no depth, the upper notes may be sharp even when he has measured the tube correctly. He isolates the head section to quantify the effect.",
+  "implementation": "Convert the dimensions through the first trill hole to metres, compute chimney inertance and locate four resonances from the pressure transfer.",
+  "control": "Use independent finite element estimates for the isolated downstream section both with and without the chimney. Keep the key and end corrections out of both solvers.",
+  "validation": "Require a 200.7 mm head within 1e-9 mm, relative mass error below 1e-10, frequency errors below 0.1% and both upper shifts above 5 Hz.",
+  "sources": [
+    "src/submediant/duct_response.py"
+  ],
+  "steps": [
+    {
+      "do": "measure_chimney",
+      "with": {
+        "scale": 0.001
+      },
+      "expect": {
+        "length_error": {
+          "lt": 1e-09
+        },
+        "mass_error": {
+          "lt": 1e-10
+        },
+        "peaks": {
+          "lt": 0.001
+        },
+        "shift": {
+          "gt": 5.0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "id": "taloneth_carrier_window",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Measure returning pressure over the same time as flow",
+  "description": "Taloneth uses a flute simulation to study how a growing reflection meets the air jet. Pressure and flow are recorded half a tick apart. An extra loud sample at the end of one trace could make a reflection look early or late, so he checks the meter against waves whose timing he knows.",
+  "implementation": "Use 288 flow samples at 48 kHz and 289 pressure pairs on a staggered grid. Align the means and correct for attenuation at 1310 Hz. Compare the finite-window phase to the generated incoming wave.",
+  "control": "Retain separate pressure and flow projections with different endpoint support. Reserve two growth rates and vary the returning phase three ways.",
+  "validation": "Require 15 trials, stationary error below 1e-10 radian and maximum below 0.05. Beat the frozen held error of 0.0173036 radian.",
+  "sources": [
+    "src/submediant/pressure_analysis.py",
+    "src/submediant/wind_feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "align_carrier",
+      "with": {
+        "rates": [
+          0,
+          200,
+          600
+        ],
+        "held": [
+          350,
+          900
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 15
+        },
+        "zero": {
+          "lt": 1e-10
+        },
+        "peak": {
+          "lt": 0.05
+        },
+        "held": {
+          "lt": 0.01730358
+        },
+        "prior": {
+          "gt": 0.01730358
+        }
+      }
+    }
+  ]
+}
