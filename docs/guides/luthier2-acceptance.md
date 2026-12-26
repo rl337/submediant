@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 334 stages. New claims account for 62 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 349 stages. New claims account for 77 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -1727,6 +1727,86 @@ Stream 64 frames from OperatorPair with an isolated carrier advancing 223/4096 c
 Allow less than 1e−12 cycle of phase error and less than 1e−12 absolute sample error after each gap in both modes. Only the fixed-level unmodulated carrier is tested.
 
 **Control** — Free-running phases follow elapsed frames modulo one cycle. Restarted phases must be zero. Compare the resumed sample with the sine of the independently calculated phase.
+
+## Separate hammer width from the memory of compressed felt
+
+Taloneth · [`taloneth_felt_patch`](../../tests/fixtures/acceptance/felt/felt_patch.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is adjusting a piano’s brightness. A wider hammer face might smooth out the shortest string waves, but it also changes the movement pushing back on the hammer. Softer felt can retain the effect of earlier compression and change the rebound. He transfers the same energy to the wire in each case so that a louder strike cannot explain the difference.
+
+### Implementation
+
+Drive 32 modes of a one metre wire from an 8 g hammer. Compare a point with a 40 mm patch, then add relaxing felt at the same width. Compare energy in modes 17 through 32, force loop and final hammer speed at two rates.
+
+[`felt_contact.py`](../../src/submediant/felt_contact.py)
+
+### Validation
+
+Require six work matches and energy balance within 1 µJ. Check upper shares within 0.2 dB, loop within 0.02 mJ and speed within 0.01 m/s of the reference. Preserve the measured increase in upper share, loop increase above 0.05 mJ and rebound change over 1%.
+
+**Control** — Use independent adaptive integration and spatial quadrature to freeze launch speeds transferring 5 mJ. Keep the predicted 3 dB upper-band decrease as a refuted hypothesis.
+
+## Measure the energy lost as felt unloads
+
+Taloneth · [`taloneth_felt_rate`](../../tests/fixtures/acceptance/felt/felt_rate.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to distinguish two reasons why a piano hammer could rebound weakly. The felt might lose energy as it springs back, or the simulation might discard another collision too early. He keeps the hammer active through the same reflected pulse and compares how much work goes into the felt and how quickly the hammer retreats after its first contact.
+
+### Implementation
+
+Use a five millisecond escape interval and sweep the rate coefficient of powered compression. Measure the signed first force loop, rebound from momentum, impulse and peak at two clocks.
+
+[`felt_contact.py`](../../src/submediant/felt_contact.py)
+
+### Validation
+
+Require six cases with matching counts, peak and impulse errors below 2% and refinement below 1%. Require increasing loss, rebound reductions above 1%, first loop error below 0.05 mJ, rebound error below 0.02 m/s and aligned elastic area below 0.001 mJ.
+
+**Control** — Match qiano force and compression timestamps for direct comparison. Align both signals on a common clock for dissipation and use zero rate to bound apparent elastic loss.
+
+## Allow a reflected wave to catch a departing piano hammer
+
+Taloneth · [`taloneth_hammer_escape`](../../tests/fixtures/acceptance/felt/hammer_escape.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a second attack in a simulated piano note. A pulse returning from the fixed end of a wire can reach the felt after the hammer has begun to retreat. If the simulation discards the hammer on the first separation it could lose this second blow. He varies how long the hammer stays available without changing the incoming wave or the original strike.
+
+### Implementation
+
+Strike with an 8 g hammer at 1.5 m/s. Apply a prescribed inverted pulse from 3 to 5 ms. Measure resolved force runs at two rates with 0.25 and 5 ms of allowed silence plus the held 2.75 ms.
+
+[`felt_contact.py`](../../src/submediant/felt_contact.py)
+
+### Validation
+
+Require matching counts over eight cases. Expect one return at long and held delays, none at short delay or in silence. Require first and last peak and impulse errors below 2% and refinement changes below 1%.
+
+**Control** — Compare with the isolated qiano hammer at each rate. Remove the return at the long setting and keep the rate term zero.
+
+## Count physical collisions after the hammer separates
+
+Taloneth · [`taloneth_impact_limit`](../../tests/fixtures/acceptance/felt/impact_limit.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth needs to tell a genuine second blow on a vibrating surface from a brief ripple in the computed force. Disabling the hammer after a chosen number of impacts can change the sound if the count depends on the simulation clock. He checks the force pulses against geometric departures while shortening each time step.
+
+### Implementation
+
+Drive a linear 80000 N/m contact with a prescribed returning motion. Compare one and four permitted impacts at three rates. Count completed departures as well as resolved positive force runs.
+
+[`felt_contact.py`](../../src/submediant/felt_contact.py)
+
+### Validation
+
+Require one versus two completed contacts and no count discrepancies across six cases. First and last impulse errors and changes under refinement must be below 1%.
+
+**Control** — Compare with the isolated Tao hammer update with gravity disabled and no velocity loss. At the single-impact limit a later arrival cannot cause another blow.
 
 ## Restore an electric bass edit from its equipment definition
 
@@ -3767,6 +3847,86 @@ ModalSeparation.fit estimates the residues of two supplied conjugate pole pairs 
 Require all four peak errors at most 1 Hz and each absolute complex residue error at most 1e−8 in normalized units. Both mode frequencies and damping are given. This cannot verify identification of unknown poles.
 
 **Control** — Compare the peak frequency of each isolated contribution and its complex residue, the coefficient of the positive-frequency pole, with Frédéric Ablitzer’s PeakPickingTools results. Hold out the 24 Hz spacing.
+
+## Detect wrong decay even after fitting residual noise
+
+Taloneth · [`taloneth_decay_mask`](../../tests/fixtures/acceptance/partials/decay_mask.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is judging a virtual piano from notes that fade into background noise. A good fit to that noise could conceal a string that loses energy too quickly or drifts to the wrong pitch. He measures pitch and decay independently and checks whether a deliberately wrong string still stands out after the noise has been fitted. He keeps the treble measurement failure visible so it cannot become a tuning rule.
+
+### Implementation
+
+Track six partials per key from 100 to 900 ms through a 70–6500 Hz passband. Fit two real gains to known noise components split at 2 kHz, first with clean reference tones and then with native oscillators.
+
+[`partial_motion.py`](../../src/submediant/partial_motion.py)
+
+### Validation
+
+Require pitch within 0.15 cent, drift within 0.25 cent/s and gain errors below 1e-6. The decay miss must recur on 79 alone. Both wrong fits must retain 95% of their error and exceed three times the correct fit. Bound calibrated maximum and both adverse minimum RMS errors separately.
+
+**Control** — Reserve bass and treble keys and separate noise seeds. Compare the correct oscillator against no drift and 0.75/s excess damping. Preserve the original 0.05/s decay limit and identify the key that misses it.
+
+## Keep a piano key in tune when importing stiffness
+
+Taloneth · [`taloneth_partial_anchor`](../../tests/fixtures/acceptance/partials/partial_anchor.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is fitting a virtual piano from a spectrum. Stiffness raises the pitch of a real string above the value predicted for an ideal flexible wire. The first measured peak already contains that shift. If he applies it again, the whole note sounds sharp. He uses the lowest three peaks to predict the remaining ones before accepting the tuning.
+
+### Implementation
+
+Estimate the stretch coefficient from frequency ratios in isolated DDSP-Piano observations. Anchor all six partials to the measured first peak on the calibration key and both held keys.
+
+[`partial_motion.py`](../../src/submediant/partial_motion.py)
+
+### Validation
+
+For three keys require coefficient error below 1e-6, first frequency within 1e-8 Hz and withheld errors below 0.01 cent.
+
+**Control** — Compare with the frozen source coefficient and withheld peaks four to six. Treating the first peak as the unstretched pitch must miss by at least 0.1 cent on each key.
+
+## Reproduce a dry piano oscillator across registers
+
+Taloneth · [`taloneth_piano_bank`](../../tests/fixtures/acceptance/partials/piano_bank.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth needs to distinguish changes in the sound of a piano string from mistakes in the way two synthesizers interpret pitch. He supplies the same strike envelopes at three keyboard positions and listens through the dry signal path. Agreement on softer bass and louder treble notes lets him compare the oscillator stage without assuming how a trained system would translate the player’s touch.
+
+### Implementation
+
+Render one second per key at 16 kHz using six damped cosines, first-partial normalization and a continuous pitch drift. Compare signed samples and RMS at identical alignment.
+
+[`partial_motion.py`](../../src/submediant/partial_motion.py)
+
+### Validation
+
+On all three keys require waveform error under 5% relative L2 and RMS error below 0.5%. Require the uncorrected import to have more than twice the relative waveform error.
+
+**Control** — Use frozen TensorFlow oscillator traces for key 60 at intensity 0.55, then keys 48 and 79 at 0.32 and 0.88. Retain the unnormalized import as the adverse case. No learned weights are involved.
+
+## Separate electric grand pickup response from string motion
+
+Taloneth · [`taloneth_piezo_force`](../../tests/fixtures/acceptance/partials/piezo_force.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is changing the tone of an electric grand. A piezo pickup under its bridge senses several directions of string force. If changing its sensitivity also changes the simulated string motion, he could mistake an electrical adjustment for a new hammer or bridge. He checks that the same forces produce the expected pickup output at a setting he has kept aside.
+
+### Implementation
+
+Project vertical, axial and sideways forces from two short-string forte grand notes before stereo panning. Supply the sideways gain separately and compare every sixteenth sample of the first 8192 ticks.
+
+[`partial_motion.py`](../../src/submediant/partial_motion.py)
+
+### Validation
+
+On both keys require the same force paths, maximum mixed force error below 1e-9 N and at least 0.1% relative error without sideways force.
+
+**Control** — Use endpoint sensitivities zero and one and hold out 0.37. Require identical input forces across all three original renders and compare with the sideways component omitted. The engine has no gap setting.
 
 ## Keep a shaking pedal from triggering extra changes
 
@@ -6208,6 +6368,46 @@ Require growth at all eleven loads, improvement over zero span, and at most 0.00
 
 **Control** — An isolated tongue predicts zero span. Calculate an independent span and zero-load pitch from the characteristic polynomial with exact side integration. Compare pitch at zero participation with both this reference and a model with the partner removed.
 
+## Locate a piano rib before rotating its wood grain
+
+Taloneth · [`taloneth_board_grain`](../../tests/fixtures/acceptance/support/board_grain.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding how to stiffen a virtual piano soundboard. A rib reinforces the board while a bridge delivers the strings’ vibrations. If a model puts rib material on the bridge instead, a change in vibration could come from misplaced mass. He checks where added mass goes, then rotates the grain without changing the mass and measures how fast the board moves when driven at several points.
+
+### Implementation
+
+Use a panel constrained to normal motion with linear triangular elements. Add 100 kg/m³ to the rib only and measure the integrated mass before perimeter constraints. With the original density, drive each interior point with one newton at three frequencies for each grain angle.
+
+[`piano_support.py`](../../src/submediant/piano_support.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py)
+
+### Validation
+
+Require all 24 velocity columns within 1e-9 relative, reciprocity within 1e-12 m/(N s), nonnegative driving conductance and wrong-port errors above 1%. Require a 0.45 kg rib increment within 1e-12 kg, the erroneous increment on the bridge, identical mass on rotation and over 1% mobility change.
+
+**Control** — Check the fan455 tag mismatch with a bridge-only negative control. Compare the direct solution against isolated fan455 PlateModel entries solved by modal expansion on an explicitly routed local mesh, reserving the upper row of ports. Rotate the force location as a negative control.
+
+## Distinguish a key or pedal impact from its housing sound
+
+Taloneth · [`taloneth_control_stops`](../../tests/fixtures/acceptance/support/control_stops.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is adding the thump of a piano key and pedal reaching their stops. A player can lift a foot quickly after pressing slowly, and the case may still be ringing when a control returns. He wants the two speeds to set the separate impacts and the listener’s distance to affect only the sound. A slight reversal of the foot halfway through a stroke should not engage and release the pedal repeatedly.
+
+### Implementation
+
+Sweep press and return speeds independently on a key and pedal. Use elapsed travel for switch and impact timing. Send the signed impulses to a damped 220 Hz housing mode and measure its pressure for 20 ms after return, retaining both impacts.
+
+[`piano_support.py`](../../src/submediant/piano_support.py)
+
+### Validation
+
+Require 18 opposite-signed pairs with impulse and timing errors below 1e-12 N s and seconds, pressure error below 1e-8 relative and halving within 1e-12 Pa. Require four transitions instead of the twelve with one threshold.
+
+**Control** — Compare with momentum and distance divided by speed, then with the analytic acceleration of an underdamped oscillator. Double the listening distance. Reverse travel across the midpoint in both switch states and repeat with a single threshold.
+
 ## Tell a sustained tone from the last trace of an attack
 
 Taloneth · [`taloneth_breath_persistence`](../../tests/fixtures/acceptance/tracks/breath_persistence.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -6347,6 +6547,106 @@ JetSignature converts dry velocity sums and squared sums from six successive 48-
 Require all 714 pairs across 92 conditions to agree within 1e−10 m/s. Every rotated match must miss by over 1e−6 m/s and all 12 groups must improve over their average. The earliest brackets begin at frames 364, 521 and 476, leaving at least 76 frames after the cutoff. This checks measurement on the original development set. It cannot establish predictive accuracy.
 
 **Control** — Use independent hiss-on means and RMS speeds. Within each aim and ramp, rotate the breaths by one position and compare with the average dry signature. Keep separate totals for each grid and aim.
+
+## Strike a ringing piano course in opposite phases
+
+Taloneth · [`taloneth_ringing_restrike`](../../tests/fixtures/acceptance/unison/ringing_restrike.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is modeling repeated notes on a piano. A player can deliver two equal blows while the wires are still moving toward the hammer or away from it. If every repetition starts from silence, the instrument loses the difference between those attacks. He tests whether keeping the motion of every wire gives the right second impulse.
+
+### Implementation
+
+Launch the same 2 m/s hammer twice. Preserve the three wires and two board modes through the release interval. At each pitch use the reference times of opposite peak mean velocities between 60 and 90 ms.
+
+[`unison_work.py`](../../src/submediant/unison_work.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py) · [`piano_hammer.py`](../../src/submediant/piano_hammer.py)
+
+### Validation
+
+Require six pairs with correct velocity signs, at least one resolved pair per pitch, reference stability within 1e-7 N s and individual agreement within 1e-6 N s. Require momentum balance within 1e-9 N s, total error below 2% and at least 50% improvement.
+
+**Control** — Compare second impulses against the independent adaptive solver. Repeat with a fresh state as the baseline. Exclude baseline errors at or below 1e-6 N s from improvement ratios.
+
+## Trace energy into a wire missed by the hammer
+
+Taloneth · [`taloneth_shifted_hammer`](../../tests/fixtures/acceptance/unison/shifted_hammer.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is adjusting the soft pedal of a virtual grand. One key sounds three wires together. Moving the hammer sideways can leave one of them untouched, yet the shared bridge can still set it vibrating. He needs to know whether its sound comes from the bridge or from an accidental blow before he adjusts the pedal.
+
+### Implementation
+
+Start from rest and launch one common hammer at 2 m/s. Resolve the 8 ms impulse of each wire with and without lateral shift, then disconnect the support springs. Measure net bridge work on the omitted wire.
+
+[`unison_work.py`](../../src/submediant/unison_work.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py) · [`piano_hammer.py`](../../src/submediant/piano_hammer.py)
+
+### Validation
+
+Require 3, 2 and 2 hits. Resolve an impulse range over 1e-6 N s on each blow and individual impulses within 1e-6 N s. Require momentum balance within 1e-9 N s, no skipped impulse, over 1e-10 J of receiver work balanced to 1e-9 J and silence after disconnecting.
+
+**Control** — Compare against an independent adaptive integration and account for mechanical energy and free loss. Uniform division of the total impulse among equal impedances would hide differences between struck wires.
+
+## Separate aftersound from bridge sampling error
+
+Taloneth · [`taloneth_support_motion`](../../tests/fixtures/acceptance/unison/support_motion.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a piano note change as it fades. Wires can vibrate sideways, and the short length behind the bridge can ring too. A coarse model of the bridge might produce a similar change. He needs to distinguish those effects before attributing the decay to a particular part of the instrument.
+
+### Implementation
+
+Give the middle wire 1 m/s. Change one mechanism at a time by adding a sideways layer, a rear duplex layer, or interpolated board modes on four then sixteen intervals. Compare speaking energy decline over 0.28 s and signed work into the first wire.
+
+[`unison_work.py`](../../src/submediant/unison_work.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py)
+
+### Validation
+
+Require six cases, errors below 1e-5/s and 1e-8 J, no growth above 1e-10 J per step, positive work only when connected and both interpolation errors smaller with more pins. Each change must exceed 1e-6/s and 1e-10 J at coarse resolution.
+
+**Control** — Use a continuous modal reference and infer receiver work from its energy and loss independently of force integration. Disconnect the bridge to check that no other path can drive the receiver.
+
+## Predict bass partials away from the tuning anchor
+
+Taloneth · [`taloneth_winding_setback`](../../tests/fixtures/acceptance/unison/winding_setback.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding whether winding detail belongs in a virtual bass string. A plain length at either end lets the wire turn around its supports. A single stiffness setting might match one measured partial while missing changes higher in the tone. He tests a different length of bare wire at each end on three keys.
+
+### Implementation
+
+Use a sine basis for distributed stiffness and mass. Fit only the sixteenth partial from the declared stiffness. Compare the remaining ratios on MIDI 29, 33 and 37 with Open Grand, moving the front and rear setbacks from 16 and 10 mm to 24 and 14 mm.
+
+[`winding_scale.py`](../../src/submediant/winding_scale.py)
+
+### Validation
+
+Require six cases within 0.3 cent, each setback change above 0.001 cent on some partial and a uniform-wire miss above 0.01 cent. Require at least four resolved partials with median error below 12 cents on every event.
+
+**Control** — Compare a uniform wire against the withheld setback. Independently compare the first eight modes with interior spectral peaks in the corresponding one-second rendered events.
+
+## Keep the jump between wound and plain strings
+
+Taloneth · [`taloneth_winding_transition`](../../tests/fixtures/acceptance/unison/winding_transition.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a keyboard scale for a virtual concert grand. The copper wrap on a bass string lets a shorter wire carry extra mass. Extending the plain wire length curve across the transition can give a believable pitch with the wrong dimensions. He checks both sides of the change before trusting the simulated load.
+
+### Implementation
+
+Probe the unsampled-piano Rust engine for MIDI 38 through 43 with the concert scale. Predict lengths from the wound and plain laws, then recover line mass and 16 stiff modes from tension, flexible frequency and stiffness.
+
+[`winding_scale.py`](../../src/submediant/winding_scale.py)
+
+### Validation
+
+Require six lengths within 1e-10 m, relative mass within 1e-9 and frequencies within 0.001 cent. The step must exceed 0.25 m and smooth interpolation must miss by over 0.1 m. Require four or more resolved lines with median error below 12 cents per note.
+
+**Control** — Withhold keys 40 and 41 from the smooth interpolation between 39 and 42. Check the first eight modes against resolved peaks in the held one-second notes. The scale parameters are model inputs.
 
 ## Distinguish a grid step from a change at the lips
 

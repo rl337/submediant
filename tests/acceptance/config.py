@@ -49,6 +49,10 @@ from submediant.pressure_analysis import PressureConfig
 from submediant.register_tracks import RegisterTracksConfig
 from submediant.duct_response import DuctConfig
 from submediant.hole_network import HoleNetworkConfig
+from submediant.piano_support import PianoSupportConfig
+from submediant.unison_work import UnisonWorkConfig
+from submediant.felt_contact import FeltContactConfig
+from submediant.partial_motion import PartialMotionConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -88,6 +92,10 @@ from .face_clock import FaceClockActions
 from .tracks import TracksActions
 from .duct import DuctActions
 from .holes import HolesActions
+from .support import SupportActions
+from .unison import UnisonActions
+from .felt import FeltActions
+from .partials import PartialsActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -148,6 +156,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        RegisterTracksConfig,
                        DuctConfig,
                        HoleNetworkConfig,
+                       PianoSupportConfig,
+                       UnisonWorkConfig,
+                       FeltContactConfig,
+                       PartialMotionConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -194,6 +206,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_tracks_actions_class(self): return TracksActions
     def get_duct_actions_class(self): return DuctActions
     def get_holes_actions_class(self): return HolesActions
+    def get_support_actions_class(self): return SupportActions
+    def get_unison_actions_class(self): return UnisonActions
+    def get_felt_actions_class(self): return FeltActions
+    def get_partials_actions_class(self): return PartialsActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -288,6 +304,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(TracksActions, self.get_tracks_actions_class(), singleton=True)
         self.register(DuctActions, self.get_duct_actions_class(), singleton=True)
         self.register(HolesActions, self.get_holes_actions_class(), singleton=True)
+        self.register(SupportActions, self.get_support_actions_class(), singleton=True)
+        self.register(UnisonActions, self.get_unison_actions_class(), singleton=True)
+        self.register(FeltActions, self.get_felt_actions_class(), singleton=True)
+        self.register(PartialsActions, self.get_partials_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

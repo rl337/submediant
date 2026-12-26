@@ -80,6 +80,14 @@ from . import duct
 from .duct import DuctActions
 from . import holes
 from .holes import HolesActions
+from . import support
+from .support import SupportActions
+from . import unison
+from .unison import UnisonActions
+from . import felt
+from .felt import FeltActions
+from . import partials
+from .partials import PartialsActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -175,6 +183,10 @@ class Runner:
                  tracks_actions: TracksActions,
                  duct_actions: DuctActions,
                  holes_actions: HolesActions,
+                 support_actions: SupportActions,
+                 unison_actions: UnisonActions,
+                 felt_actions: FeltActions,
+                 partials_actions: PartialsActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -239,6 +251,10 @@ class Runner:
                         (tracks_actions, tracks.OBSERVATIONS),
                         (duct_actions, duct.OBSERVATIONS),
                         (holes_actions, holes.OBSERVATIONS),
+                        (support_actions, support.OBSERVATIONS),
+                        (unison_actions, unison.OBSERVATIONS),
+                        (felt_actions, felt.OBSERVATIONS),
+                        (partials_actions, partials.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),
