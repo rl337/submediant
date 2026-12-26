@@ -83,7 +83,7 @@ Widths are deliberately exaggerated to probe the spatial mechanism.
 ## Capture before native implementation
 
 The two isolated hosts returned identical JSON on two process runs.
-G++ 12 in C++17 mode links the qiano class unchanged with an empty
+G++ 14.2.0 in C++17 mode links the qiano class unchanged with an empty
 unused utils.h. Each trial begins with a fresh object. The velocity
 ramp in each call has endpoints from the prescribed reflected packet.
 For Tao compile the exact update method with a one-point target and
@@ -108,3 +108,87 @@ stepping method and check actual work there. DOP853 tolerances 1e−8
 and 1e−10 with maximum step 25 µs changed upper fractions by less
 than 2e−10 absolute. The independent reference already contradicts
 the width hypothesis. Keep the original gates.
+
+## Findings
+
+**P34a and IR34 verified on the imposed return.** The long window and
+the withheld 2.75 ms each retained exactly one new force pulse at both
+rates. A quarter millisecond admitted none, as did removing the return
+at the long window. At 384 kHz the first impulse was 17.294 mN s and
+the second 59.668 mN s in the native model. The external hammer gave
+17.292 and 59.656 mN s. The prescribed return supplies energy. An
+impulse larger than the first does not imply self excitation.
+
+**P34b verified at fixed escape.** MovingPort eliminates the velocity
+contribution of its own load algebraically in the compression rate,
+then uses an explicit midpoint update. This differs from the host's
+iterated slope estimate. Both observed two pulses at every rate setting.
+Native first-contact readings at 384 kHz follow. Positive rebound
+magnitude is speed away from the wire, estimated by impulse balance.
+
+| Rate term µs | Aligned loop mJ | Rebound m/s | Peak N |
+|---:|---:|---:|---:|
+| 0 | 0.00018 | 0.662 | 34.72 |
+| 50 | 1.986 | 0.531 | 29.92 |
+| 100 | 3.074 | 0.435 | 27.59 |
+
+Across the qiano comparisons, peak and impulse discrepancies were
+below 0.185% and changes under refinement below 0.074%. Worst rebound
+discrepancy was 0.000645 m/s or less. With the original offset between
+force and compression, loop discrepancies were below 0.00154 mJ.
+Interpolating native compression back to the force instant limited
+first-contact apparent elastic loss to 0.000724 mJ across rates.
+
+**P44b verified for the isolated linear collision.** One permitted
+departure stopped the later collision. Allowing four yielded two
+completed impacts at all three rates. At 768 kHz first and last
+impulses were 24.000 and 30.134 mN s in both solvers to displayed
+precision. Impulse discrepancies and refinement changes stayed
+below 0.011%. No unconstrained dynamic grid participates in this test.
+
+**XK02 refuted.** The distribution of force over a patch also changes
+the motion that compresses the felt. At fixed work the upper share
+rose by 0.253 dB in the native calculation, opposite the prediction.
+The adaptive reference also gave an increase. The fixed-width memory
+controls met their gates. The loop gained 0.232 mJ and rebound speed
+rose 5.92%. The different launch speeds matter when interpreting
+that increase.
+
+| Width mm | Memory | Launch m/s | Upper share % | Loop mJ | Rebound m/s |
+|---:|---:|---:|---:|---:|---:|
+| 0 | 0 | 1.39884 | 1.7625 | 0.000013 | 0.84068 |
+| 40 | 0 | 1.37672 | 1.8682 | 0.000013 | 0.80334 |
+| 40 | 0.5 | 1.42551 | 2.0377 | 0.23227 | 0.85088 |
+
+Values use 768 kHz. PatchImpact advances free modal motion exactly
+between two half force impulses and integrates memory over the step
+using mean powered compression. At both rates work error stayed
+below 0.039 µJ, with the difference between hammer energy loss and
+the sum of modal work and loop area below 0.053 µJ. The independent
+solution agreed within 0.00094 dB, 0.000053 mJ and 0.000006 m/s.
+The finite mode count and force spectrum remain possible explanations
+for the failed width prediction. No retry or preset change here.
+
+## Replay
+
+Use the [frozen protocol](https://github.com/rl337/submediant/commit/70feae50a394522f72e6c93f8438f241848a118d)
+and [capturing revision](https://github.com/rl337/submediant/tree/338651172c3da61be264412033747d788221b79c/scripts/felt).
+Place the three files below in a new scratch directory. At that
+revision run Python 3.13 with src and tests on PYTHONPATH and a single
+OpenBLAS thread. Run scripts/felt/host.py with the directory argument
+and scripts/felt/modal.py with no arguments. Compare the results with
+the [frozen observations](../../tests/fixtures/felt) numerically on
+other platforms. The host harness uses only numerical outputs. No
+upstream source, recordings or compiled plugins are included.
+
+| Original file | SHA-256 |
+|---|---|
+| [hammer.cpp](https://github.com/claytonotey/qiano/blob/36513417ddbb0d5fb8d8668d4e231f80dc67e20b/src/hammer.cpp) | cabd44fbd4ac63ed102f8a60dc9825dfce1f86a857dfdabd742f695c28c30fde |
+| [hammer.h](https://github.com/claytonotey/qiano/blob/36513417ddbb0d5fb8d8668d4e231f80dc67e20b/src/hammer.h) | 856fc0473c75763a78bb893debef8f516ce68d68ea1a8072dadb82d14723015b |
+| [TaoHammer.cc](https://github.com/MindBuffer/tao/blob/2b0941882bd51598a5bd6a08f02a7927f13615dc/libtao/TaoHammer.cc) | 38c010e2fce7e321faa58a8d993938707ad0d31b5c57f35dc51f4eea441fecaa |
+
+The [current acceptance stages](../../tests/fixtures/acceptance/felt)
+use the injected solvers and captured observations. Run
+test_felt_contact for isolation, an analytical impulse check and
+deliberately substituted providers. The full piano rendering path is
+unchanged.

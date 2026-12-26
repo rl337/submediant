@@ -1,0 +1,55 @@
+{
+  "id": "taloneth_felt_patch",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate hammer width from the memory of compressed felt",
+  "description": "Taloneth is adjusting a piano\u2019s brightness. A wider hammer face might smooth out the shortest string waves, but it also changes the movement pushing back on the hammer. Softer felt can retain the effect of earlier compression and change the rebound. He transfers the same energy to the wire in each case so that a louder strike cannot explain the difference.",
+  "implementation": "Drive 32 modes of a one metre wire from an 8 g hammer. Compare a point with a 40 mm patch, then add relaxing felt at the same width. Compare energy in modes 17 through 32, force loop and final hammer speed at two rates.",
+  "control": "Use independent adaptive integration and spatial quadrature to freeze launch speeds transferring 5 mJ. Keep the predicted 3 dB upper-band decrease as a refuted hypothesis.",
+  "validation": "Require six work matches and energy balance within 1 \u00b5J. Check upper shares within 0.2 dB, loop within 0.02 mJ and speed within 0.01 m/s of the reference. Preserve the measured increase in upper share, loop increase above 0.05 mJ and rebound change over 1%.",
+  "sources": [
+    "src/submediant/felt_contact.py"
+  ],
+  "steps": [
+    {
+      "do": "patch_memory",
+      "with": {
+        "rates_hz": [
+          384000,
+          768000
+        ],
+        "patch_m": 0.04,
+        "strength": 0.5
+      },
+      "expect": {
+        "rows": {
+          "eq": 6
+        },
+        "work_error": {
+          "lt": 1e-06
+        },
+        "level_error": {
+          "lt": 0.2
+        },
+        "loop_error": {
+          "lt": 2e-05
+        },
+        "speed_error": {
+          "lt": 0.01
+        },
+        "width_db": {
+          "gt": 0
+        },
+        "memory_mj": {
+          "gt": 0.05
+        },
+        "rebound": {
+          "gt": 0.01
+        },
+        "balance": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}

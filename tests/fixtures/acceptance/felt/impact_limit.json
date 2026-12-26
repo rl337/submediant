@@ -1,0 +1,45 @@
+{
+  "id": "taloneth_impact_limit",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Count physical collisions after the hammer separates",
+  "description": "Taloneth needs to tell a genuine second blow on a vibrating surface from a brief ripple in the computed force. Disabling the hammer after a chosen number of impacts can change the sound if the count depends on the simulation clock. He checks the force pulses against geometric departures while shortening each time step.",
+  "implementation": "Drive a linear 80000 N/m contact with a prescribed returning motion. Compare one and four permitted impacts at three rates. Count completed departures as well as resolved positive force runs.",
+  "control": "Compare with the isolated Tao hammer update with gravity disabled and no velocity loss. At the single-impact limit a later arrival cannot cause another blow.",
+  "validation": "Require one versus two completed contacts and no count discrepancies across six cases. First and last impulse errors and changes under refinement must be below 1%.",
+  "sources": [
+    "src/submediant/felt_contact.py"
+  ],
+  "steps": [
+    {
+      "do": "complete_impacts",
+      "with": {
+        "rates_hz": [
+          192000,
+          384000,
+          768000
+        ]
+      },
+      "expect": {
+        "rows": {
+          "eq": 6
+        },
+        "mismatches": {
+          "eq": 0
+        },
+        "single": {
+          "eq": 1
+        },
+        "multiple": {
+          "eq": 2
+        },
+        "error": {
+          "lt": 0.01
+        },
+        "refinement": {
+          "lt": 0.01
+        }
+      }
+    }
+  ]
+}

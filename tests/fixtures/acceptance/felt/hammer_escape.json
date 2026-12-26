@@ -1,0 +1,51 @@
+{
+  "id": "taloneth_hammer_escape",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Allow a reflected wave to catch a departing piano hammer",
+  "description": "Taloneth hears a second attack in a simulated piano note. A pulse returning from the fixed end of a wire can reach the felt after the hammer has begun to retreat. If the simulation discards the hammer on the first separation it could lose this second blow. He varies how long the hammer stays available without changing the incoming wave or the original strike.",
+  "implementation": "Strike with an 8 g hammer at 1.5 m/s. Apply a prescribed inverted pulse from 3 to 5 ms. Measure resolved force runs at two rates with 0.25 and 5 ms of allowed silence plus the held 2.75 ms.",
+  "control": "Compare with the isolated qiano hammer at each rate. Remove the return at the long setting and keep the rate term zero.",
+  "validation": "Require matching counts over eight cases. Expect one return at long and held delays, none at short delay or in silence. Require first and last peak and impulse errors below 2% and refinement changes below 1%.",
+  "sources": [
+    "src/submediant/felt_contact.py"
+  ],
+  "steps": [
+    {
+      "do": "release_echo",
+      "with": {
+        "rates_hz": [
+          192000,
+          384000
+        ],
+        "held_ms": 2.75
+      },
+      "expect": {
+        "mismatches": {
+          "eq": 0
+        },
+        "error": {
+          "lt": 0.02
+        },
+        "refinement": {
+          "lt": 0.01
+        },
+        "rows": {
+          "eq": 8
+        },
+        "short": {
+          "eq": 0
+        },
+        "long": {
+          "eq": 1
+        },
+        "held": {
+          "eq": 1
+        },
+        "silent": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

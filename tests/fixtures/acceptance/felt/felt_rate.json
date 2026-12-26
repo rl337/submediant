@@ -1,0 +1,58 @@
+{
+  "id": "taloneth_felt_rate",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Measure the energy lost as felt unloads",
+  "description": "Taloneth wants to distinguish two reasons why a piano hammer could rebound weakly. The felt might lose energy as it springs back, or the simulation might discard another collision too early. He keeps the hammer active through the same reflected pulse and compares how much work goes into the felt and how quickly the hammer retreats after its first contact.",
+  "implementation": "Use a five millisecond escape interval and sweep the rate coefficient of powered compression. Measure the signed first force loop, rebound from momentum, impulse and peak at two clocks.",
+  "control": "Match qiano force and compression timestamps for direct comparison. Align both signals on a common clock for dissipation and use zero rate to bound apparent elastic loss.",
+  "validation": "Require six cases with matching counts, peak and impulse errors below 2% and refinement below 1%. Require increasing loss, rebound reductions above 1%, first loop error below 0.05 mJ, rebound error below 0.02 m/s and aligned elastic area below 0.001 mJ.",
+  "sources": [
+    "src/submediant/felt_contact.py"
+  ],
+  "steps": [
+    {
+      "do": "power_rate",
+      "with": {
+        "rates_hz": [
+          192000,
+          384000
+        ],
+        "times_us": [
+          0,
+          50,
+          100
+        ]
+      },
+      "expect": {
+        "mismatches": {
+          "eq": 0
+        },
+        "error": {
+          "lt": 0.02
+        },
+        "refinement": {
+          "lt": 0.01
+        },
+        "rows": {
+          "eq": 6
+        },
+        "rise": {
+          "gt": 0
+        },
+        "drop": {
+          "gt": 0.01
+        },
+        "loop_error": {
+          "lt": 5e-05
+        },
+        "speed_error": {
+          "lt": 0.02
+        },
+        "elastic": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}
