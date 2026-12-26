@@ -155,6 +155,25 @@ across 15 executable stages. No previous failures were retried.
 The next scheduled group is batch 19, electric and plucked strings.
 Keep the retry queue separate while the hold is in effect.
 
+## Batch 19 closeout
+
+Of 13 primary questions and two direct comparisons, 13 passed, one was
+refuted and one needs physical evidence. No earlier failures were retried.
+
+* [Tines](luthier2-tine-response.md) verified XK08, P36a, P36b and P37a
+  with isolated tonebar, geometry, gain and phase checks.
+* [Pickup observations](luthier2-pickup-observations.md) verified XK09,
+  P80a and P23a. XS02 passed a numerical control only. Keep the row open
+  for weighed courses and held stopped notes. IR80 still needs a real
+  clearance control in the reference instrument.
+* [Pluck transfer](luthier2-pluck-transfer.md) verified XS03, P04a and
+  IR31 using signed spectra, static loading and a moving bridge.
+* [Release](luthier2-string-release.md) verified P03c, P09a and IR30.
+  XS04 missed the predicted centroid shift. XS22 and RE47 record the
+  prerequisite and future retry. Neither was run.
+
+146 tasks remain open including the held queue. Batch 20 covers bowed strings.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

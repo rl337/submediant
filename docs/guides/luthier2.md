@@ -629,6 +629,26 @@ test_partial_motion to check injected alternatives. The reports link
 pinned inputs and independent comparisons. No skill effectiveness
 or physical instrument calibration is claimed.
 
+### Batch nineteen · electric and plucked strings
+
+Reviewed modeling, DI, user story, acceptance test and studio guidance
+against [batch 19](../inspiration/luthier2-batches.md#batch-19-closeout).
+The existing skills cover provider substitution, counterexamples and
+pinned replay. Keep them unchanged. These probes add no CLI commands,
+installed instruments or playback defaults. Checked the installed
+`luthier list --json`, `luthier compare --help`, rejection of missing
+comparison arguments, 15 new stories and fresh cross-family playback.
+
+| Owner | Evaluation guidance |
+|---|---|
+| TineResponseConfig | [Tine motion](../inspiration/luthier2-tine-response.md) requires a pre-pickup signal. Hold out strike strengths after fitting gain and separate filter phase from delay. |
+| PickupObservationConfig, WireConfig, CircuitConfig and PluckConfig | [Pickup observations](../inspiration/luthier2-pickup-observations.md) need fixed motion, independent channel and path controls, and a clear distinction between lattice data and weighed strings. |
+| PluckTransferConfig | [Pluck transfer](../inspiration/luthier2-pluck-transfer.md) needs a second hand position to recover missing harmonics. Report any shared null. |
+| StringReleaseConfig | [String release](../inspiration/luthier2-string-release.md) separates control commands from rendered decay. Keep the small centroid changes and signed impulses visible. |
+
+Run test_tine_response, test_pickup_observation, test_pluck_transfer
+and test_string_release to exercise adverse injected alternatives.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

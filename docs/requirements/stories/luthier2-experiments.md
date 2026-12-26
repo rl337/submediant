@@ -73,6 +73,19 @@ No earlier failure was reopened in this batch.
 | [support](../../../tests/fixtures/acceptance/support) | [P35a NF35 XK07](../../inspiration/luthier2-piano-support.md) for mass location, grain orientation and stop impulses |
 | [partials](../../../tests/fixtures/acceptance/partials) | [XK10 P10a IR10 P80b](../../inspiration/luthier2-piano-partials.md) for stiffness, pitch drift, decay, residual noise and directional force |
 
+The [batch 19 executable revision](https://github.com/rl337/submediant/tree/40814d46141e990ecf72112da1552f01a5fd314f/tests/fixtures/acceptance)
+adds 15 LUT-10 stages. Run `PYTHONPATH=src:tests python -m acceptance run`
+with an ID from the [guide](../../guides/luthier2-acceptance.md).
+The release story requires the XS04 counterexamples. The XS02 course fit
+only demonstrates numerical feasibility. No earlier failure was retried.
+
+| Directory | Investigations and controls |
+|---|---|
+| [tines](../../../tests/fixtures/acceptance/tines) | [XK08 P36a P36b P37a](../../inspiration/luthier2-tine-response.md) for tonebar motion, geometry, strike dynamics and loop phase |
+| [pickups](../../../tests/fixtures/acceptance/pickups) | [XK09 P80a P23a XS02](../../inspiration/luthier2-pickup-observations.md) for electrical response, scanner channels and simulated string identification |
+| [transfers](../../../tests/fixtures/acceptance/transfers) | [XS03 P04a IR31](../../inspiration/luthier2-pluck-transfer.md) for contact coloration, loading and movable bridge |
+| [releases](../../../tests/fixtures/acceptance/releases) | [XS04 P03c P09a IR30](../../inspiration/luthier2-string-release.md) for centroid changes, landing, pick reaction and fret release commands |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.
