@@ -76,3 +76,13 @@ Require widths within 0.01 Hz and circular phase within 1e−6 rad
 for each state, at least 1 Hz broadening and phase change above
 0.001 rad with walls. Check the old area call separately. ACMT
 type 0 also removes gas absorption and cannot isolate wall loss.
+
+### XA01 measurement repair before intervention
+
+The original control produced no snapped step. Round-to-even sent
+both ties (215 and 225 mm) to the 220 mm site. The sampled range
+lay wholly inside that site's cell, leaving the adverse control
+unresolved. Preserve the first result in history. Rerun before
+implementing the trial with nearest-site ties toward the foot so
+the final position changes site. Keep every input and limit and
+the original continuous comparator.

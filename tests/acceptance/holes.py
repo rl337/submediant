@@ -64,5 +64,5 @@ def grid_controls(solver, tube, chimney, fraction, positions, hz):
         return peak_hz(hz, continuous(solver, tube, chimney, fraction, x, hz))
 
     control = np.array([measure(x) for x in positions])
-    snapped = np.array([measure(round(x/.01)*.01) for x in positions])
+    snapped = np.array([measure(np.floor(x*100+.5)*.01) for x in positions])
     return control, snapped
