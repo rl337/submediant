@@ -65,3 +65,20 @@ models retain at least three times the correct model's error after
 fitting and at least 95% of their pre-fit L2 error. Report absolute
 errors separately. No inference from this two-band fit to unrestricted
 residuals or perceptual quality.
+
+### IR80 eligibility and P80b · Directional piezo sensitivity
+
+Inspection of the pinned [forte electric grand](luthier2-sources.md#forte)
+shows a force-sensing piezo at the bridge. There is no pickup clearance
+control. Do not treat tine voicing as a CP-70 string measurement. Keep
+IR80 out of the numerical verdicts.
+
+For a separate feasible comparison, measure the pre-pan piezo signal,
+vertical, horizontal and longitudinal force contributions for keys 60
+and 84. Keep the electric scale, default engine settings and velocity
+0.7 fixed at 48 kHz. Reserve sensitivity 0.37 after endpoints 0 and 1.
+Predict unchanged force paths and a linear combination of these forces.
+Require two byte-identical runs, identical force triples across all
+sensitivities for the first 8192 ticks and maximum error below 1e−9 N
+for the held mixture at every 16th tick. Omitting horizontal force must
+miss by over 0.1% relative L2 on each key. No claim about voltage after EQ.

@@ -691,6 +691,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P78a [unsampled-piano](luthier2-sources.md#unsampled-piano) — Hold out keys around a scale break and compare equivalent and physical wire sections. [Synthetic only](luthier2-piano-wire.md)
 - [ ] P79a [open_grand](luthier2-sources.md#open_grand) — Move a wound center section at fixed mass and pitch. Test both joins and bridge force. [Synthetic only](luthier2-piano-wire.md)
 - [ ] P80a [forte](luthier2-sources.md#forte) — Separate pickup clearance and axial return on short electric grand strings.
+- [ ] P80b [forte](luthier2-sources.md#forte) — Isolate sideways sensitivity from longitudinal and vertical force on the electric grand. Hold out sensitivity at fixed strike.
 - [ ] P81a [bBpiano](luthier2-sources.md#bbpiano) — Qualify Plath archive rights, measurement channels and alignment for joint response tests. [Primary access blocked](luthier2-piano-wire.md)
 - [x] P82a [soundgen](luthier2-sources.md#soundgen) — Detect mixed units and density substitutions with scale consistency controls. [Verified on synthetic controls](luthier2-piano-wire.md)
 - [ ] P83a [LumiViz](luthier2-sources.md#lumiviz) — Qualify array geometry and rights, then withhold observation angles at fixed excitation. [Partial](luthier2-brass-evidence.md)
