@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_pressure_lag",
+  "archive": "luthier2_lag",
+  "persona": "taloneth",
+  "title": "Measure when a flute's pressure and sound reach the same fraction of their final levels",
+  "description": "Taloneth is checking whether pressure inside a virtual flute can tell a player when a note will be heard. A hiss at the blowing edge can make the recording sound early, and measuring only once a millisecond can miss a change between readings. He compares the pressure and sound with and without that hiss at three strengths. By moving the measurement windows and estimating the crossing between samples, he can tell which differences survive a finer reading before advising the player on timing.",
+  "implementation": "EnergyCrossing interpolates adjacent energy residuals around the first persistent crossing in a scan of 48 window offsets. Pinned Pajupilli observations contain the weakest of three consecutive 1 ms windows relative to thresholds at 5%, 10% and 20% of late RMS. Compare pressure, output and output with direct edge hiss at 48 kHz.",
+  "sources": ["src/submediant/wind_lag.py"],
+  "control": "Use exponential energy growing by 0.02 log units per frame at three known offsets. Rounding can stay inside the bracket while missing the correct time. Match the 64 original pressure and output pairs at 10% and require unchanged pressure and nonzero sound differences under added hiss.",
+  "validation": "Require error within 0.01 frame on analytical crossings and rounded error of at least 0.25 frame. All 360 estimates must fall inside their brackets, eliminating the original summed distance of 17446 frames. Match the largest pressure phase spread, hiss shift and near and far dry lag ranges to the nearest microsecond. XA20 measures threshold timing in existing observations. Negative lag cannot establish physical travel time.",
+  "steps": [
+    {
+      "do": "fractional_crossing",
+      "with": {"fraction": 0.25, "slope": 0.02},
+      "expect": {"error": {"lte": 0.01}, "rounded_error": {"gte": 0.25}}
+    },
+    {
+      "do": "fractional_crossing",
+      "with": {"fraction": 0.5, "slope": 0.02},
+      "expect": {"error": {"lte": 0.01}, "rounded_error": {"gte": 0.25}}
+    },
+    {
+      "do": "fractional_crossing",
+      "with": {"fraction": 0.75, "slope": 0.02},
+      "expect": {"error": {"lte": 0.01}, "rounded_error": {"gte": 0.25}}
+    },
+    {
+      "do": "compare_crossings",
+      "with": {},
+      "expect": {"count": {"eq": 360}, "matched": {"eq": 64}, "coarse_error": {"eq": 17446}, "outside": {"eq": 0}, "shift_us": {"eq": 3834}, "near_range_us": {"eq": 6030}, "far_range_us": {"eq": 51034}, "phase_spread_us": {"eq": 6604}}
+    }
+  ]
+}

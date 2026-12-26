@@ -11,6 +11,10 @@ from submediant.luthier_room import GroupedRoom
 from submediant.percussion_config import PercussionConfig
 from submediant.physical_modeler import CorpusReader
 from submediant.signal_spool import SpoolOptions
+from .transit import TransitActions
+from .envelope import EnvelopeActions
+from .locking import LockingActions
+from .lag import LagActions
 from .attack import AttackActions
 from .pipe import PipeActions
 from .contact import ContactActions
@@ -37,6 +41,10 @@ from .wind import WindActions
 class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateConfig,
                        PerformanceRoomConfig, PercussionConfig):
     def get_spool_options(self): return SpoolOptions()
+    def get_transit_actions_class(self): return TransitActions
+    def get_envelope_actions_class(self): return EnvelopeActions
+    def get_locking_actions_class(self): return LockingActions
+    def get_lag_actions_class(self): return LagActions
     def get_attack_actions_class(self): return AttackActions
     def get_pipe_actions_class(self): return PipeActions
     def get_contact_actions_class(self): return ContactActions
@@ -72,6 +80,10 @@ class AcceptanceConfig(AcousticModelConfig, PlayerReachConfig, FamilyCandidateCo
     def configure(self):
         super().configure()
         self.register_instance(SpoolOptions, self.get_spool_options())
+        self.register(TransitActions, self.get_transit_actions_class(), singleton=True)
+        self.register(EnvelopeActions, self.get_envelope_actions_class(), singleton=True)
+        self.register(LockingActions, self.get_locking_actions_class(), singleton=True)
+        self.register(LagActions, self.get_lag_actions_class(), singleton=True)
         self.register(AttackActions, self.get_attack_actions_class(), singleton=True)
         self.register(PipeActions, self.get_pipe_actions_class(), singleton=True)
         self.register(ContactActions, self.get_contact_actions_class(), singleton=True)

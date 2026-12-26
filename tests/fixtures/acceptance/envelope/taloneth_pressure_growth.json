@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_pressure_growth",
+  "archive": "luthier2_envelope",
+  "persona": "taloneth",
+  "title": "Check whether a flute timing improvement holds at both blowing distances",
+  "description": "Taloneth is helping a flutist judge how early to start blowing so a note lands on the beat. A shorter gap between the lips and the flute’s edge can change when the air starts to vibrate. He uses the pressure rise from two practice breaths to predict when a note will sound for other breaths in a flute simulation. He checks each gap separately because a better average could hide a worse prediction for the way the player holds the flute.",
+  "implementation": "WindEnvelope.linear interpolates pressure crossings from seed 17 at 8 and 60 ms. Compare 6 and 10 mm edges against pinned Pajupilli RE04 observations at 48 kHz and 500 Pa. JetAperture checks nominal aim. Each pair shares a ramp and seed.",
+  "control": "WindEnvelope.integrated and JetTransit replay the RE01 proxy at convection fraction 0.175. Its AIR02 calibration is a 20 ms ramp, 8 mm gap, speed 16.72064526 m/s and onset at 24 ms. Neither predictor receives held pressure or sound onset.",
+  "validation": "Match published median absolute errors rounded to microseconds from 1 ms bins. Each hiss and aim group must gain over 1 ms overall, with six correct orders and no ties or half-octave misses at the fixed 1310 Hz reference. Retain the 83 µs regression at 6 mm and 6732 µs improvement at 10 mm. This replays timing from archived observations without rerunning the simulator or excitation prerequisites. Require finite forecasts and match every signed prediction minus onset in seed then ramp order at both edges, rounded to microseconds against the archived dec7828 predictor.",
+  "sources": [
+    "src/submediant/wind_envelope.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "pressure_timing",
+      "with": {"hiss": 4, "aim_um": 0, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 60], "validation": "re04-pajupilli.json", "seeds": [17, 29], "ramps_ms": [18, 32, 46], "register_hz": 1310, "reference": [20, 8, 16.72064526, 24]},
+      "expect": {"pairs": {"eq": 6}, "ties": {"eq": 0}, "register_misses": {"eq": 0}, "pooled_us": {"eq": 1269}, "near_us": {"eq": 5577}, "far_us": {"eq": 346}, "pooled_gain_us": {"eq": 5218}, "near_gain_us": {"eq": -83}, "far_gain_us": {"eq": 6732}, "wrong_sign": {"eq": 0}, "near_residuals_us": {"eq": "-1154,-5769,-5385,-2154,-6769,-7385"}, "far_residuals_us": {"eq": "77,1385,692,77,385,-308"}}
+    },
+    {
+      "do": "pressure_timing",
+      "with": {"hiss": 4, "aim_um": 100, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 60], "validation": "re04-pajupilli.json", "seeds": [17, 29], "ramps_ms": [18, 32, 46], "register_hz": 1310, "reference": [20, 8, 16.72064526, 24]},
+      "expect": {"pairs": {"eq": 6}, "ties": {"eq": 0}, "register_misses": {"eq": 0}, "pooled_us": {"eq": 1269}, "near_us": {"eq": 5577}, "far_us": {"eq": 346}, "pooled_gain_us": {"eq": 5218}, "near_gain_us": {"eq": -83}, "far_gain_us": {"eq": 6732}, "wrong_sign": {"eq": 0}, "near_residuals_us": {"eq": "-1154,-5769,-5385,-2154,-6769,-7385"}, "far_residuals_us": {"eq": "77,1385,692,77,385,-308"}}
+    },
+    {
+      "do": "pressure_timing",
+      "with": {"hiss": 0, "aim_um": 0, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 60], "validation": "re04-pajupilli.json", "seeds": [17, 29], "ramps_ms": [18, 32, 46], "register_hz": 1310, "reference": [20, 8, 16.72064526, 24]},
+      "expect": {"pairs": {"eq": 6}, "ties": {"eq": 0}, "register_misses": {"eq": 0}, "pooled_us": {"eq": 1769}, "near_us": {"eq": 5577}, "far_us": {"eq": 346}, "pooled_gain_us": {"eq": 4312}, "near_gain_us": {"eq": -83}, "far_gain_us": {"eq": 6732}, "wrong_sign": {"eq": 0}, "near_residuals_us": {"eq": "-3154,-5769,-5385,-2154,-6769,-7385"}, "far_residuals_us": {"eq": "77,1385,692,77,385,-308"}}
+    },
+    {
+      "do": "pressure_timing",
+      "with": {"hiss": 0, "aim_um": 100, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 60], "validation": "re04-pajupilli.json", "seeds": [17, 29], "ramps_ms": [18, 32, 46], "register_hz": 1310, "reference": [20, 8, 16.72064526, 24]},
+      "expect": {"pairs": {"eq": 6}, "ties": {"eq": 0}, "register_misses": {"eq": 0}, "pooled_us": {"eq": 1769}, "near_us": {"eq": 5577}, "far_us": {"eq": 346}, "pooled_gain_us": {"eq": 4312}, "near_gain_us": {"eq": -83}, "far_gain_us": {"eq": 6732}, "wrong_sign": {"eq": 0}, "near_residuals_us": {"eq": "-3154,-5769,-5385,-2154,-6769,-7385"}, "far_residuals_us": {"eq": "77,1385,692,77,385,-308"}}
+    }
+  ]
+}

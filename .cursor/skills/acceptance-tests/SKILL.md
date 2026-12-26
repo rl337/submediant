@@ -59,3 +59,5 @@ See the [adverse substitution tests](../../../tests/test_acceptance.py),
 [fourth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#fourth-migration-and-skill-review) and
 [fifth migration review](../../../docs/inspiration/luthier2-story-acceptance.md#fifth-migration-and-skill-review)
 for worked examples of independent controls.
+
+[Luthier2 partial migration checklist](../../../docs/guides/luthier2-partial-migrations.md)

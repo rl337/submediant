@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_breath_curve",
+  "archive": "luthier2_curvature",
+  "persona": "taloneth",
+  "title": "Test a pressure forecast on unfamiliar flute breaths",
+  "description": "Taloneth is evaluating whether a flute player needs extra pressure measurements to plan a reliable entrance. A simpler method could predict the start of a note from the sound of previous breaths alone. Using a simulated flute, he trains both methods on the same five breath speeds and compares them on new, unevenly disturbed breaths. He checks which distance from the blowing edge makes the note sound first, since getting that order wrong could make a player adjust in the wrong direction.",
+  "implementation": "WindEnvelope.curved interpolates the early pressure crossing and growth separately, adding the median delay to audible onset. Use five RE04 training ramps at seed 17. Score 18 new paired Pajupilli RE05 attacks per hiss and aim setting at 6 and 10 mm. JetAperture checks nominal aim.",
+  "control": "Compare against WindEnvelope.curve on sound onset alone with the same five ramps, and WindEnvelope.linear using the two endpoint pressure rises. Check signed lead against paired recorded times. Only the commanded ramp enters prediction after calibration.",
+  "validation": "Reproduce the refutation. Match published median absolute errors to the nearest microsecond from 1 ms bins. The candidate misses the 2 ms near, 1 ms far and 2 ms lead limits in every group. It reverses six of 18 orders while output timing reverses none. Require no ties or half-octave misses at 1310 Hz. This checks historical scalar observations, excluding new simulator captures and human trials. Require finite forecasts and match every signed prediction minus onset in seed then ramp order at both edges, rounded to microseconds against the archived dec7828 predictor.",
+  "sources": [
+    "src/submediant/wind_envelope.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "pressure_timing",
+      "with": {"hiss": 4, "aim_um": 0, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 18, 32, 46, 60], "validation": "re05-pajupilli.json", "seeds": [43, 71, 101], "ramps_ms": [14, 22, 28, 38, 42, 54], "register_hz": 1310, "reference": []},
+      "expect": {"pairs": {"eq": 18}, "ties": {"eq": 0}, "register_misses": {"eq": 0}, "near_us": {"eq": 3845}, "far_us": {"eq": 1701}, "lead_us": {"eq": 8016}, "linear_near_us": {"eq": 8115}, "linear_far_us": {"eq": 500}, "linear_lead_us": {"eq": 8538}, "output_near_us": {"eq": 2685}, "output_far_us": {"eq": 776}, "output_lead_us": {"eq": 2081}, "wrong_sign": {"eq": 6}, "output_wrong_sign": {"eq": 0}, "near_residuals_us": {"eq": "-120,-5532,-4719,-6653,-10345,-8041,-1120,-1532,-719,-2653,-3345,-8041,-120,-2532,-719,-4653,-4345,-6041"}, "far_residuals_us": {"eq": "10748,9206,-432,-1651,-751,975,9748,8206,1568,-1651,249,-25,9748,9206,568,-3651,-1751,1975"}}
+    },
+    {
+      "do": "pressure_timing",
+      "with": {"hiss": 4, "aim_um": 100, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 18, 32, 46, 60], "validation": "re05-pajupilli.json", "seeds": [43, 71, 101], "ramps_ms": [14, 22, 28, 38, 42, 54], "register_hz": 1310, "reference": []},
+      "expect": {"pairs": {"eq": 18}, "ties": {"eq": 0}, "register_misses": {"eq": 0}, "near_us": {"eq": 3845}, "far_us": {"eq": 1701}, "lead_us": {"eq": 8016}, "linear_near_us": {"eq": 8115}, "linear_far_us": {"eq": 500}, "linear_lead_us": {"eq": 8538}, "output_near_us": {"eq": 2685}, "output_far_us": {"eq": 776}, "output_lead_us": {"eq": 2081}, "wrong_sign": {"eq": 6}, "output_wrong_sign": {"eq": 0}, "near_residuals_us": {"eq": "-120,-5532,-4719,-6653,-10345,-8041,-1120,-1532,-719,-2653,-3345,-8041,-120,-2532,-719,-4653,-4345,-6041"}, "far_residuals_us": {"eq": "10748,9206,-432,-1651,-751,975,9748,8206,1568,-1651,249,-25,9748,9206,568,-3651,-1751,1975"}}
+    },
+    {
+      "do": "pressure_timing",
+      "with": {"hiss": 0, "aim_um": 0, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 18, 32, 46, 60], "validation": "re05-pajupilli.json", "seeds": [43, 71, 101], "ramps_ms": [14, 22, 28, 38, 42, 54], "register_hz": 1310, "reference": []},
+      "expect": {"pairs": {"eq": 18}, "ties": {"eq": 0}, "register_misses": {"eq": 0}, "near_us": {"eq": 2112}, "far_us": {"eq": 1701}, "lead_us": {"eq": 6016}, "linear_near_us": {"eq": 8115}, "linear_far_us": {"eq": 500}, "linear_lead_us": {"eq": 8538}, "output_near_us": {"eq": 2721}, "output_far_us": {"eq": 776}, "output_lead_us": {"eq": 2360}, "wrong_sign": {"eq": 6}, "output_wrong_sign": {"eq": 0}, "near_residuals_us": {"eq": "-1120,-3532,-2719,-4653,-8345,-6041,880,468,1281,-653,-1345,-6041,1880,-532,1281,-2653,-2345,-4041"}, "far_residuals_us": {"eq": "10748,9206,-432,-1651,-751,975,9748,8206,1568,-1651,249,-25,9748,9206,568,-3651,-1751,1975"}}
+    },
+    {
+      "do": "pressure_timing",
+      "with": {"hiss": 0, "aim_um": 100, "edges_mm": [6, 10], "calibration": "re04-pajupilli.json", "training_seed": 17, "training_ms": [8, 18, 32, 46, 60], "validation": "re05-pajupilli.json", "seeds": [43, 71, 101], "ramps_ms": [14, 22, 28, 38, 42, 54], "register_hz": 1310, "reference": []},
+      "expect": {"pairs": {"eq": 18}, "ties": {"eq": 0}, "register_misses": {"eq": 0}, "near_us": {"eq": 2112}, "far_us": {"eq": 1701}, "lead_us": {"eq": 6016}, "linear_near_us": {"eq": 8115}, "linear_far_us": {"eq": 500}, "linear_lead_us": {"eq": 8538}, "output_near_us": {"eq": 2721}, "output_far_us": {"eq": 776}, "output_lead_us": {"eq": 2360}, "wrong_sign": {"eq": 6}, "output_wrong_sign": {"eq": 0}, "near_residuals_us": {"eq": "-1120,-3532,-2719,-4653,-8345,-6041,880,468,1281,-653,-1345,-6041,1880,-532,1281,-2653,-2345,-4041"}, "far_residuals_us": {"eq": "10748,9206,-432,-1651,-751,975,9748,8206,1568,-1651,249,-25,9748,9206,568,-3651,-1751,1975"}}
+    }
+  ]
+}

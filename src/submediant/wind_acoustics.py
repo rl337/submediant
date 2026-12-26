@@ -9,7 +9,9 @@ from typing import Iterable, Sequence
 
 from pyiv import Config
 
-from .component_model import require
+from .component_model import number, require
+from .wind_envelope import WindEnvelope
+from .wind_lag import EnergyCrossing, RampCurve
 
 
 @dataclass(frozen=True)
@@ -169,7 +171,44 @@ class JetQuadrature:
         return JetMoments(frames,(x*ss-y*cs)/det,(y*cc-x*cs)/det,sqrt(energy/frames))
 
 
+@dataclass(frozen=True)
+class JetTransit:
+    """Convective flight time for a prescribed fraction of the measured jet speed.
+
+    The calibration offset represents all other delays. A caller can reuse
+    the same offset across ramps without using the observed arrival as input.
+    """
+    fraction: float
+
+    def __post_init__(self):
+        number(self.fraction, 0., 1., "convection fraction")
+        require(self.fraction > 0, "Expected positive convection fraction")
+
+    def delay_ms(self, distance_mm: float, speed_m_s: float) -> float:
+        require(isfinite(distance_mm) and distance_mm >= 0 and
+                isfinite(speed_m_s) and speed_m_s > 0, "Invalid jet travel")
+        return distance_mm / (self.fraction * speed_m_s)
+
+
+class JetClock:
+    """Predict onset relative to the midpoint of a linear pressure ramp."""
+    implementation_id = "submediant.midpoint-jet-clock-v1"
+
+    def __init__(self, transit: JetTransit):
+        self.transit = transit
+
+    def onset_ms(self, ramp_ms: float, offset_ms: float, distance_mm: float,
+                 speed_m_s: float) -> float:
+        require(isfinite(ramp_ms) and ramp_ms >= 0 and isfinite(offset_ms), "Invalid breath timing")
+        return ramp_ms/2 + offset_ms + self.transit.delay_ms(distance_mm, speed_m_s)
+
+
 class WindAcousticsConfig(Config):
+    def get_jet_transit(self): return JetTransit(.175)
+    def get_jet_clock_class(self): return JetClock
+    def get_wind_envelope_class(self): return WindEnvelope
+    def get_ramp_curve_class(self): return RampCurve
+    def get_energy_crossing_class(self): return EnergyCrossing
     def get_air_properties(self): return AirProperties()
     def get_bore_solver_class(self): return BoreSolver
     def get_reed_solver_class(self): return ReedSolver
@@ -177,6 +216,11 @@ class WindAcousticsConfig(Config):
 
     def configure(self):
         super().configure()
+        self.register_instance(JetTransit, self.get_jet_transit())
+        self.register(JetClock, self.get_jet_clock_class(), singleton=True)
+        self.register(WindEnvelope, self.get_wind_envelope_class(), singleton=True)
+        self.register(RampCurve, self.get_ramp_curve_class(), singleton=True)
+        self.register(EnergyCrossing, self.get_energy_crossing_class(), singleton=True)
         self.register_instance(AirProperties,self.get_air_properties())
         self.register(BoreSolver,self.get_bore_solver_class(),singleton=True)
         self.register(ReedSolver,self.get_reed_solver_class(),singleton=True)

@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_imposed_pitch",
+  "archive": "luthier2_locking",
+  "persona": "taloneth",
+  "title": "Recognize a pitch imposed by the player",
+  "description": "Taloneth is evaluating a virtual brass instrument that seems to hold a steady note. A player programmed to vibrate at exactly the right pitch could make even a poorly tuned tube look convincing. He sends the same pure tone down two tube lengths and changes how strongly the far end reflects it. He checks whether the returning wave changes while the player keeps sending the same tone. If so, hearing the intended pitch alone cannot tell him that the instrument helped the player hold it.",
+  "implementation": "TravelingBore sends a prescribed 200 Hz sine through five equal cylinders at 24 kHz. Compare incoming and outgoing pressure at the mouth over 40 ms with two bell reflections, two lengths and two pressure levels.",
+  "control": "The return should be the delayed drive scaled by the reflection change. The initial sine sample is zero, so the first changed pressure occurs one frame after the round trip. Check the drive against the input as well as against its paired take.",
+  "validation": "Require the dominant outgoing spectral bin at 200 Hz, the first incoming change at frame 61 or 81 and errors no greater than 1e−10 Pa for the drive, first returning wave and outgoing difference. This P63a control uses a spectrum in place of the archived register classifier.",
+  "sources": [
+    "src/submediant/wind_locking.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "imposed_pitch",
+      "with": {"length_m": 0.43, "radii_mm": [6, 6, 6, 6, 6], "bells": [-0.8, -0.4], "pitch_hz": 200.0, "amplitude_pa": 0.25, "frames": 960},
+      "expect": {"pitch_hz": {"eq": 200}, "arrival": {"eq": 61}, "drive_error_pa": {"lte": 1e-10}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_peak_pa": {"lte": 1e-10}}
+    },
+    {
+      "do": "imposed_pitch",
+      "with": {"length_m": 0.43, "radii_mm": [6, 6, 6, 6, 6], "bells": [-0.8, -0.4], "pitch_hz": 200.0, "amplitude_pa": 0.75, "frames": 960},
+      "expect": {"pitch_hz": {"eq": 200}, "arrival": {"eq": 61}, "drive_error_pa": {"lte": 1e-10}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_peak_pa": {"lte": 1e-10}}
+    },
+    {
+      "do": "imposed_pitch",
+      "with": {"length_m": 0.5733333333333334, "radii_mm": [6, 6, 6, 6, 6], "bells": [-0.8, -0.4], "pitch_hz": 200.0, "amplitude_pa": 0.25, "frames": 960},
+      "expect": {"pitch_hz": {"eq": 200}, "arrival": {"eq": 81}, "drive_error_pa": {"lte": 1e-10}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_peak_pa": {"lte": 1e-10}}
+    },
+    {
+      "do": "imposed_pitch",
+      "with": {"length_m": 0.5733333333333334, "radii_mm": [6, 6, 6, 6, 6], "bells": [-0.8, -0.4], "pitch_hz": 200.0, "amplitude_pa": 0.75, "frames": 960},
+      "expect": {"pitch_hz": {"eq": 200}, "arrival": {"eq": 81}, "drive_error_pa": {"lte": 1e-10}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_peak_pa": {"lte": 1e-10}}
+    }
+  ]
+}

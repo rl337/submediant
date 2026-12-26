@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_flute_travel",
+  "archive": "luthier2_jet",
+  "persona": "taloneth",
+  "title": "Check whether a longer air path delays a flute entrance",
+  "description": "Taloneth is checking when a virtual flute will sound after a player begins blowing. A musician needs that delay to place the first note on the beat. It seems reasonable to allow more time for air to cross a wider gap between the lips and the flute edge. He sets the timing from one breath and compares that rule with a fixed delay on six other breaths, with and without added hiss. He checks which rule comes closer and whether the wider gap actually makes the note start later.",
+  "implementation": "JetClock uses half the pressure rise time plus an offset and the travel time from JetTransit. Set the offset on the 20 ms, 8 mm observation alone. Read each independently labeled hiss setting from the pinned Pajupilli observations. The measured speed at half pressure is an input.",
+  "control": "Keep the calibration pitch and a constant 14 ms offset for the fixed prediction. The recorded onset order at 6 and 10 mm checks the sign of the travel effect independently of the pooled error.",
+  "validation": "In each group require six held attacks, three earlier long-gap observations against zero predicted and no pitch errors over half an octave. Check the offset and every absolute timing error rounded to microseconds. Preserve the AIR02 refutation. Median error increases from 6.000 to 7.201 ms instead of falling by over 1 ms. The two hiss settings have identical rounded observations and do not double the independent sample count.",
+  "sources": ["src/submediant/wind_acoustics.py"],
+  "steps": [
+    {
+      "do": "compare_transit",
+      "with": {"hiss": 4, "digest": "3113ca6aaabd3d681f105f67c34a30b13a6fd78f06b406d1f2a61c8356e538cc"},
+      "expect": {"held": {"eq": 6}, "observed_leads": {"eq": 3}, "predicted_leads": {"eq": 0}, "fixed_us": {"eq": 6000}, "travel_us": {"eq": 7201}, "register_misses": {"eq": 0}, "calibration_us": {"eq": 11266}, "case_errors_us": {"eq": "6334,9713,3747,8068,3133,14377"}}
+    },
+    {
+      "do": "compare_transit",
+      "with": {"hiss": 0, "digest": "3113ca6aaabd3d681f105f67c34a30b13a6fd78f06b406d1f2a61c8356e538cc"},
+      "expect": {"held": {"eq": 6}, "observed_leads": {"eq": 3}, "predicted_leads": {"eq": 0}, "fixed_us": {"eq": 6000}, "travel_us": {"eq": 7201}, "register_misses": {"eq": 0}, "calibration_us": {"eq": 11266}, "case_errors_us": {"eq": "6334,9713,3747,8068,3133,14377"}}
+    }
+  ]
+}

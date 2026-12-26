@@ -258,3 +258,32 @@ class AcceptanceTests(unittest.TestCase):
         for key, metric in (("taloneth_jet_features", "direction_error"), ("fangore_capture_identity", "outcome")):
             with self.subTest(story=key), self.assertRaisesRegex(AssertionError, metric):
                 new_runner(Control).run(stories[key])
+
+    def test_migration_checklist_tracks_every_represented_archive_once(self):
+        import re
+        from acceptance.catalog import ROOT, archive_entries
+
+        stories = read_stories()
+        entries = archive_entries()
+        checklist = GUIDE.with_name("luthier2-partial-migrations.md").read_text(encoding="utf-8")
+        section = None
+        seen = []
+        for line in checklist.splitlines():
+            if line.startswith("## "):
+                section = line[3:]
+            if not line.startswith("- ["):
+                continue
+            self.assertIn(section, ("Partial", "Awaiting scope review", "Reviewed"))
+            match = re.match(r"^- \[([ x])\] `(\w+)` · ", line)
+            self.assertIsNotNone(match, line)
+            state, key = match.groups()
+            self.assertEqual(state == "x", section == "Reviewed", key)
+            seen.append(key)
+            title, protocol = entries[key]
+            self.assertIn(f"[{title}]({protocol})", line)
+            links = [f"[{s.id}](../../{s.path.relative_to(ROOT).as_posix()})"
+                     for s in stories if s.archive == key]
+            self.assertTrue(all(link in line for link in links), key)
+            if section != "Awaiting scope review":
+                self.assertIn(") — ", line, key)
+        self.assertCountEqual(seen, {s.archive for s in stories if s.archive})

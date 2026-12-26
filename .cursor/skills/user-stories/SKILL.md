@@ -46,3 +46,5 @@ description, implementation and validation together. Link [requirements stories]
 to actual checks and keep existing fixtures synchronized. Significant story or
 design changes use [fresh review](../fresh-context-review/SKILL.md).
 Material skill changes use the [evaluation gate](../skill-eval-gate/SKILL.md).
+
+[Luthier2 partial migration checklist](../../../docs/guides/luthier2-partial-migrations.md)

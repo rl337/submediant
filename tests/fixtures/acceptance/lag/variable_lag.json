@@ -1,0 +1,244 @@
+{
+  "id": "taloneth_variable_lag",
+  "archive": "luthier2_lag_curve",
+  "persona": "taloneth",
+  "title": "Decide whether changing the delay improves flute entrances",
+  "description": "Taloneth is deciding how a virtual flutist should time a breath to land a note on the beat. Pressure inside the flute and sound outside can reach a chosen strength at different times. He uses earlier breaths to predict that delay as the time taken to build up each breath changes, then compares the predicted entrances with a simpler estimate based on sound alone. He checks new breaths at two distances from the blowing edge, with and without added hiss. He needs to know where the extra calculation makes timing worse before relying on it in a performance.",
+  "implementation": "EnergyCrossing reads pinned Pajupilli observations at 48 kHz. RampCurve uses WindEnvelope to interpolate median pressure times and paired delays separately at 5%, 10% and 20% strength. Train on five ramps for seeds 17 and 29. Predict all seven new ramps before scoring seeds 131, 167 and 211.",
+  "control": "First check three analytical crossing offsets within 0.01 frame and all 360 measured brackets, including 64 matches to the earlier pressure and output readings. Compare direct shape-preserving interpolation of output medians with the changing lag. Freeze signed 10% prediction errors in microseconds from the historical solver at dec7828, ordered by seed then ramp duration. Positive errors are late. Check both the 6 mm and 10 mm edge and their signed difference.",
+  "validation": "Preserve the RE07 refutation. In each group match all 21 pairs and median errors to the nearest microsecond. At 10 mm require over two frames of improvement. At 6 mm only centered aim without hiss clears two frames. Both hiss groups regress. Allow at most two frames of extra pooled 5% and 20% error per edge. Require no lead sign errors beyond two-frame ties and no half-octave misses at 1310 Hz. This replays scalar observations, without claiming new captures.",
+  "sources": [
+    "src/submediant/wind_lag.py",
+    "src/submediant/wind_envelope.py"
+  ],
+  "steps": [
+    {
+      "do": "fractional_crossing",
+      "with": {"fraction": 0.25, "slope": 0.02},
+      "expect": {"error": {"lte": 0.01}, "rounded_error": {"gte": 0.25}}
+    },
+    {
+      "do": "fractional_crossing",
+      "with": {"fraction": 0.5, "slope": 0.02},
+      "expect": {"error": {"lte": 0.01}, "rounded_error": {"gte": 0.25}}
+    },
+    {
+      "do": "fractional_crossing",
+      "with": {"fraction": 0.75, "slope": 0.02},
+      "expect": {"error": {"lte": 0.01}, "rounded_error": {"gte": 0.25}}
+    },
+    {
+      "do": "compare_crossings",
+      "with": {},
+      "expect": {"count": {"eq": 360}, "matched": {"eq": 64}, "coarse_error": {"eq": 17446}, "outside": {"eq": 0}, "shift_us": {"eq": 3834}, "near_range_us": {"eq": 6030}, "far_range_us": {"eq": 51034}, "phase_spread_us": {"eq": 6604}}
+    },
+    {
+      "do": "paired_ramps",
+      "with": {
+        "aim_um": 0,
+        "hiss": false,
+        "register_hz": 1310
+      },
+      "expect": {
+        "pairs": {
+          "eq": 21
+        },
+        "direct_near_us": {
+          "eq": 1975
+        },
+        "direct_far_us": {
+          "eq": 716
+        },
+        "direct_lead_us": {
+          "eq": 1781
+        },
+        "near_us": {
+          "eq": 1818
+        },
+        "far_us": {
+          "eq": 507
+        },
+        "lead_us": {
+          "eq": 1598
+        },
+        "sign_errors": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        },
+        "near_errors_us": {
+          "eq": "1481,-1280,-2414,327,-2642,-4517,-5079,5,1818,1795,2941,-1430,-2960,-3315,-1569,-179,-191,404,-2581,-6815,-2176"
+        },
+        "far_errors_us": {
+          "eq": "239,960,165,-1241,-2806,-1742,-1210,406,1265,839,262,168,-45,-164,-702,-507,-1600,385,415,705,-56"
+        },
+        "near_gain": {
+          "gt": 2
+        },
+        "far_gain": {
+          "gt": 2
+        },
+        "secondary_cost": {
+          "lte": 2
+        }
+      }
+    },
+    {
+      "do": "paired_ramps",
+      "with": {
+        "aim_um": 0,
+        "hiss": true,
+        "register_hz": 1310
+      },
+      "expect": {
+        "pairs": {
+          "eq": 21
+        },
+        "direct_near_us": {
+          "eq": 1756
+        },
+        "direct_far_us": {
+          "eq": 704
+        },
+        "direct_lead_us": {
+          "eq": 1628
+        },
+        "near_us": {
+          "eq": 1846
+        },
+        "far_us": {
+          "eq": 501
+        },
+        "lead_us": {
+          "eq": 1677
+        },
+        "sign_errors": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        },
+        "near_errors_us": {
+          "eq": "1363,-1151,-2307,410,-2297,-3779,-4831,-120,1846,1885,3084,-1066,-2565,-3061,-1724,-159,-142,503,-1437,-4369,-1927"
+        },
+        "far_errors_us": {
+          "eq": "219,954,161,-1267,-2801,-1780,-1207,397,1270,859,253,171,-30,-174,-725,-501,-1603,378,406,694,-53"
+        },
+        "near_gain": {
+          "lt": 0
+        },
+        "far_gain": {
+          "gt": 2
+        },
+        "secondary_cost": {
+          "lte": 2
+        }
+      }
+    },
+    {
+      "do": "paired_ramps",
+      "with": {
+        "aim_um": 100,
+        "hiss": false,
+        "register_hz": 1310
+      },
+      "expect": {
+        "pairs": {
+          "eq": 21
+        },
+        "direct_near_us": {
+          "eq": 1871
+        },
+        "direct_far_us": {
+          "eq": 755
+        },
+        "direct_lead_us": {
+          "eq": 1547
+        },
+        "near_us": {
+          "eq": 1860
+        },
+        "far_us": {
+          "eq": 512
+        },
+        "lead_us": {
+          "eq": 1599
+        },
+        "sign_errors": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        },
+        "near_errors_us": {
+          "eq": "1479,-1860,-2501,367,-2233,-4150,-5044,2,1819,1705,2995,-1022,-2592,-3283,-1568,-166,-183,447,-2217,-5214,-2147"
+        },
+        "far_errors_us": {
+          "eq": "232,964,167,-1233,-3115,-1713,-1187,399,1266,844,274,176,-52,-131,-697,-512,-1591,-162,461,744,-48"
+        },
+        "near_gain": {
+          "lt": 2
+        },
+        "far_gain": {
+          "gt": 2
+        },
+        "secondary_cost": {
+          "lte": 2
+        }
+      }
+    },
+    {
+      "do": "paired_ramps",
+      "with": {
+        "aim_um": 100,
+        "hiss": true,
+        "register_hz": 1310
+      },
+      "expect": {
+        "pairs": {
+          "eq": 21
+        },
+        "direct_near_us": {
+          "eq": 1607
+        },
+        "direct_far_us": {
+          "eq": 835
+        },
+        "direct_lead_us": {
+          "eq": 1599
+        },
+        "near_us": {
+          "eq": 1730
+        },
+        "far_us": {
+          "eq": 597
+        },
+        "lead_us": {
+          "eq": 1623
+        },
+        "sign_errors": {
+          "eq": 0
+        },
+        "register_misses": {
+          "eq": 0
+        },
+        "near_errors_us": {
+          "eq": "1357,-1156,-2311,404,-2370,-4300,-4621,-128,1846,1887,3083,-1128,-2558,-2854,-1730,-156,-135,497,-1490,-4339,-1722"
+        },
+        "far_errors_us": {
+          "eq": "212,958,136,-1219,-2978,-1636,-1167,388,1271,838,304,318,86,-123,-730,-507,-1620,-135,597,848,-26"
+        },
+        "near_gain": {
+          "lt": 0
+        },
+        "far_gain": {
+          "gt": 2
+        },
+        "secondary_cost": {
+          "lte": 2
+        }
+      }
+    }
+  ]
+}

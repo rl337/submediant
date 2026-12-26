@@ -150,6 +150,7 @@ def guide(stories):
              f"{len(stories)} executable stages cover specific behaviors from {len(linked)} of "
              f"{len(entries)} [historical entries](../requirements/stories/luthier2-experiments.md). "
              "Passing a stage establishes only its stated claim. Historical verdicts remain separate.", "",
+             "See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.", "",
              "Run `PYTHONPATH=src:tests python -m acceptance run` to exercise all stages. "
              "Append a stage ID to select one.", ""]
     for story in stories:

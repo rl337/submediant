@@ -11,6 +11,7 @@ from scipy.ndimage import gaussian_filter1d, median_filter
 from scipy.special import j1, jn_zeros, jv, struve
 
 from .component_model import RATE, integer, number, require
+from .wind_locking import TravelingBore
 from .wind_acoustics import AirProperties, WindAcousticsConfig
 
 
@@ -150,6 +151,7 @@ class SurfaceTravel:
 class AcousticModelConfig(WindAcousticsConfig):
     """Bind standalone models without changing equipment playback defaults."""
 
+    def get_traveling_bore_class(self): return TravelingBore
     def get_membrane_projection_class(self): return MembraneProjection
     def get_surface_travel_class(self): return SurfaceTravel
     def get_stationary_envelope_class(self): return StationaryEnvelope
@@ -158,6 +160,7 @@ class AcousticModelConfig(WindAcousticsConfig):
 
     def configure(self):
         super().configure()
+        self.register(TravelingBore, self.get_traveling_bore_class(), singleton=True)
         self.register(MembraneProjection, self.get_membrane_projection_class(), singleton=True)
         self.register(SurfaceTravel, self.get_surface_travel_class(), singleton=True)
         self.register(StationaryEnvelope, self.get_stationary_envelope_class(), singleton=True)

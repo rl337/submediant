@@ -6,8 +6,12 @@ from math import isfinite
 from numbers import Real
 
 from . import (air, attack, body, bow, contact, corpus, export, gesture, guitar, hammer,
-               keyboard, mechanical, pipe,
+               keyboard, mechanical, pipe, lag, locking, envelope, transit,
                percussion, playback, player, reference, room, strings, wind)
+from .transit import TransitActions
+from .envelope import EnvelopeActions
+from .locking import LockingActions
+from .lag import LagActions
 from .attack import AttackActions
 from .pipe import PipeActions
 from .contact import ContactActions
@@ -48,6 +52,10 @@ class Runner:
                  space: RoomActions, handling: StringActions, bodies: BodyActions,
                  gestures: GestureActions, kits: PercussionActions,
                  attacks: AttackActions, ducts: PipeActions, keyboards: KeyboardActions,
+                 flight: TransitActions,
+                 pressure: EnvelopeActions,
+                 feedback: LockingActions,
+                 timing: LagActions,
                  surfaces: ContactActions, recordings: CorpusActions, exports: ExportActions):
         self.domains = ((winds, wind.OBSERVATIONS), (limbs, player.OBSERVATIONS),
                         (studio, playback.OBSERVATIONS), (bridge, mechanical.OBSERVATIONS),
@@ -61,6 +69,10 @@ class Runner:
                         (surfaces, contact.OBSERVATIONS),
                         (recordings, corpus.OBSERVATIONS),
                         (keyboards, keyboard.OBSERVATIONS),
+                        (flight, transit.OBSERVATIONS),
+                        (pressure, envelope.OBSERVATIONS),
+                        (feedback, locking.OBSERVATIONS),
+                        (timing, lag.OBSERVATIONS),
                         (exports, export.OBSERVATIONS))
 
     def operation(self, step: Step):

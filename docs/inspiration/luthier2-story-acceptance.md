@@ -259,3 +259,47 @@ the author chooses each equipment view and the air simulation uses
 synthetic samples. These were corrected.
 All findings were accepted. Links from the authoring and acceptance skills
 lead to the shared review procedure.
+
+## Sixth migration and skill review
+
+From `7eb0afb`, eight stages add 42 steps for six entries. The
+[guide](../guides/luthier2-acceptance.md) now has 121 stages and 685 steps.
+Ten investigations still need a first stage. The separate
+[checklist](../guides/luthier2-partial-migrations.md) accounts for all 91
+represented entries. It distinguishes known gaps from work awaiting review
+and from reproduced decisions. The inventory test checks membership, links
+and box state. It cannot judge scientific completeness.
+
+### Measurements and scope
+
+The [wind fixtures](../../tests/fixtures/wind) contain local numerical
+measurements of [Pajupilli 066976b](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf)
+(Apache-2.0). The CSV reconstructs the pinned AIR02 probe rows. The four JSON
+files preserve the original [observation bytes](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70/src/submediant/data/luthier).
+The stages check SHA-256 before scoring. No fresh simulator or physical
+instrument recording was made. Protocols below identify inputs, rights,
+preparation, units and original decisions.
+
+| Investigation | Result on replay |
+|---|---|
+| [AIR02](luthier2-jet.md) | Fixed delay beats travel time, with 6.000 versus 7.201 ms median absolute error. The two hiss settings duplicate the rounded observations. |
+| [RE04](luthier2-envelope.md) | The pooled timing gain conceals an 83 µs regression at 6 mm. The 10 mm gain is 6732 µs. |
+| [RE05](luthier2-curvature.md) | Pressure timing fails against matched output calibration. Each group contains six errors in which edge sounds first. |
+| [P63a and P64a](luthier2-locking.md) | Four prescribed sine controls remain unchanged at the mouth. All 16 responsive cases resolve the round trip. The spectral peak check differs from the original detector. |
+| [XA20](luthier2-lag.md) | All 360 interpolated crossings lie inside their brackets. The 64 earlier phase-zero pairs match. |
+| [RE07](luthier2-lag-curve.md) | The changing delay misses three of four short-edge gates. All 168 signed primary errors are checked on held-out observations. |
+
+Fresh review exposed two false passes. Adding a second to one prediction
+could leave the RE05 median unchanged. The pressure stories now compare
+each signed error with the archived calculation. A standalone RE07 run
+could skip the analytical crossing controls. It now checks those controls
+and the measured brackets before scoring. Both substitutions have
+regression tests. Historical prerequisite gaps remain on the checklist.
+
+Reviewed the [user story](../../.cursor/skills/user-stories/SKILL.md),
+[acceptance](../../.cursor/skills/acceptance-tests/SKILL.md),
+[Luthier](../../.cursor/skills/luthier-modeling/SKILL.md) and
+[DI ownership](../../.cursor/skills/di-config-ownership/SKILL.md) guidance.
+Added checklist links to the three story and modeling workflows. Existing
+procedures cover independent evidence, substitutions and scoped conclusions.
+No behavioral skill change or isolated skill evaluation is claimed.

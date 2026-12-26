@@ -85,3 +85,5 @@ fixed pickup extent and a zero-shape bridge control. See the archived G01
 and G02 stories for replay with fresh output files. Verify modeler build, audit
 and fresh candidate playback. Distinguish bending loss and local energy
 transfer from body radiation. See [PMO-15](../../../docs/requirements/physical-modeler.md).
+
+[Luthier2 partial migration checklist](../../../docs/guides/luthier2-partial-migrations.md)

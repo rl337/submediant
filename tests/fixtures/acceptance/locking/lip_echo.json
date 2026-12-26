@@ -1,0 +1,56 @@
+{
+  "id": "taloneth_lip_echo",
+  "archive": "luthier2_locking",
+  "persona": "taloneth",
+  "title": "Measure the effect of a reflected pulse on the lips",
+  "description": "Taloneth wants to know whether a brass model could explain how a player settles on a pitch. For the instrument to guide the lips, a pressure wave must travel to the flared end and back, then affect the next wave the player sends. He changes the reflection while keeping the initial puff fixed and tries two lip tunings on straight and widening tubes. A response that arrives at the right time and follows the lip tuning gives him a reason to study longer notes.",
+  "implementation": "TravelingBore propagates a 1 Pa impulse in both directions through five sections. MouthResponse adds a damped oscillation at 160 or 240 Hz to the outgoing pressure. Vary the reflection from −0.8 to −0.4.",
+  "control": "Use the product of junction transmissions and the analytical damped sine response as independent references. Repeat the identical impulse with zero response gain. The echo must still arrive but cannot alter the prescribed outgoing wave.",
+  "validation": "Require both changes to begin at frame 60 or 80 at 24 kHz. Bound both eight-sample errors by 1e−10 Pa with zero-gain outgoing error above 0.09 Pa. This checks the P63a and P64a feedback path only. Sustained oscillation and pitch capture remain open.",
+  "sources": [
+    "src/submediant/wind_locking.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "pressure_echo",
+      "with": {"length_m": 0.43, "radii_mm": [6, 6, 6, 6, 6], "bells": [-0.8, -0.4], "launch_pa": 1.0, "gain": 0.45, "resonance_hz": 160.0, "decay": 0.12, "samples": 8},
+      "expect": {"arrival": {"eq": 60}, "response": {"eq": 60}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_error_pa": {"lte": 1e-10}, "serial_error_pa": {"gt": 0.09}}
+    },
+    {
+      "do": "pressure_echo",
+      "with": {"length_m": 0.43, "radii_mm": [6, 6, 6, 6, 6], "bells": [-0.8, -0.4], "launch_pa": 1.0, "gain": 0.45, "resonance_hz": 240.0, "decay": 0.12, "samples": 8},
+      "expect": {"arrival": {"eq": 60}, "response": {"eq": 60}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_error_pa": {"lte": 1e-10}, "serial_error_pa": {"gt": 0.09}}
+    },
+    {
+      "do": "pressure_echo",
+      "with": {"length_m": 0.43, "radii_mm": [6, 6.75, 7.5, 8.25, 9], "bells": [-0.8, -0.4], "launch_pa": 1.0, "gain": 0.45, "resonance_hz": 160.0, "decay": 0.12, "samples": 8},
+      "expect": {"arrival": {"eq": 60}, "response": {"eq": 60}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_error_pa": {"lte": 1e-10}, "serial_error_pa": {"gt": 0.09}}
+    },
+    {
+      "do": "pressure_echo",
+      "with": {"length_m": 0.43, "radii_mm": [6, 6.75, 7.5, 8.25, 9], "bells": [-0.8, -0.4], "launch_pa": 1.0, "gain": 0.45, "resonance_hz": 240.0, "decay": 0.12, "samples": 8},
+      "expect": {"arrival": {"eq": 60}, "response": {"eq": 60}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_error_pa": {"lte": 1e-10}, "serial_error_pa": {"gt": 0.09}}
+    },
+    {
+      "do": "pressure_echo",
+      "with": {"length_m": 0.5733333333333334, "radii_mm": [6, 6, 6, 6, 6], "bells": [-0.8, -0.4], "launch_pa": 1.0, "gain": 0.45, "resonance_hz": 160.0, "decay": 0.12, "samples": 8},
+      "expect": {"arrival": {"eq": 80}, "response": {"eq": 80}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_error_pa": {"lte": 1e-10}, "serial_error_pa": {"gt": 0.09}}
+    },
+    {
+      "do": "pressure_echo",
+      "with": {"length_m": 0.5733333333333334, "radii_mm": [6, 6, 6, 6, 6], "bells": [-0.8, -0.4], "launch_pa": 1.0, "gain": 0.45, "resonance_hz": 240.0, "decay": 0.12, "samples": 8},
+      "expect": {"arrival": {"eq": 80}, "response": {"eq": 80}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_error_pa": {"lte": 1e-10}, "serial_error_pa": {"gt": 0.09}}
+    },
+    {
+      "do": "pressure_echo",
+      "with": {"length_m": 0.5733333333333334, "radii_mm": [6, 6.75, 7.5, 8.25, 9], "bells": [-0.8, -0.4], "launch_pa": 1.0, "gain": 0.45, "resonance_hz": 160.0, "decay": 0.12, "samples": 8},
+      "expect": {"arrival": {"eq": 80}, "response": {"eq": 80}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_error_pa": {"lte": 1e-10}, "serial_error_pa": {"gt": 0.09}}
+    },
+    {
+      "do": "pressure_echo",
+      "with": {"length_m": 0.5733333333333334, "radii_mm": [6, 6.75, 7.5, 8.25, 9], "bells": [-0.8, -0.4], "launch_pa": 1.0, "gain": 0.45, "resonance_hz": 240.0, "decay": 0.12, "samples": 8},
+      "expect": {"arrival": {"eq": 80}, "response": {"eq": 80}, "incoming_error_pa": {"lte": 1e-10}, "outgoing_error_pa": {"lte": 1e-10}, "serial_error_pa": {"gt": 0.09}}
+    }
+  ]
+}

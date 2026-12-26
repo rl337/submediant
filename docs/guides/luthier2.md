@@ -6,6 +6,29 @@ The standard equipment and candidate configs retain their original bindings.
 The [research log](../inspiration/luthier2-experiments.md) records the source
 reviews, hypotheses, measurements, limitations and negative findings.
 
+Use the [partial migration checklist](luthier2-partial-migrations.md)
+to distinguish a first executable stage from a complete protocol replay.
+
+## Wind timing and feedback
+
+The standalone [flute timing](../../src/submediant/wind_acoustics.py)
+providers use millimetres, metres per second and milliseconds.
+`get_jet_transit` supplies the convection fraction, initially 0.175.
+[WindEnvelope](../../src/submediant/wind_envelope.py) compares pressure
+growth with calibrated ramp curves. [EnergyCrossing and RampCurve](../../src/submediant/wind_lag.py)
+resolve adjacent sample times and fit pressure and sound lags in pairs.
+Their [Pajupilli](../inspiration/luthier2-sources.md#pajupilli) reference
+is a pinned set of [numerical observations](../../tests/fixtures/wind)
+from simulator `066976b` (Apache-2.0). See the
+[replay and validation notes](../inspiration/luthier2-story-acceptance.md#sixth-migration-and-skill-review).
+
+[TravelingBore](../../src/submediant/wind_locking.py) propagates waves in
+both directions through unvented cylinders with integral sample delays.
+[Virtual Trumpet and Raul Pulsar Ortiz’s synthesizer](../inspiration/luthier2-locking.md)
+motivated comparing a prescribed drive against a pressure-responsive mouth.
+This observes feedback at 24 kHz. It does not establish sustained pitch
+locking or change any equipment default.
+
 ## Which config to use
 
 | Purpose | Composition root | Resolved types |
@@ -13,7 +36,8 @@ reviews, hypotheses, measurements, limitations and negative findings.
 | Signal comparison | LuthierConfig | LuthierComparison |
 | Dry reference audio | ReferenceVoiceConfig | ReferenceVoices, GrooveProbe |
 | Wind mechanics | WindAcousticsConfig | BoreSolver, ReedSolver, JetQuadrature |
-| Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope |
+| Flute timing | WindAcousticsConfig | JetClock, JetTransit, WindEnvelope, EnergyCrossing, RampCurve |
+| Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope, TravelingBore |
 | Player motion | PlayerReachConfig | LimbPlanner, StraightReach |
 | Compact bar playback | CompactBarsConfig | XylophoneKernelProvider |
 | Short plate blocks | ShortPlateConfig | AcousticPreparation |

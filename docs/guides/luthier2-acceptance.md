@@ -2,7 +2,9 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-113 executable stages cover specific behaviors from 85 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+121 executable stages cover specific behaviors from 91 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+
+See the [partial migration checklist](luthier2-partial-migrations.md) for remaining checks within represented entries.
 
 Run `PYTHONPATH=src:tests python -m acceptance run` to exercise all stages. Append a stage ID to select one.
 
@@ -686,6 +688,46 @@ Reject both cross-role duplicates and the reserved read with the specified error
 
 **Control** — Allow a renamed duplicate inside training. Reversing the samples preserves the amplitude histogram but changes the digest. Its declared prior exposure must survive.
 
+## Test a pressure forecast on unfamiliar flute breaths
+
+Taloneth · [`taloneth_breath_curve`](../../tests/fixtures/acceptance/envelope/taloneth_breath_curve.json) · [RE05 — Predict onset on an unseen breath ramp](../inspiration/luthier2-curvature.md) · `luthier2_curvature`
+
+### Description
+
+Taloneth is evaluating whether a flute player needs extra pressure measurements to plan a reliable entrance. A simpler method could predict the start of a note from the sound of previous breaths alone. Using a simulated flute, he trains both methods on the same five breath speeds and compares them on new, unevenly disturbed breaths. He checks which distance from the blowing edge makes the note sound first, since getting that order wrong could make a player adjust in the wrong direction.
+
+### Implementation
+
+WindEnvelope.curved interpolates the early pressure crossing and growth separately, adding the median delay to audible onset. Use five RE04 training ramps at seed 17. Score 18 new paired Pajupilli RE05 attacks per hiss and aim setting at 6 and 10 mm. JetAperture checks nominal aim.
+
+[`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Reproduce the refutation. Match published median absolute errors to the nearest microsecond from 1 ms bins. The candidate misses the 2 ms near, 1 ms far and 2 ms lead limits in every group. It reverses six of 18 orders while output timing reverses none. Require no ties or half-octave misses at 1310 Hz. This checks historical scalar observations, excluding new simulator captures and human trials. Require finite forecasts and match every signed prediction minus onset in seed then ramp order at both edges, rounded to microseconds against the archived dec7828 predictor.
+
+**Control** — Compare against WindEnvelope.curve on sound onset alone with the same five ramps, and WindEnvelope.linear using the two endpoint pressure rises. Check signed lead against paired recorded times. Only the commanded ramp enters prediction after calibration.
+
+## Check whether a flute timing improvement holds at both blowing distances
+
+Taloneth · [`taloneth_pressure_growth`](../../tests/fixtures/acceptance/envelope/taloneth_pressure_growth.json) · [RE04 — Use early pressure to forecast onset](../inspiration/luthier2-envelope.md) · `luthier2_envelope`
+
+### Description
+
+Taloneth is helping a flutist judge how early to start blowing so a note lands on the beat. A shorter gap between the lips and the flute’s edge can change when the air starts to vibrate. He uses the pressure rise from two practice breaths to predict when a note will sound for other breaths in a flute simulation. He checks each gap separately because a better average could hide a worse prediction for the way the player holds the flute.
+
+### Implementation
+
+WindEnvelope.linear interpolates pressure crossings from seed 17 at 8 and 60 ms. Compare 6 and 10 mm edges against pinned Pajupilli RE04 observations at 48 kHz and 500 Pa. JetAperture checks nominal aim. Each pair shares a ramp and seed.
+
+[`wind_envelope.py`](../../src/submediant/wind_envelope.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Match published median absolute errors rounded to microseconds from 1 ms bins. Each hiss and aim group must gain over 1 ms overall, with six correct orders and no ties or half-octave misses at the fixed 1310 Hz reference. Retain the 83 µs regression at 6 mm and 6732 µs improvement at 10 mm. This replays timing from archived observations without rerunning the simulator or excitation prerequisites. Require finite forecasts and match every signed prediction minus onset in seed then ramp order at both edges, rounded to microseconds against the archived dec7828 predictor.
+
+**Control** — WindEnvelope.integrated and JetTransit replay the RE01 proxy at convection fraction 0.175. Its AIR02 calibration is a 20 ms ramp, 8 mm gap, speed 16.72064526 m/s and onset at 24 ms. Neither predictor receives held pressure or sound onset.
+
 ## Keep the sign and scale of a bar pickup
 
 Taloneth · [`taloneth_bar_export`](../../tests/fixtures/acceptance/export/taloneth_bar_export.json) · [XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument](../inspiration/luthier2-playback-coverage.md) · `luthier2_playback_coverage`
@@ -1305,6 +1347,106 @@ Render the same 600-frame strike at velocity 0.3 on fresh C5 actions with sympat
 Require 27599 samples and both peaks above 0.01. Peak absolute difference must exceed 0.01 with the pedal held at frame 600 and equal zero otherwise. Only the binary soft shift is tested.
 
 **Control** — The down frame is included and the up frame excluded. Late engagement cannot change a sounding strike. A blanket gain applied to every take with pedal events would change the late and released controls.
+
+## Measure when a flute's pressure and sound reach the same fraction of their final levels
+
+Taloneth · [`taloneth_pressure_lag`](../../tests/fixtures/acceptance/lag/crossings.json) · [XA20 — Measure the lag between pressure and output crossings](../inspiration/luthier2-lag.md) · `luthier2_lag`
+
+### Description
+
+Taloneth is checking whether pressure inside a virtual flute can tell a player when a note will be heard. A hiss at the blowing edge can make the recording sound early, and measuring only once a millisecond can miss a change between readings. He compares the pressure and sound with and without that hiss at three strengths. By moving the measurement windows and estimating the crossing between samples, he can tell which differences survive a finer reading before advising the player on timing.
+
+### Implementation
+
+EnergyCrossing interpolates adjacent energy residuals around the first persistent crossing in a scan of 48 window offsets. Pinned Pajupilli observations contain the weakest of three consecutive 1 ms windows relative to thresholds at 5%, 10% and 20% of late RMS. Compare pressure, output and output with direct edge hiss at 48 kHz.
+
+[`wind_lag.py`](../../src/submediant/wind_lag.py)
+
+### Validation
+
+Require error within 0.01 frame on analytical crossings and rounded error of at least 0.25 frame. All 360 estimates must fall inside their brackets, eliminating the original summed distance of 17446 frames. Match the largest pressure phase spread, hiss shift and near and far dry lag ranges to the nearest microsecond. XA20 measures threshold timing in existing observations. Negative lag cannot establish physical travel time.
+
+**Control** — Use exponential energy growing by 0.02 log units per frame at three known offsets. Rounding can stay inside the bracket while missing the correct time. Match the 64 original pressure and output pairs at 10% and require unchanged pressure and nonzero sound differences under added hiss.
+
+## Decide whether changing the delay improves flute entrances
+
+Taloneth · [`taloneth_variable_lag`](../../tests/fixtures/acceptance/lag/variable_lag.json) · [RE07 — Allow the pressure-to-sound lag to vary](../inspiration/luthier2-lag-curve.md) · `luthier2_lag_curve`
+
+### Description
+
+Taloneth is deciding how a virtual flutist should time a breath to land a note on the beat. Pressure inside the flute and sound outside can reach a chosen strength at different times. He uses earlier breaths to predict that delay as the time taken to build up each breath changes, then compares the predicted entrances with a simpler estimate based on sound alone. He checks new breaths at two distances from the blowing edge, with and without added hiss. He needs to know where the extra calculation makes timing worse before relying on it in a performance.
+
+### Implementation
+
+EnergyCrossing reads pinned Pajupilli observations at 48 kHz. RampCurve uses WindEnvelope to interpolate median pressure times and paired delays separately at 5%, 10% and 20% strength. Train on five ramps for seeds 17 and 29. Predict all seven new ramps before scoring seeds 131, 167 and 211.
+
+[`wind_lag.py`](../../src/submediant/wind_lag.py) · [`wind_envelope.py`](../../src/submediant/wind_envelope.py)
+
+### Validation
+
+Preserve the RE07 refutation. In each group match all 21 pairs and median errors to the nearest microsecond. At 10 mm require over two frames of improvement. At 6 mm only centered aim without hiss clears two frames. Both hiss groups regress. Allow at most two frames of extra pooled 5% and 20% error per edge. Require no lead sign errors beyond two-frame ties and no half-octave misses at 1310 Hz. This replays scalar observations, without claiming new captures.
+
+**Control** — First check three analytical crossing offsets within 0.01 frame and all 360 measured brackets, including 64 matches to the earlier pressure and output readings. Compare direct shape-preserving interpolation of output medians with the changing lag. Freeze signed 10% prediction errors in microseconds from the historical solver at dec7828, ordered by seed then ramp duration. Positive errors are late. Check both the 6 mm and 10 mm edge and their signed difference.
+
+## Recognize a pitch imposed by the player
+
+Taloneth · [`taloneth_imposed_pitch`](../../tests/fixtures/acceptance/locking/imposed_pitch.json) · [P63a, P64a — Find the source of pitch locking](../inspiration/luthier2-locking.md) · `luthier2_locking`
+
+### Description
+
+Taloneth is evaluating a virtual brass instrument that seems to hold a steady note. A player programmed to vibrate at exactly the right pitch could make even a poorly tuned tube look convincing. He sends the same pure tone down two tube lengths and changes how strongly the far end reflects it. He checks whether the returning wave changes while the player keeps sending the same tone. If so, hearing the intended pitch alone cannot tell him that the instrument helped the player hold it.
+
+### Implementation
+
+TravelingBore sends a prescribed 200 Hz sine through five equal cylinders at 24 kHz. Compare incoming and outgoing pressure at the mouth over 40 ms with two bell reflections, two lengths and two pressure levels.
+
+[`wind_locking.py`](../../src/submediant/wind_locking.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require the dominant outgoing spectral bin at 200 Hz, the first incoming change at frame 61 or 81 and errors no greater than 1e−10 Pa for the drive, first returning wave and outgoing difference. This P63a control uses a spectrum in place of the archived register classifier.
+
+**Control** — The return should be the delayed drive scaled by the reflection change. The initial sine sample is zero, so the first changed pressure occurs one frame after the round trip. Check the drive against the input as well as against its paired take.
+
+## Measure the effect of a reflected pulse on the lips
+
+Taloneth · [`taloneth_lip_echo`](../../tests/fixtures/acceptance/locking/lip_echo.json) · [P63a, P64a — Find the source of pitch locking](../inspiration/luthier2-locking.md) · `luthier2_locking`
+
+### Description
+
+Taloneth wants to know whether a brass model could explain how a player settles on a pitch. For the instrument to guide the lips, a pressure wave must travel to the flared end and back, then affect the next wave the player sends. He changes the reflection while keeping the initial puff fixed and tries two lip tunings on straight and widening tubes. A response that arrives at the right time and follows the lip tuning gives him a reason to study longer notes.
+
+### Implementation
+
+TravelingBore propagates a 1 Pa impulse in both directions through five sections. MouthResponse adds a damped oscillation at 160 or 240 Hz to the outgoing pressure. Vary the reflection from −0.8 to −0.4.
+
+[`wind_locking.py`](../../src/submediant/wind_locking.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require both changes to begin at frame 60 or 80 at 24 kHz. Bound both eight-sample errors by 1e−10 Pa with zero-gain outgoing error above 0.09 Pa. This checks the P63a and P64a feedback path only. Sustained oscillation and pitch capture remain open.
+
+**Control** — Use the product of junction transmissions and the analytical damped sine response as independent references. Repeat the identical impulse with zero response gain. The echo must still arrive but cannot alter the prescribed outgoing wave.
+
+## Check whether a reflected wave drives a reed
+
+Taloneth · [`taloneth_reed_echo`](../../tests/fixtures/acceptance/locking/reed_echo.json) · [P63a, P64a — Find the source of pitch locking](../inspiration/luthier2-locking.md) · `luthier2_locking`
+
+### Description
+
+Taloneth needs to tell whether a change in the shape of a woodwind tube can influence the reed at the player’s mouth. A model that lets sound travel only from the reed toward the bell would miss part of what the player feels. He sends a short pulse through straight and widening tubes, changes the reflection at the bell and tries two reed sensitivities. He checks whether the returning pressure changes what the reed sends back, so he can judge whether the model includes this interaction.
+
+### Implementation
+
+TravelingBore uses five cylindrical sections and a 1 Pa impulse. MouthResponse transfers either 25% or 55% of incoming pressure to the outgoing wave. Compare bell reflections of −0.8 and −0.4.
+
+[`wind_locking.py`](../../src/submediant/wind_locking.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require first incoming and outgoing changes at frame 60 or 80 at 24 kHz, both eight-sample errors at most 1e−10 Pa and insensitive reed error above 0.09 Pa. P64a uses linear gains and excludes nonlinear reed closure or sustained notes.
+
+**Control** — Multiply the round-trip transmission fractions calculated from neighboring cross-sectional areas. The first returned difference must equal this product times 0.4 Pa. Compare against the same launch with a reed insensitive to the return.
 
 ## Preserve pitch and reversible coupling across registers
 
@@ -2166,6 +2308,26 @@ At 24 kHz, all 320 cosine transitions must cover both endpoints monotonically an
 
 **Control** — Use the abrupt difference at each start and the per-group counts frozen by the CORE05 comparison at dec7828. A constant endpoint or unchanged abrupt switch cannot improve the worst step.
 
+## Check whether a longer air path delays a flute entrance
+
+Taloneth · [`taloneth_flute_travel`](../../tests/fixtures/acceptance/transit/flute_travel.json) · [AIR02 — Predict the first sound after a breath](../inspiration/luthier2-jet.md) · `luthier2_jet`
+
+### Description
+
+Taloneth is checking when a virtual flute will sound after a player begins blowing. A musician needs that delay to place the first note on the beat. It seems reasonable to allow more time for air to cross a wider gap between the lips and the flute edge. He sets the timing from one breath and compares that rule with a fixed delay on six other breaths, with and without added hiss. He checks which rule comes closer and whether the wider gap actually makes the note start later.
+
+### Implementation
+
+JetClock uses half the pressure rise time plus an offset and the travel time from JetTransit. Set the offset on the 20 ms, 8 mm observation alone. Read each independently labeled hiss setting from the pinned Pajupilli observations. The measured speed at half pressure is an input.
+
+[`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+In each group require six held attacks, three earlier long-gap observations against zero predicted and no pitch errors over half an octave. Check the offset and every absolute timing error rounded to microseconds. Preserve the AIR02 refutation. Median error increases from 6.000 to 7.201 ms instead of falling by over 1 ms. The two hiss settings have identical rounded observations and do not double the independent sample count.
+
+**Control** — Keep the calibration pitch and a constant 14 ms offset for the fixed prediction. The recorded onset order at 6 and 10 mm checks the sign of the travel effect independently of the pooled error.
+
 ## Measure the effect of sealing the middle hole
 
 Taloneth · [`taloneth_fingered_bore`](../../tests/fixtures/acceptance/wind/fingered_bore.json) · [AIR01 — Change fingering without rescaling the tube](../inspiration/luthier2-holes.md) · `luthier2_holes`
@@ -2268,17 +2430,11 @@ WIND01 predicts three strict peaks between 20 and 1100 Hz. Check all peak bins a
 
 ## Archive entries awaiting a first stage
 
-- [ ] [AIR02 — Predict the first sound after a breath](../inspiration/luthier2-jet.md) · `luthier2_jet`
 - [ ] [AIR08 — Share rotating tone sources](../inspiration/luthier2-wheel.md) · `luthier2_wheel`
 - [ ] [HIT08 — Let two cymbal rims collide](../inspiration/luthier2-hats.md) · `luthier2_hats`
 - [ ] [AIR09 — Keep feedback stable across audio blocks](../inspiration/luthier2-feedback.md) · `luthier2_feedback`
 - [ ] [MOVE05 — Check the stick after the first hit](../inspiration/luthier2-rebound.md) · `luthier2_rebound`
-- [ ] [RE04 — Use early pressure to forecast onset](../inspiration/luthier2-envelope.md) · `luthier2_envelope`
-- [ ] [P63a, P64a — Find the source of pitch locking](../inspiration/luthier2-locking.md) · `luthier2_locking`
-- [ ] [RE05 — Predict onset on an unseen breath ramp](../inspiration/luthier2-curvature.md) · `luthier2_curvature`
 - [ ] [MOVE04 MOVE06 MOVE07 — Check clearance along an entire stroke](../inspiration/luthier2-stroke.md) · `luthier2_stroke`
-- [ ] [XA20 — Measure the lag between pressure and output crossings](../inspiration/luthier2-lag.md) · `luthier2_lag`
-- [ ] [RE07 — Allow the pressure-to-sound lag to vary](../inspiration/luthier2-lag-curve.md) · `luthier2_lag_curve`
 - [ ] [RE09 — Forecast hiss on new attacks](../inspiration/luthier2-hiss.md) · `luthier2_hiss`
 - [ ] [XA22 — Forecast a clean onset before adding hiss](../inspiration/luthier2-dry-onset.md) · `luthier2_dry_onset`
 - [ ] [RE12 — Avoid fitting the noise seed](../inspiration/luthier2-dry-onset.md) · `luthier2_seed_clock`
