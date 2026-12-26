@@ -131,6 +131,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
+**Batch 19.** [XS03](luthier2-pluck-transfer.md) recovered five missing harmonics from two synthetic pluck positions. Mode 20 remained a node of both. [P03c](luthier2-string-release.md) separated course and pedal identity from landing and unloading in analytic controls with amplitude errors under 4e-15. The same report refutes XS04 at its declared threshold. The modeled board and nail changed onset centroid by only 0.017 and 0.041 Hz on the specified attacks. These numerical controls leave measured release spectra open.
+
 ### Pajupilli
 
 [Repository](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) · [Source](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1407)
@@ -200,6 +202,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **[Batch 15](luthier2-bore-waves.md).** XA26 used the grid convention to test known pulses. False return exceeded 0.005 Pa on a narrow pulse. Require RE32 before the next intact forecast.
 
 **[Guitar hand position](luthier2-saddle-distance.md).** REF23 verified distance conversion and detected the high-fret clamp. In RE28 the fixed 130 mm hand position reduced spectral shape error on all eight notes, but only two met the matched dry and fixed-filter gates. Separate pickup and body responses under independent excitation.
+
+**Batch 19.** [P04a](luthier2-pluck-transfer.md) separated static pick, tension and gap effects from signed load in eight reversals. [XK08](luthier2-tine-response.md) ran the isolated [tine rotations and bar](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/tinepiano.cc#L715) directly. The one-way bar changed projected beat depth by at least 5.50 dB with identical intrinsic axes. [XK09](luthier2-pickup-observations.md) changed current H2/H1 by a factor of 2.082 through slot half-width in a numerical pickup. The shared linear RC bar preserved superposition.
 
 ### DustyTable
 
@@ -275,6 +279,8 @@ GRAME’s physical modeling libraries describe directional wave ports and a pluc
 * Starting with a triangle skips force buildup and reaction on the pick. A moving bow point also needs both segment delays to change while their sum and filter phase stay controlled.
 
 **Next check.** Keep traveling waves separate from the observation tap. Compare Leonard and Michon’s [pluck interaction](https://github.com/grame-cncm/faustlibraries/blob/ed5bc32ef5f6eae360805c9bf92357457cb77a52/mi.lib#L504) with an imposed force. Convert sample-dependent coefficients before comparing rates.
+
+**Batch 19.** [P09a](luthier2-string-release.md) matched signed pick reactions to within 3e-17 and counted exact geometric returns at three bow positions for a fixed 240-sample round trip. These are analytic controls without a Faust runtime.
 
 ### ddsp-piano
 
@@ -474,7 +480,9 @@ An effects collection with a scanner vibrato model using weighted taps and chann
 
 **Next check.** Track scanner tap weights and channel phase separately from rotor speed and mechanical reed motion.
 
-**[Batch 15](luthier2-circuits.md).** NF23 matched both scanner channels at 14 nodes. P23a still needs the independent rotor comparison.
+**[Batch 15](luthier2-circuits.md).** NF23 matched both scanner channels at 14 nodes.
+
+**Batch 19.** [P23a](luthier2-pickup-observations.md) combined BYOD scanner position and channel checks with independent hypothetical free-field rotor snapshots. Peak error was 3.27e-7. The rotor belongs to the control only.
 
 ### WaveDigitalFilters
 
@@ -590,6 +598,8 @@ A six-string Rust engine by puchinya, found through GitHub search. During a slid
 
 **Next check.** Run the same five-semitone trajectory as a slide and as a bend, then subdivide the slide into linked segments. Require five interior threshold events for either slide representation and zero for the bend. With tap and squeak muted, compare high-partial energy against the loss-disabled control at each crossing.
 
+**Batch 19.** [IR30](luthier2-string-release.md) checked two release speeds against the pinned Rust host on a wound sixth string. Both decay caps matched within 10 ns and both runs placed the fret crown on samples 255 through 321 at 48 kHz.
+
 ### GayageumSynth
 
 [Repository](https://github.com/dhilowitz/GayageumSynth/tree/3f7348eb65966b17d1c027560c90a3ae0c49e02e) · [Source](https://github.com/dhilowitz/GayageumSynth/blob/3f7348eb65966b17d1c027560c90a3ae0c49e02e/Source/GayageumString.cpp#L50-L99) · [Decay compensation](https://github.com/dhilowitz/GayageumSynth/blob/3f7348eb65966b17d1c027560c90a3ae0c49e02e/Source/GayageumString.cpp#L107-L135) · [Loop](https://github.com/dhilowitz/GayageumSynth/blob/3f7348eb65966b17d1c027560c90a3ae0c49e02e/Source/GayageumString.cpp#L208-L231)
@@ -602,6 +612,8 @@ David Hilowitz’s JUCE model of the twelve-string Korean gayageum, found throug
 * A modal T60 is specified in seconds. Porting that parameter to a delay loop requires measuring total round-trip attenuation at the actual pitch.
 
 **Next check.** Set three otherwise identical strings one octave apart with the same target T60. Compare fundamental decay before and after correcting for total loop gain. Reject equal-decay behavior if any fitted T60 misses the target by over 5%. Separately move only the middle bridge during ring-down and verify phase continuity and unchanged neighbors with coupling off.
+
+**Batch 19.** [IR31](luthier2-pluck-transfer.md) ran the pinned string class directly with a triangular pluck and fixed damping. Both the 0.55 m bridge setting and held 0.72 m setting gave relative tail waveform errors under 0.003%. This leaves plugin behavior and adjacent strings outside the comparison.
 
 ### Yaybahar
 
@@ -673,6 +685,8 @@ This Rhodes model estimates a magnetic pickup from a decaying fundamental and it
 
 **Next check.** Drive an independent magnetic field calculation with one prescribed decaying mode at three amplitudes. Fit two, then compare the five harmonic levels on the third with a linear pickup at fixed gain. Reject the nonlinear fit if it fails to reduce held-out log-magnitude error.
 
+**Batch 19.** [P36a and P36b](luthier2-tine-response.md) tested the two gain separations on isolated Pajupilli flux observations. Two fixed-amplitude cycles predicted a third within 0.1 dB across five harmonics. Matching each key at one strike still left 0.645–3.70 dB of linear strike error. Recorded decays and the original fitting pipeline remain untested.
+
 ### Tines
 
 [Repository](https://github.com/BenFordTytherington/Tines/tree/32449a40061f60935b2ecb00238d7e73c1964e40) · [Source](https://github.com/BenFordTytherington/Tines/blob/32449a40061f60935b2ecb00238d7e73c1964e40/src-tauri/src/sources.rs#L256) · [Feedback loop](https://github.com/BenFordTytherington/Tines/blob/32449a40061f60935b2ecb00238d7e73c1964e40/src-tauri/src/dsp/delay_line.rs#L31)
@@ -684,6 +698,8 @@ BenFordTytherington's Rust project offers a Karplus–Strong loop. The name alon
 * The [stiff string scale](../../src/submediant/guitar_scale.py) provides modal pitch targets. A low-cost delay realization still needs to distinguish interpolation loss and low-pass phase delay from the intended material losses and pitch.
 
 **Next check.** Sweep fractional delay over one sample at 24 and 44.1 kHz. Compare a period-only tuning rule with one corrected for loop phase. Reject the correction if worst-case fundamental error in cents fails to fall at either rate. Measure decay separately.
+
+**Batch 19.** [P37a](luthier2-tine-response.md) measured both stages of a reduced loop. Fractional taps lost up to 0.395 dB per pass and the feedback filter added 0.839–0.874 sample of delay. Solving for both phases closed the target cycle within 0.001 equivalent cent at both rates. Full decay, transient pitch and Rust engine parity remain open.
 
 ### synxylo
 
@@ -1371,6 +1387,8 @@ The electric grand describes short strings without a soundboard and cites longit
 **[Batch 18](luthier2-piano-partials.md).** IR80 stays open. The pinned [electric grand engine](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/native/instruments/grand/grand-engine.cpp#L336-L340) senses bridge force through a piezo with no pickup clearance control. P80b instead held horizontal sensitivity at 0.37 on keys 60 and 84. The vertical and longitudinal contributions plus the scaled horizontal force reproduced the pre-pan signal exactly. Omitting horizontal force missed by more than 3.76% relative L2 on both keys.
 
 **Next check.** Require an actual clearance control on a short-string host for IR80. Keep the tine pickup and electric grand force sensor separate.
+
+**Batch 19.** [P80a](luthier2-pickup-observations.md) narrowed the clearance of a hypothetical inverse-gap sensor at unchanged wire work and raised the second harmonic by a factor of 4.55. The actual forte piezo has no such setting. IR80 remains open.
 
 ### bBpiano
 
