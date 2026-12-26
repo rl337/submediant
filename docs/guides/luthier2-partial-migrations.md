@@ -21,42 +21,94 @@ inventory. A reviewer judges the scope.
 
 ## Order for the remaining comparisons
 
-Start with the mechanisms that several later comparisons need. Keep the
-evidence for each investigation in its own row.
+The 23 partial investigations after migration batch 11 are split into
+three batches. The counts below describe the initial assignments. Each
+checkbox tracks one archive entry, which may cover several experiments.
+Move completed rows to **Reviewed** and leave blocked rows in their batch
+with the missing input or measurement named.
 
-1. Check the remaining playback edits across instruments before measuring
-   warmed latency and precision in CORE08–11. A successful render alone
-   cannot qualify the timing budget.
-2. For REF12–16, verify identities and split membership before scoring.
-   When private captures are missing, retain the partial result and record
-   what must be recovered. Synthetic replacements establish harness behavior
-   only.
+| Migration batch | Initial entries | Work that can run in parallel |
+|---|---:|---|
+| [12](#batch-12) | 9 | Playback coverage, mechanical probes, string contact and picking |
+| [13](#batch-13) | 8 | Reed airflow, moving wind boundaries, percussion coupling and limb motion |
+| [14](#batch-14) | 6 | Archive identity, legacy splits, flute boundaries and external controls |
+
+Start the reference inventory while batch 12 runs. The batch 11 workspace
+had the [R01 archive](../inspiration/luthier2-archive.md) with the published
+ZIP digest and a Pajupilli checkout at `066976b`. Recheck both on a new
+machine. The ZIP digest alone does not verify the payloads or piano tables.
+Keep private captures outside Git.
+
+For each batch, give parallel workers separate comparisons and merge shared
+DI registrations centrally. Preserve the original failed cases alongside
+each retest. Check the story and acceptance skills, regenerate the guide,
+run the acceptance suite and verify CI on the pushed revision.
 
 ## Partial
 
-- [ ] `luthier2_clearance` · [AIR06 — Account for flow around a reed](../inspiration/luthier2-clearance.md) · [taloneth_air_clearance](../../tests/fixtures/acceptance/air/air_clearance.json) — Static flow uses supplied areas. Reproduce the coupled bend and onset observations.
-- [ ] `luthier2_supply` · [AIR05 — Share a finite air supply](../inspiration/luthier2-supply.md) · [taloneth_supply_drop](../../tests/fixtures/acceptance/pipe/supply_drop.json) — Outlet flow uses supplied pressure drops. Predict supply sag and recovery under shared demand.
-- [ ] `luthier2_shear` · [STR06 — Distinguish slip along the bow ribbon](../inspiration/luthier2-shear.md) · [taloneth_bow_edges](../../tests/fixtures/acceptance/gesture/bow_edges.json) — Independent local probes reach traction limits. Test shear between moving bands and the original friction control.
-- [ ] `luthier2_crash` · [HIT09 — Distinguish delayed modal transfer from numerical drift](../inspiration/luthier2-crash.md) · [taloneth_plate_transfer](../../tests/fixtures/acceptance/body/plate_transfer.json) — Independent plate modes establish the baseline. Test delayed transfer against the archived nonlinear rise.
-- [ ] `luthier2_snare` · [HIT07 — Hear a snare respond to a nearby tom](../inspiration/luthier2-snare.md) · [taloneth_wire_isolation](../../tests/fixtures/acceptance/percussion/taloneth_wire_isolation.json) — The disconnected tom and active wire controls pass. Measure passive energy transfer to the snare.
-- [ ] `luthier2_slide` · [P30a/b — Hear each crossed fret once](../inspiration/luthier2-slide.md) · [taloneth_cedar_slide_motion](../../tests/fixtures/acceptance/strings/cedar_slide_motion.json) — Native slide transitions run. Reproduce the position-dependent interior loss measurements.
-- [ ] `luthier2_trombone` · [WIND03, P13a, P54b, XA08 — Move a slide through a pressure transient](../inspiration/luthier2-trombone.md) · [taloneth_air_area_step](../../tests/fixtures/acceptance/air/air_area_step.json) — The stationary junction sees one incident wave. Test opposing waves and moving-slide cases.
-- [ ] `luthier2_coordination` · [MOVE08 MOVE11 MOVE25 P45a — Damp one drum while playing another](../inspiration/luthier2-coordination.md) · [taloneth_pedal_transfer](../../tests/fixtures/acceptance/percussion/taloneth_pedal_transfer.json) — The linked pedal schedule is checked. Restore the modal damping and joint timing comparisons.
-- [ ] `luthier2_strum` · [MOVE13 MOVE14 — Separate pick position from pick recovery](../inspiration/luthier2-strum.md) · [taloneth_moving_pick](../../tests/fixtures/acceptance/gesture/moving_pick.json) — Pluck nodes follow supplied positions. Restore equal-work scaling and pick recovery.
-- [ ] `luthier2_wind_gesture` · [MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath](../inspiration/luthier2-wind-gesture.md) · [taloneth_pad_order](../../tests/fixtures/acceptance/pipe/pad_order.json), [taloneth_slide_travel](../../tests/fixtures/acceptance/pipe/slide_travel.json) — Static finger and slide positions run. Measure moving boundaries and breath coordination through each transition.
-- [ ] `luthier2_legato` · [MOVE16 XS05 — Join notes without repicking](../inspiration/luthier2-legato.md) · [taloneth_cedar_linked_attack](../../tests/fixtures/acceptance/strings/cedar_linked_attack.json) — The linked attack is checked. Recover the hammer-on, pull-off and mute-position energy comparisons.
-- [ ] `luthier2_grip` · [MOVE22 XK12 P38a — Play several mallets without impossible hand motion](../inspiration/luthier2-grip.md) · [taloneth_bar_nodes](../../tests/fixtures/acceptance/body/bar_nodes.json) — Bar nodes are covered. Add multi-mallet span, grip and travel constraints.
-- [ ] `luthier2_polarization` · [XS06 XS07 XS10 — Explain why a partial disappears](../inspiration/luthier2-polarization.md) · [taloneth_pickup_nodes](../../tests/fixtures/acceptance/gesture/pickup_nodes.json) — Guitar pickup nulls are checked. Separate polarization and the remaining spatial mechanisms.
-- [ ] `luthier2_reference_audit` · [REF13 and REF15 — Establish the identity of a reference](../inspiration/luthier2-archive.md) · [fangore_capture_identity](../../tests/fixtures/acceptance/corpus/capture_identity.json) — Synthetic WAV replacement is detected. Recheck the original archive inventory and generated piano tables when available.
+### Batch 12
+
+**Playback, mechanics and strings.** Start with the instrument export and
+reload matrix. Verify each edit survives reload and reaches the intended
+signal before measuring warmed build and render latency or comparing
+precision. Report timing only for a qualified environment. A blocked
+timing result need not delay the string comparisons.
+
+In parallel, audit the six exploratory probes individually. Compare pickup
+position with polarization before attributing a missing partial to damping.
+Split bow shear and fret travel from the pick recovery and legato work.
+Use the same free-string control when comparing energy before and after
+contact.
+
 - [ ] `luthier2_playback_coverage` · [XS01 XK30 CORE12 RE16 RE17 — Trust an exported instrument](../inspiration/luthier2-playback-coverage.md) · [taloneth_bar_export](../../tests/fixtures/acceptance/export/taloneth_bar_export.json), [taloneth_guitar_export](../../tests/fixtures/acceptance/export/taloneth_guitar_export.json), [taloneth_ukulele_export](../../tests/fixtures/acceptance/export/taloneth_ukulele_export.json) — Three portable edits survive reload. Restore the remaining keyboard, kit and legacy equipment matrix.
-- [ ] `luthier2_reference_holdout` · [REF14 REF16 — Test a correction away from its calibration note](../inspiration/luthier2-holdouts.md) · [taloneth_course_controls](../../tests/fixtures/acceptance/reference/taloneth_course_controls.json), [taloneth_speed_controls](../../tests/fixtures/acceptance/reference/taloneth_speed_controls.json), [taloneth_stopped_controls](../../tests/fixtures/acceptance/reference/taloneth_stopped_controls.json), [taloneth_strike_controls](../../tests/fixtures/acceptance/reference/taloneth_strike_controls.json) — Native input pairs repeat. Qualify independent calibration and holdout transfer against the private references.
 - [ ] `luthier2_playback_budget` · [CORE08 CORE09 — Preview a construction edit quickly](../inspiration/luthier2-playback-budget.md) · [taloneth_cedar_preview](../../tests/fixtures/acceptance/keyboard/cedar_preview.json), [taloneth_cello_preview](../../tests/fixtures/acceptance/keyboard/cello_preview.json) — Cedar and cello edit fidelity run. Reproduce the warmed build and render budgets in a qualified environment.
-- [ ] `luthier2_reference_control` · [REF20 IR06 NF56 NF62 — Check each reference at its physical observation point](../inspiration/luthier2-reference-controls.md) · [taloneth_bow_travel](../../tests/fixtures/acceptance/reference/taloneth_bow_travel.json), [taloneth_stationary_level](../../tests/fixtures/acceptance/reference/taloneth_stationary_level.json), [taloneth_stationary_shape](../../tests/fixtures/acceptance/reference/taloneth_stationary_shape.json) — Synthetic observations and initial bridge arrivals run. Recheck complete external captures and calibration.
-- [ ] `luthier2_smooth_transfer` · [RE21 RE22 — Remove note-specific peaks from a correction](../inspiration/luthier2-smooth-transfer.md) · [taloneth_dry_unison](../../tests/fixtures/acceptance/reference/taloneth_dry_unison.json) — Unison input isolation is checked. Restore the external filter transfer scores and held-out comparisons.
 - [ ] `luthier2_playback_fidelity` · [RE20 CORE10 CORE11 — See edits hidden by sample rounding](../inspiration/luthier2-playback-fidelity.md) · [taloneth_ride_blocks](../../tests/fixtures/acceptance/playback/010_taloneth_ride_blocks.json), [taloneth_ride_control](../../tests/fixtures/acceptance/playback/020_taloneth_ride_control.json), [taloneth_bar_storage](../../tests/fixtures/acceptance/playback/030_taloneth_bar_storage.json) — Bar storage and plate blocks are observed. Recheck pre-rounding edit traces, precision sweeps and timing.
-- [ ] `luthier2_flute_boundary` · [XA24 XA02 XA03 — Separate flute tuning from articulation](../inspiration/luthier2-flute-boundary.md) · [taloneth_jet_phase](../../tests/fixtures/acceptance/wind/jet_phase.json) — Quadrature is calibrated on known phases. Restore the remaining external flute boundary comparisons.
-- [ ] `luthier2_legacy_evidence` · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · [fangore_reference_split](../../tests/fixtures/acceptance/corpus/reference_split.json) — Synthetic splits reject role leakage. Verify original splits, cello rescoring, drum pairs, violin corrections and bar reuse.
 - [ ] `luthier2_probe` · [Exploratory mechanics — Find mechanical effects worth testing](../inspiration/luthier2-experiments.md#reproduction-and-observed-results) · [taloneth_bridge_reciprocity](../../tests/fixtures/acceptance/body/bridge_reciprocity.json) — Bridge reciprocity runs. Audit the remaining exploratory mechanical probes individually.
+- [ ] `luthier2_polarization` · [XS06 XS07 XS10 — Explain why a partial disappears](../inspiration/luthier2-polarization.md) · [taloneth_pickup_nodes](../../tests/fixtures/acceptance/gesture/pickup_nodes.json) — Guitar pickup nulls are checked. Separate polarization and the remaining spatial mechanisms.
+- [ ] `luthier2_shear` · [STR06 — Distinguish slip along the bow ribbon](../inspiration/luthier2-shear.md) · [taloneth_bow_edges](../../tests/fixtures/acceptance/gesture/bow_edges.json) — Independent local probes reach traction limits. Test shear between moving bands and the original friction control.
+- [ ] `luthier2_slide` · [P30a/b — Hear each crossed fret once](../inspiration/luthier2-slide.md) · [taloneth_cedar_slide_motion](../../tests/fixtures/acceptance/strings/cedar_slide_motion.json) — Native slide transitions run. Reproduce the position-dependent interior loss measurements.
+- [ ] `luthier2_strum` · [MOVE13 MOVE14 — Separate pick position from pick recovery](../inspiration/luthier2-strum.md) · [taloneth_moving_pick](../../tests/fixtures/acceptance/gesture/moving_pick.json) — Pluck nodes follow supplied positions. Restore equal-work scaling and pick recovery.
+- [ ] `luthier2_legato` · [MOVE16 XS05 — Join notes without repicking](../inspiration/luthier2-legato.md) · [taloneth_cedar_linked_attack](../../tests/fixtures/acceptance/strings/cedar_linked_attack.json) — The linked attack is checked. Recover the hammer-on, pull-off and mute-position energy comparisons.
+
+### Batch 13
+
+**Wind and percussion mechanics.** Compare shared air demand and reed
+clearance against their separate controls. Establish the response to
+opposing waves at a moving junction before testing slide and breath
+coordination. Keep the reed and slide work independent.
+
+For percussion, measure passive snare transfer and delayed cymbal energy
+against the disconnected and linear controls. Check limb timing and mallet
+reach separately so an impossible gesture cannot explain a damping error.
+
+- [ ] `luthier2_supply` · [AIR05 — Share a finite air supply](../inspiration/luthier2-supply.md) · [taloneth_supply_drop](../../tests/fixtures/acceptance/pipe/supply_drop.json) — Outlet flow uses supplied pressure drops. Predict supply sag and recovery under shared demand.
+- [ ] `luthier2_clearance` · [AIR06 — Account for flow around a reed](../inspiration/luthier2-clearance.md) · [taloneth_air_clearance](../../tests/fixtures/acceptance/air/air_clearance.json) — Static flow uses supplied areas. Reproduce the coupled bend and onset observations.
+- [ ] `luthier2_trombone` · [WIND03, P13a, P54b, XA08 — Move a slide through a pressure transient](../inspiration/luthier2-trombone.md) · [taloneth_air_area_step](../../tests/fixtures/acceptance/air/air_area_step.json) — The stationary junction sees one incident wave. Test opposing waves and moving-slide cases.
+- [ ] `luthier2_wind_gesture` · [MOVE23 MOVE24 P43a P43b — Coordinate fingers and breath](../inspiration/luthier2-wind-gesture.md) · [taloneth_pad_order](../../tests/fixtures/acceptance/pipe/pad_order.json), [taloneth_slide_travel](../../tests/fixtures/acceptance/pipe/slide_travel.json) — Static finger and slide positions run. Measure moving boundaries and breath coordination through each transition.
+- [ ] `luthier2_snare` · [HIT07 — Hear a snare respond to a nearby tom](../inspiration/luthier2-snare.md) · [taloneth_wire_isolation](../../tests/fixtures/acceptance/percussion/taloneth_wire_isolation.json) — The disconnected tom and active wire controls pass. Measure passive energy transfer to the snare.
+- [ ] `luthier2_crash` · [HIT09 — Distinguish delayed modal transfer from numerical drift](../inspiration/luthier2-crash.md) · [taloneth_plate_transfer](../../tests/fixtures/acceptance/body/plate_transfer.json) — Independent plate modes establish the baseline. Test delayed transfer against the archived nonlinear rise.
+- [ ] `luthier2_coordination` · [MOVE08 MOVE11 MOVE25 P45a — Damp one drum while playing another](../inspiration/luthier2-coordination.md) · [taloneth_pedal_transfer](../../tests/fixtures/acceptance/percussion/taloneth_pedal_transfer.json) — The linked pedal schedule is checked. Restore the modal damping and joint timing comparisons.
+- [ ] `luthier2_grip` · [MOVE22 XK12 P38a — Play several mallets without impossible hand motion](../inspiration/luthier2-grip.md) · [taloneth_bar_nodes](../../tests/fixtures/acceptance/body/bar_nodes.json) — Bar nodes are covered. Add multi-mallet span, grip and travel constraints.
+
+### Batch 14
+
+**Reference identity and transfer.** Verify R01 payloads, generated piano
+tables and the original calibration and holdout partitions before scoring
+transfer. Run the flute boundary checks and independent observation
+controls while verifying the archive. Reuse the jet prefix checks from
+batch 11, then test the remaining branch and aperture comparisons.
+
+Score the frozen filters on the original holdouts before assessing the
+smoothed alternatives. Keep unavailable captures open and identify the
+specific files needed. Synthetic controls can still test the measurement
+code.
+
+- [ ] `luthier2_reference_audit` · [REF13 and REF15 — Establish the identity of a reference](../inspiration/luthier2-archive.md) · [fangore_capture_identity](../../tests/fixtures/acceptance/corpus/capture_identity.json) — Synthetic WAV replacement is detected. Recheck the original archive inventory and generated piano tables when available.
+- [ ] `luthier2_legacy_evidence` · [REF12 — Qualify an older comparison](../inspiration/luthier2-legacy-evidence.md) · [fangore_reference_split](../../tests/fixtures/acceptance/corpus/reference_split.json) — Synthetic splits reject role leakage. Verify original splits, cello rescoring, drum pairs, violin corrections and bar reuse.
+- [ ] `luthier2_flute_boundary` · [XA24 XA02 XA03 — Separate flute tuning from articulation](../inspiration/luthier2-flute-boundary.md) · [taloneth_jet_phase](../../tests/fixtures/acceptance/wind/jet_phase.json) — Quadrature is calibrated on known phases. Restore the remaining external flute boundary comparisons.
+- [ ] `luthier2_reference_control` · [REF20 IR06 NF56 NF62 — Check each reference at its physical observation point](../inspiration/luthier2-reference-controls.md) · [taloneth_bow_travel](../../tests/fixtures/acceptance/reference/taloneth_bow_travel.json), [taloneth_stationary_level](../../tests/fixtures/acceptance/reference/taloneth_stationary_level.json), [taloneth_stationary_shape](../../tests/fixtures/acceptance/reference/taloneth_stationary_shape.json) — Synthetic observations and initial bridge arrivals run. Recheck complete external captures and calibration.
+- [ ] `luthier2_reference_holdout` · [REF14 REF16 — Test a correction away from its calibration note](../inspiration/luthier2-holdouts.md) · [taloneth_course_controls](../../tests/fixtures/acceptance/reference/taloneth_course_controls.json), [taloneth_speed_controls](../../tests/fixtures/acceptance/reference/taloneth_speed_controls.json), [taloneth_stopped_controls](../../tests/fixtures/acceptance/reference/taloneth_stopped_controls.json), [taloneth_strike_controls](../../tests/fixtures/acceptance/reference/taloneth_strike_controls.json) — Native input pairs repeat. Qualify independent calibration and holdout transfer against the private references.
+- [ ] `luthier2_smooth_transfer` · [RE21 RE22 — Remove note-specific peaks from a correction](../inspiration/luthier2-smooth-transfer.md) · [taloneth_dry_unison](../../tests/fixtures/acceptance/reference/taloneth_dry_unison.json) — Unison input isolation is checked. Restore the external filter transfer scores and held-out comparisons.
 
 ## Awaiting scope review
 
