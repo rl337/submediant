@@ -262,3 +262,67 @@ def nodal(hz, lengths, radius, side, opening, taper, compliance, middle):
     drive = np.zeros((len(hz), 6, 1))
     drive[:, 0, 0] = 1.
     return np.linalg.solve(y, drive)[:, 0, 0]
+
+
+def incremental_check(mode, pressures_pa, seeds_pa, rates):
+    from scipy.signal import find_peaks
+    errors, signs = [], []
+    for pressure, seed, rate in product(pressures_pa, seeds_pa, rates):
+        b = pressure/3000
+        expected = (60*(3*b-1)/np.sqrt(b)-40)/2
+        y = mode.traces([b], seed, rate, int(rate*.16), 200, 40., 120.)[:, 0]
+        peaks = find_peaks(y)[0]
+        peaks = peaks[peaks >= rate*.10]
+        measured = np.polyfit(peaks/rate, np.log(y[peaks]), 1)[0]
+        errors.append(abs(measured-expected))
+        signs.append(measured*expected > 0)
+    return dict(cases=len(errors), correct=all(signs), error=float(max(errors)))
+
+
+def release_reading(gap, pressure, release, resolution):
+    def crossing(values, threshold):
+        matches = np.flatnonzero(values > threshold)
+        return float(matches[0]/resolution) if len(matches) else -1.
+
+    return np.array([crossing(gap, .05), crossing(abs(pressure), .03),
+                     max(abs(pressure[release:release+resolution]))])
+
+
+def release_reference(swept, resolution, periods):
+    from scipy.integrate import solve_ivp
+
+    def rhs(_, state):
+        x, velocity, p, q, r, s = state
+        drop = .45-p-r
+        flow = .4*max(0, x)*drop/(drop**2+.0001)**.25-swept*velocity
+        return (velocity, 64*(1-drop-x)-3.2*velocity,
+                flow-q-p/22, p, flow-3*s-.08*r, 3*r)
+
+    t = np.arange(periods*resolution)*(tau/resolution)
+    result = solve_ivp(rhs, (0, periods*tau), np.zeros(6), t_eval=t, method='DOP853',
+                       rtol=1e-10, atol=1e-12)
+    require(result.success, 'Invalid adaptive release')
+    x, _, p, _, r, _ = result.y
+    return release_reading(x, p+r, 0, resolution)
+
+
+def impact_reference(speed, reduced_kg, damping_s_m):
+    from scipy.optimize import brentq
+    # Integrate v/(1+a v) dv = -k/m delta d(delta) once around contact.
+    def integral(velocity):
+        u = damping_s_m*velocity
+        return u-np.log1p(u)
+
+    rebound = brentq(lambda v: integral(-v)-integral(speed), 0., speed)
+    return np.array([reduced_kg*(speed+rebound), rebound,
+                     .5*reduced_kg*(speed**2-rebound**2)])
+
+
+def flips(labels):
+    active = {'intended', 'octave', 'twelfth'}
+    return sum(a in active and b in active and a != b for a, b in zip(labels, labels[1:]))
+
+
+def classify_windows(detector, samples, resolution):
+    return [detector.classify(w-w.mean(), resolution, 1e-5, .8)
+            for w in np.reshape(samples, (-1, 10*resolution))]

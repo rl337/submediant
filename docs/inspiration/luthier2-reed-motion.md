@@ -80,3 +80,32 @@ each finest impulse, rebound speed and energy loss within 0.1%
 relative, no tensile force or energy gain, leak flow within 1e−12 of
 the P74b parallel contribution and unchanged impact for both leaks.
 The comparison targets one collision, without a coupled bore.
+
+## Frozen controls before introducing motion
+
+The [protocol](https://github.com/rl337/submediant/tree/6d2a4f4ad35b0d099c3d249251670bc2edeecb9a)
+preceded these observations. Reading time on the first sample
+meeting each crossing, DOP853 over four periods at 2048 samples
+per period gave the following local references. Times are relative
+to release in periods with quantization 1/2048.
+
+| Swept coefficient | Opening | Pressure | First-period peak |
+|---|---:|---:|---:|
+| 0 | 0.00927734 | 0.03857422 | 0.16163551 |
+| 0.02 | 0.00927734 | 0.05175781 | 0.15840352 |
+
+The reference peak shift is already smaller than the P71a prediction.
+Keep the original gate. The previous register classifier recognized
+one intended to twelfth flip at both resolutions on 10 periods each
+of unit cosines or sines (sines used). WIND02 retained all eight
+growth signs with worst error 1.88e−5 per second. P74b normalized flow
+was 0 sealed and 0.00684095136 with bypass. Integrating v/(1+a v)
+from incoming speed to negative rebound gives zero at separation,
+since compression starts and finishes at zero. Solving this scalar
+relation by bracketing gave the independent targets below.
+
+| Speed m/s | Impulse N s | Rebound m/s | Loss J |
+|---|---:|---:|---:|
+| 0.2 | 3.85177054e−6 | 0.185177054 | 2.85472941e−8 |
+| 0.6 | 1.08343529e−5 | 0.483435294 | 6.31451582e−7 |
+| 1.0 | 1.71195018e−5 | 0.711950180 | 2.46563471e−6 |
