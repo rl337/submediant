@@ -112,3 +112,12 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P89 | [diff-apf](luthier2-sources.md#diff-apf) | `3c3eb98dc758` | Tool | MIT, check PyTorch and torchaudio | Synthetic allpass and delay only. |
 
 REF17 repeated GitHub searches for physical modeling of flute, piano, brass, drum and violin, then followed a focused bowed synthesis search, the PMS bibliography and the Plath DOI. The total is 89 projects. [Batch 14](luthier2-reference-controls.md) independently executed the P06 host and isolated P56 and P62 functions. Engine and Tool labels retain the original dispatch classification.
+
+Batch 15 compared seven more tool outputs with native services. The
+[modal and scattering controls](luthier2-ports.md) cover NF15 and NF16.
+The [signed attack and tail controls](luthier2-bandwidth.md) cover NF17.
+The [circuit controls](luthier2-circuits.md) cover NF18, NF23 and NF24.
+The [delay and dispersion study](luthier2-dispersion.md) covers NF89.
+Each used two matching process captures of the pinned calculation.
+These isolated probes do not establish equivalence of the surrounding
+plugins. Eight numerical fixtures and 31 instrument comparisons remain.

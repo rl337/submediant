@@ -155,7 +155,13 @@ predicts which flute edge sounds first but misses its accuracy target.
 | Guitar transitions | SwitchConfig | SmoothSwitch, BoundedSwitch |
 | Selection replay | UkuleleSelectionConfig | UkuleleSelectionGuard |
 | Mode tracking | FamilyCandidateConfig | ModalAlignment |
-| Paired pressure and jet observations | FeedbackMeterConfig | FeedbackMeter, ModeWindow, FeedbackCorrection |
+| Paired pressure and jet observations | FeedbackMeterConfig | FeedbackMeter, ModeWindow, FeedbackCorrection, WaveSeparator |
+| Held forces, modal footprints and scattering | ModalPortsConfig | HeldMidpoint, PlateContact, DelayLattice |
+| Phase slope with spectral nulls | DispersionConfig | DispersionMeter |
+| Aligned attack and tail measurements | SpectralDistanceConfig | SpectralDistance |
+| Circuit memory and scanner taps | CircuitConfig | SeriesCircuit, TapScanner, CapacitorBank |
+| Physical pluck position | SaddleConfig | SaddleControl |
+| Directed loads, wear transitions and delay state | ContactHistoryConfig | Attachment (value), DrivenResponse, DelayFactory |
 | Flute timing | WindAcousticsConfig | JetClock, JetTransit, WindEnvelope, EnergyCrossing, RampCurve |
 | Flute onset diagnostics | WindAcousticsConfig | WindHiss, DryTiming, JetSignature, JetCorrection |
 | Bow and pipe measurements | AcousticModelConfig | SplitBow, PipeBoundary, StationaryEnvelope, TravelingBore |
@@ -313,10 +319,10 @@ The links pin the reviewed revisions and credit the ideas used.
 
 | Upstream project | Ideas used here | Local owner |
 |---|---|---|
-| [FrankenSim, Jeffrey Emanuel](https://github.com/Dicklesworthstone/frankensim/tree/f6740452b0c1927cbb09e7e4bc737a95286c3ca8) | Shared unplayed strings, support loading, component provenance | MechanicalSystem, RibbonLoad, BridgeDesign |
+| [FrankenSim, Jeffrey Emanuel](https://github.com/Dicklesworthstone/frankensim/tree/f6740452b0c1927cbb09e7e4bc737a95286c3ca8) | Shared unplayed strings, support loading, component provenance | MechanicalSystem, RibbonLoad, BridgeDesign, Attachment |
 | [Resonant Grand, cyrcule / Nefoxya](https://github.com/cyrcule/ResonantGand/tree/1f0ba8f7daed7e1bf708101642479e5c3047859d) | Sparse bridge ports, rib reinforcement, axial motion, reduced fidelity | BridgeAssembler, FamilyDesigner |
-| [PMS, xirtus](https://github.com/xirtus/pms/tree/e788369a3627d0229de073af0173968975e3efc7) | Seeded condition domains and friction history | InstrumentCondition, RosinContact |
-| [Pajupilli, jyrkialakuijala](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) | Directional motion, fixed hardware, contextual rooms | GuitarBridge, SaddlePickup, PerformanceRoom |
+| [PMS, xirtus](https://github.com/xirtus/pms/tree/e788369a3627d0229de073af0173968975e3efc7) | Seeded condition domains and friction history | InstrumentCondition, RosinContact, DrivenResponse |
+| [Pajupilli, jyrkialakuijala](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) | Directional motion, fixed hardware, contextual rooms | GuitarBridge, SaddlePickup, SaddleControl, PerformanceRoom |
 | [DustyTable, aike](https://github.com/aike/DustyTable/tree/95db756f1563b50ee120641cd7686458130ffbd2) | Local mechanical oversampling and decimation | HammerContact |
 
 At these revisions DustyTable and Resonant Grand have MIT notices and
@@ -539,6 +545,26 @@ modeling and acceptance rules cover a frozen baseline, disjoint trials
 and adverse provider substitution. No new skill procedure is needed.
 Keep pre-change predictions in the acceptance observations and compare
 each aim separately. A successful replay can reproduce a refutation.
+
+### Batch fifteen · shared numerical controls
+
+Reviewed the modeling, studio, DI, story and acceptance skills against
+[the closeout](../inspiration/luthier2-batches.md#batch-15-closeout).
+The controls extend existing operations. No change to the authoring
+procedure, public playback defaults or current skill requirements.
+Keep timing as an archived observation with actual execution settings.
+Run fresh audio comparisons separately. Use full chronological motion
+for contact and mute checks, including inactive intervals. For spectral
+measurements hold the sample support and sign fixed, and compare the
+attack and quiet decay independently. Rejection does not establish
+audibility. Run the adverse providers in test_modal_ports,
+test_spectral_distance, test_circuit_response and test_contact_history
+before treating a new measurement as reliable. No skill effectiveness
+or hardware-independent timing result is claimed. Checked `luthier list --json`,
+`luthier compare --help` and rejection of missing comparison inputs.
+No new command was added. For the additional comparisons, mask unresolved
+phase bins and check effective pluck coordinates in metres before scoring.
+Retain the limits of the external measurements with the replay revision.
 
 ### Future skill evaluation cases
 

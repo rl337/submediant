@@ -23,7 +23,7 @@ Run these alongside the original allocation as rights and build evidence permit.
 | Batch | Comparison IDs |
 |---|---|
 | 14 | IR06 NF56 NF62 |
-| 15 | NF15 NF16 NF17 NF18 NF23 NF24 |
+| 15 | NF15 NF16 NF17 NF18 NF23 NF24 NF89 |
 | 16 | IR41 IR54 NF57 NF58 IR59 IR65 |
 | 17 | NF14 IR43 IR66 IR67 IR74 IR75 NF76 IR86 |
 | 18 | IR10 IR34 NF35 IR78 IR79 IR80 |
@@ -43,12 +43,39 @@ Run these alongside the original allocation as rights and build evidence permit.
 * [RE20](luthier2-playback-fidelity.md) verified the floating-point guitar edit, preserving CORE08's PCM16 failure. CORE11 passed. CORE10 missed the piano budget. Both kit paths used the same block size. Repeat kit timing in RE24. Profile stages in CORE13 in batch 15 before RE24. Continue CORE12 for new playback exports.
 * [XA02, XA03 and XA24](luthier2-flute-boundary.md) passed. [RE18 and RE19](luthier2-jet-phase.md) advanced from batch 15 and failed. Substitute XA25 in batch 15. Reserve RE25 and RE26 for the next fresh grids after XA25. RE11 still requires a verified dry forecast.
 
-## Batch 15 progress
+## Batch 15 closeout
 
-[XA25](luthier2-bore-return.md) qualified the synchronized bore and jet
-measurement. [RE25 and RE26](luthier2-joint-forecast.md) both failed on
-independent attacks. XA26 must validate wave separation before RE29
-and RE30. RE11 remains blocked. The other workstreams remain open.
+The 12 planned numerical questions and seven external fixtures are
+complete. Three related project gaps, the piano profile, corrected
+playback timings, flute calibration, bounded wear retry and two guitar
+checks bring this group to 28 entries. Seven missed at least one limit.
+
+* [Dispersion](luthier2-dispersion.md) covered NF89 and P89a from the
+  additional source search. Mask nulls before comparing phase slopes.
+* [REF18](luthier2-jonkonnu.md) checked the festival index and two more
+  Jamaican leads. Permission and group-specific evidence remain open.
+  Keep MOVE27 and MOVE28 behind that requirement.
+* [Ports](luthier2-ports.md) covered CORE02 P02b XS09 NF15 NF16 P15a P16a.
+  CORE02 saved memory but missed its speed target. P02b found thinning
+  pins cost more accuracy than pruning. Retain RE33 and RE34.
+* [Bandwidth](luthier2-bandwidth.md) covered CORE03 P38b P17a NF17.
+  CORE14 reserves human audibility separately.
+* [Circuit state](luthier2-circuits.md) covered NF18 NF23 NF24 P18a P24a.
+  Scanner measurement leaves the P23a rotor comparison open.
+* [State and timing](luthier2-history.md) covered CORE06 P01b P03b P51a
+  CORE13 RE24 and RE31. The fade failed but the bounded offline retest
+  passed. Radiation dominated the piano. The kit passed and the piano
+  missed the time budget. Continue CORE15 before RE35.
+* [XA25](luthier2-bore-return.md) and [RE25 and RE26](luthier2-joint-forecast.md)
+  preceded this group. [XA26](luthier2-bore-waves.md) missed the narrow
+  pulse limit. Keep RE29 and RE30 behind RE32 and RE11 behind RE30.
+  RE23 and RE27 still lack REF21 and REF22 respectively.
+* [Guitar controls](luthier2-saddle-distance.md) verified REF23. RE28
+  improved every held event against the old smooth result but met the
+  full target on only two of eight. Check REF24 before RE36.
+
+Continue batch 16 with brass and calibrated bores. The original schedule
+below records dispatch order. P15a, P16a and RE28 advanced from later batches.
 
 ## Why change the order?
 

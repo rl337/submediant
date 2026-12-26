@@ -69,3 +69,101 @@ increase over the cosine peak above 1e−14. Require the independent
 capacity bound at the measured optimum to reach one within 1e−9
 and to miss at 99% of that peak. Save abrupt and cosine observations
 before applying the bounded law. No claim about real-time operation.
+
+## Results
+
+### CORE13 · Refuted
+
+The radiating board dominated every observed gesture on this Linux
+host. Its interval includes kernel construction and both radiation calls.
+Hammer time is excluded from wire time. Each row gives milliseconds.
+The overhead column pairs measured minus plain total time in opposing
+orders. Its changing sign shows the noise in a single comparison.
+
+| MIDI | Hammer | Wire | Sympathy | Radiation | Render | Overhead |
+|---:|---:|---:|---:|---:|---:|---:|
+| 60 | 0.174 | 20.49 | 3.52 | 2073.52 | 2105.47 | −152.48 |
+| 60 | 0.175 | 19.19 | 3.46 | 2037.19 | 2067.62 | +21.23 |
+| 67 | 0.418 | 19.47 | 6.32 | 2245.74 | 2282.24 | +98.44 |
+| 67 | 0.301 | 26.53 | 6.67 | 2404.78 | 2449.20 | −48.21 |
+
+Both keys reproduced the plain WAV in both instrumented sessions.
+Interpret the relative cost only for this backend. Isolate kernel
+construction from convolution before trying another piano reduction.
+
+### RE24 · Piano refuted, kit verified
+
+All runs reproduced the same gesture and WAV for a given setting.
+The [full baseline](../../tests/fixtures/playback/full.jsonl) also
+matched the full paths. Each row shows build plus render milliseconds
+in order. Deltas pair runs 2−1 and 3−4. Only the reduced times are gated.
+
+| Instrument and edit | Full | Reduced | Reduced | Full | Δ first | Δ second |
+|---|---:|---:|---:|---:|---:|---:|
+| Piano 60, .009 | 2209.83 | 2085.24 | 2119.67 | 2142.42 | −124.59 | −22.75 |
+| Piano 60, .014 | 2074.87 | 2100.44 | 2158.71 | 2136.74 | +25.56 | +21.97 |
+| Piano 67, .009 | 2135.99 | 2163.98 | 2345.41 | 2124.93 | +27.99 | +220.48 |
+| Piano 67, .014 | 2086.35 | 2102.90 | 2091.09 | 2065.39 | +16.55 | +25.69 |
+| Kit .45, 0 | 551.02 | 593.67 | 619.52 | 625.02 | +42.65 | −5.50 |
+| Kit .45, 4 | 525.38 | 589.84 | 588.22 | 560.11 | +64.46 | +28.10 |
+| Kit .70, 0 | 527.14 | 595.35 | 704.74 | 529.12 | +68.21 | +175.63 |
+| Kit .70, 4 | 530.71 | 632.75 | 616.60 | 549.89 | +102.04 | +66.71 |
+
+Piano PCM16 errors peaked at 0.1591% over whole signals and 20.66%
+over edits. All eight 16-slot runs missed two seconds. The 1024-frame
+kit reduction preserved PCM16 and passed the budget on both velocities,
+although seven of eight pairs were slower. The invalid historical kit
+timings remain excluded. The [paired sessions](../../tests/fixtures/playback/retry.jsonl)
+and [stage clocks](../../tests/fixtures/playback/profile.jsonl) include
+nanosecond times and effective settings. Do not gate CI on fresh latency.
+
+### CORE06 and P03b · Stable identity, unreliable fade
+
+All 15 guitar and 12 bar cases preserved order independence and mint
+parity. All nonzero settings were distinct. The bars compare resolved
+parameters, not radiation. PMS motivates independent part damage.
+For P03b the peak additional step is the absolute difference of the two
+endpoint signals multiplied by the change in blend weight. Smaller is
+better. The full-scale measurements below are synthetic.
+
+| Domain | Pluck splice | Pluck fade | Maintained splice | Maintained fade |
+|---|---:|---:|---:|---:|
+| Tuning | 2.361e−6 | 2.590e−5 | 7.354e−5 | 3.602e−6 |
+| Loss | 7.953e−7 | 8.839e−7 | 3.068e−5 | 4.259e−7 |
+| Exciter | 3.174e−6 | 3.406e−6 | 1.405e−4 | 8.060e−7 |
+| Structure | 1.642e−9 | 6.069e−12 | 2.947e−9 | 7.692e−12 |
+| Noise | 2.351e−9 | 1.012e−11 | 1.751e−9 | 9.407e−12 |
+
+The cosine prediction failed on tuning, loss and excitation after
+a pluck. All five maintained drives improved. Maximum replay error was
+below 6e−17. No conclusion about perception or nonlinear friction follows.
+
+**RE31 verified.** Both controls replayed within 1.4e−18. The maximum
+bounded-to-abrupt ratios across six trials per domain were 0.00344,
+0.00353, 0.00203, 0.01914 and 0.07143 respectively, rounded up.
+All 30 improved over both controls and passed the capacity test.
+The known future histories are essential to this result.
+
+### P01b and P51a · Verified in isolation
+
+The directed history recovered both load signs exactly. Reversal,
+material and reordered force samples all produced distinct identities.
+FrankenSim is a conceptual reference only. No external host was used.
+For the Resonarium-inspired delay, muting preserved the expected
+echoes exactly. Freezing the delay missed by 1.0. Reassignment at
+unchanged pitch left zero stale output and all four bend delays were
+exact. Injecting an immediate jump fails the test. These are local
+state checks without a host synthesizer or voice allocation policy.
+
+## Replay
+
+Use Python 3.13.18 and NumPy 2.5.5 on Linux x86-64 with one OpenBLAS
+thread and `PYTHONPATH=src:tests`. The [measurement revision](https://github.com/rl337/submediant/tree/4143263b199e5231d2c7b73c4ec59d96f0ba8ece/scripts/history)
+contains the original hosts. Start with a fresh `build/luthier2/history`
+directory. Run `measure.py` then `retry.py` from that scripts directory
+with the repository as working directory. Both append JSON lines.
+Run `abrupt.py` for the raw wear references. The
+[bounded comparison](https://github.com/rl337/submediant/tree/0d08fef3d1070ce0f9611b4703383f2c7aa13300/scripts/bounds)
+preserves all 30 pre-change observations. Use the
+[current stories](../../tests/fixtures/acceptance/history) for automated
+replay with pinned clocks and fresh waveforms. The hosts are retired.

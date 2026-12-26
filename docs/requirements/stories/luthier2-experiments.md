@@ -19,6 +19,20 @@ before the note sounds. The [report](../../inspiration/luthier2-joint-forecast.m
 links the frozen controls. Replay both [stories at 872af78](https://github.com/rl337/submediant/tree/872af78a589814a0e584dd7bf58e907b1e18dc44/tests/fixtures/acceptance)
 to reproduce both refutations.
 
+The [batch 15 executable revision](https://github.com/rl337/submediant/tree/89f5dbbd7be74da24d426781c7a6ec664f8def65/tests/fixtures/acceptance)
+adds 23 LUT-10 stages. Run `PYTHONPATH=src:tests python -m acceptance run`
+there or append one exact story ID from the generated guide. The following
+reports link each original host, controls and numerical evidence.
+
+| Story directory | Evidence |
+|---|---|
+| [Ports](../../../tests/fixtures/acceptance/ports) | [Support density, time stepping, contact gradients and decay](../../inspiration/luthier2-ports.md) |
+| [Bandwidth](../../../tests/fixtures/acceptance/bandwidth) | [Hammer tail, high bar modes and quiet spectral differences](../../inspiration/luthier2-bandwidth.md) |
+| [Circuits](../../../tests/fixtures/acceptance/circuits) | [Impedance edits, channel taps and capacitor history](../../inspiration/luthier2-circuits.md) |
+| [Dispersion](../../../tests/fixtures/acceptance/dispersion) | [Frequency-dependent delay at matched magnitudes](../../inspiration/luthier2-dispersion.md) |
+| [Guitar position](../../../tests/fixtures/acceptance/saddle) | [Fixed saddle distance and held-out courses](../../inspiration/luthier2-saddle-distance.md) |
+| [History](../../../tests/fixtures/acceptance/history) | [Wear, replay, muting and balanced timing](../../inspiration/luthier2-history.md) and [flute wave separation](../../inspiration/luthier2-bore-waves.md) |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

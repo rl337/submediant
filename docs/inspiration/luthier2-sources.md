@@ -33,6 +33,8 @@ Component-based simulation by Jeffrey Emanuel. The existing summary describes un
 
 **Next check.** Attach a passive receiver in our own network. Alter only its damping, log the port definitions and repeat disconnected. Never label this an upstream capture.
 
+**[Batch 15](luthier2-history.md).** P01b recovered signed nodal histories and distinguished direction and material. Concept only. P01a receiver loading remains open.
+
 ### Resonant Grand
 
 [Repository](https://github.com/cyrcule/ResonantGand/tree/1f0ba8f7daed7e1bf708101642479e5c3047859d) · [Source](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/src/board.cpp#L183)
@@ -62,6 +64,8 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 **[Smooth transfer](luthier2-smooth-transfer.md).** Only one of six fresh controls met both transfer limits. Separate receiver coloration from key response.
 
 **Next check.** Use [struck trials 1, 4 and 5](luthier2-review-struck.md#ranked-experiments). Compare impulse, receiver work and local decay before fitting the radiated spectrum.
+
+**[Batch 15](luthier2-ports.md).** P02b found greater transfer error from thinning linear pins than from removing three modes. CORE02 saved allocation but missed the assembly speed target.
 
 ### PMS
 
@@ -118,6 +122,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 **[Batch 14](luthier2-flute-boundary.md).** Aperture and offset separated passive tuning from even flow in the synthetic tilt study.
 
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
+
+**[Batch 15](luthier2-history.md).** P03b failed on three single-pluck changes. RE31 improved all 30 offline cases, including prescribed maintained loads. Continuous nonlinear wear remains untested.
 
 ### Pajupilli
 
@@ -180,6 +186,10 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **[Smooth transfer](luthier2-smooth-transfer.md).** Both [new phase forecasts](luthier2-jet-phase.md) failed despite accurate measurement. Two of six guitar cases passed both transfer gates. Check saddle distance at each fret.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
+
+**[Batch 15](luthier2-bore-waves.md).** XA26 used the grid convention to test known pulses. False return exceeded 0.005 Pa on a narrow pulse. Require RE32 before the next intact forecast.
+
+**[Guitar hand position](luthier2-saddle-distance.md).** REF23 verified distance conversion and detected the high-fret clamp. In RE28 the fixed 130 mm hand position reduced spectral shape error on all eight notes, but only two met the matched dry and fixed-filter gates. Separate pickup and body responses under independent excitation.
 
 ### DustyTable
 
@@ -338,6 +348,8 @@ A differentiable modal simulator with separate spatial excitation, modal transfo
 
 **Next check.** Separate geometric coupling coefficients from [spatial forcing](https://github.com/rodrigodzf/jaxdiffmodal/blob/6980979dfb8a07b8664bddf7cf3e3d2f097d5ff0/jaxdiffmodal/excitations.py#L54). A wider hit can suppress a mode without changing the plate.
 
+**[Batch 15](luthier2-ports.md).** NF15 and P15a verified modal derivatives and finite footprint attenuation at a withheld contact position.
+
 ### flamo
 
 [Repository](https://github.com/gdalsanto/flamo/tree/bf93df28b3aa22b43b1fc1acba146c3c9c7cbad2) · Source [flamo](https://github.com/gdalsanto/flamo/blob/bf93df28b3aa22b43b1fc1acba146c3c9c7cbad2/flamo/auxiliary/scattering.py#L7) · Via [pms](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/docs/PHYSMOD_MATH_AND_REPOS.md#L516) · MIT
@@ -349,6 +361,8 @@ A differentiable audio processing library. Its scattering design combines orthog
 * A01 checks early response selection. It does not demonstrate passive late decay when path lengths or scattering density change.
 
 **Next check.** Use orthogonal mixing and delay-dependent attenuation as a passive room control. Compare decay by elapsed time when lengths change.
+
+**[Batch 15](luthier2-ports.md).** NF16 and P16a verified attenuation per elapsed second across two delay grids and rotations.
 
 ### ddsp
 
@@ -362,6 +376,8 @@ Magenta’s differentiable DSP library includes a multi-resolution spectral obje
 
 **Next check.** Score linear and log magnitude at several window lengths. Report attack and tail separately. Retain signed pressure or velocity for causality.
 
+**[Batch 15](luthier2-bandwidth.md).** NF17 and P17a separated attack blur from lost quiet tails. Native windowed scores matched all 72 pinned measurements.
+
 ### chowdsp_wdf
 
 [Repository](https://github.com/Chowdhury-DSP/chowdsp_wdf/tree/1df5843aef2c8ba85ef2f8022bdc463c0cb0f1f1) · Source [chowdsp_wdf](https://github.com/Chowdhury-DSP/chowdsp_wdf/blob/1df5843aef2c8ba85ef2f8022bdc463c0cb0f1f1/include/chowdsp_wdf/util/defer_impedance.h#L10) · Via [pms](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/docs/PHYSMOD_MATH_AND_REPOS.md#L199) · BSD 3-clause
@@ -373,6 +389,8 @@ A C++ wave digital filter library with deferred propagation of impedance updates
 * There is no tested ordering contract for a prospective circuit or tone-hole tree when several impedances change in the same frame. A stale parent value could cause an artificial transient.
 
 **Next check.** Batch changes to dependent impedances. Refresh parent values before the next sample and permute update order as a regression test.
+
+**[Batch 15](luthier2-circuits.md).** NF18 and P18a matched the wave and energy sequence across all six edit orders. Stale parent impedance changed the wave.
 
 ## Second round from jaxdiffmodal and chowdsp_wdf
 
@@ -438,6 +456,8 @@ An effects collection with a scanner vibrato model using weighted taps and chann
 
 **Next check.** Track scanner tap weights and channel phase separately from rotor speed and mechanical reed motion.
 
+**[Batch 15](luthier2-circuits.md).** NF23 matched both scanner channels at 14 nodes. P23a still needs the independent rotor comparison.
+
 ### WaveDigitalFilters
 
 [Repository](https://github.com/jatinchowdhury18/WaveDigitalFilters/tree/f391774967fa29aa595de6b594077167a9502765) · Source [WaveDigitalFilters](https://github.com/jatinchowdhury18/WaveDigitalFilters/blob/f391774967fa29aa595de6b594077167a9502765/TR_808/HatResonator/src/HatResonatorWDF.h#L8) · Via [chowdsp_wdf](https://github.com/Chowdhury-DSP/chowdsp_wdf/blob/1df5843aef2c8ba85ef2f8022bdc463c0cb0f1f1/README.md#L14) · GPLv3
@@ -449,6 +469,8 @@ A collection of wave digital circuit examples including a capacitor-based electr
 * A hat profile selected per event has no equivalent circuit memory. A second hit can reveal state even in the absence of mechanical contact.
 
 **Next check.** Check capacitor memory on a second hat pulse. Use this as a circuit control for attack history, distinct from cymbal contact.
+
+**[Batch 15](luthier2-circuits.md).** NF24 and P24a recovered capacitor memory across unequal pulses without mechanical contact.
 
 ## Additional air and electronic sources
 
@@ -656,6 +678,8 @@ This browser model credits [stmlib](https://github.com/mosmeh/synxylo/blob/d0c3d
 
 **Next check.** Sweep a single upper mode across Nyquist. Compare octave folding and omission to a high-rate low-pass reference at the same output rate. Reject folding if it creates an in-band line absent from the reference above a predeclared noise floor.
 
+**[Batch 15](luthier2-bandwidth.md).** P38b verified omission over folding for four local bar controls. No upstream execution.
+
 ## Winds and voice
 
 ### Voc
@@ -837,6 +861,8 @@ This waveguide bank keeps enabled silent resonators advancing. On reassignment i
 * The [string study](../../src/submediant/luthier_strings.py) and dry pickup are separate. A reduced coupled instrument needs to distinguish muted observation from removed mechanics, then distinguish both from voice reassignment. An equal-pitch cache hit alone cannot decide which state to keep.
 
 **Next check.** Compare an always-running receiver with its observation muted and restored. Their underlying coordinates must match. Then reassign a voice at identical pitch and bend it. Compare against a fresh voice over several block sizes and reject any inherited tail or skipped first glide.
+
+**[Batch 15](luthier2-history.md).** P51a verified silent advancement, same-pitch reassignment and a later bend on one local delay voice. IR51 remains open.
 
 ### GutterSynth
 
@@ -1381,7 +1407,7 @@ Silvin Willemsen projects modal velocities onto the bow and uses the friction ta
 
 [Repository](https://github.com/abargum/diff-apf/tree/3c3eb98dc75879f414832ad638a586b6557bd851) · [Phase comparison](https://github.com/abargum/diff-apf/blob/3c3eb98dc75879f414832ad638a586b6557bd851/losses.py#L161-L191) · [MIT](https://github.com/abargum/diff-apf/blob/3c3eb98dc75879f414832ad638a586b6557bd851/LICENSE)
 
-The [PMS bibliography](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/docs/PHYSMOD_MATH_AND_REPOS.md#L509) led to Anders Bargum's differentiable allpass work. Its loss unwraps STFT phase along the frequency axis in the first FFT size / 8 bins. Source inspection only.
+The [PMS bibliography](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/docs/PHYSMOD_MATH_AND_REPOS.md#L509) led to Anders Bargum's differentiable allpass work. Its loss unwraps STFT phase along the frequency axis in the first FFT size / 8 bins. The initial review covered source only.
 
 **Submediant gaps**
 
@@ -1389,9 +1415,13 @@ The [PMS bibliography](https://github.com/xirtus/pms/blob/e788369a3627d0229de073
 
 **Next check.** Compare an allpass and pure delay with equal magnitudes, known group delays and independent impulses. Mask nulls before unwrapping.
 
+**[Batch 15](luthier2-dispersion.md).** NF89 and P89a separated seven samples of delay from an allpass with matching magnitude. Masking nulls before unwrapping isolated dispersion without spurious delay peaks. This comparison covers the window and unwrap routines, not the complete training loss.
+
 ## Reference data
 
 ### Jamaican Jonkonnu
+
+**[Batch 15 access review](luthier2-jonkonnu.md).** Two additional National Library of Jamaica leads concern Miss Lou’s archive and festival photographs. Neither establishes a specific performance. The proxy rejected official catalog connections. Keep community context, access and reuse rights open.
 
 REF18 remains open. Start with the [CARIFESTA archive index, doc015](https://github.com/rjkooiker/carifesta-archives/blob/e7da8f1578e28ac3c75cf69a6bda6661a8eb1745/carifesta.csv). It locates **Jonkonnu performer interviews** in the [Judith Bettelheim Papers](https://txarchives.org/utlac/finding_aids/00520.xml), Benson Latin American Collection, UT Austin, box 5, tape 4, side A. The same entry lists the 29 July 1976 Roots & Rhythm program at the Garden Theatre, Jamaica House, with Jamaican, Surinamese and Belizean participants. Do not infer an interviewee's community, performance date or ensemble from the shared tape. The archive, JCDC, JIS and National Library of Jamaica endpoints returned HTTP 403 here. No recording was accessed. Interview consent, transcription, sample and redistribution rights remain unverified.
 
