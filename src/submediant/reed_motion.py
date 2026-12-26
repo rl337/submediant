@@ -1,4 +1,4 @@
-"""Quasi-static inward reed feeding a single dynamic bore resonance.
+"""Inward reeds with quasi-static and moving apertures.
 
 Scale pressure by free closure pressure, displacement by resting gap, time by
 inverse angular frequency. The lay gains one free-reed stiffness in total.
@@ -112,13 +112,144 @@ class ContactImpulse:
         return h*total
 
 
+@dataclass(frozen=True)
+class ReedInlet:
+    """Aperture dynamics in units of resting gap and first-mode angular time."""
+    drive: ReedDrive
+    resonance: float
+    damping: float
+    swept: float
+    upper_loss: float
+
+    def __post_init__(self):
+        require(all(isfinite(x) and x > 0 for x in (self.resonance, self.damping, self.upper_loss))
+                and isfinite(self.swept) and self.swept >= 0, 'Invalid reed inlet')
+
+
+@dataclass(frozen=True)
+class InletTrace:
+    pressure: np.ndarray
+    gap: np.ndarray
+    velocity: np.ndarray
+    flow: np.ndarray
+    output: np.ndarray
+
+
+class TonguedReed:
+    """Two odd bore modes sharing slit and displacement flow. Each run starts clamped."""
+    def respond(self, inlet: ReedInlet, mouth, resolution: int, release: int,
+                gain=None) -> InletTrace:
+        supply = np.asarray(mouth, dtype=float)
+        level = np.ones_like(supply) if gain is None else np.asarray(gain, dtype=float)
+        require(supply.ndim == 1 and supply.size and np.isfinite(supply).all()
+                and level.shape == supply.shape and np.isfinite(level).all()
+                and type(release) is int and 0 <= release <= len(supply)
+                and type(resolution) is int and resolution > 2*max(3, inlet.resonance),
+                'Invalid articulation or resolution')
+        drive = inlet.drive
+        k, loss = inlet.resonance**2, 2*inlet.resonance*inlet.damping
+        smoothing = drive.smoothing**2
+
+        def flow(x, v, drop):
+            slit = drive.gain*(max(0., x)+drive.bypass)*drop/(drop*drop+smoothing)**.25
+            return slit-inlet.swept*v
+
+        def rate(state, mouth):
+            x, v, p, q, r, s = state
+            drop = mouth-(p+r)
+            u = flow(x, v, drop)
+            return (v, k*(1.-drop-x)-loss*v, u-q-p/drive.quality, p,
+                    u-3*s-inlet.upper_loss*r, 3*r)
+
+        h = tau/resolution
+        state = (0.,)*6
+        pressure, gap, velocity, current = np.zeros((4, len(supply)))
+        controls = supply.tolist()
+        for i in range(release, len(controls)):
+            x, v, p, q, r, s = state
+            start = controls[i]
+            pressure[i], gap[i], velocity[i] = p+r, max(x, 0.), v
+            current[i] = flow(x, v, start-(p+r))
+            if i == len(controls)-1:
+                break
+            end = controls[i+1]
+            mid = (start+end)/2
+            a = rate(state, start)
+            b = rate(tuple(y+h*d/2 for y, d in zip(state, a)), mid)
+            c = rate(tuple(y+h*d/2 for y, d in zip(state, b)), mid)
+            d = rate(tuple(y+h*j for y, j in zip(state, c)), end)
+            state = tuple(y+h*(i1+2*(i2+i3)+i4)/6
+                          for y, i1, i2, i3, i4 in zip(state, a, b, c, d))
+        output = level*pressure
+        require(np.isfinite([pressure, gap, velocity, current, output]).all(), 'Unstable reed')
+        return InletTrace(pressure, gap, velocity, current, output)
+
+
+@dataclass(frozen=True)
+class BladeImpact:
+    impulse_ns: float
+    rebound_m_s: float
+    dissipated_j: float
+    duration_s: float
+
+
+class BladeContact:
+    """Hunt–Crossley compression with a linear spring and no tensile branch."""
+    def collide(self, reduced_kg: float, stiffness_n_m: float, damping_s_m: float,
+                speed_m_s: float, step_s: float) -> BladeImpact:
+        require(all(isfinite(x) and x > 0 for x in
+                    (reduced_kg, stiffness_n_m, speed_m_s, step_s))
+                and isfinite(damping_s_m) and 0 <= damping_s_m*speed_m_s < 1
+                and step_s*sqrt(stiffness_n_m/reduced_kg) < .25, 'Invalid collision')
+
+        def derivative(state):
+            x, v, _, _ = state
+            # Extend the compressive ODE smoothly only for locating the separation root.
+            elastic = stiffness_n_m*x
+            force = elastic*(1+damping_s_m*v)
+            return np.array([v, -force/reduced_kg, force, elastic*damping_s_m*v*v])
+
+        def advance(state, h):
+            a = derivative(state)
+            b = derivative(state+.5*h*a)
+            c = derivative(state+.5*h*b)
+            d = derivative(state+h*c)
+            return state+h*(a+2*(b+c)+d)/6
+
+        time = 0.
+        state = np.array([0., speed_m_s, 0., 0.])
+        for _ in range(100000):
+            trial = advance(state, step_s)
+            if trial[0] <= 0:
+                lo, hi = 0., step_s
+                for _ in range(45):
+                    h = (lo+hi)/2
+                    if advance(state, h)[0] > 0:
+                        lo = h
+                    else:
+                        hi = h
+                _, velocity, impulse, loss = advance(state, lo)
+                require(-speed_m_s <= velocity < 0 and impulse > 0 and loss >= 0,
+                        'Nonphysical separation')
+                return BladeImpact(float(impulse), float(-velocity), float(loss), time+lo)
+            require(trial[2] >= state[2], 'Tensile blade impulse')
+            time += step_s
+            state = trial
+        raise ValueError('Unresolved separation')
+
+
 class ReedMotionConfig(Config):
     def get_progressive_lay_class(self): return ProgressiveLay
     def get_reed_resonator_class(self): return ReedResonator
     def get_contact_impulse_class(self): return ContactImpulse
+
+    def get_blade_contact_class(self): return BladeContact
+    def get_tongued_reed_class(self): return TonguedReed
 
     def configure(self):
         super().configure()
         self.register(ProgressiveLay, self.get_progressive_lay_class(), singleton=True)
         self.register(ReedResonator, self.get_reed_resonator_class(), singleton=True)
         self.register(ContactImpulse, self.get_contact_impulse_class(), singleton=True)
+        self.register(BladeContact, self.get_blade_contact_class(), singleton=True)
+        self.register(TonguedReed, self.get_tongued_reed_class(), singleton=True)

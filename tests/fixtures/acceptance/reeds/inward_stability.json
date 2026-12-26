@@ -1,0 +1,43 @@
+{
+  "id": "taloneth_inward_stability",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check when a small clarinet vibration starts growing",
+  "description": "Taloneth is testing a virtual clarinet that sometimes stays quiet after a gentle start. A faint disturbance can grow long before it becomes audible. He gives the instrument two tiny nudges under different breath pressures and checks whether they grow or fade so he can distinguish delayed attacks from stable silence.",
+  "implementation": "Drive the existing inward WindMode at 200 Hz for 160 ms. Estimate growth from pressure maxima in the final 60 ms.",
+  "control": "Derive the incremental flow slope from a Bernoulli slit and compare it to the bore loss of 40 per second. The report\u2019s numerical example uses a different coefficient from its equation 27. Use the independently differentiated slope.",
+  "validation": "Require eight correct signs and growth errors below 0.02 per second in the single-mode reduction. These pressures are local model values.",
+  "sources": [
+    "src/submediant/wind_excitation.py"
+  ],
+  "steps": [
+    {
+      "do": "inward_stability",
+      "with": {
+        "pressures_pa": [
+          1350,
+          1500
+        ],
+        "seeds_pa": [
+          1e-05,
+          0.0001
+        ],
+        "rates": [
+          24000,
+          48000
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 8
+        },
+        "correct": {
+          "eq": true
+        },
+        "error": {
+          "lt": 0.02
+        }
+      }
+    }
+  ]
+}

@@ -7,12 +7,18 @@ import numpy as np
 from scipy.integrate import odeint
 
 from submediant.component_model import require
-from submediant.reed_motion import ContactImpulse, ReedDrive, ReedResonator
+from submediant.reed_motion import (BladeContact, ContactImpulse, ReedDrive, ReedInlet,
+                                    ReedResonator, TonguedReed)
+from submediant.wind_excitation import WindMode, WindRegister
 from submediant.wind_acoustics import (BoreSection, BoreSolver, Cylinder, ReedLoading,
                                       ReedSolver, SidePort, SplitPort)
 
 
 OBSERVATIONS = {
+    "inward_stability": ("cases", "correct", "error"),
+    "blade_impact": ("cases", "worst", "refining", "bypass", "change", "shortest_ms"),
+    "tongue_release": ("time", "shift", "peak", "velocity", "closed", "min_change", "max_change"),
+    "reed_wander": ("match", "parity", "motion", "stable", "gain", "breath", "quiet", "unstable"),
     "matched_returns": ("timing_error", "reflection_error", "flow_error", "spurious"),
     "vent_impedance": ("cases", "relative_error", "frequency_error_hz", "complex_error",
                        "worst_reduction", "opening_db", "taper_db", "compliance_db"),
@@ -68,9 +74,112 @@ def reference(bank, state, mouth, bypass, times, tolerance):
 
 class ReedActions:
     def __init__(self, resonator: ReedResonator, impulse: ContactImpulse, bore: BoreSolver,
-                 loading: ReedSolver):
+                 loading: ReedSolver, mode: WindMode, detector: WindRegister,
+                 player: TonguedReed, contact: BladeContact):
+        self.mode, self.detector, self.player, self.contact = mode, detector, player, contact
         self.loading = loading
         self.resonator, self.impulse, self.bore = resonator, impulse, bore
+
+    def inward_stability(self, *, pressures_pa: list, seeds_pa: list, rates: list):
+        return incremental_check(self.mode, pressures_pa, seeds_pa, rates)
+
+    def blade_impact(self, *, speeds_m_s: list, leaks: list, steps: list):
+        mass, stiffness, damping = 1e-5, 2000., .6
+        errors, spans, leaks_error, movement = [], [], [], []
+        for n in steps:
+            row = []
+            for speed in speeds_m_s:
+                reference = impact_reference(speed, mass, damping)
+                values = []
+                for leak in leaks:
+                    result = self.contact.collide(mass, stiffness, damping, speed,
+                                                  pi*np.sqrt(mass/stiffness)/n)
+                    values.append([result.impulse_ns, result.rebound_m_s, result.dissipated_j])
+                    require(0 < result.rebound_m_s < speed and result.dissipated_j > 0,
+                            'Unexpected rebound')
+                    spans.append(result.duration_s)
+                    flow = self.resonator.flow(ReedDrive(22., .4, .01, leak), 1.30)
+                    leaks_error.append(abs(flow-.4*leak*1.30/(1.30**2+.0001)**.25))
+                movement.append(np.max(np.ptp(values, axis=0)))
+                row.extend(abs(values/reference-1).flatten())
+            errors.append(row)
+        return dict(cases=len(spans), worst=float(max(errors[-1])),
+                    refining=bool(np.all(np.diff(np.sum(errors, axis=1)) < 0)),
+                    bypass=float(max(leaks_error)), change=float(max(movement)),
+                    shortest_ms=float(min(spans)*1000))
+
+    def tongue_release(self, *, resolutions: list, releases_ms: list, swept: list):
+        time, shift, peak, velocity, closed, differences = [], [], [], [], [], []
+        targets = [release_reference(coefficient, 2048, 4) for coefficient in swept]
+        for n in resolutions:
+            mouth = np.full(5*n, .45)
+            readings = []
+            for coefficient, target in zip(swept, targets):
+                inlet = ReedInlet(ReedDrive(22., .4, .01, 0.), 8., .2, coefficient, .08)
+                silent = self.player.respond(inlet, mouth, n, len(mouth))
+                closed.append(np.max(abs(silent.pressure)))
+                row = []
+                for ms in releases_ms:
+                    frame = n*ms//5
+                    trace = self.player.respond(inlet, mouth, n, frame)
+                    p = trace.pressure
+                    closed.append(np.max(abs(np.array([p, trace.gap, trace.flow])[:, :frame])))
+                    drops = mouth-p
+                    slit = .4*trace.gap*drops/(drops*drops+.0001)**.25
+                    velocity.append(np.max(abs(trace.flow-slit+coefficient*trace.velocity)))
+                    value = release_reading(trace.gap, p, frame, n)
+                    time.extend(abs(value[:2]-frame/n-target[:2]))
+                    peak.append(abs(value[2]-target[2]))
+                    row.append(value)
+                shift.extend(abs(row[1][:2]-row[0][:2]-1))
+                readings.append(row)
+            differences.extend(abs(np.diff(np.array(readings)[:, :, 2], axis=0)).flatten())
+        return dict(time=float(max(time)), shift=float(max(shift)), peak=float(max(peak)),
+                    velocity=float(max(velocity)), closed=float(max(closed)),
+                    min_change=float(min(differences)), max_change=float(max(differences)))
+
+    def reed_wander(self, *, resolutions: list, mouths: list, depth: float):
+        from scipy.optimize import brentq
+        inlet = ReedInlet(ReedDrive(22., .4, .01, 0.), 8., .2, 0., .08)
+        matching, parity, motion, counts = [], [], [], []
+        for n in resolutions:
+            t = tau*np.arange(10*n)/n
+            labels = classify_windows(self.detector, np.r_[np.sin(t), np.sin(3*t)], n)
+            require(labels == ['intended', 'twelfth'] and flips(labels) == 1, 'Register control')
+            wave = np.r_[np.zeros(20*n), np.sin(tau*np.arange(120*n)/(40*n))]
+            trial = []
+            for mouth in mouths:
+                constant = np.full(len(wave), mouth)
+                flat = self.player.respond(inlet, constant, n, 0)
+                breath = self.player.respond(inlet, constant + depth*wave, n, 0)
+
+                def levels(values):
+                    windows = values[20*n:].reshape(12, -1)
+                    return 10*np.log10(np.mean(windows**2, axis=1))
+
+                baseline = levels(flat.output)
+
+                def change(values):
+                    return np.sqrt(np.mean((levels(values)-baseline)**2))
+
+                target = change(breath.output)
+                require(target > .01, 'Unresolved level modulation')
+                amount = brentq(lambda scale: change(flat.output*10**(wave*scale/20))-target,
+                                0., 200.)
+                gain = self.player.respond(inlet, constant, n, 0, 10**(wave*amount/20))
+                matching.append(abs(change(gain.output)-target))
+                parity.append(np.max(abs(np.array([gain.gap-flat.gap, gain.pressure-flat.pressure,
+                                                    gain.velocity-flat.velocity]))))
+                motion.append(max(abs(breath.gap-flat.gap)))
+                for trace in (gain, breath):
+                    labels = classify_windows(self.detector, trace.pressure[20*n:], n)
+                    trial.append((flips(labels), labels.count('quiet'), labels.count('unstable')))
+            counts.append(trial)
+        results = np.array(counts[0])
+        return dict(match=float(max(matching)), parity=float(max(parity)), motion=float(min(motion)),
+                    stable=all(row == counts[0] for row in counts),
+                    gain=int(results[::2, 0].sum()), breath=int(results[1::2, 0].sum()),
+                    quiet=int(results[:, 1].sum()), unstable=int(results[:, 2].sum()))
 
     def reed_response(self, *, levels_pa: list, held_pa: list, bypass: float, point_db: list,
                       springs: list, tolerances: list, adaptive: bool, periods: int,

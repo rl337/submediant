@@ -1,0 +1,55 @@
+{
+  "id": "taloneth_tongue_release",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate a tongued start from a change in breath",
+  "description": "Taloneth is simulating a clarinet player who keeps blowing while the tongue holds the reed shut. Restarting the breath at every note would change the attack. He delays only the tongue release and checks whether air displaced by the moving reed changes how quickly pressure builds and how high it rises.",
+  "implementation": "Keep supply at 45 percent of closure pressure for 25 ms. Run TonguedReed with and without swept flow at two resolutions. Record first opening above 0.05 of rest, first absolute bore pressure above 0.03 of closure pressure and peak in the first 5 ms after release.",
+  "control": "Use an independent adaptive integration, a permanently clamped reed and the signed velocity term in the flow balance. No bore excitation precedes release.",
+  "validation": "Require both crossings and their time shift within 1/128 period, reference peaks within 0.001, exact silence and flow error below 1e-12. Reproduce the failed effect prediction by requiring a positive normalized peak change below 0.005 throughout.",
+  "sources": [
+    "src/submediant/reed_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "tongue_release",
+      "with": {
+        "resolutions": [
+          128,
+          256
+        ],
+        "releases_ms": [
+          5,
+          10
+        ],
+        "swept": [
+          0.0,
+          0.02
+        ]
+      },
+      "expect": {
+        "time": {
+          "lte": 0.0078125
+        },
+        "shift": {
+          "lte": 0.0078125
+        },
+        "peak": {
+          "lt": 0.001
+        },
+        "velocity": {
+          "lt": 1e-12
+        },
+        "closed": {
+          "eq": 0.0
+        },
+        "min_change": {
+          "gt": 0.003
+        },
+        "max_change": {
+          "lt": 0.005
+        }
+      }
+    }
+  ]
+}

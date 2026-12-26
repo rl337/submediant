@@ -1,0 +1,57 @@
+{
+  "id": "taloneth_reed_wander",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Compare breath variation with output gain at matched levels",
+  "description": "Taloneth is giving a sustained clarinet note a slight wavering level. Changing breath pressure could also change the vibrating reed and make the instrument jump to another register. He repeats the same slow variation on the output alone and compares register changes at matched loudness variation before choosing where to apply the control.",
+  "implementation": "Drive TonguedReed with a 5 Hz sine on supply or output gain after a flat 100 ms. Fit gain depth to the root mean square change of 50 ms window levels in dB against the flat run. Apply WindRegister to twelve bore windows per arm and pressure at both resolutions.",
+  "control": "Keep flat pressure and blade histories for exact comparison. Check the detector on an intentional jump from the fundamental to three times that frequency. Level is a pressure proxy for this synthetic bore.",
+  "validation": "Match changes within 0.01 dB. Require exact gain-only mechanical parity, pressure-driven opening movement above 0.01 of rest and resolution agreement. Reproduce the refutation with zero flips in either arm and no quiet or unstable windows.",
+  "sources": [
+    "src/submediant/reed_motion.py",
+    "src/submediant/wind_excitation.py"
+  ],
+  "steps": [
+    {
+      "do": "reed_wander",
+      "with": {
+        "resolutions": [
+          128,
+          256
+        ],
+        "mouths": [
+          0.36,
+          0.4,
+          0.44
+        ],
+        "depth": 0.04
+      },
+      "expect": {
+        "match": {
+          "lt": 0.01
+        },
+        "parity": {
+          "eq": 0.0
+        },
+        "motion": {
+          "gt": 0.01
+        },
+        "stable": {
+          "eq": true
+        },
+        "gain": {
+          "eq": 0
+        },
+        "breath": {
+          "eq": 0
+        },
+        "quiet": {
+          "eq": 0
+        },
+        "unstable": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

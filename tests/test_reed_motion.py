@@ -101,3 +101,58 @@ class ReedMotionTests(unittest.TestCase):
             with self.subTest(config=config, story=story):
                 with self.assertRaisesRegex(AssertionError, "expected "+metric):
                     new_runner(config).run(stories[story])
+
+
+class MovingReedTests(unittest.TestCase):
+    def test_impact_and_sampling_domain(self):
+        from pyiv import get_injector
+        from submediant.reed_motion import BladeContact, ReedInlet, TonguedReed
+
+        injector = get_injector(AcceptanceConfig())
+        contact = injector.inject(BladeContact)
+        player = injector.inject(TonguedReed)
+        with self.assertRaises(ValueError):
+            contact.collide(1e-5, 2000., 1., 1., 1e-6)
+        with self.assertRaises(ValueError):
+            contact.collide(1e-5, 2000., .6, .4, .001)
+        inlet = ReedInlet(ReedDrive(22., .4, .01, 0.), 8., .2, 0., .08)
+        with self.assertRaises(ValueError):
+            player.respond(inlet, [.4]*10, 16, 0)
+        with self.assertRaises(ValueError):
+            player.respond(inlet, [.4]*10, 128, -1)
+        with self.assertRaises(ValueError):
+            player.respond(inlet, [.4]*10, 128, 0, [1.])
+        flat = player.respond(inlet, [.4]*10, 128, 2)
+        muted = player.respond(inlet, [.4]*10, 128, 2, [0.]*10)
+        np.testing.assert_array_equal(muted.pressure, flat.pressure)
+        self.assertGreater(np.max(abs(flat.output)), 0.)
+        self.assertEqual(np.max(abs(muted.output)), 0.)
+
+    def test_moving_reed_substitutions(self):
+        from submediant.reed_motion import BladeContact, TonguedReed
+        from submediant.wind_excitation import WindMode
+
+        class WrongMass(BladeContact):
+            def collide(self, mass, *args):
+                return super().collide(2*mass, *args)
+
+        class WrongDrive(TonguedReed):
+            def respond(self, inlet, mouth, resolution, release, gain=None):
+                result = super().respond(replace(inlet, swept=0.), mouth, resolution, release, gain)
+                if gain is not None:
+                    result.gap[:] *= gain
+                return result
+
+        class WrongLoss(WindMode):
+            def traces(self, fractions, seed, rate, frames, hz, loss, coupling):
+                return super().traces(fractions, seed, rate, frames, hz, loss+1., coupling)
+
+        class Broken(AcceptanceConfig):
+            def get_blade_contact_class(self): return WrongMass
+            def get_tongued_reed_class(self): return WrongDrive
+            def get_wind_mode_class(self): return WrongLoss
+
+        stories = {s.id: s for s in read_stories()}
+        for stage in ('blade_impact', 'tongue_release', 'inward_stability', 'reed_wander'):
+            with self.subTest(stage=stage), self.assertRaisesRegex(AssertionError, 'expected'):
+                new_runner(Broken).run(stories['taloneth_'+stage])
