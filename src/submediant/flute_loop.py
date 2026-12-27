@@ -56,6 +56,17 @@ class ReflectedJet:
     """Cubic jet, complementary filter and damped outward and return paths."""
 
     def render(self, loop: Reflection, drive):
+        output = self.finite_prefix(loop, drive)
+        require(len(output) == len(drive), 'Unstable reflected jet')
+        return output
+
+    @np.errstate(over='ignore', invalid='ignore')
+    def finite_prefix(self, loop: Reflection, drive):
+        """Stop at the first nonfinite output. Its zero-based index is the prefix length.
+
+        The bore can still emit delayed finite samples after internal overflow.
+        A full prefix only establishes finite output for the supplied duration.
+        """
         x = np.asarray(drive, float)
         require(x.ndim == 1 and x.size and np.isfinite(x).all(), 'Expected finite drive')
         jet, bore, echoes, out = np.zeros((4, x.size))
@@ -75,7 +86,8 @@ class ReflectedJet:
             reflection = .5*loop.reflection*(tap+reflection)
             echoes[t] = 2*tap+reflection
             out[t] = wave*loop.direct+2*tap
-            require(isfinite(out[t]), 'Unstable reflected jet')
+            if not isfinite(out[t]):
+                return out[:t].copy()
         return out
 
 

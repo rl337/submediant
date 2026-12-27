@@ -41,3 +41,53 @@ Before adding direct observation, binary search over strict render
 lengths at 5cf6bce reproduced each failure frame. Eight of nine unity
 runs failed within the horizon. Neither lower gain failed. Thus a
 single-pass diagnostic should expose evidence already in the loop.
+
+## Results
+
+**XA35 verified for these output measurements** · `taloneth_jet_growth`.
+[ReflectedJet](../../src/submediant/flute_loop.py) exposes the finite
+output prefix in one pass. Local overflow handling lets the delayed
+bore emit remaining finite samples. Ordinary rendering still rejects
+the first nonfinite output. Across all 27 cases prefix samples matched
+the unchanged renderer exactly up to that frame. All 19 complete
+renders matched and all eight incomplete renders raised an error.
+
+For every [frozen row](https://github.com/rl337/submediant/blob/74d551c84910fbfdcfec1b185960547a31f66e58/tests/fixtures/jetgrowth/growth.json)
+both event deltas were zero frames. Growth differed by at most
+3.56e−15 dB at each gain. The table shows candidate growth in dB
+rounded to three decimals followed by the first nonfinite frame.
+A dash marks a complete output through frame 4409.
+
+| Seed | Jet frames | Gain .5 | Gain .75 | Gain 1 |
+|---|---:|---:|---:|---:|
+| 13 | 20 | 6.132 / — | 9.711 / — | 14.522 / 3448 |
+| 13 | 27 | 7.810 / — | 12.404 / — | 17.392 / — |
+| 13 | 31 | 7.053 / — | 10.018 / — | 13.335 / 2590 |
+| 26 | 20 | 4.700 / — | 8.946 / — | 14.775 / 2497 |
+| 26 | 27 | 5.606 / — | 10.080 / — | 15.604 / 4365 |
+| 26 | 31 | 6.596 / — | 11.119 / — | 15.905 / 3386 |
+| 47 | 20 | 6.034 / — | 9.875 / — | 14.714 / 3735 |
+| 47 | 27 | 5.498 / — | 9.304 / — | 14.362 / 4113 |
+| 47 | 31 | 4.955 / — | 7.666 / — | 11.238 / 4208 |
+
+All runs crossed unit magnitude, so using that event alone to flag
+failure would misclassify 19 attacks. Replacing unity with half gain
+missed every failure, including all three reserved ones. The complete
+unity run had the greatest early growth. Early growth alone therefore
+cannot rank failure risk reliably here. No result establishes stability
+beyond 100 ms or revises the earlier half-gain comparison.
+
+## Replay
+
+Run `PYTHONPATH=src:tests python -m unittest test_jet_growth test_flute_loop`.
+To reproduce the reference independently, verify the notebook digest
+above and review cells 1 through 4 (zero-based). Use Python 3.13 on
+Linux with NumPy. For each trial reset NumPy's legacy global seed and
+run cells 1 through 3 in a fresh namespace containing NumPy as `np`
+and the time module. Override `embochure` and `voicedGain` before cell
+4. Allow floating overflow and invalid arithmetic to propagate. Read
+`output` directly, ignoring the separate normalized array. Measure only
+the prefix before the first nonfinite output, repeating the entire
+trial for confirmation. In the native comparison generate the drive
+as `(RandomState(seed).uniform(size=4410)-.5)*2*.1`. No external code,
+audio or presets are needed to replay the story.

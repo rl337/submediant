@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_jet_growth",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Locate runaway feedback in a flute attack",
+  "description": "Taloneth is deciding which settings to use when comparing simulated flutes. Some of the sound in a flute returns through the tube and changes how the player’s air jet vibrates. If the simulation feeds back too much of that sound, a promising attack can grow until the computer can no longer represent it. A failed render alone gives him no way to tell when that happens. He varies the strength and travel time of the feedback, repeats each attack with different breath noise and compares how quickly it grows and when the output breaks down. That lets him separate a loud but finite attack from a setting that would spoil the comparison.",
+  "implementation": "Inject ReflectedJet and measure the finite output prefix for each voice gain, jet delay and noise seed. Compare the two attack windows and both event clocks with raw observations from Brochec’s notebook. Normal rendering still rejects a truncated prefix.",
+  "control": "Hold the voice gain at half for each failed reference run and count missed failures. An injected provider that ignores the requested gain must fail this stage.",
+  "validation": "For each gain require nine comparisons, growth error below 1e-6 dB, exact first absolute output above one and exact first nonfinite frame within 4410 frames at 44100 Hz. Require eight failed unity runs and none at the lower gains. A complete trace makes no longer-term stability claim.",
+  "sources": ["src/submediant/flute_loop.py"],
+  "steps": [
+    {
+      "do": "jet_growth",
+      "with": {"gain": 0.5},
+      "expect": {
+        "count": {"eq": 9}, "db_error": {"lt": 1e-6},
+        "crossing_error": {"eq": 0}, "frame_error": {"eq": 0},
+        "failures": {"eq": 0}
+      }
+    },
+    {
+      "do": "jet_growth",
+      "with": {"gain": 0.75},
+      "expect": {
+        "count": {"eq": 9}, "db_error": {"lt": 1e-6},
+        "crossing_error": {"eq": 0}, "frame_error": {"eq": 0},
+        "failures": {"eq": 0}
+      }
+    },
+    {
+      "do": "jet_growth",
+      "with": {"gain": 1.0},
+      "expect": {
+        "count": {"eq": 9}, "db_error": {"lt": 1e-6},
+        "crossing_error": {"eq": 0}, "frame_error": {"eq": 0},
+        "failures": {"eq": 8}, "missed_at_half": {"eq": 8}
+      }
+    }
+  ]
+}
