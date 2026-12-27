@@ -121,6 +121,9 @@ from .gongs import GongsActions
 from . import bending
 from .bending import BendingActions
 from . import headwaves
+from . import jettiming
+from . import bowmaterial
+from . import drift
 from . import staples
 from . import bassoons
 from . import reentry
@@ -138,6 +141,9 @@ from . import reedports
 from . import grains
 from . import carriers
 from .headwaves import HeadwavesActions
+from .jettiming import JettimingActions
+from .bowmaterial import BowmaterialActions
+from .drift import DriftActions
 from .staples import StaplesActions
 from .bassoons import BassoonsActions
 from .reentry import ReentryActions
@@ -276,6 +282,9 @@ class Runner:
                  gongs_actions: GongsActions,
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
+                 jettiming_actions: JettimingActions,
+                 bowmaterial_actions: BowmaterialActions,
+                 drift_actions: DriftActions,
                  staples_actions: StaplesActions,
                  bassoons_actions: BassoonsActions,
                  reentry_actions: ReentryActions,
@@ -380,6 +389,9 @@ class Runner:
                         (gongs_actions, gongs.OBSERVATIONS),
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
+                        (jettiming_actions, jettiming.OBSERVATIONS),
+                        (bowmaterial_actions, bowmaterial.OBSERVATIONS),
+                        (drift_actions, drift.OBSERVATIONS),
                         (staples_actions, staples.OBSERVATIONS),
                         (bassoons_actions, bassoons.OBSERVATIONS),
                         (reentry_actions, reentry.OBSERVATIONS),

@@ -33,7 +33,7 @@ from submediant.flute_boundary import BoundaryConfig
 from submediant.filter_transfer import FilterTransferConfig
 from submediant.reference_outlet import OutletConfig
 from submediant.reference_provenance import ProvenanceConfig
-from submediant.wind_feedback import FeedbackMeterConfig
+from submediant.jet_timing import JetTimingConfig
 from submediant.modal_ports import ModalPortsConfig
 from submediant.spectral_distance import SpectralDistanceConfig
 from submediant.circuit_response import CircuitConfig
@@ -50,7 +50,7 @@ from submediant.hole_network import HoleNetworkConfig
 from submediant.piano_support import PianoSupportConfig
 from submediant.unison_work import UnisonWorkConfig
 from submediant.felt_contact import FeltContactConfig
-from submediant.partial_motion import PartialMotionConfig
+from submediant.partial_drift import PartialDriftConfig
 from submediant.pluck_transfer import PluckTransferConfig
 from submediant.tine_response import TineResponseConfig
 from submediant.pickup_observation import PickupObservationConfig
@@ -144,6 +144,9 @@ from .boxes import BoxesActions
 from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
+from .jettiming import JettimingActions
+from .bowmaterial import BowmaterialActions
+from .drift import DriftActions
 from .staples import StaplesActions
 from .bassoons import BassoonsActions
 from .reentry import ReentryActions
@@ -209,7 +212,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        PluckConfig, ResponseConfig, TimbreAnalysisConfig, ShearConfig,
                        ReedPortsConfig, TransferConfig, LimbMotionConfig,
                        BoundaryConfig, FilterTransferConfig, OutletConfig, ProvenanceConfig,
-                       FeedbackMeterConfig,
+                       JetTimingConfig,
                        ModalPortsConfig,
                        SpectralDistanceConfig,
                        CircuitConfig,
@@ -226,7 +229,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        PianoSupportConfig,
                        UnisonWorkConfig,
                        FeltContactConfig,
-                       PartialMotionConfig,
+                       PartialDriftConfig,
                        PluckTransferConfig,
                        TineResponseConfig,
                        PickupObservationConfig,
@@ -326,6 +329,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_gongs_actions_class(self): return GongsActions
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
+    def get_jettiming_actions_class(self): return JettimingActions
+    def get_bowmaterial_actions_class(self): return BowmaterialActions
+    def get_drift_actions_class(self): return DriftActions
     def get_staples_actions_class(self): return StaplesActions
     def get_bassoons_actions_class(self): return BassoonsActions
     def get_reentry_actions_class(self): return ReentryActions
@@ -460,6 +466,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(GongsActions, self.get_gongs_actions_class(), singleton=True)
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
+        self.register(JettimingActions, self.get_jettiming_actions_class(), singleton=True)
+        self.register(BowmaterialActions, self.get_bowmaterial_actions_class(), singleton=True)
+        self.register(DriftActions, self.get_drift_actions_class(), singleton=True)
         self.register(StaplesActions, self.get_staples_actions_class(), singleton=True)
         self.register(BassoonsActions, self.get_bassoons_actions_class(), singleton=True)
         self.register(ReentryActions, self.get_reentry_actions_class(), singleton=True)

@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 463 stages. New claims account for 191 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 466 stages. New claims account for 194 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -1108,6 +1108,26 @@ Match all 16 archived S01 onsets. All eight torsional cases already have zero wh
 
 **Control** — Compare with the first frame ending at or after the intersection of the continuous sticking force and cooling cap. Snap roots within 1e−8 frame of an integer to that boundary. The cold 0.14 m/s zero-admittance crossing lies exactly on frame 15.
 
+## Separate string stiffness from damping after a bow stroke
+
+Taloneth · [`taloneth_bow_material`](../../tests/fixtures/acceptance/bowmaterial/bow_material.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is matching a bowed string whose high overtones sound sharp and fade quickly. Moving the bow changes which overtones are excited and can hide a mismatch in the string itself. He holds the bow position, speed and pressure steady, changes the wire stiffness and resistance to motion separately, then lifts the bow. Listening to the string alone and measuring how each vibration rings lets him decide whether to change the wire or the playing technique.
+
+### Implementation
+
+BowMaterial extends the pinned TensionString spectrum with bending stiffness and linear drag. The injected ModalBow carries displacement and velocity through release. Fit oscillation frequencies and amplitude decay from eight free displacement traces at two clock rates.
+
+[`bow_update.py`](../../src/submediant/bow_update.py)
+
+### Validation
+
+Require pitch errors below 0.6 and 0.15 Hz at 192 and 384 kHz with at least threefold refinement, and decay errors below 0.01 per second. Stiffness must raise mode eight by over 15 Hz and move mode one by under 0.1 Hz with decay change below 0.01 per second. Added drag must increase decay by four per second within 0.01 and change pitch by under 0.06 Hz. Scope is a synthetic pinned wire with fixed background drag.
+
+**Control** — Compute independent continuous pinned wire poles for four material settings. Suppressing either the bending or damping term must fail while the unchanged wire remains a tension control.
+
 ## Match the response to moving the bow along a cello string
 
 Taloneth · [`taloneth_bow_site`](../../tests/fixtures/acceptance/bowupdates/bow_site.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -1827,6 +1847,26 @@ DispersionMeter measures phase and group delay on the first 64 bins of 512-sampl
 Across nine cases require identical masks, absolute phase and delay errors within 1e−10 rad and 1e−12 s and maximum magnitude mismatch below 1e−10. Delay spread must stay below 1e−8 s for the delayed impulse and above 80 µs for both allpasses. This is a synthetic timing check, independent of perception.
 
 **Control** — Check pinned diff-apf phase and derived delays against analytical transfer functions within 1e−9 rad and 1e−6 s. Require missing phase at echo bins 16 and 48. Directly differencing unmasked phase must miss by over 100 µs for every echo.
+
+## Measure damping while a piano partial changes pitch
+
+Taloneth · [`taloneth_partial_drift`](../../tests/fixtures/acceptance/drift/partial_drift.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding how much damping a piano string needs after the hammer leaves. Each component of its sound can drift slightly in pitch as the string settles. A measurement fixed at one frequency may report a change in loudness simply because the vibration moved away from that frequency. Before changing the string model, he checks whether following the moving pitch recovers a steady level when the vibration amplitude stays constant and the correct decay when damping is present.
+
+### Implementation
+
+Use the injected PartialTracker to estimate phase motion and the original decay. Compare a fixed carrier projection with PartialEnvelope following the estimated local frequency and slope. Measure both window widths on rising, falling and stationary tones with and without damping.
+
+[`partial_motion.py`](../../src/submediant/partial_motion.py) · [`partial_drift.py`](../../src/submediant/partial_drift.py)
+
+### Validation
+
+Require six cases per width, relative amplitude error below 0.1% and damping error below 0.005 per second. Each chirp must expose over 2% fixed bias and at least a twentyfold reduction. Require stationary bias below 0.1% and original slope agreement within 1e-9 per second. Scope is isolated linear sweeps with exponential envelopes.
+
+**Control** — Use independently prescribed envelopes and frequency sweeps. Verify the fixed trace against the original tracker, include stationary tones and substitute a tracker that reports no drift.
 
 ## Predict a kick drum tail at a new excitation duration
 
@@ -4507,6 +4547,26 @@ Use FeedbackMeter on six synchronized 48-frame windows at 48 kHz from Pajupilli 
 Require 10% onset median absolute error at most 96 frames, over two frames better than output and lower than lag, net pressure and both jet forecasts. Limit combined 5% and 20% median loss to two frames against output. Beat unchanged and rotated at both aims on both grids. Preserve the refutation because lag and net pressure win everywhere. Check all failures, medians in tenths of a microsecond and signed errors rounded to microseconds. Simulated dry onsets alone cannot establish player timing.
 
 **Control** — Verify direct projections within 1e−10 in Pa and m/s and phase and scaled growth within 1e−8, positive margins and disjoint training seeds and ramps. Keep net pressure forecasts separate. Baseline order is output, matched output, previous lag, unchanged ramp forecast, broadband jet and modal jet. Insert rotated and paired return trials immediately after unchanged for final scores.
+
+## Check whether a flute pressure lead really measures travel
+
+Taloneth · [`taloneth_jet_clock`](../../tests/fixtures/acceptance/jettiming/jet_clock.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is studying how the first puff of air excites a flute. The jet disturbance and the returning pressure can peak at different times, and a changing pitch can make that gap look different when measured at one fixed frequency. Before using a phase reading to time an attack, he checks his method on pitch sweeps with known travel times. He then examines short practice attacks for weak matches and estimates stuck at the limits of the frequency search, since either would make a physical interpretation uncertain.
+
+### Implementation
+
+Use the injected JetTiming and FeedbackMeter to search signed correlation over equal spans, compare simultaneous and aligned phase, estimate local tones and preserve the full six-window fixed clock. Use eight development prefixes from the pinned Pajupilli flute.
+
+[`jet_timing.py`](../../src/submediant/jet_timing.py) · [`wind_feedback.py`](../../src/submediant/wind_feedback.py)
+
+### Validation
+
+Require exact integer delays on twelve sweeps, midpoint errors below 20 Hz, drift error below 30 Hz and aligned phase error below 1e-8 rad. Require exact development choices, phase error below 1e-8 rad and correlation discrepancy below 1e-10. Preserve the two negative maxima and ten boundary fits as warnings. No attack forecasts or physical delay claim.
+
+**Control** — Compare synthetic estimates with analytic delays and frequencies. Independently solve the development projections by direct least squares. Replacing the tracker with a constant carrier must fail.
 
 ## Separate the flute’s returning pressure from the player’s air jet
 
