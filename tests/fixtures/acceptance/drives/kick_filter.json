@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_kick_filter",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Predict a kick drum tail at a new excitation duration",
+  "description": "Taloneth is matching an electronic kick drum whose oscillator rings after a short electrical pulse. A model that gets the initial click right can still have the wrong decay. He changes how long the pulse lasts without adjusting the resonance so he can check whether the filter predicts the ringing on a setting he has kept aside.",
+  "implementation": "Drive a stationary 160 Hz linear kick filter with equal-area rectangular and triangular pulses lasting one and three milliseconds, then two milliseconds. Measure the signed output and the tail after ten milliseconds.",
+  "control": "Compare six captures from the isolated ChowKick linear kernel. Substitute the one millisecond input for the withheld two millisecond case separately for each pulse shape.",
+  "validation": "Require each full trace and tail within 1% relative error and both substituted pulses to miss by over 10%.",
+  "sources": [
+    "src/submediant/drum_drive.py"
+  ],
+  "steps": [
+    {
+      "do": "pulse_duration",
+      "with": {},
+      "expect": {
+        "traces": {
+          "eq": 6
+        },
+        "full": {
+          "lt": 0.01
+        },
+        "tail": {
+          "lt": 0.01
+        },
+        "wrong": {
+          "gt": 0.1
+        }
+      }
+    }
+  ]
+}

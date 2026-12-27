@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_kick_glide",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate apparent attack pitch from a changing kick resonance",
+  "description": "Taloneth hears a pitch drop at the front of a kick sound. The first loud peak includes the excitation itself, so moving that peak can look like the drumhead changed tension. He checks a filter with fixed tuning to learn whether the attack alone can account for that impression before using it to set a physical tension curve.",
+  "implementation": "At a fixed 160 Hz setting, time the interval from the pulse maximum in the output to the next positive crest. Compare that early estimate to late crest spacing between 20 and 95 milliseconds.",
+  "control": "Repeat the six rectangular and triangular cases against the isolated ChowKick linear kernel. Compare both shapes at the same two millisecond duration.",
+  "validation": "Require early lags within one sample and late frequencies within 0.5 Hz of the host. Require over 3 Hz early separation but less than 0.5 Hz late separation at two milliseconds.",
+  "sources": [
+    "src/submediant/drum_drive.py"
+  ],
+  "steps": [
+    {
+      "do": "pulse_glide",
+      "with": {},
+      "expect": {
+        "timing": {
+          "lte": 1
+        },
+        "late": {
+          "lt": 0.5
+        },
+        "early_gap": {
+          "gt": 3
+        },
+        "late_gap": {
+          "lt": 0.5
+        }
+      }
+    }
+  ]
+}

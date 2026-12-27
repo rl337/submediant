@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_snare_tension",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate wire tension from snare strike strength",
+  "description": "Taloneth wants a snare that responds differently to a soft ghost note and a firm accent. Turning up the wire noise would not tell him whether the wire spends more time touching the head or whether it takes energy away from the head. He repeats each stroke at two wire tensions and checks the motion before adding sound effects.",
+  "implementation": "Use head speeds of 0.15 and 0.9 metres per second with wire modes at 230 and 350 Hz. Measure contact duty and the head speed change between the first and last ten milliseconds.",
+  "control": "Compare the centered difference solver against independent adaptive motion and remove the wire spring on both strikes.",
+  "validation": "Require duty error below 0.002 and level error below 0.05 dB. Require positive connected and zero disconnected duty, a tension contrast over 0.005 duty and 0.05 dB, and a wire removal contrast over 0.01 dB.",
+  "sources": [
+    "src/submediant/percussion_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "wire_strokes",
+      "with": {},
+      "expect": {
+        "duty": {
+          "lt": 0.002
+        },
+        "levels": {
+          "lt": 0.05
+        },
+        "minimum": {
+          "gt": 0
+        },
+        "tension": {
+          "gt": 0.005
+        },
+        "decay": {
+          "gt": 0.05
+        },
+        "off": {
+          "eq": 0
+        },
+        "change": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}

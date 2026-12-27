@@ -1,0 +1,43 @@
+{
+  "id": "taloneth_kick_hold",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Tell a buried beater from a damped kick drum",
+  "description": "Taloneth is trying to explain why a kick drum sounds shorter when the player keeps the pedal down. The beater can repeatedly touch the head, while an air vent or a pillow also changes how quickly the drum dies away. He keeps the entry speed fixed so he can identify which changes come from the foot and which come from the drum setup.",
+  "implementation": "Cross two pedal rest positions with open and closed vent and two batter loss settings at one metre per second. Count positive contact runs and measure contact fraction and early-to-late speed changes on both heads.",
+  "control": "Compare all eight cases to an independent adaptive integration. Vary vent area and pillow loss one at a time and compare buried and released contact at each setting.",
+  "validation": "Require exact impact counts, duty error below 0.002 and level errors below 0.05 dB. Require more contacts and higher duty under restraint, and a change over 0.1 dB for each setup control.",
+  "sources": [
+    "src/submediant/drum_drive.py",
+    "src/submediant/percussion_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "bury_beater",
+      "with": {},
+      "expect": {
+        "counts": {
+          "eq": 0
+        },
+        "duty": {
+          "lt": 0.002
+        },
+        "levels": {
+          "lt": 0.05
+        },
+        "repeat": {
+          "gt": 0
+        },
+        "held": {
+          "gt": 0
+        },
+        "vent": {
+          "gt": 0.1
+        },
+        "pillow": {
+          "gt": 0.1
+        }
+      }
+    }
+  ]
+}

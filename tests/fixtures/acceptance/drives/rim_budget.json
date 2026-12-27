@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_rim_budget",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether a longer rim stroke leaves energy in the drum",
+  "description": "Taloneth is comparing a short cross-stick hit with a longer brush stroke. Applying the same impulse to a vibrating rim can push it forward and then resist its return. He wants to know how much work actually remains before using a recorded response to set the loudness. The longer rim pulse leaves much less than he predicted, so he keeps that counterexample visible.",
+  "implementation": "Apply equal-impulse one and eight millisecond half-sines separately at rim and shell ports of a coupled pair. Integrate the signed work of each applied force.",
+  "control": "Compare against independent adaptive integration and keep the undriven port silent in external work. Preserve the missed one microjoule minimum on the eight millisecond rim pulse.",
+  "validation": "Require agreement within one microjoule and zero undriven work. Require the long rim pulse below one microjoule in both calculations, all other driven cases above it, and a duration contrast over 10%.",
+  "sources": [
+    "src/submediant/bridge_loading.py",
+    "src/submediant/drum_drive.py"
+  ],
+  "steps": [
+    {
+      "do": "rim_energy",
+      "with": {},
+      "expect": {
+        "error": {
+          "lt": 1e-06
+        },
+        "undriven": {
+          "eq": 0
+        },
+        "other": {
+          "gt": 1e-06
+        },
+        "brush_rim": {
+          "lt": 1e-06
+        },
+        "reference_rim": {
+          "lt": 1e-06
+        },
+        "contrast": {
+          "gt": 0.1
+        }
+      }
+    }
+  ]
+}

@@ -50,3 +50,118 @@ every case. All limits below apply per case unless a contrast is named.
   Require zero wire duty and over 0.01 dB head decay change on at
   least one connected row. These are isolated mechanical controls,
   without brush bristle noise, fitted samples or shell radiation.
+
+## Controls and replay
+
+The [protocol](https://github.com/rl337/submediant/commit/1f4798e31600aebbe224fe0f473c085de18bd0d8)
+and [controls](https://github.com/rl337/submediant/tree/448fc745e5ba8f3b9225a5b6bbb70d2b5218a183/scripts/kick23)
+precede the intervention. Use `PYTHONPATH=src:tests python -m acceptance run`
+and the named ID at the [integrated revision](../requirements/stories/luthier2-experiments.md).
+DrumDriveConfig owns PulseResonator, PedalImpact and PortWork.
+The supplied ModalLoad and WireCoupling come from BridgeLoadingConfig
+and TransferConfig. [Tests](../../tests/test_drum_drive.py) exercise
+fresh providers and reject shifted tuning, sealed vents, disconnected
+wires and forced short strokes.
+
+For the float capture check out the controls revision separately. Point
+DSP at the pinned ChowKick src/dsp directory. Run `mkdir -p build/kick`
+then `bash scripts/kick23/build.sh "$DSP" build/kick` on little-endian
+Linux. The capture contains six rows of 2400 little-endian floats
+(rectangular then triangular at 1, 3 and 2 ms). Use
+`PYTHONPATH=src python scripts/kick23/control.py` with SciPy for the
+independent physical controls. DOP853 limits steps to 1/30000 s and
+samples at 24 kHz. Compare by the stated tolerances across environments.
+[Acceptance actions](../../tests/acceptance/drives.py) verify both
+committed fixture hashes.
+
+### IR22 verified · taloneth_kick_filter
+
+Jatin Chowdhury's [ChowKick coefficients](https://github.com/Chowdhury-DSP/ChowKick/blob/4a11869c961f1580b6cf5e8be2eb3aebdb42b1d2/src/dsp/ResonantFilter.cpp#L90-L105)
+and [linear processor](https://github.com/Chowdhury-DSP/ChowKick/blob/4a11869c961f1580b6cf5e8be2eb3aebdb42b1d2/src/dsp/ResonantFilterProcs.h#L53-L73)
+are BSD-3-Clause. The isolated host directly compiles both routines
+with scalar floats, standard trigonometry, fixed controls and zero state.
+No JUCE, SIMD, smoothing, WDF drive, pitch linkage or saturation.
+The native transfer function includes the slight attenuation inside
+the feedback path. Across all six pulses the worst relative L2 was
+0.000302 full and 0.000358 late or less. Shortening the held-out input
+cost at least 55.19% over the full response.
+
+### P22a verified · taloneth_kick_glide
+
+Host and native counts matched. At 2 ms the apparent early shift
+between pulses was 10.953 Hz while the late shift was 0.097 Hz.
+The output peak during the drive is sensitive to feedthrough. This is
+bias in a timing estimator, without any physical pitch or perception claim.
+
+| Duration ms | Rectangular lag ticks | Triangular lag ticks | Rectangular late Hz | Triangular late Hz |
+|---|---:|---:|---:|---:|
+| 1 | 138 | 149 | 160.097 | 160.097 |
+| 3 | 148 | 144 | 160.000 | 160.000 |
+| 2 held | 136 | 145 | 160.000 | 160.097 |
+
+### XK19 verified · taloneth_kick_hold
+
+[Pajupilli kick](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/kick.h)
+(Apache 2.0) motivated the two heads and restraint. PedalImpact uses
+fixed-step RK4. Compression increases with relative head speed and
+leaks through a prescribed conductance. Both counts (including the
+initial impact) and duty matched the reference exactly. Worst level
+change error was below 0.00067 dB. The largest isolated changes from
+vent and pillow were 0.871 and 5.534 dB. A released beater returned
+once in this undamped pedal model. The high buried counts illustrate
+the synthetic restraint rather than a calibrated foot trajectory.
+
+| Pedal | Vent | Pillow | Contacts | Duty % | Batter ΔdB | Front ΔdB |
+|---|---|---|---:|---:|---:|---:|
+| Released | No | No | 2 | 5.625 | −0.290 | −4.642 |
+| Released | No | Yes | 2 | 6.406 | −5.825 | −7.568 |
+| Released | Yes | No | 2 | 5.573 | −0.673 | −5.277 |
+| Released | Yes | Yes | 2 | 6.354 | −6.095 | −8.439 |
+| Buried | No | No | 9 | 34.635 | −0.978 | −1.614 |
+| Buried | No | Yes | 10 | 40.313 | −3.994 | −2.617 |
+| Buried | Yes | No | 9 | 34.740 | −1.250 | −1.580 |
+| Buried | Yes | Yes | 10 | 40.885 | −4.225 | −3.020 |
+
+### XK20 verified for wire motion and port measurements · taloneth_snare_tension
+
+[Pajupilli snare](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/snare.h)
+(Apache 2.0) and [PMS drums](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/drums.rs#L807)
+(MIT or Apache 2.0) motivated isolating wire and impact paths.
+WireCoupling uses eight substeps and centered velocities. We use wire
+frequency as a tension proxy at fixed length and linear density.
+Duty matched exactly and the largest decay error was 0.000431 dB
+or less. The disconnected wire gave no contact and −2.737 dB on
+both strikes. The rim and shell work measurements are reported below.
+The minimum work prediction failed despite accurate measurement.
+
+| Speed m/s | Wire Hz | Contact % | Head ΔdB |
+|---:|---:|---:|---:|
+| 0.15 | 230 | 31.67 | −2.842 |
+| 0.15 | 350 | 42.81 | −3.705 |
+| 0.90 | 230 | 36.35 | −2.814 |
+| 0.90 | 350 | 54.58 | −2.954 |
+
+### P03d refuted · taloneth_rim_budget
+
+PortWork augments the spring system with a sinusoidal drive and
+integrates signed force times velocity with eight substeps per tick.
+Undriven external work was zero even when the other port moved through
+the link. Adaptive net work was 1748.087 and 758.921 µJ for short rim
+and shell pulses, then **0.170** and 3.244 µJ for long pulses.
+Native errors were below 0.014 µJ. Changing duration altered rim work
+by 99.99%, yet the long rim pulse missed the strict 1 µJ lower bound
+in both calculations. The independent wire removal control above
+also changed decay by up to 0.968 dB. Revisit the missed work prediction
+only after separating gross and net transfer under measured cross-stick
+and brush forces. Neither reduction implements a real brush or assigns
+causes to fitted recording parameters.
+
+### Source SHA-256
+
+| Input | SHA-256 |
+|---|---|
+| ResonantFilter.cpp | b74268cfa4059f95143d4d26aa752810810a469c8e6608d392e432b0dd052a80 |
+| ResonantFilterProcs.h | 3dd3761deeb324699ff747a2123641b5428f79343eeacac2e02e77246ac9ecda |
+| kick.h | be6230b22eeaa70c76e93f621fd4f792c3cd026dcce8c55060978aebbeff0812 |
+| snare.h | d481aeacd385ff680119f697ddbab3f138f74662aedaa28016e14ca49e8bcfa0 |
+| drums.rs | f15dbb0e6340ec97f01618b916efee28529b7c64425885e29a0d49c663068996 |
