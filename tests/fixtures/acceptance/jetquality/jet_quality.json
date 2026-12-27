@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_jet_quality",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Decide when to withhold a flute travel estimate",
+  "description": "Taloneth is trying to time the first puff of air in a flute model. He can compare a disturbance in the jet with the pressure returning through the tube, but repeated waves can match at several delays and noise can hide the pitch. Using the strongest match blindly could make him move the attack in the wrong direction. He checks whether he can keep reliable delays on noisy pitch sweeps while setting ambiguous ones aside. He then counts how often the same checks leave him a usable reading for each jet aim and pressure rise time on practice attacks.",
+  "implementation": "JetQuality uses the injected JetTiming search and measures separation from rival lag and frequency fits. Apply fixed margins and bound checks to reserved synthetic signals and eight development prefixes from Pajupilli. Preserve each original estimate for inspection.",
+  "control": "Analytic sweeps prescribe delays and midpoint pitches. Weak, periodic, two-tone, delay-bound and out-of-band pairs must each trigger the corresponding warning. An injected observer reporting everything must fail.",
+  "validation": "Keep all 18 clear cases with zero frames of lag error and less than 20 Hz midpoint error. Reject all 90 adverse cases. Preserve all 116 baseline lags, correlations to nine decimals and frequency choices. Each of the four development groups must have zero accepted readings out of two. No physical delay or forecast accuracy is assumed.",
+  "sources": ["src/submediant/jet_quality.py", "src/submediant/jet_timing.py"],
+  "steps": [
+    {
+      "do": "jet_selection",
+      "with": {},
+      "expect": {
+        "clear": {"eq": 18},
+        "adverse": {"eq": 90},
+        "retained": {"eq": 18},
+        "false_accepts": {"eq": 0},
+        "missing_warnings": {"eq": 0},
+        "lag_error": {"eq": 0},
+        "pitch_error": {"lt": 20},
+        "changed": {"eq": 0}
+      }
+    },
+    {
+      "do": "jet_coverage",
+      "with": {},
+      "expect": {
+        "center_fast": {"eq": 0},
+        "center_slow": {"eq": 0},
+        "offset_fast": {"eq": 0},
+        "offset_slow": {"eq": 0},
+        "count": {"eq": 8},
+        "weak": {"eq": 8},
+        "changed": {"eq": 0}
+      }
+    }
+  ]
+}

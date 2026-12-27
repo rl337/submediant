@@ -38,15 +38,25 @@ class JetTiming:
         require(reading.pressure_lead_rad is not None, 'Missing relative phase')
         return reading.pressure_lead_rad
 
-    def dominant(self, section, rate, grid):
+    @staticmethod
+    def fitted_energy(section, rate, grid):
         angles = (2*np.pi/rate)*np.outer(grid, np.arange(len(section)))
         c, s = np.cos(angles), np.sin(angles)
         cc, ss, cs = (c*c).sum(axis=1), (s*s).sum(axis=1), (c*s).sum(axis=1)
         det = cc*ss-cs*cs
         require((det > 1e-12*len(section)**2).all(), 'Unresolved fit')
         u, v = c@section, s@section
-        energy = (ss*u*u-2*cs*u*v+cc*v*v)/det
+        return (ss*u*u-2*cs*u*v+cc*v*v)/det
+
+    def dominant(self, section, rate, grid):
+        energy = self.fitted_energy(section, rate, grid)
         return float(grid[np.argmax(energy)])
+
+    @staticmethod
+    def similarities(x, segments):
+        scale = np.linalg.norm(x)*np.linalg.norm(segments, axis=1)
+        require((scale > 0).all() and np.isfinite(scale).all(), 'Silent or invalid trace')
+        return (segments@x)/scale
 
     def observe(self, jet, pressure, rate: int, fixed_hz: float, grid_hz, max_lag: int):
         x, y, grid = (np.asarray(a, float) for a in (jet, pressure, grid_hz))
@@ -59,9 +69,7 @@ class JetTiming:
         n = len(x)-max_lag
         x = x[:n]
         segments = np.lib.stride_tricks.sliding_window_view(y, n)
-        scale = np.linalg.norm(x)*np.linalg.norm(segments, axis=1)
-        require((scale > 0).all() and np.isfinite(scale).all(), 'Silent or invalid trace')
-        similarity = (segments@x)/scale
+        similarity = self.similarities(x, segments)
         lag = int(np.argmax(similarity))
         aligned = segments[lag]
         halves = tuple(zip(np.split(x, 2), np.split(aligned, 2)))

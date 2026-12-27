@@ -50,3 +50,46 @@ from [Pajupilli 066976b](https://github.com/jyrkialakuijala/pajupilli/blob/06697
 (Apache-2.0, SHA-256 of stored prefixes
 `99461320026561b50b0764686ab84f225733ece0fc2744fd33ad89488aa5b04b`).
 Leave forecast holdouts and previous verdicts untouched.
+
+## Result
+
+**Verified on reserved synthetic controls** · `taloneth_jet_quality`.
+The [unfiltered measurements](https://github.com/rl337/submediant/blob/f2ec3eae3f3bc55819070fece36a9f87383b249d/tests/fixtures/jetquality/readings.json)
+list role, lag in frames, signed correlation and the two frequencies in Hz
+in generator order, followed by development observations in XA33 order.
+[JetQuality](../../src/submediant/jet_quality.py) preserved all 116 rows.
+The change was entirely in which rows it reported as usable.
+
+| Reserved role | Unfiltered | Accepted | Delta | Named warnings |
+|---|---:|---:|---:|---:|
+| Clear | 18 | 18 | 0 | — |
+| Weak | 18 | 0 | −18 | 18 |
+| Periodic | 18 | 0 | −18 | 18 |
+| Double | 18 | 0 | −18 | 18 |
+| Edge | 18 | 0 | −18 | 18 |
+| Outside | 18 | 0 | −18 | 18 |
+
+False acceptance fell from 90/90 to 0/90. Clear coverage stayed at
+18/18, with maximum errors of 0 frames and 6 Hz before and after.
+Overall coverage fell from 108/108 to 18/108. These deliberately
+balanced groups do not estimate the prevalence of bad measurements.
+
+| Aim µm | Ramp ms | Reported before | Accepted after | Weak | Pitch bound | Lag rival | Pitch rival |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 0 | 8 | 2 | 0 | 2 | 2 | 0 | 1 |
+| 0 | 32 | 2 | 0 | 2 | 2 | 2 | 1 |
+| 100 | 8 | 2 | 0 | 2 | 2 | 0 | 1 |
+| 100 | 32 | 2 | 0 | 2 | 2 | 2 | 1 |
+
+Warnings overlap. No development attack supplied a usable reading.
+The short window and narrow frequency range may exclude valid matches.
+Without independent timing truth, the rejection rate cannot measure
+accuracy on these prefixes. Test alternative measurements and require
+usable coverage in [XA37](luthier2-plan.md) before considering forecasts.
+
+## Replay
+
+Run `PYTHONPATH=src:tests python -m acceptance run taloneth_jet_quality`
+and `PYTHONPATH=src:tests python -m unittest test_jet_quality test_jet_timing test_wind_feedback`.
+The checks include calibration replay, an injected unconditional reporter,
+independent timing controls, invalid search spans and fresh instances.
