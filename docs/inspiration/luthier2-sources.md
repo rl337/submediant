@@ -35,6 +35,8 @@ Component-based simulation by Jeffrey Emanuel. The existing summary describes un
 
 **[Batch 15](luthier2-history.md).** P01b recovered signed nodal histories and distinguished direction and material. Concept only. P01a receiver loading remains open.
 
+**[Batch 20](luthier2-bow-recovery.md).** REF10 found separate transcriptions for bow-hair properties and rosin heat transport. Confirm the primary sources and uncertainty before use as measured targets.
+
 ### Resonant Grand
 
 [Repository](https://github.com/cyrcule/ResonantGand/tree/1f0ba8f7daed7e1bf708101642479e5c3047859d) · [Source](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/src/board.cpp#L183)
@@ -133,6 +135,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **Batch 19.** [XS03](luthier2-pluck-transfer.md) recovered five missing harmonics from two synthetic pluck positions. Mode 20 remained a node of both. [P03c](luthier2-string-release.md) separated course and pedal identity from landing and unloading in analytic controls with amplitude errors under 4e-15. The same report refutes XS04 at its declared threshold. The modeled board and nail changed onset centroid by only 0.017 and 0.041 Hz on the specified attacks. These numerical controls leave measured release spectra open.
 
+**[Batch 20](luthier2-bow-return.md).** P03a confirmed both end returns. XS12 reduced summed reversal error from 12.25 to 1.25 ticks with delayed torsion. [XS11](luthier2-bow-recovery.md) isolated lift diffusion. [XS14 and XS15](luthier2-cello-motion.md) found no qualifying wolf bursts with a saturating drive but measured transmission past a compliant stop. The two PMS page ranges for Mansour remain unverified.
+
 ### Pajupilli
 
 [Repository](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) · [Source](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1407)
@@ -205,6 +209,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **Batch 19.** [P04a](luthier2-pluck-transfer.md) separated static pick, tension and gap effects from signed load in eight reversals. [XK08](luthier2-tine-response.md) ran the isolated [tine rotations and bar](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/tinepiano.cc#L715) directly. The one-way bar changed projected beat depth by at least 5.50 dB with identical intrinsic axes. [XK09](luthier2-pickup-observations.md) changed current H2/H1 by a factor of 2.082 through slot half-width in a numerical pickup. The shared linear RC bar preserved superposition.
 
+**[Batch 20](luthier2-bow-spatial.md).** XS13 found lift and recontact timing changes at both tilt rates and residual load after leveling. This is a two-support stick comparison, without individual hair shear.
+
 ### DustyTable
 
 [Repository](https://github.com/aike/DustyTable/tree/95db756f1563b50ee120641cd7686458130ffbd2) · [Source](https://github.com/aike/DustyTable/blob/95db756f1563b50ee120641cd7686458130ffbd2/Source/dsp/VinylEngine.cpp#L69)
@@ -242,6 +248,8 @@ Cook and Scavone’s Synthesis ToolKit provides compact waveguide, modal and mes
 
 **Next check.** Split the propagation delay at the bow. Also inspect [replucking](https://github.com/thestk/stk/blob/6aacd357d76250bb7da2b1ddf675651828784bbc/src/StifKarp.cpp#L135) for retained wave state before a second attack.
 
+**[Batch 20](luthier2-bow-return.md).** IR29 used the STK settings as a control. A shared bow law alone did not transfer the controller mapping and loop settings to violino.
+
 ### BowedStringJUCE
 
 [Repository](https://github.com/SilvinWillemsen/BowedStringJUCE/tree/e1d701beb5ab28b3d2deff09c33aba863563292c) · Source [BowedStringJUCE](https://github.com/SilvinWillemsen/BowedStringJUCE/blob/e1d701beb5ab28b3d2deff09c33aba863563292c/Source/ViolinString.cpp#L123) · Via [pms](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/docs/PHYSMOD_MATH_AND_REPOS.md#L406) · No root license located
@@ -253,6 +261,8 @@ Silvin Willemsen’s bowed-string finite difference demonstration solves relativ
 * The prescribed source bypasses this root selection. Our contact study cannot tell whether a branch jump at bow reversal reflects actual slip or solver failure.
 
 **Next check.** Seed a relative velocity solve from the previous step. Log residuals and cap iterations in our solver. Count failures during reversals.
+
+**[Batch 20](luthier2-bow-recovery.md).** P07a resolved 249 unique roots with a bounded Newton solve. The original step tolerance left residuals up to 7.67e-8 m/s. Multiple-root selection remains untested.
 
 ### ness
 
@@ -267,6 +277,8 @@ Edinburgh’s network simulator resolves spatial finger, fret and board collisio
 [HIT09](luthier2-crash.md) — A three-mode numerical plate reproduced delayed transfer under time refinement.
 
 **Next check.** Separate finger motion, fret and backboard collisions. Check interpenetration and work as the active contact set changes.
+
+**[Batch 20](luthier2-bow-spatial.md).** IR08 matched the directly hosted coupled strings and moving finger. P08a separately tested modal bow axes and a nonlinear plate against spatial grids. The pressure comparison covers sealed uniform air only.
 
 ### faustlibraries
 
@@ -581,6 +593,8 @@ A Rust bowed-string library by knoguchi, found through GitHub search. The STK-in
 
 **Next check.** At a fixed fundamental and sample rate, sweep bow position across the minimum-delay boundary. Compare independent segment clamping with redistributing the same total delay. Reject the correction if steady pitch still jumps by over one cent at the boundary. Report loss of sustained motion separately.
 
+**[Batch 20](luthier2-bow-return.md).** IR29 and P29b reproduced the Rust bridge trace and a rise from 171 to 341 sticking samples per 900. [P29a](luthier2-bow-spatial.md) identified a pitch deficit near the shortest segment. Controller values are uncalibrated.
+
 ### GuitarPhys
 
 [Repository](https://github.com/puchinya/guitar-phys/tree/5b77d47ded7709cd9669490c80773e662463b63a) · [Source](https://github.com/puchinya/guitar-phys/blob/5b77d47ded7709cd9669490c80773e662463b63a/crates/guitar-phys-core/src/string_wg.rs#L1287-L1303) · [Loss update](https://github.com/puchinya/guitar-phys/blob/5b77d47ded7709cd9669490c80773e662463b63a/crates/guitar-phys-core/src/string_wg.rs#L1531-L1536) · [Smoothing](https://github.com/puchinya/guitar-phys/blob/5b77d47ded7709cd9669490c80773e662463b63a/crates/guitar-phys-core/src/string_wg.rs#L1608-L1619)
@@ -640,6 +654,8 @@ A compact C cello delay loop by 3mr3kurt, found through GitHub search. Useful as
 * [Rosin contact](../../src/submediant/luthier_equipment.py#L116) and radiated sound need distinct release checks. A lingering resonator can be physical while continued input after lift would invalidate the comparison.
 
 **Next check.** In Luthier, hold all seeds fixed and compare zero and nonzero vibrato depth on the same sustained gesture. Disqualify a reference if the commanded modulation produces identical pitch traces. After lift, measure exciter work and residual string energy separately. Require no renewed input after the specified release interval.
+
+**[Batch 20](luthier2-cello-motion.md).** P33a and P33b verified tap movement and passive lift in independent loops. The pinned C source supplied inspection controls only. No execution or instrument parity claim.
 
 ## Keys and bars
 

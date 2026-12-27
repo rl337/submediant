@@ -649,6 +649,25 @@ comparison arguments, 15 new stories and fresh cross-family playback.
 Run test_tine_response, test_pickup_observation, test_pluck_transfer
 and test_string_release to exercise adverse injected alternatives.
 
+### Batch twenty · bowed strings
+
+Reviewed modeling, DI, user story, acceptance test and studio guidance
+against [batch 20](../inspiration/luthier2-batches.md#batch-20-closeout).
+The existing rules cover bounded numerical claims, substitution and
+refutations. No skill revision, public command or playback default changed.
+Checked installed `luthier list --json` and `luthier compare --help`,
+missing-input rejection, all 14 installed stories and fresh playback.
+
+| Owner | Evaluation guidance |
+|---|---|
+| BowRecoveryConfig | [Recovery](../inspiration/luthier2-bow-recovery.md) needs both a residual bound and an iteration budget. Match first-stroke work and heat before varying rest. |
+| BowReturnConfig | [End returns](../inspiration/luthier2-bow-return.md) require independent termination controls. Record normalized pressure separately from force. |
+| BowSpatialConfig | [Spatial checks](../inspiration/luthier2-bow-spatial.md) need a withheld trajectory, both moving axes and a stated pressure approximation. |
+| CelloMotionConfig | [Cello checks](../inspiration/luthier2-cello-motion.md) observe the tap read, driver work after lift and individual bursts. A moving amplitude maximum alone cannot establish a wolf. |
+
+Use test_bow_recovery, test_bow_return, test_bow_spatial and
+test_cello_motion for adverse provider and boundary checks.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

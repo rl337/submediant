@@ -174,6 +174,25 @@ refuted and one needs physical evidence. No earlier failures were retried.
 
 146 tasks remain open including the held queue. Batch 20 covers bowed strings.
 
+## Batch 20 closeout
+
+Thirteen investigations passed, one was refuted and one source check
+remains open. This includes two direct comparisons. No prior failures
+were retried.
+
+* [Bow recovery](luthier2-bow-recovery.md) verified P07a and XS11.
+  The conflicting citations and original benchmark conditions still
+  need primary verification under REF10.
+* [String returns](luthier2-bow-return.md) verified P03a, XS12, IR29 and
+  P29b. Torsional delay affected reversal even with thermal state fixed.
+* [Spatial controls](luthier2-bow-spatial.md) verified XS13, P08a,
+  P29a and IR08. Keep uniform compression distinct from a full air grid.
+* [Cello motion](luthier2-cello-motion.md) verified P33a, P33b and XS15.
+  XS14 produced no qualifying wolf bursts. XS23 and RE48 record the
+  missing controls and a future retry. Both remain on hold.
+
+134 tasks remain open. Batch 21 covers loading and coupled strings.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

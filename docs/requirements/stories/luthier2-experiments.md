@@ -86,6 +86,20 @@ only demonstrates numerical feasibility. No earlier failure was retried.
 | [transfers](../../../tests/fixtures/acceptance/transfers) | [XS03 P04a IR31](../../inspiration/luthier2-pluck-transfer.md) for contact coloration, loading and movable bridge |
 | [releases](../../../tests/fixtures/acceptance/releases) | [XS04 P03c P09a IR30](../../inspiration/luthier2-string-release.md) for centroid changes, landing, pick reaction and fret release commands |
 
+The [batch 20 executable revision](https://github.com/rl337/submediant/tree/61babd244a86ac4fcb4da6bfd6b907647b3546a6/tests/fixtures/acceptance)
+adds 14 LUT-10 stages. Run `PYTHONPATH=src:tests python -m acceptance run`
+with an ID from the [guide](../../guides/luthier2-acceptance.md).
+The cello burst story requires the XS14 counterexample. The [REF10
+source review](../../inspiration/luthier2-bow-recovery.md) remains open.
+No earlier failures were revisited.
+
+| Directory | Investigations and controls |
+|---|---|
+| [recovery](../../../tests/fixtures/acceptance/recovery) | [P07a XS11](../../inspiration/luthier2-bow-recovery.md) for root choice and rosin cooling |
+| [returns](../../../tests/fixtures/acceptance/returns) | [P03a XS12 P29b IR29](../../inspiration/luthier2-bow-return.md) for transverse and torsional returns and the violino pressure sweep |
+| [spatial](../../../tests/fixtures/acceptance/spatial) | [XS13 P08a P29a IR08](../../inspiration/luthier2-bow-spatial.md) for crossing inertia, NESS moving contact, grid comparisons and delay floors |
+| [cellos](../../../tests/fixtures/acceptance/cellos) | [XS14 XS15 P33a P33b](../../inspiration/luthier2-cello-motion.md) for wolf instability, compliant stops, vibrato and lift |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

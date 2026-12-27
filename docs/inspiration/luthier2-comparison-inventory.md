@@ -155,3 +155,8 @@ release and fret contact observations, with no audio comparison. The isolated
 GayageumSynth string supplied two bridge moves and a stationary control at
 fixed damping. Neither comparison tests a complete plugin. Four numerical
 fixtures and 21 instrument comparisons remain before retries.
+
+Batch 20 closed [IR08](luthier2-bow-spatial.md) on the NESS moving
+finger network and [IR29](luthier2-bow-return.md) on the violino
+pre-body junction. These direct probes leave four numerical fixtures
+and 19 instrument comparisons before retries.

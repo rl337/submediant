@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-Batch 20 on 804211a. return20 owns P03a XS12 P29b IR29, spatial20 owns XS13 P08a P29a IR08, cello20 owns XS14 XS15 P33a P33b, contact20 owns REF10 P07a XS11. Scratch under build/luthier2 by owner. Freeze comparisons before changing providers. Retests remain on hold.
+No active assignments. See the [batch 20 closeout](luthier2-batches.md#batch-20-closeout). Retests remain on hold.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -108,6 +108,8 @@ These are proposed reuse relationships, not restrictions on independent research
 | XK31 | RE45 | Require a resolved width comparison before retrying |
 | XK10 | XK32 | Bound drift-induced amplitude bias |
 | XS04 | XS22 | Identify release time and bridge modes independently |
+| XS14 | XS23 | Separate instability from a small response maximum |
+| XS23 | RE48 | Require measured impedance and an independently observed wolf |
 | XS22 | RE47 | Require synchronized bridge and separation measurements |
 | XK32 | RE46 | Require a qualified decay estimator |
 | XK30 | RE16 | Keyboard cleanup and numerical parity |
@@ -226,6 +228,7 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [ ] RE45 Revisit `XK02` after XK31 with independent pitches, modal convergence and matched transferred work. Keep the original upper-band and felt-memory gates.
 - [ ] RE46 Revisit `XK10` after XK32 with carrier tracking, the original matched-band controls and additional unseen keys and noise seeds.
 - [ ] RE47 Revisit `XS04` ([release transients](luthier2-string-release.md)) after XS22. Keep both pulls, signed impulses and the 0.1 Hz threshold. Test additional pulls without selecting for shift size.
+- [ ] RE48 Revisit `XS14` ([wolf bursts](luthier2-cello-motion.md)) after XS23. Preserve both resonance centers, pitch sweep, uncoupled control and burst criteria, then test held pitches.
 
 - [CORE04](luthier2-cold.md) revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. [CORE05](luthier2-fade.md) revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
@@ -368,7 +371,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] REF08 Locate calibrated [UNSW impedance and Edinburgh bore data](luthier2-sources.md#wind-data-and-software-leads). Verify licenses and reference planes. [Partial](luthier2-brass-evidence.md)
 - [x] REF09 Verify [piano bibliography](luthier2-sources.md#reading-beyond-repositories) for scale, wound stiffness, felt, axial motion and air coupling. [Bibliography verified, empirical constants unqualified](luthier2-piano-evidence.md)
 - [ ] REF19 Verify full piano primary texts and rights for measurement reuse before adopting empirical constants from [REF09](luthier2-piano-evidence.md). [Primary texts and rights outstanding](luthier2-reference-qualification.md) [Primary access blocked](luthier2-piano-wire.md)
-- [ ] REF10 Resolve conflicting [bow citations](luthier2-review-strings.md#following-the-references-one-level-further) and verify finite-width and thermal benchmarks.
+- [ ] REF10 Resolve conflicting [bow citations](luthier2-review-strings.md#following-the-references-one-level-further) and verify finite-width and thermal benchmarks. [Two material records checked](luthier2-bow-recovery.md). Need original pagination, conditions and measurement rights.
 - [ ] REF11 Check [bar and mallet originals](luthier2-review-struck.md#following-the-references) and the vocal tuning and radiation [paper leads](luthier2-review-air.md#following-the-references).
 - [x] REF12 Requalify [existing cello, percussion, violin and bar evidence](luthier2-sources.md#existing-submediant-studies) with original holdouts and dimensional errata. [Archive audit](luthier2-legacy-evidence.md)
 - [x] REF13 Verify [R01 archive availability and hashes](luthier2-sources.md#r01-internal-calibration). Keep missing evidence explicit and new captures separately identified. [Verified](luthier2-archive.md)
@@ -395,7 +398,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] IR04 [Pajupilli](luthier2-sources.md#pajupilli) — Open A2 and five held-out courses. [Calibration reproduced](luthier2-holdouts.md)
 - [x] IR05 [DustyTable](luthier2-sources.md#dustytable) — Empty groove at 33⅓ and 45 rpm. [Calibration reproduced](luthier2-holdouts.md)
 - [x] IR06 [stk](luthier2-sources.md#stk) — Bowed string, change pressure at fixed bow speed. [Verified](luthier2-reference-controls.md)
-- [ ] IR08 [ness](luthier2-sources.md#ness) — String network, hold out a moving finger trajectory.
+- [x] IR08 [ness](luthier2-sources.md#ness) — String network, hold out a moving finger trajectory. [Verified](luthier2-bow-spatial.md)
 - [x] IR10 [ddsp-piano](luthier2-sources.md#ddsp-piano) — Piano note with unseen strike intensity and register. [Verified](luthier2-piano-partials.md)
 - [ ] NF14 [OpenWInD](luthier2-sources.md#openwind) — Impedance extrema with an unseen fingering.
 - [x] NF15 [jaxdiffmodal](luthier2-sources.md#jaxdiffmodal) — Modal gradient with an unseen contact position. [Verified](luthier2-ports.md)
@@ -411,7 +414,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] IR26 [setBfree](luthier2-sources.md#setbfree) — Tonewheel key, hold out drawbar position and foldback.
 - [ ] IR27 [dexed](luthier2-sources.md#dexed) — FM patch, change one feedback index and group results with P28.
 - [ ] IR28 [music-synthesizer-for-android](luthier2-sources.md#music-synthesizer-for-android) — FM operator pair at fixed ratio with a held-out attack.
-- [ ] IR29 [violino](luthier2-sources.md#violino) — Bow junction, sweep sticking pressure alongside P06.
+- [x] IR29 [violino](luthier2-sources.md#violino) — Bow junction, sweep sticking pressure alongside P06. [Verified](luthier2-bow-return.md)
 - [x] IR30 [GuitarPhys](luthier2-sources.md#guitarphys) — Guitar slide at two release speeds across a fret. [Verified](luthier2-string-release.md)
 - [x] IR31 [GayageumSynth](luthier2-sources.md#gayageumsynth) — Gayageum pluck with a held-out movable bridge setting. [Verified](luthier2-pluck-transfer.md)
 - [x] IR34 [qiano](luthier2-sources.md#qiano) — Hammer contact, hold out escape time at fixed impact. [Verified](luthier2-felt-contact.md)
@@ -459,11 +462,11 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XS08 [Strong bridge loading](luthier2-modeler.md#g02--where-does-the-energy-go) — Sweep a body pole through a string partial and locate where G02 misses pitch shifts or splitting. Check for duplicate scalar loss.
 - [x] XS09 [Mixed registers](luthier2-experiments.md#remaining-numerical-checks) — Compare midpoint, substeps and exact transition on identical force histories in one body basis. Report phase, work, pole drift, block invariance and cost. [Verified](luthier2-ports.md)
 - [x] XS10 [Ukulele and bass observation](luthier2-review-strings.md#bridge-pickup-and-body) — Compare displacement, endpoint force and aperture velocity on one known mode. Locate observation nulls before fitting body gain or microphone response. [Verified](luthier2-polarization.md)
-- [ ] XS11 [Rosin recovery](luthier2-review-strings.md#bow-motion-and-load-sharing) — Match first-stroke work and temperature. Compare one cooling rate with diffusion memory on held-out rest intervals using restart force and onset time.
-- [ ] XS12 [Torsional return](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) — Replace instantaneous torsional admittance with delayed surface velocity. Hold heating fixed and test reversal timing against a refined two-motion solution.
-- [ ] XS13 [Crossings](luthier2-review-strings.md#bow-motion-and-load-sharing) — Add stick inertia and rebound to RB01. Sweep tilt across two adjacent strings and compare lift, recontact and residual vibration with static loading.
-- [ ] XS14 [Cello wolf](luthier2-review-strings.md#bow-motion-and-load-sharing) — Shift a bridge resonance at fixed bow controls. Test whether the unstable pitch region moves with that resonance and disappears when uncoupled.
-- [ ] XS15 [Fingertip compliance](luthier2-review-strings.md#following-the-references-one-level-further) — Repeat identical vibrato with rigid and compliant stops. Compare upper-partial decay and energy behind the finger.
+- [x] XS11 [Rosin recovery](luthier2-review-strings.md#bow-motion-and-load-sharing) — Match first-stroke work and temperature. Compare one cooling rate with diffusion memory on held-out rest intervals using restart force and onset time. [Verified](luthier2-bow-recovery.md)
+- [x] XS12 [Torsional return](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) — Replace instantaneous torsional admittance with delayed surface velocity. Hold heating fixed and test reversal timing against a refined two-motion solution. [Verified](luthier2-bow-return.md)
+- [x] XS13 [Crossings](luthier2-review-strings.md#bow-motion-and-load-sharing) — Add stick inertia and rebound to RB01. Sweep tilt across two adjacent strings and compare lift, recontact and residual vibration with static loading. [Verified](luthier2-bow-spatial.md)
+- [x] XS14 [Cello wolf](luthier2-review-strings.md#bow-motion-and-load-sharing) — Shift a bridge resonance at fixed bow controls. Test whether the unstable pitch region moves with that resonance and disappears when uncoupled. [Refuted](luthier2-cello-motion.md)
+- [x] XS15 [Fingertip compliance](luthier2-review-strings.md#following-the-references-one-level-further) — Repeat identical vibrato with rigid and compliant stops. Compare upper-partial decay and energy behind the finger. [Verified](luthier2-cello-motion.md)
 - [ ] XS16 [Harp disc contact](luthier2-review-strings.md#harp-and-paired-courses) — Separate retuning work from intermittent disc grazing. Sweep deflection through clearance and require silence from disengaged discs.
 - [ ] XS17 [Paired courses](luthier2-review-strings.md#harp-and-paired-courses) — Cross release offset with unison and octave pairings. Check onset cancellation separately from steady beating.
 - [ ] XS18 [Zither and oud](luthier2-review-strings.md#harp-and-paired-courses) — Compare afterlength pressure, bridge travel and fretless stopping at matched pitch. Hold plectrum force fixed and track segment energy.
@@ -471,6 +474,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XS20 [Sitar bridge](luthier2-review-strings.md#harp-and-paired-courses) — Compare in-loop grazing with output buzz at matched level. Mute the sympathetic bank, then restore receivers individually and measure returned energy.
 - [ ] XS21 [Dispersive loops](luthier2-review-strings.md#following-the-references-one-level-further) — Vary dispersion and loop filtering separately. Compare uncompensated and phase-corrected fundamental tuning while preserving the target partial stretch.
 - [ ] XS22 [Release measurement](luthier2-string-release.md) Measure a multi-mode bridge response and separate board and nail event times independently of the onset spectrum. Qualify alignment on held pulls.
+- [ ] XS23 [Wolf reference](luthier2-cello-motion.md) Qualify a closed stick-slip source and measured bridge impedance against an independent cello wolf observation with synchronized steady drive and envelope data.
 
 ### Struck instruments
 
@@ -568,7 +572,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P02a [Resonant Grand](luthier2-sources.md#resonant-grand) — Return unison motion to the hammer on restrike. [Verified](luthier2-unison-work.md)
 - [x] P02b [Resonant Grand](luthier2-sources.md#resonant-grand) — Separate pin density from mode pruning across registers. [Refuted](luthier2-ports.md)
 - [x] P02c [Resonant Grand](luthier2-sources.md#resonant-grand) — Isolate wound-wire rigidity, longitudinal coupling and damper location in separate runs. [Verified](luthier2-piano-evidence.md)
-- [ ] P03a [PMS](luthier2-sources.md#pms) — Close the bow loop with nut and bridge returns before adding torsion or thermal history.
+- [x] P03a [PMS](luthier2-sources.md#pms) — Close the bow loop with nut and bridge returns before adding torsion or thermal history. [Verified](luthier2-bow-return.md)
 - [x] P03b [PMS](luthier2-sources.md#pms) — Change each wear domain during ongoing contact and measure discontinuities. [Refuted](luthier2-history.md)
 - [x] P03c [PMS](luthier2-sources.md#pms) — Separate hand landing, unloading and old pluck nulls from course and pedal identity. [Verified](luthier2-string-release.md)
 - [ ] P03d [PMS](luthier2-sources.md#pms) — Isolate snare wires, rim contact and mallet duration from fitted responses.
@@ -584,8 +588,8 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 ### First citation search
 
 - [ ] P06a [stk](luthier2-sources.md#stk) — Check split delays, dispersive loop phase, pickup cancellation and rectangular mesh dispersion independently.
-- [ ] P07a [BowedStringJUCE](luthier2-sources.md#bowedstringjuce) — Measure friction root choice, residual and failure count at reversal.
-- [ ] P08a [ness](luthier2-sources.md#ness) — Validate moving obstacles, two-axis bowed traces and nonlinear air-loaded plates against spatial solves.
+- [x] P07a [BowedStringJUCE](luthier2-sources.md#bowedstringjuce) — Measure friction root choice, residual and failure count at reversal. [Verified](luthier2-bow-recovery.md)
+- [x] P08a [ness](luthier2-sources.md#ness) — Validate moving obstacles, two-axis bowed traces and nonlinear air-loaded plates against spatial solves. [Verified](luthier2-bow-spatial.md)
 - [x] P09a [faustlibraries](luthier2-sources.md#faustlibraries) — Match pick force and reaction at tipping, then hold total delay fixed while moving the bow. [Verified](luthier2-string-release.md)
 - [x] P10a [ddsp-piano](luthier2-sources.md#ddsp-piano) — Normalize stretch to the measured first partial and hold out drift, decay and noise. [Verified](luthier2-piano-partials.md)
 - [ ] P11a [Moan](luthier2-sources.md#moan) — Compare nonlinear conversion per reed versus after summation using intermodulation products.
@@ -609,16 +613,16 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 
 ### String and keyboard discoveries
 
-- [ ] P29a [violino](luthier2-sources.md#violino) — Measure pitch floor near a short bow segment with delay clamps.
-- [ ] P29b [violino](luthier2-sources.md#violino) — Sweep pressure against returned-wave sticking duration.
+- [x] P29a [violino](luthier2-sources.md#violino) — Measure pitch floor near a short bow segment with delay clamps. [Verified](luthier2-bow-spatial.md)
+- [x] P29b [violino](luthier2-sources.md#violino) — Sweep pressure against returned-wave sticking duration. [Verified](luthier2-bow-return.md)
 - [x] P30a [GuitarPhys](luthier2-sources.md#guitarphys) — Detect interior fret crossings and transient directional losses during a slide. [Verified](luthier2-slide.md)
 - [x] P30b [GuitarPhys](luthier2-sources.md#guitarphys) — Exclude bends from crossing events and preserve counts under segmentation. [Verified](luthier2-slide.md)
 - [ ] P31a [GayageumSynth](luthier2-sources.md#gayageumsynth) — Retain per-string movable bridge settings and compare stepped with gradual retuning.
 - [ ] P31b [GayageumSynth](luthier2-sources.md#gayageumsynth) — Recover T60 across pitches after accounting for all round-trip losses.
 - [ ] P32a [Yaybahar](luthier2-sources.md#yaybahar) — Swap symmetric spring and membrane branches and test remote damping.
 - [ ] P32b [Yaybahar](luthier2-sources.md#yaybahar) — Compare dispersive branch propagation with an independently driven bridge overlay.
-- [ ] P33a [cellophysicalmodelling](luthier2-sources.md#cellophysicalmodelling) — Verify that vibrato changes the delay actually read.
-- [ ] P33b [cellophysicalmodelling](luthier2-sources.md#cellophysicalmodelling) — Separate continued friction from freely ringing release.
+- [x] P33a [cellophysicalmodelling](luthier2-sources.md#cellophysicalmodelling) — Verify that vibrato changes the delay actually read. [Verified](luthier2-cello-motion.md)
+- [x] P33b [cellophysicalmodelling](luthier2-sources.md#cellophysicalmodelling) — Separate continued friction from freely ringing release. [Verified](luthier2-cello-motion.md)
 - [x] P34a [qiano](luthier2-sources.md#qiano) — Vary hammer escape time and count reflected-wave recontacts. [Verified](luthier2-felt-contact.md)
 - [x] P34b [qiano](luthier2-sources.md#qiano) — Vary felt rate sensitivity at fixed escape policy. [Verified](luthier2-felt-contact.md)
 - [x] P35a [fan455 piano synthesis](luthier2-sources.md#fan455-piano-synthesis) — Audit rib and bridge mesh tags before varying grain angle at fixed mass. [Verified](luthier2-piano-support.md)
