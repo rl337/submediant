@@ -1,7 +1,12 @@
 """Uneliminated equations and window observations for bowed string contact."""
+from hashlib import sha256
+import json
 from math import pi, sqrt, tau
+from pathlib import Path
 
 import numpy as np
+
+from submediant.bow_update import BowDrive, ModalBow, TensionString
 
 
 def observations(displacement):
@@ -53,3 +58,45 @@ def energy_defect(trajectory, speed):
     force = -40*sqrt(200)*np.exp(.5-100*r*r)*(r+.5*(1-200*r*r)*np.diff(slip))
     work = (force*(midpoint@contact)-np.sum(midpoint*damping*v[:-1], axis=1))/48000
     return max(abs(np.diff(energy)-work))/max(energy)
+
+
+OBSERVATIONS = {
+    'compare_bow_solvers': ('error', 'work', 'events', 'mismatch'),
+    'match_bow_sites': ('relative', 'held', 'unchanged'),
+}
+
+
+class BowupdatesActions:
+    def __init__(self, solver: ModalBow):
+        self.solver = solver
+
+    def compare_bow_solvers(self):
+        errors, residuals = [], []
+        for speed, count in ((.04, 1), (1/sqrt(200), 1), (.1, 1), (.08, 1024)):
+            target = dense(speed, count)
+            trial = self.solver.motion(*reference_terms(), BowDrive(speed, 40., 100.), 48000, count)
+            errors.append(np.max(abs(trial-target)))
+            residuals.append(energy_defect(trial, speed))
+            if count > 1:
+                expected = tangent_crossings(target)
+                measured = tangent_crossings(trial)
+        return dict(error=max(errors), work=max(residuals), events=len(expected),
+                    mismatch=len(np.setxor1d(expected, measured)))
+
+    def match_bow_sites(self):
+        raw = (Path(__file__).parents[1]/'fixtures/bowupdates/feedback.json').read_bytes()
+        if sha256(raw).hexdigest() != '24577b8a7628be508c7cf94f10aec930dce691b7c58bf8486f6c177f142085dc':
+            raise ValueError('Changed bow feedback reference')
+        expected = np.asarray(json.loads(raw))
+        wire = TensionString(.69, 3757.5, .000375, 153.)
+        omega, decay = wire.spectrum(20000.)
+        projection = wire.projection(.37, len(omega))
+        windows = []
+        for site in (.13, .215):
+            motion = self.solver.motion(omega, decay, wire.projection(site, len(omega)),
+                                        BowDrive(.085, 2., 100.), 48000, 2048)
+            windows.append(observations(motion[:, :len(omega)]@projection))
+        scale = np.linalg.norm(expected, axis=2)
+        errors = np.linalg.norm(windows-expected, axis=2)/scale
+        wrong = np.linalg.norm(windows[0]-expected[1], axis=1)/scale[1]
+        return dict(relative=max(errors[0]), held=max(errors[1]), unchanged=max(wrong))

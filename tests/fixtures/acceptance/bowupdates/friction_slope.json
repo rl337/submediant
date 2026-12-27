@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_friction_slope",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep grip transitions when simplifying the bow calculation",
+  "description": "Taloneth wants to hear a bowed string respond to changing grip without spending most of each rehearsal render solving for the motion of every vibration mode together. Friction can weaken as the bow slides faster, so a shortcut that assumes increasing resistance could shift the moment the string lets go. He compares the faster calculation with a simultaneous solution and checks when friction changes direction and how much energy the bow transfers.",
+  "implementation": "Inject ModalBow and BowTangent. Solve for the velocity increment of sixteen modes with one contact correction. Compare positive, zero and negative slopes at rest and a moving stroke with repeated slope reversals.",
+  "control": "Solve all displacement and velocity equations together. Independently compare energy changes with midpoint work after damping. Clamping the slope to zero must fail.",
+  "validation": "At 48 kHz require modal position and velocity errors below 1e-9, peak energy normalized work error below 1e-10 and the same nonempty set of transition frames. Slope reversal is a slip proxy. Unit tests also check singular rejection.",
+  "sources": ["src/submediant/bow_update.py"],
+  "steps": [
+    {
+      "do": "compare_bow_solvers",
+      "with": {},
+      "expect": {
+        "error": {"lt": 1e-9},
+        "work": {"lt": 1e-10},
+        "events": {"gt": 0},
+        "mismatch": {"eq": 0}
+      }
+    }
+  ]
+}

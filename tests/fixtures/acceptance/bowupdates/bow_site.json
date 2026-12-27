@@ -1,0 +1,22 @@
+{
+  "id": "taloneth_bow_site",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Match the response to moving the bow along a cello string",
+  "description": "Taloneth is comparing two cello simulations before borrowing one for a virtual player. A change in where the bow touches the string should change which vibrations grow, even when pressure and speed stay fixed. He needs the response at a second contact point to agree without retuning the instrument, or the player could get the wrong tone when moving the bow toward the fingerboard.",
+  "implementation": "Build the tension string with the reference geometry and inject ModalBow to advance ninety modes. Observe displacement at 37 percent of the length as the bow moves from 13 to a reserved 21.5 percent in separate launches.",
+  "control": "Compare frozen FastBowedString processor observations. Leaving the bow at the first location must miss at least one reserved window by over five percent.",
+  "validation": "Use eight consecutive 256-frame windows at 48 kHz and require relative error below 0.005 in every vector of RMS and complex projections at 220, 440 and 880 Hz. Only the tension-only processor attack is covered.",
+  "sources": ["src/submediant/bow_update.py"],
+  "steps": [
+    {
+      "do": "match_bow_sites",
+      "with": {},
+      "expect": {
+        "relative": {"lt": 0.005},
+        "held": {"lt": 0.005},
+        "unchanged": {"gt": 0.05}
+      }
+    }
+  ]
+}
