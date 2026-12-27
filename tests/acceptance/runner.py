@@ -121,6 +121,10 @@ from .gongs import GongsActions
 from . import bending
 from .bending import BendingActions
 from . import headwaves
+from . import staples
+from . import bassoons
+from . import reentry
+from . import extrema
 from . import apices
 from . import fluteloops
 from . import ventsweep
@@ -134,6 +138,10 @@ from . import reedports
 from . import grains
 from . import carriers
 from .headwaves import HeadwavesActions
+from .staples import StaplesActions
+from .bassoons import BassoonsActions
+from .reentry import ReentryActions
+from .extrema import ExtremaActions
 from .apices import ApicesActions
 from .fluteloops import FluteloopsActions
 from .ventsweep import VentsweepActions
@@ -268,6 +276,10 @@ class Runner:
                  gongs_actions: GongsActions,
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
+                 staples_actions: StaplesActions,
+                 bassoons_actions: BassoonsActions,
+                 reentry_actions: ReentryActions,
+                 extrema_actions: ExtremaActions,
                  apices_actions: ApicesActions,
                  fluteloops_actions: FluteloopsActions,
                  ventsweep_actions: VentsweepActions,
@@ -368,6 +380,10 @@ class Runner:
                         (gongs_actions, gongs.OBSERVATIONS),
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
+                        (staples_actions, staples.OBSERVATIONS),
+                        (bassoons_actions, bassoons.OBSERVATIONS),
+                        (reentry_actions, reentry.OBSERVATIONS),
+                        (extrema_actions, extrema.OBSERVATIONS),
                         (apices_actions, apices.OBSERVATIONS),
                         (fluteloops_actions, fluteloops.OBSERVATIONS),
                         (ventsweep_actions, ventsweep.OBSERVATIONS),

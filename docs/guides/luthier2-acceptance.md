@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 459 stages. New claims account for 187 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 463 stages. New claims account for 191 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -607,6 +607,26 @@ Use SpectralDistance for periodic Hann transforms of 64, 256 and 512 frames with
 For each seed require 36 observations and maximum absolute discrepancy at most 2e−5 from the float32 CPU reference. Check zero magnitude difference on unchanged regions and inverted polarity despite signed relative difference two. No perceptual agreement is inferred.
 
 **Control** — Check the source fixture hash and signed probe bytes. Compare the independently captured linear and log scores for a blurred attack, half-strength tail and polarity reversal on two separate 1024-sample intervals per seed.
+
+## Move the bassoon’s output resonance without disturbing the reed
+
+Taloneth · [`taloneth_bassoon_bell`](../../tests/fixtures/acceptance/bassoons/bassoon_bell.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a stronger nasal color on a low bassoon note while keeping the same attack. Tightening the reed could also change how the note starts. He holds the breath, reed and tube steady and moves a resonance on the sound leaving the instrument. He checks that the tone changes for the listener while the vibration returning to the reed stays the same.
+
+### Implementation
+
+Resolve TaperVoice with injected BeatingValve and TaperRadiation. Compare pressure at the reed and the emitted wave against direct Breathz tube observations at nominal, shifted and reserved body resonances.
+
+[`bassoon_bell.py`](../../src/submediant/bassoon_bell.py)
+
+### Validation
+
+For 240, 420 and reserved 315 Hz require every window’s relative error below 0.002, exact pressure trace identity between settings and unit-normalized spectral movement above 0.02 for each shift. This covers an isolated simulated taper with a fixed breath step.
+
+**Control** — Keep independent engine observations. Substituting a fixed resonance must lose timbre movement and routing the resonance into the bore must break pressure identity.
 
 ## Reuse the material estimate when a plate is clamped
 
@@ -2387,6 +2407,26 @@ PhysicalModeler exports the original ukulele, a derived profile with pluck fract
 Require diagonal acceptance for all nine candidate and request comparisons. In row order original, pluck edit and description edit, equipment profile matches must be 101, 010 and 101. Reject every other swap and preserve three valid response hashes. This offline check assumes a trusted selection record.
 
 **Control** — Slot names alone admit all nine pairs. Only the original and description edit share a response. Swap requests and candidates separately, swap resolved profiles, then change body, level, slot and runtime inventory.
+
+## Tell a small tuning shift from a frequency grid error
+
+Taloneth · [`taloneth_grid_resolution`](../../tests/fixtures/acceptance/extrema/grid_resolution.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth compares two wind instrument designs to decide whether changing a tone hole has moved a resonance. A narrow peak or dip can lie between the measured frequencies, so choosing the nearest sample can hide a change or exaggerate it. He checks both kinds of turning point on resonators whose exact frequencies are known, then repeats the measurement on a different kind of tube before trusting small differences.
+
+### Implementation
+
+Use the injected ResonancePeaks to compare the existing magnitude fit with a local power fit for dips and inverse power fit for peaks. Sweep three spacings and repeat after a complex gain change.
+
+[`wind_valve.py`](../../src/submediant/wind_valve.py)
+
+### Validation
+
+For each family, direction and spacing, require worst absolute error below 0.002 Hz and at most one fifth of the previous worst error. Gain changes must move the answer by less than 1e-8 Hz. These bounds apply to the isolated noiseless cases only.
+
+**Control** — Use the exact cancellation of series reactances and independent quarter-wave and half-wave conditions. Replacing the new fit with the magnitude estimate must lose the required improvement.
 
 ## Measure returning pressure over the same time as flow
 
@@ -6828,6 +6868,26 @@ Require both crossings and their time shift within 1/128 period, reference peaks
 
 **Control** — Use an independent adaptive integration, a permanently clamped reed and the signed velocity term in the flow balance. No bore excitation precedes release.
 
+## Reopen a reed pipe with the previous vibration intact
+
+Taloneth · [`taloneth_reed_reentry`](../../tests/fixtures/acceptance/reentry/reed_reentry.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is shaping two quick notes at the same pitch on a synthetic reed pipe. Starting a new pipe for each note can remove the pressure still returning from the bell and soften the second attack. He releases and reapplies the breath after several gaps and checks both the ringing air column and the sound leaving the pipe. He needs to know when the reference instrument restarts its fade and whether that also means discarding the vibration.
+
+### Implementation
+
+Render a fixed reed and bore with ReedRail and the injected Rearticulation gate rule. Compare pre-gate breath and motion, first gain after reopening and consecutive voice and bell windows to direct Aulos voice measurements.
+
+[`pipe_reentry.py`](../../src/submediant/pipe_reentry.py)
+
+### Validation
+
+At 48 kHz require relative window errors below 3%, fresh voice error above 10% in at least one window per gap and absolute control errors below 0.01. First gain must exceed 0.95 after 48, 379 and reserved 367 frames and fall below 0.01 after 400. This tests an isolated deterministic reed voice without the plugin voice manager.
+
+**Control** — Compare a newly initialized voice at each gap. The reference includes a low-breath case with residual motion and an idle case. Always resetting the fade or always keeping it must fail.
+
 ## Identify the first return from the bridge
 
 Taloneth · [`taloneth_bow_travel`](../../tests/fixtures/acceptance/reference/taloneth_bow_travel.json) · [REF20 IR06 NF56 NF62 — Check each reference at its physical observation point](../inspiration/luthier2-reference-controls.md) · `luthier2_reference_control`
@@ -7967,6 +8027,26 @@ Sweep one tilt cycle at 40 and 60 Hz under 1 N. Compare two unilateral supports 
 Require at least two transitions per string, a timing change of one frame per sweep or more, nonnegative loads and residual RMS above 0.001 N versus static deviation below 1e-10 N. Require refinement below 0.5%.
 
 **Control** — Check lift and return on both strings. Compare total force over the first five milliseconds after leveling and repeat at double integration resolution.
+
+## Hear the effect of resistance in the tube beneath an oboe reed
+
+Taloneth · [`taloneth_staple_attack`](../../tests/fixtures/acceptance/staples/staple_attack.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is matching the start of a digital oboe note. The narrow metal tube under the reed, called the staple, can restrict the air entering the bore. The reference instrument normally leaves this loss switched off. He wants to know whether his model can reproduce what happens when he enables the restriction without changing how hard the player blows. He compares the sound at the bell during the same attack at three loss settings, including one he kept aside.
+
+### Implementation
+
+Drive StapleMotion with a prescribed breath and opening on the lowest key. The injected BellTransfer supplies the returning pressure and outlet flow responses. Measure the differentiated flow in six consecutive windows.
+
+[`staple_motion.py`](../../src/submediant/staple_motion.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+At 48 kHz require relative error below 1e-4 in each 1024-frame vector of RMS and three complex projections at loss coefficients 0, 0.5 and the reserved 2. The zero-loss substitution must exceed 5% error. Scope is the closed-hole attack with turbulence and tuning offsets disabled.
+
+**Control** — Compare with observations from the pinned Oscilla TypeScript voice. Reusing the default zero-loss response for the reserved setting must miss at least one window.
 
 ## Locate brightness added along a brass tube
 

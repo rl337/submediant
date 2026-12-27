@@ -68,6 +68,9 @@ from submediant.box_response import BoxResponseConfig
 from submediant.gong_motion import GongMotionConfig
 from submediant.bar_bending import BarBendingConfig
 from submediant.head_waves import HeadWaveConfig
+from submediant.staple_motion import StapleMotionConfig
+from submediant.bassoon_bell import BassoonBellConfig
+from submediant.pipe_reentry import PipeReentryConfig
 from submediant.apex_motion import ApexMotionConfig
 from submediant.flute_loop import FluteLoopConfig
 from submediant.bow_update import BowUpdateConfig
@@ -141,6 +144,10 @@ from .boxes import BoxesActions
 from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
+from .staples import StaplesActions
+from .bassoons import BassoonsActions
+from .reentry import ReentryActions
+from .extrema import ExtremaActions
 from .apices import ApicesActions
 from .fluteloops import FluteloopsActions
 from .ventsweep import VentsweepActions
@@ -237,6 +244,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        GongMotionConfig,
                        BarBendingConfig,
                        HeadWaveConfig,
+                       StapleMotionConfig,
+                       BassoonBellConfig,
+                       PipeReentryConfig,
                        ApexMotionConfig,
                        FluteLoopConfig,
                        BowUpdateConfig,
@@ -316,6 +326,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_gongs_actions_class(self): return GongsActions
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
+    def get_staples_actions_class(self): return StaplesActions
+    def get_bassoons_actions_class(self): return BassoonsActions
+    def get_reentry_actions_class(self): return ReentryActions
+    def get_extrema_actions_class(self): return ExtremaActions
     def get_apices_actions_class(self): return ApicesActions
     def get_fluteloops_actions_class(self): return FluteloopsActions
     def get_ventsweep_actions_class(self): return VentsweepActions
@@ -446,6 +460,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(GongsActions, self.get_gongs_actions_class(), singleton=True)
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
+        self.register(StaplesActions, self.get_staples_actions_class(), singleton=True)
+        self.register(BassoonsActions, self.get_bassoons_actions_class(), singleton=True)
+        self.register(ReentryActions, self.get_reentry_actions_class(), singleton=True)
+        self.register(ExtremaActions, self.get_extrema_actions_class(), singleton=True)
         self.register(ApicesActions, self.get_apices_actions_class(), singleton=True)
         self.register(FluteloopsActions, self.get_fluteloops_actions_class(), singleton=True)
         self.register(VentsweepActions, self.get_ventsweep_actions_class(), singleton=True)
