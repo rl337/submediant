@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_bar_axes",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Find a twisting bar mode hidden by pickup position",
+  "description": "Taloneth is checking a struck bar whose twisting vibration disappears in the recorded signal. A strike near the edge can excite twist while a pickup on the centerline misses it. He moves the pickup and mirrors the strike before changing the bar, then checks axial motion, pedal damping and a tuned air column separately so none of them can hide a routing error.",
+  "implementation": "Measure bending, twist and lengthwise modal velocity. Compare opposite and centered observations, lift the pedal, and test an equal-frequency bar and tube with and without coupling.",
+  "control": "Use analytic damped sinusoids, signed mirror symmetry, the expected amplitude ratio after 50 ms and the sum and difference of two normal modes.",
+  "validation": "Require each trace, symmetry, center null, axial isolation, pedal ratio and tube error below 1e-8. Require each enabled contribution to exceed 0.1 peak in normalized units.",
+  "sources": [
+    "src/submediant/bar_impact.py"
+  ],
+  "steps": [
+    {
+      "do": "isolate_bar",
+      "with": {},
+      "expect": {
+        "axes": {
+          "lt": 1e-08
+        },
+        "symmetry": {
+          "lt": 1e-08
+        },
+        "center": {
+          "lt": 1e-08
+        },
+        "axial": {
+          "lt": 1e-08
+        },
+        "pedal": {
+          "lt": 1e-08
+        },
+        "tube": {
+          "lt": 1e-08
+        },
+        "minimum_peak": {
+          "gt": 0.1
+        }
+      }
+    }
+  ]
+}

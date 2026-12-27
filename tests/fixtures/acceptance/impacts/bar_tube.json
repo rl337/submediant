@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_bar_tube",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish a bending bar from a stopped tube under the same hit",
+  "description": "Taloneth is reproducing two sounds from a virtual percussion instrument. A bar bends at irregularly spaced frequencies, while air in a tube closed at one end rings near odd multiples of its lowest frequency. Both can have the same pitch. He needs to know whether his resonator bank captures the distinction before he changes how the player strikes it.",
+  "implementation": "Compare a native six-mode bank with a directly hosted Balatube voice at both material endpoints. Match each external drive and collect 3072 signed samples before effects.",
+  "control": "Use a unit impulse and three tapered noise bursts of matched energy. Swap bar and tube responses while retaining each drive.",
+  "validation": "Require eight renders, drive norm within 1e-6 of unity, less than 0.5% relative error in each waveform and more than 20% error on every swap.",
+  "sources": [
+    "src/submediant/bar_impact.py"
+  ],
+  "steps": [
+    {
+      "do": "strike_materials",
+      "with": {},
+      "expect": {
+        "waveform": {
+          "lt": 0.005
+        },
+        "swapped": {
+          "gt": 0.2
+        },
+        "energy": {
+          "lt": 1e-06
+        },
+        "renders": {
+          "eq": 8
+        }
+      }
+    }
+  ]
+}

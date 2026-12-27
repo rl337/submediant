@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_impact_gains",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep the strike spectrum out of fitted material gains",
+  "description": "Taloneth wants a virtual percussion instrument to keep its identity when a player switches mallets. A short strike and a long one can excite the same resonator very differently. If he treats both as instantaneous hits, he may mistake the spectrum of the hit for a property of the material. He checks the fitted gains on a new duration and a new noise realization.",
+  "implementation": "Fit six modal weights jointly from one and fifteen millisecond drives at known modal frequencies and decay rates. Predict an unseen seven millisecond impact on each material.",
+  "control": "Use the original Balatube output and normalized gains. Fit a second set that assumes a unit impulse for both training strikes. Evaluate both fits with the actual held drive.",
+  "validation": "Require absolute gain error below 0.005, held relative waveform error below 0.5% and over 10% error from the incorrect excitation assumption on each material.",
+  "sources": [
+    "src/submediant/bar_impact.py"
+  ],
+  "steps": [
+    {
+      "do": "recover_materials",
+      "with": {},
+      "expect": {
+        "gain": {
+          "lt": 0.005
+        },
+        "held": {
+          "lt": 0.005
+        },
+        "wrong": {
+          "gt": 0.1
+        }
+      }
+    }
+  ]
+}

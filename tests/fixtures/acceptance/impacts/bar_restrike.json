@@ -1,0 +1,49 @@
+{
+  "id": "taloneth_bar_restrike",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate mallet shape from the motion left by an earlier hit",
+  "description": "Taloneth is investigating why striking a ringing bar twice can change its attack even if the player repeats the same stroke. On the second hit the bar may already be moving toward the mallet or away from it. A harder hit alone can brighten a note, so he matches the total impulse before comparing which frequencies each contact excites.",
+  "implementation": "Compare a decaying exponential, a prescribed squared sine and a compliant tip striking a moving bar. Measure the first half-power crossing after matching impulse to 0.01 N s. Keep the raw impulses for the restrike comparison.",
+  "control": "Compare all three initial bar velocities against independent adaptive integration without hysteresis. Replay the prescribed shape unchanged at every velocity.",
+  "validation": "Require relative force error below 0.1%, separation within one frame, impulse error below 1e-10 N s, width gaps above 50 Hz and raw impulse span above 10%. Retain the three reference widths on the 1 Hz grid.",
+  "sources": [
+    "src/submediant/bar_impact.py",
+    "src/submediant/mallet_response_graph.py"
+  ],
+  "steps": [
+    {
+      "do": "strike_moving_bar",
+      "with": {},
+      "expect": {
+        "force": {
+          "lt": 0.001
+        },
+        "timing": {
+          "lte": 1
+        },
+        "impulse": {
+          "lt": 1e-10
+        },
+        "spacing": {
+          "gt": 50
+        },
+        "span": {
+          "gt": 0.1
+        },
+        "preset_change": {
+          "eq": 0
+        },
+        "exponential_hz": {
+          "eq": 1616
+        },
+        "prescribed_hz": {
+          "eq": 721
+        },
+        "moving_hz": {
+          "eq": 581
+        }
+      }
+    }
+  ]
+}
