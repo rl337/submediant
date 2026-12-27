@@ -63,7 +63,7 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P40 | [Dizi Modeler](luthier2-sources.md#dizi-modeler) | `39400601cd54` | Hold | Unknown | P40a and P40b isolated the membrane branch. The reciprocal test uses synthetic oscillators. Output rights unresolved. |
 | P41 | [Openhorn](luthier2-sources.md#openhorn) | `7dbf224c3fbf` | Engine | Apache-2.0 | IR41 passed three trumpet starts using settled pressure. No full signal-chain comparison. |
 | P42 | [Physical Modeling Saxophone](luthier2-sources.md#physical-modeling-saxophone) | `a9218f6fa32f` | Hold | Unknown | P42a and P42b tested apex and filter mechanisms independently. Verify upstream patch scope. |
-| P43 | [Aulos](luthier2-sources.md#aulos) | `2423fea3e269` | Engine | AGPLv3 port | CV funk derivative. Verify MIT DSP boundary before a standalone build. |
+| P43 | [Aulos](luthier2-sources.md#aulos) | `2423fea3e269` | Engine | AGPLv3 port | IR43 verified isolated MIT reed DSP re-entry. Plugin lifecycle excluded. |
 | P44 | [Tao](luthier2-sources.md#tao) | `2b0941882bd5` | Engine | GPLv2 text | P44b matched isolated recontacts. IR44 still requires the separate grid comparison. |
 | P45 | [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) | `64087aa57a35` | Hold | Unknown | Hand drum. IR and plugin rights need separate checks. |
 | P46 | [Los Platos](luthier2-sources.md#los-platos) | `ecfc416508ec` | Engine | MIT | Disting NT cymbal. Check SDK and obtain a standalone DSP path first. |
@@ -94,8 +94,8 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P71 | [ClarinetModelling](luthier2-sources.md#clarinetmodelling) | `77c634017adb` | Hold | Unknown | REF04 verified control encoding. P71a missed its swept-flow peak target in a local reduced model. |
 | P72 | [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) | `f4885093cca8` | Hold | Unknown | REF05 separated assumptions from attributed reed inputs. Shares ACMT with P70. |
 | P73 | [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) | `2f3501b1d0d1` | Hold | Report only | REF05 recovered the stability condition. Equation 27 and the numerical listing disagree. |
-| P74 | [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) | `10a1536a099b` | Engine | Apache-2.0 | XA19 used a local collision law. The direct oboe build and enabled staple loss remain separate. |
-| P75 | [Breathz](luthier2-sources.md#breathz) | `669972be48e3` | Engine | MIT | Shared reed loop. Treat its presets as related targets. |
+| P74 | [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) | `10a1536a099b` | Engine | Apache-2.0 | IR74 verified the closed-key attack with nonzero staple loss. |
+| P75 | [Breathz](luthier2-sources.md#breathz) | `669972be48e3` | Engine | MIT | IR75 verified independent resonance changes in the bassoon voice. Presets share the reed loop. |
 | P76 | [Yvhann bassoon and clarinet acoustics](luthier2-sources.md#yvhann-bassoon-and-clarinet-acoustics) | `7e579adbf5c5` | Tool | MIT | NF76 compared cylinder and frustum pressure fields. P76a checked stepped-field convergence and peak spacing. |
 | P77 | [ImpedanceCalculation](luthier2-sources.md#impedancecalculation) | `aeb4f10df492` | Hold | Unknown | P77a verified synthetic calibration with known states. External data rights remain unresolved. |
 | P78 | [unsampled-piano](luthier2-sources.md#unsampled-piano) | `e1d7886ec9e3` | Engine | [GPLv3 text](https://github.com/mgth/unsampled-piano/blob/e1d7886ec9e357394f0749daed931e8ee9bc6109/LICENSE) | IR78 reproduced the concert scale transition on the pinned Rust engine. Verify actual wire sections separately. |
@@ -196,3 +196,9 @@ strict improvement claim and closed [IR66 and IR67](luthier2-flute-loop.md),
 [IR86](luthier2-apex-motion.md) and [IR88](luthier2-bow-update.md).
 No numerical fixtures remain untested. Four original engine comparisons
 remain before retries, IR43, IR74, IR75 and IR80.
+
+Batch 27 closed [IR43](luthier2-pipe-reentry.md), [IR74](luthier2-staple-motion.md)
+and [IR75](luthier2-bassoon-bell.md). IR80 remains open. The pinned
+[grand parameters](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/native/instruments/grand/grand-params.h#L99-L101)
+offer pickup blend, sideways sensitivity and preamp resistance. None
+sets the requested distance between a short string and pickup.

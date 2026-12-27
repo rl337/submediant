@@ -305,6 +305,27 @@ changed. Add XA34, RE50, XA35 and XS24 for the remaining limits.
 the remaining direct wind comparisons IR43, IR74 and IR75. IR80 still
 requires an electric action and pickup control.
 
+## Batch 27 closeout
+
+Four new investigations verified from `c033115`. The three wind
+comparisons used direct engines. The frequency measurement used
+independent analytic controls. Playback defaults are unchanged.
+
+* [IR43](luthier2-pipe-reentry.md) retained Aulos pipe history across a
+  gap even when the attack fade restarted.
+* [IR74](luthier2-staple-motion.md) matched the Oscilla oboe attack with
+  staple loss acting inside the pressure loop.
+* [IR75](luthier2-bassoon-bell.md) matched the Breathz bassoon output
+  with unchanged return pressure as the first resonance moved.
+* [XA34](luthier2-extrema.md) measured 216 isolated extrema. This
+  qualifies an estimator for further study. RE50 remains deferred.
+
+57 checks remain open, including ARCH01 and 20 retries counting CORE15.
+IR80 is the one outstanding direct comparison. The pinned [forte grand](luthier2-sources.md#forte)
+still has no pickup clearance control. Leave it open. For the next
+fresh measurements, prioritize XA33 timing, XK32 drift and XS24 bow
+material controls. Keep existing failures on hold through ARCH01.
+
 ## After the outstanding experiments
 
 Run [ARCH01](luthier2-plan.md#object-model-and-body-review) before reopening
@@ -357,6 +378,7 @@ The first three batches set priorities for the next work. Later batches group sh
 | 24 | Hand percussion and contact timing | P53a | XK27 XK28 | XK25 XK26 P48a | P11a P72b XA09 |
 | 25 | Air supply and voice | XA06 XA10 P03e | XA11 XA12 P04d | XA13 P39a P39b | XA14 XA15 |
 | 26 | External wind and bow comparisons | NF14 | P85a IR66 IR67 | P86a IR86 | P88a IR88 |
+| 27 | Wind voices and frequency measurement | XA34 | IR43 | IR74 | IR75 |
 
 ## What each batch should establish
 
@@ -375,3 +397,4 @@ The first three batches set priorities for the next work. Later batches group sh
 * **24 · Hand percussion and contact timing.** Test grip, cavity and pulsed contact. Keep the free-reed chamber study independent of percussion.
 * **25 · Air supply and voice.** Compare shared pressure with output expression. Measure tract state across gestures and distinguish source changes from tuning.
 * **26 · External wind and bow comparisons.** Freeze upstream observations before checking vent extrema, flute timing, oboe apex and bow friction.
+* **27 · Wind voices and frequency measurement.** Separate pipe memory, reed loss and output filtering. Bound peak and dip error on independent controls.

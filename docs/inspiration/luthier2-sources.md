@@ -402,6 +402,8 @@ An Inria wind acoustics solver with multi-fingering impedance and separate reson
 
 **Batch 26.** [NF14](luthier2-vent-sweep.md) matched the first three maxima and minima in every fingering. Worst frequency error dropped from 39 Hz to zero bins on the reserved cross-fingering. Both models matched on the closed grid, refuting strict improvement everywhere. XA34 and RE50 preserve this distinction.
 
+**Batch 27.** [XA34](luthier2-extrema.md) bounded interpolation errors using independent noiseless resonators and a held tube family. This leaves NF14 unchanged. The original closed-hole tie and any new geometry wait for RE50 after ARCH01.
+
 **Next check.** Inspect input impedance over fingerings. Match dips as well as peaks before adding a reed. See release details below.
 
 ## Mode shapes, estimation and propagation
@@ -866,6 +868,8 @@ Duddex's port of Cody Geary's CV funk wind synthesizer separates fresh attacks f
 * The [note description](../../src/submediant/performance_model.py#L34-L66) needs a separate player control for tongue closure while breath continues. An amplitude ramp alone cannot specify which resonator state survives.
 
 [P43a/b](luthier2-wind-gesture.md) compared cold and ringing starts and distinguished tongue closure from output muting.
+
+**Batch 27.** [IR43](luthier2-pipe-reentry.md) reproduced the isolated reed after four interruptions. At the longest gap the attack faded in again while the delay lines still held samples. A new voice lost the returning motion. This does not establish how the plugin allocates voices.
 
 **Next check.** Compare unconditional resets, retained state and conditional resets across gaps spanning the measured decay time. Hold fingering and breath constant. Reject conditional resets if they increase onset discontinuity or register errors against continuous propagation. Fully decayed trials must agree with a fresh attack.
 
@@ -1386,6 +1390,8 @@ The [physical wind table](https://github.com/Oscilla-Sound/Oscilla/blob/10a1536a
 
 **[Batch 17](luthier2-reed-motion.md).** XA19 isolated two moving blades with a compliant stop. Worst relative impulse, rebound and loss error fell below 2.34e−7 under refinement. The prescribed bypass has no mechanical feedback. A coupled collision under varying pressure remains untested.
 
+**Batch 27.** [IR74](luthier2-staple-motion.md) compared the pinned TypeScript bell response at zero and two nonzero loss coefficients. With loss applied to reed opening, the reserved attack matched within 3.41e−9 relative window error. The closed-hole note provides no empirical staple calibration for WIND06.
+
 **Next check.** With noise off, fix the opening and impose equal positive and negative pressure drops. Compare flow with an independent solution of the two pressure losses in series. Require recovery of the zero-loss law at ψ = 0 and equal magnitude on flow reversal. Then hold cone geometry fixed and compare pressure–flow error on withheld openings with and without loss. Keep the mouthpiece compliance unchanged.
 
 ### Breathz
@@ -1402,6 +1408,8 @@ The [preset bank](https://github.com/GreasyCratez/Breathz/blob/669972be48e3e1212
 [P75a](luthier2-bell-load.md) varied output resonance independently of bore pressure in the local fixture.
 
 **[Batch 13](luthier2-reed-geometry.md).** Matching the first peak concealed upper-mode shifts from bocal, boot and chimney changes.
+
+**Batch 27.** [IR75](luthier2-bassoon-bell.md) isolated the first output resonance at 240, 420 and reserved 315 Hz in the direct bassoon voice. The pressure trace stayed identical as the output spectrum moved. This qualifies the simulated output path only.
 
 **Next check.** Freeze feedback, drive and noise, then toggle only the output resonance. Require an identical pressure trace and a changed radiated spectral envelope. If pressure changes, the test has failed to isolate the output stage.
 

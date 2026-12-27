@@ -792,6 +792,27 @@ default or research command.
 Run `PYTHONPATH=src:tests python -m unittest test_vent_sweep test_flute_loop test_apex_motion test_bow_update`
 for boundary conditions and adverse provider substitutions.
 
+### Batch twenty-seven · wind voices and frequency measurement
+
+Reviewed modeling, DI, story, acceptance and studio guidance against
+[batch 27](../inspiration/luthier2-batches.md#batch-27-closeout).
+Added navigation from the modeling skill to ARCH01 and the physics
+parent extraction skill. The queue owns the schedule, including CORE15.
+No change to evaluation thresholds or commands and no claim of skill
+effectiveness. Checked installed CLI discovery, comparison help, missing
+input rejection, fresh playback and four installed stories. These tools
+use isolated engine observations and leave playback defaults unchanged.
+
+| Owner and source | Limits on replay |
+|---|---|
+| AcousticModelConfig · analytic controls | [Extrema](../inspiration/luthier2-extrema.md) use isolated, noiseless resonances. The historical magnitude fit remains available. |
+| PipeReentryConfig · Aulos 2423fea3e269 | [Re-entry](../inspiration/luthier2-pipe-reentry.md) holds the reed and fingering fixed. The plugin may allocate voices differently. |
+| StapleMotionConfig · Oscilla 10a1536a099b | [Staple motion](../inspiration/luthier2-staple-motion.md) compares the closed-key attack without turbulence. |
+| BassoonBellConfig · Breathz 669972be48e3 | [Bassoon bell](../inspiration/luthier2-bassoon-bell.md) separates valve pressure from subsequent output filtering. |
+
+Run `PYTHONPATH=src:tests python -m unittest test_grid_resolution test_pipe_reentry test_staple_motion test_bassoon_bell`
+for provider substitutions, fresh state and boundary checks.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

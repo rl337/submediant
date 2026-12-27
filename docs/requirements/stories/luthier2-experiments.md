@@ -180,6 +180,19 @@ that counterexample. No previous failures were retried.
 | [apices](../../../tests/fixtures/acceptance/apices) | [P86a IR86](../../inspiration/luthier2-apex-motion.md) for upper modes, register vent and apex pressure |
 | [bowupdates](../../../tests/fixtures/acceptance/bowupdates) | [P88a IR88](../../inspiration/luthier2-bow-update.md) for implicit friction and bow position |
 
+The [batch 27 executable revision](https://github.com/rl337/submediant/tree/aec73b639c7d2442d17fcb4463c903875b833d20/tests/fixtures/acceptance)
+adds four LUT-10 stages. Replay with `PYTHONPATH=src:tests python -m acceptance run`
+and the ID in the [guide](../../guides/luthier2-acceptance.md).
+The independent grid study uses no previous fingering observations.
+All retries remain behind ARCH01.
+
+| Directory | Investigation and control |
+|---|---|
+| [extrema](../../../tests/fixtures/acceptance/extrema) | [XA34](../../inspiration/luthier2-extrema.md) compares local power and magnitude interpolation |
+| [reentry](../../../tests/fixtures/acceptance/reentry) | [IR43](../../inspiration/luthier2-pipe-reentry.md) distinguishes pipe memory from restarting the fade |
+| [staples](../../../tests/fixtures/acceptance/staples) | [IR74](../../inspiration/luthier2-staple-motion.md) isolates pressure loss during an oboe attack |
+| [bassoons](../../../tests/fixtures/acceptance/bassoons) | [IR75](../../inspiration/luthier2-bassoon-bell.md) changes output resonance while preserving return pressure |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.
