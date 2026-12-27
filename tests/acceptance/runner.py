@@ -112,6 +112,14 @@ from . import loading
 from .loading import LoadingActions
 from . import grazing
 from .grazing import GrazingActions
+from . import impacts
+from .impacts import ImpactsActions
+from . import boxes
+from .boxes import BoxesActions
+from . import gongs
+from .gongs import GongsActions
+from . import bending
+from .bending import BendingActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -223,6 +231,10 @@ class Runner:
                  courses_actions: CoursesActions,
                  loading_actions: LoadingActions,
                  grazing_actions: GrazingActions,
+                 impacts_actions: ImpactsActions,
+                 boxes_actions: BoxesActions,
+                 gongs_actions: GongsActions,
+                 bending_actions: BendingActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -303,6 +315,10 @@ class Runner:
                         (courses_actions, courses.OBSERVATIONS),
                         (loading_actions, loading.OBSERVATIONS),
                         (grazing_actions, grazing.OBSERVATIONS),
+                        (impacts_actions, impacts.OBSERVATIONS),
+                        (boxes_actions, boxes.OBSERVATIONS),
+                        (gongs_actions, gongs.OBSERVATIONS),
+                        (bending_actions, bending.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

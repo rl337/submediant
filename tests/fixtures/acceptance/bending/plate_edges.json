@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_plate_edges",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Reuse the material estimate when a plate is clamped",
+  "description": "Taloneth is comparing two ways to hold the same metal plate. The clamps change how freely its edges can turn, so a pitch change could lead him to assign the plate a different material. He wants to check whether the original stiffness remains useful once he supplies the correct boundary condition.",
+  "implementation": "Infer the modulus from three modes with free edge rotation. Use the nominal spectrum for a restrained edge and predict all six frequencies without refitting the material.",
+  "control": "Compare against a second MAGPIE solve and deliberately reuse the original support spectrum as a negative control.",
+  "validation": "Require all six modes within 0.1% and at least one error over 5% under the wrong support.",
+  "sources": [
+    "src/submediant/bar_bending.py"
+  ],
+  "steps": [
+    {
+      "do": "change_edges",
+      "with": {},
+      "expect": {
+        "modes": {
+          "eq": 6
+        },
+        "transfer": {
+          "lt": 0.001
+        },
+        "wrong_edges": {
+          "gt": 0.05
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_plate_modulus",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check a stiffness estimate on unseen plate modes",
+  "description": "Taloneth has three clear ringing frequencies from a simulated metal plate. He wants to infer the stiffness of its material before using that value in an instrument. A fit can look persuasive if he checks only the same three peaks, so he asks whether it predicts the next three that he kept aside.",
+  "implementation": "Fit Young\u2019s modulus from squared frequencies at a fixed density and fixed supports. Predict modes four through six with that scale.",
+  "control": "Use MAGPIE spectra at two moduli and its independent youngcalc result. Exclude all three upper modes from the fit.",
+  "validation": "Require relative modulus error below 0.1% against both the host and the prescribed material. Require the same bound for all three unseen frequencies.",
+  "sources": [
+    "src/submediant/bar_bending.py"
+  ],
+  "steps": [
+    {
+      "do": "infer_plate",
+      "with": {},
+      "expect": {
+        "modulus": {
+          "lt": 0.001
+        },
+        "host": {
+          "lt": 0.001
+        },
+        "held_error": {
+          "lt": 0.001
+        },
+        "held_count": {
+          "eq": 3
+        }
+      }
+    }
+  ]
+}

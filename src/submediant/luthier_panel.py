@@ -36,11 +36,16 @@ class ModalAlignment:
     @staticmethod
     def _weighted(previous, current, mass):
         require(previous.ndim == 2 and previous.shape == current.shape and previous.size
-                and mass.shape == (len(previous), len(previous)) and np.allclose(mass, mass.T)
-                and all(np.isfinite(x).all() for x in (previous, current, mass)),
-                'Expected matching mode bases and a symmetric mass matrix')
-        root = np.linalg.cholesky(mass).T
-        a, b = root @ previous, root @ current
+                and np.isfinite(previous).all() and np.isfinite(current).all(),
+                'Expected matching mode bases')
+        if mass is None:
+            # Uniform samples need no dense identity matrix or factorization.
+            a, b = previous, current
+        else:
+            require(mass.shape == (len(previous), len(previous)) and np.isfinite(mass).all()
+                    and np.allclose(mass, mass.T), 'Expected a symmetric mass matrix')
+            root = np.linalg.cholesky(mass).T
+            a, b = root @ previous, root @ current
         require(all(np.linalg.matrix_rank(x) == x.shape[1] for x in (a, b)),
                 'Expected independent mode shapes')
         return a, b
@@ -58,3 +63,12 @@ class ModalAlignment:
         """Largest principal angle in radians, allowing arbitrary rotations within a cluster."""
         a, b = self._weighted(previous, current, mass)
         return float(np.max(subspace_angles(a, b)))
+
+
+class AlignmentBindings:
+    """Shared modal assignment provider for family and offline grid comparisons."""
+    def get_modal_alignment_class(self): return ModalAlignment
+
+    def configure(self):
+        super().configure()
+        self.register(ModalAlignment, self.get_modal_alignment_class(), singleton=True)

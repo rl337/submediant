@@ -174,6 +174,7 @@ class BarGeometryConfig(Config):
     def get_geometry_fitter_class(self):return GeometryFitter
     def get_geometry_fit_options(self):return GeometryFitOptions()
     def configure(self):
+        super().configure()
         self.register(FreeBarSolver,self.get_bar_solver_class(),singleton=True)
         self.register_instance(GeometryFitOptions,self.get_geometry_fit_options())
         self.register(GeometryFitter,self.get_geometry_fitter_class(),singleton=True)

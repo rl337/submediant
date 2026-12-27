@@ -65,6 +65,10 @@ from submediant.loop_phase import LoopPhaseConfig
 from submediant.course_motion import CourseMotionConfig
 from submediant.bridge_loading import BridgeLoadingConfig
 from submediant.string_feedback import StringFeedbackConfig
+from submediant.bar_impact import BarImpactConfig
+from submediant.box_response import BoxResponseConfig
+from submediant.gong_motion import GongMotionConfig
+from submediant.bar_bending import BarBendingConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -120,6 +124,10 @@ from .loops import LoopsActions
 from .courses import CoursesActions
 from .loading import LoadingActions
 from .grazing import GrazingActions
+from .impacts import ImpactsActions
+from .boxes import BoxesActions
+from .gongs import GongsActions
+from .bending import BendingActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -196,6 +204,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        CourseMotionConfig,
                        BridgeLoadingConfig,
                        StringFeedbackConfig,
+                       BarImpactConfig,
+                       BoxResponseConfig,
+                       GongMotionConfig,
+                       BarBendingConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -258,6 +270,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_courses_actions_class(self): return CoursesActions
     def get_loading_actions_class(self): return LoadingActions
     def get_grazing_actions_class(self): return GrazingActions
+    def get_impacts_actions_class(self): return ImpactsActions
+    def get_boxes_actions_class(self): return BoxesActions
+    def get_gongs_actions_class(self): return GongsActions
+    def get_bending_actions_class(self): return BendingActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -368,6 +384,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(CoursesActions, self.get_courses_actions_class(), singleton=True)
         self.register(LoadingActions, self.get_loading_actions_class(), singleton=True)
         self.register(GrazingActions, self.get_grazing_actions_class(), singleton=True)
+        self.register(ImpactsActions, self.get_impacts_actions_class(), singleton=True)
+        self.register(BoxesActions, self.get_boxes_actions_class(), singleton=True)
+        self.register(GongsActions, self.get_gongs_actions_class(), singleton=True)
+        self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

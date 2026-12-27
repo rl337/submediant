@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_plate_grid",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Recognize a plate vibration after changing the measurement grid",
+  "description": "Taloneth compares the bending patterns of a plate on two grids. A solver can reorder close notes or draw a pattern with every displacement reversed. Mistaking either change for new motion could put his pickup on a quiet line of the wrong mode. He checks the pattern identities before choosing an observation point.",
+  "implementation": "Interpolate three rectangular sine modes onto a finer grid, assign by normalized overlap and orient each mode toward the original.",
+  "control": "Exchange two shapes and reverse two signs. Compare the result against VKPlate eigenMAC up to sign and against the known permutation. Keep the unsorted overlap as a control.",
+  "validation": "Require exact labels, normalized shape error below 1e-10, positive aligned overlap above 0.99 and at least one unsorted absolute overlap below 0.1.",
+  "sources": [
+    "src/submediant/bar_bending.py",
+    "src/submediant/luthier_panel.py"
+  ],
+  "steps": [
+    {
+      "do": "compare_grid",
+      "with": {},
+      "expect": {
+        "ids": {
+          "eq": 1
+        },
+        "shape": {
+          "lt": 1e-10
+        },
+        "oriented": {
+          "gt": 0.99
+        },
+        "unsorted": {
+          "lt": 0.1
+        }
+      }
+    }
+  ]
+}

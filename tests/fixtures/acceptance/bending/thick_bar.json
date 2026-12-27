@@ -1,0 +1,49 @@
+{
+  "id": "taloneth_thick_bar",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep the strike note fixed while changing bar thickness",
+  "description": "Taloneth is designing a mallet instrument. Two bars can share the same lowest note yet ring with different upper pitches when one is thicker or has wood removed from its middle. He wants to know whether including sideways shear and the rotation of each cross section predicts those differences well enough to guide the next cut.",
+  "implementation": "Retune plain and undercut bars at two thicknesses to 440 Hz. Compare modes two through four for a thin beam, a mixed beam and each correction alone.",
+  "control": "Use an independent global polynomial solution at two orders. Double the element count, check the archived thin beam and keep the first mode fixed across all comparisons.",
+  "validation": "Require all four cases, thin replay within 1e-5 relative, reference agreement within 0.2%, tuning within 0.01 Hz and grid and frequency errors below 1%. Reduce RMS error by at least 75% per bar. Record the larger errors when either correction is omitted.",
+  "sources": [
+    "src/submediant/bar_bending.py",
+    "src/submediant/bar_geometry.py"
+  ],
+  "steps": [
+    {
+      "do": "tune_bars",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 4
+        },
+        "thin_change": {
+          "lt": 1e-05
+        },
+        "reference_change": {
+          "lt": 0.002
+        },
+        "tuning": {
+          "lt": 0.01
+        },
+        "refinement": {
+          "lt": 0.01
+        },
+        "worst": {
+          "lt": 0.01
+        },
+        "rms_ratio": {
+          "lte": 0.25
+        },
+        "shear_only": {
+          "gt": 0.01
+        },
+        "rotary_only": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}

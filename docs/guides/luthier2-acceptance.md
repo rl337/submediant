@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 394 stages. New claims account for 122 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 409 stages. New claims account for 137 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -508,6 +508,86 @@ For each seed require 36 observations and maximum absolute discrepancy at most 2
 
 **Control** — Check the source fixture hash and signed probe bytes. Compare the independently captured linear and log scores for a blurred attack, half-strength tail and polarity reversal on two separate 1024-sample intervals per seed.
 
+## Reuse the material estimate when a plate is clamped
+
+Taloneth · [`taloneth_plate_edges`](../../tests/fixtures/acceptance/bending/plate_edges.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing two ways to hold the same metal plate. The clamps change how freely its edges can turn, so a pitch change could lead him to assign the plate a different material. He wants to check whether the original stiffness remains useful once he supplies the correct boundary condition.
+
+### Implementation
+
+Infer the modulus from three modes with free edge rotation. Use the nominal spectrum for a restrained edge and predict all six frequencies without refitting the material.
+
+[`bar_bending.py`](../../src/submediant/bar_bending.py)
+
+### Validation
+
+Require all six modes within 0.1% and at least one error over 5% under the wrong support.
+
+**Control** — Compare against a second MAGPIE solve and deliberately reuse the original support spectrum as a negative control.
+
+## Recognize a plate vibration after changing the measurement grid
+
+Taloneth · [`taloneth_plate_grid`](../../tests/fixtures/acceptance/bending/plate_grid.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth compares the bending patterns of a plate on two grids. A solver can reorder close notes or draw a pattern with every displacement reversed. Mistaking either change for new motion could put his pickup on a quiet line of the wrong mode. He checks the pattern identities before choosing an observation point.
+
+### Implementation
+
+Interpolate three rectangular sine modes onto a finer grid, assign by normalized overlap and orient each mode toward the original.
+
+[`bar_bending.py`](../../src/submediant/bar_bending.py) · [`luthier_panel.py`](../../src/submediant/luthier_panel.py)
+
+### Validation
+
+Require exact labels, normalized shape error below 1e-10, positive aligned overlap above 0.99 and at least one unsorted absolute overlap below 0.1.
+
+**Control** — Exchange two shapes and reverse two signs. Compare the result against VKPlate eigenMAC up to sign and against the known permutation. Keep the unsorted overlap as a control.
+
+## Check a stiffness estimate on unseen plate modes
+
+Taloneth · [`taloneth_plate_modulus`](../../tests/fixtures/acceptance/bending/plate_modulus.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth has three clear ringing frequencies from a simulated metal plate. He wants to infer the stiffness of its material before using that value in an instrument. A fit can look persuasive if he checks only the same three peaks, so he asks whether it predicts the next three that he kept aside.
+
+### Implementation
+
+Fit Young’s modulus from squared frequencies at a fixed density and fixed supports. Predict modes four through six with that scale.
+
+[`bar_bending.py`](../../src/submediant/bar_bending.py)
+
+### Validation
+
+Require relative modulus error below 0.1% against both the host and the prescribed material. Require the same bound for all three unseen frequencies.
+
+**Control** — Use MAGPIE spectra at two moduli and its independent youngcalc result. Exclude all three upper modes from the fit.
+
+## Keep the strike note fixed while changing bar thickness
+
+Taloneth · [`taloneth_thick_bar`](../../tests/fixtures/acceptance/bending/thick_bar.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is designing a mallet instrument. Two bars can share the same lowest note yet ring with different upper pitches when one is thicker or has wood removed from its middle. He wants to know whether including sideways shear and the rotation of each cross section predicts those differences well enough to guide the next cut.
+
+### Implementation
+
+Retune plain and undercut bars at two thicknesses to 440 Hz. Compare modes two through four for a thin beam, a mixed beam and each correction alone.
+
+[`bar_bending.py`](../../src/submediant/bar_bending.py) · [`bar_geometry.py`](../../src/submediant/bar_geometry.py)
+
+### Validation
+
+Require all four cases, thin replay within 1e-5 relative, reference agreement within 0.2%, tuning within 0.01 Hz and grid and frequency errors below 1%. Reduce RMS error by at least 75% per bar. Record the larger errors when either correction is omitted.
+
+**Control** — Use an independent global polynomial solution at two orders. Double the element count, check the archived thin beam and keep the first mode fixed across all comparisons.
+
 ## Locate quiet strike positions on a free bar
 
 Taloneth · [`taloneth_bar_nodes`](../../tests/fixtures/acceptance/body/bar_nodes.json) · [MOVE22 XK12 P38a — Play several mallets without impossible hand motion](../inspiration/luthier2-grip.md) · `luthier2_grip`
@@ -907,6 +987,86 @@ RosinContact warms under 1 N at 0.6 m/s for 400 ms, lifts for 10 or 480 ms, then
 Match all 16 archived S01 onsets. All eight torsional cases already have zero whole-frame error, leaving the proposed reduction inconclusive. Preserve the one-frame discrepancy at the cold boundary, zero force and displacement after lifting and cooling error within 1e−10.
 
 **Control** — Compare with the first frame ending at or after the intersection of the continuous sticking force and cooling cap. Snap roots within 1e−8 frame of an integer to that boundary. The cold 0.14 m/s zero-admittance crossing lies exactly on frame 15.
+
+## Distinguish the rate of a bell beat from its depth
+
+Taloneth · [`taloneth_bell_pair`](../../tests/fixtures/acceptance/boxes/bell_pair.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is modeling a bell whose ringing periodically fades as two nearly identical vibrations fall out of step. A different observation angle may favor one vibration and make the fades shallower. He wants to change that depth without retuning the bell or making unrelated frequencies pulse.
+
+### Implementation
+
+Split the 880 Hz partial into two components separated by two or four hertz. Rotate their relative weights at fixed sum of squares. Measure minimum spacing and depth after removing the common decay.
+
+[`box_response.py`](../../src/submediant/box_response.py)
+
+### Validation
+
+Require spacing within one sample, depth error and balanced ratio under 1e-8, rotated ratio above 0.25, squared-weight error below 1e-12 and unrelated partial error below 1e-10.
+
+**Control** — Check both equal and unequal weights against the analytical depth and an independently calculated unsplit 1320 Hz partial.
+
+## Separate celesta box tuning from the plate supports
+
+Taloneth · [`taloneth_celesta_box`](../../tests/fixtures/acceptance/boxes/celesta_box.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is investigating a celesta note that fades unusually fast. The steel plate rests on felt and drives a wooden air chamber. Both can remove energy from the plate, so changing the felt to correct an air resonance could leave the instrument harder to balance. He wants to know what changes when he alters only the box, using estimated dimensions until actual chambers are measured.
+
+### Implementation
+
+Compute C4 chamber frequency from mouth, effective neck and volume. Measure plate velocity per newton and late air amplitude loss at three volumes under each of two support losses.
+
+[`box_response.py`](../../src/submediant/box_response.py)
+
+### Validation
+
+Require relative mobility and decay errors below 1e-7 and, on both sides of tuning, over 25% greater mobility and over 0.25 per second reduction in air amplitude loss.
+
+**Control** — Keep the mouth, neck, plate and coupling fixed. Compare each result against an independent impedance calculation and an analytical two-pole decay. Use the 0.64 litre design as the tuned control.
+
+## Hear whether a vibraphone fan changes the vibrating bar
+
+Taloneth · [`taloneth_fan_aperture`](../../tests/fixtures/acceptance/boxes/fan_aperture.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding how to model the rotating discs above a vibraphone’s resonator tubes. Each disc opens the tube twice per turn. A volume control can imitate that pulse, but opening the tube may also change how much energy leaves the bar. He matches the strongest modulation tones and checks the motion inside the instrument before deciding whether the extra mechanics matter.
+
+### Implementation
+
+Drive two resonant amplitudes through a periodically varying exchange at two and five shaft turns per second. Compare the fourth second of the bar and air envelopes against independent adaptive integration.
+
+[`box_response.py`](../../src/submediant/box_response.py)
+
+### Validation
+
+Require relative trace error below 1e-5, matched line errors under 1e-8 of carrier, bar motion difference above 0.5% and second sideband above 1e-5 of carrier at both speeds.
+
+**Control** — Keep the coupling fixed and fit a sinusoidal output gain at twice shaft speed. Match the carrier and the two adjacent spectral lines before examining bar motion and the next sideband.
+
+## Check a pitch estimator before labeling tubular bells
+
+Taloneth · [`taloneth_tube_spacing`](../../tests/fixtures/acceptance/boxes/tube_spacing.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to label recorded tubular bells by the note the listener hears. A long tube can vibrate at a low frequency far below that note. Several higher frequencies can suggest the missing pitch through their spacing. He first checks whether the estimator can recover known pitches in artificial spectra so he can separate arithmetic mistakes from questions that require listener judgments.
+
+### Implementation
+
+Fit a line through four consecutive upper frequencies with small deviations from harmonic spacing. Estimate the note from its slope for three imposed pitches.
+
+[`box_response.py`](../../src/submediant/box_response.py)
+
+### Validation
+
+Require all three estimates within 15 cents and the closest lowest-frequency prediction more than 2000 cents away.
+
+**Control** — Compare the lowest frequency with each imposed pitch in cents. These synthetic inputs have known labels and cannot establish perceived pitch on real tubes.
 
 ## Check whether a moving resonance produces a cello wolf
 
@@ -2568,6 +2728,66 @@ Require exact directions, half-open frame intervals and transition kinds. This p
 
 **Control** — Two touching gates in a slur occupy one 9600-frame window regardless of velocity. A reversal needs two windows. Adjacent strings require a crossing, and a one-frame gap breaks the handoff.
 
+## Separate plate stretching from the time a mallet touches a gong
+
+Taloneth · [`taloneth_gong_duration`](../../tests/fixtures/acceptance/gongs/gong_duration.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing gong strikes rendered at different sample rates. A short contact can excite brighter vibrations, and keeping a contact fixed in samples would shorten it when the rate doubles. To decide whether stretching within the plate carries energy into an upper mode, he repeats each physical contact duration at both rates and disconnects the stretching field in a separate control.
+
+### Implementation
+
+Drive only the lower vibration with the same total impulse for one and three milliseconds at 24 and 48 kHz. Measure the upper energy fraction, stretching potential and energy drift after release.
+
+[`gong_motion.py`](../../src/submediant/gong_motion.py)
+
+### Validation
+
+Require trace and fraction errors below 1e-6 and impulse error below 1e-12. Disconnected leakage must be below 1e-12. Require nonzero strain and upper fraction above 1e-5 when connected. Bound drift below 1% and peak fraction change across rates below 5%.
+
+**Control** — Compare signed motion against original VKGong solver traces with and without the stress field at every setting. Keep the upper mode free of direct excitation.
+
+## Check where the bright ring of a harder gong strike comes from
+
+Taloneth · [`taloneth_gong_launch`](../../tests/fixtures/acceptance/gongs/gong_launch.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is investigating why a harder gong strike can bring out a bright upper tone after the mallet leaves. A harder strike could excite that tone directly, or stretching in the plate could transfer energy from a lower vibration. He drives only the lower vibration and checks whether a larger share reaches the upper one as he increases the initial energy.
+
+### Implementation
+
+Excite a flat two-mode plate with three one-millisecond impulses at 48 kHz. Measure both modal displacements and velocities, counting energy stored in stretching when computing the upper fraction.
+
+[`gong_motion.py`](../../src/submediant/gong_motion.py)
+
+### Validation
+
+Require relative channel errors and absolute peak fraction error below 1e-6. Initial energy and peak upper share must increase at each step with over fourfold growth in the latter.
+
+**Control** — Compare with the original VKGong strike and time integrator at identical times. Use the same synthetic mode shapes and coupling for each impulse. Withhold the highest impulse from any tuning.
+
+## Account for a growing steelpan overtone after a strike
+
+Taloneth · [`taloneth_pan_budget`](../../tests/fixtures/acceptance/gongs/pan_budget.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is modeling a steelpan note whose second harmonic keeps growing after the player lifts the stick. Adding energy to that harmonic without taking any from the fundamental could make an unpowered instrument get louder on its own. He needs to see the energy leave one vibration and enter the other before trusting that brightness change.
+
+### Implementation
+
+Start the fundamental at two amplitudes, couple it to an initially silent second harmonic and track both energy-normalized envelopes for 80 milliseconds in a phase-locked model.
+
+[`gong_motion.py`](../../src/submediant/gong_motion.py)
+
+### Validation
+
+Require amplitude errors below 1e-7 and relative energy drift below 1e-8 for passive cases. Require over 10% transfer with feedback, over 10% artificial growth without feedback and no disconnected transfer.
+
+**Control** — Check the numerical motion against exact envelopes. Compare two-way transfer with one-way excitation and a disconnected harmonic at each amplitude.
+
 ## Find the banjo head tension that shortens a note
 
 Taloneth · [`taloneth_banjo_decay`](../../tests/fixtures/acceptance/grazing/banjo_decay.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -3447,6 +3667,86 @@ HarpMotion carries displacement and velocity across midpoint stiffness changes a
 Require settled and free pitch within one cent, bit-identical traces on all four excluded courses, displacement and velocity error below 2e−5 in normalized Euclidean distance through travel, and work agreeing with energy change within 1e−9 of initial energy. Lossless independent courses only.
 
 **Control** — Compare with free trajectories and explicit target frequencies. Only courses 7 and 14 change. Indices 0 and 21 lack discs and 1 and 8 have other letters. Integrate a continuous stiffness ramp independently with DOP853 from the analytical free phase.
+
+## Find a twisting bar mode hidden by pickup position
+
+Taloneth · [`taloneth_bar_axes`](../../tests/fixtures/acceptance/impacts/bar_axes.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is checking a struck bar whose twisting vibration disappears in the recorded signal. A strike near the edge can excite twist while a pickup on the centerline misses it. He moves the pickup and mirrors the strike before changing the bar, then checks axial motion, pedal damping and a tuned air column separately so none of them can hide a routing error.
+
+### Implementation
+
+Measure bending, twist and lengthwise modal velocity. Compare opposite and centered observations, lift the pedal, and test an equal-frequency bar and tube with and without coupling.
+
+[`bar_impact.py`](../../src/submediant/bar_impact.py)
+
+### Validation
+
+Require each trace, symmetry, center null, axial isolation, pedal ratio and tube error below 1e-8. Require each enabled contribution to exceed 0.1 peak in normalized units.
+
+**Control** — Use analytic damped sinusoids, signed mirror symmetry, the expected amplitude ratio after 50 ms and the sum and difference of two normal modes.
+
+## Separate mallet shape from the motion left by an earlier hit
+
+Taloneth · [`taloneth_bar_restrike`](../../tests/fixtures/acceptance/impacts/bar_restrike.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is investigating why striking a ringing bar twice can change its attack even if the player repeats the same stroke. On the second hit the bar may already be moving toward the mallet or away from it. A harder hit alone can brighten a note, so he matches the total impulse before comparing which frequencies each contact excites.
+
+### Implementation
+
+Compare a decaying exponential, a prescribed squared sine and a compliant tip striking a moving bar. Measure the first half-power crossing after matching impulse to 0.01 N s. Keep the raw impulses for the restrike comparison.
+
+[`bar_impact.py`](../../src/submediant/bar_impact.py) · [`mallet_response_graph.py`](../../src/submediant/mallet_response_graph.py)
+
+### Validation
+
+Require relative force error below 0.1%, separation within one frame, impulse error below 1e-10 N s, width gaps above 50 Hz and raw impulse span above 10%. Retain the three reference widths on the 1 Hz grid.
+
+**Control** — Compare all three initial bar velocities against independent adaptive integration without hysteresis. Replay the prescribed shape unchanged at every velocity.
+
+## Distinguish a bending bar from a stopped tube under the same hit
+
+Taloneth · [`taloneth_bar_tube`](../../tests/fixtures/acceptance/impacts/bar_tube.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is reproducing two sounds from a virtual percussion instrument. A bar bends at irregularly spaced frequencies, while air in a tube closed at one end rings near odd multiples of its lowest frequency. Both can have the same pitch. He needs to know whether his resonator bank captures the distinction before he changes how the player strikes it.
+
+### Implementation
+
+Compare a native six-mode bank with a directly hosted Balatube voice at both material endpoints. Match each external drive and collect 3072 signed samples before effects.
+
+[`bar_impact.py`](../../src/submediant/bar_impact.py)
+
+### Validation
+
+Require eight renders, drive norm within 1e-6 of unity, less than 0.5% relative error in each waveform and more than 20% error on every swap.
+
+**Control** — Use a unit impulse and three tapered noise bursts of matched energy. Swap bar and tube responses while retaining each drive.
+
+## Keep the strike spectrum out of fitted material gains
+
+Taloneth · [`taloneth_impact_gains`](../../tests/fixtures/acceptance/impacts/impact_gains.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a virtual percussion instrument to keep its identity when a player switches mallets. A short strike and a long one can excite the same resonator very differently. If he treats both as instantaneous hits, he may mistake the spectrum of the hit for a property of the material. He checks the fitted gains on a new duration and a new noise realization.
+
+### Implementation
+
+Fit six modal weights jointly from one and fifteen millisecond drives at known modal frequencies and decay rates. Predict an unseen seven millisecond impact on each material.
+
+[`bar_impact.py`](../../src/submediant/bar_impact.py)
+
+### Validation
+
+Require absolute gain error below 0.005, held relative waveform error below 0.5% and over 10% error from the incorrect excitation assumption on each material.
+
+**Control** — Use the original Balatube output and normalized gains. Fit a second set that assumes a unit impulse for both training strikes. Evaluate both fits with the actual held drive.
 
 ## Predict flute onset using growth of the returning wave
 
