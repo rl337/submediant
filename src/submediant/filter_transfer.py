@@ -68,9 +68,26 @@ class FilterTransfer:
         require(taps.ndim == 1 and taps.size % 2 and np.isfinite(taps).all(), 'Invalid FIR taps')
 
 
+class ListeningPair:
+    """RMS match aligned signals, retaining polarity, duration and relative timing."""
+
+    def match(self, first, second):
+        a, b = (np.asarray(x, float) for x in (first, second))
+        require(a.ndim == 1 and a.shape == b.shape and a.size, 'Expected equal mono support')
+        signals = np.stack((a, b))
+        levels = np.linalg.norm(signals, axis=1)
+        require(np.isfinite(levels).all() and (levels > 0).all(), 'Invalid listening levels')
+        signals /= levels[:, None]
+        pair = (signals*(.5/np.abs(signals).max())).astype(np.float32)
+        require(not np.array_equal(*pair), 'Identical listening alternatives')
+        return pair
+
+
 class FilterTransferConfig(AcousticModelConfig):
+    def get_listening_pair_class(self): return ListeningPair
     def get_filter_transfer_class(self): return FilterTransfer
 
     def configure(self):
         super().configure()
+        self.register(ListeningPair, self.get_listening_pair_class(), singleton=True)
         self.register(FilterTransfer, self.get_filter_transfer_class(), singleton=True)

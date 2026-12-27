@@ -1,0 +1,152 @@
+{
+  "id": "taloneth_session_partition",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Check that export preserves the whole note",
+  "description": "Taloneth wants a saved instrument to sound the same in the studio and in a long export processed a little at a time. A resonator can lose its ringing tail if processing restarts at each block, or a previous take can leak into the next. He renders a short gesture, repeats it with two different block sizes and opens a fresh session for the original. He checks the complete output and the block sizes actually used so he can trust the export path for each tested instrument.",
+  "implementation": "Create fresh EquipmentStudio sessions. Inject the block options and observe the spooling executor. Compare signed 16-bit audio through the final frame.",
+  "control": "An executor ignoring the requested block capacity must fail even if the samples match.",
+  "validation": "Require nonzero default audio, both observed capacities in order and no changed renders among the two exports and fresh replay for each of eight paths.",
+  "sources": [
+    "src/submediant/equipment_studio.py",
+    "src/submediant/audio_component.py"
+  ],
+  "steps": [
+    {
+      "do": "session_partition",
+      "with": {
+        "source": "cedar_latency"
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "blocks": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "session_partition",
+      "with": {
+        "source": "cello_latency"
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "blocks": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "session_partition",
+      "with": {
+        "source": "piano_latency"
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "blocks": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "session_partition",
+      "with": {
+        "source": "kernel_precision"
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "blocks": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "session_partition",
+      "with": {
+        "source": "plate_latency"
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "blocks": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "session_partition",
+      "with": {
+        "source": "bass_definition"
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "blocks": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "session_partition",
+      "with": {
+        "source": "cello_definition"
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "blocks": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "session_partition",
+      "with": {
+        "source": "kick_definition"
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "blocks": {
+          "eq": true
+        },
+        "nonzero": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

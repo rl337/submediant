@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hammer contact · Blind listening</title>
+<style>
+*{box-sizing:border-box}body{font:17px/1.55 system-ui,sans-serif;color:#192b28;background:#f2f1eb;margin:0}
+main{max-width:670px;margin:6vh auto;padding:26px}header{display:flex;justify-content:space-between;align-items:center;color:#336259;font:bold 12px monospace;letter-spacing:1px}
+article{border-top:4px solid #186352;background:white;margin-top:28px;padding:clamp(16px,4vw,34px);box-shadow:0 5px 14px #162d2510}
+h1{font:normal clamp(29px,6vw,40px)/1.2 Georgia;margin:0 0 15px}h2{font-size:17px;margin-top:24px}
+p{margin:12px 0}small,#status{font-size:14px;color:#516660}progress{accent-color:#107458;width:100%;height:9px}
+nav{display:flex;gap:10px;margin:16px 0}button{font:inherit;font-weight:600;min-height:54px;flex:1;cursor:pointer;color:white;background:#115947;border:1px solid #115947;border-radius:7px}
+button:focus-visible{outline:3px solid #df9428;outline-offset:2px}button:disabled{opacity:.45;cursor:default}#answer button{background:white;color:#115947}
+#status{min-height:2em}table{width:100%;text-align:left}td{padding:6px;border-bottom:1px solid #ddd}
+</style>
+<main>
+<header><span>SUBMEDIANT / LUTHIER</span><span id="count">01 / 64</span></header>
+<progress max="64" value="0"></progress>
+<article>
+<h1>Which sound matches X?</h1>
+<p>Listen to two short hammer strikes. X repeats either A or B exactly. Replay as needed, then choose the closer match. If unsure, guess.</p>
+<small>Use headphones in a quiet room. Start at low volume and keep the level steady. The differences may be very small.</small>
+<nav id="play"><button>▶ A</button><button>▶ B</button><button>▶ X</button></nav>
+<p id="status" role="status">Listen to all three before answering.</p>
+<nav id="answer"><button disabled>X is A</button><button disabled>X is B</button></nav>
+</article>
+<p><small>One session · 64 trials · No feedback until the end. Take breaks between trials. Keep the page open. Reloading starts over. Nothing is uploaded.</small></p>
+</main>
+<script>
+const data='DATA_HERE';
+const wave=new Float32Array(Uint8Array.from(atob(data),x=>x.charCodeAt(0)).buffer);
+const el=s=>document.querySelector(s);
+const play=[...document.querySelectorAll('#play button')],choose=[...document.querySelectorAll('#answer button')];
+const random=n=>Math.floor(crypto.getRandomValues(new Uint32Array(1))[0]*n/4294967296);
+const order=Array.from({length:64},(_,i)=>i%4);
+for(let i=63;i>0;i--){const j=random(i+1);[order[i],order[j]]=[order[j],order[i]]}
+let ctx,flip,truth,heard,busy=false;
+const rows=[];
+function ready(){
+ flip=random(2);truth=random(2);heard=new Set();
+ el('#status').textContent='Listen to all three before answering.';
+ el('#count').textContent=String(rows.length+1).padStart(2,'0')+' / 64';
+ refresh();
+}
+function refresh(){
+ play.forEach(b=>b.disabled=busy);
+ choose.forEach(b=>b.disabled=busy||heard.size<3);
+}
+play.forEach((btn,i)=>btn.onclick=async()=>{
+ if(busy)return;
+ busy=true;refresh();
+ try{
+  ctx??=new AudioContext();await ctx.resume();
+  const start=2400*(2*order[rows.length]+((i===2?truth:i)^flip));
+  const buf=ctx.createBuffer(1,2400,24000);
+  buf.copyToChannel(wave.subarray(start,start+2400),0);
+  const node=ctx.createBufferSource();node.buffer=buf;node.connect(ctx.destination);
+  el('#status').textContent='Playing '+ 'ABX'[i]+'…';
+  node.onended=()=>{heard.add(i);busy=false;refresh();
+    el('#status').textContent=heard.size===3?'Choose a match or replay any sound.':'Played '+[...heard].map(k=>'ABX'[k]).join(', ')+'. Listen to all three.'};
+  node.start();
+ }catch(e){busy=false;refresh();el('#status').textContent='Audio unavailable. Open this file in a current browser and allow audio.'}
+});
+choose.forEach((btn,i)=>btn.onclick=()=>{
+ if(busy||heard.size<3)return;
+ rows.push({factor:2**(order[rows.length]+1),standard:'AB'[flip],match:'AB'[truth],answer:'AB'[i],correct:i===truth});
+ el('progress').value=rows.length;
+ if(rows.length<64){ready();return}
+ el('#count').textContent='COMPLETE';
+ const scores=[2,4,8,16].map(f=>[f,rows.filter(r=>r.factor===f&&r.correct).length]);
+ el('article').innerHTML='<h1>Listening results</h1><table><tr><th>Factor</th><th>Correct</th><th>Criterion</th></tr>'+scores.map(([f,n])=>'<tr><td>'+f+'×</td><td>'+n+' / 16</td><td>'+(n>=13?'Met':'Below')+'</td></tr>').join('')+'</table><p>13 of 16 correct meets the detection criterion for a condition. A lower score does not prove the filters are indistinguishable.</p><nav><button id="save">Save results</button></nav>';
+ el('#save').onclick=()=>{
+  const link=document.createElement('a');
+  link.href=URL.createObjectURL(new Blob([JSON.stringify({protocol:'CORE14-v1',rate:ctx.sampleRate,rows},null,2)],{type:'application/json'}));
+  link.download='hammer-results.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),1000)
+ };
+});
+ready();
+</script></html>

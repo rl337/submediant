@@ -49,12 +49,12 @@ from submediant.duct_response import DuctConfig
 from submediant.hole_network import HoleNetworkConfig
 from submediant.piano_support import PianoSupportConfig
 from submediant.unison_work import UnisonWorkConfig
-from submediant.piano_ports import PianoPortsConfig
+from submediant.array_ports import ArrayPortsConfig
 from submediant.partial_drift import PartialDriftConfig
 from submediant.pluck_transfer import PluckTransferConfig
 from submediant.tine_response import TineResponseConfig
 from submediant.pickup_observation import PickupObservationConfig
-from submediant.string_release import StringReleaseConfig
+from submediant.string_ports import StringPortsConfig
 from submediant.bow_recovery import BowRecoveryConfig
 from submediant.bow_return import BowReturnConfig
 from submediant.cello_motion import CelloMotionConfig
@@ -145,6 +145,10 @@ from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
 from .jettiming import JettimingActions
+from .portenergy import PortenergyActions
+from .stringports import StringportsActions
+from .probeloads import ProbeloadsActions
+from .arrayports import ArrayportsActions
 from .bowspeed import BowspeedActions
 from .jetsearch import JetsearchActions
 from .pianoports import PianoportsActions
@@ -237,12 +241,12 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        HoleNetworkConfig,
                        PianoSupportConfig,
                        UnisonWorkConfig,
-                       PianoPortsConfig,
+                       ArrayPortsConfig,
                        PartialDriftConfig,
                        PluckTransferConfig,
                        TineResponseConfig,
                        PickupObservationConfig,
-                       StringReleaseConfig,
+                       StringPortsConfig,
                        BowRecoveryConfig,
                        BowReturnConfig,
                        CelloMotionConfig,
@@ -339,6 +343,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
     def get_jettiming_actions_class(self): return JettimingActions
+    def get_portenergy_actions_class(self): return PortenergyActions
+    def get_stringports_actions_class(self): return StringportsActions
+    def get_probeloads_actions_class(self): return ProbeloadsActions
+    def get_arrayports_actions_class(self): return ArrayportsActions
     def get_bowspeed_actions_class(self): return BowspeedActions
     def get_jetsearch_actions_class(self): return JetsearchActions
     def get_pianoports_actions_class(self): return PianoportsActions
@@ -485,6 +493,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
         self.register(JettimingActions, self.get_jettiming_actions_class(), singleton=True)
+        self.register(PortenergyActions, self.get_portenergy_actions_class(), singleton=True)
+        self.register(StringportsActions, self.get_stringports_actions_class(), singleton=True)
+        self.register(ProbeloadsActions, self.get_probeloads_actions_class(), singleton=True)
+        self.register(ArrayportsActions, self.get_arrayports_actions_class(), singleton=True)
         self.register(BowspeedActions, self.get_bowspeed_actions_class(), singleton=True)
         self.register(JetsearchActions, self.get_jetsearch_actions_class(), singleton=True)
         self.register(PianoportsActions, self.get_pianoports_actions_class(), singleton=True)

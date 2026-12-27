@@ -1,0 +1,110 @@
+{
+  "id": "taloneth_hammer_pair",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Remove loudness and delay clues from a hammer comparison",
+  "description": "Taloneth is preparing a listening test of two ways to filter the force from a piano hammer. He wants to know whether the filtering changes what someone hears when the string rings. If one example starts later or plays louder, a listener could identify it without hearing the change he wants to study. He checks both delays and matches the levels of the complete responses while keeping the waveform differences intact. This tells him whether the examples are ready for blinded listening.",
+  "implementation": "HammerContact and EquirippleContact drive the same mode. ListeningPair scales them to equal root mean square level and common headroom.",
+  "control": "A silent, identical or truncated pair cannot support this comparison.",
+  "validation": "Require 2400 frames per clip at 24 kHz, peak 0.5, distinct signals, delay error under 1e-8 frame and level mismatch under 0.001 dB. No human response is inferred.",
+  "sources": [
+    "src/submediant/filter_transfer.py",
+    "src/submediant/luthier_contact.py",
+    "src/submediant/luthier_decimation.py",
+    "src/submediant/piano_hammer.py"
+  ],
+  "steps": [
+    {
+      "do": "listen_levels",
+      "with": {
+        "factor": 2
+      },
+      "expect": {
+        "error_db": {
+          "lt": 0.001
+        },
+        "delay_error": {
+          "lt": 1e-08
+        },
+        "peak": {
+          "eq": 0.5
+        },
+        "frames": {
+          "eq": 2400
+        },
+        "distinct": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "listen_levels",
+      "with": {
+        "factor": 4
+      },
+      "expect": {
+        "error_db": {
+          "lt": 0.001
+        },
+        "delay_error": {
+          "lt": 1e-08
+        },
+        "peak": {
+          "eq": 0.5
+        },
+        "frames": {
+          "eq": 2400
+        },
+        "distinct": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "listen_levels",
+      "with": {
+        "factor": 8
+      },
+      "expect": {
+        "error_db": {
+          "lt": 0.001
+        },
+        "delay_error": {
+          "lt": 1e-08
+        },
+        "peak": {
+          "eq": 0.5
+        },
+        "frames": {
+          "eq": 2400
+        },
+        "distinct": {
+          "eq": true
+        }
+      }
+    },
+    {
+      "do": "listen_levels",
+      "with": {
+        "factor": 16
+      },
+      "expect": {
+        "error_db": {
+          "lt": 0.001
+        },
+        "delay_error": {
+          "lt": 1e-08
+        },
+        "peak": {
+          "eq": 0.5
+        },
+        "frames": {
+          "eq": 2400
+        },
+        "distinct": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

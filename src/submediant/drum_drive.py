@@ -93,8 +93,43 @@ class PedalImpact:
         return HeadTrace(*trace)
 
 
+@dataclass(frozen=True)
+class WorkExchange:
+    delivered_j: float
+    returned_j: float
+
+    @property
+    def net_j(self):
+        return self.delivered_j - self.returned_j
+
+
 class PortWork:
-    """Net external work by port for a half-sine strike on a resting system."""
+    """Work by port from synchronized observations or a simulated half-sine strike."""
+
+    def exchange(self, force_n, velocity_m_s, rate_hz: int) -> tuple[WorkExchange, ...]:
+        """Integrate piecewise linear power, splitting intervals at zero crossings.
+
+        Rows are synchronous timestamps and columns are independent ports.
+        Positive power enters the instrument. Both gross totals are unsigned.
+        """
+        f, v = (np.asarray(x, float) for x in (force_n, velocity_m_s))
+        require(f.ndim == 2 and f.shape == v.shape and len(f) >= 2 and f.size
+                and type(rate_hz) is int and rate_hz > 0, 'Invalid work channels or clock')
+        with np.errstate(over='ignore', invalid='ignore'):
+            power = f*v
+        require(np.isfinite(power).all(), 'Nonfinite contact power')
+
+        def integrate(samples):
+            high = np.maximum(samples[1:], samples[:-1])
+            low = np.minimum(samples[1:], samples[:-1])
+            # A positive triangle spans high/(high-low) of a crossing interval.
+            width = np.ones_like(high)
+            np.divide(high, high-low, out=width, where=(low < 0) & (high > 0))
+            return ((np.maximum(high, 0)*width + np.maximum(low, 0))*.5/rate_hz).sum(axis=0)
+
+        totals = np.stack([integrate(power), integrate(-power)])
+        require(np.isfinite(totals).all(), 'Unresolved work')
+        return tuple(WorkExchange(float(a), float(b)) for a, b in totals.T)
 
     def strike(self, system: MechanicalSystem, impulses_ns, duration_s: float, steps: int):
         impulses = np.asarray(impulses_ns, float)

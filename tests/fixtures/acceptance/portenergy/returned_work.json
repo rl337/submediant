@@ -1,0 +1,43 @@
+{
+  "id": "taloneth_returned_work",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Count energy flowing in both directions",
+  "description": "Taloneth is preparing to measure how a drummer excites a rim and shell. A surface can push back against the hand after the initial impact. If he adds up only the final energy change, a strike that gives back everything can look like no contact at all. He checks synchronized force and speed traces whose positive and negative areas he knows. Counting each direction separately tells him whether his meter will preserve a real exchange before he uses it on player data.",
+  "implementation": "PortWork splits each linear power interval at zero and integrates the two signs per contact.",
+  "control": "A net-only observer misses at least half a millijoule of delivered work on each channel.",
+  "validation": "Require error below 1e-12 J in each direction and net at 1 and 2 kHz. Synthetic controls only.",
+  "sources": [
+    "src/submediant/drum_drive.py"
+  ],
+  "steps": [
+    {
+      "do": "work_split",
+      "with": {
+        "rate": 1000
+      },
+      "expect": {
+        "error_j": {
+          "lt": 1e-12
+        },
+        "missed_j": {
+          "gt": 0.00049
+        }
+      }
+    },
+    {
+      "do": "work_split",
+      "with": {
+        "rate": 2000
+      },
+      "expect": {
+        "error_j": {
+          "lt": 1e-12
+        },
+        "missed_j": {
+          "gt": 0.00049
+        }
+      }
+    }
+  ]
+}

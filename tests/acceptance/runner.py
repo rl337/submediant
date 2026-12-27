@@ -122,6 +122,10 @@ from . import bending
 from .bending import BendingActions
 from . import headwaves
 from . import jettiming
+from . import portenergy
+from . import stringports
+from . import probeloads
+from . import arrayports
 from . import bowspeed
 from . import jetsearch
 from . import pianoports
@@ -151,6 +155,10 @@ from . import grains
 from . import carriers
 from .headwaves import HeadwavesActions
 from .jettiming import JettimingActions
+from .portenergy import PortenergyActions
+from .stringports import StringportsActions
+from .probeloads import ProbeloadsActions
+from .arrayports import ArrayportsActions
 from .bowspeed import BowspeedActions
 from .jetsearch import JetsearchActions
 from .pianoports import PianoportsActions
@@ -301,6 +309,10 @@ class Runner:
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
                  jettiming_actions: JettimingActions,
+                 portenergy_actions: PortenergyActions,
+                 stringports_actions: StringportsActions,
+                 probeloads_actions: ProbeloadsActions,
+                 arrayports_actions: ArrayportsActions,
                  bowspeed_actions: BowspeedActions,
                  jetsearch_actions: JetsearchActions,
                  pianoports_actions: PianoportsActions,
@@ -417,6 +429,10 @@ class Runner:
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
                         (jettiming_actions, jettiming.OBSERVATIONS),
+                        (portenergy_actions, portenergy.OBSERVATIONS),
+                        (stringports_actions, stringports.OBSERVATIONS),
+                        (probeloads_actions, probeloads.OBSERVATIONS),
+                        (arrayports_actions, arrayports.OBSERVATIONS),
                         (bowspeed_actions, bowspeed.OBSERVATIONS),
                         (jetsearch_actions, jetsearch.OBSERVATIONS),
                         (pianoports_actions, pianoports.OBSERVATIONS),

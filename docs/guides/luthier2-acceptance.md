@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 476 stages. New claims account for 204 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 484 stages. New claims account for 212 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -407,6 +407,46 @@ Resolve four poles with ApexModes for each vent position and both matched termin
 Require relative mismatch below 1e-6 at 1 Hz and pole errors below 1e-6 Hz. Fourth poles must differ by over 50 Hz. The finite second pole must match the node prediction within 1e-6 Hz and move over 1 Hz on either side. This is a lossless two-path calculation.
 
 **Control** — Match pressure and flow with a separate three-variable determinant. A substitute that always uses the lumped termination must miss the finite-branch peaks.
+
+## Predict pressure in a missing microphone sector
+
+Taloneth · [`taloneth_angular_field`](../../tests/fixtures/acceptance/arrayports/angular_field.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding whether a ring of missing microphones could hide the direction in which an instrument projects most strongly. A microphone measures both strength and the timing of each pressure wave. Filling the gap with an average can erase directional changes, even when every microphone heard the same note. He starts with a known simulated field, hides a whole region and uses only the remaining microphones to predict the complex pressure there. Comparing with the hidden answers tells him whether the method preserves phase well enough to try on a documented array.
+
+### Implementation
+
+AngularField fits a quadratic angular expansion at a single frequency from 22 directions on a unit sphere and predicts the remaining ten.
+
+[`array_ports.py`](../../src/submediant/array_ports.py)
+
+### Validation
+
+At both held sectors require relative complex L2 below 1e-10 for a synthetic second-order field. This establishes no actual instrument directivity.
+
+**Control** — A constant pressure fitted to the visible sector must miss by over 10%. Discarding phase in the fitted estimates must also fail.
+
+## Keep piano motion and both ears on one strike clock
+
+Taloneth · [`taloneth_strike_power`](../../tests/fixtures/acceptance/arrayports/strike_power.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to know whether the fading sound at a pianist’s ears follows the vibration of the piano board. The board sensor measures acceleration and the microphones measure air pressure, which arrives later and can decay differently at each ear. Starting each channel at its own loudest sample would move the comparison windows. He uses a simulated key force peak as the common start and checks the change in power from the attack to a later window against known values. That tells him whether he can distinguish fading motion from a change in sound radiation.
+
+### Implementation
+
+StrikePower integrates interval-average acceleration from rest and measures velocity and two pressure ratios at a common force landmark with 500-frame windows separated by 1000 frames.
+
+[`array_ports.py`](../../src/submediant/array_ports.py)
+
+### Validation
+
+Require exact peak indices and all three late-to-attack ratios within 1e-9 dB on two synchronized synthetic strikes at 50 kHz. No recorded sessions are used.
+
+**Control** — Predicting either ear from velocity alone misses by over 1 dB. Substituting that prediction for an observed channel must fail.
 
 ## Catch a threshold change caused by air noise
 
@@ -6408,6 +6448,66 @@ Require positive shifts within 1e-5 cent of quadrature, lower total error than f
 
 **Control** — Numerically integrate sinusoidal arc length and apply core area and Young’s modulus to estimate the frequency change independently. Fixed tension predicts zero cents.
 
+## Remove loudness and delay clues from a hammer comparison
+
+Taloneth · [`taloneth_hammer_pair`](../../tests/fixtures/acceptance/portenergy/hammer_pair.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is preparing a listening test of two ways to filter the force from a piano hammer. He wants to know whether the filtering changes what someone hears when the string rings. If one example starts later or plays louder, a listener could identify it without hearing the change he wants to study. He checks both delays and matches the levels of the complete responses while keeping the waveform differences intact. This tells him whether the examples are ready for blinded listening.
+
+### Implementation
+
+HammerContact and EquirippleContact drive the same mode. ListeningPair scales them to equal root mean square level and common headroom.
+
+[`filter_transfer.py`](../../src/submediant/filter_transfer.py) · [`luthier_contact.py`](../../src/submediant/luthier_contact.py) · [`luthier_decimation.py`](../../src/submediant/luthier_decimation.py) · [`piano_hammer.py`](../../src/submediant/piano_hammer.py)
+
+### Validation
+
+Require 2400 frames per clip at 24 kHz, peak 0.5, distinct signals, delay error under 1e-8 frame and level mismatch under 0.001 dB. No human response is inferred.
+
+**Control** — A silent, identical or truncated pair cannot support this comparison.
+
+## Count energy flowing in both directions
+
+Taloneth · [`taloneth_returned_work`](../../tests/fixtures/acceptance/portenergy/returned_work.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is preparing to measure how a drummer excites a rim and shell. A surface can push back against the hand after the initial impact. If he adds up only the final energy change, a strike that gives back everything can look like no contact at all. He checks synchronized force and speed traces whose positive and negative areas he knows. Counting each direction separately tells him whether his meter will preserve a real exchange before he uses it on player data.
+
+### Implementation
+
+PortWork splits each linear power interval at zero and integrates the two signs per contact.
+
+[`drum_drive.py`](../../src/submediant/drum_drive.py)
+
+### Validation
+
+Require error below 1e-12 J in each direction and net at 1 and 2 kHz. Synthetic controls only.
+
+**Control** — A net-only observer misses at least half a millijoule of delivered work on each channel.
+
+## Check that export preserves the whole note
+
+Taloneth · [`taloneth_session_partition`](../../tests/fixtures/acceptance/portenergy/session_partition.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a saved instrument to sound the same in the studio and in a long export processed a little at a time. A resonator can lose its ringing tail if processing restarts at each block, or a previous take can leak into the next. He renders a short gesture, repeats it with two different block sizes and opens a fresh session for the original. He checks the complete output and the block sizes actually used so he can trust the export path for each tested instrument.
+
+### Implementation
+
+Create fresh EquipmentStudio sessions. Inject the block options and observe the spooling executor. Compare signed 16-bit audio through the final frame.
+
+[`equipment_studio.py`](../../src/submediant/equipment_studio.py) · [`audio_component.py`](../../src/submediant/audio_component.py)
+
+### Validation
+
+Require nonzero default audio, both observed capacities in order and no changed renders among the two exports and fresh replay for each of eight paths.
+
+**Control** — An executor ignoring the requested block capacity must fail even if the samples match.
+
 ## Preserve pitch and timing while high and low strings ring together
 
 Taloneth · [`taloneth_held_bridge`](../../tests/fixtures/acceptance/ports/held_bridge.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -6567,6 +6667,26 @@ Calibrate three synthetic channels with four exact states. Recover a closed cyli
 Require all 42 exact ratios within 1e-11 relative to their scale, noisy errors within the bound, two rejections and a normalized shift above 0.1.
 
 **Control** — Repeat calibration with identical states and proportional microphones. Compare against the analytic tube using characteristic impedance at exact pressure nulls.
+
+## Check the probe before assigning losses to an instrument
+
+Taloneth · [`taloneth_probe_loads`](../../tests/fixtures/acceptance/probeloads/probe_loads.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to learn how much energy a narrow connector takes out of an oboe's vibrating air column. His probe listens with two microphones. Differences between those microphones can make an unchanged bore look more or less resistant to airflow. Before trusting an instrument test he simulates the microphone readings for three known loads, uses them to calibrate the probe, and checks a fourth load he kept aside. He then adds the same resistance to two different tube shapes and deliberately changes one microphone's gain. If the calibration recovers both additions and detects the gain change, he can distinguish a working calculation from a measurement that needs repeating.
+
+### Implementation
+
+ProbeCalibration inverts a three-standard pressure ratio at each frequency. ExponentialBore supplies two independent test impedances. Apply each calibration to a check standard and both series resistance states.
+
+[`bore_geometry.py`](../../src/submediant/bore_geometry.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+At each area slope check 15 readings over five frequencies. Require maximum absolute complex impedance and increment errors below 1e-9 characteristic impedances, a positive improvement and zero missed gain changes. No measured oboe data enter these synthetic controls.
+
+**Control** — Compare the worst error with single-load scaling. A 1% gain drift must fail the independent check at a tolerance of 1e-6 characteristic impedances. A substituted calibration that doubles all reference loads must fail.
 
 ## Recognize previously tested marimba and xylophone notes
 
@@ -8447,6 +8567,46 @@ StickContacts carries TipFlight state across 127 and 512 frame blocks at 24 kHz.
 Require identical block results and exact frames, gaps, overlap of adjacent 480-frame windows, contact counts and command indices in six cases. Match impulses within 1 µN s. Overlap measures timing only. The four-hit buzz and the staggered eight-hit roll must preserve their different origins.
 
 **Control** — One contact per command misses three rolls. For speed v, contact n starts at rounded offset 3000v(1−0.6ⁿ) before the drive cutoff and has impulse 0.064v × 0.6ⁿ N s. Compare every contact with this geometric series.
+
+## Time a harp release independently of its sound
+
+Taloneth · [`taloneth_harp_markers`](../../tests/fixtures/acceptance/stringports/bridge_clock.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is trying to tell why a plucked harp note starts with a sharp knock. The nail slips off the string and the wooden board starts ringing so close together that either could explain a bright attack. If he guesses the times from the sound he is trying to explain, he could fit the wrong cause. He reads both event markers in a harp simulator, measures how its body responds to separate pushes and checks whether the recorded bridge inputs predict the actual board output. He sets aside a longer pull to test whether the same timing rule still works.
+
+### Implementation
+
+BridgeTransfer reads two event channels and convolves the two simultaneous PMS body drives with their independently measured responses from rest.
+
+[`string_ports.py`](../../src/submediant/string_ports.py)
+
+### Validation
+
+Require exact zero-based wood trigger and nail decay frames for 240 and 324 sample pulls at 48 kHz. Require relative L2 error below 1e-8 and delayed error above 1e-4 in both cases. Only the simulator clock and isolated board are qualified.
+
+**Control** — A one-frame delay must break waveform agreement even if the two event times coincide.
+
+## Locate the signal before correcting a guitar pickup
+
+Taloneth · [`taloneth_guitar_axes`](../../tests/fixtures/acceptance/stringports/guitar_ports.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to know whether a guitar sounds different because of the string or because of how its motion is heard. One simulation follows the wooden body where the strings pull on it. Another senses a moving section of string with a magnetic pickup. Treating those signals as interchangeable could lead him to change a good string to compensate for the wrong sensor. He tests both directions of a bridge push and checks which vibrations the pickup reinforces or cancels. The results tell him whether he can compare the two signals directly.
+
+### Implementation
+
+Use BridgeTransfer with measured Pajupilli forces and axis responses. Compare the native GuitarPhysicsCompiler with independent integration over the pluck and pickup.
+
+[`string_ports.py`](../../src/submediant/string_ports.py) · [`guitar_candidate.py`](../../src/submediant/guitar_candidate.py)
+
+### Validation
+
+Require immediate body response and relative errors under 1e-4 for reconstruction and 1e-5 for polarity. Keep eight signed gains per key within 1e-10 of quadrature and 128 positive electrical taps. Retain original responses within 1e-12. No common force scale is established.
+
+**Control** — Reverse the impulses and require cancellation. The wrong polarity or a shifted body kernel breaks the signed reconstruction.
 
 ## Join two pitches without a second pick
 
