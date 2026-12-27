@@ -1,0 +1,15 @@
+{
+  "id": "taloneth_force_patch",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Isolate the width of a hammer strike",
+  "description": "Taloneth is building a piano model and wants to know whether a wider felt hammer excites less high-frequency vibration. Changing the hammer can change both the force it delivers and the area it touches. Confusing those effects could lead him to adjust the felt when the model simply omits high notes of the vibrating string. He records one simulated force pulse and applies it over three widths, adding more vibration patterns until their combined energy settles. That lets him judge the width effect before the moving string can push back on the hammer.",
+  "implementation": "PatchWork integrates a measured force held over each frame against the frequencies and spatial weights of WirePatch. Compare all modes with an independent time-stepped calculation and spatial quadrature.",
+  "control": "A point load substituted at all widths must lose the contrast. Keep the original pulse fixed for both strings.",
+  "validation": "At 82 and 131 Hz require nine cases each, relative energy-vector error below 1e-9, total and upper work changes below 0.1% from 96 to 192 modes, and over 1 dB less work from 2 kHz up at 40 mm than at a point. This tests prescribed loading only.",
+  "sources": ["src/submediant/piano_ports.py", "src/submediant/felt_contact.py"],
+  "steps": [
+    {"do": "force_patch", "with": {"pitch": 82}, "expect": {"cases": {"eq": 9}, "error": {"lt": 1e-9}, "change": {"lt": 0.001}, "drop_db": {"gt": 1}}},
+    {"do": "force_patch", "with": {"pitch": 131}, "expect": {"cases": {"eq": 9}, "error": {"lt": 1e-9}, "change": {"lt": 0.001}, "drop_db": {"gt": 1}}}
+  ]
+}

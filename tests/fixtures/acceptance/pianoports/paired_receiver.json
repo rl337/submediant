@@ -1,0 +1,14 @@
+{
+  "id": "taloneth_paired_receiver",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish a moving piano bridge from microphone coloration",
+  "description": "Taloneth is comparing piano simulations. A brighter sound on one key might come from the bridge moving differently where the string meets the soundboard, or from the microphone emphasizing high frequencies. If he corrects the microphone for a difference coming from the instrument, other keys can sound worse. He applies the same short push at three bridge locations and measures the motion, the pressure reaching each microphone and its output at the same instants. He changes the microphone setting alone to see whether he can recover that change without attributing differences between keys to the microphone.",
+  "implementation": "PortTransfer splits phase-preserving Resonant Grand observations into bridge motion per force, pressure per local velocity and microphone output per pressure. Compare the final ratio against an independent one-pole shelf.",
+  "control": "Substituting the combined response for the microphone response must fail. The motion and pressure taps must stay unchanged as microphone treble varies.",
+  "validation": "Require 60 resolved observations, shelf error below 1e-4 in complex magnitude, reconstruction within 1e-10 relative, unchanged upstream taps and over 1 dB variation across keys in motion and neutral left output. This covers the isolated board with room disabled.",
+  "sources": ["src/submediant/piano_ports.py"],
+  "steps": [
+    {"do": "receiver_taps", "with": {}, "expect": {"bins": {"eq": 60}, "error": {"lt": 0.0001}, "product": {"lt": 1e-10}, "changed": {"eq": 0}, "motion_db": {"gt": 1}, "output_db": {"gt": 1}}}
+  ]
+}
