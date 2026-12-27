@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_sheet_cutoff",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep every audible mode when a head becomes thicker",
+  "description": "Taloneth is choosing how many vibrating patterns a percussion model needs to calculate. A thicker tensioned skin gains mass and can bring more modes below the cutoff, while a thicker bending plate gets stiffer and can move modes above it. A fixed list can silently drop part of a strike. He checks the mode selection before adding an amplitude envelope.",
+  "implementation": "Calculate each admissible pair of spatial indices below 45% of sample rate at two thicknesses and rates for tension, bending and combined restoring forces.",
+  "control": "Enumerate independently on 256, 512 and 1024 squares. Preserve the 2406 modes missed by the small reference extent and require agreement on its interior and both full reference sets.",
+  "validation": "Test twelve configurations with identical eligible index sets, relative frequency and limiting scale errors below 1e-10, and more retained modes at the higher rate.",
+  "sources": [
+    "src/submediant/head_waves.py"
+  ],
+  "steps": [
+    {
+      "do": "sheet_budget",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "mismatch": {
+          "eq": 0
+        },
+        "omitted": {
+          "eq": 2406
+        },
+        "frequency": {
+          "lt": 1e-10
+        },
+        "scaling": {
+          "lt": 1e-10
+        },
+        "growth": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

@@ -69,6 +69,10 @@ from submediant.bar_impact import BarImpactConfig
 from submediant.box_response import BoxResponseConfig
 from submediant.gong_motion import GongMotionConfig
 from submediant.bar_bending import BarBendingConfig
+from submediant.head_waves import HeadWaveConfig
+from submediant.cymbal_motion import CymbalMotionConfig
+from submediant.drum_drive import DrumDriveConfig
+from submediant.palm_motion import PalmMotionConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -128,6 +132,10 @@ from .impacts import ImpactsActions
 from .boxes import BoxesActions
 from .gongs import GongsActions
 from .bending import BendingActions
+from .headwaves import HeadwavesActions
+from .cymbals import CymbalsActions
+from .drives import DrivesActions
+from .palms import PalmsActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -208,6 +216,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        BoxResponseConfig,
                        GongMotionConfig,
                        BarBendingConfig,
+                       HeadWaveConfig,
+                       CymbalMotionConfig,
+                       DrumDriveConfig,
+                       PalmMotionConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -274,6 +286,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_boxes_actions_class(self): return BoxesActions
     def get_gongs_actions_class(self): return GongsActions
     def get_bending_actions_class(self): return BendingActions
+    def get_headwaves_actions_class(self): return HeadwavesActions
+    def get_cymbals_actions_class(self): return CymbalsActions
+    def get_drives_actions_class(self): return DrivesActions
+    def get_palms_actions_class(self): return PalmsActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -388,6 +404,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(BoxesActions, self.get_boxes_actions_class(), singleton=True)
         self.register(GongsActions, self.get_gongs_actions_class(), singleton=True)
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
+        self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
+        self.register(CymbalsActions, self.get_cymbals_actions_class(), singleton=True)
+        self.register(DrivesActions, self.get_drives_actions_class(), singleton=True)
+        self.register(PalmsActions, self.get_palms_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

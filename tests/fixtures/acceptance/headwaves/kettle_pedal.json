@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_kettle_pedal",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Follow a ringing timpani note through a pedal reversal",
+  "description": "Taloneth is modeling a timpanist who moves the pedal up and back while the drum is still sounding. Restarting a vibration when the note changes can create a false attack. He checks whether the motion carries through the turn before judging how the kettle changes the relative pitches of the upper modes.",
+  "implementation": "Advance four complex modes across a two-part linear pitch sweep. Compare circular membrane and prescribed kettle ratios with a separate low thump.",
+  "control": "Integrate pitch analytically and split the run seventeen samples before the pedal changes direction. Also restart every phase at the turn to expose the unwanted discontinuity.",
+  "validation": "Keep sample errors and partition differences below 1e-9. Require a reset error and both upper-mode contrasts above 0.1 with an unchanged fundamental.",
+  "sources": [
+    "src/submediant/head_waves.py"
+  ],
+  "steps": [
+    {
+      "do": "pedal_sweep",
+      "with": {},
+      "expect": {
+        "phase": {
+          "lt": 1e-09
+        },
+        "partition": {
+          "lt": 1e-09
+        },
+        "reset": {
+          "gt": 0.1
+        },
+        "upper": {
+          "gt": 0.1
+        },
+        "main": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

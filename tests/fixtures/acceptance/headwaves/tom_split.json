@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_tom_split",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish the causes of a tom\u2019s moving pitch",
+  "description": "Taloneth is tuning a two-headed drum. Uneven lug tension can separate two directions of vibration, the enclosed air can couple the heads, and a strong blow can stretch the skin until its pitch falls during decay. He needs to distinguish those effects before deciding whether to adjust the lugs, change the air load or change the strike.",
+  "implementation": "Resolve directional and piston frequencies at two added masses with and without tension contrast and cavity stiffness. Compare early and late upward crossings at two launch energies and two sample rates.",
+  "control": "Use exact linear poles and adaptive integration for the nonlinear in-phase motion. Suppress stretching without changing the launch energy or the damping rate.",
+  "validation": "Require pole errors below 1e-8 Hz, directional and cavity gaps above 5 and 10 Hz respectively when enabled, and pitch errors below 0.1 cent. Strong fall must exceed 5 cents and five times the weak fall, with linear fall below 0.02 cent.",
+  "sources": [
+    "src/submediant/head_waves.py"
+  ],
+  "steps": [
+    {
+      "do": "head_split",
+      "with": {},
+      "expect": {
+        "poles": {
+          "lt": 1e-08
+        },
+        "lug_gap": {
+          "gt": 5
+        },
+        "air_gap": {
+          "gt": 10
+        },
+        "error_cents": {
+          "lt": 0.1
+        },
+        "strong": {
+          "gt": 5
+        },
+        "ratio": {
+          "gt": 5
+        },
+        "linear": {
+          "lt": 0.02
+        }
+      }
+    }
+  ]
+}

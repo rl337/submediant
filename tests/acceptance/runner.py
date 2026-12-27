@@ -120,6 +120,14 @@ from . import gongs
 from .gongs import GongsActions
 from . import bending
 from .bending import BendingActions
+from . import headwaves
+from .headwaves import HeadwavesActions
+from . import cymbals
+from .cymbals import CymbalsActions
+from . import drives
+from .drives import DrivesActions
+from . import palms
+from .palms import PalmsActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -235,6 +243,10 @@ class Runner:
                  boxes_actions: BoxesActions,
                  gongs_actions: GongsActions,
                  bending_actions: BendingActions,
+                 headwaves_actions: HeadwavesActions,
+                 cymbals_actions: CymbalsActions,
+                 drives_actions: DrivesActions,
+                 palms_actions: PalmsActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -319,6 +331,10 @@ class Runner:
                         (boxes_actions, boxes.OBSERVATIONS),
                         (gongs_actions, gongs.OBSERVATIONS),
                         (bending_actions, bending.OBSERVATIONS),
+                        (headwaves_actions, headwaves.OBSERVATIONS),
+                        (cymbals_actions, cymbals.OBSERVATIONS),
+                        (drives_actions, drives.OBSERVATIONS),
+                        (palms_actions, palms.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

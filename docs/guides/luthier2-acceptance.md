@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 409 stages. New claims account for 137 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 426 stages. New claims account for 154 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -1388,6 +1388,86 @@ Require eight cases with peak force error under 0.001 N, relative energy drift u
 
 **Control** — Use exact circular motion on either side of the clearance crossing. Disengage contact at each height without changing the requested pitch step. Count returns to contact after release.
 
+## Preserve the changing balance of ring and wash during a choke
+
+Taloneth · [`taloneth_crash_pressure`](../../tests/fixtures/acceptance/cymbals/crash_pressure.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is matching a cymbal whose clear ringing tones and diffuse wash fade at different rates when a drummer grabs the edge. If he uses one pressure curve for both, the overall level can drop while too much wash remains. He checks a grip pressure held out of the initial comparison before accepting the two decay curves.
+
+### Implementation
+
+Apply separate per-sample gains to the ringing and wash channels of an unchoked Los Platos crash. Compare signed samples during and after a 32-tick pressure pulse.
+
+[`cymbal_motion.py`](../../src/submediant/cymbal_motion.py)
+
+### Validation
+
+Require four pressure cases and worst relative channel errors below 0.2%. Using the modal gain alone must miss the held wash by over 5%.
+
+**Control** — Use the original standalone engine at pressures 0.2, 0.5 and 0.9, then test 0.76. Apply the modal gain to the wash as a negative control on the held pressure. Compare before final mixing.
+
+## Choose a clock for brief stylus, rim and felt impacts
+
+Taloneth · [`taloneth_impact_clock`](../../tests/fixtures/acceptance/cymbals/impact_clock.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing the impacts that excite a cymbal rim, a record stylus and a felt hammer. A stylus can finish its collision in little more than an audio sample. Missing the force peak could make an integration error sound like a softer material. He checks how many internal steps each contact needs before trusting the resulting force.
+
+### Implementation
+
+Launch each reduced mass at its specified speed against a stationary surface and integrate the unilateral contact at 2, 8, 32 and 128 steps per 48 kHz frame.
+
+[`cymbal_motion.py`](../../src/submediant/cymbal_motion.py) · [`felt_contact.py`](../../src/submediant/felt_contact.py)
+
+### Validation
+
+For all three impacts at the finest rate require relative impulse error below 1%, peak error below 2%, duration error at most two internal steps and no tension at any rate. Require at least one coarse peak miss above 2%.
+
+**Control** — Compare force peak, impulse and first separation with an adaptive integration. Keep the unresolved coarse peak as a control. The stylus experiment excludes the arm and tracking preload.
+
+## Separate a traveling cymbal grip from a common release
+
+Taloneth · [`taloneth_moving_grip`](../../tests/fixtures/acceptance/cymbals/moving_grip.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing a drummer sliding a hand over a ringing cymbal with a simple fade. A fade can match the remaining energy while leaving the wrong pitches audible. He checks which vibrations survive the moving grip after different strike widths and positions so he can decide when to keep the hand motion in the model.
+
+### Implementation
+
+Average four radial shapes over tip, shoulder, brush and mallet footprints at the bell, bow and edge. Integrate local squared motion under a grip moving outward for 80 ms.
+
+[`cymbal_motion.py`](../../src/submediant/cymbal_motion.py)
+
+### Validation
+
+Require 12 cases with absolute amplitude error under 1e-6 and additional decay rates spanning over one per second. Keep the energy mismatch below 1e-10 relative while the common fade misses the final modal vector by over 1%.
+
+**Control** — Use continuous quadrature for signed amplitudes and fit a common release to the final modal energy of each strike. Exclude residual noise.
+
+## Track how the hi-hat opens after a tilted landing
+
+Taloneth · [`taloneth_seat_arc`](../../tests/fixtures/acceptance/cymbals/seat_arc.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is modeling a drummer closing and reopening the hi-hat with the foot alone. A tilted seat brings one rim into contact before the other side. Air escaping between the plates can change the force at the foot without changing which parts touch on the same prescribed path. He needs to distinguish those effects before adjusting the pedal response.
+
+### Implementation
+
+Move the upper rim at 0.13 m/s in both directions. At 1024 points around the edge measure the touching fraction and integrate the signed force during opening.
+
+[`cymbal_motion.py`](../../src/submediant/cymbal_motion.py)
+
+### Validation
+
+Keep arc error below 0.003 of circumference and relative impulse error below 0.1%. Removing wobble must change the arc by over 0.05 at some point. Removing air must preserve the arc and change impulse by over 1%.
+
+**Control** — Compare the contact arc with circular geometry and the opening impulse with 16384 sectors. Remove wobble and squeeze pressure separately while retaining the center trajectory.
+
 ## Refine piano energy calculations without moving a pedal or a finger
 
 Taloneth · [`taloneth_damper_refinement`](../../tests/fixtures/acceptance/damper/damper_refinement.json) · [RE08 — Check energy at a finer clock](../inspiration/luthier2-keyboard.md#replay) · `luthier2_keyboard_study_refine`
@@ -1487,6 +1567,106 @@ DispersionMeter measures phase and group delay on the first 64 bins of 512-sampl
 Across nine cases require identical masks, absolute phase and delay errors within 1e−10 rad and 1e−12 s and maximum magnitude mismatch below 1e−10. Delay spread must stay below 1e−8 s for the delayed impulse and above 80 µs for both allpasses. This is a synthetic timing check, independent of perception.
 
 **Control** — Check pinned diff-apf phase and derived delays against analytical transfer functions within 1e−9 rad and 1e−6 s. Require missing phase at echo bins 16 and 48. Directly differencing unmasked phase must miss by over 100 µs for every echo.
+
+## Predict a kick drum tail at a new excitation duration
+
+Taloneth · [`taloneth_kick_filter`](../../tests/fixtures/acceptance/drives/kick_filter.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is matching an electronic kick drum whose oscillator rings after a short electrical pulse. A model that gets the initial click right can still have the wrong decay. He changes how long the pulse lasts without adjusting the resonance so he can check whether the filter predicts the ringing on a setting he has kept aside.
+
+### Implementation
+
+Drive a stationary 160 Hz linear kick filter with equal-area rectangular and triangular pulses lasting one and three milliseconds, then two milliseconds. Measure the signed output and the tail after ten milliseconds.
+
+[`drum_drive.py`](../../src/submediant/drum_drive.py)
+
+### Validation
+
+Require each full trace and tail within 1% relative error and both substituted pulses to miss by over 10%.
+
+**Control** — Compare six captures from the isolated ChowKick linear kernel. Substitute the one millisecond input for the withheld two millisecond case separately for each pulse shape.
+
+## Separate apparent attack pitch from a changing kick resonance
+
+Taloneth · [`taloneth_kick_glide`](../../tests/fixtures/acceptance/drives/kick_glide.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a pitch drop at the front of a kick sound. The first loud peak includes the excitation itself, so moving that peak can look like the drumhead changed tension. He checks a filter with fixed tuning to learn whether the attack alone can account for that impression before using it to set a physical tension curve.
+
+### Implementation
+
+At a fixed 160 Hz setting, time the interval from the pulse maximum in the output to the next positive crest. Compare that early estimate to late crest spacing between 20 and 95 milliseconds.
+
+[`drum_drive.py`](../../src/submediant/drum_drive.py)
+
+### Validation
+
+Require early lags within one sample and late frequencies within 0.5 Hz of the host. Require over 3 Hz early separation but less than 0.5 Hz late separation at two milliseconds.
+
+**Control** — Repeat the six rectangular and triangular cases against the isolated ChowKick linear kernel. Compare both shapes at the same two millisecond duration.
+
+## Tell a buried beater from a damped kick drum
+
+Taloneth · [`taloneth_kick_hold`](../../tests/fixtures/acceptance/drives/kick_hold.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is trying to explain why a kick drum sounds shorter when the player keeps the pedal down. The beater can repeatedly touch the head, while an air vent or a pillow also changes how quickly the drum dies away. He keeps the entry speed fixed so he can identify which changes come from the foot and which come from the drum setup.
+
+### Implementation
+
+Cross two pedal rest positions with open and closed vent and two batter loss settings at one metre per second. Count positive contact runs and measure contact fraction and early-to-late speed changes on both heads.
+
+[`drum_drive.py`](../../src/submediant/drum_drive.py) · [`percussion_transfer.py`](../../src/submediant/percussion_transfer.py)
+
+### Validation
+
+Require exact impact counts, duty error below 0.002 and level errors below 0.05 dB. Require more contacts and higher duty under restraint, and a change over 0.1 dB for each setup control.
+
+**Control** — Compare all eight cases to an independent adaptive integration. Vary vent area and pillow loss one at a time and compare buried and released contact at each setting.
+
+## Check whether a longer rim stroke leaves energy in the drum
+
+Taloneth · [`taloneth_rim_budget`](../../tests/fixtures/acceptance/drives/rim_budget.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing a short cross-stick hit with a longer brush stroke. Applying the same impulse to a vibrating rim can push it forward and then resist its return. He wants to know how much work actually remains before using a recorded response to set the loudness. The longer rim pulse leaves much less than he predicted, so he keeps that counterexample visible.
+
+### Implementation
+
+Apply equal-impulse one and eight millisecond half-sines separately at rim and shell ports of a coupled pair. Integrate the signed work of each applied force.
+
+[`bridge_loading.py`](../../src/submediant/bridge_loading.py) · [`drum_drive.py`](../../src/submediant/drum_drive.py)
+
+### Validation
+
+Require agreement within one microjoule and zero undriven work. Require the long rim pulse below one microjoule in both calculations, all other driven cases above it, and a duration contrast over 10%.
+
+**Control** — Compare against independent adaptive integration and keep the undriven port silent in external work. Preserve the missed one microjoule minimum on the eight millisecond rim pulse.
+
+## Separate wire tension from snare strike strength
+
+Taloneth · [`taloneth_snare_tension`](../../tests/fixtures/acceptance/drives/snare_tension.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a snare that responds differently to a soft ghost note and a firm accent. Turning up the wire noise would not tell him whether the wire spends more time touching the head or whether it takes energy away from the head. He repeats each stroke at two wire tensions and checks the motion before adding sound effects.
+
+### Implementation
+
+Use head speeds of 0.15 and 0.9 metres per second with wire modes at 230 and 350 Hz. Measure contact duty and the head speed change between the first and last ten milliseconds.
+
+[`percussion_transfer.py`](../../src/submediant/percussion_transfer.py)
+
+### Validation
+
+Require duty error below 0.002 and level error below 0.05 dB. Require positive connected and zero disconnected duty, a tension contrast over 0.005 duty and 0.05 dB, and a wire removal contrast over 0.01 dB.
+
+**Control** — Compare the centered difference solver against independent adaptive motion and remove the wire spring on both strikes.
 
 ## Check whether smoothing the pressure rise helps a flute entrance
 
@@ -3328,6 +3508,86 @@ Require relative changes in reference duration and impulse below 1e−6 and elas
 
 **Control** — Use gap divided by closing speed for first contact. Integrate relative compression with reduced mass using DOP853 at 20 and 10 µs maximum steps. Check both impulses against twice reduced mass times closing speed. The lower rim changes direction at fixed upper speed. An injected solver ignoring lower speed must fail in test_hats.
 
+## Separate a coarse grid’s tuning error from real air loading
+
+Taloneth · [`taloneth_air_mesh`](../../tests/fixtures/acceptance/headwaves/air_mesh.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is evaluating why a simulated striking surface sounds low. Coarse spatial sampling slows short waves, while moving air adds inertia even to a well-resolved plate. He needs to measure each effect independently so he can choose a grid without tuning away a physical change.
+
+### Implementation
+
+Refine a rectangular membrane at a fixed wave speed and compare three modes with the continuum. Separately add a fluid half-space on each face of a plate of the same dimensions.
+
+[`head_waves.py`](../../src/submediant/head_waves.py) · [`loop_phase.py`](../../src/submediant/loop_phase.py)
+
+### Validation
+
+Require stencil disagreement below 1e-6 Hz, more than 90% reduction of the worst continuum error, plate agreement within 1e-6 relative and a fundamental drop above 1%.
+
+**Control** — Compare the mesh relation with a direct nodal update and the added mass with a numerical integral of fluid kinetic energy. Keep edge supports fixed.
+
+## Follow a ringing timpani note through a pedal reversal
+
+Taloneth · [`taloneth_kettle_pedal`](../../tests/fixtures/acceptance/headwaves/kettle_pedal.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is modeling a timpanist who moves the pedal up and back while the drum is still sounding. Restarting a vibration when the note changes can create a false attack. He checks whether the motion carries through the turn before judging how the kettle changes the relative pitches of the upper modes.
+
+### Implementation
+
+Advance four complex modes across a two-part linear pitch sweep. Compare circular membrane and prescribed kettle ratios with a separate low thump.
+
+[`head_waves.py`](../../src/submediant/head_waves.py)
+
+### Validation
+
+Keep sample errors and partition differences below 1e-9. Require a reset error and both upper-mode contrasts above 0.1 with an unchanged fundamental.
+
+**Control** — Integrate pitch analytically and split the run seventeen samples before the pedal changes direction. Also restart every phase at the turn to expose the unwanted discontinuity.
+
+## Keep every audible mode when a head becomes thicker
+
+Taloneth · [`taloneth_sheet_cutoff`](../../tests/fixtures/acceptance/headwaves/sheet_cutoff.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is choosing how many vibrating patterns a percussion model needs to calculate. A thicker tensioned skin gains mass and can bring more modes below the cutoff, while a thicker bending plate gets stiffer and can move modes above it. A fixed list can silently drop part of a strike. He checks the mode selection before adding an amplitude envelope.
+
+### Implementation
+
+Calculate each admissible pair of spatial indices below 45% of sample rate at two thicknesses and rates for tension, bending and combined restoring forces.
+
+[`head_waves.py`](../../src/submediant/head_waves.py)
+
+### Validation
+
+Test twelve configurations with identical eligible index sets, relative frequency and limiting scale errors below 1e-10, and more retained modes at the higher rate.
+
+**Control** — Enumerate independently on 256, 512 and 1024 squares. Preserve the 2406 modes missed by the small reference extent and require agreement on its interior and both full reference sets.
+
+## Distinguish the causes of a tom’s moving pitch
+
+Taloneth · [`taloneth_tom_split`](../../tests/fixtures/acceptance/headwaves/tom_split.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is tuning a two-headed drum. Uneven lug tension can separate two directions of vibration, the enclosed air can couple the heads, and a strong blow can stretch the skin until its pitch falls during decay. He needs to distinguish those effects before deciding whether to adjust the lugs, change the air load or change the strike.
+
+### Implementation
+
+Resolve directional and piston frequencies at two added masses with and without tension contrast and cavity stiffness. Compare early and late upward crossings at two launch energies and two sample rates.
+
+[`head_waves.py`](../../src/submediant/head_waves.py)
+
+### Validation
+
+Require pole errors below 1e-8 Hz, directional and cavity gaps above 5 and 10 Hz respectively when enabled, and pitch errors below 0.1 cent. Strong fall must exceed 5 cents and five times the weak fall, with linear fall below 0.02 cent.
+
+**Control** — Use exact linear poles and adaptive integration for the nonlinear in-phase motion. Suppress stretching without changing the launch energy or the damping rate.
+
 ## Explain a false start in a breathy flute note
 
 Taloneth · [`taloneth_breath_interference`](../../tests/fixtures/acceptance/hiss/breath_interference.json) · [XA21 — Explain a noisy onset](../inspiration/luthier2-residual.md) · `luthier2_residual`
@@ -4547,6 +4807,86 @@ ModalSeparation.fit estimates the residues of two supplied conjugate pole pairs 
 Require all four peak errors at most 1 Hz and each absolute complex residue error at most 1e−8 in normalized units. Both mode frequencies and damping are given. This cannot verify identification of unknown poles.
 
 **Control** — Compare the peak frequency of each isolated contribution and its complex residue, the coefficient of the positive-frequency pole, with Frédéric Ablitzer’s PeakPickingTools results. Hold out the 24 Hz spacing.
+
+## Balance work under a finger at the drum rim
+
+Taloneth · [`taloneth_contact_power`](../../tests/fixtures/acceptance/palms/contact_power.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is placing a finger near the edge of a simulated drum. The contact lies between grid points and some corners of the surrounding square fall outside the skin. If the model estimates finger velocity from neighboring points but sends back only part of the force, it can invent or lose energy. He wants the finger and the head to agree about the power transferred during each touch.
+
+### Implementation
+
+Compute bilinear weights, assign missing shares to their nearest active corners and use the same weights to read velocity and return force. Test both force directions, four support patterns and every unit velocity.
+
+[`palm_motion.py`](../../src/submediant/palm_motion.py)
+
+### Validation
+
+Require 32 probes, reads within 1e-7 m/s, force and power imbalance below 1e-12 N and W and no inactive force. The incomplete control must lose over 0.1 N and the connected control must spread over 1.1 N for one newton applied.
+
+**Control** — Use measured Tao corner reads and compare isolated corner writes with force spread on a connected lattice. Keep missing corners unloaded.
+
+## Separate a bright hand strike from receiver coloration
+
+Taloneth · [`taloneth_gesture_filter`](../../tests/fixtures/acceptance/palms/gesture_filter.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing a sharp slap with a longer hand stroke. A drum instrument can change both the force on the skin and the filtering of its output when a player selects a gesture. He needs to know which change accounts for the brighter sound before altering the simulated contact.
+
+### Implementation
+
+Cross two pulse durations at equal impulse with two independent receiver responses. Compare dry velocity and filtered observations from two ringing modes for 1024 samples.
+
+[`palm_motion.py`](../../src/submediant/palm_motion.py)
+
+### Validation
+
+Require four paths with dry and filtered errors below 1e-8 relative. Changing the force must alter dry motion by over 10% and the filter must alter short-strike output by over 1%. Dry motion must be identical under a filter change.
+
+**Control** — Use analytical impulse convolution and compare signed responses. Change the filter while keeping the drive fixed, then change the drive with the filter fixed.
+
+## Follow a drum strike between grid points
+
+Taloneth · [`taloneth_grid_strike`](../../tests/fixtures/acceptance/palms/grid_strike.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a virtual drum to respond smoothly as a player moves the strike across the head. Rounding each strike to one grid point can make the response jump, while spreading the force too narrowly can change the motion everywhere. He compares every node of a vibrating lattice to identify which force pattern reproduces the reference.
+
+### Implementation
+
+Run a seven by six free lattice at one exact node and two intermediate positions. Apply an interpolated unit force with the reference neighbor footprint. Track 128 ticks of signed displacement.
+
+[`palm_motion.py`](../../src/submediant/palm_motion.py)
+
+### Validation
+
+For all three strikes require relative motion error below 0.001. Omitting the footprint must cost over 10% and rounding the last strike over 1%.
+
+**Control** — Use the original Tao force and motion updates. Keep the last location aside, then round it deliberately. Remove neighbor spreading separately on every strike.
+
+## Distinguish palm orientation from damping after lift
+
+Taloneth · [`taloneth_palm_angle`](../../tests/fixtures/acceptance/palms/palm_angle.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing two hand drum strokes that sound different even though the player covers the same area for the same time. A turned palm can suppress motion along one direction more strongly than another. He checks whether that changes the energy left in each vibration when the hand lifts, without accidentally leaving extra damping on the drum.
+
+### Implementation
+
+Rotate an elliptical contact through zero, 45 and 90 degrees over two equal-frequency angular modes. Hold for 50 ms and measure energy at lift and the envelope over the next 50 ms.
+
+[`palm_motion.py`](../../src/submediant/palm_motion.py)
+
+### Validation
+
+Require the first mode’s energy share to change by over 30 percentage points, diagonal imbalance below 0.001 and round imbalance below 1e-8. Keep relative energy error below 1e-6 and released loss within 1e-6 per second of 3 per second.
+
+**Control** — Compare with independent principal-axis oscillators and a round palm of equal area. Use the same initial velocities and intrinsic decay throughout.
 
 ## Detect wrong decay even after fitting residual noise
 

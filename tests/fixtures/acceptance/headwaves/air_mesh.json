@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_air_mesh",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate a coarse grid\u2019s tuning error from real air loading",
+  "description": "Taloneth is evaluating why a simulated striking surface sounds low. Coarse spatial sampling slows short waves, while moving air adds inertia even to a well-resolved plate. He needs to measure each effect independently so he can choose a grid without tuning away a physical change.",
+  "implementation": "Refine a rectangular membrane at a fixed wave speed and compare three modes with the continuum. Separately add a fluid half-space on each face of a plate of the same dimensions.",
+  "control": "Compare the mesh relation with a direct nodal update and the added mass with a numerical integral of fluid kinetic energy. Keep edge supports fixed.",
+  "validation": "Require stencil disagreement below 1e-6 Hz, more than 90% reduction of the worst continuum error, plate agreement within 1e-6 relative and a fundamental drop above 1%.",
+  "sources": [
+    "src/submediant/head_waves.py",
+    "src/submediant/loop_phase.py"
+  ],
+  "steps": [
+    {
+      "do": "head_grid",
+      "with": {},
+      "expect": {
+        "stencil": {
+          "lt": 1e-06
+        },
+        "ratio": {
+          "lt": 0.1
+        },
+        "plate": {
+          "lt": 1e-06
+        },
+        "shift": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}
