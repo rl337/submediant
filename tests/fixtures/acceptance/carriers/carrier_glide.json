@@ -1,0 +1,24 @@
+{
+  "id": "taloneth_carrier_glide",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether a falling drum peak means the pitch changed",
+  "description": "Taloneth hears a synthesized drum settle after the attack and wants to know whether to adjust how the skin stretches. Changing the tone color can move the strongest frequency even when the underlying vibration stays in tune. He compares a deliberate pitch slide with a steady oscillator whose phase modulation fades, using the recorded oscillator motion to decide whether the strongest frequency alone justifies changing the skin model.",
+  "implementation": "Use the injected PhaseReadout and RingingModes to record complex motion and phase offsets through both transitions. Resolve the carrier from adjacent corrected samples and compare the strongest bins at each end.",
+  "validation": "At 24 and 48 kHz require both drops above 90 Hz, agreement and dry drift within one 10 Hz bin, absolute sine error below 1e-8 and carrier error below 1e-6 Hz. Recovery requires phase telemetry and makes no claim about blind inference from a recording.",
+  "control": "Integrate each ideal pitch ramp analytically, compare every interval to its programmed mean frequency and hold an unmodulated tone steady. Ignoring the phase offset must fail.",
+  "sources": ["src/submediant/head_waves.py"],
+  "steps": [
+    {
+      "do": "resolve_carrier",
+      "with": {},
+      "expect": {
+        "drop": {"gt": 90},
+        "mismatch": {"lt": 10},
+        "wave": {"lt": 1e-8},
+        "hz": {"lt": 1e-6},
+        "dry": {"lt": 10}
+      }
+    }
+  ]
+}

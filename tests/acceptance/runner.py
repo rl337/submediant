@@ -121,7 +121,9 @@ from .gongs import GongsActions
 from . import bending
 from .bending import BendingActions
 from . import headwaves
+from . import carriers
 from .headwaves import HeadwavesActions
+from .carriers import CarriersActions
 from . import cymbals
 from .cymbals import CymbalsActions
 from . import drives
@@ -244,6 +246,7 @@ class Runner:
                  gongs_actions: GongsActions,
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
+                 carriers_actions: CarriersActions,
                  cymbals_actions: CymbalsActions,
                  drives_actions: DrivesActions,
                  palms_actions: PalmsActions,
@@ -332,6 +335,7 @@ class Runner:
                         (gongs_actions, gongs.OBSERVATIONS),
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
+                        (carriers_actions, carriers.OBSERVATIONS),
                         (cymbals_actions, cymbals.OBSERVATIONS),
                         (drives_actions, drives.OBSERVATIONS),
                         (palms_actions, palms.OBSERVATIONS),

@@ -123,7 +123,36 @@ class SurfaceSpectrum:
         return result
 
 
+class PhaseReadout:
+    """Observe complex motion through a known, time-varying phase offset."""
+
+    def __init__(self, modes: RingingModes):
+        self.modes = modes
+
+    def observe(self, carrier_hz, modulator_hz, depth_rad, rate_hz: int):
+        """Frequencies are sampled at edges, depth at the left of each interval."""
+        carrier, modulator, depth = (np.asarray(a, float)
+                                     for a in (carrier_hz, modulator_hz, depth_rad))
+        require(carrier.ndim == 1 and carrier.shape == modulator.shape
+                and depth.shape == (carrier.size-1,) and np.isfinite(depth).all(),
+                'Unaligned phase controls')
+        motion, _ = self.modes.advance([1, 1], np.column_stack((carrier, modulator)), rate_hz)
+        offset = depth*motion[:, 1].imag
+        return motion[:, 0]*np.exp(1j*offset), offset
+
+    def frequency(self, observed, offset_rad, rate_hz: int):
+        """Recover interval Hz with known offsets and sub-Nyquist carrier."""
+        integer(rate_hz, 1, 768000, 'phase clock')
+        signal, offset = np.asarray(observed, complex), np.asarray(offset_rad, float)
+        require(signal.ndim == 1 and signal.size >= 2 and signal.shape == offset.shape
+                and np.isfinite(signal).all() and signal.all() and np.isfinite(offset).all(),
+                'Expected nonzero complex samples and aligned phase offsets')
+        dry = signal*np.exp(-1j*offset)
+        return np.angle(dry[1:]*dry[:-1].conj())*(rate_hz/(2*pi))
+
+
 class HeadWaveConfig(Config):
+    def get_phase_readout_class(self): return PhaseReadout
     def get_head_response_class(self): return HeadResponse
     def get_ringing_modes_class(self): return RingingModes
     def get_surface_spectrum_class(self): return SurfaceSpectrum
@@ -133,3 +162,4 @@ class HeadWaveConfig(Config):
         self.register(HeadResponse, self.get_head_response_class(), singleton=True)
         self.register(RingingModes, self.get_ringing_modes_class(), singleton=True)
         self.register(SurfaceSpectrum, self.get_surface_spectrum_class(), singleton=True)
+        self.register(PhaseReadout, self.get_phase_readout_class(), singleton=True)

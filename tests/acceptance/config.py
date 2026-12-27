@@ -133,6 +133,7 @@ from .boxes import BoxesActions
 from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
+from .carriers import CarriersActions
 from .cymbals import CymbalsActions
 from .drives import DrivesActions
 from .palms import PalmsActions
@@ -287,6 +288,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_gongs_actions_class(self): return GongsActions
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
+    def get_carriers_actions_class(self): return CarriersActions
     def get_cymbals_actions_class(self): return CymbalsActions
     def get_drives_actions_class(self): return DrivesActions
     def get_palms_actions_class(self): return PalmsActions
@@ -405,6 +407,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(GongsActions, self.get_gongs_actions_class(), singleton=True)
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
+        self.register(CarriersActions, self.get_carriers_actions_class(), singleton=True)
         self.register(CymbalsActions, self.get_cymbals_actions_class(), singleton=True)
         self.register(DrivesActions, self.get_drives_actions_class(), singleton=True)
         self.register(PalmsActions, self.get_palms_actions_class(), singleton=True)
