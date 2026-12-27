@@ -1,0 +1,15 @@
+{
+  "id": "taloneth_angular_field",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Predict pressure in a missing microphone sector",
+  "description": "Taloneth is deciding whether a ring of missing microphones could hide the direction in which an instrument projects most strongly. A microphone measures both strength and the timing of each pressure wave. Filling the gap with an average can erase directional changes, even when every microphone heard the same note. He starts with a known simulated field, hides a whole region and uses only the remaining microphones to predict the complex pressure there. Comparing with the hidden answers tells him whether the method preserves phase well enough to try on a documented array.",
+  "implementation": "AngularField fits a quadratic angular expansion at a single frequency from 22 directions on a unit sphere and predicts the remaining ten.",
+  "control": "A constant pressure fitted to the visible sector must miss by over 10%. Discarding phase in the fitted estimates must also fail.",
+  "validation": "At both held sectors require relative complex L2 below 1e-10 for a synthetic second-order field. This establishes no actual instrument directivity.",
+  "sources": ["src/submediant/array_ports.py"],
+  "steps": [
+    {"do": "angular_sector", "with": {"axis": 0}, "expect": {"held": {"eq": 10}, "relative": {"lt": 1e-10}, "constant": {"gt": 0.1}}},
+    {"do": "angular_sector", "with": {"axis": 2}, "expect": {"held": {"eq": 10}, "relative": {"lt": 1e-10}, "constant": {"gt": 0.1}}}
+  ]
+}

@@ -2,6 +2,7 @@
 from itertools import product
 
 import numpy as np
+from submediant.array_ports import AngularField, StrikePower
 
 
 def sector(axis):
@@ -29,3 +30,26 @@ def strike(frame):
             signals[i, start:start+len(wave)] = gain*wave
     signals[1] = 50000*np.diff(signals[1], prepend=0.)
     return signals, 20*np.log10(ratios)
+
+
+OBSERVATIONS = {'angular_sector': ('held', 'relative', 'constant'),
+                'window_ratios': ('landmark', 'error_db', 'proxy_db')}
+
+
+class ArrayportsActions:
+    def __init__(self, field: AngularField, powers: StrikePower):
+        self.field, self.powers = field, powers
+
+    def angular_sector(self, axis: int):
+        points, p, test = sector(axis)
+        fit = self.field.predict(points[~test], p[~test], points[test])
+        scale = np.linalg.norm(p[test])
+        return dict(held=int(test.sum()), relative=np.linalg.norm(fit-p[test])/scale,
+                    constant=np.linalg.norm(p[test]-p[~test].mean())/scale)
+
+    def window_ratios(self, frame: int):
+        signals, truth = strike(frame)
+        result = self.powers.measure(*signals, 50000, 500, 1000)
+        ratios = np.array([result.velocity_db, result.left_db, result.right_db])
+        return dict(landmark=result.frame, error_db=max(abs(ratios-truth)),
+                    proxy_db=min(abs(truth[1:]-truth[0])))

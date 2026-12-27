@@ -1,0 +1,15 @@
+{
+  "id": "taloneth_strike_power",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep piano motion and both ears on one strike clock",
+  "description": "Taloneth wants to know whether the fading sound at a pianist’s ears follows the vibration of the piano board. The board sensor measures acceleration and the microphones measure air pressure, which arrives later and can decay differently at each ear. Starting each channel at its own loudest sample would move the comparison windows. He uses a simulated key force peak as the common start and checks the change in power from the attack to a later window against known values. That tells him whether he can distinguish fading motion from a change in sound radiation.",
+  "implementation": "StrikePower integrates interval-average acceleration from rest and measures velocity and two pressure ratios at a common force landmark with 500-frame windows separated by 1000 frames.",
+  "control": "Predicting either ear from velocity alone misses by over 1 dB. Substituting that prediction for an observed channel must fail.",
+  "validation": "Require exact peak indices and all three late-to-attack ratios within 1e-9 dB on two synchronized synthetic strikes at 50 kHz. No recorded sessions are used.",
+  "sources": ["src/submediant/array_ports.py"],
+  "steps": [
+    {"do": "window_ratios", "with": {"frame": 100}, "expect": {"landmark": {"eq": 100}, "error_db": {"lt": 1e-9}, "proxy_db": {"gt": 1}}},
+    {"do": "window_ratios", "with": {"frame": 250}, "expect": {"landmark": {"eq": 250}, "error_db": {"lt": 1e-9}, "proxy_db": {"gt": 1}}}
+  ]
+}

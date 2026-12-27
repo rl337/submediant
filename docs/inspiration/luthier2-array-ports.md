@@ -38,3 +38,31 @@ and 250 frames. Require signed ratio errors below 1e−9 dB and exact
 landmarks, and over 1 dB error for a learner that uses only velocity
 to predict both ears. Reject tied landmarks and missing support. No
 calibration drift, arbitrary sensor offset or unobserved initial motion.
+
+## Verdicts
+
+**P83a numerical control verified** · `taloneth_angular_field`.
+The [generator](https://github.com/rl337/submediant/blob/05f25dd/tests/acceptance/arrayports.py)
+defines the complex pressure analytically. At the 22 visible directions
+[AngularField](../../src/submediant/array_ports.py) fits the constant,
+three Cartesian components and five independent quadratic terms by
+least squares. The x and z caps each held ten points. The respective
+constant errors .412708 and .607709 fell below 1.2e−15 with the fit.
+Dropping phase fails. This checks exact recovery inside the assumed
+basis. Higher angular orders and measurement noise remain untested.
+
+**P87a numerical control verified** · `taloneth_strike_power`.
+[StrikePower](../../src/submediant/array_ports.py) recovered frames
+100 and 250 and the prescribed signed decays within 1.78e−15 dB. With
+earliest to latest channels ordered velocity, left, right, differences
+in dB from the attack were (−6.021, −12.041, −2.499) and
+(−10.458, −4.437, −.915). Predicting each ear from velocity missed by
+at least 3.521 and 6.020 dB respectively. The synthetic drive and
+each synchronized response use a common sample clock. Integration
+requires calibrated acceleration, known initial velocity and bias
+control before application to a measured trace.
+
+Replay `PYTHONPATH=src:tests python -m unittest test_array_ports` for
+both stages, injected substitutions, missing tail, tied landmarks,
+permutation and rank failure. [Empirical eligibility](luthier2-piano-eligibility.md)
+remains open for both questions.
