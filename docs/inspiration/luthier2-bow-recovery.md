@@ -30,3 +30,25 @@ preserve first-stroke work and terminal heat within 1e-12, predict each
 restart within 0.0002 N and one frame, and reduce both RMS errors by
 at least 80%. Missing slip by 1000 frames rejects the case. No physical
 rosin calibration or inference about sustained tone.
+
+## Before the intervention
+
+[Reversal and spatial controls](../../tests/acceptance/recovery.py)
+use the existing BowSessions injector. For gains 0.012, 1 and 2.1,
+unprotected Newton took no more than 32 iterations in all 83 cases per
+gain. Its peak residuals were 2.32e-10, 7.67e-8 and 4.59e-8 m/s.
+The 32-step cap is our safety stop. Upstream logs after 10000 iterations
+and continues. Bisection uses absolute tolerance 1e-14 m/s.
+
+At 24 kHz, submediant.rosin-contact-v1 accumulated 0.06231828676649161 J
+of external work and 0.21904240987392545 normalized heat. Unload resets
+bristle displacement. The two finite volume grids agreed within the gates.
+
+| Rest ms | Single rate N | Single rate frame | Spatial N | Spatial frame |
+|---:|---:|---:|---:|---:|
+| 1 | 0.62117170 | 65 | 0.62498679 | 66 |
+| 4 | 0.62278401 | 65 | 0.62944625 | 67 |
+| 16 | 0.62901380 | 67 | 0.63869942 | 70 |
+| 64 | 0.64989897 | 73 | 0.65849522 | 76 |
+| 256 | 0.68895831 | 89 | 0.69101118 | 90 |
+| 1024 | 0.69998124 | 96 | 0.69998479 | 96 |
