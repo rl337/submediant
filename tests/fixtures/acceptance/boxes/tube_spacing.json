@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_tube_spacing",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check a pitch estimator before labeling tubular bells",
+  "description": "Taloneth wants to label recorded tubular bells by the note the listener hears. A long tube can vibrate at a low frequency far below that note. Several higher frequencies can suggest the missing pitch through their spacing. He first checks whether the estimator can recover known pitches in artificial spectra so he can separate arithmetic mistakes from questions that require listener judgments.",
+  "implementation": "Fit a line through four consecutive upper frequencies with small deviations from harmonic spacing. Estimate the note from its slope for three imposed pitches.",
+  "control": "Compare the lowest frequency with each imposed pitch in cents. These synthetic inputs have known labels and cannot establish perceived pitch on real tubes.",
+  "validation": "Require all three estimates within 15 cents and the closest lowest-frequency prediction more than 2000 cents away.",
+  "sources": [
+    "src/submediant/box_response.py"
+  ],
+  "steps": [
+    {
+      "do": "estimate_strike",
+      "with": {},
+      "expect": {
+        "labels": {
+          "eq": 3
+        },
+        "spacing": {
+          "lt": 15
+        },
+        "lowest": {
+          "gt": 2000
+        }
+      }
+    }
+  ]
+}

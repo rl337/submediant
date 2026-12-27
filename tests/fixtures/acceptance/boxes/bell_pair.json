@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_bell_pair",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish the rate of a bell beat from its depth",
+  "description": "Taloneth is modeling a bell whose ringing periodically fades as two nearly identical vibrations fall out of step. A different observation angle may favor one vibration and make the fades shallower. He wants to change that depth without retuning the bell or making unrelated frequencies pulse.",
+  "implementation": "Split the 880 Hz partial into two components separated by two or four hertz. Rotate their relative weights at fixed sum of squares. Measure minimum spacing and depth after removing the common decay.",
+  "control": "Check both equal and unequal weights against the analytical depth and an independently calculated unsplit 1320 Hz partial.",
+  "validation": "Require spacing within one sample, depth error and balanced ratio under 1e-8, rotated ratio above 0.25, squared-weight error below 1e-12 and unrelated partial error below 1e-10.",
+  "sources": [
+    "src/submediant/box_response.py"
+  ],
+  "steps": [
+    {
+      "do": "split_bell",
+      "with": {},
+      "expect": {
+        "interval": {
+          "lte": 1
+        },
+        "depth_error": {
+          "lt": 1e-08
+        },
+        "balanced": {
+          "lt": 1e-08
+        },
+        "rotated": {
+          "gt": 0.25
+        },
+        "weight_error": {
+          "lt": 1e-12
+        },
+        "other": {
+          "lt": 1e-10
+        }
+      }
+    }
+  ]
+}

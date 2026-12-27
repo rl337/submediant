@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_celesta_box",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate celesta box tuning from the plate supports",
+  "description": "Taloneth is investigating a celesta note that fades unusually fast. The steel plate rests on felt and drives a wooden air chamber. Both can remove energy from the plate, so changing the felt to correct an air resonance could leave the instrument harder to balance. He wants to know what changes when he alters only the box, using estimated dimensions until actual chambers are measured.",
+  "implementation": "Compute C4 chamber frequency from mouth, effective neck and volume. Measure plate velocity per newton and late air amplitude loss at three volumes under each of two support losses.",
+  "control": "Keep the mouth, neck, plate and coupling fixed. Compare each result against an independent impedance calculation and an analytical two-pole decay. Use the 0.64 litre design as the tuned control.",
+  "validation": "Require relative mobility and decay errors below 1e-7 and, on both sides of tuning, over 25% greater mobility and over 0.25 per second reduction in air amplitude loss.",
+  "sources": [
+    "src/submediant/box_response.py"
+  ],
+  "steps": [
+    {
+      "do": "detune_cavity",
+      "with": {},
+      "expect": {
+        "mobility": {
+          "lt": 1e-07
+        },
+        "loss": {
+          "lt": 1e-07
+        },
+        "increase": {
+          "gt": 0.25
+        },
+        "reduction": {
+          "gt": 0.25
+        }
+      }
+    }
+  ]
+}

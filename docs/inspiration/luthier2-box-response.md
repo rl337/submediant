@@ -74,3 +74,82 @@ Imposed lowest poles miss by 2701.85, 2621.31 and 2544.35 cents.
 For a doublet the aligned peak is the sum of the positive weights and
 the opposing minimum is their absolute difference. Their ratios are
 zero and 0.26794919. The target spacings are 0.5 and 0.25 seconds.
+
+## Results and replay
+
+[Protocol](https://github.com/rl337/submediant/commit/962ba9325a69fceaf016e0a782230a4f47700c08)
+and [controls](https://github.com/rl337/submediant/commit/79d66cfc0005296797fbe272ab47fe2b2caf236c)
+precede the native models. At the [integrated revision](../requirements/stories/luthier2-experiments.md)
+run `PYTHONPATH=src:tests python -m acceptance run` and a story ID below.
+[BoxResponseConfig](../../src/submediant/box_response.py) owns
+ResonatorResponse and SplitModes. The [tests](../../tests/test_box_response.py)
+reject constant coupling, ignored detuning, mislabeled modes and fixed
+doublet weights. No live equipment or default instrument changes.
+
+### XK14 verified · taloneth_fan_aperture
+
+[PMS mallet](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/mallet.rs#L1400-L1416)
+(MIT or Apache 2.0, SHA-256
+`b6917b7170a4b2c3eaef8f906083f93b0b6004b39a792a44912f9c7782b67b91`)
+motivated the twice-per-revolution control. Here the varying
+antisymmetric exchange links adjacent positive and negative Fourier
+orders of both resonators. Because the two exchange terms cancel
+in the power balance, modulation does not directly add energy.
+The largest relative trace discrepancy from time integration was
+2.47e-11. Fitted observation gain matched the carrier and both first
+sidebands within 3.03e-16 relative to carrier.
+
+| Shaft Hz | Motion change, RMS | Missed second sideband / carrier |
+|---:|---:|---:|
+| 2 | 5.31763% | 0.00979242 |
+| 5 | 2.52089% | 0.00198748 |
+
+The gain fit uses the observed air envelope, so the first sidebands
+alone are intentionally uninformative. Bar motion and the next
+sideband distinguish the mechanisms in this simplified model.
+
+### XK15 verified on estimated geometry · taloneth_celesta_box
+
+The Pajupilli design cited above (Apache 2.0, SHA-256
+`0f68ab6a1e3956008edc785035ef05b6a006abc8990d74242e3f185b34fb4174`)
+labels mouth and neck dimensions as estimates. The native chamber
+uses neck length plus 1.5 mouth radii. A complex linear solve for
+mobility and a matrix exponential for the air tail reproduced every
+control in the table within 2.23e-16 and 1.60e-14 relative respectively
+on the recorded run. At either support loss, changing the volume in
+either direction raised mobility at least 84.13% and reduced air
+amplitude loss by at least 0.73538/s. This supports the proposed effect
+for a single low-register box under specified dimensions. The air
+amplitude is a radiation proxy. Actual cabinet geometry, measured
+microphone decay, neighboring plates and closed treble tubes remain
+outside this comparison.
+
+### XK16 open · taloneth_tube_spacing
+
+The [Pajupilli partial survey](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/research/tubular_bells.md#L86-L111)
+(Apache 2.0, SHA-256
+`cfb974323b6a540e0511899c942bd0351cd3f5083737ccc51cb78f567355b1df`)
+normalizes the measured sample ratios by half the fourth partial.
+Using that ratio as an independent label would build the answer
+into the evidence. The [Hibbert source](https://www.hibberts.co.uk/tubular-bells/)
+was unavailable during this review. No recordings or measured spectra
+are used. In the synthetic check, least-squares spacing missed the
+three imposed labels by at most 1.733 cents while even the closest
+lowest pole missed by 2544 cents. This validates the arithmetic only.
+Obtain absolute frequencies including the lowest mode from identified
+tubes with independently assigned strike pitches, uncertainty and
+reuse terms before evaluating the perceptual claim.
+
+### P47a verified · taloneth_bell_pair
+
+[Bell Web](https://github.com/FunkyDruid/bell-web/blob/5dbe57c93a255c2b4f2a4cdfdf4ef4a19bbc6bd4/bell-worklet.js#L226-L254)
+suggests rotating split weights. No top-level license was located.
+Source SHA-256 `068b3c9614ca9f434ebf06532af7565d7a52110c93b95a8ed9823380acf9bbe9`.
+Concept only. We used analytic complex tones with common loss and
+phase, without executing or copying the worklet. All four pairs
+matched the expected spacing exactly on the sample grid. The minimum
+to maximum ratio was below 4.07e-14 at equal weights and 0.26794919
+at π/6, with maximum depth error below 4.06e-14. Squared-weight
+sum error was zero and the unrelated tone changed by less than
+2.49e-16. Equal weights alone do not establish equal mechanical
+energies. Phase, damping and finite sample spacing can lift a null.

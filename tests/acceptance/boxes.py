@@ -5,6 +5,7 @@ import numpy as np
 from scipy.integrate import solve_ivp
 from scipy.signal import find_peaks
 
+from submediant.box_response import AirChamber, ResonatorPair, ResonatorResponse, SplitModes
 from submediant.component_model import require
 
 
@@ -56,3 +57,75 @@ def tube_cases():
 
 def depth(angle):
     return abs(cos(angle)-sin(angle))/(cos(angle)+sin(angle))
+
+
+OBSERVATIONS = {
+    'turn_aperture': ('trace', 'matched', 'motion', 'second'),
+    'detune_cavity': ('mobility', 'loss', 'increase', 'reduction'),
+    'estimate_strike': ('labels', 'spacing', 'lowest'),
+    'split_bell': ('interval', 'depth_error', 'balanced', 'rotated', 'weight_error', 'other'),
+}
+
+
+class BoxesActions:
+    def __init__(self, response: ResonatorResponse, modes: SplitModes):
+        self.response, self.modes = response, modes
+
+    def turn_aperture(self):
+        errors, sides = [], []
+        for shaft in (2, 5):
+            times, target = fan_reference(shaft)
+            pair = ResonatorPair(6., 70., 10.)
+            result = self.response.periodic(pair, 2*shaft, .6, 12, times)
+            errors.extend(np.linalg.norm(result-target, axis=1)/np.linalg.norm(target, axis=1))
+            sides.append(modulation(*result, shaft))
+        matched, motion, second = zip(*sides)
+        return dict(trace=max(errors), matched=max(matched), motion=min(motion), second=min(second))
+
+    def detune_cavity(self):
+        mobility, losses, increases, reductions = [], [], [], []
+        f = 261.6256
+        for support in (.2, .8):
+            for volume in (.64, .5, .8):
+                box = AirChamber(volume*.001, .0006, .02).resonance(343., 1.5)
+                pair = ResonatorPair(support, .02*tau*box, .006*pi*f, box-f)
+                value = abs(self.response.mobility(pair, .02))
+                early, late = (self.response.free(pair, t)[1] for t in (.5, 1.5))
+                rate = np.log(abs(early/late))
+                _, reference, decay = cavity_reference(volume, support)
+                mobility.append(abs(value/reference-1))
+                losses.append(abs(rate/decay-1))
+                if volume == .64:
+                    tuned, tuned_loss = value, rate
+                else:
+                    increases.append(value/tuned-1)
+                    reductions.append(tuned_loss-rate)
+        return dict(mobility=max(mobility), loss=max(losses), increase=min(increases),
+                    reduction=min(reductions))
+
+    def estimate_strike(self):
+        errors, controls = [], []
+        for label, low, group in tube_cases():
+            errors.append(abs(1200*np.log2(self.modes.spacing(group)/label)))
+            controls.append(abs(1200*np.log2(low/label)))
+        return dict(labels=len(errors), spacing=max(errors), lowest=min(controls))
+
+    def split_bell(self):
+        times = np.arange(16000)/8000
+        intervals, depths, balanced, rotated, weights, isolated = [], [], [], [], [], []
+        for gap in (2., 4.):
+            for angle in (pi/4, pi/6):
+                pair = self.modes.pair(880., gap, angle, .5, times)
+                other = self.modes.pair(1320., 0., 0., .5, times).sum(axis=0)
+                combined = pair.sum(axis=0)+other
+                isolated.append(max(abs(combined-pair.sum(axis=0)-np.exp((1j*tau*1320-.5)*times))))
+                envelope = abs(combined-other)*np.exp(.5*times)
+                minima = find_peaks(-envelope)[0]
+                require(len(minima) >= 2, 'Unresolved beat nulls')
+                intervals.extend(abs(np.diff(minima)-8000/gap))
+                ratio = min(envelope)/max(envelope)
+                depths.append(abs(ratio-depth(angle)))
+                (balanced if angle == pi/4 else rotated).append(ratio)
+                weights.append(abs(np.sum(abs(pair[:, 0])**2)-1))
+        return dict(interval=max(intervals), depth_error=max(depths), balanced=max(balanced),
+                    rotated=min(rotated), weight_error=max(weights), other=max(isolated))

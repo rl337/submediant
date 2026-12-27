@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_fan_aperture",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Hear whether a vibraphone fan changes the vibrating bar",
+  "description": "Taloneth is deciding how to model the rotating discs above a vibraphone\u2019s resonator tubes. Each disc opens the tube twice per turn. A volume control can imitate that pulse, but opening the tube may also change how much energy leaves the bar. He matches the strongest modulation tones and checks the motion inside the instrument before deciding whether the extra mechanics matter.",
+  "implementation": "Drive two resonant amplitudes through a periodically varying exchange at two and five shaft turns per second. Compare the fourth second of the bar and air envelopes against independent adaptive integration.",
+  "control": "Keep the coupling fixed and fit a sinusoidal output gain at twice shaft speed. Match the carrier and the two adjacent spectral lines before examining bar motion and the next sideband.",
+  "validation": "Require relative trace error below 1e-5, matched line errors under 1e-8 of carrier, bar motion difference above 0.5% and second sideband above 1e-5 of carrier at both speeds.",
+  "sources": [
+    "src/submediant/box_response.py"
+  ],
+  "steps": [
+    {
+      "do": "turn_aperture",
+      "with": {},
+      "expect": {
+        "trace": {
+          "lt": 1e-05
+        },
+        "matched": {
+          "lt": 1e-08
+        },
+        "motion": {
+          "gt": 0.005
+        },
+        "second": {
+          "gt": 1e-05
+        }
+      }
+    }
+  ]
+}
