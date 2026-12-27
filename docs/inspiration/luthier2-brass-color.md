@@ -35,3 +35,36 @@ the same [raw rows](../../tests/fixtures/brasscolor/outputs.f32) in order
 bell, then diode .2, .8, .5 at SHA-256
 `0d049fed2e41411a72dcedb37036b3b37f1b6e9838d5f6b6766f8113317e3904`.
 Input SHA-256 `4d3be5f6ff9a335e5bfaa9a3d64c299c1fe8cc84c6b02fd2aa0e9908c019c024`.
+
+## Result
+
+**XA27 verified** · `taloneth_brass_color`. The input power fraction above
+2 kHz was .148846. These are independent feeds, not successive outputs.
+Control error is relative spectrum error for a bypass or a fixed drive.
+
+| Stage | External high fraction | Absolute fraction error ≤ | Relative spectral error ≤ | Wire | Fixed .2 |
+|---|---:|---:|---:|---:|---:|
+| Bell | .315790 | 4.21e−9 | 6.74e−8 | .38552 | — |
+| Diode .2 | .149176 | 1.25e−8 | 1.23e−7 | .59621 | — |
+| Diode .8 | .113175 | 3.41e−9 | 1.22e−7 | .63280 | .32285 |
+| Diode .5 reserved | .125862 | 9.30e−9 | 1.38e−7 | .61399 | .22496 |
+
+The bell emphasized the upper tone. More drive reduced the high fraction
+in this low-pass configuration. This result cannot attribute the previous
+attack discrepancy to either stage. The [local implementation](../../src/submediant/brass_color.py)
+uses an equivalent direct shelf and a trapezoidal low-pass state update
+with saturated band memory. Its coefficients model a synthetic signal
+path, without physical units or calibration of an actual bell.
+
+## Replay
+
+Run `PYTHONPATH=src:tests python -m acceptance run taloneth_brass_color`
+and `PYTHONPATH=src:tests python -m unittest test_brass_color`.
+For fresh external captures, recover the [one-off host](https://github.com/rl337/submediant/blob/31aa300ccbe868e50e8dbffbd19c3f4339dd4973/scripts/brasscolor/capture.sh)
+and run `bash capture.sh build/color /path/to/pinned/src/br_engine.h`
+from the repository root. Use the [observer](../../tests/acceptance/brasscolor.py)
+to write the input with
+`PYTHONPATH=src:tests python -c "from acceptance.brasscolor import probe; probe().tofile('build/color/input')"`.
+Run `build/color/probe <build/color/input >build/color/out` twice into
+distinct outputs and compare both digests. Each row contains 4096
+little-endian float32 samples. No upstream recording is needed.

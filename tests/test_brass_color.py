@@ -1,0 +1,49 @@
+import unittest
+
+import numpy as np
+from pyiv import get_injector
+
+from acceptance.brasscolor import probe, spectrum
+from acceptance.catalog import read_stories
+from acceptance.config import AcceptanceConfig, new_runner
+from submediant.brass_color import BrassColorConfig, BellShelf, DiodeLowpass
+
+
+class BrassColorTests(unittest.TestCase):
+    def test_spectrum_and_bell(self):
+        x = probe()
+        bins, fraction = spectrum(x)
+        self.assertAlmostEqual(-bins[19].imag, .55/2)
+        self.assertAlmostEqual(fraction, .23**2/(.23**2+.55**2))
+        bell = get_injector(BrassColorConfig()).inject(BellShelf)
+        np.testing.assert_array_equal(bell.radiate(x, 0), x)
+        np.testing.assert_allclose(bell.radiate([1, 0], 1), [.55+.84*.85, -.16*.84*.85])
+        for invalid in (x[:10], np.zeros_like(x), x*np.nan):
+            with self.assertRaises(ValueError):
+                spectrum(invalid)
+
+    def test_no_shared_state(self):
+        low = get_injector(BrassColorConfig()).inject(DiodeLowpass)
+        x = probe()
+        first = low.filter(x, 48000, 3800, 1.4, .8)
+        np.testing.assert_array_equal(low.filter(-x, 48000, 3800, 1.4, .8), -first)
+        np.testing.assert_array_equal(x, probe())
+        for invalid in ([], [np.inf], [[1.]]):
+            with self.assertRaises(ValueError):
+                low.filter(invalid, 48000, 3800, 1.4, .8)
+        for settings in ((48000, 25000, 1., 0.), (48000, 100, 0., 0.), (48000, 100, 1., 2.)):
+            with self.assertRaises(ValueError):
+                low.filter(x, *settings)
+
+    def test_fixed_drive(self):
+        class Fixed(DiodeLowpass):
+            def filter(self, samples, rate_hz, cutoff_hz, q, drive):
+                return super().filter(samples, rate_hz, cutoff_hz, q, .2)
+
+        class Adverse(AcceptanceConfig):
+            def get_diode_lowpass_class(self): return Fixed
+
+        story = next(s for s in read_stories() if s.id == 'taloneth_brass_color')
+        new_runner().run(story)
+        with self.assertRaisesRegex(AssertionError, 'expected'):
+            new_runner(Adverse).run(story)

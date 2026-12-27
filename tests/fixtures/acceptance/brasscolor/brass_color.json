@@ -1,0 +1,21 @@
+{
+  "id": "taloneth_brass_color",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate bell brightness from electronic drive",
+  "description": "Taloneth is deciding where to adjust the brightness of a simulated brass instrument. Its flared opening changes which frequencies reach a listener. An electronic filter can also reshape the spectrum when pushed harder. If he judges only the combined output, he might increase distortion while trying to correct a dull bell. He sends the same pair of tones through each part separately, changes the electronic drive and compares the frequencies and their strengths with the corresponding parts of another synthesizer. That tells him whether he can inspect the two effects independently before changing the instrument.",
+  "implementation": "Inject BellShelf and DiodeLowpass. Use two cycles of a fixed probe at 48 kHz and compare the second cycle with isolated Brazz output at one flare and three drive settings.",
+  "control": "Bypassing each stage must miss its spectrum. Holding drive at .2 must miss the other two settings. A substitute ignoring drive must fail.",
+  "validation": "Require relative complex spectrum error and absolute power fraction error above 2 kHz each below 1e-5. Require every bypass or fixed-drive control to miss by more than .05 relative spectral error. The comparison concerns isolated digital stages only.",
+  "sources": ["src/submediant/brass_color.py"],
+  "steps": [
+    {"do": "brass_color", "with": {"stage": "bell"},
+     "expect": {"spectral_error": {"lt": 1e-5}, "fraction_error": {"lt": 1e-5}, "bypass_error": {"gt": 0.05}}},
+    {"do": "brass_color", "with": {"stage": "quiet"},
+     "expect": {"spectral_error": {"lt": 1e-5}, "fraction_error": {"lt": 1e-5}, "bypass_error": {"gt": 0.05}}},
+    {"do": "brass_color", "with": {"stage": "strong"},
+     "expect": {"spectral_error": {"lt": 1e-5}, "fraction_error": {"lt": 1e-5}, "bypass_error": {"gt": 0.05}}},
+    {"do": "brass_color", "with": {"stage": "held"},
+     "expect": {"spectral_error": {"lt": 1e-5}, "fraction_error": {"lt": 1e-5}, "bypass_error": {"gt": 0.05}}}
+  ]
+}
