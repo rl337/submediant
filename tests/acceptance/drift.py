@@ -4,6 +4,7 @@ from itertools import product
 import numpy as np
 from scipy.signal.windows import blackmanharris
 
+from submediant.partial_drift import PartialEnvelope
 from submediant.partial_motion import PartialTracker
 
 
@@ -33,3 +34,32 @@ def fixed(signal, rate, centers, width):
 def decay_rate(amplitude, centers):
     centered = centers-centers.mean()
     return -(centered @ np.log(amplitude))/(centered @ centered)
+
+
+OBSERVATIONS = {'partial_envelope': ('amplitude', 'damping', 'fixed_floor', 'ratio',
+                                    'stationary', 'baseline', 'cases')}
+
+
+class DriftActions:
+    def __init__(self, envelope: PartialEnvelope, tracker: PartialTracker):
+        self.envelope, self.tracker = envelope, tracker
+
+    def partial_envelope(self, *, width: float):
+        amplitude, damping, fixed_floor, ratio, stationary, baseline = [], [], [], [], [], []
+        for signal, rate, centers, slope, decay, target in controls():
+            fixed_trace = fixed(signal, rate, centers, width)
+            track, = self.tracker.measure(signal, rate, 950., 1, centers, width)
+            baseline.append(abs(track.decay_per_second-decay_rate(fixed_trace, centers)))
+            moving = self.envelope.amplitudes(signal, rate, 950., centers, width)
+            old = max(abs(fixed_trace/target-1))
+            error = max(abs(moving/target-1))
+            amplitude.append(error)
+            damping.append(abs(decay_rate(moving, centers)-decay))
+            if slope:
+                fixed_floor.append(old)
+                ratio.append(error/old)
+            else:
+                stationary.append(old)
+        return dict(amplitude=max(amplitude), damping=max(damping), fixed_floor=min(fixed_floor),
+                    ratio=max(ratio), stationary=max(stationary), baseline=max(baseline),
+                    cases=len(amplitude))

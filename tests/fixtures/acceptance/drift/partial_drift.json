@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_partial_drift",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Measure damping while a piano partial changes pitch",
+  "description": "Taloneth is deciding how much damping a piano string needs after the hammer leaves. Each component of its sound can drift slightly in pitch as the string settles. A measurement fixed at one frequency may report a change in loudness simply because the vibration moved away from that frequency. Before changing the string model, he checks whether following the moving pitch recovers a steady level when the vibration amplitude stays constant and the correct decay when damping is present.",
+  "implementation": "Use the injected PartialTracker to estimate phase motion and the original decay. Compare a fixed carrier projection with PartialEnvelope following the estimated local frequency and slope. Measure both window widths on rising, falling and stationary tones with and without damping.",
+  "control": "Use independently prescribed envelopes and frequency sweeps. Verify the fixed trace against the original tracker, include stationary tones and substitute a tracker that reports no drift.",
+  "validation": "Require six cases per width, relative amplitude error below 0.1% and damping error below 0.005 per second. Each chirp must expose over 2% fixed bias and at least a twentyfold reduction. Require stationary bias below 0.1% and original slope agreement within 1e-9 per second. Scope is isolated linear sweeps with exponential envelopes.",
+  "sources": ["src/submediant/partial_motion.py", "src/submediant/partial_drift.py"],
+  "steps": [
+    {
+      "do": "partial_envelope",
+      "with": {"width": 0.064},
+      "expect": {"amplitude": {"lt": 0.001}, "damping": {"lt": 0.005}, "fixed_floor": {"gt": 0.02}, "ratio": {"lte": 0.05}, "stationary": {"lt": 0.001}, "baseline": {"lt": 1e-9}, "cases": {"eq": 6}}
+    },
+    {
+      "do": "partial_envelope",
+      "with": {"width": 0.128},
+      "expect": {"amplitude": {"lt": 0.001}, "damping": {"lt": 0.005}, "fixed_floor": {"gt": 0.02}, "ratio": {"lte": 0.05}, "stationary": {"lt": 0.001}, "baseline": {"lt": 1e-9}, "cases": {"eq": 6}}
+    }
+  ]
+}
