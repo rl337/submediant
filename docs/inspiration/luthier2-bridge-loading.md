@@ -38,3 +38,20 @@ set unless otherwise indicated. No observation changes performance defaults.
   Require native prediction within 0.1% relative L2 on every suffix.
   Take delay, decay and filter normalization from the public cache,
   retaining the default low-pass controls. No reassignment or pitch fit.
+
+## Independent controls before intervention
+
+The unchanged G02 rate in inverse seconds at coincidence is 246.16304
+above intrinsic loss. The two-mass determinant gives 212.55668 and
+227.19376 Hz at losses of 4.82080 and 4.81858/s. At the endpoints even
+the closer pole misses 220 Hz by 2.47674 and 2.32595 Hz. Recursive
+impedance elimination predicts relative donor changes of 81.32% for
+damping the short branch and 10.13% for damping a long branch. Attaching
+the lightly damped receiver changes the disconnected response by 87.82%.
+Swapping the long branches leaves the donor unchanged.
+
+The directly compiled C++ bank produced identical resumed suffixes to
+the respective uninterrupted and paused controls at both block sizes.
+Comparing the paused case against continuous advancement costs 148.35%
+relative L2. Solo buffers were initialized to zero before each call.
+The all-muted branch leaves the caller's destination untouched.
