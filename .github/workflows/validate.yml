@@ -4,8 +4,8 @@ jobs:
   conformance:
     # BAR-06 float64 pins qualify an environment, not cross-platform identity.
     runs-on: macos-26
-    # Cold setup plus the full suite can exceed ten minutes on hosted runners.
-    timeout-minutes: 20
+    # The full suite and cold setup exceeded 20 minutes on macOS in batch 25.
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@c771a70e6277c0a99b617c7a806ffedaca235ff9 # v9.0.0
