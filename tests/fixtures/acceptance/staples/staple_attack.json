@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_staple_attack",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Hear the effect of resistance in the tube beneath an oboe reed",
+  "description": "Taloneth is matching the start of a digital oboe note. The narrow metal tube under the reed, called the staple, can restrict the air entering the bore. The reference instrument normally leaves this loss switched off. He wants to know whether his model can reproduce what happens when he enables the restriction without changing how hard the player blows. He compares the sound at the bell during the same attack at three loss settings, including one he kept aside.",
+  "implementation": "Drive StapleMotion with a prescribed breath and opening on the lowest key. The injected BellTransfer supplies the returning pressure and outlet flow responses. Measure the differentiated flow in six consecutive windows.",
+  "control": "Compare with observations from the pinned Oscilla TypeScript voice. Reusing the default zero-loss response for the reserved setting must miss at least one window.",
+  "validation": "At 48 kHz require relative error below 1e-4 in each 1024-frame vector of RMS and three complex projections at loss coefficients 0, 0.5 and the reserved 2. The zero-loss substitution must exceed 5% error. Scope is the closed-hole attack with turbulence and tuning offsets disabled.",
+  "sources": ["src/submediant/staple_motion.py", "src/submediant/wind_acoustics.py"],
+  "steps": [
+    {
+      "do": "staple_attack",
+      "with": {},
+      "expect": {
+        "base": {"lt": 0.0001},
+        "loss": {"lt": 0.0001},
+        "reserve": {"lt": 0.0001},
+        "unchanged": {"gt": 0.05}
+      }
+    }
+  ]
+}
