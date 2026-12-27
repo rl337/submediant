@@ -1,0 +1,96 @@
+{
+  "id": "taloneth_vent_extrema",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check what a change of fingering does to pressure peaks and dips",
+  "description": "Taloneth is deciding how to model the holes on a woodwind. A simple opening can give the right pitch with every hole covered yet miss which frequencies the air column reinforces or suppresses when a finger lifts. He compares the pressure peaks and dips with an independent calculation, including an unfamiliar combination of open and closed holes, so he can tell where modeling the air in each chimney helps and where the frequency grid hides any difference.",
+  "implementation": "Compare the injected BoreSolver with VentedBore on four fingerings. Use a common unflanged foot load and the air constants in the saved OpenWInD reference. Inspect three maxima and three minima and the complex impedance at each reference frequency.",
+  "control": "Preserve the ideal junction errors including the closed-hole tie. Removing radiation from the chimneys must break the comparison. The proximal-only opening was reserved.",
+  "validation": "Require extrema within 0.5 Hz and complex relative error below 1% in every row. Check the original worst frequency errors and strict improvement on the three vented rows only. The all-closed row refutes universal improvement. This is a numerical comparison with lossless tube walls.",
+  "sources": [
+    "src/submediant/hole_network.py",
+    "src/submediant/wind_acoustics.py"
+  ],
+  "steps": [
+    {
+      "do": "openwind_sweep",
+      "with": {
+        "fingering": "shut"
+      },
+      "expect": {
+        "baseline_hz": {
+          "eq": 0
+        },
+        "error_hz": {
+          "lte": 0.5
+        },
+        "relative": {
+          "lt": 0.01
+        },
+        "improved": {
+          "eq": 0
+        }
+      }
+    },
+    {
+      "do": "openwind_sweep",
+      "with": {
+        "fingering": "distal"
+      },
+      "expect": {
+        "baseline_hz": {
+          "eq": 49
+        },
+        "error_hz": {
+          "lte": 0.5
+        },
+        "relative": {
+          "lt": 0.01
+        },
+        "improved": {
+          "eq": 1
+        }
+      }
+    },
+    {
+      "do": "openwind_sweep",
+      "with": {
+        "fingering": "both"
+      },
+      "expect": {
+        "baseline_hz": {
+          "eq": 85.5
+        },
+        "error_hz": {
+          "lte": 0.5
+        },
+        "relative": {
+          "lt": 0.01
+        },
+        "improved": {
+          "eq": 1
+        }
+      }
+    },
+    {
+      "do": "openwind_sweep",
+      "with": {
+        "fingering": "cross"
+      },
+      "expect": {
+        "baseline_hz": {
+          "eq": 39
+        },
+        "error_hz": {
+          "lte": 0.5
+        },
+        "relative": {
+          "lt": 0.01
+        },
+        "improved": {
+          "eq": 1
+        }
+      }
+    }
+  ]
+}

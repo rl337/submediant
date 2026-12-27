@@ -6,7 +6,7 @@ import numpy as np
 from pyiv import Config
 
 from .component_model import require
-from .wind_acoustics import AirProperties, BoreSection, BoreSolver, Cylinder, SplitPort
+from .wind_acoustics import AirProperties, BoreSection, BoreSolver, Cylinder, SidePort, SplitPort
 
 
 def _grid(frequencies_hz):
@@ -146,13 +146,56 @@ class ExteriorNetwork:
         return _transform(inlet, first.position_m, gamma)
 
 
+class VentedBore:
+    """Uniform, lossless bore with radiating or sealed cylindrical chimneys.
+
+    Short-junction masses follow the Chaigne/Dubos convention documented
+    by OpenWInD. See the vent sweep study for the air and load conventions.
+    """
+
+    def termination(self, radius_m: float, wavenumber):
+        """Unflanged end impedance relative to the local characteristic load."""
+        phase = .6133j*radius_m*wavenumber
+        return phase/(1+(.25/.6133**2)*phase)
+
+    def impedance(self, tube: Cylinder, air: AirProperties, frequencies_hz,
+                  holes: tuple[tuple[float, SidePort], ...]):
+        """Pressure/flow at inlet in Pa s/m³, with positions from the inlet."""
+        k = 2*pi*_grid(frequencies_hz)/air.speed_m_s
+        radius = tube.radius_m
+        load = self.termination(radius, k)
+        end = tube.length_m
+        for position, port in reversed(holes):
+            require(0 < position < end and isinstance(port, SidePort)
+                    and port.chimney.radius_m <= radius, 'Invalid tone hole or position')
+            hole = port.chimney
+            ratio = hole.radius_m/radius
+            # Equivalent T: half of the antisymmetric correction on each
+            # axial leg. Remove its common-mode contribution from the shunt.
+            length = hole.radius_m*(.82-.193*ratio-1.09*ratio**2+1.27*ratio**3-.71*ratio**4)
+            leg = .5j*k*hole.radius_m*ratio**2*(.087*ratio-.37)
+            t = 1j*np.tan(k*hole.length_m)
+            # Work in admittance to include the sealed cap without infinities.
+            y = t
+            if port.opened:
+                radiation = self.termination(hole.radius_m, k)
+                y = (1+radiation*t)/(radiation+t)
+            branch = y*ratio**2/(1+y*(1j*k*length-leg*ratio**2/2))
+            axial = _transform(load, end-position, 1j*k)+leg
+            load = leg+axial/(1+axial*branch)
+            end = position
+        return air.density_kg_m3*air.speed_m_s/(pi*radius**2)*_transform(load, end, 1j*k)
+
+
 class HoleNetworkConfig(Config):
+    def get_vented_bore_class(self): return VentedBore
     def get_grid_junction_class(self): return GridJunction
     def get_wall_propagation_class(self): return WallPropagation
     def get_exterior_network_class(self): return ExteriorNetwork
 
     def configure(self):
         super().configure()
+        self.register(VentedBore, self.get_vented_bore_class(), singleton=True)
         self.register(GridJunction, self.get_grid_junction_class(), singleton=True)
         self.register(WallPropagation, self.get_wall_propagation_class(), singleton=True)
         self.register(ExteriorNetwork, self.get_exterior_network_class(), singleton=True)
