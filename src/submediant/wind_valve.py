@@ -77,13 +77,43 @@ class ResonancePeaks:
         For a simple pole the reciprocal power is locally quadratic. Scale each
         triplet to avoid overflow and permit exact zeroes at impedance dips.
         """
+        indices, power = self._power(response, start_hz, spacing_hz, count, dip, 1)
+        left, mid, right = power.T
+        curvature = (left-mid)+(right-mid)
+        require((curvature > 0).all(), 'Unresolved flat extremum')
+        offset = .5*(left-right)/curvature
+        return start_hz+spacing_hz*(indices+offset)
+
+    def quartic(self, response, start_hz: float, spacing_hz: float, count: int, *, dip: bool):
+        """Locate isolated extrema on smooth spectra with two neighbors per side.
+
+        Fit scaled power or inverse power on five unit-spaced points. Reject
+        plateaus and fits without a unique local minimum in the central span.
+        """
+        indices, power = self._power(response, start_hz, spacing_hz, count, dip, 2)
+        require((power[:, 2, None] < power[:, [1, 3]]).all(), 'Unresolved plateau')
+        basis = np.vander(np.arange(-2., 3.))
+        offsets = []
+        for row in power:
+            derivative = np.polyder(np.linalg.solve(basis, row-row[2]))
+            roots = np.roots(derivative)
+            inner = roots.real[np.isreal(roots) & (abs(roots.real) < 1)]
+            require(inner.size == 1 and np.polyval(np.polyder(derivative), inner[0]) > 0,
+                    'Ambiguous extremum')
+            offsets.append(inner[0])
+        return start_hz+spacing_hz*(indices+offsets)
+
+    @staticmethod
+    def _power(response, start_hz, spacing_hz, count, dip, radius):
         magnitude = np.abs(np.asarray(response, complex))
         require(magnitude.ndim == 1 and np.isfinite(magnitude).all() and isfinite(start_hz)
                 and 0 < spacing_hz < np.inf and type(count) is int and count > 0
                 and type(dip) is bool, 'Invalid extremum sweep')
         indices = find_peaks(-magnitude if dip else magnitude)[0][:count]
         require(len(indices) == count, 'Missing extrema')
-        local = magnitude[indices[:, None]+np.arange(-1, 2)]
+        require((indices >= radius).all() and (indices+radius < magnitude.size).all(),
+                'Missing extremum neighbors')
+        local = magnitude[indices[:, None]+np.arange(-radius, radius+1)]
         if dip:
             scale = local.max(axis=1, keepdims=True)
             require((scale > 0).all(), 'Unresolved zero plateau')
@@ -92,8 +122,4 @@ class ResonancePeaks:
             scale = local.min(axis=1, keepdims=True)
             require((scale > 0).all(), 'Zero adjacent to inverse power minimum')
             power = (scale/local)**2
-        left, mid, right = power.T
-        curvature = (left-mid)+(right-mid)
-        require((curvature > 0).all(), 'Unresolved flat extremum')
-        offset = .5*(left-right)/curvature
-        return start_hz+spacing_hz*(indices+offset)
+        return indices, power

@@ -57,3 +57,25 @@ def controls(peaks, gap_mm, step_hz):
     raw = abs(bins(samples, step_hz)-target)
     quadratic = abs(measure(peaks.extrema, samples, step_hz)-target)+1/65536
     return samples, target, raw, quadratic
+
+
+OBSERVATIONS = {'hole_sweep': ('cases', 'bound_hz', 'bin_ratio', 'difference_hz')}
+
+
+class HolesweepsActions:
+    def __init__(self, peaks: ResonancePeaks):
+        self.peaks = peaks
+
+    def hole_sweep(self, *, gap_mm: int):
+        errors, ratios, differences = [], [], []
+        for step in (.25, .125):
+            samples, target, raw, quadratic = controls(self.peaks, gap_mm, step)
+            fitted = measure(self.peaks.quartic, samples, step)
+            require(fitted.shape == target.shape and np.isfinite(fitted).all()
+                    and raw.max() > 0, 'Missing fit or unresolved bin comparison')
+            bound = abs(fitted-target)+1/65536
+            errors.extend(bound)
+            ratios.append(bound.max()/raw.max())
+            differences.append(bound.max()-quadratic.max())
+        return dict(cases=len(errors), bound_hz=max(errors), bin_ratio=max(ratios),
+                    difference_hz=max(differences))
