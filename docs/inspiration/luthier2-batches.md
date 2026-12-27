@@ -326,6 +326,24 @@ still has no pickup clearance control. Leave it open. For the next
 fresh measurements, prioritize XA33 timing, XK32 drift and XS24 bow
 material controls. Keep existing failures on hold through ARCH01.
 
+## Batch 28 closeout
+
+Three new studies verified from `df806c6`. Each froze its comparator
+before implementation. Earlier verdicts and playback defaults stand.
+
+* [XA33](luthier2-jet-timing.md) recovered every imposed delay on twelve
+  sweeps. Ten of sixteen carrier fits reached search limits on eight
+  development attacks. Added XA36 to qualify confidence before RE43 and RE44.
+* [XK32](luthier2-partial-drift.md) reduced the worst amplitude error
+  from 44.32% to under 0.036% by following isolated drifting partials.
+* [XS24](luthier2-bow-material.md) separated the pitch effect of bending
+  stiffness from the decay effect of drag across eight synthetic string modes.
+
+55 checks remain open including ARCH01 and 20 retries counting CORE15.
+Keep all retries on hold through ARCH01. Prioritize XA36 confidence,
+XA35 flute stability and XA32 finer hole spacing sweeps next. IR80
+still requires a reference with adjustable pickup clearance.
+
 ## After the outstanding experiments
 
 Run [ARCH01](luthier2-plan.md#object-model-and-body-review) before reopening
@@ -379,6 +397,7 @@ The first three batches set priorities for the next work. Later batches group sh
 | 25 | Air supply and voice | XA06 XA10 P03e | XA11 XA12 P04d | XA13 P39a P39b | XA14 XA15 |
 | 26 | External wind and bow comparisons | NF14 | P85a IR66 IR67 | P86a IR86 | P88a IR88 |
 | 27 | Wind voices and frequency measurement | XA34 | IR43 | IR74 | IR75 |
+| 28 | Timing, drift and material controls | Replay and integration | XA33 | XK32 | XS24 |
 
 ## What each batch should establish
 
@@ -398,3 +417,4 @@ The first three batches set priorities for the next work. Later batches group sh
 * **25 · Air supply and voice.** Compare shared pressure with output expression. Measure tract state across gestures and distinguish source changes from tuning.
 * **26 · External wind and bow comparisons.** Freeze upstream observations before checking vent extrema, flute timing, oboe apex and bow friction.
 * **27 · Wind voices and frequency measurement.** Separate pipe memory, reed loss and output filtering. Bound peak and dip error on independent controls.
+* **28 · Timing, drift and material controls.** Measure timing ambiguity, apparent damping and material effects independently.

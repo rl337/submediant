@@ -193,6 +193,17 @@ All retries remain behind ARCH01.
 | [staples](../../../tests/fixtures/acceptance/staples) | [IR74](../../inspiration/luthier2-staple-motion.md) isolates pressure loss during an oboe attack |
 | [bassoons](../../../tests/fixtures/acceptance/bassoons) | [IR75](../../inspiration/luthier2-bassoon-bell.md) changes output resonance while preserving return pressure |
 
+The [batch 28 executable revision](https://github.com/rl337/submediant/tree/929280866ec4fcc551372949daf8033933433711/tests/fixtures/acceptance)
+adds three stages. Replay with `PYTHONPATH=src:tests python -m acceptance run`
+and the ID in the [guide](../../guides/luthier2-acceptance.md).
+Only the flute study uses development traces. Forecast holdouts remain sealed.
+
+| Directory | Investigation and control |
+|---|---|
+| [jettiming](../../../tests/fixtures/acceptance/jettiming) | [XA33](../../inspiration/luthier2-jet-timing.md) checks delay and carrier estimates on known sweeps and attack prefixes |
+| [drift](../../../tests/fixtures/acceptance/drift) | [XK32](../../inspiration/luthier2-partial-drift.md) separates amplitude decay from a changing frequency |
+| [bowmaterial](../../../tests/fixtures/acceptance/bowmaterial) | [XS24](../../inspiration/luthier2-bow-material.md) separates bending stiffness and drag during release |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

@@ -813,6 +813,24 @@ use isolated engine observations and leave playback defaults unchanged.
 Run `PYTHONPATH=src:tests python -m unittest test_grid_resolution test_pipe_reentry test_staple_motion test_bassoon_bell`
 for provider substitutions, fresh state and boundary checks.
 
+### Batch twenty-eight · timing, drift and string material
+
+Reviewed modeling, DI, user story, acceptance and studio skills against
+[batch 28](../inspiration/luthier2-batches.md#batch-28-closeout).
+The existing guidance covers injected observations, frozen comparators and
+limited claims. No workflow or playback defaults changed. Checked installed
+CLI discovery, comparison help, missing input rejection, fresh playback and
+all three installed stories.
+
+| Owner and source | Limits on replay |
+|---|---|
+| JetTimingConfig · Pajupilli 066976b4340e | [Timing](../inspiration/luthier2-jet-timing.md) recovers known delays. Report weak peaks and fits at the search limits before interpreting attack traces. |
+| PartialDriftConfig · DDSP-Piano study | [Drift](../inspiration/luthier2-partial-drift.md) compares moving and fixed carriers on isolated analytic tones. Overlapping piano partials remain untested. |
+| BowUpdateConfig · FastBowedString 9b7c9ffbd52a | [Material](../inspiration/luthier2-bow-material.md) checks a synthetic pinned string. Carry displacement and velocity through release and repeat at both clock rates. |
+
+Run `PYTHONPATH=src:tests python -m unittest test_jet_timing test_partial_drift test_bow_material`
+for focused checks.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

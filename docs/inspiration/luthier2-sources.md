@@ -215,6 +215,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **Batch 25.** [XA10](luthier2-wind-paths.md) separates directional onset from loaded beat rates. [XA11, XA12 and P04d](luthier2-pipe-ranks.md) test attack timing, chimney area and six isolated controls. [XA14 and XA15](luthier2-choir-source.md) recover ideal pulse changes and move the first resonance closer to its target in ten of sixteen vowel and range cases. Two high rounded vowels remain below the fundamental.
 
+**Batch 28.** [XA33](luthier2-jet-timing.md) recovered all twelve known delays. Ten of sixteen carrier fits reached a search limit on development attacks. XA36 will measure how reliably we can reject ambiguous estimates.
+
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
 **[Batch 15](luthier2-bore-waves.md).** XA26 used the grid convention to test known pulses. False return exceeded 0.005 Pa on a narrow pulse. Require RE32 before the next intact forecast.
@@ -335,6 +337,8 @@ A differentiable piano synthesizer with stretched partials and filtered residual
 * Our keyboard prior has no comparable held-out separation of partial drift, decay and residual energy. G01 anchors the first partial, so copying a stretch parameter would create a pitch error.
 
 **[Batch 18](luthier2-piano-partials.md).** P10a normalized stretch to the measured first partial and recovered held upper frequencies within 0.000414 cent. IR10 matched the isolated oscillator bank within 0.00152 relative L2 using analytical strike envelopes and no weights. XK10 failed despite accurate pitch and drift. Key 79 had a decay error of 0.379/s against a 0.05/s limit. At least 99.97% of the wrong-parameter error survived fitting the two residual bands.
+
+**Batch 28.** [XK32](luthier2-partial-drift.md) measured how a drifting partial can look like damping. Tracking frequency kept amplitude error below 0.036% across isolated synthetic sweeps. We still need evidence for overlapping partials.
 
 **Next check.** Check transfer to an independently measured transient with an estimated noise phase. Preserve separate error limits for drift and decay.
 
@@ -1603,6 +1607,8 @@ Silvin Willemsen projects modal velocities onto the bow and uses the friction ta
 * Our contact studies leave the conditioning and cost of this update across zero or negative friction slopes unresolved.
 
 **Batch 26.** [P88a and IR88](luthier2-bow-update.md) recovered all 19 slope crossings in the dense control and matched the pinned processor at an unseen bow site. Its stiffness and linear loss terms were inactive. XS24 tracks the missing material controls.
+
+**Batch 28.** [XS24](luthier2-bow-material.md) carried string motion into a free release. On an analytic wire, bending raised the eighth partial by at least 21.187 Hz while velocity loss mainly changed decay. Material calibration on real strings remains open.
 
 **Next check.** Match a dense implicit solve at fixed mode count. Compare slip timing, work residual, conditioning and runtime separately.
 
