@@ -122,6 +122,12 @@ from . import bending
 from .bending import BendingActions
 from . import headwaves
 from . import jettiming
+from . import bowspeed
+from . import jetsearch
+from . import pianoports
+from . import brasscolor
+from . import bladeflow
+from . import branches
 from . import holesweeps
 from . import jetgrowth
 from . import jetquality
@@ -145,6 +151,12 @@ from . import grains
 from . import carriers
 from .headwaves import HeadwavesActions
 from .jettiming import JettimingActions
+from .bowspeed import BowspeedActions
+from .jetsearch import JetsearchActions
+from .pianoports import PianoportsActions
+from .brasscolor import BrasscolorActions
+from .bladeflow import BladeflowActions
+from .branches import BranchesActions
 from .holesweeps import HolesweepsActions
 from .jetgrowth import JetgrowthActions
 from .jetquality import JetqualityActions
@@ -289,6 +301,12 @@ class Runner:
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
                  jettiming_actions: JettimingActions,
+                 bowspeed_actions: BowspeedActions,
+                 jetsearch_actions: JetsearchActions,
+                 pianoports_actions: PianoportsActions,
+                 brasscolor_actions: BrasscolorActions,
+                 bladeflow_actions: BladeflowActions,
+                 branches_actions: BranchesActions,
                  holesweeps_actions: HolesweepsActions,
                  jetgrowth_actions: JetgrowthActions,
                  jetquality_actions: JetqualityActions,
@@ -399,6 +417,12 @@ class Runner:
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
                         (jettiming_actions, jettiming.OBSERVATIONS),
+                        (bowspeed_actions, bowspeed.OBSERVATIONS),
+                        (jetsearch_actions, jetsearch.OBSERVATIONS),
+                        (pianoports_actions, pianoports.OBSERVATIONS),
+                        (brasscolor_actions, brasscolor.OBSERVATIONS),
+                        (bladeflow_actions, bladeflow.OBSERVATIONS),
+                        (branches_actions, branches.OBSERVATIONS),
                         (holesweeps_actions, holesweeps.OBSERVATIONS),
                         (jetgrowth_actions, jetgrowth.OBSERVATIONS),
                         (jetquality_actions, jetquality.OBSERVATIONS),

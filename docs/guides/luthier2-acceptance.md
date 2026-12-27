@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 469 stages. New claims account for 197 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 476 stages. New claims account for 204 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -708,6 +708,26 @@ Require all four cases, thin replay within 1e-5 relative, reference agreement wi
 
 **Control** — Use an independent global polynomial solution at two orders. Double the element count, check the archived thin beam and keep the first mode fixed across all comparisons.
 
+## Separate the resting slit from the air moved by a flexing reed
+
+Taloneth · [`taloneth_blade_area`](../../tests/fixtures/acceptance/bladeflow/blade_area.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth needs to know how much air a vibrating clarinet reed pushes aside. The air entering the tube also depends on the gap under the tip. Treating the entire blade as a rigid piston could wrongly attribute that moving air to a wider opening. He checks known simulated blade shapes against synchronized motion and flow, then compares the recovered gap and moving area with their independent dimensions. This tells him whether the measurement method is ready to try on a real reed.
+
+### Implementation
+
+Inject BladeFlow and estimate two coefficients from simultaneous displacement, velocity, pressure drop and net flow using an ideal open slit.
+
+[`reed_motion.py`](../../src/submediant/reed_motion.py)
+
+### Validation
+
+All eight synthetic cases require relative errors below 1e-8 for area and gap, flow RMS residual below 1e-12 m³/s and rigid residual above 1e-6 m³/s. No physical blade is calibrated.
+
+**Control** — Compare with a separate pressure solve and spatial quadrature. A rigid piston must miss the measured flow.
+
 ## Locate quiet strike positions on a free bar
 
 Taloneth · [`taloneth_bar_nodes`](../../tests/fixtures/acceptance/body/bar_nodes.json) · [MOVE22 XK12 P38a — Play several mallets without impossible hand motion](../inspiration/luthier2-grip.md) · `luthier2_grip`
@@ -1128,6 +1148,26 @@ Require pitch errors below 0.6 and 0.15 Hz at 192 and 384 kHz with at least thre
 
 **Control** — Compute independent continuous pinned wire poles for four material settings. Suppressing either the bending or damping term must fail while the unchanged wire remains a tension control.
 
+## Check whether faster bowing also presses harder
+
+Taloneth · [`taloneth_bow_load`](../../tests/fixtures/acceptance/bowspeed/bow_load.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to compare how two cello simulators respond to a faster bow stroke. If the virtual player also presses harder, he could mistake the sound of extra force for a change caused by speed alone. He holds the pressure knob and output volume steady, doubles the commanded travel speed and reads the speed and force actually applied at the string. He repeats the test at another pressure. If force shifts with speed, he knows that matching knob settings would give him an unfair comparison.
+
+### Implementation
+
+BowIsolation compares paired speed and load means from the same 100 ms windows in fresh PMS cello voices at two pressure settings.
+
+[`bow_return.py`](../../src/submediant/bow_return.py)
+
+### Validation
+
+For both seeds, require speed error, doubling error and speed variation across pressures below 5%. Confirm that even the smallest relative load increase exceeds 5%, disqualifying this control for isolated speed comparisons. The observations are in engine units.
+
+**Control** — Substituting the fixed pressure setting for the observed force would report no load change and must fail.
+
 ## Match the response to moving the bow along a cello string
 
 Taloneth · [`taloneth_bow_site`](../../tests/fixtures/acceptance/bowupdates/bow_site.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -1247,6 +1287,46 @@ Fit a line through four consecutive upper frequencies with small deviations from
 Require all three estimates within 15 cents and the closest lowest-frequency prediction more than 2000 cents away.
 
 **Control** — Compare the lowest frequency with each imposed pitch in cents. These synthetic inputs have known labels and cannot establish perceived pitch on real tubes.
+
+## Distinguish a stable higher note from a strong overtone
+
+Taloneth · [`taloneth_branch_map`](../../tests/fixtures/acceptance/branches/branch_map.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding which simulated wind instruments can play two distinct notes by changing breath pressure alone. A loud upper vibration can hide the lower note, and a brief squeak can die away before a player could hold it. Either mistake would make an unreliable control look playable. He holds the fingering and tuning steady, starts each breath from rest and checks how loudly and how regularly the sound repeats near the end. He uses the surviving pairs to decide where a later test of register changes would make sense.
+
+### Implementation
+
+Drive GuideBreath and TonguedReed at fixed supplies. Compare RegisterMeter duration labels and late peaks with frozen readings, then check the repeating period in both final quarters.
+
+[`register_tracks.py`](../../src/submediant/register_tracks.py) · [`reed_motion.py`](../../src/submediant/reed_motion.py)
+
+### Validation
+
+Preserve all 36 prior readings. Require 8 lip and 18 reed periodic cases. At least 700 cents separates two sustained pitches in two reed configurations and no lip configurations. This refutes the prediction for both families together.
+
+**Control** — Reject a decaying tone and a lower note with a stronger third harmonic while retaining isolated low and high tones.
+
+## Separate bell brightness from electronic drive
+
+Taloneth · [`taloneth_brass_color`](../../tests/fixtures/acceptance/brasscolor/brass_color.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding where to adjust the brightness of a simulated brass instrument. Its flared opening changes which frequencies reach a listener. An electronic filter can also reshape the spectrum when pushed harder. If he judges only the combined output, he might increase distortion while trying to correct a dull bell. He sends the same pair of tones through each part separately, changes the electronic drive and compares the frequencies and their strengths with the corresponding parts of another synthesizer. That tells him whether he can inspect the two effects independently before changing the instrument.
+
+### Implementation
+
+Inject BellShelf and DiodeLowpass. Use two cycles of a fixed probe at 48 kHz and compare the second cycle with isolated Brazz output at one flare and three drive settings.
+
+[`brass_color.py`](../../src/submediant/brass_color.py)
+
+### Validation
+
+Require relative complex spectrum error and absolute power fraction error above 2 kHz each below 1e-5. Require every bypass or fixed-drive control to miss by more than .05 relative spectral error. The comparison concerns isolated digital stages only.
+
+**Control** — Bypassing each stage must miss its spectrum. Holding drive at .2 must miss the other two settings. A substitute ignoring drive must fail.
 
 ## Check whether a falling drum peak means the pitch changed
 
@@ -4608,6 +4688,26 @@ Keep all 18 clear cases with zero frames of lag error and less than 20 Hz midpoi
 
 **Control** — Analytic sweeps prescribe delays and midpoint pitches. Weak, periodic, two-tone, delay-bound and out-of-band pairs must each trigger the corresponding warning. An injected observer reporting everything must fail.
 
+## Check whether a different search can recover flute timing
+
+Taloneth · [`taloneth_timing_search`](../../tests/fixtures/acceptance/jetsearch/timing_search.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to use the delay between an air disturbance and returning pressure to time the start of a simulated flute note. Every practice attack has yielded an ambiguous match. Relaxing the rejection rules might give him a number even when the disturbance and pressure are unrelated. He checks three ways to use the same short history against noisy signals with known delays, then counts usable readings for each breath speed and jet aim. He can proceed only if he gets reliable timings across those playing conditions.
+
+### Implementation
+
+Use JetQuality and JetTiming with a wider frequency grid, longer overlapping pitch windows or broadband emphasis on the delay signals, one change per run.
+
+[`jet_quality.py`](../../src/submediant/jet_quality.py) · [`jet_timing.py`](../../src/submediant/jet_timing.py)
+
+### Validation
+
+For each search accept all 12 clear pairs with pitch error below 20 Hz and reject all 60 adverse pairs. Observe zero usable attacks in each of four groups of two, refuting the coverage prediction.
+
+**Control** — Retain the original search on the same 80 pairs. Require a changed reading, exact clear delays and rejection of each weak, repeated, mixed or edge case.
+
 ## Check whether a flute pressure lead really measures travel
 
 Taloneth · [`taloneth_jet_clock`](../../tests/fixtures/acceptance/jettiming/jet_clock.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -5747,6 +5847,46 @@ The injected PercussionKitFactory renders RockDrumKitDefinition outputs from Mus
 A tom alone leaves exact silence on the isolated snare. Directly striking the snare produces two active heads and a wire difference above 1e-6 peak. The active tom stays bit-identical. This preserves the disconnected HIT07 baseline.
 
 **Control** — A direct snare strike must expose the gain change so a dead wire path cannot pass the isolation test.
+
+## Isolate the width of a hammer strike
+
+Taloneth · [`taloneth_force_patch`](../../tests/fixtures/acceptance/pianoports/force_patch.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a piano model and wants to know whether a wider felt hammer excites less high-frequency vibration. Changing the hammer can change both the force it delivers and the area it touches. Confusing those effects could lead him to adjust the felt when the model simply omits high notes of the vibrating string. He records one simulated force pulse and applies it over three widths, adding more vibration patterns until their combined energy settles. That lets him judge the width effect before the moving string can push back on the hammer.
+
+### Implementation
+
+PatchWork integrates a measured force held over each frame against the frequencies and spatial weights of WirePatch. Compare all modes with an independent time-stepped calculation and spatial quadrature.
+
+[`piano_ports.py`](../../src/submediant/piano_ports.py) · [`felt_contact.py`](../../src/submediant/felt_contact.py)
+
+### Validation
+
+At 82 and 131 Hz require nine cases each, relative energy-vector error below 1e-9, total and upper work changes below 0.1% from 96 to 192 modes, and over 1 dB less work from 2 kHz up at 40 mm than at a point. This tests prescribed loading only.
+
+**Control** — A point load substituted at all widths must lose the contrast. Keep the original pulse fixed for both strings.
+
+## Distinguish a moving piano bridge from microphone coloration
+
+Taloneth · [`taloneth_paired_receiver`](../../tests/fixtures/acceptance/pianoports/paired_receiver.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing piano simulations. A brighter sound on one key might come from the bridge moving differently where the string meets the soundboard, or from the microphone emphasizing high frequencies. If he corrects the microphone for a difference coming from the instrument, other keys can sound worse. He applies the same short push at three bridge locations and measures the motion, the pressure reaching each microphone and its output at the same instants. He changes the microphone setting alone to see whether he can recover that change without attributing differences between keys to the microphone.
+
+### Implementation
+
+PortTransfer splits phase-preserving Resonant Grand observations into bridge motion per force, pressure per local velocity and microphone output per pressure. Compare the final ratio against an independent one-pole shelf.
+
+[`piano_ports.py`](../../src/submediant/piano_ports.py)
+
+### Validation
+
+Require 60 resolved observations, shelf error below 1e-4 in complex magnitude, reconstruction within 1e-10 relative, unchanged upstream taps and over 1 dB variation across keys in motion and neutral left output. This covers the isolated board with room disabled.
+
+**Control** — Substituting the combined response for the microphone response must fail. The motion and pressure taps must stay unchanged as microphone treble varies.
 
 ## Check a string fitting method before weighing guitar strings
 

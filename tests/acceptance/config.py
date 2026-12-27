@@ -42,14 +42,14 @@ from submediant.dispersion_meter import DispersionConfig
 from submediant.saddle_control import SaddleConfig
 from submediant.bore_geometry import BoreGeometryConfig
 from submediant.vent_response import VentConfig
-from submediant.brass_attack import BrassAttackConfig
+from submediant.brass_color import BrassColorConfig
 from submediant.pressure_analysis import PressureConfig
 from submediant.register_tracks import RegisterTracksConfig
 from submediant.duct_response import DuctConfig
 from submediant.hole_network import HoleNetworkConfig
 from submediant.piano_support import PianoSupportConfig
 from submediant.unison_work import UnisonWorkConfig
-from submediant.felt_contact import FeltContactConfig
+from submediant.piano_ports import PianoPortsConfig
 from submediant.partial_drift import PartialDriftConfig
 from submediant.pluck_transfer import PluckTransferConfig
 from submediant.tine_response import TineResponseConfig
@@ -145,6 +145,12 @@ from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
 from .jettiming import JettimingActions
+from .bowspeed import BowspeedActions
+from .jetsearch import JetsearchActions
+from .pianoports import PianoportsActions
+from .brasscolor import BrasscolorActions
+from .bladeflow import BladeflowActions
+from .branches import BranchesActions
 from .holesweeps import HolesweepsActions
 from .jetgrowth import JetgrowthActions
 from .jetquality import JetqualityActions
@@ -224,14 +230,14 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        SaddleConfig,
                        BoreGeometryConfig,
                        VentConfig,
-                       BrassAttackConfig,
+                       BrassColorConfig,
                        PressureConfig,
                        RegisterTracksConfig,
                        DuctConfig,
                        HoleNetworkConfig,
                        PianoSupportConfig,
                        UnisonWorkConfig,
-                       FeltContactConfig,
+                       PianoPortsConfig,
                        PartialDriftConfig,
                        PluckTransferConfig,
                        TineResponseConfig,
@@ -333,6 +339,12 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
     def get_jettiming_actions_class(self): return JettimingActions
+    def get_bowspeed_actions_class(self): return BowspeedActions
+    def get_jetsearch_actions_class(self): return JetsearchActions
+    def get_pianoports_actions_class(self): return PianoportsActions
+    def get_brasscolor_actions_class(self): return BrasscolorActions
+    def get_bladeflow_actions_class(self): return BladeflowActions
+    def get_branches_actions_class(self): return BranchesActions
     def get_holesweeps_actions_class(self): return HolesweepsActions
     def get_jetgrowth_actions_class(self): return JetgrowthActions
     def get_jetquality_actions_class(self): return JetqualityActions
@@ -473,6 +485,12 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
         self.register(JettimingActions, self.get_jettiming_actions_class(), singleton=True)
+        self.register(BowspeedActions, self.get_bowspeed_actions_class(), singleton=True)
+        self.register(JetsearchActions, self.get_jetsearch_actions_class(), singleton=True)
+        self.register(PianoportsActions, self.get_pianoports_actions_class(), singleton=True)
+        self.register(BrasscolorActions, self.get_brasscolor_actions_class(), singleton=True)
+        self.register(BladeflowActions, self.get_bladeflow_actions_class(), singleton=True)
+        self.register(BranchesActions, self.get_branches_actions_class(), singleton=True)
         self.register(HolesweepsActions, self.get_holesweeps_actions_class(), singleton=True)
         self.register(JetgrowthActions, self.get_jetgrowth_actions_class(), singleton=True)
         self.register(JetqualityActions, self.get_jetquality_actions_class(), singleton=True)
