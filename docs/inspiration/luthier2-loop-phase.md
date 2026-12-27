@@ -41,3 +41,39 @@ Every condition applies to the worst case unless specified. No playback settings
   gain above 1e-6, donor difference above 1% relative under remote
   damping and receiver difference above 1% when bending is removed.
   Remote damping must leave the one-way donor unchanged within 1e-12.
+
+## Independent controls before the intervention
+
+Use the [acceptance measurements](../../tests/acceptance/loops.py).
+The impulse comparator unwraps the Fourier phase of a 128-frame impulse
+with the allpass and moving average applied as separate recurrences.
+Zero-pad to 16384, interpolate crossings of full turns on the resulting
+grid. Use 24 samples of propagation before correction. The raw and
+phase-compensated frequencies are below in Hz.
+
+| Pole | Mix | Raw modes | Corrected modes |
+|---|---|---|---|
+| Off | 0 | 1000, 2000, 3000, 4000 | 1000, 2000, 3000, 4000 |
+| Off | 0.5 | 979.592, 1959.184, 2938.776, 3918.367 | 1000, 2000, 3000, 4000 |
+| 0.5 | 0 | 892.268, 1801.212, 2731.861, 3680.647 | 1000, 2024.907, 3079.924, 4158.094 |
+| 0.5 | 0.5 | 875.872, 1767.355, 2679.384, 3608.806 | 1000, 2024.907, 3079.924, 4158.094 |
+
+Split controls use 6/42, 12/36 and 18/30 samples. With a 48-sample
+sine period the subtractive pickup should yield √2 at the fundamental
+and zero at harmonic four. The second samples at the grid center from
+a two-level equal initial displacement were 0.88980536, 0.35849752,
+−2.08979021. Use the full, unshifted center traces.
+
+The unchanged MovingString (PluckTransferConfig) at constant delays
+95.5, 47.5 and 23.5, with gain 0.001 raised to period/(0.24 × 24000),
+gave 0.238064, 0.229817 and 0.182336 seconds. Keep the full sequence
+of one-period projections from 20 ms through the last complete cycle.
+
+Nine equal unit masses have stretch and bending coefficients 2250000
+and 350000 per second squared. Pin the endpoints elastically at 170
+and 220 Hz. Set velocity damping to 2/s except the receiver. Initialize
+donor velocity at 1 m/s and all else at rest. Exponentiate the first-order
+state matrix at one sample. Changing receiver damping gave relative
+donor difference 0.192776 against the light case, falling below 2e-13
+when the donor equation ignored branch forces. Removing bending changed
+the light receiver by 1.317913 relative. Use all samples from time zero.
