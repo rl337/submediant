@@ -1,0 +1,15 @@
+{
+  "id": "taloneth_probe_loads",
+  "persona": "taloneth",
+  "title": "Check the probe before assigning losses to an instrument",
+  "requirement": "LUT-10",
+  "description": "Taloneth wants to learn how much energy a narrow connector takes out of an oboe's vibrating air column. His probe listens with two microphones. Differences between those microphones can make an unchanged bore look more or less resistant to airflow. Before trusting an instrument test he simulates the microphone readings for three known loads, uses them to calibrate the probe, and checks a fourth load he kept aside. He then adds the same resistance to two different tube shapes and deliberately changes one microphone's gain. If the calibration recovers both additions and detects the gain change, he can distinguish a working calculation from a measurement that needs repeating.",
+  "implementation": "ProbeCalibration inverts a three-standard pressure ratio at each frequency. ExponentialBore supplies two independent test impedances. Apply each calibration to a check standard and both series resistance states.",
+  "control": "Compare the worst error with single-load scaling. A 1% gain drift must fail the independent check at a tolerance of 1e-6 characteristic impedances. A substituted calibration that doubles all reference loads must fail.",
+  "validation": "At each area slope check 15 readings over five frequencies. Require maximum absolute complex impedance and increment errors below 1e-9 characteristic impedances, a positive improvement and zero missed gain changes. No measured oboe data enter these synthetic controls.",
+  "sources": ["src/submediant/bore_geometry.py", "src/submediant/wind_acoustics.py"],
+  "steps": [
+    {"do": "probe_loads", "with": {"slope": 4.0}, "expect": {"cases": {"eq": 15}, "error": {"lt": 1e-9}, "increment": {"lt": 1e-9}, "improvement": {"gt": 0}, "gain_misses": {"eq": 0}}},
+    {"do": "probe_loads", "with": {"slope": 7.0}, "expect": {"cases": {"eq": 15}, "error": {"lt": 1e-9}, "increment": {"lt": 1e-9}, "improvement": {"gt": 0}, "gain_misses": {"eq": 0}}}
+  ]
+}
