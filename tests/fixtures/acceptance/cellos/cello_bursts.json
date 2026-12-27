@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_cello_bursts",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether a moving resonance produces a cello wolf",
+  "description": "Taloneth is trying to explain a troublesome cello note that repeatedly swells and collapses under a steady bow. He shifts a bridge resonance while keeping the bow drive fixed. A small change in amplitude near the new resonance could look encouraging, so he counts repeated bursts before accepting this simplified explanation of the wolf note.",
+  "implementation": "Sweep thirteen pitches at bridge centers of 175.1 and 195.1 Hz. Measure the normalized amplitude span and count peaks of prominence 0.2 between one and two seconds of sustained drive.",
+  "control": "Compare with an independent adaptive integration and repeat with zero coupling. Preserve the missed prediction of at least two bursts and span over 0.3 at each center.",
+  "validation": "Require span agreement within 0.001, exact peak counts, no uncoupled bursts and maximum response within 5 Hz of each center. Retain both counterexamples with nonzero spans below 0.3 and no qualifying bursts.",
+  "sources": [
+    "src/submediant/cello_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "sweep_bridge",
+      "with": {},
+      "expect": {
+        "span_error": {
+          "lt": 0.001
+        },
+        "count_error": {
+          "eq": 0
+        },
+        "peak_offset": {
+          "lte": 5
+        },
+        "minimum_span": {
+          "gt": 0
+        },
+        "maximum_span": {
+          "lt": 0.3
+        },
+        "bursts": {
+          "eq": 0
+        },
+        "isolated": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_cello_tap",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check that vibrato reaches the moving string delay",
+  "description": "Taloneth is testing a cello whose pitch stays fixed even though the player rolls a finger to create vibrato. A display can show a changing string length while the audio loop keeps reading the same sample. He sends a known tone through the delay and recovers the actual read position from its phase before trusting the pitch control.",
+  "implementation": "Send 150 and 200 Hz complex tones through a fractional delay modulated by 30 cents at 5 Hz. Recover delay and instantaneous frequency over one second at 48 kHz.",
+  "control": "Compare with ideal continuous sampling and a fixed tap that receives the same nominal period without modulation.",
+  "validation": "Require peak errors under 0.001 sample and 0.01 Hz. The fixed tap must miss by over three samples and 0.3 Hz on both tones.",
+  "sources": [
+    "src/submediant/cello_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "route_vibrato",
+      "with": {},
+      "expect": {
+        "tap": {
+          "lt": 0.001
+        },
+        "frequency": {
+          "lt": 0.01
+        },
+        "fixed_tap": {
+          "gt": 3
+        },
+        "fixed_frequency": {
+          "gt": 0.3
+        }
+      }
+    }
+  ]
+}

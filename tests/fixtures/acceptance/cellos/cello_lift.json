@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_cello_lift",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish ringing strings from bow input after lift",
+  "description": "Taloneth hears a cello continue after the player lifts the bow. A ringing string can keep moving on its stored energy, but an unintended bow force would keep feeding it. He compares the same stored vibration under a lifted bow and a lightly touching moving bow to decide whether the release needs correction.",
+  "implementation": "Observe ten velocity returns at two pitches with gain 0.98 and measure tangential force and bow work. Keep bow speed fixed while removing the normal load.",
+  "control": "Predict the free tail by geometric decay of the initial sine. Reapply 0.1 N load to check that the work measurement detects continued contact.",
+  "validation": "Require zero lifted force, free velocity within 1e-10 m/s and final RMS over 0.05 m/s. Continued contact must deliver over 0.01 mJ and change the waveform by over 5%.",
+  "sources": [
+    "src/submediant/cello_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "lift_cello",
+      "with": {},
+      "expect": {
+        "lift_n": {
+          "eq": 0
+        },
+        "tail_error": {
+          "lt": 1e-10
+        },
+        "tail_rms": {
+          "gt": 0.05
+        },
+        "work_mj": {
+          "gt": 0.01
+        },
+        "change": {
+          "gt": 0.05
+        }
+      }
+    }
+  ]
+}

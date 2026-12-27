@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_cello_stop",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Measure what escapes past a rolling fingertip",
+  "description": "Taloneth is deciding whether a cello string can end at a perfectly rigid fingertip. During vibrato a soft finger can absorb motion and let energy pass into the short stretch of string behind the finger. He repeats the same roll with both stops to learn whether that hidden stretch matters to the decay of high harmonics.",
+  "implementation": "Start with modes five and eight separately. Vary the speaking and remaining lengths in opposite directions for one vibrato cycle. Measure speaking-wave RMS loss and outgoing energy behind the stop relative to incident energy.",
+  "control": "Compare a rigid partition and a spring with damping against full-history wave interpolation with independently solved finger displacement.",
+  "validation": "Require loss agreement within 1e-6 dB and energy ratio within 1e-8. The compliant stop must add over 1 dB loss and transmit over 0.1% for each mode. Require zero rigid transmission.",
+  "sources": [
+    "src/submediant/cello_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "stop_vibrato",
+      "with": {},
+      "expect": {
+        "loss_error": {
+          "lt": 1e-06
+        },
+        "ratio_error": {
+          "lt": 1e-08
+        },
+        "extra_db": {
+          "gt": 1
+        },
+        "transmitted": {
+          "gt": 0.001
+        },
+        "rigid": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}
