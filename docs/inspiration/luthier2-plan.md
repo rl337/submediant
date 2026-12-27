@@ -427,7 +427,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] IR43 [Aulos](luthier2-sources.md#aulos) — Wind pipe re-entry with residual motion.
 - [x] IR44 [Tao](luthier2-sources.md#tao) — Vibrating grid at an off-node strike. [Verified](luthier2-palm-motion.md)
 - [x] IR46 [Los Platos](luthier2-sources.md#los-platos) — Cymbal strike and choke at a held-out pressure. [Verified](luthier2-cymbal-motion.md)
-- [ ] IR48 [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Kalimba tine under different cover fractions.
+- [x] IR48 [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Kalimba tine under different cover fractions. [Verified](luthier2-grip-cavity.md)
 - [x] IR49 [Balatube](luthier2-sources.md#balatube) — Free bar and stopped tube with matched hit duration. [Verified](luthier2-bar-impact.md)
 - [x] IR51 [Resonarium](luthier2-sources.md#resonarium) — Resonator bank after a silent interval. [Verified](luthier2-bridge-loading.md)
 - [x] IR52 [GutterSynth](luthier2-sources.md#guttersynth) — Driven Duffing oscillator with a held-out feedback setting. Corrected the original string label after source inspection. [Verified](luthier2-string-feedback.md)
@@ -513,10 +513,10 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XK22 Close and reopen tilted hats at equal speed. Disable squeezed air and wobble separately. Track contact arc and release impulse. [Verified](luthier2-cymbal-motion.md)
 - [x] XK23 Vary palm angle at fixed area and hold time on a hand drum. Check angular mode balance and damping after release. [Verified](luthier2-palm-motion.md)
 - [x] XK24 Retune a ringing timpani head continuously. Check phase continuity independently of kettle-induced frequency ratios. [Verified](luthier2-head-waves.md)
-- [ ] XK25 Move a triangle or cowbell grip during decay. Compare mode-specific loss against an equal overall fade.
-- [ ] XK26 Change block cavity volume at fixed roof stiffness. Compare coupled roof and air resonances to the vented control.
-- [ ] XK27 Compare explicit shaker grains and stochastic collisions over fixed seeds using inter-impact distributions and burst lengths.
-- [ ] XK28 Double scraper speed at fixed ridge spacing. Distinguish tooth-rate changes from stick-slip and rattling pin events at unchanged resonator pitch.
+- [x] XK25 Move a triangle or cowbell grip during decay. Compare mode-specific loss against an equal overall fade. [Verified](luthier2-grip-cavity.md)
+- [x] XK26 Change block cavity volume at fixed roof stiffness. Compare coupled roof and air resonances to the vented control. [Verified](luthier2-grip-cavity.md)
+- [x] XK27 Compare explicit shaker grains and stochastic collisions over fixed seeds using inter-impact distributions and burst lengths. [Verified](luthier2-grain-motion.md)
+- [x] XK28 Double scraper speed at fixed ridge spacing. Distinguish tooth-rate changes from stick-slip and rattling pin events at unchanged resonator pitch. [Verified](luthier2-grain-motion.md)
 - [x] XK29 [Check mesh dispersion and air loading](luthier2-review-struck.md#following-the-references) separately. Refine a rectangular mesh at matched supports, then compare dry and air-loaded plate poles. [Verified](luthier2-head-waves.md)
 - [x] XK30 [Check exported behavior](luthier2-review-struck.md#where-state-survives-today) for retained bar mobility, keyboard coupling and kit event order across block sizes. Preserve Pocket and Rock v1 replay and Rock v2 controls. [Refuted](luthier2-playback-coverage.md)
 - [ ] XK31 [Hammer footprint](luthier2-felt-contact.md) Check convergence with mode count and replay the same measured force through different spatial patches before allowing force feedback.
@@ -540,7 +540,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XA32 [Exterior interaction](luthier2-hole-network.md) Reserve finer ACMT sweeps with an unseen hole spacing. Bound peak interpolation error against direct complex solves.
 - [ ] XA33 [Flute timing](luthier2-incoming-forecast.md) Measure propagation delay and carrier drift on known chirps and development attacks only. Preserve the previous fixed-frequency clock.
 - [x] XA08 [Valve junctions](luthier2-review-air.md#brass-and-lip-driven-drones) Sweep unequal bore and bypass areas. Compare pressure-normalized and power-normalized scattering against signed acoustic power at both ports. Recover the equal-area result. [Verified](luthier2-trombone.md)
-- [ ] XA09 [Free-reed chamber](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Vary cell compliance and air inertance independently at fixed clearance. Compare flow lag and start pressure over fast and slow ramps.
+- [x] XA09 [Free-reed chamber](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Vary cell compliance and air inertance independently at fixed clearance. Compare flow lag and start pressure over fast and slow ramps. [Verified](luthier2-reed-ports.md)
 - [ ] XA10 [Bellows and ranks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Reverse a bellows ramp with one rank, then two detuned ranks. Compare directional onset and beat rate at regulated pressure before restoring common demand.
 - [ ] XA11 [Pipe attacks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Compare an added chiff with a pressure-driven attack across held-out wind ramps. Measure noise onset relative to stable pitch for flue and reed pipes separately.
 - [ ] XA12 [Organ chimney](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Match the fundamental of a chimney pipe and a simple stopped pipe. Sweep chimney area and compare upper-mode drift. Recover the closed limit at zero opening.
@@ -596,7 +596,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P08a [ness](luthier2-sources.md#ness) — Validate moving obstacles, two-axis bowed traces and nonlinear air-loaded plates against spatial solves. [Verified](luthier2-bow-spatial.md)
 - [x] P09a [faustlibraries](luthier2-sources.md#faustlibraries) — Match pick force and reaction at tipping, then hold total delay fixed while moving the bow. [Verified](luthier2-string-release.md)
 - [x] P10a [ddsp-piano](luthier2-sources.md#ddsp-piano) — Normalize stretch to the measured first partial and hold out drift, decay and noise. [Verified](luthier2-piano-partials.md)
-- [ ] P11a [Moan](luthier2-sources.md#moan) — Compare nonlinear conversion per reed versus after summation using intermodulation products.
+- [x] P11a [Moan](luthier2-sources.md#moan) — Compare nonlinear conversion per reed versus after summation using intermodulation products. [Verified](luthier2-reed-ports.md)
 - [x] P12a [cppBrass](luthier2-sources.md#cppbrass) — Separate a moving-grid pressure discontinuity from true lip motion. [Verified](luthier2-vent-controls.md)
 - [x] P13a [Ness-Brass-Interface](luthier2-sources.md#ness-brass-interface) — Replay the same valve trajectory across independently specified bore geometries. [Verified](luthier2-trombone.md)
 - [x] P14a [OpenWInD](luthier2-sources.md#openwind) — Compare complex impedance maxima and minima under partial opening and cross fingering. [Verified](luthier2-vent.md)
@@ -658,12 +658,12 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P46a [Los Platos](luthier2-sources.md#los-platos) — Measure sustained grip effects on wash and ping decay. [Verified](luthier2-pedal.md)
 - [x] P46b [Los Platos](luthier2-sources.md#los-platos) — Test noisy ramps for chatter and direction-dependent reopening. [Verified](luthier2-pedal.md)
 - [x] P47a [Bell Web](luthier2-sources.md#bell-web) — Measure doublet beat spacing and null depth at fixed summed squared weights. [Verified](luthier2-box-response.md)
-- [ ] P48a [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Separate cavity pole shift and muffling under changing aperture with a solid-board control.
+- [x] P48a [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Separate cavity pole shift and muffling under changing aperture with a solid-board control. [Verified](luthier2-grip-cavity.md)
 - [x] P49a [Balatube](luthier2-sources.md#balatube) — Vary burst duration and recover material gains on held-out impacts. [Verified](luthier2-bar-impact.md)
 - [x] P50a [PercPhysicalModel](luthier2-sources.md#percphysicalmodel) — Test thickness scaling and mode budget in tension and bending limits without a gain envelope. [Verified](luthier2-head-waves.md)
 - [x] P51a [Resonarium](luthier2-sources.md#resonarium) — Verify silent state advance, equal-pitch reassignment and the first later bend. [Verified](luthier2-history.md)
 - [x] P52a [GutterSynth](luthier2-sources.md#guttersynth) — Compare in-loop and output filtering for genuine hysteresis under step refinement. [Verified](luthier2-string-feedback.md)
-- [ ] P53a [Bing Bong](luthier2-sources.md#bing-bong) — Distinguish carrier glide from moving modulation sidebands.
+- [x] P53a [Bing Bong](luthier2-sources.md#bing-bong) — Distinguish carrier glide from moving modulation sidebands. [Verified](luthier2-carrier.md)
 
 ### Brass and shared wind designs
 
@@ -696,7 +696,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P71a [ClarinetModelling](luthier2-sources.md#clarinetmodelling) — Separate tongue release from continuous mouth pressure and reed displacement flow. [Refuted](luthier2-reed-motion.md)
 - [x] P71b [ClarinetModelling](luthier2-sources.md#clarinetmodelling) — Compare adaptive and fixed steps on grazing and hard contact for impulse and cost. [Verified](luthier2-reed-resolution.md)
 - [x] P72a [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) — Compare tip-only and side leakage through the plate at varying offsets. [Verified](luthier2-clearance.md)
-- [ ] P72b [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) — Observe inlet flow, slot output and pipe pressure independently.
+- [x] P72b [Sheng free-reed simulator](luthier2-sources.md#sheng-free-reed-simulator) — Observe inlet flow, slot output and pipe pressure independently. [Verified](luthier2-reed-ports.md)
 - [x] P73a [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Locate the growth-rate sign change against the reduced stability condition. [Verified](luthier2-onset.md#growth-and-failed-starts)
 - [x] P73b [Dynamics of a cylindrical reed instrument](luthier2-sources.md#dynamics-of-a-cylindrical-reed-instrument) — Preserve failed starts and seed-dependent trajectories. [Verified](luthier2-onset.md#growth-and-failed-starts)
 - [x] P74a [Oscilla physical oboe](luthier2-sources.md#oscilla-physical-oboe) — Separate staple loss, reed compliance and missing cone volume. [Verified on synthetic controls](luthier2-reed-geometry.md)

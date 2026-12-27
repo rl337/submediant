@@ -178,3 +178,8 @@ Batch 23 closed [IR22](luthier2-drum-drive.md) on the ChowKick linear
 resonator, [IR44](luthier2-palm-motion.md) on an off-node Tao strike
 and [IR46](luthier2-cymbal-motion.md) on Los Platos crash pressure.
 One numerical fixture and 13 instrument comparisons remain before retries.
+
+Batch 24 closed [IR48](luthier2-grip-cavity.md) on the FM1 Fimba left
+body path with identical analytical tine input. The held 73% cover
+comparison excludes excitation and effects. One numerical fixture and
+12 instrument comparisons remain before retries.

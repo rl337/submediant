@@ -141,6 +141,19 @@ was revisited.
 | [cymbals](../../../tests/fixtures/acceptance/cymbals) | [XK21 XK22 P05a IR46](../../inspiration/luthier2-cymbal-motion.md) for moving choke, hat motion, impact convergence and crash damping |
 | [palms](../../../tests/fixtures/acceptance/palms) | [XK23 P45b P44a IR44](../../inspiration/luthier2-palm-motion.md) for hand orientation, filter isolation and grid contact |
 
+The [batch 24 executable revision](https://github.com/rl337/submediant/tree/3b19f28c6d0a48343c6d2ae67745566e2c617c42/tests/fixtures/acceptance)
+adds ten LUT-10 stages. Replay with `PYTHONPATH=src:tests python -m acceptance run`
+and the ID in the [guide](../../guides/luthier2-acceptance.md). IR48 uses
+saved measurements of the upstream body. The other nine stages use
+synthetic controls. No earlier verdict changed.
+
+| Directory | Investigations and controls |
+|---|---|
+| [gripcavity](../../../tests/fixtures/acceptance/gripcavity) | [XK25 XK26 P48a IR48](../../inspiration/luthier2-grip-cavity.md) for moving grip, block volume, aperture and covered tine |
+| [grains](../../../tests/fixtures/acceptance/grains) | [XK27 XK28](../../inspiration/luthier2-grain-motion.md) for shaker bursts and scraper contact |
+| [carriers](../../../tests/fixtures/acceptance/carriers) | [P53a](../../inspiration/luthier2-carrier.md) for modulation versus carrier glide |
+| [reedports](../../../tests/fixtures/acceptance/reedports) | [P11a P72b XA09](../../inspiration/luthier2-reed-ports.md) for pickup conversion, pipe loading and onset |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

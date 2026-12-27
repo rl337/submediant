@@ -248,6 +248,23 @@ were retried.
 
 89 investigations remain open. Batch 24 covers hand percussion and contact timing.
 
+## Batch 24 closeout
+
+Nine new questions and one direct comparison verified. P16a already
+closed in batch 15. MOVE27 and MOVE28 still require REF18 evidence and
+permission. All earlier failures stay deferred. No playback changes.
+
+* [Grips and cavities](luthier2-grip-cavity.md) covered XK25, XK26 and P48a.
+  IR48 compared the Fimba body under a common drive including held cover.
+* [Grains and scrapers](luthier2-grain-motion.md) covered XK27 and XK28.
+  Separate arrival statistics and secondary contacts from shell pitch.
+* [Carrier motion](luthier2-carrier.md) covered P53a. A moving dominant
+  peak alone cannot establish a carrier glide.
+* [Reed ports](luthier2-reed-ports.md) covered P11a, P72b and XA09.
+  Separate electrical mixing, acoustic loading and the onset proxy.
+
+79 investigations remain open. Batch 25 covers air supply and voice.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.
@@ -290,7 +307,7 @@ The first three batches set priorities for the next work. Later batches group sh
 | 21 | Loading and coupled strings | XS08 P01a P32a | XS21 P06a P31b P32b | XS16 XS17 XS18 P31a | XS19 XS20 P52a |
 | 22 | Bars and struck resonators | REF11 XK11 P20a | XK13 P04c P49a | XK14 XK15 XK16 P47a | XK17 P21a P15a |
 | 23 | Drums and cymbals | XK18 XK24 XK29 P50a | XK19 P22a XK20 P03d | XK21 XK22 P05a | XK23 P45b P44a |
-| 24 | Hand percussion and contact timing | XK25 XK26 P48a | XK27 XK28 | P16a P53a | P11a P72b XA09 |
+| 24 | Hand percussion and contact timing | P53a | XK27 XK28 | XK25 XK26 P48a | P11a P72b XA09 |
 | 25 | Air supply and voice | XA06 XA10 P03e | XA11 XA12 P04d | XA13 P39a P39b | XA14 XA15 |
 
 ## What each batch should establish

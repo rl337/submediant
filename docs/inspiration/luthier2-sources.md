@@ -209,6 +209,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **[Batch 17](luthier2-face-clock.md).** XA29 aligned the finite observation windows on growing traveling waves. Worst held synthetic phase error was below 0.00353 rad. RE39 retained the separator and recovered intact phase within 0.00975 rad across 32 host attacks. In [RE29 and RE30](luthier2-incoming-forecast.md), growth beat net pressure only at 100 µm and missed the rotated-control margin. Phase lost to net pressure in every group. Measure travel time and carrier drift before retrying.
 
+**Batch 24.** [XK25 and XK26](luthier2-grip-cavity.md) separate grip redistribution from an overall fade and cavity loading from a bare roof. [XK27 and XK28](luthier2-grain-motion.md) separate grain packets and secondary contacts from count and tooth rate. [XA09](luthier2-reed-ports.md) isolates chamber compliance and duct inertia at fixed reed clearance. These are reduced tests.
+
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
 **[Batch 15](luthier2-bore-waves.md).** XA26 used the grid convention to test known pulses. False return exceeded 0.005 Pa on a narrow pulse. Require RE32 before the next intact forecast.
@@ -261,6 +263,8 @@ Cook and Scavone’s Synthesis ToolKit provides compact waveguide, modal and mes
 * Prescribed cello motion misses propagation feedback. The guitar study needs separate checks of loop phase, dispersion, pickup cancellation and retained wave state. The current kit has no spatial mesh control for head dispersion.
 
 **[Batch 14](luthier2-reference-controls.md).** Three pressures produced exact internal bridge wave replay at integer delays. Fractional travel remains open.
+
+**Batch 24.** [XK27](luthier2-grain-motion.md) found much longer bursts from compact grain packets than from count-matched uniform random times. The control does not represent all stochastic processes or an STK capture.
 
 **Next check.** Split the propagation delay at the bow. Also inspect [replucking](https://github.com/thestk/stk/blob/6aacd357d76250bb7da2b1ddf675651828784bbc/src/StifKarp.cpp#L135) for retained wave state before a second attack.
 
@@ -339,6 +343,8 @@ A Rust workstation containing ProWave and SYMP. Its electric piano places electr
 **Submediant gaps**
 
 * A common nonlinear effect after a mix can introduce interactions absent from independent reed pickups. Our struck keyboard path cannot isolate that ordering. Shared PMS ancestry also limits independent validation.
+
+**Batch 24.** [P11a](luthier2-reed-ports.md) found sum and difference tones when mixing displacements before nonlinear conversion. Separate ideal pickups suppressed both. This is an analytic circuit control.
 
 **Next check.** A reed-local electrostatic pickup precedes shared amplification. Test simultaneous tones for cross-products before and after the sum.
 
@@ -930,6 +936,8 @@ A kalimba synthesizer models hand coverage by shifting the cavity mode with the 
 
 [BODY02](luthier2-aperture.md) — Longer necks shifted both poles at constant aperture area.
 
+**Batch 24.** [P48a and IR48](luthier2-grip-cavity.md) separated the air pole from direct muffling. The native body matched windowed observations from the pinned firmware at four cover settings including reserved 73% cover. Only the left body path under a synthetic tine was compared.
+
 **Next check.** Drive the same tine through the model with pole shift only, filtering only and both. At one quarter effective area expect half the air frequency in the ideal fixed-neck limit. Reject the mapping if the no-hole control changes, or if a held-out area sweep disagrees with a coupled reference.
 
 ### Balatube
@@ -999,6 +1007,8 @@ An embedded drum module combines a phase accumulator with phase modulation. Its 
 **Submediant gaps**
 
 * A descending spectral peak in a [kick profile](../../src/submediant/percussion_models.py) can reflect changing sidebands or an actual pitch glide. Magnitude tracking alone cannot distinguish them.
+
+**Batch 24.** [P53a](luthier2-carrier.md) produced identical downward peak shifts with a gliding carrier and with fading modulation at fixed pitch. The known phase offset distinguished them. No firmware ran.
 
 **Next check.** Hold the carrier increment fixed while changing modulation depth, then sweep increment alone. Compare the estimator with the logged carrier. Reject it as a tension diagnostic if sideband motion mimics a glide.
 
@@ -1317,6 +1327,8 @@ Zuyu Chen compares sheng and shō pipe variants with a common free reed. The sid
 [AIR06](luthier2-clearance.md) — Free-reed side flow affected the reduced onset and bend limits.
 
 **[Batch 17](luthier2-reed-motion.md).** REF05 verified the constants file and its attribution. The quality factor is fitted, zero rest offset assumed and 353 Hz a target. The finger hole, slot and upper extension are assumed. No independently measured specimen follows from those settings.
+
+**Batch 24.** [P72b](luthier2-reed-ports.md) separated inlet flow, slot flow and pipe pressure against independent impedance division. These are synthetic load tests without a radiation calibration.
 
 **Next check.** Check the open-slot low-frequency limit first. At matched first impedance peak and fixed pressure ramp compare tip-only and side-clearance laws across held-out rest offsets. Reject the extra law if it fails to reduce harmonic onset-time error against a separate measurement. Keep assumed slot dimensions in the uncertainty sweep.
 

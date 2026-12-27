@@ -729,6 +729,27 @@ The providers are offline research tools. Playback defaults did not change.
 Run test_head_waves, test_drum_drive, test_cymbal_motion and
 test_palm_motion for boundary cases and adverse provider substitutions.
 
+### Batch twenty-four · hand percussion and contact timing
+
+Reviewed the modeling, DI, acceptance, user story and studio skills
+against [batch 24](../inspiration/luthier2-batches.md#batch-24-closeout).
+Existing guidance covers the frozen controls, injected replacements and
+the distinction between an upstream recording and a reduced simulation.
+The acceptance check catches ambiguous operations, as seen when a cowbell
+action shared the cymbal action name. No skill or workflow change needed.
+Checked installed CLI discovery, missing-input rejection, fresh playback
+and ten installed stories. These research providers leave playback unchanged.
+
+| Owner and source | Scope and replay control |
+|---|---|
+| GripCavityConfig · Pajupilli 066976b4340e and FM1 Fimba 16acfea57c74 | [Grip and cavity](../inspiration/luthier2-grip-cavity.md) studies use equal energy, pressure release and a solid board. Compare only the driven left body against Fimba. |
+| GrainMotionConfig · Pajupilli 066976b4340e and STK 6aacd357d762 | [Grain motion](../inspiration/luthier2-grain-motion.md) matches event count and holds shell tuning fixed. |
+| HeadWaveConfig · Bing Bong 59fe2a46a1b4 | [Phase readout](../inspiration/luthier2-carrier.md) requires known modulation and complex samples. |
+| ReedPortsConfig · Moan 9019bcb0ac50, Sheng f4885093cca8 and Pajupilli 066976b4340e | [Reed ports](../inspiration/luthier2-reed-ports.md) separate pickup conversion, slot loading and a small-signal onset estimate. |
+
+Run `python -m unittest test_grip_cavity test_grain_motion test_phase_readout test_reed_ports`
+with `PYTHONPATH=src:tests` for adverse controls and boundary checks.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).
