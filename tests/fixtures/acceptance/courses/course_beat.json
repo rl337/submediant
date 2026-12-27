@@ -1,0 +1,46 @@
+{
+  "id": "taloneth_course_beat",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Tell a late second pluck from a mistuned string",
+  "description": "Taloneth is setting up an instrument with paired strings that sound together. The first instant can sound weak if the player releases one string later, while a small tuning difference makes the note swell and fade repeatedly. He checks both unison and octave pairs so that he can choose between changing the release gesture and retuning the instrument.",
+  "implementation": "Observe the shared 400 Hz partial of a 200 Hz string and the nearest partial of its partner. Cross four partner frequencies with simultaneous release and a 30-sample delay. Measure the onset magnitude and one second of power modulation.",
+  "control": "Use phase addition at the second release. Compare exactly tuned pairs with a two-hertz difference between the observed partials. Measure steady modulation depth separately from the onset.",
+  "validation": "Across eight cases keep onset and tuned power variation errors under 1e-8. Require a 2 Hz modulation peak within 0.01 Hz, power span above 3.99 and span change below 1e-8 for detuned pairs.",
+  "sources": [
+    "src/submediant/course_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "pair_releases",
+      "with": {
+        "partners_hz": [
+          200,
+          201,
+          400,
+          402
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 8
+        },
+        "onset": {
+          "lt": 1e-08
+        },
+        "quiet": {
+          "lt": 1e-08
+        },
+        "beat": {
+          "lt": 0.01
+        },
+        "span": {
+          "gt": 3.99
+        },
+        "spread": {
+          "lt": 1e-08
+        }
+      }
+    }
+  ]
+}

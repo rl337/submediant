@@ -1,0 +1,37 @@
+{
+  "id": "taloneth_bridge_bank",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Retune two ringing gayageum strings independently",
+  "description": "Taloneth is testing a virtual gayageum, a Korean zither where each string has its own movable bridge. Two strings can start at the same pitch with different bridge positions. He wants each one to keep its own setting as the player moves the bridges at different times. He compares a gradual movement with an abrupt retune to catch a model that applies every adjustment to the whole instrument.",
+  "implementation": "Pluck both strings at 220 Hz and change the first bridge at tick 1024 and the second at 2048. Compare the two delay trajectories with stepped and smoothed response while retaining each ringing history.",
+  "control": "Use paired traces from the isolated GayageumSynth C++ strings. Measure the suffix after each individual command separately from the prefix and reverse the order of the native strings.",
+  "validation": "Require four traces with prefix and suffix errors below 0.001 and 0.01 relative respectively. The two host paths must differ by more than 10% per string. Reordering must preserve each output within 1e-12.",
+  "sources": [
+    "src/submediant/course_motion.py",
+    "src/submediant/pluck_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "shift_bridges",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 4
+        },
+        "prefix": {
+          "lt": 0.001
+        },
+        "suffix": {
+          "lt": 0.01
+        },
+        "contrast": {
+          "gt": 0.1
+        },
+        "permutation": {
+          "lte": 1e-12
+        }
+      }
+    }
+  ]
+}

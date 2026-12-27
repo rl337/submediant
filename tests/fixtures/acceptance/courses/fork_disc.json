@@ -1,0 +1,47 @@
+{
+  "id": "taloneth_fork_disc",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate a harp pedal pitch change from a brushing disc",
+  "description": "Taloneth hears a rattle when a harp player raises a ringing note. The pedal changes the length that can vibrate, but a nearby tuning disc may also brush a string after a hard pluck. He wants to know whether the pitch change and the extra contact can be adjusted independently so that softly played notes stay clear.",
+  "implementation": "Raise a string by a semitone at maximum displacement. For four pluck heights measure the work needed to retune, the force against a spring beyond a half-millimetre gap and the total stored energy over 20 ms.",
+  "control": "Use exact circular motion on either side of the clearance crossing. Disengage contact at each height without changing the requested pitch step. Count returns to contact after release.",
+  "validation": "Require eight cases with peak force error under 0.001 N, relative energy drift under 0.001 and work error under 1e-10 J. Require zero reaction when clear or disengaged and at least one return in every contacting case.",
+  "sources": [
+    "src/submediant/course_motion.py",
+    "src/submediant/harp_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "touch_disc",
+      "with": {
+        "peaks_mm": [
+          0.4,
+          0.5,
+          0.6,
+          1
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 8
+        },
+        "reaction": {
+          "lt": 0.001
+        },
+        "drift": {
+          "lt": 0.001
+        },
+        "work": {
+          "lt": 1e-10
+        },
+        "silent": {
+          "eq": 0
+        },
+        "contacts": {
+          "gte": 1
+        }
+      }
+    }
+  ]
+}

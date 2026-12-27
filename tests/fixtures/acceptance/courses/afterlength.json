@@ -1,0 +1,44 @@
+{
+  "id": "taloneth_afterlength",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Compare three ways to raise a plucked note",
+  "description": "Taloneth is comparing a zither with an oud. A player can press the short part of a zither string beyond the bridge or move the bridge itself. On a fretless oud the player can instead shorten the vibrating length with a fingertip. The resulting pitch alone cannot tell him whether those gestures also change how much energy reaches the other side of the bridge. He holds the pick stroke steady to isolate that difference.",
+  "implementation": "Raise the uncoupled speaking pitch by one and two semitones using each gesture. Simulate two modes joined by a spring and measure both segment energies for 20 ms after the same rectangular force pulse begins.",
+  "control": "Use an independent state transition for each geometry and an isolated receiver with zero coupling. Compare the three afterlength energy histories pairwise at each matched pitch.",
+  "validation": "Require six cases with pitch error below 0.001 cent, tension error below 1e-8 N and energy trace errors below 1e-5 relative. Require over 2% separation between afterlength traces and zero energy in the isolated receiver.",
+  "sources": [
+    "src/submediant/course_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "press_segments",
+      "with": {
+        "semitones": [
+          1,
+          2
+        ]
+      },
+      "expect": {
+        "cases": {
+          "eq": 6
+        },
+        "pitch": {
+          "lt": 0.001
+        },
+        "balance": {
+          "lt": 1e-08
+        },
+        "energy": {
+          "lt": 1e-05
+        },
+        "separation": {
+          "gt": 0.02
+        },
+        "isolated": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}
