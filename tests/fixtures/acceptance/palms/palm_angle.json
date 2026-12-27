@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_palm_angle",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish palm orientation from damping after lift",
+  "description": "Taloneth is comparing two hand drum strokes that sound different even though the player covers the same area for the same time. A turned palm can suppress motion along one direction more strongly than another. He checks whether that changes the energy left in each vibration when the hand lifts, without accidentally leaving extra damping on the drum.",
+  "implementation": "Rotate an elliptical contact through zero, 45 and 90 degrees over two equal-frequency angular modes. Hold for 50 ms and measure energy at lift and the envelope over the next 50 ms.",
+  "control": "Compare with independent principal-axis oscillators and a round palm of equal area. Use the same initial velocities and intrinsic decay throughout.",
+  "validation": "Require the first mode\u2019s energy share to change by over 30 percentage points, diagonal imbalance below 0.001 and round imbalance below 1e-8. Keep relative energy error below 1e-6 and released loss within 1e-6 per second of 3 per second.",
+  "sources": [
+    "src/submediant/palm_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "rotate_palm",
+      "with": {},
+      "expect": {
+        "energy": {
+          "lt": 1e-06
+        },
+        "swing": {
+          "gt": 0.3
+        },
+        "diagonal": {
+          "lt": 0.001
+        },
+        "roundness": {
+          "lt": 1e-08
+        },
+        "decay": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}

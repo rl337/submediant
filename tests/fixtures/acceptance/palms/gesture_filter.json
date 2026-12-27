@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_gesture_filter",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate a bright hand strike from receiver coloration",
+  "description": "Taloneth is comparing a sharp slap with a longer hand stroke. A drum instrument can change both the force on the skin and the filtering of its output when a player selects a gesture. He needs to know which change accounts for the brighter sound before altering the simulated contact.",
+  "implementation": "Cross two pulse durations at equal impulse with two independent receiver responses. Compare dry velocity and filtered observations from two ringing modes for 1024 samples.",
+  "control": "Use analytical impulse convolution and compare signed responses. Change the filter while keeping the drive fixed, then change the drive with the filter fixed.",
+  "validation": "Require four paths with dry and filtered errors below 1e-8 relative. Changing the force must alter dry motion by over 10% and the filter must alter short-strike output by over 1%. Dry motion must be identical under a filter change.",
+  "sources": [
+    "src/submediant/palm_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "cross_gestures",
+      "with": {},
+      "expect": {
+        "paths": {
+          "eq": 4
+        },
+        "dry": {
+          "lt": 1e-08
+        },
+        "wet": {
+          "lt": 1e-08
+        },
+        "force_contrast": {
+          "gt": 0.1
+        },
+        "filter_contrast": {
+          "gt": 0.01
+        },
+        "leak": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

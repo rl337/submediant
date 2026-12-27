@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_grid_strike",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Follow a drum strike between grid points",
+  "description": "Taloneth wants a virtual drum to respond smoothly as a player moves the strike across the head. Rounding each strike to one grid point can make the response jump, while spreading the force too narrowly can change the motion everywhere. He compares every node of a vibrating lattice to identify which force pattern reproduces the reference.",
+  "implementation": "Run a seven by six free lattice at one exact node and two intermediate positions. Apply an interpolated unit force with the reference neighbor footprint. Track 128 ticks of signed displacement.",
+  "control": "Use the original Tao force and motion updates. Keep the last location aside, then round it deliberately. Remove neighbor spreading separately on every strike.",
+  "validation": "For all three strikes require relative motion error below 0.001. Omitting the footprint must cost over 10% and rounding the last strike over 1%.",
+  "sources": [
+    "src/submediant/palm_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "strike_lattice",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 3
+        },
+        "motion": {
+          "lt": 0.001
+        },
+        "narrow": {
+          "gt": 0.1
+        },
+        "rounded": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}

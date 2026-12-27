@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_contact_power",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Balance work under a finger at the drum rim",
+  "description": "Taloneth is placing a finger near the edge of a simulated drum. The contact lies between grid points and some corners of the surrounding square fall outside the skin. If the model estimates finger velocity from neighboring points but sends back only part of the force, it can invent or lose energy. He wants the finger and the head to agree about the power transferred during each touch.",
+  "implementation": "Compute bilinear weights, assign missing shares to their nearest active corners and use the same weights to read velocity and return force. Test both force directions, four support patterns and every unit velocity.",
+  "control": "Use measured Tao corner reads and compare isolated corner writes with force spread on a connected lattice. Keep missing corners unloaded.",
+  "validation": "Require 32 probes, reads within 1e-7 m/s, force and power imbalance below 1e-12 N and W and no inactive force. The incomplete control must lose over 0.1 N and the connected control must spread over 1.1 N for one newton applied.",
+  "sources": [
+    "src/submediant/palm_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "balance_corners",
+      "with": {},
+      "expect": {
+        "probes": {
+          "eq": 32
+        },
+        "read": {
+          "lt": 1e-07
+        },
+        "force": {
+          "lt": 1e-12
+        },
+        "power": {
+          "lt": 1e-12
+        },
+        "inactive": {
+          "eq": 0
+        },
+        "omission": {
+          "gt": 0.1
+        },
+        "spread": {
+          "gt": 1.1
+        }
+      }
+    }
+  ]
+}

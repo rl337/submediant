@@ -58,3 +58,110 @@ The independent two-axis solution gave modal energy pairs
 (0.326886, 0.050149) J in angular order, versus (0.224668, 0.224668)
 J for every circular control. Analytical impulse convolution gave
 1.00711 relative dry contrast and 0.22813 relative filter contrast.
+
+## Results and scope
+
+The [protocol](https://github.com/rl337/submediant/commit/98355bac4931155c74703283def236a41c032e62)
+precedes the [controls](https://github.com/rl337/submediant/commit/bdc222d3adc1912e6a1324113fdbf8ee67136bf9).
+[PalmMotionConfig](../../src/submediant/palm_motion.py) owns these
+offline services. [Unit checks](../../tests/test_palm_motion.py) reject
+lost force, omitted spreading, an absent hand and a bypassed filter.
+
+### P44a verified · taloneth_contact_power
+
+Mark Pearson's [Tao access point](https://github.com/MindBuffer/tao/blob/2b0941882bd51598a5bd6a08f02a7927f13615dc/libtao/TaoAccessPoint.cc#L120-L198)
+fills missing velocity corners before interpolation. It drops their
+[force shares](https://github.com/MindBuffer/tao/blob/2b0941882bd51598a5bd6a08f02a7927f13615dc/libtao/TaoAccessPoint.cc#L285-L294)
+if no cell exists. ContactPatch assigns absent shares to the nearest
+populated corners, splitting ties. Reading and writing with this same
+vector matched all four velocity bases exactly, balanced both power
+and applied force exactly in all 32 probes, and never loaded missing
+corners. The original one-corner write lost 0.8125 N in isolation.
+The [Tao cell](https://github.com/MindBuffer/tao/blob/2b0941882bd51598a5bd6a08f02a7927f13615dc/libtao/TaoCell.cc#L30-L43)
+also excites its neighbors. Its connected response therefore represents
+a larger footprint. We do not claim reciprocal work for that footprint.
+
+### IR44 verified · taloneth_grid_strike
+
+The independent host compiled the original [grid force](https://github.com/MindBuffer/tao/blob/2b0941882bd51598a5bd6a08f02a7927f13615dc/libtao/TaoInstrument.cc#L627-L662)
+and [position](https://github.com/MindBuffer/tao/blob/2b0941882bd51598a5bd6a08f02a7927f13615dc/libtao/TaoInstrument.cc#L786-L805)
+methods including the access and cell operations. The harness built
+the neighbor links, disabled graphics and chose the local corner cells.
+VibratingGrid computes a free graph Laplacian and convolves the initial
+bilinear load with the separately supplied footprint. Orthogonal and
+diagonal neighbors receive 1/2 and 1/2.82 of each local share. The
+table compares every node after every update with no alignment or
+rescaling. Rounding the held point to (4,1) cost 0.017585 relative.
+
+| Grid coordinates | Full relative error | Without spreading |
+|---|---:|---:|
+| 2, 2 | 2.10e-6 | 0.773620 |
+| 2.25, 2.75 | 1.90e-6 | 0.773604 |
+| 3.6, 1.3 | 2.62e-6 | 0.773603 |
+
+This reproduces the isolated free lattice under an imposed load in tick
+units. Instrument geometry selection, continuous-coordinate lookup,
+devices, locked edges, joined cells and audio rendering are excluded.
+
+### XK23 verified · taloneth_palm_angle
+
+[Pajupilli hand drums](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/handdrum.cc#L693-L704)
+(Apache 2.0) motivated contact geometry. PalmDamping integrates a
+four-state system with a damping tensor equal to the ellipse's
+area-normalized second moment times drag divided by radius squared.
+An independent solution rotates velocities into the palm axes and
+uses two scalar damped sinusoids. The x shares at 0, 45 and 90 degrees
+were 13.3008%, 50% and 86.6992%. Circular controls stayed at 50%.
+Total energy relative error was below 6.72e-14. The norm of velocity
+plus intrinsic loss times displacement, paired with damped angular
+frequency times displacement, decayed at 3/s within 6.32e-13/s after
+release. No continuing damping or change in modal stiffness was applied.
+These synthetic linear angular shapes do not calibrate a measured hand.
+
+### P45b verified · taloneth_gesture_filter
+
+[JoeCleveland's Darbuka Plugin](https://github.com/JoeCleveland/Darbuka-Plugin/blob/64087aa57a35588cefa9720f2f1d7fec814efedc/source/PluginProcessor.cpp#L135-L202)
+routes gesture to both force and convolution. No top-level license was
+located. Only the routing idea is used. GestureResponse computes exact
+sampled velocity section coefficients from state transitions and filters
+the resulting dry sum separately. The first pulse sample is at the
+center of the first force interval. Analytical convolution uses velocity
+immediately after each impulse. Maximum dry and filtered waveform errors
+were below 7.41e-13 relative. The dry change from duration was 1.00711
+relative and the short-strike change from filtering was 0.22813 relative.
+Changing filters left dry motion identical. This is a synthetic contrast,
+without real gestures, plugin execution or sampled impulse responses.
+
+## Replay
+
+Run `PYTHONPATH=src:tests python -m acceptance run` with a story ID
+above at the [integrated revision](../requirements/stories/luthier2-experiments.md).
+To rebuild, check out [the capture revision](https://github.com/rl337/submediant/tree/bdc222d3adc1912e6a1324113fdbf8ee67136bf9/scripts/palm23)
+separately. Set TAO to the pinned GPLv2-or-later source directory.
+Run from that Submediant checkout with GCC and NumPy.
+
+```sh
+work=$(mktemp -d)
+root=$PWD
+cp "$TAO"/include/TaoAccessPoint.h "$TAO"/include/TaoCell.h "$work/"
+cp "$TAO"/libtao/TaoAccessPoint.cc "$TAO"/libtao/TaoCell.cc "$TAO"/libtao/TaoInstrument.cc "$work/"
+(cd "$work" && bash "$root/scripts/palm23/run.sh")
+python scripts/palm23/control.py "$work/original.txt"
+```
+
+The original float traces were printed to nine significant digits
+and restored as float32. Repeated host runs produced the same text.
+The [actions](../../tests/acceptance/palms.py) verify the frozen
+NPZ hash. Compare new captures numerically within the stated gates.
+
+| Input | SHA-256 |
+|---|---|
+| TaoAccessPoint.cc | 4472ddd40ad1ffc51f469460ef526e7df7f805273646eb5d179763e575aa2626 |
+| TaoCell.cc | 5466d466712710ae4f5601187f23f74d7e1d97442253fc19fb1d531ea3e2d229 |
+| TaoInstrument.cc | a81e7a51463b5aaacc439a09582463464fd66eebd189c0a67b9af20fa935eb60 |
+| Tao.h | 1ee7abade93deabf3092928b53cf45e041cec2e701be1f48f5daa46695d9c250 |
+| TaoAccessPoint.h | ba89149a0a9938fe4efce007bcd00cd053537ab62997e7f0efeb466e5156db90 |
+| TaoCell.h | 75d78028092dde6723c5468d838525963b31acde861c20f2440a609a7ade3178 |
+| handdrum.cc | 5fddc12372ecff2c84b450bd3e63867a36ade4f72e5980f3d53f656c5511292a |
+| PluginProcessor.cpp | 39efed517cd3fbe618c48146ca28b9bb90c078ade53ee563a08071949667fba7 |
+| original.txt | 43fc1fd9df23255de275a3d1b623ca60f1af787f3e32f937546bcc5a16238bd9 |
