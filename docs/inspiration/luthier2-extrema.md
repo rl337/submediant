@@ -25,3 +25,30 @@ Report maximum absolute errors separately. Do not retune any playback path.
   half wave conditions for r below unity. Reserve this entire family
   until the candidate is fixed. Include both impedance and admittance
   controls for each direction. No calibration parameters.
+
+## Result
+
+**Verified** on all 216 synthetic cases. On the development family, the
+[original fit](https://github.com/rl337/submediant/tree/25627be/tests/acceptance/extrema.py)
+missed by up to .115126, .055946 and .025171 Hz respectively. For a
+series resonator the squared magnitude near the minimum is a constant
+plus a term approximately quadratic in frequency offset. For the parallel
+peak apply that fit to admittance. Normalize each triplet before squaring.
+The old magnitude estimator remains available unchanged.
+
+| Grid (Hz) | Development peak or dip (Hz) | Held tube peak (Hz) | Held tube dip (Hz) |
+|---|---:|---:|---:|
+| .5 | .000537 | .000000847 | .000003386 |
+| .25 | .000135 | .000000106 | .000000424 |
+| .125 | .000034 | .000000014 | .000000053 |
+
+Entries are upper bounds on observed absolute error, rounded up.
+The largest ratio of new to old worst error over twelve groups was
+.004661 or less. Changing complex gain moved a result by under 6e-13 Hz.
+These bounds do not cover overlapping resonances, leakage, imperfect
+data or interpolation of a real tone-hole spectrum. In particular this
+study leaves the [NF14 tie](luthier2-vent-sweep.md) intact. RE50 remains
+deferred until after ARCH01.
+
+Use `PYTHONPATH=src:tests python -m unittest test_grid_resolution test_wind_valve`
+for the story, the injected magnitude substitution and the original estimator.

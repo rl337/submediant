@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_grid_resolution",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Tell a small tuning shift from a frequency grid error",
+  "description": "Taloneth compares two wind instrument designs to decide whether changing a tone hole has moved a resonance. A narrow peak or dip can lie between the measured frequencies, so choosing the nearest sample can hide a change or exaggerate it. He checks both kinds of turning point on resonators whose exact frequencies are known, then repeats the measurement on a different kind of tube before trusting small differences.",
+  "implementation": "Use the injected ResonancePeaks to compare the existing magnitude fit with a local power fit for dips and inverse power fit for peaks. Sweep three spacings and repeat after a complex gain change.",
+  "control": "Use the exact cancellation of series reactances and independent quarter-wave and half-wave conditions. Replacing the new fit with the magnitude estimate must lose the required improvement.",
+  "validation": "For each family, direction and spacing, require worst absolute error below 0.002 Hz and at most one fifth of the previous worst error. Gain changes must move the answer by less than 1e-8 Hz. These bounds apply to the isolated noiseless cases only.",
+  "sources": ["src/submediant/wind_valve.py"],
+  "steps": [
+    {
+      "do": "resonator_grid",
+      "with": {"tube": false},
+      "expect": {"cases": {"eq": 108}, "error_hz": {"lt": 0.002}, "ratio": {"lte": 0.2}, "scale_hz": {"lt": 1e-8}}
+    },
+    {
+      "do": "resonator_grid",
+      "with": {"tube": true},
+      "expect": {"cases": {"eq": 108}, "error_hz": {"lt": 0.002}, "ratio": {"lte": 0.2}, "scale_hz": {"lt": 1e-8}}
+    }
+  ]
+}

@@ -70,3 +70,30 @@ class ResonancePeaks:
         curvature = left-2*mid+right
         require((curvature < 0).all(), "Unresolved flat resonance")
         return start_hz+spacing_hz*(indices+.5*(left-right)/curvature)
+
+    def extrema(self, response, start_hz: float, spacing_hz: float, count: int, *, dip: bool):
+        """Fit local power minima, or inverse power minima for isolated peaks.
+
+        For a simple pole the reciprocal power is locally quadratic. Scale each
+        triplet to avoid overflow and permit exact zeroes at impedance dips.
+        """
+        magnitude = np.abs(np.asarray(response, complex))
+        require(magnitude.ndim == 1 and np.isfinite(magnitude).all() and isfinite(start_hz)
+                and 0 < spacing_hz < np.inf and type(count) is int and count > 0
+                and type(dip) is bool, 'Invalid extremum sweep')
+        indices = find_peaks(-magnitude if dip else magnitude)[0][:count]
+        require(len(indices) == count, 'Missing extrema')
+        local = magnitude[indices[:, None]+np.arange(-1, 2)]
+        if dip:
+            scale = local.max(axis=1, keepdims=True)
+            require((scale > 0).all(), 'Unresolved zero plateau')
+            power = (local/scale)**2
+        else:
+            scale = local.min(axis=1, keepdims=True)
+            require((scale > 0).all(), 'Zero adjacent to inverse power minimum')
+            power = (scale/local)**2
+        left, mid, right = power.T
+        curvature = (left-mid)+(right-mid)
+        require((curvature > 0).all(), 'Unresolved flat extremum')
+        offset = .5*(left-right)/curvature
+        return start_hz+spacing_hz*(indices+offset)

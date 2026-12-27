@@ -22,3 +22,27 @@ def spectra(spacing, dip, tube):
 
 def baseline(peaks, z, first, spacing, dip):
     return peaks.estimate(1/z if dip else z, first, spacing, 1)[0]
+
+
+OBSERVATIONS = {'resonator_grid': ('error_hz', 'ratio', 'scale_hz', 'cases')}
+
+
+class ExtremaActions:
+    def __init__(self, peaks: ResonancePeaks):
+        self.peaks = peaks
+
+    def resonator_grid(self, *, tube: bool):
+        groups = [self.errors(step, dip, tube)
+                  for step, dip in product((.5, .25, .125), (False, True))]
+        error, ratio, change, cases = zip(*groups)
+        return dict(error_hz=max(error), ratio=max(ratio), scale_hz=max(change), cases=sum(cases))
+
+    def errors(self, spacing, dip, tube):
+        old, new, scale = [], [], []
+        for center, first, z in spectra(spacing, dip, tube):
+            old.append(abs(baseline(self.peaks, z, first, spacing, dip)-center))
+            estimate = self.peaks.extrema(z, first, spacing, 1, dip=dip)[0]
+            changed = self.peaks.extrema((2e4-3e4j)*z, first, spacing, 1, dip=dip)[0]
+            new.append(abs(estimate-center))
+            scale.append(abs(estimate-changed))
+        return max(new), max(new)/max(old), max(scale), len(old)
