@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_separate_returns",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish propagation errors from a missing pickup harmonic",
+  "description": "Taloneth hears a missing harmonic while checking a string connected to a vibrating surface. A pickup can cancel a partial that is still present in the string. Delays from the two string ends and the numerical grid used for the surface can also shift what he hears. He needs to isolate these effects before adjusting the tuning or changing the pickup position.",
+  "implementation": "Send a pulse toward two fixed ends from three positions, subtract samples twelve ticks apart on a 48-tick sine period, and predict the center of three rectangular mesh modes over 64 ticks. Check the dispersive loop phase separately.",
+  "control": "Compare the inverted returns with exact arrival times and the fourth harmonic with the fundamental. Use direct grid evolution for the mesh, a continuum model as the adverse comparison and filtered impulses for loop phase.",
+  "validation": "Require exact echoes, fourth harmonic below 1e-10 and fundamental above one. Keep center errors below 1e-9 and phase-derived pitch errors below 0.01 cent. The continuum must miss by over one percent on at least one mode.",
+  "sources": [
+    "src/submediant/loop_phase.py"
+  ],
+  "steps": [
+    {
+      "do": "wave_paths",
+      "with": {},
+      "expect": {
+        "echo": {
+          "eq": 0
+        },
+        "null": {
+          "lt": 1e-10
+        },
+        "fundamental": {
+          "gt": 1
+        },
+        "trace": {
+          "lt": 1e-09
+        },
+        "dispersion": {
+          "gt": 0.01
+        },
+        "phase": {
+          "lt": 0.01
+        }
+      }
+    }
+  ]
+}

@@ -77,3 +77,84 @@ state matrix at one sample. Changing receiver damping gave relative
 donor difference 0.192776 against the light case, falling below 2e-13
 when the donor equation ignored branch forces. Removing bending changed
 the light receiver by 1.317913 relative. Use all samples from time zero.
+
+## Findings and credit
+
+The [protocol](https://github.com/rl337/submediant/commit/0ab9af2a40fe08515be780000d6fc54ab9bf7b81)
+and [controls](https://github.com/rl337/submediant/commit/dcdb51fc84d5ba9b99da0dbf13c808f9c9a6b0c4)
+precede the intervention. External projects contributed ideas only.
+All numerical targets use the native baseline, analytic limits or
+independent simulations above, without third-party recordings or code.
+
+### XS21 verified · taloneth_tuned_loop
+
+Cook and Scavone's [STK Twang](https://github.com/thestk/stk/blob/6aacd357d76250bb7da2b1ddf675651828784bbc/src/Twang.cpp#L70)
+motivated compensating phase rather than subtracting a nominal tap.
+[StifKarp](https://github.com/thestk/stk/blob/6aacd357d76250bb7da2b1ddf675651828784bbc/src/StifKarp.cpp#L74)
+suggested separating the dispersion filter and pickup. LoopTuning
+solves phase closure with ideal propagation, one optional first-order
+allpass and a two-tap filter. All eight rows reproduced the four
+control frequencies above to the printed precision. Maximum difference
+was 0.0000104 cent. Active raw paths missed the fundamental by at least
+35.696 cents. After compensation the fundamental error stayed below
+2e-9 cent. The fourth retained 67.107 cents of stretch with dispersion
+and zero without. Bypass produced no pitch error. This test does not
+include propagation interpolation or a fitted stiffness curve.
+
+### P06a verified · taloneth_separate_returns and taloneth_tuned_loop
+
+STK's [Bowed](https://github.com/thestk/stk/blob/6aacd357d76250bb7da2b1ddf675651828784bbc/src/Bowed.cpp#L103)
+and [Mesh2D](https://github.com/thestk/stk/blob/6aacd357d76250bb7da2b1ddf675651828784bbc/src/Mesh2D.cpp)
+motivate distinct path and grid tests. WaveObservation returned the
+three impulse pairs exactly. The pickup passed 1.414214 amplitude at
+the fundamental and under 1.51e-15 at harmonic four. The rectangular
+grid dispersion relation predicted the direct center traces within
+3.65e-14. The continuum approximation missed by up to 1.0103%.
+These comparisons cover the stated fixed boundaries and the phase law
+above. They do not replicate STK's complete instrument or edge filters.
+
+### P31b verified · taloneth_string_tails
+
+David Hilowitz's [GayageumSynth gain calculation](https://github.com/dhilowitz/GayageumSynth/blob/3f7348eb65966b17d1c027560c90a3ae0c49e02e/Source/GayageumString.cpp#L110-L132)
+and [feedback path](https://github.com/dhilowitz/GayageumSynth/blob/3f7348eb65966b17d1c027560c90a3ae0c49e02e/Source/GayageumString.cpp#L221-L232)
+distinguish a pitch-dependent gain and a separate feedback loss.
+Our experiment uses the [existing delay](../../src/submediant/pluck_transfer.py)
+and 0.9996 return rather than the upstream 0.9995. Divide nominal gain
+by the product of return gain, cosine of π/period and half-sample
+cubic magnitude (9 cos x − cos 3x)/8 at x = π/period. Reject settings
+requiring active gain.
+
+| Hz | Before (s) | Applied gain | After (s) |
+|---:|---:|---:|---:|
+| 250 | 0.238064 | 0.89208560 | 0.23999985 |
+| 500 | 0.229817 | 0.94647161 | 0.23999919 |
+| 1000 | 0.182336 | 0.98051159 | 0.23999731 |
+
+Worst relative miss fell from 24.027% to 0.00112%. The correction
+covers fixed pitch and fundamental decay. Upper partials and a moving
+bridge require separate controls.
+
+### P32b verified · taloneth_remote_spring
+
+PelleJuul's [Yaybahar](https://github.com/PelleJuul/yaybahar/blob/53cb71b465509732add3e04f9575c194203d4641/source/Yaybahar.cpp#L23-L100)
+and [distributed spring](https://github.com/PelleJuul/yaybahar/blob/53cb71b465509732add3e04f9575c194203d4641/source/Spring.cpp#L30-L50)
+motivated a reduced single branch with resonant endpoint masses.
+SpringPath computes equal, opposing stretch forces and local curvature
+forces, then steps twice per sample with fourth-order Runge–Kutta.
+Worst relative endpoint error was 3.74e-6 or less, including the
+one-way cases. No coupled run exceeded its initial energy. Changing
+receiver damping changed the coupled donor by 0.192776 relative and
+the one-way donor by zero. Suppressing bending changed the light
+receiver by 1.317912 relative. These tests establish reactive loading
+for the chosen coarse chain. No membrane geometry or calibrated
+propagation speed is inferred.
+
+## Replay
+
+Use the [integrated revision](../requirements/stories/luthier2-experiments.md)
+with `PYTHONPATH=src:tests python -m acceptance run` and one ID above.
+LoopPhaseConfig owns [the three new providers](../../src/submediant/loop_phase.py).
+PluckTransferConfig supplies MovingString in both T60 runs.
+[Boundary and substitution checks](../../tests/test_loop_phase.py)
+reject uncorrected tuning, a single-point pickup, nominal gain and
+a detached donor.

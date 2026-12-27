@@ -6,6 +6,7 @@ from scipy.linalg import expm
 from scipy.signal import lfilter
 
 from submediant.component_model import RATE
+from submediant.loop_phase import LoopTuning, SpringPath, WaveObservation
 from submediant.pluck_transfer import MovingString
 
 
@@ -71,3 +72,86 @@ def branch_reference(loss, bending, overlay=False):
 
 def relative(value, target):
     return np.linalg.norm(value-target)/np.linalg.norm(target)
+
+
+OBSERVATIONS = {
+    'tune_partials': ('cases', 'raw', 'bypass', 'corrected', 'reference', 'stretch', 'harmonic'),
+    'wave_paths': ('echo', 'null', 'fundamental', 'trace', 'dispersion', 'phase'),
+    'equal_tails': ('cases', 'nominal', 'corrected'),
+    'load_branch': ('trace', 'energy', 'donor', 'receiver', 'overlay'),
+}
+
+
+class LoopsActions:
+    def __init__(self, tuning: LoopTuning, wave: WaveObservation, loop: MovingString,
+                 path: SpringPath):
+        self.tuning, self.wave, self.loop, self.path = tuning, wave, loop, path
+
+    def tune_partials(self):
+        errors, raw, corrected, stretch, harmonic = [], [], [], [], []
+        for pole in (0., .5):
+            for mix in (0., .5):
+                for compensate in (False, True):
+                    actual = RATE*self.tuning.modes(24., 4, pole, mix, compensate)
+                    target = impulse_modes(pole, mix, compensate)
+                    errors.append(max(abs(1200*np.log2(actual/target))))
+                    detune = abs(1200*np.log2(actual[0]/1000))
+                    if compensate:
+                        corrected.append(detune)
+                        high = 1200*np.log2(actual[3]/4000)
+                        (stretch if pole else harmonic).append(high)
+                    elif pole or mix:
+                        raw.append(detune)
+                    else:
+                        bypass = detune
+        return dict(cases=len(errors), raw=min(raw), bypass=bypass, corrected=max(corrected),
+                    reference=max(errors), stretch=min(stretch), harmonic=max(np.abs(harmonic)))
+
+    def wave_paths(self):
+        echo = []
+        for delay in (6, 12, 18):
+            expected = np.zeros((2, 49))
+            expected[[0, 1], [delay, 48-delay]] = -1.
+            echo.append(abs(self.wave.echoes([1.], 48, delay)-expected).max())
+
+        def level(mode):
+            signal = np.sin(mode*tau*np.arange(60)/48)
+            return np.linalg.norm(self.wave.pickup(signal, 12))/np.sqrt(24)
+
+        traces, offsets = [], []
+        for x, y in ((1, 1), (5, 3), (9, 5)):
+            angle = self.wave.mesh_angle(12, 8, x, y)
+            center = np.sin(x*pi/2)*np.sin(y*pi/2)
+            predicted = center*np.cos(angle*(np.arange(64)+.5))/np.cos(angle/2)
+            traces.append(max(abs(predicted-grid_trace(x, y))))
+            continuum = pi*np.hypot(x/12, y/8)/np.sqrt(2.)
+            offsets.append(abs(continuum/angle-1))
+        return dict(echo=max(echo), null=level(4), trace=max(traces), dispersion=max(offsets),
+                    phase=self.tune_partials()['reference'], fundamental=level(1))
+
+    def equal_tails(self, *, seconds: float):
+        raw, corrected = [], []
+        for period in (96, 48, 24):
+            nominal = .001**(period/(seconds*RATE))
+            gain = self.tuning.decay_gain(period, RATE, seconds, .9996)
+            raw.append(abs(decay_time(self.loop, period, nominal)/seconds-1))
+            corrected.append(abs(decay_time(self.loop, period, gain)/seconds-1))
+        return dict(cases=len(raw), nominal=max(raw), corrected=max(corrected))
+
+    def load_branch(self):
+        errors, drift = [], []
+
+        def branch(loss, bending=350000., coupled=True):
+            ports, energy = self.path.propagate([2.]*8+[loss], 2250000., bending, 170., 220.,
+                                                1., RATE, 1200, coupled)
+            target = branch_reference(loss, bending, not coupled)
+            errors.extend(relative(a, b) for a, b in zip(ports, target, strict=True))
+            if coupled:
+                drift.append(max(energy/energy[0]-1))
+            return ports
+
+        live, damp = branch(4.), branch(90.)
+        dry, wet = branch(4., coupled=False), branch(90., coupled=False)
+        return dict(donor=relative(damp[0], live[0]), overlay=relative(wet[0], dry[0]),
+                    receiver=relative(branch(4., 0.)[1], live[1]), trace=max(errors),
+                    energy=max(drift))

@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_tuned_loop",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep the tuning of a stiff string when adding tone controls",
+  "description": "Taloneth is tuning a digital string whose vibration circulates through a delay. A filter that softens the sound also delays it, while stiffness makes high partials travel at a different speed. If he fixes the pitch by removing both effects, he loses the characteristic stretch between partials. He wants to shorten the travel time just enough to restore the fundamental without losing that stretch.",
+  "implementation": "Cross a first-order allpass with an adjacent-tap average, each enabled and bypassed. Find four resonant frequencies before and after compensating the travel time for a 1000 Hz target.",
+  "control": "Measure full turns of an independently filtered impulse response. Include the unfiltered delay, where compensation should have no effect.",
+  "validation": "Across eight settings require errors below 0.01 cent for the reference comparison, corrected fundamental, bypass and undispersed fourth. Enabled uncorrected paths must miss by over ten cents. The corrected dispersive fourth must retain over twenty cents of stretch.",
+  "sources": [
+    "src/submediant/loop_phase.py"
+  ],
+  "steps": [
+    {
+      "do": "tune_partials",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 8
+        },
+        "raw": {
+          "gt": 10
+        },
+        "bypass": {
+          "lt": 0.01
+        },
+        "corrected": {
+          "lt": 0.01
+        },
+        "reference": {
+          "lt": 0.01
+        },
+        "stretch": {
+          "gt": 20
+        },
+        "harmonic": {
+          "lt": 0.01
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_string_tails",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep plucked notes ringing equally long across octaves",
+  "description": "Taloneth wants the strings of a virtual gayageum to fade by sixty decibels in the same time. The high strings complete more trips per second, and each pass through the tone filter and fractional delay absorbs some vibration. He needs to account for those losses so the upper notes do not disappear too early.",
+  "implementation": "Set the same target decay time for 250, 500 and 1000 Hz. Measure one fundamental amplitude per period and fit its slope in decibels between 20 and 200 ms.",
+  "control": "Compare gain based on period alone with gain corrected for the cubic interpolator, two-tap average and return factor. Keep the same single-cycle excitation and fixed delay at each pitch.",
+  "validation": "Require all three corrected decay times within five percent of 0.24 seconds. At least one uncorrected time must miss that bound.",
+  "sources": [
+    "src/submediant/loop_phase.py",
+    "src/submediant/pluck_transfer.py"
+  ],
+  "steps": [
+    {
+      "do": "equal_tails",
+      "with": {
+        "seconds": 0.24
+      },
+      "expect": {
+        "cases": {
+          "eq": 3
+        },
+        "nominal": {
+          "gt": 0.05
+        },
+        "corrected": {
+          "lte": 0.05
+        }
+      }
+    }
+  ]
+}

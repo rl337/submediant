@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_remote_spring",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Hear whether a distant membrane can load the string",
+  "description": "Taloneth is modeling a plucked string that sends vibration through a long spring to a membrane. Playing a separate membrane sound might imitate the distant ring but would leave the string untouched. He changes only the distant damping to check whether vibration can travel back through the spring and change the original note.",
+  "implementation": "Track both end velocities for 1200 frames after a donor impulse. Compare two damping rates on the receiver, then remove the bending force to isolate frequency-dependent propagation.",
+  "control": "Compare each trace against independent matrix evolution. Repeat with a separately driven branch that cannot exert force on the donor. Track total energy in each coupled run.",
+  "validation": "Require relative trace errors below 1e-4, relative energy growth below 1e-6 and over one percent change from damping on the donor and bending on the receiver. The independent donor must remain unchanged within 1e-12.",
+  "sources": [
+    "src/submediant/loop_phase.py"
+  ],
+  "steps": [
+    {
+      "do": "load_branch",
+      "with": {},
+      "expect": {
+        "trace": {
+          "lt": 0.0001
+        },
+        "energy": {
+          "lt": 1e-06
+        },
+        "donor": {
+          "gt": 0.01
+        },
+        "receiver": {
+          "gt": 0.01
+        },
+        "overlay": {
+          "lt": 1e-12
+        }
+      }
+    }
+  ]
+}
