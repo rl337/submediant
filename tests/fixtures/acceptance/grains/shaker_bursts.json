@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_shaker_bursts",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether a shaker needs individual grain travel",
+  "description": "Taloneth wants a short shake to leave a series of distinct rattles as the grains bounce between the ends of a tube. Scattering the same number of taps randomly through the stroke would be simpler, but it could erase those groups and change the rhythm. He compares the gaps and group sizes after a single launch to decide whether the model needs to remember how each grain moves.",
+  "implementation": "Launch 24 independent grains along a 50 mm tube for 510 ms on eight seeds. Record wall hits, split groups at gaps above 2 ms and compare consecutive gap distributions.",
+  "control": "Use geometric travel times and an equal number of independent uniform events in the same window. Check frozen burst and cumulative gap count differences for every seed.",
+  "validation": "Require all impact times within 1 ns, count errors below 1e-8, maximum cumulative distribution difference above 0.2 and over twice as many impacts per burst on average for every seed.",
+  "sources": ["src/submediant/grain_motion.py"],
+  "steps": [
+    {
+      "do": "compare_packets",
+      "with": {},
+      "expect": {
+        "time_error_s": {"lt": 1e-9},
+        "distance": {"gt": 0.2},
+        "burst_ratio": {"gt": 2},
+        "count_error": {"lt": 1e-8}
+      }
+    }
+  ]
+}

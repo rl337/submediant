@@ -1,0 +1,23 @@
+{
+  "id": "taloneth_scraper_contacts",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate scraper speed from the ringing pitch",
+  "description": "Taloneth is making a faster scrape across the same ridged instrument. The teeth should click more often, but raising the pitch of the shell would make it sound like a smaller instrument. Extra taps from a flexing tip and a rattling pin can also obscure the tooth rhythm. He checks each contact separately and measures the pitch left after the tool stops so he can change speed without retuning the shell.",
+  "implementation": "Draw at 0.2 and 0.4 m/s over 2 mm ridges. Record crossings, spring releases and pin landings. Drive a single mode with the crossings alone and then with all three event streams. Fit the free response.",
+  "control": "Use independent distance multiples and three analytic landing delays. Count secondary contacts away from the ridge clock to detect a duplicate pulse train.",
+  "validation": "Match every contact time within 1 ns and the 100 and 200 Hz crossing rates within 0.001 Hz. At least half of each secondary stream must miss the ridge clock by over 0.1 ms. Keep each fitted frequency within 0.01 Hz of 713 Hz.",
+  "sources": ["src/submediant/grain_motion.py", "src/submediant/palm_motion.py"],
+  "steps": [
+    {
+      "do": "separate_contacts",
+      "with": {},
+      "expect": {
+        "time_error_s": {"lt": 1e-9},
+        "off_grid": {"gte": 0.5},
+        "rate_error_hz": {"lt": 0.001},
+        "tail_error_hz": {"lt": 0.01}
+      }
+    }
+  ]
+}

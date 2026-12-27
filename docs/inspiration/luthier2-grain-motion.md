@@ -65,3 +65,21 @@ CDF count difference out of 191 gaps.
 Slow and fast ridge, slip, pin counts were (20, 12, 57) and (40, 25, 117).
 All four analytic trains drove the existing GestureResponse with absolute
 tail error below 1e-9 Hz. The final 2000 frames of 12000 exclude forcing.
+
+## Results
+
+Frozen protocol and measurement revision `8594263`. Run
+`python -m unittest test_grain_motion` with `PYTHONPATH=src:tests`
+to replay the two acceptance stages and their negative controls.
+
+* **XK27 verified.** Every row matched both frozen counts exactly.
+  Maximum wall arrival error was 5.0e-16 s. The smallest distribution
+  distance was 0.65968 and the smallest burst length ratio was 10.75.
+  A narrow launch packet preserves travel history here. This does not
+  exclude a stochastic model with a changing rate or correlated taps.
+* **XK28 verified.** Both speeds reproduced all three counts exactly.
+  Timing error stayed below 6e-17 s and ridge rate error below 3e-14 Hz.
+  At least 96% of each secondary train missed the ridge clock. Fitted
+  tail error stayed below 7e-11 Hz across all four renders. This isolates
+  contact timing on a fixed linear resonator. It leaves impact strength,
+  friction during sliding and feedback from the resonator uncalibrated.
