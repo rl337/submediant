@@ -384,6 +384,29 @@ cover measurements, including the negative and partial results.
 one is ARCH01 itself and 22 are deferred retries including CORE15.
 No previous verdict changed. Keep all retries behind ARCH01.
 
+## Batch 31 closeout
+
+At `441a7f0` the queue had 27 pre-review items. All received an evidence
+review. Eight executable stages exercise the supported measurements.
+Only XS22 met the full scope of its question. Existing retries and held
+observations remain untouched.
+
+| Workstream | Items | Evidence still needed |
+|---|---|---|
+| [String observations](luthier2-string-ports.md) | XS22, REF24 | XS22 verified the simulated harp response and event clocks. REF24 needs compatible observation points with measured drive. |
+| [String and bell references](luthier2-string-evidence.md) | REF10, REF21, XS02, XS23, XK16 | Original citations, independent speed and load, measured wound mass, matched wolf response and independent pitch labels. |
+| [Piano and arrays](luthier2-piano-eligibility.md) | REF19, P78a, P79a, IR80, P81a, P83a, P87a | Measured scale and joins, an actual pickup clearance control, archive rights, geometry and clocks. [Two numerical controls](luthier2-array-ports.md) passed. |
+| [Wind measurements](luthier2-probe-loads.md) | REF07, WIND06, XA31 | A calibrated double-reed probe, separate staple loss and blade motion with synchronized flow. |
+| [Literature](luthier2-wind-literature.md) | REF03, REF06, REF08, REF11 | Remaining primary equations, measurement planes, permissions and tuning evidence. |
+| [Jamaican Jonkonnu](luthier2-jonkonnu.md) | REF18, MOVE27, MOVE28 | Group-specific accounts and permission before matched strikes or timed movement comparisons. |
+| [Playback, perception and work](luthier2-control-audit.md) | CORE12, CORE14, XK33 | Continue adoption coverage, obtain a complete blind session and measure synchronized forces and velocities. |
+
+49 open items comprise 26 pre-review investigations, ARCH01 and 22
+deferred retries. The next useful evidence includes a completed CORE14
+listening session, independent measurement files for REF07 and REF19,
+and authorized group-specific sources for REF18. Do not substitute
+more synthetic runs for these observations.
+
 ## After the outstanding experiments
 
 Run [ARCH01](luthier2-plan.md#object-model-and-body-review) before reopening
@@ -440,6 +463,7 @@ The first three batches set priorities for the next work. Later batches group sh
 | 28 | Timing, drift and material controls | Replay and integration | XA33 | XK32 | XS24 |
 | 29 | Wind measurements | Replay and integration | XA36 | XA35 | XA32 |
 | 30 | Controls and reference qualification | REF21 and integration | XA37 XA30 XA31 REF07 | XK31 REF22 REF19 P81a | XA27 REF03 REF08 |
+| 31 | Remaining pre-review investigations | CORE12 CORE14 XK33 REF18 MOVE27 MOVE28 | REF10 REF21 REF24 XS02 XS22 XS23 XK16 | REF19 P78a P79a IR80 P81a P83a P87a | REF03 REF06 REF07 REF08 REF11 WIND06 XA31 |
 
 ## What each batch should establish
 
@@ -462,3 +486,4 @@ The first three batches set priorities for the next work. Later batches group sh
 * **28 · Timing, drift and material controls.** Measure timing ambiguity, apparent damping and material effects independently.
 * **29 · Wind measurements.** Distinguish usable timing from a best fit, numerical failure from loudness and peak resolution from physical accuracy.
 * **30 · Controls and reference qualification.** Separate control inputs from measured responses. Trace data rights and calibration to primary records.
+* **31 · Measurement readiness.** Check the available controls and record each outstanding observation before reviewing the architecture.

@@ -31,6 +31,8 @@ Component-based simulation by Jeffrey Emanuel. The existing summary describes un
 * Our shared network can carry passive coordinates. Guitar playback can still excite the dry source and the sympathetic layer separately. Changing a silent string’s damping should also change the driven string when a physical load joins them.
 * A recipe name alone does not identify attachment direction, contact material and support history for a particular trial.
 
+**Batch 31.** [REF19 and P83a](luthier2-piano-eligibility.md) trace reconstructed scale rows and conflicting array radii. Verify the specimen and observation plane before fitting.
+
 **Next check.** Attach a passive receiver in our own network. Alter only its damping, log the port definitions and repeat disconnected. Never label this an upstream capture.
 
 **[Batch 15](luthier2-history.md).** P01b recovered signed nodal histories and distinguished direction and material. Concept only. P01a receiver loading remains open.
@@ -139,6 +141,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **Batch 30.** [REF21](luthier2-bow-speed.md) found that doubling travel speed increased normal load by 92–116% at fixed pressure settings. The manual route cannot support an isolated speed comparison. Keep RE23 blocked.
 
+**Batch 31.** [XS22](luthier2-string-ports.md) recovered the two-input harp board response and distinct wood and nail markers, coincident at both observed releases. [REF21](luthier2-string-evidence.md) found another expression dependency before slip. Independent contact control remains unresolved.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 **Batch 19.** [XS03](luthier2-pluck-transfer.md) recovered five missing harmonics from two synthetic pluck positions. Mode 20 remained a node of both. [P03c](luthier2-string-release.md) separated course and pedal identity from landing and unloading in analytic controls with amplitude errors under 4e-15. The same report refutes XS04 at its declared threshold. The modeled board and nail changed onset centroid by only 0.017 and 0.041 Hz on the specified attacks. These numerical controls leave measured release spectra open.
@@ -224,6 +228,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **Batch 29.** [XA36](luthier2-jet-quality.md) retained 18 of 18 clear sweeps and rejected 90 of 90 adverse controls. All eight development attacks were too weak to qualify. XA37 must establish usable coverage before forecasts.
 
 **Batch 30.** [XA37](luthier2-jet-search.md) retained the synthetic safeguards but recovered no usable development timings. Require independent timing evidence in RE52 before using these observations for forecasts.
+
+**Batch 31.** [REF24](luthier2-string-ports.md) separates the acoustic body from a magnetic pickup. [String and bell references](luthier2-string-evidence.md) still lack independent measured controls. [XK33](luthier2-control-audit.md) distinguishes simultaneous tip and hoop work from a rendered click.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -415,6 +421,8 @@ An Inria wind acoustics solver with multi-fingering impedance and separate reson
 **Batch 26.** [NF14](luthier2-vent-sweep.md) matched the first three maxima and minima in every fingering. Worst frequency error dropped from 39 Hz to zero bins on the reserved cross-fingering. Both models matched on the closed grid, refuting strict improvement everywhere. XA34 and RE50 preserve this distinction.
 
 **Batch 27.** [XA34](luthier2-extrema.md) bounded interpolation errors using independent noiseless resonators and a held tube family. This leaves NF14 unchanged. The original closed-hole tie and any new geometry wait for RE50 after ARCH01.
+
+**Batch 31.** [REF03](luthier2-wind-literature.md) traces the radiation correction and [XA31](luthier2-probe-loads.md) the moving reed derivative. Neither supplies measured effective area.
 
 **Next check.** Inspect input impedance over fingerings. Match dips as well as peaks before adding a reed. See release details below.
 
@@ -854,6 +862,8 @@ A wind-controller instrument collection by gazillion101 with a useful test for f
 **[Batch 16](luthier2-brass-starts.md).** IR41 used gazillion101’s trumpet voice with the output chain off. With settled host pressure, the local oscillator passed onset, register and high-band fraction gates at all three breath controls, including the withheld 80/127. The tone remained darker and the locked mode cannot test overblowing.
 
 **Batch 30.** [REF08](luthier2-brass-primary.md) traces a newer revision to a UNSW workbook and an Edinburgh geometry lead. Reference planes and permission to reuse the data remain unresolved. [REF07](luthier2-double-probes.md) checks the provisional oboe geometry. [XA30](luthier2-branch-map.md) separates sustained registers from short attacks.
+
+**Batch 31.** [REF08](luthier2-wind-literature.md) found five matching bell sections in PrintBone. Agreement between transcriptions does not locate the measurement plane.
 
 **Next check.** Before building a reed, supply numeric fixtures at the intended period, half and third periods, plus silence, a strong second harmonic and short wrong-register intervals. Compare period-only and multi-lag classification at two sample rates with equal window durations. Require fewer missed register errors without more false alarms on valid attacks.
 
@@ -1489,6 +1499,8 @@ The concert grand notes trace per-key speaking lengths and homogenized diameters
 
 **Batch 30.** [P81a](luthier2-piano-sources.md) follows the reader to a second version of the Plath archive. Reader assumptions cannot establish the acquisition clock or synchronization on their own.
 
+**Batch 31.** [P78a](luthier2-piano-eligibility.md) distinguishes a documented winding break from a tension rule. Independent masses are still needed.
+
 **Next check.** Withhold keys adjacent to a winding transition. Compare line mass and partial stretch for equivalent and physical sections at matched tuning.
 
 ### open_grand
@@ -1505,6 +1517,8 @@ The method notes describe bare ends and a wound center on the lowest 20 keys. Bo
 
 **[Batch 18](luthier2-winding-probes.md).** IR79 checked both end setbacks at three bass keys. A distributed model matched the held ratios within 0.00048 cent using the sixteenth partial as the anchor. The largest sounding median discrepancy was below 1.44 cents. The host does not establish an actual wire's dimensions or bridge force.
 
+**Batch 31.** [P79a](luthier2-piano-eligibility.md) checked both estimated winding offsets in a newer revision. Rendering geometry supplies no measured support reaction.
+
 **Next check.** Shift the wound section at fixed total mass and fundamental. Compare mode shapes and bridge force after checking continuity at both joins.
 
 ### forte
@@ -1519,6 +1533,8 @@ The electric grand describes short strings without a soundboard and cites longit
 * A single summed bridge-force channel cannot tell whether an electric grand pickup has changed its directional sensitivity or the string is moving differently. Isolate the horizontal contribution while holding the vertical and longitudinal drives fixed.
 
 **[Batch 18](luthier2-piano-partials.md).** IR80 stays open. The pinned [electric grand engine](https://github.com/jdthaler/forte/blob/6428c4d0b9e2f101ed0e130fa01c26da38c9302c/native/instruments/grand/grand-engine.cpp#L336-L340) senses bridge force through a piezo with no pickup clearance control. P80b instead held horizontal sensitivity at 0.37 on keys 60 and 84. The vertical and longitudinal contributions plus the scaled horizontal force reproduced the pre-pan signal exactly. Omitting horizontal force missed by more than 3.76% relative L2 on both keys.
+
+**Batch 31.** [IR80](luthier2-piano-eligibility.md) checked the updated electric grand. Pickup clearance is still absent.
 
 **Next check.** Require an actual clearance control on a short-string host for IR80. Keep the tine pickup and electric grand force sensor separate.
 
@@ -1537,6 +1553,8 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 **[Batch 14](luthier2-piano-wire.md).** The Plath DOI led to P87. Original channel and rights review remains open.
 
 **Batch 30.** [P81a](luthier2-piano-sources.md) traced the Plath record family and sensor metadata. Verify the actual files, rights and channel alignment before joint response tests.
+
+**Batch 31.** [P81a](luthier2-piano-eligibility.md) reconciled the byte count from two readers. The actual archive, license and sample alignment still require verification.
 
 **Next check.** Verify the dataset rights, calibration and alignment. Identify which independent response comparisons it supports and leave missing channels unscored.
 
@@ -1567,6 +1585,8 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 * A single microphone spectrum cannot tell us whether a resonance disappears at other angles. Before using array measurements we need channel geometry and rights for the specific edition.
 
 **[Batch 16](luthier2-brass-evidence.md).** P83a found secondary documentation of a 32-channel array for guitar and harp. The reported diameter and integration area imply a 5.96 dB difference in power normalization. Verify channel positions and file-specific terms separately before using any recordings. No held-angle test ran.
+
+**Batch 31.** [P83a](luthier2-array-ports.md) checked an angular estimator on synthetic data. Resolve the radius before withholding real observation angles.
 
 **Next check.** Verify the archive version, terms and array calibration. If qualified, hold out directions and compare angular nulls at constant source excitation.
 
@@ -1622,6 +1642,8 @@ A Go piano project with modal and waveguide implementations. Following the Plath
 
 * A single pressure decay cannot tell whether the bridge and the listener observe different changes during the same strike.
 
+**Batch 31.** [P87a](luthier2-array-ports.md) checked time alignment on synthetic acceleration, force and pressure. Actual sessions remain behind P81a.
+
 **Next check.** Verify permissions and channel calibration. Align on key force and compare late/attack power at the bridge and both ears, retaining repeats and withholding sessions.
 
 ### FastBowedString
@@ -1658,6 +1680,8 @@ The [PMS bibliography](https://github.com/xirtus/pms/blob/e788369a3627d0229de073
 
 ### Jamaican Jonkonnu
 
+**Batch 31.** [REF18, MOVE27 and MOVE28](luthier2-jonkonnu.md#batch-31--group-and-measurement-eligibility) separate costume records from permission and synchronized performance evidence.
+
 **[Batch 15 access review](luthier2-jonkonnu.md).** Two additional National Library of Jamaica leads concern Miss Lou’s archive and festival photographs. Neither establishes a specific performance. The proxy rejected official catalog connections. Keep community context, access and reuse rights open.
 
 REF18 remains open. Start with the [CARIFESTA archive index, doc015](https://github.com/rjkooiker/carifesta-archives/blob/e7da8f1578e28ac3c75cf69a6bda6661a8eb1745/carifesta.csv). It locates **Jonkonnu performer interviews** in the [Judith Bettelheim Papers](https://txarchives.org/utlac/finding_aids/00520.xml), Benson Latin American Collection, UT Austin, box 5, tape 4, side A. The same entry lists the 29 July 1976 Roots & Rhythm program at the Garden Theatre, Jamaica House, with Jamaican, Surinamese and Belizean participants. Do not infer an interviewee's community, performance date or ensemble from the shared tape. The archive, JCDC, JIS and National Library of Jamaica endpoints returned HTTP 403 here. No recording was accessed. Interview consent, transcription, sample and redistribution rights remain unverified.
@@ -1684,6 +1708,8 @@ These are candidate inputs from GitHub. Retrieve the pinned file and compare the
 **Column audit.** The teaching notebook names the columns frequency, impedance and phase. The inspected OpenWInD 0.12.4 writer in `openwind/impedance_computation.py` describes frequency, real and imaginary components. Even the requested delimiter differs from the stored file. For columns f, b, c, count only interior values strictly above both neighbors without smoothing. The first eight maxima of |b| are 59, 180, 299, 415, 520, 607, 686 and 767 Hz. With √(b²+c²) they are 59, 180, 299, 414, 520, 608, 688 and 771 Hz. Matching the first three peaks would miss this ambiguity. [REF01](luthier2-bore-controls.md) verified normalized Cartesian output against a fresh 0.12.4 solve to 1.13e−7 relative error. It leaves the archived table uncalibrated. The same Cartesian magnitude rule on Ablitzer’s example yields 541 local maxima. These counts measure the behavior of the detector, not the number of physical resonances.
 
 ### Brass literature to verify
+
+**Batch 31.** [REF03](luthier2-wind-literature.md) checks load and bore conventions. Valve travel remains unresolved.
 
 **Batch 30.** [REF03](luthier2-brass-primary.md) checks the primary equations and records gaps in valve geometry and loss data.
 
@@ -1714,6 +1740,8 @@ These are reproducible source inputs and paper leads. No measured pressure serie
 
 ### Flute references
 
+**Batch 31.** [REF06](luthier2-wind-literature.md) checks the propagation clock against Smith and identifies a separate WhistleSim jet delay.
+
 [REF06 and XA23](luthier2-turbulence.md) separate bibliographic uncertainty from the measured jet prefix.
 
 [Brochec’s bibliography](https://github.com/nbrochec/flute-physical-modelling/blob/d0fbe3c1f94357483367db5eca5dc0fa8d461049/README.md#L19-L25) connects Julius O. Smith’s *Physical Modeling Using Digital Waveguides* (1992) with Välimäki and colleagues’ *A Real-Time DSP Implementation of a Flute Model* (1992) and Välimäki, Karjalainen and Laakso’s *Modeling of Woodwind Bores with Finger Holes* (1993). Use the last paper to check how a side branch returns pressure. The linked notebook’s two pass-through functions cannot establish that behavior. These are secondary citations pending primary review.
@@ -1721,6 +1749,8 @@ These are reproducible source inputs and paper leads. No measured pressure serie
 [Flute_DigitalWaveguide’s README](https://github.com/mariusono/Flute_DigitalWaveguide/blob/5818e83915a22215bbff7f0884866c8efc2317a9/README.md#L1-L2) credits a [Csound modeling chapter](https://www.eumus.edu.uy/eme/ensenanza/electivas/csound/materiales/book_chapters/19mathmodels/19math_models.htm). [ts-flute’s whistle](https://github.com/geon/ts-flute/blob/a3358fc5ed93980121ff45d34cca152da4c5a831/src/ChamberlinOscillator.ts#L1-L11) cites [EarLevel’s digital state-variable filter note](https://www.earlevel.com/main/2003/03/02/the-digital-state-variable-filter/). Follow these leads to check delay compensation and oscillator tuning separately before attributing a pitch shift to jet dynamics. Neither citation supplies a measured flute response.
 
 ### Double reed references
+
+**Batch 31.** [REF07 and WIND06](luthier2-probe-loads.md) qualify synthetic pressure ratios only. Real probe measurements remain missing.
 
 **Batch 30.** [REF07](luthier2-double-probes.md) records the remaining calibration, loss and regime evidence needed to qualify the probes.
 
@@ -1768,6 +1798,8 @@ The archive records baseline identifier `e45f2f1942445ad173600e0fb8b0324e2704784
 * [Marimba transfer](marimba-transfer-v1.protocol.json), [validation](marimba-validation-v1.protocol.json) and [xylophone mallet v1](xylophone-mallet-transfer-v1.protocol.json) and [v2](xylophone-mallet-transfer-v2.protocol.json) retain trial controls and holdout policies. Keep their original partitions when reusing results.
 
 ### Wind data and software leads
+
+**Batch 31.** [REF08](luthier2-wind-literature.md) compares PrintBone with the Openhorn transcription. [REF11](luthier2-wind-literature.md) records bar and voice implementation leads and missing primary evidence.
 
 **Batch 30.** [REF08](luthier2-brass-primary.md) traces the workbook and geometry references through Openhorn.
 

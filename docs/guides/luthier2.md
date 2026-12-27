@@ -875,6 +875,27 @@ Run `PYTHONPATH=src:tests python -m unittest test_jet_search test_branch_map tes
 Installed checks covered CLI discovery, comparison help, missing inputs,
 fresh playback and all seven stories. Playback defaults are unchanged.
 
+### Batch thirty-one · Measurement readiness
+
+Reviewed modeling, DI, story, acceptance and studio guidance against
+[batch 31](../inspiration/luthier2-batches.md#batch-31-closeout).
+Existing guidance separates measured evidence, numerical controls and
+replay. No skill revision required. An automated stage can reject a
+bad listening pair or a shifted sensor clock. Only a listener or a
+qualified capture can supply the corresponding observation.
+
+| Owner and source | Scope |
+|---|---|
+| StringPortsConfig · PMS e788369a3627 and Pajupilli | [Board impulses and guitar ports](../inspiration/luthier2-string-ports.md) verify engine timing and incompatible pickup locations. |
+| ArrayPortsConfig · synthetic controls | [Array and strike checks](../inspiration/luthier2-array-ports.md) require independent angular observations and synchronized physical channels before transfer. |
+| BoreGeometryConfig · synthetic tube standards | [Probe calibration](../inspiration/luthier2-probe-loads.md) fixes pressure direction and measurement plane. |
+| DrumDriveConfig and FilterTransferConfig · analytic controls and native hammers | [Signed work and listening](../inspiration/luthier2-control-audit.md) preserve energy direction, waveform differences and tails. |
+| EquipmentStudioConfig and existing session providers | [Playback](../inspiration/luthier2-control-audit.md) compares default and disk-backed PCM across eight routes. Check new adoptions individually. |
+
+Run `PYTHONPATH=src:tests python -m unittest test_string_ports test_array_ports test_probe_loads test_port_energy`.
+Installed checks covered CLI discovery, comparison help, missing inputs,
+fresh playback and eight stories. No playback defaults changed.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-No active assignments. See the [batch 30 closeout](luthier2-batches.md#batch-30-closeout). All retries wait for [ARCH01](#object-model-and-body-review).
+No active assignments. See the [batch 31 evidence review](luthier2-batches.md#batch-31-closeout). All retries wait for [ARCH01](#object-model-and-body-review).
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -356,8 +356,8 @@ See [player motion and contact](luthier2-technique.md) for the measurement desig
 - [x] MOVE25 **Coordination** — Change the sticking while both pedal tasks stay fixed. [Verified](luthier2-coordination.md)
 - [x] MOVE26 **Effort and recovery** — Repeat matched movement patterns before and after a rest. [Verified](luthier2-recovery.md)
 
-- [ ] MOVE27 [Jamaican Jonkonnu](luthier2-sources.md#jamaican-jonkonnu) — Measure damping at fixed strike with documented support and hand occupancy during movement.
-- [ ] MOVE28 [Jamaican Jonkonnu](luthier2-sources.md#jamaican-jonkonnu) — Test whether dancer cues predict ensemble attacks beyond shared pulse, separately by group.
+- [ ] MOVE27 [Jamaican Jonkonnu](luthier2-sources.md#jamaican-jonkonnu) — Measure damping at fixed strike with documented support and hand occupancy during movement. [Blocked on matched strikes](luthier2-jonkonnu.md)
+- [ ] MOVE28 [Jamaican Jonkonnu](luthier2-sources.md#jamaican-jonkonnu) — Test whether dancer cues predict ensemble attacks beyond shared pulse, separately by group. [Blocked on group timing](luthier2-jonkonnu.md)
 
 ## Wind comparisons
 
@@ -368,7 +368,7 @@ Use the [eight comparison designs](luthier2-review-air.md#first-comparisons-for-
 - [x] WIND03 Account for valve storage, losses and moving-boundary work in slide reversals. [Verified](luthier2-trombone.md)
 - [x] WIND04 Separate vent suppression, cone geometry and reed changes under cross fingering. [Verified](luthier2-vent.md)
 - [x] WIND05 Separate jet travel, passive tuning and membrane feedback. [Verified](luthier2-jet-growth.md)
-- [ ] WIND06 Calibrate a narrow bore and vary staple loss independently of cone geometry.
+- [ ] WIND06 Calibrate a narrow bore and vary staple loss independently of cone geometry. [Blocked on REF07](luthier2-probe-loads.md)
 - [x] WIND07 Measure free-reed side flow near zero displacement on both sides of the plate. [Verified](luthier2-clearance.md)
 - [x] WIND08 Distinguish changing bell load from moving the listener. [Verified](luthier2-bell-load.md)
 
@@ -387,41 +387,41 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] CORE09 Repeat the preview and detailed comparison on bowed playback with identical gesture controls. [Verified](luthier2-playback-budget.md)
 - [x] CORE10 Repeat on piano, bars and kit separately. Preserve independent state budgets, timing and held-out errors for each. [Refuted on piano, original kit control invalid](luthier2-playback-fidelity.md)
 - [x] CORE11 Test construction and replay for equipment lacking standalone modeling requests, including cello, bass and drums. [Verified](luthier2-playback-fidelity.md)
-- [ ] CORE12 Verify injected substitutes, fresh state, determinism, block invariance and unchanged legacy defaults for each adopted mechanism. [Partial coverage of 12 cases](luthier2-playback-coverage.md)
+- [ ] CORE12 Verify injected substitutes, fresh state, determinism, block invariance and unchanged legacy defaults for each adopted mechanism. [Partial coverage of 12 cases](luthier2-playback-coverage.md) [Eight additional session checks](luthier2-control-audit.md)
 
 - [x] CORE13 Profile hammer contact, wire evolution, sympathy and radiation separately on full piano gestures. Measure instrumentation overhead. Wire dominance failed. [Refuted](luthier2-history.md)
-- [ ] CORE14 Run a level-matched, blinded listening test on the CORE03 original and filtered hammer contacts with delay compensated. Keep audible detection separate from measured stop-band rejection.
+- [ ] CORE14 Run a level-matched, blinded listening test on the CORE03 original and filtered hammer contacts with delay compensated. Keep audible detection separate from measured stop-band rejection. [Blinded kit prepared, listening pending](luthier2-control-audit.md)
 - [ ] CORE15 Revisit `CORE13` by timing board kernel creation and convolution separately. Test a cheaper alternative against unchanged output and natural release.
 
 ## Reference investigations
 
 - [x] REF01 Resolve [trumpet column ambiguity](luthier2-sources.md#brass-geometry-and-response-data) by regenerating the hose example with explicit units, solver version and phase convention. [Verified](luthier2-bore-controls.md)
 - [x] REF02 Qualify the cylinder response, valve graph and flare dimensions independently. Preserve unsupported cases. [Verified](luthier2-bore-controls.md)
-- [ ] REF03 Check primary [brass literature](luthier2-sources.md#brass-literature-to-verify) for boundary assumptions, loss laws, valve geometry and identification limits. [Partial](luthier2-brass-evidence.md) [Primary evidence and limits](luthier2-brass-primary.md)
+- [ ] REF03 Check primary [brass literature](luthier2-sources.md#brass-literature-to-verify) for boundary assumptions, loss laws, valve geometry and identification limits. [Partial](luthier2-brass-evidence.md) [Primary evidence and limits](luthier2-brass-primary.md) [Boundary assumptions checked](luthier2-wind-literature.md)
 - [x] REF04 Verify [ACMT versions and clarinet controls](luthier2-sources.md#woodwind-geometry-controls-and-reed-references), including step count, pitch labels and hole encoding. [Verified](luthier2-hole-network.md)
 - [x] REF05 Separate assumed sheng geometry from measured reed parameters. Verify the reduced clarinet stability derivation. [Verified](luthier2-reed-motion.md)
-- [ ] REF06 Trace the [flute papers](luthier2-sources.md#flute-references) to original jet, hole and delay equations. [Primary equations outstanding](luthier2-turbulence.md)
-- [ ] REF07 Qualify [oboe and bassoon probe data](luthier2-sources.md#double-reed-references), pressure losses, ordinary and overblown observations and uncertainty. [Calibration and uncertainty missing](luthier2-reference-qualification.md) [Access recheck](luthier2-reed-geometry.md#ref07--empirical-calibration-remains-open) [Probe requirements and access](luthier2-double-probes.md)
-- [ ] REF08 Locate calibrated [UNSW impedance and Edinburgh bore data](luthier2-sources.md#wind-data-and-software-leads). Verify licenses and reference planes. [Partial](luthier2-brass-evidence.md) [Workbook and geometry leads](luthier2-brass-primary.md)
+- [ ] REF06 Trace the [flute papers](luthier2-sources.md#flute-references) to original jet, hole and delay equations. [Primary equations outstanding](luthier2-turbulence.md) [Propagation convention verified](luthier2-wind-literature.md)
+- [ ] REF07 Qualify [oboe and bassoon probe data](luthier2-sources.md#double-reed-references), pressure losses, ordinary and overblown observations and uncertainty. [Calibration and uncertainty missing](luthier2-reference-qualification.md) [Access recheck](luthier2-reed-geometry.md#ref07--empirical-calibration-remains-open) [Probe requirements and access](luthier2-double-probes.md) [Three-standard control only](luthier2-probe-loads.md)
+- [ ] REF08 Locate calibrated [UNSW impedance and Edinburgh bore data](luthier2-sources.md#wind-data-and-software-leads). Verify licenses and reference planes. [Partial](luthier2-brass-evidence.md) [Workbook and geometry leads](luthier2-brass-primary.md) [Five bell sections cross-checked](luthier2-wind-literature.md)
 - [x] REF09 Verify [piano bibliography](luthier2-sources.md#reading-beyond-repositories) for scale, wound stiffness, felt, axial motion and air coupling. [Bibliography verified, empirical constants unqualified](luthier2-piano-evidence.md)
-- [ ] REF19 Verify full piano primary texts and rights for measurement reuse before adopting empirical constants from [REF09](luthier2-piano-evidence.md). [Primary texts and rights outstanding](luthier2-reference-qualification.md) [Primary access blocked](luthier2-piano-wire.md) [Additional primary leads](luthier2-piano-sources.md)
-- [ ] REF10 Resolve conflicting [bow citations](luthier2-review-strings.md#following-the-references-one-level-further) and verify finite-width and thermal benchmarks. [Two material records checked](luthier2-bow-recovery.md). Need original pagination, conditions and measurement rights.
-- [ ] REF11 Check [bar and mallet originals](luthier2-review-struck.md#following-the-references) and the vocal tuning and radiation [paper leads](luthier2-review-air.md#following-the-references). [Bibliographies checked](luthier2-bar-bending.md). Need the original texts and the Silva erratum before using constants.
+- [ ] REF19 Verify full piano primary texts and rights for measurement reuse before adopting empirical constants from [REF09](luthier2-piano-evidence.md). [Primary texts and rights outstanding](luthier2-reference-qualification.md) [Primary access blocked](luthier2-piano-wire.md) [Additional primary leads](luthier2-piano-sources.md) [Measured and inferred rows](luthier2-piano-eligibility.md)
+- [ ] REF10 Resolve conflicting [bow citations](luthier2-review-strings.md#following-the-references-one-level-further) and verify finite-width and thermal benchmarks. [Two material records checked](luthier2-bow-recovery.md). Need original pagination, conditions and measurement rights. [Cambridge records located](luthier2-string-evidence.md)
+- [ ] REF11 Check [bar and mallet originals](luthier2-review-struck.md#following-the-references) and the vocal tuning and radiation [paper leads](luthier2-review-air.md#following-the-references). [Bibliographies checked](luthier2-bar-bending.md). Need the original texts and the Silva erratum before using constants. [Implementation leads](luthier2-wind-literature.md)
 - [x] REF12 Requalify [existing cello, percussion, violin and bar evidence](luthier2-sources.md#existing-submediant-studies) with original holdouts and dimensional errata. [Archive audit](luthier2-legacy-evidence.md)
 - [x] REF13 Verify [R01 archive availability and hashes](luthier2-sources.md#r01-internal-calibration). Keep missing evidence explicit and new captures separately identified. [Verified](luthier2-archive.md)
 - [x] REF14 Test the four R01 matches on held-out pitches, dynamics or surface speeds, one report per instrument. Keep observation filters out of mechanical inference. [Refuted](luthier2-holdouts.md)
 - [x] REF15 Classify each registered project for direct comparison, including shared ancestry, permitted use and build reproducibility. Keep restricted sources concept-only. [Classified 85 projects](luthier2-comparison-inventory.md)
 - [x] REF16 For each eligible engine add a separate linked task for an internal reference fixture and native instrument reproduction with matched controls. For tools preserve a numerical fixture instead. [Registered 51 comparisons](luthier2-comparison-inventory.md)
 - [x] REF17 Follow new citations and repeat family searches. Add a project block, evidence status and corresponding gap checkboxes in the same commit. [Three studies added](luthier2-sources.md#algo-piano)
-- [ ] REF18 **Jamaican Junkanoo (Jonkonnu, John Canoe)** — Start with Jamaican performers’ accounts and documented performances. Record the community, period, ensemble roles and instrument construction. Investigate how players hold and play each instrument while moving and how musicians and dancers cue one another. Distinguish local variations from Bahamian Junkanoo. Add sources and recording rights to the [register](luthier2-sources.md) and propose testable modeling gaps. [Interviews located, access pending](luthier2-sources.md#jamaican-jonkonnu) [Access and rights follow-up](luthier2-jonkonnu.md)
+- [ ] REF18 **Jamaican Junkanoo (Jonkonnu, John Canoe)** — Start with Jamaican performers’ accounts and documented performances. Record the community, period, ensemble roles and instrument construction. Investigate how players hold and play each instrument while moving and how musicians and dancers cue one another. Distinguish local variations from Bahamian Junkanoo. Add sources and recording rights to the [register](luthier2-sources.md) and propose testable modeling gaps. [Interviews located, access pending](luthier2-sources.md#jamaican-jonkonnu) [Access and rights follow-up](luthier2-jonkonnu.md) [Contextual records only](luthier2-jonkonnu.md)
 
 - [x] REF20 Separate stationary observation from note-specific spectral lines on known synthetic filters. Verify identity and equal-gain controls and freeze smooth envelope extraction before new captures. [Verified](luthier2-reference-controls.md)
 
-- [ ] REF21 Establish a shared calibrated bow-speed control independent of pressure and gain for the native cello and PMS before RE23. ReturningBow has a speed probe but the native cello performance does not carry calibrated speed into the reference renderer. [Manual travel changes load](luthier2-bow-speed.md)
+- [ ] REF21 Establish a shared calibrated bow-speed control independent of pressure and gain for the native cello and PMS before RE23. ReturningBow has a speed probe but the native cello performance does not carry calibrated speed into the reference renderer. [Manual travel changes load](luthier2-bow-speed.md) [Expression also changes pre-slip gain](luthier2-string-evidence.md)
 
 - [x] REF22 Separate key-dependent motion and receiver coloration with simultaneous bridge and output measurements under known excitation. CORE13 records stage timing only. The direct board capture supplies taps missing from the two output-only references. [Verified](luthier2-piano-ports.md)
 - [x] REF23 Validate metre-to-speaking-length conversion and matched fixed saddle distance across Pajupilli and native fretted courses. [Verified](luthier2-saddle-distance.md)
-- [ ] REF24 Separate course pickup response from body transfer under independently measured excitation. Verify support, polarity and physical observation point on both guitar models.
+- [ ] REF24 Separate course pickup response from body transfer under independently measured excitation. Verify support, polarity and physical observation point on both guitar models. [Pickup and body points incompatible](luthier2-string-ports.md)
 
 ## External comparisons
 
@@ -476,7 +476,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] NF76 [Yvhann bassoon and clarinet acoustics](luthier2-sources.md#yvhann-bassoon-and-clarinet-acoustics) — Cylinder and cone internal pressure on a withheld length. [Verified](luthier2-duct-studies.md)
 - [x] IR78 [unsampled-piano](luthier2-sources.md#unsampled-piano) — Grand piano across a winding transition after implementation review. [Verified](luthier2-winding-probes.md)
 - [x] IR79 [open_grand](luthier2-sources.md#open_grand) — Wound string with a held-out winding setback. [Verified](luthier2-winding-probes.md)
-- [ ] IR80 [forte](luthier2-sources.md#forte) — Electric grand short string with a held-out pickup clearance. [Held](luthier2-piano-partials.md) until an electric grand exposes actual pickup clearance. The pinned piezo exposes directional sensitivity only.
+- [ ] IR80 [forte](luthier2-sources.md#forte) — Electric grand short string with a held-out pickup clearance. [Held](luthier2-piano-partials.md) until an electric grand exposes actual pickup clearance. The pinned piezo exposes directional sensitivity only. [Newer engine still lacks clearance](luthier2-piano-eligibility.md)
 - [x] IR86 [synthetic-instruments](luthier2-sources.md#synthetic-instruments) — Oboe with an apex delay change and tuning corrections disabled. [Verified](luthier2-apex-motion.md)
 
 - [x] IR88 [FastBowedString](luthier2-sources.md#fastbowedstring) — Bow feedback at fixed pressure and speed on an unseen bow position. [Verified](luthier2-bow-update.md)
@@ -487,7 +487,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 ### Strings and bows
 
 - [x] XS01 [Playback coverage](luthier2-review-strings.md#which-string-actually-plays) — Perturb one physical parameter through export and reload. Identify the affected guitar, Cedar, bass and ukulele factories and require unchanged legacy recipes. [Refuted](luthier2-playback-coverage.md)
-- [ ] XS02 [Real string scale](luthier2-modeler.md#g01--which-string-played-the-pitch) — Fit plain and wound courses from measured mass and open partials. Hold out stopped pitches and decay rates to test core rigidity and material loss independently. [Numerical control passed](luthier2-pickup-observations.md). Still need weighed courses and paired measurements.
+- [ ] XS02 [Real string scale](luthier2-modeler.md#g01--which-string-played-the-pitch) — Fit plain and wound courses from measured mass and open partials. Hold out stopped pitches and decay rates to test core rigidity and material loss independently. [Numerical control passed](luthier2-pickup-observations.md). Still need weighed courses and paired measurements. [Independent mass missing](luthier2-string-evidence.md)
 - [x] XS03 [Reference pluck removal](luthier2-review-strings.md#excitation-rest-contact-and-release) — Remove hand coloration from a measured spectrum, mask nodes and predict a held-out position. Check for residual nulls from the first hand. [Verified](luthier2-pluck-transfer.md)
 - [x] XS04 [Release transients](luthier2-modeler.md#what-to-measure-next) — With the force history fixed, isolate board unloading and nail impact. Compare onset centroid and bridge impulse against a held-out attack. [Refuted](luthier2-string-release.md)
 - [x] XS05 [Dynamic tension](luthier2-review-strings.md#excitation-rest-contact-and-release) — Double small displacement at fixed fret and test for fourfold initial pitch excursion. Disable bend and pickup nonlinearities. [Verified](luthier2-legato.md)
@@ -507,8 +507,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XS19 [Banjo load](luthier2-review-strings.md#harp-and-paired-courses) — Replace a rigid support with a membrane and vary only its tension. Check string decay near moving membrane poles. [Verified](luthier2-string-feedback.md)
 - [x] XS20 [Sitar bridge](luthier2-review-strings.md#harp-and-paired-courses) — Compare in-loop grazing with output buzz at matched level. Mute the sympathetic bank, then restore receivers individually and measure returned energy. [Verified](luthier2-string-feedback.md)
 - [x] XS21 [Dispersive loops](luthier2-review-strings.md#following-the-references-one-level-further) — Vary dispersion and loop filtering separately. Compare uncompensated and phase-corrected fundamental tuning while preserving the target partial stretch. [Verified](luthier2-loop-phase.md)
-- [ ] XS22 [Release measurement](luthier2-string-release.md) Measure a multi-mode bridge response and separate board and nail event times independently of the onset spectrum. Qualify alignment on held pulls.
-- [ ] XS23 [Wolf reference](luthier2-cello-motion.md) Qualify a closed stick-slip source and measured bridge impedance against an independent cello wolf observation with synchronized steady drive and envelope data.
+- [x] XS22 [Release measurement](luthier2-string-release.md) Measure a multi-mode bridge response and separate board and nail event times independently of the onset spectrum. Qualify alignment on held pulls. [Verified on simulated harp](luthier2-string-ports.md)
+- [ ] XS23 [Wolf reference](luthier2-cello-motion.md) Qualify a closed stick-slip source and measured bridge impedance against an independent cello wolf observation with synchronized steady drive and envelope data. [Impedance and motion missing](luthier2-string-evidence.md)
 - [x] XS24 [Bow material controls](luthier2-bow-update.md) Vary nonzero stiffness and linear damping independently at fixed pressure and speed. Compare partial drift and decay with analytical modes before assigning either effect to bow position. [Verified](luthier2-bow-material.md)
 
 ### Struck instruments
@@ -533,7 +533,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XK13 Match impulse across exponential, prescribed and moving mallet pulses. Compare bandwidth and phase-dependent bar restrikes before enabling hysteresis. [Verified](luthier2-bar-impact.md)
 - [x] XK14 Compare a rotating vibraphone aperture with gain modulation at twice shaft frequency. Check whether bar motion changes beneath matching sidebands. [Verified](luthier2-box-response.md)
 - [x] XK15 Detune the celesta box independently of plate supports. Measure plate mobility and radiated decay against separately documented box dimensions. [Verified](luthier2-box-response.md)
-- [ ] XK16 Compare tubular bell pitch inferred from upper partial spacing with the lowest pole against independent pitch labels. [Numerical control only](luthier2-box-response.md). Need strike labels independent of upper partials for the same tubes.
+- [ ] XK16 Compare tubular bell pitch inferred from upper partial spacing with the lowest pole against independent pitch labels. [Numerical control only](luthier2-box-response.md). Need strike labels independent of upper partials for the same tubes. [Independent pitch labels missing](luthier2-string-evidence.md)
 - [x] XK17 Test steelpan upper-mode growth against passive redistribution. Disable coupling and check the source mode's energy budget. [Verified](luthier2-gong-motion.md)
 
 #### [Drums, cymbals and auxiliary percussion](luthier2-review-struck.md#from-independent-kit-hits-to-interacting-bodies)
@@ -553,7 +553,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XK30 [Check exported behavior](luthier2-review-struck.md#where-state-survives-today) for retained bar mobility, keyboard coupling and kit event order across block sizes. Preserve Pocket and Rock v1 replay and Rock v2 controls. [Refuted](luthier2-playback-coverage.md)
 - [x] XK31 [Hammer footprint](luthier2-felt-contact.md) Check convergence with mode count and replay the same measured force through different spatial patches before allowing force feedback. [Verified](luthier2-piano-ports.md)
 - [x] XK32 [Drift and damping](luthier2-piano-partials.md) Quantify the amplitude bias of fixed and moving analysis windows on constant-envelope chirps (fixed analytic signal power) and independently damped tones. [Verified](luthier2-partial-drift.md)
-- [ ] XK33 [Rim and shell work](luthier2-drum-drive.md) Qualify measured cross-stick and brush forces with synchronized contact velocity. Separate gross delivered work from energy returned to the hand and net work at each port.
+- [ ] XK33 [Rim and shell work](luthier2-drum-drive.md) Qualify measured cross-stick and brush forces with synchronized contact velocity. Separate gross delivered work from energy returned to the hand and net work at each port. [Signed work verified on controls only](luthier2-control-audit.md)
 
 ### Additional investigations for air, voice and electronic instruments
 
@@ -568,7 +568,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XA28 [Trombolese](luthier2-vent-controls.md) Map waveguide dispersion and separate sustained registers from quiet peaks during decay across vent openings. [Verified](luthier2-register-tracks.md)
 - [x] XA29 [Pajupilli](luthier2-wave-retry.md) Calibrate phase on growing analytic traveling waves with unequal end samples and fixed duration. Reserve new growth rates. [Verified](luthier2-face-clock.md)
 - [x] XA30 [Sustained branches](luthier2-register-tracks.md) Map lip and reed tuning, vent opening, fingering and supply. Require late energy and two distinct sustained registers before counting switches. [Refuted](luthier2-branch-map.md)
-- [ ] XA31 [Reed volume flow](luthier2-reed-motion.md) Establish effective swept area and opening independently from blade geometry and matched flow measurements. [Numerical control only](luthier2-blade-area.md)
+- [ ] XA31 [Reed volume flow](luthier2-reed-motion.md) Establish effective swept area and opening independently from blade geometry and matched flow measurements. [Numerical control only](luthier2-blade-area.md) [Kinematics review](luthier2-probe-loads.md)
 - [x] XA32 [Exterior interaction](luthier2-hole-network.md) Reserve finer ACMT sweeps with an unseen hole spacing. Bound peak interpolation error against direct complex solves. [Verified](luthier2-hole-sweeps.md) Reserve 55 mm for RE42. The 95 mm gap is now development evidence.
 - [x] XA33 [Flute timing](luthier2-incoming-forecast.md) Measure propagation delay and carrier drift on known chirps and development attacks only. Preserve the previous fixed-frequency clock. [Verified](luthier2-jet-timing.md)
 - [x] XA34 [Grid resolution](luthier2-vent-sweep.md) Bound peak and dip interpolation errors against independent continuous extrema on known resonators before comparing small closed-hole shifts. [Verified](luthier2-extrema.md)
@@ -744,16 +744,16 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 
 ### Piano and wind reference leads
 
-- [ ] P78a [unsampled-piano](luthier2-sources.md#unsampled-piano) — Hold out keys around a scale break and compare equivalent and physical wire sections. [Synthetic only](luthier2-piano-wire.md)
-- [ ] P79a [open_grand](luthier2-sources.md#open_grand) — Move a wound center section at fixed mass and pitch. Test both joins and bridge force. [Synthetic only](luthier2-piano-wire.md)
+- [ ] P78a [unsampled-piano](luthier2-sources.md#unsampled-piano) — Hold out keys around a scale break and compare equivalent and physical wire sections. [Synthetic only](luthier2-piano-wire.md) [Scale break assumptions](luthier2-piano-eligibility.md)
+- [ ] P79a [open_grand](luthier2-sources.md#open_grand) — Move a wound center section at fixed mass and pitch. Test both joins and bridge force. [Synthetic only](luthier2-piano-wire.md) [Estimated gaps](luthier2-piano-eligibility.md)
 - [x] P80a [forte](luthier2-sources.md#forte) — Separate pickup clearance and axial return on short electric grand strings. [Verified](luthier2-pickup-observations.md)
 - [x] P80b [forte](luthier2-sources.md#forte) — Isolate sideways sensitivity from longitudinal and vertical force on the electric grand. Hold out sensitivity at fixed strike. [Verified](luthier2-piano-partials.md)
-- [ ] P81a [bBpiano](luthier2-sources.md#bbpiano) — Qualify Plath archive rights, measurement channels and alignment for joint response tests. [Primary access blocked](luthier2-piano-wire.md) [Channel metadata and alignment limits](luthier2-piano-sources.md)
+- [ ] P81a [bBpiano](luthier2-sources.md#bbpiano) — Qualify Plath archive rights, measurement channels and alignment for joint response tests. [Primary access blocked](luthier2-piano-wire.md) [Channel metadata and alignment limits](luthier2-piano-sources.md) [Archive size corroboration](luthier2-piano-eligibility.md)
 - [x] P82a [soundgen](luthier2-sources.md#soundgen) — Detect mixed units and density substitutions with scale consistency controls. [Verified on synthetic controls](luthier2-piano-wire.md)
-- [ ] P83a [LumiViz](luthier2-sources.md#lumiviz) — Qualify array geometry and rights, then withhold observation angles at fixed excitation. [Partial](luthier2-brass-evidence.md)
+- [ ] P83a [LumiViz](luthier2-sources.md#lumiviz) — Qualify array geometry and rights, then withhold observation angles at fixed excitation. [Partial](luthier2-brass-evidence.md) [Unresolved radius](luthier2-piano-eligibility.md) [Numerical controls](luthier2-array-ports.md)
 - [x] P84a [cantus-daw](luthier2-sources.md#cantus-daw) — Move the pressure tap while preserving flow and separate static pressure recovery from total pressure loss. [Verified on synthetic controls](luthier2-reed-geometry.md)
 - [x] P85a [flute-lv2](luthier2-sources.md#flute-lv2) — Separate tap compensation from DC blocker phase and jet delay in the passive period. [Verified](luthier2-flute-loop.md)
 - [x] P86a [synthetic-instruments](luthier2-sources.md#synthetic-instruments) — Compare finite and lumped apex returns at fixed low-frequency response with tuning corrections disabled. Hold out upper peaks and move the register vent. [Verified](luthier2-apex-motion.md)
-- [ ] P87a [algo-piano](luthier2-sources.md#algo-piano) — Compare changes in late/attack power between local bridge velocity and binaural pressure on force-aligned strikes. Withhold sessions. [Held behind P81a](luthier2-piano-wire.md) pending original channel and rights evidence.
+- [ ] P87a [algo-piano](luthier2-sources.md#algo-piano) — Compare changes in late/attack power between local bridge velocity and binaural pressure on force-aligned strikes. Withhold sessions. [Held behind P81a](luthier2-piano-wire.md) pending original channel and rights evidence. [Clock mismatch risk](luthier2-piano-eligibility.md) [Numerical controls](luthier2-array-ports.md)
 - [x] P88a [FastBowedString](luthier2-sources.md#fastbowedstring) — Compare rank-one and dense implicit friction updates through zero and negative slopes at fixed mode count. [Verified](luthier2-bow-update.md)
 - [x] P89a [diff-apf](luthier2-sources.md#diff-apf) — Distinguish dispersion from pure delay at matched magnitudes and test phase near spectral nulls. [Verified](luthier2-dispersion.md)

@@ -86,3 +86,38 @@ walking tempo. Hold out a performance by group and report timing errors
 separately. A shared pulse could explain coincidence without cueing.
 Freeze numerical bounds only after qualifying the clocks and controls,
 before examining held-out outcomes.
+
+## Batch 31 · Group and measurement eligibility
+
+**REF18 remains open.** The Texas finding aid, National Library of
+Jamaica search, Jamaica Information Service and JCDC endpoints again
+returned tunnel errors (403). A public text search under Jonkonnu,
+Jonkunnu, Jonkanoo and John Canoe located two contextual records.
+
+* [RewindJa archive data](https://github.com/Georjgabriel/RewindJa-/blob/f5578b8309cad8befb2ef69f394de365f1a6e1ac/lib/archive-data.ts#L170-L175)
+  groups carnival and Jonkonnu costume material across several decades.
+  The entry lacks an item-level interview, group identifier, date of
+  performance and attribution for the participants. A date range on a
+  display card cannot locate a particular ensemble.
+* [Tun Up](https://github.com/elotroalex/archie-next/blob/e5d41c3b0adb38e41b2db57235962aeb24625b2d/src/issue09/chong-1b0904.md#L61)
+  discusses shared visual aesthetics in the context of dancehall fashion.
+  The author's [custodianship discussion](https://github.com/elotroalex/archie-next/blob/e5d41c3b0adb38e41b2db57235962aeb24625b2d/src/issue09/chong-1b0904.md#L137)
+  reinforces the need to check who can authorize reuse. A visual connection
+  supplies no evidence of common musical roles, choreography or cue timing.
+
+Neither record establishes permissions for a specific performance.
+No recording was fetched. Do not infer community-specific practice
+from another group or from a different country's festival.
+
+**MOVE27 · Blocked by REF18.** Neither record pairs stationary and
+moving strikes with matched force, support placement and hand occupancy.
+A performer holding an instrument can change both damping and its
+distance to the microphone. Require independent motion and strike
+channels before attributing a decay difference to the hand.
+
+**MOVE28 · Blocked by REF18.** Neither provides a continuous timed
+cue and attack sequence. The 1976 program listing cannot supply the
+period of the shared pulse, the identity of the cueing dancer or the
+audiovisual offset. Preserve separate group and take identifiers for
+the held performance and shuffled control described above. Neither
+dependent experiment ran.

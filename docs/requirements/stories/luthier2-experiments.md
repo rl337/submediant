@@ -230,6 +230,20 @@ results. No earlier comparison was retried.
 | [pianoports](../../../tests/fixtures/acceptance/pianoports) | [XK31 and REF22](../../inspiration/luthier2-piano-ports.md) use separate stories for prescribed force and synchronized receiver measurements |
 | [bowspeed](../../../tests/fixtures/acceptance/bowspeed) | [REF21](../../inspiration/luthier2-bow-speed.md) detects the change in contact load at fixed pressure settings |
 
+The [batch 31 executable revision](https://github.com/rl337/submediant/tree/1f03f40bdbcede9cab9f63ec5f005f3abeef34b1/tests/fixtures/acceptance)
+adds eight stages. Use `PYTHONPATH=src:tests python -m acceptance run`
+and the corresponding ID in the [guide](../../guides/luthier2-acceptance.md).
+The [listening kit](../../inspiration/luthier2-control-audit.md#results)
+is reproducible at this revision. Running its preparation stage supplies
+no listener result.
+
+| Directory | Investigations and controls |
+|---|---|
+| [arrayports](../../../tests/fixtures/acceptance/arrayports) | [P83a and P87a](../../inspiration/luthier2-array-ports.md) check angular recovery and strike timing on synthetic signals |
+| [stringports](../../../tests/fixtures/acceptance/stringports) | [XS22 and REF24](../../inspiration/luthier2-string-ports.md) separate release clocks and guitar observation points |
+| [probeloads](../../../tests/fixtures/acceptance/probeloads) | [REF07](../../inspiration/luthier2-probe-loads.md) checks three known calibration standards |
+| [portenergy](../../../tests/fixtures/acceptance/portenergy) | [CORE12, CORE14 and XK33](../../inspiration/luthier2-control-audit.md) check export parity, listening levels and signed contact work |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

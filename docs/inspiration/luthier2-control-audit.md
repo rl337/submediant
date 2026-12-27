@@ -70,3 +70,48 @@ bass_definition 13263 fa9097ed358e1441e7fdb8ae83a511ceecd9c934e0d217a82dc283ede6
 cello_definition 48960 7d301ebfb3a0aeff13c6c5192bb2a83b3c908ab2b28df2059ac0ace2d5d2d2ce
 kick_definition 11760 157bee4adb443b2dac7e98ebab5ccf6bbbfdfff4221e6e3e6da5f23481ec9621
 ```
+
+## Results
+
+**CORE12 · Eight paths verified.** All eight original WAVs reproduced
+their frozen hashes. Across 16 exports and eight fresh replays there
+were zero differing PCM bytes, including tails. Injected observers
+recorded both actual block capacities. With an override that ignores
+the requested capacity, the kick still matches at the sample
+level but fails the execution check. Continue this gate for each
+adoption. This sample does not establish coverage of every mechanism.
+
+**CORE14 · Prepared, awaiting a listener.** All four pairs retained
+distinct float32 samples. Peak .5, maximum level mismatch 2.89e−8 dB,
+maximum delay error 2.31e−14 frame. The two full responses in each pair
+share the same group delay. No tail was cropped or shifted to improve
+similarity. The page requests headphone playback at a fixed comfortable
+volume. Device resampling may affect detection. Report the listening
+chain and one complete JSON result. Do not pool repeated runs.
+
+From the [frozen kit](https://github.com/rl337/submediant/tree/1f03f40bdbcede9cab9f63ec5f005f3abeef34b1/scripts/listening)
+run `PYTHONPATH=src:tests python scripts/listening/prepare.py > build/hammer-listening.html`
+in that checkout. Open the file locally, listen to A, B and X in every
+trial, choose the match and save results at the end. No data are uploaded.
+A simulated Chromium run checked 64 responses, scoring and JSON export.
+It provides no listener evidence. Linux artifact SHA-256
+`02eab049d8a18286ed7fdd00f90ceba63b2c20afb37b89e7ebe127598224bc94`.
+
+**XK33 · Numerical control verified, empirical task open.**
+[PortWork](../../src/submediant/drum_drive.py) recovered both triples
+exactly on both clocks. A net-only substitution failed. This relies on
+synchronized power samples, with unknown motion between them.
+[The onset dataset draft](https://github.com/timlod/onset-fingerprinting/blob/9aa385972da173c14f14e43e2ec522ab58ae5b19/notebooks/dataset_draft.org#L124-L139)
+distinguishes cross-stick, rim and shell strikes and suggests varying
+force. It supplies no calibrated force plus contact-speed traces.
+[Pajupilli's later stick notes](https://github.com/jyrkialakuijala/pajupilli/blob/ccbcf981fdf6dc87b0874f8e8eb8e5e2be35d8c1/research/stick_snare.md#L59-L98)
+describe a butt on the hoop and tip resting on the head. A microphone
+or synthesized click cannot distinguish simultaneous contact work at
+these two points. Obtain colocated force and velocity on a common clock,
+separate support from strike, bound sensor skew and include brush contact
+before applying these measurements. No previous rim test was rerun.
+
+Replay `PYTHONPATH=src:tests python -m unittest test_port_energy` and the
+[three stages](../../tests/fixtures/acceptance/portenergy). In this batch
+the [session inputs](../../tests/acceptance/portenergy.py) reuse the
+existing studio definitions. Playback defaults are unchanged.
