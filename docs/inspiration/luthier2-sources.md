@@ -141,6 +141,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **[Batch 21](luthier2-course-motion.md).** XS16–18 separated harp retuning work, paired release timing and transfer beyond the bridge. [XS19–20](luthier2-string-feedback.md) found enhanced decay at a tuned head and a different trajectory for in-loop grazing at matched output level. [XS08](luthier2-bridge-loading.md) located the pitch split missed by scalar bridge loss. These are controlled models.
 
+**[Batch 22](luthier2-gong-motion.md).** XK17 separated passive steelpan energy exchange from unbounded one-way growth on a synthetic pair. [XK13](luthier2-bar-impact.md) separated bandwidth and restrike phase. [XK14](luthier2-box-response.md) distinguished rotating aperture loading from output gain.
+
 ### Pajupilli
 
 [Repository](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) · [Source](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1407)
@@ -216,6 +218,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **[Batch 20](luthier2-bow-spatial.md).** XS13 found lift and recontact timing changes at both tilt rates and residual load after leveling. This is a two-support stick comparison, without individual hair shear.
 
 **[Batch 21](luthier2-course-motion.md).** XS16 matched intermittent fork contact to two joined analytic arcs. Disengaging the disc silenced its reaction without removing retune work. Redistribution among upper modes remains outside this test.
+
+**[Batch 22](luthier2-bar-bending.md).** XK11 improved upper bending frequencies with shear and rotation. [P04c](luthier2-bar-impact.md) isolated restrike, torsion, pickup, damper, tube and axial motion. [XK15](luthier2-box-response.md) used estimated geometry. XK16 still needs strike labels independent of the partials. The bar and mallet citations remain leads under REF11.
 
 ### DustyTable
 
@@ -452,6 +456,8 @@ A plate modeling toolkit with common-grid eigenvector comparisons and sign align
 
 **Next check.** Compare mode shapes on a common grid using modal assurance. Align sign before comparing signed residues. Match a subspace for a near-degenerate pair.
 
+**[Batch 22](luthier2-bar-bending.md).** NF19 directly exercised eigenMAC with a grid change and a two-mode exchange. The host preserved input signs. The native assignment also orients the shapes. Repeated modes require subspace checks.
+
 ### magpie-python
 
 [Repository](https://github.com/Nemus-Project/magpie-python/tree/9779bbd9f461de55c196ca7080c12ea6a6056407) · Source [magpie-python](https://github.com/Nemus-Project/magpie-python/blob/9779bbd9f461de55c196ca7080c12ea6a6056407/magpie/youngcalc.py#L8) · Via [jaxdiffmodal](https://github.com/rodrigodzf/jaxdiffmodal/blob/6980979dfb8a07b8664bddf7cf3e3d2f097d5ff0/README.md#L102) · GPLv3
@@ -464,6 +470,8 @@ A plate eigenmode toolkit that estimates Young’s modulus from selected frequen
 
 **Next check.** Infer modulus from a subset of modes with specified edge supports. Hold out modes and a second support condition to expose compensating errors.
 
+**[Batch 22](luthier2-bar-bending.md).** NF20 verified all three unseen modes. P20a transferred the fitted modulus to six prescribed restrained modes. The upstream unused test slice skips the first withheld index. Score every withheld frequency independently.
+
 ### VKGong
 
 [Repository](https://github.com/rodrigodzf/VKGong/tree/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3) · Source [VKGong](https://github.com/rodrigodzf/VKGong/blob/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3/matlab/VK-Gong/Code/Nonlinear%20characteristics%20functions/Circular/H_tensorCircular.m#L10) · Via [jaxdiffmodal](https://github.com/rodrigodzf/jaxdiffmodal/blob/6980979dfb8a07b8664bddf7cf3e3d2f097d5ff0/README.md#L103) · CC BY-SA 4.0
@@ -475,6 +483,8 @@ A nonlinear gong model that computes coupling between transverse and in-plane mo
 * An independent crash profile cannot predict delayed transfer between modes or distinguish that transfer from a stiffer initial strike.
 
 **Next check.** Distinguish transverse and in-plane modes in a circular plate. Hold [strike duration](https://github.com/rodrigodzf/VKGong/blob/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3/matlab/VK-Gong/Code/Excitation%20and%20damping%20functions/Common/StrikeExcitation.m#L9) fixed in seconds during rate changes.
+
+**[Batch 22](luthier2-gong-motion.md).** NF21 directly measured launch-dependent energy conversion with the original kernel on synthetic modes. P21a disconnected the stress coupling and varied duration at fixed impulse across two rates. Injected energy still depends on duration.
 
 ### ChowKick
 
@@ -888,6 +898,8 @@ This browser bell engine splits selected modes around their original frequency. 
 
 **Next check.** Split just one normalized mode. At equal weights and matched decay require successive envelope minima separated by the reciprocal of the frequency difference. Rotate the weights and check null depth changes while the gap and the other modes remain fixed. Equal squared weights alone do not prove equal physical energy.
 
+**[Batch 22](luthier2-box-response.md).** P47a used analytic doublets at fixed sums of squared weights. Rotating the weights changed null depth without moving beat spacing. The reference supplied an idea only.
+
 ### FM1 Fimba
 
 [Repository](https://github.com/andrewrasta/fm1-fimba/tree/16acfea57c74ffe1686ea4f5580b0558aa2833eb) · [Source](https://github.com/andrewrasta/fm1-fimba/blob/16acfea57c74ffe1686ea4f5580b0558aa2833eb/firmware/src/dsp/kalimba.c#L630-L652) · GPL-3.0-only
@@ -913,6 +925,8 @@ A VCV Rack instrument contrasts free-bar bending modes with a stopped tube. The 
 * Fitting [mallet transfer](../../src/submediant/mallet_transfer_study.py) from a single impact risks absorbing the exciter spectrum into material gains. The same physical object may support bending and air modes, so a label such as “tube” is insufficient.
 
 **Next check.** Compare unit impulse, equal-energy short and long noise ensembles and a measured force pulse. Divide the response by the measured drive only in well-excited bins. Reject the correction if it fails on a held-out duration. Do not assume a universal minimum noise duration.
+
+**[Batch 22](luthier2-bar-impact.md).** IR49 directly exercised the isolated bar and stopped tube voices. P49a recovered material gains through held-out impacts. These comparisons exclude the Rack host and measured mallet forces.
 
 ### PercPhysicalModel
 
@@ -1576,7 +1590,7 @@ These are candidate inputs from GitHub. Retrieve the pinned file and compare the
 **[Batch 16](luthier2-brass-evidence.md).** REF03 remains open. The workspace proxy returned HTTP 403 for the primary literature. The local propagation and load checks cannot verify the assumptions or limits of the primary studies below.
 
 * [SlideGuide’s bibliography](https://github.com/dwiddows/slideguide/blob/9bed57cab850e547f79215e1fd3a8e15780355b0/README.md#L133-L142) points to [Benade on trumpet acoustics](https://ccrma.stanford.edu/marl/Benade/documents/Benade-Trumpet-1973.pdf) for flare shape and [Braden on bore optimisation](https://www.acoustics.ed.ac.uk/wp-content/uploads/Theses/Braden_Alistair__PhDThesis_UniversityOfEdinburgh_2006.pdf) for fitted profiles. Check the coordinate origin and whether each dimension is a radius or diameter.
-* [Chimera Brass](https://github.com/Alchemist-Aloha/Chimera-Brass/blob/bae38435424bce955c88c377db1a4185c93597cd/README.md#L227-L233) cites [Silva et al.](https://doi.org/10.1016/j.jsv.2008.11.008) on cylindrical radiation. Establish the simple pipe limit before applying a bell correction.
+* [Chimera Brass](https://github.com/Alchemist-Aloha/Chimera-Brass/blob/bae38435424bce955c88c377db1a4185c93597cd/README.md#L227-L233) cites [Silva et al.](https://doi.org/10.1016/j.jsv.2008.11.008) on cylindrical radiation. Check the [erratum](https://doi.org/10.1016/j.jsv.2014.10.001) under [REF11](luthier2-bar-bending.md) and establish the simple pipe limit before applying a bell correction.
 * [Virtual Trumpet’s reading list](https://github.com/t012093/virtual-trumpet/blob/8695404f51371b31fe4d9337cf2ccfd7ab9ecb81/11_references_and_open_questions.md#L3-L28) connects [Berjamin et al.](https://arxiv.org/abs/1511.04247) to nonlinear transport and viscothermal losses, [Harrison, Bilbao and Perry](https://www.dafx.de/paper-archive/2015/DAFx-15_submission_55.pdf) to valves and [embouchure interaction](https://vbn.aau.dk/ws/files/335384955/SMCCIM_2020_paper_63.pdf) to the player boundary. Test each against a separate control.
 * [Ablitzer’s identification method](https://doi.org/10.1051/aacus/2021046) accompanies [PeakPickingTools](https://github.com/FredericAblitzer/PeakPickingTools/blob/89485c46ae5287f5248b9983a706f129877a24b0/README.md#L49-L51). Verify the fitted range and residual model before treating fitted poles as observations.
 

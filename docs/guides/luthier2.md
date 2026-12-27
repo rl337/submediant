@@ -688,6 +688,26 @@ These offline probes leave playback defaults and public commands unchanged.
 Use test_bridge_loading, test_loop_phase, test_course_motion and
 test_string_feedback to check adverse substitutions.
 
+### Batch twenty-two · bars and struck resonators
+
+Reviewed modeling, DI, user story, acceptance test and studio guidance
+against [batch 22](../inspiration/luthier2-batches.md#batch-22-closeout).
+Keep existing skills. Their rules already distinguish numerical controls
+from independent physical validation and require injected replacements.
+Checked the installed `luthier list --json` and `luthier compare --help`,
+missing-input rejection, 15 installed stages and fresh playback.
+No equipment defaults or public commands changed.
+
+| Owner | Evaluation guidance |
+|---|---|
+| BarBendingConfig | [Bars and plates](../inspiration/luthier2-bar-bending.md) require pitch matching and independent grid refinement. Score every held mode and distinguish orientation from shape identity. |
+| BarImpactConfig | [Mallet studies](../inspiration/luthier2-bar-impact.md) compare impulse-matched spectra while retaining the unscaled restrike response. |
+| BoxResponseConfig | [Apertures and bells](../inspiration/luthier2-box-response.md) require a mechanical observation beneath matched sidebands. Keep strike labels independent of the method under test. |
+| GongMotionConfig | [Gong and pan](../inspiration/luthier2-gong-motion.md) require input work, energy drift and a disconnected upper mode. Equal impulse can change launch energy. |
+
+Use test_bar_bending, test_bar_impact, test_box_response and
+test_gong_motion for provider substitution and boundary checks.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

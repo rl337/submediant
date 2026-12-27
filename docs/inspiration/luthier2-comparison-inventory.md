@@ -167,3 +167,9 @@ with GutterSynth's actual Duffing oscillator and one active band.
 [GayageumSynth](luthier2-course-motion.md) also supplied a two-string
 host for P31a. Four numerical fixtures and 17 instrument comparisons remain
 before retries.
+
+Batch 22 closed [NF19 and NF20](luthier2-bar-bending.md) with VKPlate
+and MAGPIE, [NF21](luthier2-gong-motion.md) with the VKGong kernel on
+synthetic modes and [IR49](luthier2-bar-impact.md) with the Balatube
+voice host. One numerical fixture and 16 instrument comparisons remain
+before retries.

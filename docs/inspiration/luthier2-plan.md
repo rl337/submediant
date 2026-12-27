@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-Batch 22 on a4ece8c. bar22 owns REF11 XK11 P20a NF19 NF20, impact22 owns XK13 P04c P49a IR49, box22 owns XK14 XK15 XK16 P47a, gong22 owns XK17 P21a NF21. P15a already verified. Scratch under build/luthier2 by owner. Freeze controls before intervention. No retries.
+No active assignments. See the [batch 22 closeout](luthier2-batches.md#batch-22-closeout). Retests remain on hold.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -372,7 +372,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] REF09 Verify [piano bibliography](luthier2-sources.md#reading-beyond-repositories) for scale, wound stiffness, felt, axial motion and air coupling. [Bibliography verified, empirical constants unqualified](luthier2-piano-evidence.md)
 - [ ] REF19 Verify full piano primary texts and rights for measurement reuse before adopting empirical constants from [REF09](luthier2-piano-evidence.md). [Primary texts and rights outstanding](luthier2-reference-qualification.md) [Primary access blocked](luthier2-piano-wire.md)
 - [ ] REF10 Resolve conflicting [bow citations](luthier2-review-strings.md#following-the-references-one-level-further) and verify finite-width and thermal benchmarks. [Two material records checked](luthier2-bow-recovery.md). Need original pagination, conditions and measurement rights.
-- [ ] REF11 Check [bar and mallet originals](luthier2-review-struck.md#following-the-references) and the vocal tuning and radiation [paper leads](luthier2-review-air.md#following-the-references).
+- [ ] REF11 Check [bar and mallet originals](luthier2-review-struck.md#following-the-references) and the vocal tuning and radiation [paper leads](luthier2-review-air.md#following-the-references). [Bibliographies checked](luthier2-bar-bending.md). Need the original texts and the Silva erratum before using constants.
 - [x] REF12 Requalify [existing cello, percussion, violin and bar evidence](luthier2-sources.md#existing-submediant-studies) with original holdouts and dimensional errata. [Archive audit](luthier2-legacy-evidence.md)
 - [x] REF13 Verify [R01 archive availability and hashes](luthier2-sources.md#r01-internal-calibration). Keep missing evidence explicit and new captures separately identified. [Verified](luthier2-archive.md)
 - [x] REF14 Test the four R01 matches on held-out pitches, dynamics or surface speeds, one report per instrument. Keep observation filters out of mechanical inference. [Refuted](luthier2-holdouts.md)
@@ -405,9 +405,9 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] NF16 [flamo](luthier2-sources.md#flamo) — Delay network decay per second after changing lengths. [Verified](luthier2-ports.md)
 - [x] NF17 [ddsp](luthier2-sources.md#ddsp) — Attack smearing and tail errors against synthetic spectra. [Verified](luthier2-bandwidth.md)
 - [x] NF18 [chowdsp_wdf](luthier2-sources.md#chowdsp_wdf) — Port wave and stored energy after an impedance change. [Verified](luthier2-circuits.md)
-- [ ] NF19 [VKPlate](luthier2-sources.md#vkplate) — Plate eigenvectors up to sign on a common spatial grid.
-- [ ] NF20 [magpie-python](luthier2-sources.md#magpie-python) — Modal identification against unseen mode indices.
-- [ ] NF21 [VKGong](luthier2-sources.md#vkgong) — Gong mode conversion versus launch energy.
+- [x] NF19 [VKPlate](luthier2-sources.md#vkplate) — Plate eigenvectors up to sign on a common spatial grid. [Verified](luthier2-bar-bending.md)
+- [x] NF20 [magpie-python](luthier2-sources.md#magpie-python) — Modal identification against unseen mode indices. [Verified](luthier2-bar-bending.md)
+- [x] NF21 [VKGong](luthier2-sources.md#vkgong) — Gong mode conversion versus launch energy. [Verified](luthier2-gong-motion.md)
 - [ ] IR22 [ChowKick](luthier2-sources.md#chowkick) — Kick resonator, hold out excitation duration.
 - [x] NF23 [BYOD](luthier2-sources.md#byod) — Scanner tap weights and stereo phase. [Verified](luthier2-circuits.md)
 - [x] NF24 [WaveDigitalFilters](luthier2-sources.md#wavedigitalfilters) — Capacitor state between unequal pulses. [Verified](luthier2-circuits.md)
@@ -425,7 +425,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] IR44 [Tao](luthier2-sources.md#tao) — Vibrating grid at an off-node strike.
 - [ ] IR46 [Los Platos](luthier2-sources.md#los-platos) — Cymbal strike and choke at a held-out pressure.
 - [ ] IR48 [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Kalimba tine under different cover fractions.
-- [ ] IR49 [Balatube](luthier2-sources.md#balatube) — Free bar and stopped tube with matched hit duration.
+- [x] IR49 [Balatube](luthier2-sources.md#balatube) — Free bar and stopped tube with matched hit duration. [Verified](luthier2-bar-impact.md)
 - [x] IR51 [Resonarium](luthier2-sources.md#resonarium) — Resonator bank after a silent interval. [Verified](luthier2-bridge-loading.md)
 - [x] IR52 [GutterSynth](luthier2-sources.md#guttersynth) — Driven Duffing oscillator with a held-out feedback setting. Corrected the original string label after source inspection. [Verified](luthier2-string-feedback.md)
 - [x] IR54 [Chimera Brass](luthier2-sources.md#chimera-brass) — Brass valve switch, isolate bore from bundled assets. [Verified](luthier2-vent-controls.md)
@@ -493,13 +493,13 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 
 #### [Bars and struck metal](luthier2-review-struck.md#bars-plates-and-mallets)
 
-- [ ] XK11 Sweep thickness at fixed pitch on plain and undercut bars. Compare shear and rotary inertia corrections against refined higher bending modes.
+- [x] XK11 Sweep thickness at fixed pitch on plain and undercut bars. Compare shear and rotary inertia corrections against refined higher bending modes. [Verified](luthier2-bar-bending.md)
 - [x] XK12 Mirror lateral strikes with an off-axis pickup. Require opposite torsional polarity and unchanged symmetric bending. Repeat with a centered pickup. [Verified](luthier2-grip.md)
-- [ ] XK13 Match impulse across exponential, prescribed and moving mallet pulses. Compare bandwidth and phase-dependent bar restrikes before enabling hysteresis.
-- [ ] XK14 Compare a rotating vibraphone aperture with gain modulation at twice shaft frequency. Check whether bar motion changes beneath matching sidebands.
-- [ ] XK15 Detune the celesta box independently of plate supports. Measure plate mobility and radiated decay against separately documented box dimensions.
-- [ ] XK16 Compare tubular bell pitch inferred from upper partial spacing with the lowest pole against independent pitch labels.
-- [ ] XK17 Test steelpan upper-mode growth against passive redistribution. Disable coupling and check the source mode's energy budget.
+- [x] XK13 Match impulse across exponential, prescribed and moving mallet pulses. Compare bandwidth and phase-dependent bar restrikes before enabling hysteresis. [Verified](luthier2-bar-impact.md)
+- [x] XK14 Compare a rotating vibraphone aperture with gain modulation at twice shaft frequency. Check whether bar motion changes beneath matching sidebands. [Verified](luthier2-box-response.md)
+- [x] XK15 Detune the celesta box independently of plate supports. Measure plate mobility and radiated decay against separately documented box dimensions. [Verified](luthier2-box-response.md)
+- [ ] XK16 Compare tubular bell pitch inferred from upper partial spacing with the lowest pole against independent pitch labels. [Numerical control only](luthier2-box-response.md). Need strike labels independent of upper partials for the same tubes.
+- [x] XK17 Test steelpan upper-mode growth against passive redistribution. Disable coupling and check the source mode's energy budget. [Verified](luthier2-gong-motion.md)
 
 #### [Drums, cymbals and auxiliary percussion](luthier2-review-struck.md#from-independent-kit-hits-to-interacting-bodies)
 
@@ -579,7 +579,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P03e [PMS](luthier2-sources.md#pms) — Separate feedback from output expression for jets, reeds, valves, drones and nasal branches.
 - [x] P04a [Pajupilli](luthier2-sources.md#pajupilli) — Separate pick compliance, tension and pickup gap from signed polarization loading. [Verified](luthier2-pluck-transfer.md)
 - [x] P04b [Pajupilli](luthier2-sources.md#pajupilli) — Measure local bow shear and preserve ringing state through harp disc travel separately. [Verified](luthier2-shear.md)
-- [ ] P04c [Pajupilli](luthier2-sources.md#pajupilli) — Test mallet restrike, torsion, tubes, pickups, pedals and longitudinal motion individually.
+- [x] P04c [Pajupilli](luthier2-sources.md#pajupilli) — Test mallet restrike, torsion, tubes, pickups, pedals and longitudinal motion individually. [Verified](luthier2-bar-impact.md)
 - [ ] P04d [Pajupilli](luthier2-sources.md#pajupilli) — Isolate hole, lip, tract, free-reed, organ chest and vocal controls.
 - [x] P04e [Pajupilli](luthier2-sources.md#pajupilli) — Track directional cancellation with a moving source and fixed capture. [Verified](luthier2-direction.md)
 - [ ] P05a [DustyTable](luthier2-sources.md#dustytable) — Test impact convergence separately for rim, stylus and felt laws.
@@ -601,8 +601,8 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P17a [ddsp](luthier2-sources.md#ddsp) — Score attack smearing and quiet tails separately at several window lengths. [Verified](luthier2-bandwidth.md)
 - [x] P18a [chowdsp_wdf](luthier2-sources.md#chowdsp_wdf) — Permute concurrent impedance changes and detect stale parent states. [Verified](luthier2-circuits.md)
 - [x] P19a [VKPlate](luthier2-sources.md#vkplate) — Track common-grid shape overlap and sign through a crossing. [Verified](luthier2-tracking.md)
-- [ ] P20a [magpie-python](luthier2-sources.md#magpie-python) — Infer modulus from training modes and predict held-out supports.
-- [ ] P21a [VKGong](luthier2-sources.md#vkgong) — Separate in-plane transfer from strike duration across rates.
+- [x] P20a [magpie-python](luthier2-sources.md#magpie-python) — Infer modulus from training modes and predict held-out supports. [Verified](luthier2-bar-bending.md)
+- [x] P21a [VKGong](luthier2-sources.md#vkgong) — Separate in-plane transfer from strike duration across rates. [Verified](luthier2-gong-motion.md)
 - [ ] P22a [ChowKick](luthier2-sources.md#chowkick) — Vary pulse shape at fixed kick resonance and measure apparent glide.
 - [x] P23a [BYOD](luthier2-sources.md#byod) — Separate scanner taps and channel phase from rotor motion. [Verified](luthier2-pickup-observations.md)
 - [x] P24a [WaveDigitalFilters](luthier2-sources.md#wavedigitalfilters) — Measure capacitor memory under paired pulses without hat contact. [Verified](luthier2-circuits.md)
@@ -653,9 +653,9 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [ ] P45b [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Cross gesture force and convolution independently.
 - [x] P46a [Los Platos](luthier2-sources.md#los-platos) — Measure sustained grip effects on wash and ping decay. [Verified](luthier2-pedal.md)
 - [x] P46b [Los Platos](luthier2-sources.md#los-platos) — Test noisy ramps for chatter and direction-dependent reopening. [Verified](luthier2-pedal.md)
-- [ ] P47a [Bell Web](luthier2-sources.md#bell-web) — Measure doublet beat spacing and null depth at fixed summed squared weights.
+- [x] P47a [Bell Web](luthier2-sources.md#bell-web) — Measure doublet beat spacing and null depth at fixed summed squared weights. [Verified](luthier2-box-response.md)
 - [ ] P48a [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Separate cavity pole shift and muffling under changing aperture with a solid-board control.
-- [ ] P49a [Balatube](luthier2-sources.md#balatube) — Vary burst duration and recover material gains on held-out impacts.
+- [x] P49a [Balatube](luthier2-sources.md#balatube) — Vary burst duration and recover material gains on held-out impacts. [Verified](luthier2-bar-impact.md)
 - [ ] P50a [PercPhysicalModel](luthier2-sources.md#percphysicalmodel) — Test thickness scaling and mode budget in tension and bending limits without a gain envelope.
 - [x] P51a [Resonarium](luthier2-sources.md#resonarium) — Verify silent state advance, equal-pitch reassignment and the first later bend. [Verified](luthier2-history.md)
 - [x] P52a [GutterSynth](luthier2-sources.md#guttersynth) — Compare in-loop and output filtering for genuine hysteresis under step refinement. [Verified](luthier2-string-feedback.md)

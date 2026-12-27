@@ -212,6 +212,23 @@ passed their stated numerical controls. No earlier failures were revisited.
 
 118 investigations remain open. Batch 22 covers bars and struck resonators.
 
+## Batch 22 closeout
+
+P15a was already verified in the [port study](luthier2-ports.md).
+The other twelve primary questions and four direct comparisons yielded
+14 verified investigations and two open rows. No prior failures were retried.
+
+* [Thick bars and plates](luthier2-bar-bending.md) verified XK11, P20a,
+  NF19 and NF20. REF11 still requires original papers and the erratum.
+* [Mallet impacts](luthier2-bar-impact.md) verified XK13, P04c, P49a and
+  IR49. Equal impulse did not guarantee the same bandwidth.
+* [Boxes and bells](luthier2-box-response.md) verified XK14, XK15 and P47a.
+  XK16 has a numerical control but lacks independent tube pitch labels.
+* [Gong and pan](luthier2-gong-motion.md) verified XK17, P21a and NF21.
+  Strike duration and internal transfer require separate energy checks.
+
+104 investigations remain open. Batch 23 covers drums and cymbals.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

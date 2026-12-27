@@ -113,6 +113,20 @@ hysteresis result applies to its normalized model. No prior failure was retried.
 | [courses](../../../tests/fixtures/acceptance/courses) | [XS16 XS17 XS18 P31a](../../inspiration/luthier2-course-motion.md) for disc contact, paired notes, afterlengths and individual bridges |
 | [grazing](../../../tests/fixtures/acceptance/grazing) | [XS19 XS20 P52a IR52](../../inspiration/luthier2-string-feedback.md) for membrane loading, contact, hysteresis and the GutterSynth oscillator |
 
+The [batch 22 executable revision](https://github.com/rl337/submediant/tree/a605de4ed0c46a1d9492bfc78c29ca359559f493/tests/fixtures/acceptance)
+adds 15 LUT-10 stages. Run `PYTHONPATH=src:tests python -m acceptance run`
+with an ID from the [guide](../../guides/luthier2-acceptance.md).
+The tube spacing stage checks a numerical estimate only. XK16 and the
+[REF11 literature review](../../inspiration/luthier2-bar-bending.md)
+remain open. No prior failure was retried.
+
+| Directory | Investigations and controls |
+|---|---|
+| [bending](../../../tests/fixtures/acceptance/bending) | [XK11 NF19 NF20 P20a](../../inspiration/luthier2-bar-bending.md) for thick bars, aligned shapes, material and support transfer |
+| [impacts](../../../tests/fixtures/acceptance/impacts) | [XK13 P04c IR49 P49a](../../inspiration/luthier2-bar-impact.md) for restrike, axes, tubes and material gains |
+| [boxes](../../../tests/fixtures/acceptance/boxes) | [XK14 XK15 XK16 P47a](../../inspiration/luthier2-box-response.md) for shutters, chambers, tube pitch and beating |
+| [gongs](../../../tests/fixtures/acceptance/gongs) | [XK17 P21a NF21](../../inspiration/luthier2-gong-motion.md) for steelpan energy, stress transfer and gong launch |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.
