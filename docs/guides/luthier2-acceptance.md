@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 364 stages. New claims account for 92 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 378 stages. New claims account for 106 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -907,6 +907,86 @@ RosinContact warms under 1 N at 0.6 m/s for 400 ms, lifts for 10 or 480 ms, then
 Match all 16 archived S01 onsets. All eight torsional cases already have zero whole-frame error, leaving the proposed reduction inconclusive. Preserve the one-frame discrepancy at the cold boundary, zero force and displacement after lifting and cooling error within 1e−10.
 
 **Control** — Compare with the first frame ending at or after the intersection of the continuous sticking force and cooling cap. Snap roots within 1e−8 frame of an integer to that boundary. The cold 0.14 m/s zero-admittance crossing lies exactly on frame 15.
+
+## Check whether a moving resonance produces a cello wolf
+
+Taloneth · [`taloneth_cello_bursts`](../../tests/fixtures/acceptance/cellos/cello_bursts.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is trying to explain a troublesome cello note that repeatedly swells and collapses under a steady bow. He shifts a bridge resonance while keeping the bow drive fixed. A small change in amplitude near the new resonance could look encouraging, so he counts repeated bursts before accepting this simplified explanation of the wolf note.
+
+### Implementation
+
+Sweep thirteen pitches at bridge centers of 175.1 and 195.1 Hz. Measure the normalized amplitude span and count peaks of prominence 0.2 between one and two seconds of sustained drive.
+
+[`cello_motion.py`](../../src/submediant/cello_motion.py)
+
+### Validation
+
+Require span agreement within 0.001, exact peak counts, no uncoupled bursts and maximum response within 5 Hz of each center. Retain both counterexamples with nonzero spans below 0.3 and no qualifying bursts.
+
+**Control** — Compare with an independent adaptive integration and repeat with zero coupling. Preserve the missed prediction of at least two bursts and span over 0.3 at each center.
+
+## Distinguish ringing strings from bow input after lift
+
+Taloneth · [`taloneth_cello_lift`](../../tests/fixtures/acceptance/cellos/cello_lift.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a cello continue after the player lifts the bow. A ringing string can keep moving on its stored energy, but an unintended bow force would keep feeding it. He compares the same stored vibration under a lifted bow and a lightly touching moving bow to decide whether the release needs correction.
+
+### Implementation
+
+Observe ten velocity returns at two pitches with gain 0.98 and measure tangential force and bow work. Keep bow speed fixed while removing the normal load.
+
+[`cello_motion.py`](../../src/submediant/cello_motion.py)
+
+### Validation
+
+Require zero lifted force, free velocity within 1e-10 m/s and final RMS over 0.05 m/s. Continued contact must deliver over 0.01 mJ and change the waveform by over 5%.
+
+**Control** — Predict the free tail by geometric decay of the initial sine. Reapply 0.1 N load to check that the work measurement detects continued contact.
+
+## Measure what escapes past a rolling fingertip
+
+Taloneth · [`taloneth_cello_stop`](../../tests/fixtures/acceptance/cellos/cello_stop.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding whether a cello string can end at a perfectly rigid fingertip. During vibrato a soft finger can absorb motion and let energy pass into the short stretch of string behind the finger. He repeats the same roll with both stops to learn whether that hidden stretch matters to the decay of high harmonics.
+
+### Implementation
+
+Start with modes five and eight separately. Vary the speaking and remaining lengths in opposite directions for one vibrato cycle. Measure speaking-wave RMS loss and outgoing energy behind the stop relative to incident energy.
+
+[`cello_motion.py`](../../src/submediant/cello_motion.py)
+
+### Validation
+
+Require loss agreement within 1e-6 dB and energy ratio within 1e-8. The compliant stop must add over 1 dB loss and transmit over 0.1% for each mode. Require zero rigid transmission.
+
+**Control** — Compare a rigid partition and a spring with damping against full-history wave interpolation with independently solved finger displacement.
+
+## Check that vibrato reaches the moving string delay
+
+Taloneth · [`taloneth_cello_tap`](../../tests/fixtures/acceptance/cellos/cello_tap.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is testing a cello whose pitch stays fixed even though the player rolls a finger to create vibrato. A display can show a changing string length while the audio loop keeps reading the same sample. He sends a known tone through the delay and recovers the actual read position from its phase before trusting the pitch control.
+
+### Implementation
+
+Send 150 and 200 Hz complex tones through a fractional delay modulated by 30 cents at 5 Hz. Recover delay and instantaneous frequency over one second at 48 kHz.
+
+[`cello_motion.py`](../../src/submediant/cello_motion.py)
+
+### Validation
+
+Require peak errors under 0.001 sample and 0.01 Hz. The fixed tap must miss by over three samples and 0.3 Hz on both tones.
+
+**Control** — Compare with ideal continuous sampling and a fixed tap that receives the same nominal period without modulation.
 
 ## Preserve charge between two electronic hi-hat hits
 
@@ -4988,6 +5068,46 @@ Match all 99 interior sets of three strict peaks, improving on positive mean err
 
 **Control** — Compare with a four-pressure nodal solve and an area-weighted blend of straight tubes from BoreSolver. The blend loses all power for opposite equal pressures at half travel. Require the joint solution to send the missing differential power back. Check exact peak decisions at the tied endpoints in the pinned Linux report because roundoff changes strict ties.
 
+## Check the direction of slip when a bow reverses
+
+Taloneth · [`taloneth_reversal_root`](../../tests/fixtures/acceptance/recovery/reversal_root.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is investigating a scratch that occurs when a player changes bow direction. The friction calculation starts from the previous motion, so stopping its numerical search too soon could make the string seem to slide the wrong way. He tests smooth changes and abrupt reversals where only one answer is physically consistent with the chosen law. He wants the model to report any failure before drawing conclusions about the player.
+
+### Implementation
+
+Carry the last slip velocity through three sweeps of a Gaussian friction law. Bound each Newton update by the interval between zero and the free velocity and count failures explicitly.
+
+[`bow_recovery.py`](../../src/submediant/bow_recovery.py)
+
+### Validation
+
+Require 249 cases without sign or convergence errors in at most 32 iterations, with residual and velocity errors below 1e-10 m/s. The raw control must exceed that residual despite no timeouts. The forced timeout must be reported.
+
+**Control** — Use independent bisection, an unguarded Newton iteration with a step tolerance of 0.0001 m/s and a forced one-step limit.
+
+## Predict when a lifted bow will grip again
+
+Taloneth · [`taloneth_rosin_rest`](../../tests/fixtures/acceptance/recovery/rosin_rest.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing two identical bow strokes separated by a pause. Friction warms the rosin that helps the hair grip the string. If the surface cools faster than the rest of the layer, the next stroke may grip longer than a single cooling rate predicts. He holds the first stroke fixed so he can attribute a change in the next release to the pause instead of the player.
+
+### Implementation
+
+Drive the native contact for 120 ms and apply a 64-mode diffusion solution during lift alone. Measure the magnitude of force and the first slipping frame when the motion reverses.
+
+[`bow_recovery.py`](../../src/submediant/bow_recovery.py)
+
+### Validation
+
+Keep work and heat change within 1e-12, force error within 0.0002 N and timing within one frame. Require both RMS errors to be at most one fifth of the single-rate errors.
+
+**Control** — Compare six unseen rests against a spatial heat calculation at two resolutions. Use the native single rate over the same rests, with identical external work and heat before lift.
+
 ## Catch a brief reed impact between sample times
 
 Taloneth · [`taloneth_reed_impulse`](../../tests/fixtures/acceptance/reed/reed_impulse.json) · [P71b, P74b, RE02 — Resolve progressive reed contact](../inspiration/luthier2-reed-resolution.md) · `luthier2_reed_resolution`
@@ -5748,6 +5868,86 @@ Require positive margins, positive work, pressure errors at most 1e−10 Pa and 
 
 **Control** — Recheck archived onset brackets and independently project the original pressure and flow onto cosine and sine at 1310 Hz on their own clocks.
 
+## Check the force that a bow feels on changing direction
+
+Taloneth · [`taloneth_bow_ends`](../../tests/fixtures/acceptance/returns/bow_ends.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a bowed string whose waves travel to the bridge and nut and return to the moving hair. A synthetic note can sound steady even if one return is missing. He needs the contact force to change correctly when the player reverses the bow and vanish on lift before he can judge a new friction model.
+
+### Implementation
+
+Use SurfaceBow with only transverse motion. Bow at two distances from the bridge, reverse over 80 ticks and lift. Observe force and slip in SI units.
+
+[`bow_return.py`](../../src/submediant/bow_return.py) · [`bow_motion.py`](../../src/submediant/bow_motion.py)
+
+### Validation
+
+Require force and slip errors below 1e-7 N and m/s, original force agreement within 1e-7 N, zero drive on lift and more than 0.005 N error for each missing reflection.
+
+**Control** — Compare with an independent displacement grid and the original ReturningBow. Silence the bridge and nut reflection separately on each string.
+
+## Time the start of slip when a string can twist
+
+Taloneth · [`taloneth_bow_twist`](../../tests/fixtures/acceptance/returns/bow_twist.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding how to model a quick change of bow direction. The hair touches the surface of a string that can twist as well as swing sideways. Reflected twists can return while the bow is slowing down. He tests whether keeping that history helps him predict when the hair first slides backward, without changing how the rosin heats up.
+
+### Implementation
+
+Use SurfaceBow with thermal effects disabled. Couple the same force to transverse and surface motion at two positions and reverse over 80 or 40 ticks.
+
+[`bow_return.py`](../../src/submediant/bow_return.py) · [`bow_motion.py`](../../src/submediant/bow_motion.py)
+
+### Validation
+
+Require each prediction and the reference refinement to agree within one tick. Save at least two ticks of total absolute error. Check that surface motion changes and local timing matches its grid.
+
+**Control** — Compare with two independent displacement grids refined twice and fourfold. Give a local surface response the same immediate mobility but no returning twist.
+
+## Identify the signal that reaches a violin bridge
+
+Taloneth · [`taloneth_pressure_bridge`](../../tests/fixtures/acceptance/returns/pressure_bridge.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing two virtual violin strings with the same tuning, bow position and pressure controls. A change in contact friction can reach the bridge before the wooden body colors the note. He wants to isolate that signal so he can tell whether an apparent change in tone comes from the bow or the body.
+
+### Implementation
+
+Use PressureBow to predict 1000 samples at 240 Hz with a 24 kHz clock and normalized speed 0.13. Test controller settings 32, 64 and a reserved 96 of 128.
+
+[`bow_return.py`](../../src/submediant/bow_return.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py)
+
+### Validation
+
+Require all three bridge traces within 0.001 relative L2 and at least one original SplitBow discrepancy over 0.01.
+
+**Control** — Use pre-body output from three fresh violino Rust strings. Measure the original STK-based SplitBow at identical settings without level or time adjustment.
+
+## Check how long returning waves keep a violin string on the bow
+
+Taloneth · [`taloneth_pressure_stick`](../../tests/fixtures/acceptance/returns/pressure_stick.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is setting the pressure response for a virtual violin. A harder stroke might get louder without changing how often the string grips the hair. He wants to know whether increasing the pressure control extends sticking once waves reflect from both ends, so that he can distinguish a contact change from an output gain adjustment.
+
+### Implementation
+
+Run PressureBow at constant speed with eight controller settings from 16 to 128. Count samples with unit friction coefficient and the longest uninterrupted run over ticks 100 through 999.
+
+[`bow_return.py`](../../src/submediant/bow_return.py) · [`luthier_acoustic_models.py`](../../src/submediant/luthier_acoustic_models.py)
+
+### Validation
+
+Require each count and longest run within two ticks, over ten percentage points more sticking between endpoints and at least one intermediate duration.
+
+**Control** — Compare against separately instrumented violino Rust contact flags. A constant mismatch without either reflection gives only all or no sticking ticks.
+
 ## Preserve the room response when a player rolls a chord
 
 Pete · [`pete_early_cardioids`](../../tests/fixtures/acceptance/room/early_cardioids.json) · [A01 — Choose a room for a spread chord](../inspiration/luthier2-experiments.md) · `luthier2_room`
@@ -6167,6 +6367,86 @@ Compare ReturningBow at 80 samples per period with a fixed-end displacement grid
 Require at least 18 stable cells out of 24, at least 90% agreement there and zero drive after lift. Check the historical RMS and total variation diagnostics separately. These aligned ideal contacts cannot establish acoustic realism or assign slip labels to the prescribed source.
 
 **Control** — Read labels by increasing load, then speed, then distance. N means fewer than 11 releases, O means 19–23 with exactly one release in at least 18 cycles, M means more than 23, and I covers the rest. The archived STR04 table fixes the reference labels independently of the candidate.
+
+## Locate detuning near the bridge
+
+Taloneth · [`taloneth_clamped_return`](../../tests/fixtures/acceptance/spatial/clamped_return.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is moving a virtual bow close to the bridge to change a note’s color. The short section of string may have less travel time than the simulation can represent. If the delay is rounded up, the entire string can sound flat. He checks which positions change the loop tuning before adjusting the player’s pitch.
+
+### Implementation
+
+Solve the phase condition across both fractional segments, registered returns and a single loss pole at requested pitches of 200 and 600 Hz.
+
+[`bow_spatial.py`](../../src/submediant/bow_spatial.py) · [`tine_response.py`](../../src/submediant/tine_response.py)
+
+### Validation
+
+Require under 0.01 cent error, over 5 cents flattening at the shortest segment and a change below 0.01 cent at the ordinary position. This checks the linear loop alone.
+
+**Control** — Compare three positions with and without the two-sample segment floor against direct complex frequency responses. Keep the ordinary position as a negative control.
+
+## Follow a sliding finger across a coupled string pair
+
+Taloneth · [`taloneth_sliding_network`](../../tests/fixtures/acceptance/spatial/sliding_network.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a guitar in which pressing one string can set another ringing through a shared support. A stationary finger could match one note but miss how the neighboring string responds during a slide. He wants to predict the motion of the fingertip and both strings on a slide in a direction that he kept out of calibration.
+
+### Implementation
+
+Move a spring contact along the first of two stiff strings joined at a single point. Compare the first 384 samples of midpoint and finger displacements at 24 kHz.
+
+[`bow_spatial.py`](../../src/submediant/bow_spatial.py)
+
+### Validation
+
+Require under 1% relative error per channel on each trajectory. Parking must cost over 5% on both moving first strings. The disconnected second string must be silent.
+
+**Control** — Use a fixed finger and two trajectories from the original NESS network, holding out the slide toward the nut. Repeat with a parked finger and a disconnected spring.
+
+## Check two directions of bow motion and a sealed plate
+
+Taloneth · [`taloneth_spatial_modes`](../../tests/fixtures/acceptance/spatial/spatial_modes.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to simplify a bowed instrument while keeping the motion that a microphone might miss. The bow pushes the wire down and drags it sideways. A wooden plate stretches and compresses the air beneath it. If the simpler equations omit one of these effects, he could tune the wrong part of the instrument. He checks the wire and the plate independently before trying to connect them.
+
+### Implementation
+
+Use a complete sine basis to predict normal and sideways wire displacement and a plate receiver under two launch speeds. Use uniform sealed pressure and a global stretching term.
+
+[`bow_spatial.py`](../../src/submediant/bow_spatial.py)
+
+### Validation
+
+Require relative errors below 1e-7 and changes above 0.001 when each mechanism is removed. The pressure check excludes spatial air modes.
+
+**Control** — Compare 512 samples per trace against independent spatial finite differences. Remove bow friction, stretching and sealed pressure one at a time.
+
+## Distinguish bow rebound from static load sharing
+
+Taloneth · [`taloneth_stick_crossing`](../../tests/fixtures/acceptance/spatial/stick_crossing.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is designing a performance that moves a bow across adjacent strings and back. A static load split assumes the stick settles immediately. If the stick rebounds, the player could lose contact or hear a second attack after leveling the bow. He needs the timing of contact and the strength of residual force before deciding whether static pressure is enough.
+
+### Implementation
+
+Sweep one tilt cycle at 40 and 60 Hz under 1 N. Compare two unilateral supports with a damped stick against a flexible ribbon in equilibrium at the same angle.
+
+[`bow_spatial.py`](../../src/submediant/bow_spatial.py) · [`luthier_ribbon.py`](../../src/submediant/luthier_ribbon.py)
+
+### Validation
+
+Require at least two transitions per string, a timing change of one frame per sweep or more, nonnegative loads and residual RMS above 0.001 N versus static deviation below 1e-10 N. Require refinement below 0.5%.
+
+**Control** — Check lift and return on both strings. Compare total force over the first five milliseconds after leveling and repeat at double integration resolution.
 
 ## Locate brightness added along a brass tube
 

@@ -1,0 +1,51 @@
+{
+  "id": "taloneth_rosin_rest",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Predict when a lifted bow will grip again",
+  "description": "Taloneth is comparing two identical bow strokes separated by a pause. Friction warms the rosin that helps the hair grip the string. If the surface cools faster than the rest of the layer, the next stroke may grip longer than a single cooling rate predicts. He holds the first stroke fixed so he can attribute a change in the next release to the pause instead of the player.",
+  "implementation": "Drive the native contact for 120 ms and apply a 64-mode diffusion solution during lift alone. Measure the magnitude of force and the first slipping frame when the motion reverses.",
+  "control": "Compare six unseen rests against a spatial heat calculation at two resolutions. Use the native single rate over the same rests, with identical external work and heat before lift.",
+  "validation": "Keep work and heat change within 1e-12, force error within 0.0002 N and timing within one frame. Require both RMS errors to be at most one fifth of the single-rate errors.",
+  "sources": [
+    "src/submediant/bow_recovery.py"
+  ],
+  "steps": [
+    {
+      "do": "cool_layer",
+      "with": {
+        "rests_ms": [
+          1,
+          4,
+          16,
+          64,
+          256,
+          1024
+        ]
+      },
+      "expect": {
+        "rests": {
+          "eq": 6
+        },
+        "work_change": {
+          "lte": 1e-12
+        },
+        "heat_change": {
+          "lte": 1e-12
+        },
+        "force_error": {
+          "lte": 0.0002
+        },
+        "frame_error": {
+          "lte": 1
+        },
+        "force_ratio": {
+          "lte": 0.2
+        },
+        "frame_ratio": {
+          "lte": 0.2
+        }
+      }
+    }
+  ]
+}

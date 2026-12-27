@@ -96,6 +96,14 @@ from . import pickups
 from .pickups import PickupsActions
 from . import releases
 from .releases import ReleasesActions
+from . import recovery
+from .recovery import RecoveryActions
+from . import returns
+from .returns import ReturnsActions
+from . import cellos
+from .cellos import CellosActions
+from . import spatial
+from .spatial import SpatialActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -199,6 +207,10 @@ class Runner:
                  tines_actions: TinesActions,
                  pickups_actions: PickupsActions,
                  releases_actions: ReleasesActions,
+                 recovery_actions: RecoveryActions,
+                 returns_actions: ReturnsActions,
+                 cellos_actions: CellosActions,
+                 spatial_actions: SpatialActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -271,6 +283,10 @@ class Runner:
                         (tines_actions, tines.OBSERVATIONS),
                         (pickups_actions, pickups.OBSERVATIONS),
                         (releases_actions, releases.OBSERVATIONS),
+                        (recovery_actions, recovery.OBSERVATIONS),
+                        (returns_actions, returns.OBSERVATIONS),
+                        (cellos_actions, cellos.OBSERVATIONS),
+                        (spatial_actions, spatial.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

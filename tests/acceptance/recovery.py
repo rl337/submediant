@@ -5,6 +5,7 @@ import numpy as np
 from scipy.linalg import eigh_tridiagonal
 from scipy.optimize import bisect
 
+from submediant.bow_recovery import BowFriction, LayerCooling
 from submediant.component_model import RATE, require
 from submediant.luthier_equipment import BowSurface, SurfaceState
 from .bow import BowSessions
@@ -72,3 +73,50 @@ def reference(model, rests):
             model.advance(state, 0., 0.)
         base.append(restart(model, state.temperature))
     return work, hot, target, np.array(base)
+
+
+OBSERVATIONS = {
+    'reverse_slip': ('cases', 'wrong_branch', 'failures', 'residual', 'speed_error',
+                     'iterations', 'cap_reported', 'raw_residual', 'raw_failures'),
+    'cool_layer': ('rests', 'work_change', 'heat_change', 'force_error', 'frame_error',
+                   'force_ratio', 'frame_ratio'),
+}
+
+
+class RecoveryActions:
+    def __init__(self, friction: BowFriction, cooling: LayerCooling, bows: BowSessions):
+        self.friction, self.cooling, self.bows = friction, cooling, bows
+
+    def reverse_slip(self):
+        rows = []
+        last_gain = None
+        previous = 0.
+        for gain, drive, target, raw, failed in reversals():
+            if gain != last_gain:
+                previous = 0.
+            last_gain = gain
+            result = self.friction.solve(drive, gain, 100., previous)
+            previous = result.velocity_m_s
+            rows.append((np.sign(previous) != np.sign(target), not result.converged,
+                         abs(residual(previous, gain, drive)), abs(previous-target),
+                         result.iterations, raw, failed))
+        sign, failed, errors, speed, steps, raw, missed = zip(*rows)
+        short = self.friction.solve(.2, 2.1, 100., -.2, max_steps=1)
+        return dict(cases=len(rows), wrong_branch=sum(sign), failures=sum(failed),
+                    residual=max(errors), speed_error=max(speed), iterations=max(steps),
+                    cap_reported=int(not short.converged), raw_residual=max(raw),
+                    raw_failures=sum(missed))
+
+    def cool_layer(self, *, rests_ms: list):
+        rests = np.asarray(rests_ms)*.001
+        model = self.bows.contact(BowSurface(), False)
+        work, hot, target, baseline = reference(model, rests)
+        other = self.bows.contact(BowSurface(), False)
+        actual_work, initial = warm(other)
+        predicted = [restart(other, initial*self.cooling.retain(t, other.surface.cooling_s, 64))
+                     for t in rests]
+        errors = abs(predicted-target)
+        ratios = np.linalg.norm(errors, axis=0)/np.linalg.norm(baseline-target, axis=0)
+        return dict(rests=len(rests), work_change=abs(work-actual_work), heat_change=abs(hot-initial),
+                    force_error=max(errors[:, 0]), frame_error=max(errors[:, 1]),
+                    force_ratio=ratios[0], frame_ratio=ratios[1])

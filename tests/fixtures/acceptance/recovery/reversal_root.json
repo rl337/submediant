@@ -1,0 +1,48 @@
+{
+  "id": "taloneth_reversal_root",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check the direction of slip when a bow reverses",
+  "description": "Taloneth is investigating a scratch that occurs when a player changes bow direction. The friction calculation starts from the previous motion, so stopping its numerical search too soon could make the string seem to slide the wrong way. He tests smooth changes and abrupt reversals where only one answer is physically consistent with the chosen law. He wants the model to report any failure before drawing conclusions about the player.",
+  "implementation": "Carry the last slip velocity through three sweeps of a Gaussian friction law. Bound each Newton update by the interval between zero and the free velocity and count failures explicitly.",
+  "control": "Use independent bisection, an unguarded Newton iteration with a step tolerance of 0.0001 m/s and a forced one-step limit.",
+  "validation": "Require 249 cases without sign or convergence errors in at most 32 iterations, with residual and velocity errors below 1e-10 m/s. The raw control must exceed that residual despite no timeouts. The forced timeout must be reported.",
+  "sources": [
+    "src/submediant/bow_recovery.py"
+  ],
+  "steps": [
+    {
+      "do": "reverse_slip",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 249
+        },
+        "wrong_branch": {
+          "eq": 0
+        },
+        "failures": {
+          "eq": 0
+        },
+        "residual": {
+          "lt": 1e-10
+        },
+        "speed_error": {
+          "lt": 1e-10
+        },
+        "iterations": {
+          "lte": 32
+        },
+        "cap_reported": {
+          "eq": 1
+        },
+        "raw_residual": {
+          "gt": 1e-10
+        },
+        "raw_failures": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}
