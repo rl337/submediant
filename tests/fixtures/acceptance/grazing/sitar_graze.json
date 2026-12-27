@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_sitar_graze",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish a grazing bridge from a buzz added after a pluck",
+  "description": "Taloneth is modeling a sitar whose curved bridge touches a vibrating string only during part of each cycle. A buzz added to the final signal could sound convincing yet leave the string moving as if it never touched the bridge. He matches loudness before comparing those two signals, then restores sympathetic strings individually to check how much energy travels back to the plucked string.",
+  "implementation": "Apply one-sided contact above 0.18 mm to a launched mode and compare with an output correction alone. Match RMS over 50 ms. Add resting 220 and 440 Hz receivers one at a time and integrate positive cross-power at the donor.",
+  "control": "Use adaptive integration for every motion and return. Require zero returned energy with both receivers muted and compare only the unaccompanied traces for the matched-level check.",
+  "validation": "Require displacement within 0.2% relative L2 and nonzero work within 1% relative. Each receiver must return over 1e-10 J. Match RMS within 1e-10 relative while keeping signal difference over 10% relative L2.",
+  "sources": [
+    "src/submediant/string_feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "bridge_graze",
+      "with": {},
+      "expect": {
+        "displacement": {
+          "lt": 0.002
+        },
+        "work": {
+          "lt": 0.01
+        },
+        "muted_j": {
+          "eq": 0
+        },
+        "minimum_j": {
+          "gt": 1e-10
+        },
+        "match": {
+          "lt": 1e-10
+        },
+        "contrast": {
+          "gt": 0.1
+        }
+      }
+    }
+  ]
+}

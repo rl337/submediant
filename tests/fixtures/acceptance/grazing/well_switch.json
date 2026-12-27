@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_well_switch",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether feedback moves the switching points of a resonator",
+  "description": "Taloneth is testing a virtual resonator that can settle into two different positions under the same force. A player increasing force might need to push harder to switch positions than one decreasing it. A coarse simulation can imitate this memory. He needs to know whether sending filtered motion back to the resonator changes the switching forces even when he shortens the integration step.",
+  "implementation": "Step the force up and down across a double well. Observe settled motion and the filtered signal after each dwell. Compare output filtering alone with half of the same signal returned to the drive.",
+  "control": "Use independent adaptive integration and analytic static folds. Halve the fixed time step from 0.1 to 0.05. Keep peak displacement below three with no clipping or resets.",
+  "validation": "Require zero-drive separation over 1.8, both switches within 0.05 of the folds and outward shifts of at least 0.2. Switch indices must agree across resolutions and match the adaptive run. Bound settled state error below 0.001.",
+  "sources": [
+    "src/submediant/string_feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "well_switch",
+      "with": {},
+      "expect": {
+        "separation": {
+          "gt": 1.8
+        },
+        "outward": {
+          "gte": 0.2
+        },
+        "fold": {
+          "lte": 0.05
+        },
+        "index_error": {
+          "eq": 0
+        },
+        "state": {
+          "lt": 0.001
+        },
+        "peak": {
+          "lt": 3
+        }
+      }
+    }
+  ]
+}

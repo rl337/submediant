@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_banjo_decay",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Find the banjo head tension that shortens a note",
+  "description": "Taloneth is adjusting a banjo model in which the string ends at a rigid bridge. On a banjo the bridge rests on a stretched membrane. The membrane can take energy from the string most readily when their resonances coincide. He wants to tell whether a short note comes from the head tension before changing the damping of every string.",
+  "implementation": "Launch one 220 Hz string through a bridge spring. Compare a rigid anchor with a membrane tuned to 170, 220 and 280 Hz by tension alone. Measure string displacement and remaining energy after 150 ms.",
+  "control": "Use a matrix exponential independently for each support. Exclude energy in the coupling spring and head from the donor energy.",
+  "validation": "Require displacement within 0.1% relative L2 and final energy within 1% relative in every case. Coincidence must leave less than half the string energy of each other setting.",
+  "sources": [
+    "src/submediant/string_feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "head_decay",
+      "with": {},
+      "expect": {
+        "displacement": {
+          "lt": 0.001
+        },
+        "energy": {
+          "lt": 0.01
+        },
+        "ratio": {
+          "lt": 0.5
+        }
+      }
+    }
+  ]
+}

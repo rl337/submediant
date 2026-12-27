@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_cubic_bank",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check which signal returns to a nonlinear resonator",
+  "description": "Taloneth is studying how GutterSynth feeds a resonant filter back into an oscillator. The player hears the filtered signal while the next cycle depends on a different internal state. Matching just the first few output samples could conceal an incorrect connection. He tests an unfamiliar feedback gain before reusing the idea for string experiments.",
+  "implementation": "Drive one band at a quarter of the sample rate with alternating pulses. Track the clipped oscillator and the scaled filter sample before DC removal for 256 ticks.",
+  "control": "Use the isolated original C++ loop at gains 0.5 and 1.5 and reserve 1.1. Substitute the lower endpoint for the reserved gain. Abort on nonfinite state without a reset.",
+  "validation": "Require relative L2 error below 1e-5 on both channels at all gains. The incorrect gain must miss the reserved filter output by more than 5%.",
+  "sources": [
+    "src/submediant/string_feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "cubic_band",
+      "with": {},
+      "expect": {
+        "oscillator": {
+          "lt": 1e-05
+        },
+        "filtered": {
+          "lt": 1e-05
+        },
+        "wrong_gain": {
+          "gt": 0.05
+        }
+      }
+    }
+  ]
+}
