@@ -1,0 +1,95 @@
+{
+  "id": "taloneth_reed_reentry",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Reopen a reed pipe with the previous vibration intact",
+  "description": "Taloneth is shaping two quick notes at the same pitch on a synthetic reed pipe. Starting a new pipe for each note can remove the pressure still returning from the bell and soften the second attack. He releases and reapplies the breath after several gaps and checks both the ringing air column and the sound leaving the pipe. He needs to know when the reference instrument restarts its fade and whether that also means discarding the vibration.",
+  "implementation": "Render a fixed reed and bore with ReedRail and the injected Rearticulation gate rule. Compare pre-gate breath and motion, first gain after reopening and consecutive voice and bell windows to direct Aulos voice measurements.",
+  "control": "Compare a newly initialized voice at each gap. The reference includes a low-breath case with residual motion and an idle case. Always resetting the fade or always keeping it must fail.",
+  "validation": "At 48 kHz require relative window errors below 3%, fresh voice error above 10% in at least one window per gap and absolute control errors below 0.01. First gain must exceed 0.95 after 48, 379 and reserved 367 frames and fall below 0.01 after 400. This tests an isolated deterministic reed voice without the plugin voice manager.",
+  "sources": [
+    "src/submediant/pipe_reentry.py"
+  ],
+  "steps": [
+    {
+      "do": "pipe_reentry",
+      "with": {
+        "gap": 48
+      },
+      "expect": {
+        "error": {
+          "lt": 0.03
+        },
+        "cold_error": {
+          "gt": 0.1
+        },
+        "controls": {
+          "lt": 0.01
+        },
+        "gain": {
+          "gt": 0.95
+        }
+      }
+    },
+    {
+      "do": "pipe_reentry",
+      "with": {
+        "gap": 379
+      },
+      "expect": {
+        "error": {
+          "lt": 0.03
+        },
+        "cold_error": {
+          "gt": 0.1
+        },
+        "controls": {
+          "lt": 0.01
+        },
+        "gain": {
+          "gt": 0.95
+        }
+      }
+    },
+    {
+      "do": "pipe_reentry",
+      "with": {
+        "gap": 400
+      },
+      "expect": {
+        "error": {
+          "lt": 0.03
+        },
+        "cold_error": {
+          "gt": 0.1
+        },
+        "controls": {
+          "lt": 0.01
+        },
+        "gain": {
+          "lt": 0.01
+        }
+      }
+    },
+    {
+      "do": "pipe_reentry",
+      "with": {
+        "gap": 367
+      },
+      "expect": {
+        "error": {
+          "lt": 0.03
+        },
+        "cold_error": {
+          "gt": 0.1
+        },
+        "controls": {
+          "lt": 0.01
+        },
+        "gain": {
+          "gt": 0.95
+        }
+      }
+    }
+  ]
+}
