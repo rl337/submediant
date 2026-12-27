@@ -45,3 +45,16 @@ with independent controls. No listening or equipment change is claimed.
   velocity by over 10%, the filter to alter observed velocity by over
   1% on the short impact and filter selection alone to leave the dry
   response exactly unchanged. No IR or plugin asset is used.
+
+## Controls before intervention
+
+The direct Tao probe observed sums of 0.1875, 0.25, 0.8125 and 1
+for the isolated writes from one to four corners. With four corners on
+a connected grid the same input summed to 4.41843987 after neighbor
+distribution. This is distinct from the isolated power experiment.
+
+The independent two-axis solution gave modal energy pairs
+(0.050149, 0.326886), (0.050149, 0.050149) and
+(0.326886, 0.050149) J in angular order, versus (0.224668, 0.224668)
+J for every circular control. Analytical impulse convolution gave
+1.00711 relative dry contrast and 0.22813 relative filter contrast.
