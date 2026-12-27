@@ -1,0 +1,37 @@
+{
+  "id": "taloneth_bow_ends",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check the force that a bow feels on changing direction",
+  "description": "Taloneth is building a bowed string whose waves travel to the bridge and nut and return to the moving hair. A synthetic note can sound steady even if one return is missing. He needs the contact force to change correctly when the player reverses the bow and vanish on lift before he can judge a new friction model.",
+  "implementation": "Use SurfaceBow with only transverse motion. Bow at two distances from the bridge, reverse over 80 ticks and lift. Observe force and slip in SI units.",
+  "control": "Compare with an independent displacement grid and the original ReturningBow. Silence the bridge and nut reflection separately on each string.",
+  "validation": "Require force and slip errors below 1e-7 N and m/s, original force agreement within 1e-7 N, zero drive on lift and more than 0.005 N error for each missing reflection.",
+  "sources": [
+    "src/submediant/bow_return.py",
+    "src/submediant/bow_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "end_reflections",
+      "with": {},
+      "expect": {
+        "force": {
+          "lt": 1e-07
+        },
+        "speed": {
+          "lt": 1e-07
+        },
+        "original": {
+          "lt": 1e-07
+        },
+        "suppressed": {
+          "gt": 0.005
+        },
+        "lift": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "taloneth_pressure_bridge",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Identify the signal that reaches a violin bridge",
+  "description": "Taloneth is comparing two virtual violin strings with the same tuning, bow position and pressure controls. A change in contact friction can reach the bridge before the wooden body colors the note. He wants to isolate that signal so he can tell whether an apparent change in tone comes from the bow or the body.",
+  "implementation": "Use PressureBow to predict 1000 samples at 240 Hz with a 24 kHz clock and normalized speed 0.13. Test controller settings 32, 64 and a reserved 96 of 128.",
+  "control": "Use pre-body output from three fresh violino Rust strings. Measure the original STK-based SplitBow at identical settings without level or time adjustment.",
+  "validation": "Require all three bridge traces within 0.001 relative L2 and at least one original SplitBow discrepancy over 0.01.",
+  "sources": [
+    "src/submediant/bow_return.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "junction_velocity",
+      "with": {},
+      "expect": {
+        "traces": {
+          "eq": 3
+        },
+        "bridge": {
+          "lt": 0.001
+        },
+        "original": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}

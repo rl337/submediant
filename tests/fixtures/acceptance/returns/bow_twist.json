@@ -1,0 +1,37 @@
+{
+  "id": "taloneth_bow_twist",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Time the start of slip when a string can twist",
+  "description": "Taloneth is deciding how to model a quick change of bow direction. The hair touches the surface of a string that can twist as well as swing sideways. Reflected twists can return while the bow is slowing down. He tests whether keeping that history helps him predict when the hair first slides backward, without changing how the rosin heats up.",
+  "implementation": "Use SurfaceBow with thermal effects disabled. Couple the same force to transverse and surface motion at two positions and reverse over 80 or 40 ticks.",
+  "control": "Compare with two independent displacement grids refined twice and fourfold. Give a local surface response the same immediate mobility but no returning twist.",
+  "validation": "Require each prediction and the reference refinement to agree within one tick. Save at least two ticks of total absolute error. Check that surface motion changes and local timing matches its grid.",
+  "sources": [
+    "src/submediant/bow_return.py",
+    "src/submediant/bow_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "reverse_surface",
+      "with": {},
+      "expect": {
+        "timing": {
+          "lte": 1
+        },
+        "refinement": {
+          "lte": 1
+        },
+        "saved_ticks": {
+          "gte": 2
+        },
+        "surface": {
+          "gt": 0
+        },
+        "baseline": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

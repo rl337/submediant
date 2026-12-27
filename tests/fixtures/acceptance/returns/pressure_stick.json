@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_pressure_stick",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check how long returning waves keep a violin string on the bow",
+  "description": "Taloneth is setting the pressure response for a virtual violin. A harder stroke might get louder without changing how often the string grips the hair. He wants to know whether increasing the pressure control extends sticking once waves reflect from both ends, so that he can distinguish a contact change from an output gain adjustment.",
+  "implementation": "Run PressureBow at constant speed with eight controller settings from 16 to 128. Count samples with unit friction coefficient and the longest uninterrupted run over ticks 100 through 999.",
+  "control": "Compare against separately instrumented violino Rust contact flags. A constant mismatch without either reflection gives only all or no sticking ticks.",
+  "validation": "Require each count and longest run within two ticks, over ten percentage points more sticking between endpoints and at least one intermediate duration.",
+  "sources": [
+    "src/submediant/bow_return.py",
+    "src/submediant/luthier_acoustic_models.py"
+  ],
+  "steps": [
+    {
+      "do": "stick_duration",
+      "with": {},
+      "expect": {
+        "counts": {
+          "lte": 2
+        },
+        "runs": {
+          "lte": 2
+        },
+        "increase": {
+          "gt": 0.1
+        },
+        "interior": {
+          "gte": 1
+        }
+      }
+    }
+  ]
+}
