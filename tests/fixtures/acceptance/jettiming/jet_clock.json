@@ -1,0 +1,38 @@
+{
+  "id": "taloneth_jet_clock",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether a flute pressure lead really measures travel",
+  "description": "Taloneth is studying how the first puff of air excites a flute. The jet disturbance and the returning pressure can peak at different times, and a changing pitch can make that gap look different when measured at one fixed frequency. Before using a phase reading to time an attack, he checks his method on pitch sweeps with known travel times. He then examines short practice attacks for weak matches and estimates stuck at the limits of the frequency search, since either would make a physical interpretation uncertain.",
+  "implementation": "Use the injected JetTiming and FeedbackMeter to search signed correlation over equal spans, compare simultaneous and aligned phase, estimate local tones and preserve the full six-window fixed clock. Use eight development prefixes from the pinned Pajupilli flute.",
+  "control": "Compare synthetic estimates with analytic delays and frequencies. Independently solve the development projections by direct least squares. Replacing the tracker with a constant carrier must fail.",
+  "validation": "Require exact integer delays on twelve sweeps, midpoint errors below 20 Hz, drift error below 30 Hz and aligned phase error below 1e-8 rad. Require exact development choices, phase error below 1e-8 rad and correlation discrepancy below 1e-10. Preserve the two negative maxima and ten boundary fits as warnings. No attack forecasts or physical delay claim.",
+  "sources": ["src/submediant/jet_timing.py", "src/submediant/wind_feedback.py"],
+  "steps": [
+    {
+      "do": "jet_travel",
+      "with": {},
+      "expect": {
+        "delay": {"eq": 0},
+        "frequency": {"lt": 20},
+        "drift": {"lt": 30},
+        "aligned": {"lt": 1e-8},
+        "baseline": {"gt": 0.1},
+        "count": {"eq": 12}
+      }
+    },
+    {
+      "do": "jet_carrier",
+      "with": {},
+      "expect": {
+        "delay": {"eq": 0},
+        "frequency": {"eq": 0},
+        "phase": {"lt": 1e-8},
+        "score": {"lt": 1e-10},
+        "negative": {"eq": 2},
+        "bounds": {"eq": 10},
+        "count": {"eq": 8}
+      }
+    }
+  ]
+}
