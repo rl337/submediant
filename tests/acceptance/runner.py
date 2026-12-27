@@ -121,8 +121,14 @@ from .gongs import GongsActions
 from . import bending
 from .bending import BendingActions
 from . import headwaves
+from . import gripcavity
+from . import reedports
+from . import grains
 from . import carriers
 from .headwaves import HeadwavesActions
+from .gripcavity import GripCavityActions
+from .reedports import ReedportsActions
+from .grains import GrainsActions
 from .carriers import CarriersActions
 from . import cymbals
 from .cymbals import CymbalsActions
@@ -246,6 +252,9 @@ class Runner:
                  gongs_actions: GongsActions,
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
+                 gripcavity_actions: GripCavityActions,
+                 reedports_actions: ReedportsActions,
+                 grains_actions: GrainsActions,
                  carriers_actions: CarriersActions,
                  cymbals_actions: CymbalsActions,
                  drives_actions: DrivesActions,
@@ -335,6 +344,9 @@ class Runner:
                         (gongs_actions, gongs.OBSERVATIONS),
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
+                        (gripcavity_actions, gripcavity.OBSERVATIONS),
+                        (reedports_actions, reedports.OBSERVATIONS),
+                        (grains_actions, grains.OBSERVATIONS),
                         (carriers_actions, carriers.OBSERVATIONS),
                         (cymbals_actions, cymbals.OBSERVATIONS),
                         (drives_actions, drives.OBSERVATIONS),

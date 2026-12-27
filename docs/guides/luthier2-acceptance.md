@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 426 stages. New claims account for 154 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 436 stages. New claims account for 164 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -1067,6 +1067,26 @@ Fit a line through four consecutive upper frequencies with small deviations from
 Require all three estimates within 15 cents and the closest lowest-frequency prediction more than 2000 cents away.
 
 **Control** — Compare the lowest frequency with each imposed pitch in cents. These synthetic inputs have known labels and cannot establish perceived pitch on real tubes.
+
+## Check whether a falling drum peak means the pitch changed
+
+Taloneth · [`taloneth_carrier_glide`](../../tests/fixtures/acceptance/carriers/carrier_glide.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a synthesized drum settle after the attack and wants to know whether to adjust how the skin stretches. Changing the tone color can move the strongest frequency even when the underlying vibration stays in tune. He compares a deliberate pitch slide with a steady oscillator whose phase modulation fades, using the recorded oscillator motion to decide whether the strongest frequency alone justifies changing the skin model.
+
+### Implementation
+
+Use the injected PhaseReadout and RingingModes to record complex motion and phase offsets through both transitions. Resolve the carrier from adjacent corrected samples and compare the strongest bins at each end.
+
+[`head_waves.py`](../../src/submediant/head_waves.py)
+
+### Validation
+
+At 24 and 48 kHz require both drops above 90 Hz, agreement and dry drift within one 10 Hz bin, absolute sine error below 1e-8 and carrier error below 1e-6 Hz. Recovery requires phase telemetry and makes no claim about blind inference from a recording.
+
+**Control** — Integrate each ideal pitch ramp analytically, compare every interval to its programmed mean frequency and hold an unmodulated tone steady. Ignoring the phase offset must fail.
 
 ## Check whether a moving resonance produces a cello wolf
 
@@ -2968,6 +2988,46 @@ Require amplitude errors below 1e-7 and relative energy drift below 1e-8 for pas
 
 **Control** — Check the numerical motion against exact envelopes. Compare two-way transfer with one-way excitation and a disconnected harmonic at each amplitude.
 
+## Separate scraper speed from the ringing pitch
+
+Taloneth · [`taloneth_scraper_contacts`](../../tests/fixtures/acceptance/grains/scraper_contacts.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is making a faster scrape across the same ridged instrument. The teeth should click more often, but raising the pitch of the shell would make it sound like a smaller instrument. Extra taps from a flexing tip and a rattling pin can also obscure the tooth rhythm. He checks each contact separately and measures the pitch left after the tool stops so he can change speed without retuning the shell.
+
+### Implementation
+
+Draw at 0.2 and 0.4 m/s over 2 mm ridges. Record crossings, spring releases and pin landings. Drive a single mode with the crossings alone and then with all three event streams. Fit the free response.
+
+[`grain_motion.py`](../../src/submediant/grain_motion.py) · [`palm_motion.py`](../../src/submediant/palm_motion.py)
+
+### Validation
+
+Match every contact time within 1 ns and the 100 and 200 Hz crossing rates within 0.001 Hz. At least half of each secondary stream must miss the ridge clock by over 0.1 ms. Keep each fitted frequency within 0.01 Hz of 713 Hz.
+
+**Control** — Use independent distance multiples and three analytic landing delays. Count secondary contacts away from the ridge clock to detect a duplicate pulse train.
+
+## Check whether a shaker needs individual grain travel
+
+Taloneth · [`taloneth_shaker_bursts`](../../tests/fixtures/acceptance/grains/shaker_bursts.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a short shake to leave a series of distinct rattles as the grains bounce between the ends of a tube. Scattering the same number of taps randomly through the stroke would be simpler, but it could erase those groups and change the rhythm. He compares the gaps and group sizes after a single launch to decide whether the model needs to remember how each grain moves.
+
+### Implementation
+
+Launch 24 independent grains along a 50 mm tube for 510 ms on eight seeds. Record wall hits, split groups at gaps above 2 ms and compare consecutive gap distributions.
+
+[`grain_motion.py`](../../src/submediant/grain_motion.py)
+
+### Validation
+
+Require all impact times within 1 ns, count errors below 1e-8, maximum cumulative distribution difference above 0.2 and over twice as many impacts per burst on average for every seed.
+
+**Control** — Use geometric travel times and an equal number of independent uniform events in the same window. Check frozen burst and cumulative gap count differences for every seed.
+
 ## Find the banjo head tension that shortens a note
 
 Taloneth · [`taloneth_banjo_decay`](../../tests/fixtures/acceptance/grazing/banjo_decay.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -3047,6 +3107,86 @@ Step the force up and down across a double well. Observe settled motion and the 
 Require zero-drive separation over 1.8, both switches within 0.05 of the folds and outward shifts of at least 0.2. Switch indices must agree across resolutions and match the adaptive run. Bound settled state error below 0.001.
 
 **Control** — Use independent adaptive integration and analytic static folds. Halve the fixed time step from 0.1 to 0.05. Keep peak displacement below three with no clipping or resets.
+
+## Separate hand muffling from air tuning
+
+Taloneth · [`taloneth_aperture_loss`](../../tests/fixtures/acceptance/gripcavity/aperture_loss.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a kalimba preview for a player who covers the sound hole while the metal keys ring. Closing the opening can lower the pitch of the air in the box and also hide high tones. He checks the air resonance and the level of a high tone separately as he closes the hole, then repeats the gesture on a solid board. He needs both effects to follow the hand only when there is a hole to cover.
+
+### Implementation
+
+Read the opening response at three static positions. Measure the radiation filter at 5 kHz and compare repeated solid-board renders.
+
+[`grip_cavity.py`](../../src/submediant/grip_cavity.py)
+
+### Validation
+
+Require air center errors below 1e-7 Hz and filter errors below 1e-6 dB. Across the box sweep require drops above 100 Hz and 30 dB. No hand transition is measured.
+
+**Control** — Use square-root area tuning and the analog magnitude at the prewarped probe frequency. Require the solid board to omit the air branch and preserve nonzero samples exactly.
+
+## Change a wooden block cavity under a fixed roof
+
+Taloneth · [`taloneth_block_volume`](../../tests/fixtures/acceptance/gripcavity/block_volume.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is designing a hollow percussion block and needs to know whether changing the hollow space alone can tune the sound. The wooden striking surface pushes air through the opening, so the surface and air can ring together. He enlarges the cavity without changing the wood and compares both ringing frequencies to the surface with pressure released. If both move, he needs to account for the air before changing the roof stiffness.
+
+### Implementation
+
+Compute eigenfrequencies of the roof and moving air in the neck for three cavity volumes and repeat with pressure coupling removed.
+
+[`grip_cavity.py`](../../src/submediant/grip_cavity.py)
+
+### Validation
+
+Require errors below 1e-7 Hz, separation above 1 Hz on each side of 520 Hz and a fall above 1 Hz per volume increase for each branch. This is a lossless two-mass study.
+
+**Control** — Use independent trace and determinant roots and require a single bare roof resonance in the pressure-release control.
+
+## Compare the covered kalimba box with FM1 Fimba
+
+Taloneth · [`taloneth_covered_tine`](../../tests/fixtures/acceptance/gripcavity/covered_tine.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants an internal reference for the way the FM1 Fimba kalimba changes color when a hand covers its wooden box. Different plucks can mask a poor match. He sends the same simulated metal key vibration into both bodies and checks loudness and the strength and timing of three tones as they fade. Agreement at a cover position kept aside would let him use the native body for that comparison without rebuilding the firmware each time.
+
+### Implementation
+
+Process a fixed decaying three-tone drive through the native box. Compare four consecutive windows of RMS and complex projections to the pinned left body output before effects.
+
+[`grip_cavity.py`](../../src/submediant/grip_cavity.py)
+
+### Validation
+
+Require relative vector error below 0.001 in every 512-frame window at 0, 50, 100 and reserved 73 percent cover. Open substitution must miss by over 0.1 in every reserved window. Scope excludes voice generation and effects.
+
+**Control** — Use measurements from two identical fresh runs of the original body at each setting. Substitute the open response at the reserved 73 percent cover to detect a comparison insensitive to cover.
+
+## Move a grip during a cowbell strike
+
+Taloneth · [`taloneth_cowbell_grip`](../../tests/fixtures/acceptance/gripcavity/cowbell_grip.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding how to represent a player sliding a finger along a ringing cowbell. A simple fade can reproduce how quiet the bell gets while leaving the balance of its ringing tones unchanged. He compares the energy left in each vibration pattern halfway through the slide and at the end. A different balance at equal total energy would tell him that finger placement needs its own control.
+
+### Implementation
+
+Advance three modal energies across two linear segments of signed grip participation, including a crossing through zero. Repeat without pressure.
+
+[`grip_cavity.py`](../../src/submediant/grip_cavity.py)
+
+### Validation
+
+Require errors below 1e-10 mJ and a largest share difference above five percentage points at both 40 and 80 ms. Zero pressure must preserve energy exactly. This covers prescribed motion only.
+
+**Control** — Compare to independent quadrature of squared participation and a uniform fade with the same remaining total energy.
 
 ## Test how string wear shortens a note
 
@@ -6187,6 +6327,66 @@ BoreSolver.matched_branch sends a 1 Pa impulse at 48 kHz through a matched line 
 Across six pulses require exact rounded returns at frames 28 and 56, a single side pulse at frame 14 or 28 and silence on both paths with zero area. Match reflected pressure in Pa and normalized flow within 1e−12. This isolates the first return without a reflecting foot.
 
 **Control** — Brochec motivated disconnecting the side branch as a pass-through control. Compare against round-trip flight time and conservation of flow. For area ratio a the reflection is −a/(2+a) and normalized side flow is 2a/(2+a).
+
+## Distinguish the effect of supply air from a change of reed clearance
+
+Taloneth · [`taloneth_cell_attack`](../../tests/fixtures/acceptance/reedports/cell_attack.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is designing a breath control for a free reed, a tongue that vibrates through an opening. A quick breath may need more pressure to start a note than a gradual one. Changing the gap around the tongue to fix a late start could hide a delay caused by air moving through the duct or compressing inside the chamber. He holds that gap steady and varies those two air properties separately, checking flow timing and estimated starting pressure before deciding whether to adjust the tongue.
+
+### Implementation
+
+Measure signed duct flow lag at 240 Hz and 600 Pa. For each of four duct and chamber settings integrate positive mode growth over 0.4 and 2 second pressure rises from 10 to 1000 Pa, recording the first pressure where amplitude would grow by a factor of e.
+
+[`reed_ports.py`](../../src/submediant/reed_ports.py) · [`air_supply.py`](../../src/submediant/air_supply.py)
+
+### Validation
+
+Match each start on the 10 Pa grid and signed lag within 1e-5 degrees. Each factor must change lag by more than 0.1 degrees and start by at least 10 Pa. Fast starts must exceed slow starts by at least 10 Pa. This estimates small-signal growth only.
+
+**Control** — Compare to independent polynomial roots and impedance calculations. Require both air properties to change both observations somewhere and the fast ramp to delay every start.
+
+## Locate the source of extra pitches in an electric piano chord
+
+Taloneth · [`taloneth_reed_pickups`](../../tests/fixtures/acceptance/reedports/reed_pickups.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is modeling an electric piano whose metal reeds change an electrical charge as they vibrate. Two keys together can produce extra pitches even when each key sounds clean alone. Before changing the reed tuning, he needs to know whether the problem comes from treating two pickups as one. He converts each motion to charge separately and then repeats with a common pickup, measuring the strengths of the sum and difference frequencies.
+
+### Implementation
+
+Compare separate and shared gap conversion of 211 and 293 Hz sine motions at two amplitude settings over one second. Measure peak fractional charge at both inputs, their second harmonics and both combination frequencies.
+
+[`reed_ports.py`](../../src/submediant/reed_ports.py)
+
+### Validation
+
+Require absolute line errors below 1e-10 and zero solo mismatch. Each combination line stays below 1e-10 with separate conversion and exceeds 0.005 with shared conversion. This covers ideal charge conversion only.
+
+**Control** — Use independent power series through degree forty and identical single-key results under both routings. The shared pickup must generate both combination lines.
+
+## Trace reed flow through the pipe and tuning slot
+
+Taloneth · [`taloneth_slot_transfer`](../../tests/fixtures/acceptance/reedports/slot_transfer.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a model of a mouth organ. Air entering a pipe through a vibrating reed can compress inside the pipe before escaping through a tuning slot. If he treats the incoming flow as the output, he might adjust the reed to correct a change caused by the slot. He varies resistance at the opening and compares the flow on each side with the pressure inside, so he can decide which measurements to keep when tuning the model.
+
+### Implementation
+
+Drive the linearized tongue at four frequencies with a one pascal perturbation about 600 Pa. Record inlet and slot volume flows and pipe pressure, including phase, at two slot resistances.
+
+[`reed_ports.py`](../../src/submediant/reed_ports.py) · [`air_supply.py`](../../src/submediant/air_supply.py)
+
+### Validation
+
+Require relative errors below 1e-6 and balance error below 1e-14 cubic metres per second. Require a slot difference over 20 percent of inlet flow and a pressure change over 20 percent somewhere in this compact pipe sweep.
+
+**Control** — Compare all complex responses with independent impedance division. Double slot resistance at fixed tongue geometry and check the flow balance against air storage.
 
 ## Check blade rebound while a leak stays open
 

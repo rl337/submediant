@@ -27,7 +27,6 @@ from submediant.pluck_motion import PluckConfig
 from submediant.string_response import ResponseConfig
 from submediant.instrument_timbre import TimbreAnalysisConfig
 from submediant.ribbon_shear import ShearConfig
-from submediant.air_supply import SupplyConfig
 from submediant.wind_motion import WindMotionConfig
 from submediant.percussion_transfer import TransferConfig
 from submediant.limb_motion import LimbMotionConfig
@@ -70,6 +69,9 @@ from submediant.box_response import BoxResponseConfig
 from submediant.gong_motion import GongMotionConfig
 from submediant.bar_bending import BarBendingConfig
 from submediant.head_waves import HeadWaveConfig
+from submediant.grip_cavity import GripCavityConfig
+from submediant.reed_ports import ReedPortsConfig
+from submediant.grain_motion import GrainMotionConfig
 from submediant.cymbal_motion import CymbalMotionConfig
 from submediant.drum_drive import DrumDriveConfig
 from submediant.palm_motion import PalmMotionConfig
@@ -133,6 +135,9 @@ from .boxes import BoxesActions
 from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
+from .gripcavity import GripCavityActions
+from .reedports import ReedportsActions
+from .grains import GrainsActions
 from .carriers import CarriersActions
 from .cymbals import CymbalsActions
 from .drives import DrivesActions
@@ -181,7 +186,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        WireConfig, StringContactConfig, ReedMotionConfig, BowMotionConfig,
                        PedalConfig, KickConfig, DamperConfig, UkuleleSelectionConfig,
                        PluckConfig, ResponseConfig, TimbreAnalysisConfig, ShearConfig,
-                       SupplyConfig, TransferConfig, LimbMotionConfig,
+                       ReedPortsConfig, TransferConfig, LimbMotionConfig,
                        BoundaryConfig, FilterTransferConfig, OutletConfig, ProvenanceConfig,
                        FeedbackMeterConfig,
                        ModalPortsConfig,
@@ -218,6 +223,8 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        GongMotionConfig,
                        BarBendingConfig,
                        HeadWaveConfig,
+                       GripCavityConfig,
+                       GrainMotionConfig,
                        CymbalMotionConfig,
                        DrumDriveConfig,
                        PalmMotionConfig,
@@ -288,6 +295,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_gongs_actions_class(self): return GongsActions
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
+    def get_gripcavity_actions_class(self): return GripCavityActions
+    def get_reedports_actions_class(self): return ReedportsActions
+    def get_grains_actions_class(self): return GrainsActions
     def get_carriers_actions_class(self): return CarriersActions
     def get_cymbals_actions_class(self): return CymbalsActions
     def get_drives_actions_class(self): return DrivesActions
@@ -407,6 +417,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(GongsActions, self.get_gongs_actions_class(), singleton=True)
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
+        self.register(GripCavityActions, self.get_gripcavity_actions_class(), singleton=True)
+        self.register(ReedportsActions, self.get_reedports_actions_class(), singleton=True)
+        self.register(GrainsActions, self.get_grains_actions_class(), singleton=True)
         self.register(CarriersActions, self.get_carriers_actions_class(), singleton=True)
         self.register(CymbalsActions, self.get_cymbals_actions_class(), singleton=True)
         self.register(DrivesActions, self.get_drives_actions_class(), singleton=True)
