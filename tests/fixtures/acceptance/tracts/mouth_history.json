@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_mouth_history",
+  "title": "Carry a tongue closure into the next syllable",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "description": "Taloneth is connecting two sung syllables. A singer can keep the tongue pressed against the palate across a note change while the passage into the nose opens. Restarting the mouth on the second note could invent a click or erase a real release. He checks that dividing the gesture between notes keeps both openings and the location of the last seal intact.",
+  "implementation": "Pass MouthState between MouthMotion steps. Compare a split sequence with a continuous one and move a closed constriction before reopening.",
+  "control": "Check a hand-scheduled sequence and deliberately reset the second event. The vented sequence must suppress the release and the sealed one must retain the last obstruction position.",
+  "validation": "Require trajectory and split errors below 1e-9 model units, reset difference above .1 and the expected release sequence. One moving constriction only.",
+  "sources": [
+    "src/submediant/tract_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "carry_mouth",
+      "with": {},
+      "expect": {
+        "history": {
+          "lt": 1e-09
+        },
+        "split": {
+          "lt": 1e-09
+        },
+        "reset": {
+          "gt": 0.1
+        },
+        "release": {
+          "gt": 0.5
+        }
+      }
+    }
+  ]
+}

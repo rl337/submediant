@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_vent_burst",
+  "title": "Predict how a nasal opening softens a release",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "description": "Taloneth is shaping a consonant before a sustained vowel. When air escapes through the nose during a tongue closure, the pressure available to make a burst can fall. He compares a timed click, a switch based on nasal opening and a pressure estimate to decide whether the model needs to remember trapped air.",
+  "implementation": "Charge ClosurePressure for 40 ms under fixed drive, then release it. Normalize squared pressure to the sealed case and vary the vent area.",
+  "control": "Use a separate two-pocket flow network solved by matrix exponential. Compare with constant energy and a binary vent threshold, then remove the preceding closure.",
+  "validation": "Require maximum normalized energy error below .03 and improvement over both controls for all three vent areas. No event may occur without closure. Pressure squared is a proxy without measured acoustic calibration.",
+  "sources": [
+    "src/submediant/tract_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "vent_burst",
+      "with": {},
+      "expect": {
+        "energy_error": {
+          "lt": 0.03
+        },
+        "margin": {
+          "gt": 0
+        },
+        "unexpected": {
+          "lt": 0.5
+        }
+      }
+    }
+  ]
+}

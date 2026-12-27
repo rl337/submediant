@@ -61,3 +61,30 @@ with SHA-256 `88c6db5f5ccc60d319ce10558d253d27e8bb93d4f78c1ed0ad0cd8f6b1448e7a`.
 Each row gives reopening block, first nonzero sample (−1 for silence)
 and sums of squared samples, no trim or normalization. Upstream records
 the closure before moving, hence the one-block lag after opening.
+
+## Results
+
+Host and controls at [c68db54](https://github.com/rl337/submediant/tree/c68db54703abbe279fc7b971f070eb586bb4fb04/scripts/voc_host).
+Replay the current checks with
+`PYTHONPATH=src:tests python -m unittest test_tract_motion`.
+
+* **XA13 verified.** The minimum spur reduction was 37.31 dB. The isolated
+  2 kHz cancellation exceeded 200 dB (numerical floor) and became 20.57 dB
+  after mixing the 700 and 2050 Hz cascade at Q 2. Worst isolated RMS error
+  against analytic delay was .002994. A .01 RMS regression guard was added
+  after observation. This two-path approximation tests masking, without
+  inferring the zero of a real singer.
+* **P39a verified.** Worst history discrepancy was 2.23e-16 model units,
+  split error zero and reset difference 1.34. A vented gesture suppressed
+  the release. Moving the sealed constriction left one event at section 35.
+* **P39b verified.** Combining the pockets into one state gave maximum
+  normalized error .003275. The narrowest error advantage over the better
+  simple control was .19768. There were no events without closure.
+  This result applies only to the high communication conductance tested.
+* **IR39 verified.** The first nonzero sample occurred at frames 4099,
+  6147 and 7683. Largest relative window energy error was below 1.4e-14
+  on development and reserve. The vented reserve stayed silent. The
+  release has the same local shape across timings because the tube was at
+  rest. The native comparison uses Voc's initialized internal nasal line,
+  changing junction, double-rate scattering and prescribed symmetric
+  impulse. It does not predict a voiced transition or later decay.

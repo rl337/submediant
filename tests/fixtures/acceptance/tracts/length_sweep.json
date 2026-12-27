@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_length_sweep",
+  "title": "Hear whether vowel shaping hides a nasal cancellation",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "description": "Taloneth hears a faint buzz while a simulated singer changes the length of the vocal tract. A tube whose travel time jumps between whole samples can create that buzz. A second filter that shapes the vowel may also hide a frequency cancelled by air returning through the nose. He listens to the tube in isolation and measures the blend to decide which part needs adjustment.",
+  "implementation": "Use TractPath to sweep travel time through sample boundaries. Compare rounded and interpolated paths with and without two parallel-path resonances.",
+  "control": "Compare the isolated path to the continuous-time sum of two delayed sinusoids. A six-sample return at 24 kHz cancels a 2 kHz sine.",
+  "validation": "Require over 10 dB suppression outside 200 Hz on either side of 1 kHz in both routes and isolated RMS error below .01. Require a notch deeper than 60 dB alone and shallower than 30 dB after blending. This measures a reduced path only.",
+  "sources": [
+    "src/submediant/tract_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "length_sweep",
+      "with": {},
+      "expect": {
+        "suppression_db": {
+          "gt": 10
+        },
+        "notch_db": {
+          "gt": 60
+        },
+        "blended_db": {
+          "lt": 30
+        },
+        "ideal_error": {
+          "lt": 0.01
+        }
+      }
+    }
+  ]
+}

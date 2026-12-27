@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_branch_release",
+  "title": "Reproduce a reference tract release at a new time",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "description": "Taloneth wants a repeatable check for a consonant click before adding a vibrating voice source. A delayed onset or changed decay could make a phrase sound mistimed even with correct note placement. He compares the click from a silent tract with a separate simulator, reserves a later reopening and checks that opening the nasal passage removes the click.",
+  "implementation": "Use VocalBranch and MouthMotion to reopen an oral obstruction. Compare first nonzero frame and four consecutive output energies to the frozen Voc host observations.",
+  "control": "Require exact onset without shifting the recorded output. Repeat the reserved timing with a wide vent and require silence.",
+  "validation": "Require zero frame discrepancy and relative window errors below .001 on development and reserved releases. Check silence within 1e-20 squared sample sum. Scope is the first 512 release samples at 48 kHz under zero external drive.",
+  "sources": [
+    "src/submediant/tract_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "branch_release",
+      "with": {},
+      "expect": {
+        "onset": {
+          "lt": 0.5
+        },
+        "energy_error": {
+          "lt": 0.001
+        },
+        "held": {
+          "lt": 0.001
+        },
+        "vented": {
+          "lt": 1e-20
+        }
+      }
+    }
+  ]
+}
