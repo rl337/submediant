@@ -49,3 +49,28 @@ test isolated observations. They cannot validate a complete instrument.
   weights below 1e-8, unequal weights above 0.25 and squared-weight
   error below 1e-12. A separate unsplit 1320 Hz control must remain
   unchanged within 1e-10.
+
+## Independent controls before intervention
+
+The fourth-second DOP853 envelope (relative tolerance 1e-11, absolute
+1e-13) differs from static bar motion by 5.31763% and 2.52089% RMS at
+2 and 5 turns/s. A sinusoidal gain fitted to the air observation misses
+second sidebands at 0.00979242 and 0.00198748 relative to carrier.
+
+| Volume L | Air Hz | Plate loss /s | Plate mobility m/s/N | Air loss /s |
+|---:|---:|---:|---:|---:|
+| 0.50 | 296.312 | 0.2 | 102.48255 | 0.218404 |
+| 0.64 | 261.905 | 0.2 | 26.66206 | 0.958698 |
+| 0.80 | 234.255 | 0.2 | 95.28601 | 0.223314 |
+| 0.50 | 296.312 | 0.8 | 30.27829 | 0.818122 |
+| 0.64 | 261.905 | 0.8 | 16.26186 | 1.573480 |
+| 0.80 | 234.255 | 0.8 | 29.94369 | 0.822861 |
+
+Mobility is normalized to the specified small force in a rotating
+velocity model. The scalar impedance includes the factor 1/(2m).
+The transient reference uses the difference of two exponential residues.
+
+Imposed lowest poles miss by 2701.85, 2621.31 and 2544.35 cents.
+For a doublet the aligned peak is the sum of the positive weights and
+the opposing minimum is their absolute difference. Their ratios are
+zero and 0.26794919. The target spacings are 0.5 and 0.25 seconds.
