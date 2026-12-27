@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_slot_transfer",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Trace reed flow through the pipe and tuning slot",
+  "description": "Taloneth is building a model of a mouth organ. Air entering a pipe through a vibrating reed can compress inside the pipe before escaping through a tuning slot. If he treats the incoming flow as the output, he might adjust the reed to correct a change caused by the slot. He varies resistance at the opening and compares the flow on each side with the pressure inside, so he can decide which measurements to keep when tuning the model.",
+  "implementation": "Drive the linearized tongue at four frequencies with a one pascal perturbation about 600 Pa. Record inlet and slot volume flows and pipe pressure, including phase, at two slot resistances.",
+  "control": "Compare all complex responses with independent impedance division. Double slot resistance at fixed tongue geometry and check the flow balance against air storage.",
+  "validation": "Require relative errors below 1e-6 and balance error below 1e-14 cubic metres per second. Require a slot difference over 20 percent of inlet flow and a pressure change over 20 percent somewhere in this compact pipe sweep.",
+  "sources": [
+    "src/submediant/reed_ports.py",
+    "src/submediant/air_supply.py"
+  ],
+  "steps": [
+    {
+      "do": "slot_flow",
+      "with": {},
+      "expect": {
+        "error": {
+          "lt": 1e-06
+        },
+        "balance": {
+          "lt": 1e-14
+        },
+        "diversion": {
+          "gt": 0.2
+        },
+        "loading": {
+          "gt": 0.2
+        }
+      }
+    }
+  ]
+}

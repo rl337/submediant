@@ -1,0 +1,37 @@
+{
+  "id": "taloneth_cell_attack",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish the effect of supply air from a change of reed clearance",
+  "description": "Taloneth is designing a breath control for a free reed, a tongue that vibrates through an opening. A quick breath may need more pressure to start a note than a gradual one. Changing the gap around the tongue to fix a late start could hide a delay caused by air moving through the duct or compressing inside the chamber. He holds that gap steady and varies those two air properties separately, checking flow timing and estimated starting pressure before deciding whether to adjust the tongue.",
+  "implementation": "Measure signed duct flow lag at 240 Hz and 600 Pa. For each of four duct and chamber settings integrate positive mode growth over 0.4 and 2 second pressure rises from 10 to 1000 Pa, recording the first pressure where amplitude would grow by a factor of e.",
+  "control": "Compare to independent polynomial roots and impedance calculations. Require both air properties to change both observations somewhere and the fast ramp to delay every start.",
+  "validation": "Match each start on the 10 Pa grid and signed lag within 1e-5 degrees. Each factor must change lag by more than 0.1 degrees and start by at least 10 Pa. Fast starts must exceed slow starts by at least 10 Pa. This estimates small-signal growth only.",
+  "sources": [
+    "src/submediant/reed_ports.py",
+    "src/submediant/air_supply.py"
+  ],
+  "steps": [
+    {
+      "do": "supply_ramps",
+      "with": {},
+      "expect": {
+        "lag_error": {
+          "lt": 1e-05
+        },
+        "start_error": {
+          "eq": 0
+        },
+        "lag_shift": {
+          "gt": 0.1
+        },
+        "start_shift": {
+          "gte": 10
+        },
+        "delay": {
+          "gte": 10
+        }
+      }
+    }
+  ]
+}

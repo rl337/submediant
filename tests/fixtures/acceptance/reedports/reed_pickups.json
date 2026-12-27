@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_reed_pickups",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Locate the source of extra pitches in an electric piano chord",
+  "description": "Taloneth is modeling an electric piano whose metal reeds change an electrical charge as they vibrate. Two keys together can produce extra pitches even when each key sounds clean alone. Before changing the reed tuning, he needs to know whether the problem comes from treating two pickups as one. He converts each motion to charge separately and then repeats with a common pickup, measuring the strengths of the sum and difference frequencies.",
+  "implementation": "Compare separate and shared gap conversion of 211 and 293 Hz sine motions at two amplitude settings over one second. Measure peak fractional charge at both inputs, their second harmonics and both combination frequencies.",
+  "control": "Use independent power series through degree forty and identical single-key results under both routings. The shared pickup must generate both combination lines.",
+  "validation": "Require absolute line errors below 1e-10 and zero solo mismatch. Each combination line stays below 1e-10 with separate conversion and exceeds 0.005 with shared conversion. This covers ideal charge conversion only.",
+  "sources": [
+    "src/submediant/reed_ports.py"
+  ],
+  "steps": [
+    {
+      "do": "pickup_products",
+      "with": {},
+      "expect": {
+        "error": {
+          "lt": 1e-10
+        },
+        "solo": {
+          "eq": 0
+        },
+        "local": {
+          "lt": 1e-10
+        },
+        "shared": {
+          "gt": 0.005
+        }
+      }
+    }
+  ]
+}
