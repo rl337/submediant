@@ -64,3 +64,59 @@ HTTP 403 for [Berjamin](https://arxiv.org/pdf/1511.04247),
 Keep the previous primary-paper checks open, especially actual valve
 cross sections through travel, nonlinear loss validity, player closure
 and published identification uncertainty.
+
+## REF08 · Two named data leads
+
+**Partial.** [Openhorn 2c993fb](https://github.com/gazillion101/openhorn/tree/2c993fb61189cb6d2c70179af7c27c9299416659/synth/cone/measured)
+connects a wind-controller model to measurements by fingering and to
+a published bore template. Its [Apache 2.0 license](https://github.com/gazillion101/openhorn/blob/2c993fb61189cb6d2c70179af7c27c9299416659/LICENSE)
+covers the project. It establishes no permission to redistribute the
+underlying institutional files. Neither file qualified for calibration.
+
+### UNSW tenor saxophone
+
+The [tenor reader](https://github.com/gazillion101/openhorn/blob/2c993fb61189cb6d2c70179af7c27c9299416659/synth/cone/measured/unsw_tenor.py#L1-L45)
+names [ImpedTenorSax.xlsx](https://www.phys.unsw.edu.au/music/saxophone/ImpedTenorSax.xlsx).
+It reports 83 fingerings from 79 Hz to 4 kHz. It reads real and
+imaginary parts from worksheets 3 and 4, in Pa s/m³. Both header
+rows must match but only the first sheet of that pair supplies the
+frequency vector. A shifted imaginary row could thus pass this check.
+Our importer should check both axes and cross-check reconstructed
+magnitude and phase with sheets 1 and 2 before interpolation.
+
+The [key comparison](https://github.com/gazillion101/openhorn/blob/2c993fb61189cb6d2c70179af7c27c9299416659/synth/cone/measured/unsw_keys.py#L1-L35)
+describes a mouthpiece with a sealed reed at 24.5 °C. It chooses 32
+written fingerings, B3 through F sharp 6, including alternate names.
+It labels the measurement Chen, Smith and Wolfe 2009 while the reader
+credits Li, Wolfe and others. Preserve the exact written names. Resolve
+authorship and edition from the workbook before treating the two
+descriptions as one experiment. A sealed reed does not establish the
+probe plane, flow sign, phase convention, calibration or uncertainty.
+
+### Edinburgh trombone
+
+The [template record](https://github.com/gazillion101/openhorn/blob/2c993fb61189cb6d2c70179af7c27c9299416659/synth/cone/measured/brass/trombone_bore_braden_conn88H.json)
+points to [Braden, Table 5.1 and Appendix B](https://era.ed.ac.uk/handle/1842/12591).
+Checked `table_5_1_verbatim.rows` in that secondary JSON. Summing the
+length column gives 271.914 cm for 14 elements. The output radius of
+each element equals the next input radius. Rows 2, 4, 6 and 9 are
+zero-length jumps. Merging repeated axial positions would discard
+these changes. The expanded profile uses **diameters in mm** computed
+from **radii in cm**. Its intermediate bell positions are derived.
+It supplies no internal detail for the first 261.45 mm of combined
+mouthpiece and leadpipe. Conn 88H identity and first position are
+inferences. The [synthesizer draft](https://github.com/gazillion101/openhorn/blob/2c993fb61189cb6d2c70179af7c27c9299416659/synth/cone/measured/brass/README.md#L7-L22)
+adds its own cup and scales the tube to tune it. Do not use that tuned
+profile as measured bore data.
+
+Both institutional links returned HTTP 403 at the tunnel. Resolve
+edition, instrument, slide and valve state, reference plane and permission
+against the original files and record their hashes before any holdout.
+The following SHA-256 values identify **only** the inspected secondary
+files at the pinned Openhorn revision.
+
+| File | SHA-256 |
+|---|---|
+| unsw_tenor.py | `e3d142573bfeb2d83d9f9f87c463c7f0c9a8c84b81af281dcc99d8ca90630cd8` |
+| unsw_keys.py | `7d2e21d3183b516add40ce093f27e39a497ff6aec40049629330446fb4d0822b` |
+| trombone_bore_braden_conn88H.json | `3f91b7040d27186700916b7cda0bbd652842ae945a91c82d7ceee4e1a0c6e53f` |
