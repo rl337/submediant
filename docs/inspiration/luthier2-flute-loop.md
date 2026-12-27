@@ -37,3 +37,49 @@ Each row contains RMS plus real and imaginary components at DFT bins
 1e-5 per run and reuse of baseline on the reserve to miss the whole
 table by over 1% in relative Frobenius norm. Keep the same measurement
 for the .23 development variation. Only upstream summaries are tracked.
+
+## Evidence and limits
+
+* **P85a verified** · `taloneth_flute_period`. Impulse and phase periods
+  agreed to within 1.82e-12 frame. Removing a sample corrected the extra
+  tap to within 2.85e-14 frame. The blocker shortened corrected periods
+  to 79.204944, 99.739976 and 114.344908 frames. With only the jet leg
+  they became 92, 113 and 128 frames. With both elements the periods were
+  90.951934, 111.428074 and 125.991668. These controls isolate mechanisms
+  from the [Faust paths](https://github.com/timowest/flute-lv2/blob/f9c46c8a4a3836cf8377fa95c5ba6ce33e26d7d9/faust/flutelib.dsp#L59-L97)
+  under unqualified reuse terms. Brochec shares a literature trail.
+* **IR66 verified** · `taloneth_flute_distance`. Largest relative row
+  error below 2.1e-16. Reusing 20 on 31 missed by 9.279%. The direct taps
+  in the [notebook](https://github.com/nbrochec/flute-physical-modelling/blob/d0fbe3c1f94357483367db5eca5dc0fa8d461049/python/main_valimaki93.ipynb)
+  coincide. Outgoing lines pass through until the frame index strictly
+  exceeds their lengths. Retain that startup convention. MIT subset only,
+  excluding third-party files. No positional tone-hole claim.
+* **IR67 verified** · `taloneth_flute_bypass`. Largest relative row error
+  below 5.1e-14. Reusing .4 on .31 missed by 19.891%. The random sign
+  in the [processor](https://github.com/mariusono/Flute_DigitalWaveguide/blob/5818e83915a22215bbff7f0884866c8efc2317a9/Source/flute.cpp#L204-L266)
+  shadows the outer variable, leaving positive breath. The native model
+  uses a transposed biquad with time-varying reads and external controls.
+  No GUI, framework or full application parity. GPLv3 project.
+
+## Replay
+
+Run `PYTHONPATH=src:tests python -m unittest test_flute_loop` to verify
+the injected providers, frozen controls and substitutions. For independent
+capture, place the [archived hosts](https://github.com/rl337/submediant/tree/1f349b1e7d2b26de967585d672f7aa3052a3e67b/scripts/fluteloops)
+in a private scratch directory with the pinned notebook and both
+DigitalWaveguide files from Source. Review the notebook before execution.
+Run `python capture.py` on Linux with NumPy, Python 3.13 and GCC 14.2.
+The host executes the notebook cells for parameters, noise, holes and
+synthesis only. It sets the jet delay and voice gain before synthesis.
+The C++ host substitutes one constructor gain literal in a local copy
+and supplies minimal empty graphical types without JUCE. Each fresh
+pair matched exactly. No host audio, third-party implementation or preset
+is shipped. Clocks and drive are synthetic. Hashes below are SHA-256.
+
+| File | Digest |
+|---|---|
+| main_valimaki93.ipynb | `d9ff0b6fae9ef05a3921c7e87e7b4aedc7f288656905f081da5aa3a7b5d718e4` |
+| flute.cpp | `27efe1862a8b91832eebcfc11b507a2b644b80bfff0d4a23aa6a332bc1fc0b4d` |
+| flute.h | `9ab24017894270f1e276f77d36f9c0f09d2647509e456af8ed8953e720a4fbf3` |
+| flutelib.dsp reviewed only | `27612259c2f22db29450c5d75123fe9d0c812d5a62e8af3b9faa1d3bb56d9ffe` |
+| windows.json | `dd5c657c9ef9c0a706f6ea9699e3c194695f336fcbcd67b4043cb4aa702de143` |

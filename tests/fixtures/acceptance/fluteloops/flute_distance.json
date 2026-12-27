@@ -1,0 +1,27 @@
+{
+  "id": "taloneth_flute_distance",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep the return path when changing air jet travel time",
+  "description": "Taloneth wants to adjust how far the air travels from the lips to the flute edge without changing the length of the instrument. A shift in recorded pitch alone cannot tell him whether he moved the jet or altered the returning wave. He keeps the same breath noise and tube and compares the start of the vibration with a reference at two travel times.",
+  "implementation": "Drive ReflectedJet with the same noise realization and 80-frame bore. Compare the two direct taps and filtered return against the raw summed output of the Brochec notebook with voiced gain set to one half.",
+  "control": "Reserve the 31-frame delay and compare with frozen notebook observations. Reusing the 20-frame jet must miss the reserve.",
+  "validation": "Require relative vector error below 1e-5 in each of sixteen 256-frame windows at 44100 Hz using RMS and three complex Fourier bins. The unchanged control must miss the reserved table by over 1% in relative norm. This comparison covers only the first 4096 frames.",
+  "sources": [
+    "src/submediant/flute_loop.py"
+  ],
+  "steps": [
+    {
+      "do": "reflection_delay",
+      "with": {},
+      "expect": {
+        "relative": {
+          "lt": 1e-05
+        },
+        "contrast": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}

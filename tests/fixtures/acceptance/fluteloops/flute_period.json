@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_flute_period",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate a flute timing correction from the effect of a filter",
+  "description": "Taloneth is tuning a simulated flute whose returning pressure wave arrives a sample late. Shortening the bore could hide a delay in the feedback connection and then mistune other notes when the filter changes. He measures the passive round trip first, then adds the filter that removes a constant offset and the travel time of the air jet separately to decide which delay to correct.",
+  "implementation": "Use LoopClock to find the first phase closure of two interpolated delays with an extra feedback sample. Enable the correction, blocker and jet leg independently.",
+  "control": "Sample an isolated impulse response and find the crossing of its imaginary spectrum. Ignoring the tap correction must fail even without either extra element.",
+  "validation": "At three nominal periods require corrected and raw timing errors below 1e-7 frame, blocker shortening over 0.1 frame, error in the 12-frame jet increment below 1e-7 and all phase periods within 1e-6 frame of the impulse solution. This ideal serial path isolates timing only.",
+  "sources": [
+    "src/submediant/flute_loop.py"
+  ],
+  "steps": [
+    {
+      "do": "passive_clock",
+      "with": {},
+      "expect": {
+        "error": {
+          "lt": 1e-06
+        },
+        "raw": {
+          "lt": 1e-07
+        },
+        "compensated": {
+          "lt": 1e-07
+        },
+        "blocker": {
+          "gt": 0.1
+        },
+        "jet": {
+          "lt": 1e-07
+        }
+      }
+    }
+  ]
+}
