@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_covered_tine",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Compare the covered kalimba box with FM1 Fimba",
+  "description": "Taloneth wants an internal reference for the way the FM1 Fimba kalimba changes color when a hand covers its wooden box. Different plucks can mask a poor match. He sends the same simulated metal key vibration into both bodies and checks loudness and the strength and timing of three tones as they fade. Agreement at a cover position kept aside would let him use the native body for that comparison without rebuilding the firmware each time.",
+  "implementation": "Process a fixed decaying three-tone drive through the native box. Compare four consecutive windows of RMS and complex projections to the pinned left body output before effects.",
+  "control": "Use measurements from two identical fresh runs of the original body at each setting. Substitute the open response at the reserved 73 percent cover to detect a comparison insensitive to cover.",
+  "validation": "Require relative vector error below 0.001 in every 512-frame window at 0, 50, 100 and reserved 73 percent cover. Open substitution must miss by over 0.1 in every reserved window. Scope excludes voice generation and effects.",
+  "sources": [
+    "src/submediant/grip_cavity.py"
+  ],
+  "steps": [
+    {
+      "do": "tine_projection",
+      "with": {},
+      "expect": {
+        "relative": {
+          "lt": 0.001
+        },
+        "held": {
+          "lt": 0.001
+        },
+        "wrong_cover": {
+          "gt": 0.1
+        }
+      }
+    }
+  ]
+}

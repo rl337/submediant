@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_cowbell_grip",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Move a grip during a cowbell strike",
+  "description": "Taloneth is deciding how to represent a player sliding a finger along a ringing cowbell. A simple fade can reproduce how quiet the bell gets while leaving the balance of its ringing tones unchanged. He compares the energy left in each vibration pattern halfway through the slide and at the end. A different balance at equal total energy would tell him that finger placement needs its own control.",
+  "implementation": "Advance three modal energies across two linear segments of signed grip participation, including a crossing through zero. Repeat without pressure.",
+  "control": "Compare to independent quadrature of squared participation and a uniform fade with the same remaining total energy.",
+  "validation": "Require errors below 1e-10 mJ and a largest share difference above five percentage points at both 40 and 80 ms. Zero pressure must preserve energy exactly. This covers prescribed motion only.",
+  "sources": [
+    "src/submediant/grip_cavity.py"
+  ],
+  "steps": [
+    {
+      "do": "cowbell_sweep",
+      "with": {},
+      "expect": {
+        "error_mj": {
+          "lt": 1e-10
+        },
+        "fade_gap": {
+          "gt": 0.05
+        },
+        "release": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

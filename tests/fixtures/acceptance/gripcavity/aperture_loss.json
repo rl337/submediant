@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_aperture_loss",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate hand muffling from air tuning",
+  "description": "Taloneth is building a kalimba preview for a player who covers the sound hole while the metal keys ring. Closing the opening can lower the pitch of the air in the box and also hide high tones. He checks the air resonance and the level of a high tone separately as he closes the hole, then repeats the gesture on a solid board. He needs both effects to follow the hand only when there is a hole to cover.",
+  "implementation": "Read the opening response at three static positions. Measure the radiation filter at 5 kHz and compare repeated solid-board renders.",
+  "control": "Use square-root area tuning and the analog magnitude at the prewarped probe frequency. Require the solid board to omit the air branch and preserve nonzero samples exactly.",
+  "validation": "Require air center errors below 1e-7 Hz and filter errors below 1e-6 dB. Across the box sweep require drops above 100 Hz and 30 dB. No hand transition is measured.",
+  "sources": [
+    "src/submediant/grip_cavity.py"
+  ],
+  "steps": [
+    {
+      "do": "cover_response",
+      "with": {},
+      "expect": {
+        "pole_error": {
+          "lt": 1e-07
+        },
+        "gain_error": {
+          "lt": 1e-06
+        },
+        "fall_hz": {
+          "gt": 100
+        },
+        "loss_db": {
+          "gt": 30
+        },
+        "board": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

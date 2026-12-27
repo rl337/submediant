@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_block_volume",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Change a wooden block cavity under a fixed roof",
+  "description": "Taloneth is designing a hollow percussion block and needs to know whether changing the hollow space alone can tune the sound. The wooden striking surface pushes air through the opening, so the surface and air can ring together. He enlarges the cavity without changing the wood and compares both ringing frequencies to the surface with pressure released. If both move, he needs to account for the air before changing the roof stiffness.",
+  "implementation": "Compute eigenfrequencies of the roof and moving air in the neck for three cavity volumes and repeat with pressure coupling removed.",
+  "control": "Use independent trace and determinant roots and require a single bare roof resonance in the pressure-release control.",
+  "validation": "Require errors below 1e-7 Hz, separation above 1 Hz on each side of 520 Hz and a fall above 1 Hz per volume increase for each branch. This is a lossless two-mass study.",
+  "sources": [
+    "src/submediant/grip_cavity.py"
+  ],
+  "steps": [
+    {
+      "do": "resize_cavity",
+      "with": {},
+      "expect": {
+        "error_hz": {
+          "lt": 1e-07
+        },
+        "spacing": {
+          "gt": 1
+        },
+        "shift": {
+          "gt": 1
+        },
+        "vented": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}
