@@ -1,0 +1,17 @@
+{
+  "id": "taloneth_exterior_grid",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Resolve small pitch shifts when two open holes share the surrounding air",
+  "description": "Taloneth is testing how a wind instrument design tool should measure the frequencies at which its tube resonates. Sound leaving one open hole affects the air at the next hole. A small change in their separation can shift the frequency of strongest response between two sampled frequencies. If he reports only the louder sample, he could tell a builder that two designs tune alike even when their peaks differ. He estimates the peak from nearby samples and checks it against much finer calculations, including a hole separation he kept aside. The largest discrepancy tells him how small a tuning change this measurement can hope to distinguish.",
+  "implementation": "Use the injected ResonancePeaks to compare a five-point inverse-power quartic, a three-point inverse-power quadratic and the peak bin. Check the first low and first two upper peaks with 0.25 and 0.125 Hz grids for each gap in millimeters.",
+  "control": "Independent ACMT complex solves bracket each maximum with neighbors 1/65536 Hz away. Substituting the sample bin must lose the accuracy advantage. The 95 mm geometry was reserved until the estimator was frozen.",
+  "validation": "Per gap and grid add one reference step to each fitted absolute error. Require the worst adjusted error below 0.001 Hz, below one tenth of the worst raw bin error and at most 0.00005 Hz above the worst adjusted quadratic error. Applies only to the smooth isolated peaks on these simulated tubes.",
+  "sources": ["src/submediant/wind_valve.py"],
+  "steps": [
+    {"do": "hole_sweep", "with": {"gap_mm": 30}, "expect": {"cases": {"eq": 6}, "bound_hz": {"lt": 0.001}, "bin_ratio": {"lt": 0.1}, "difference_hz": {"lte": 0.00005}}},
+    {"do": "hole_sweep", "with": {"gap_mm": 120}, "expect": {"cases": {"eq": 6}, "bound_hz": {"lt": 0.001}, "bin_ratio": {"lt": 0.1}, "difference_hz": {"lte": 0.00005}}},
+    {"do": "hole_sweep", "with": {"gap_mm": 70}, "expect": {"cases": {"eq": 6}, "bound_hz": {"lt": 0.001}, "bin_ratio": {"lt": 0.1}, "difference_hz": {"lte": 0.00005}}},
+    {"do": "hole_sweep", "with": {"gap_mm": 95}, "expect": {"cases": {"eq": 6}, "bound_hz": {"lt": 0.001}, "bin_ratio": {"lt": 0.1}, "difference_hz": {"lte": 0.00005}}}
+  ]
+}
