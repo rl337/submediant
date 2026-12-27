@@ -1,5 +1,6 @@
 """List ready Luthier2 investigations by remaining downstream reach."""
 from graphlib import TopologicalSorter
+from itertools import product
 from pathlib import Path
 import re
 
@@ -16,13 +17,14 @@ def dependencies(plan: str):
     for row in table.splitlines():
         if not row.startswith("| ") or row.startswith("| Foundation |"):
             continue
-        _, source, targets, _, _ = row.split("|")
-        source = source.strip()
-        for target in targets.split():
+        _, sources, targets, reason, _ = row.split("|")
+        for source, target in product(sources.split(), targets.split()):
             if source not in parents or target not in parents:
                 raise ValueError(f"Unknown dependency {source} -> {target}")
             parents[target].add(source)
-            children[source].add(target)
+            # Scheduling affects readiness and cycle checks, not scientific reuse.
+            if reason.strip() != "Schedule only":
+                children[source].add(target)
     order = tuple(TopologicalSorter(parents).static_order())
     return descriptions, done, parents, children, order
 

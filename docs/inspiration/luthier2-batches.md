@@ -305,6 +305,13 @@ changed. Add XA34, RE50, XA35 and XS24 for the remaining limits.
 the remaining direct wind comparisons IR43, IR74 and IR75. IR80 still
 requires an electric action and pickup control.
 
+## After the outstanding experiments
+
+Run [ARCH01](luthier2-plan.md#object-model-and-body-review) before reopening
+any failed experiment. Review common abstract parents and the ownership of
+physical body simulations together. Include retries filed under shared work
+such as CORE15. Each retry still needs its own measurement prerequisites.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

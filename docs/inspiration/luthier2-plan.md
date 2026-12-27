@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-No active assignments. See the [batch 26 closeout](luthier2-batches.md#batch-26-closeout). Retests remain on hold.
+No active assignments. See the [batch 26 closeout](luthier2-batches.md#batch-26-closeout). Finish the outstanding experiments, then complete the [object model and body review](#object-model-and-body-review) before reopening failed trials.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -179,6 +179,26 @@ These are proposed reuse relationships, not restrictions on independent research
 | XA20 | RE07 | Subframe pressure and output lag |
 | RE04 | RE05 | Pressure and output crossings by edge and ramp |
 | AIR04 | RE03 | Original strict peak labels and response hashes |
+| MOVE27 MOVE28 WIND06 CORE14 | ARCH01 | Schedule only |
+| IR43 IR74 IR75 IR80 | ARCH01 | Schedule only |
+| XS02 XS22 XS23 XS24 XK16 XK31 XK32 XK33 | ARCH01 | Schedule only |
+| XA27 XA30 XA31 XA32 XA33 XA34 XA35 | ARCH01 | Schedule only |
+| P78a P79a P83a P87a | ARCH01 | Schedule only |
+| ARCH01 | RE11 RE23 RE27 RE33 RE34 RE35 RE36 RE37 RE40 RE41 RE42 RE43 RE44 RE45 RE46 RE47 RE48 RE49 RE50 CORE15 | Schedule only |
+
+## Object model and body review
+
+- [ ] ARCH01 Review the object hierarchy and physical body simulations across all families after the outstanding experiments and before any retest. Publish the ownership map, decisions and validation evidence under [architecture](../architecture/physics-instrument-hierarchy.md).
+
+Rows marked `Schedule only` enforce order without adding to downstream reuse counts. Every ID on the left precedes every ID on the right. Reference work can continue alongside
+experiments. Keep its existing prerequisites and the continuing CORE12
+playback checks. When adding an experiment to this phase, link it to ARCH01.
+For each new retry, add ARCH01 alongside its scientific prerequisites.
+
+  * [ ] **Trace ownership.** Map each family from excitation through contact or coupling, body state, radiation and observation. Include offline and playback paths, units, clock, state lifetime, Config and injected collaborators. Trace a complete strike or gesture through each path and identify duplicated or orphaned implementations.
+  * [ ] **Review the hierarchy.** Compare `PassiveBowedBody → ReducedBowedBody → HollowBowedBody` with `UkuleleBody`, piano boards, bars, membranes and air cavities. For each repeated behavior, name the invariant an abstract parent could enforce and the variation left to each child. Prefer an injected component when only the calculation is shared. Document why distinct physics stay separate.
+  * [ ] **Organize the simulations.** Propose a coherent module layout by physical responsibility. Give each mechanism one implementation owner and identify its callers. Keep instrument configuration, measurement, historical reference adapters and acceptance scenarios outside the body solver. List concrete moves and extractions in dependency order, with representative tests.
+  * [ ] **Check preservation.** Apply the [parent extraction guidance](../../.cursor/skills/physics-parent-extraction/SKILL.md) and PMO-13. For any structural change, compare resolved models, internal state and deterministic audio before and after, including alternate block sizes, fresh instances and substituted providers. Keep fitted values, units, backend identities and historical verdicts intact. Record remaining risks and link the evidence before closing ARCH01.
 
 ## Retests
 

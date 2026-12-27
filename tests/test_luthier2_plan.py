@@ -83,6 +83,33 @@ class InvestigationPlanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'Unknown dependency'):
             ready(fixture.replace('| C | D', '| C | E'))
 
+    def test_review_precedes_pending_retries_without_changing_reuse_counts(self):
+        from scripts.luthier2_queue import dependencies, ready, retests
+
+        plan = research("plan")
+        _, done, _, _, _ = dependencies(plan)
+        if "ARCH01" not in done:
+            for key, missing, _ in retests(plan):
+                self.assertIn("ARCH01", missing, key)
+
+        fixture = """## Dependency order
+| A B | REVIEW | Schedule only |
+| REVIEW | RETRY | Schedule only |
+| A | RETRY | independent control |
+## Tasks
+- [ ] A first
+- [ ] B second
+- [ ] REVIEW check hierarchy
+- [ ] RETRY Revisit `A` after review
+"""
+        self.assertEqual(ready(fixture), [('A', 1, 'first'), ('B', 0, 'second')])
+        first = fixture.replace('[ ] A', '[x] A')
+        self.assertEqual(ready(first), [('B', 0, 'second')])
+        both = first.replace('[ ] B', '[x] B')
+        self.assertEqual(ready(both), [('REVIEW', 0, 'check hierarchy')])
+        reviewed = both.replace('[ ] REVIEW', '[x] REVIEW')
+        self.assertEqual([key for key, _, _ in ready(reviewed)], ['RETRY'])
+
     def test_retests_keep_original_evidence_and_wait_for_prerequisites(self):
         from scripts.luthier2_queue import ready, retests
         plan = research("plan")
