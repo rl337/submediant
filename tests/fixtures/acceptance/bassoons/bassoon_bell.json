@@ -1,0 +1,25 @@
+{
+  "id": "taloneth_bassoon_bell",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Move the bassoon’s output resonance without disturbing the reed",
+  "description": "Taloneth wants a stronger nasal color on a low bassoon note while keeping the same attack. Tightening the reed could also change how the note starts. He holds the breath, reed and tube steady and moves a resonance on the sound leaving the instrument. He checks that the tone changes for the listener while the vibration returning to the reed stays the same.",
+  "implementation": "Resolve TaperVoice with injected BeatingValve and TaperRadiation. Compare pressure at the reed and the emitted wave against direct Breathz tube observations at nominal, shifted and reserved body resonances.",
+  "validation": "For 240, 420 and reserved 315 Hz require every window’s relative error below 0.002, exact pressure trace identity between settings and unit-normalized spectral movement above 0.02 for each shift. This covers an isolated simulated taper with a fixed breath step.",
+  "control": "Keep independent engine observations. Substituting a fixed resonance must lose timbre movement and routing the resonance into the bore must break pressure identity.",
+  "sources": ["src/submediant/bassoon_bell.py"],
+  "steps": [
+    {
+      "do": "taper_bell",
+      "with": {},
+      "expect": {
+        "pressure": {"eq": 0},
+        "nominal": {"lt": 0.002},
+        "shifted": {"lt": 0.002},
+        "reserve": {"lt": 0.002},
+        "motion": {"gt": 0.02},
+        "target_motion": {"gt": 0.02}
+      }
+    }
+  ]
+}
