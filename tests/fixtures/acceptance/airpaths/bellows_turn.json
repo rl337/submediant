@@ -1,0 +1,43 @@
+{
+  "id": "taloneth_bellows_turn",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate bellows direction from the effect of opening a second rank",
+  "description": "Taloneth hears an accordion hesitate when the player reverses the bellows. A second set of reeds also makes the sound pulse because its tuning differs slightly. He wants to know whether the changed response comes from the reeds selected by direction or from the extra air they draw together. He compares one and two sets under steady regulation before letting them share a limited supply.",
+  "implementation": "ReedBank reverses signed pressure through zero and samples FreeReed growth with one and two ranks. WindSupply adds demand at full pressure with independent and common feeds.",
+  "control": "Compare first positive growth and frequency differences against independently derived polynomial roots and an adaptive supply solution. Forcing the pressure to stay positive hides the reversal.",
+  "validation": "Require identical onset bins with at least 10 Pa directional separation, solo tuning and beat errors below 1e-5 Hz, directional beat contrast above 0.5 Hz and a shift above 0.001 Hz with over 100 Pa sag. Growth estimates instability rather than audible onset.",
+  "sources": [
+    "src/submediant/wind_paths.py",
+    "src/submediant/air_supply.py"
+  ],
+  "steps": [
+    {
+      "do": "reverse_ranks",
+      "with": {},
+      "expect": {
+        "start_pa": {
+          "eq": 0
+        },
+        "contrast_pa": {
+          "gte": 10
+        },
+        "solo_error": {
+          "lt": 1e-05
+        },
+        "beat_error": {
+          "lt": 1e-05
+        },
+        "direction_hz": {
+          "gt": 0.5
+        },
+        "sag": {
+          "gt": 100
+        },
+        "shift": {
+          "gt": 0.001
+        }
+      }
+    }
+  ]
+}

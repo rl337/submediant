@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_pressure_expression",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Decide where breath expression should enter a returning wave",
+  "description": "Taloneth wants a player to soften a sustained sound briefly without disturbing the vibration that carries into the next phrase. A change to the breath driving the instrument can keep returning through the air column after the player restores the original level. He compares the lingering pressure with a change applied only to the sound reaching the listener.",
+  "implementation": "Use PressureReturn to route one pulse before or after the loop on five linear paths representing jet, reed, valve, drone and oral and nasal returns. Record internal pressure and audible output separately.",
+  "control": "Convolve each drive with an independent impulse response. Disconnect all paths to remove memory. Moving output gain inside the loop must fail.",
+  "validation": "Require trace and output-only tail errors below 1e-10 normalized pressure units, drive tail change above 0.001 and disconnected difference below 1e-10. The linear paths test routing only.",
+  "sources": [
+    "src/submediant/wind_paths.py"
+  ],
+  "steps": [
+    {
+      "do": "return_gain",
+      "with": {},
+      "expect": {
+        "error": {
+          "lt": 1e-10
+        },
+        "output_tail": {
+          "lt": 1e-10
+        },
+        "drive_tail": {
+          "gt": 0.001
+        },
+        "disconnected": {
+          "lt": 1e-10
+        }
+      }
+    }
+  ]
+}

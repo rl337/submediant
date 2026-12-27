@@ -53,3 +53,26 @@ reference rates were 2.637166 and 4.261825 Hz. For a 320 Hz cosine at
 had no tail change. The five reference contrasts were .271742, .161486,
 .205359, .171104 and .114224. These comparisons extend the earlier
 stationary reed and supply solvers. No recorded performances are used.
+
+## Results
+
+[Controls](https://github.com/rl337/submediant/tree/1be4186/tests/acceptance/airpaths.py)
+precede the [injected paths](../../src/submediant/wind_paths.py). Run
+`PYTHONPATH=src:tests python -m unittest test_wind_paths` to check the
+three stories and the reset, rectified and leaky substitutes.
+
+* **XA06 verified** · `taloneth_chanter_cut`. Recovery stayed within
+  .977 frame, motion error below 4.3e-14 and phase error below 2.3e-15
+  radians. The smallest angle increment was .34557 rad. A cut saved
+  at least 7.458 ms over restarting. This assumes the ringing phase
+  survives a fingering change, with pitch assigned directly.
+* **XA10 verified** · `taloneth_bellows_turn`. Both starts matched the
+  controls on the 10 Pa grid. Engaging the second rank at regulated
+  pressure left first-rank tuning unchanged. Beat rates matched within
+  1.2e-12 Hz. Sag of 187.265 Pa reduced the rates by .03126 and .05768 Hz
+  under shared demand. No nonlinear synchronization is inferred.
+* **P03e verified** · `taloneth_pressure_expression`. Maximum error was
+  below 4.5e-16, including the unchanged output-only tail. Every drive
+  intervention changed the tail by at least .11422. Disconnecting the
+  returns eliminated the difference. Keep expression and drive separate
+  when estimating feedback from an output recording.

@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_chanter_cut",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Keep the ringing note through a bagpipe ornament",
+  "description": "Taloneth wants to separate repeated pitches on a bagpipe while the bag keeps supplying air. Restarting each note makes even a very quick finger lift sound like a fresh attack. He shortens the change of fingering all the way to zero and checks how soon the chanter regains its strength and how much of the original oscillation survives.",
+  "implementation": "Use SustainedMode with constant bag pressure and two incoming phases. Compare a temporary pitch change with interrupted excitation against a full amplitude and phase reset at reopening.",
+  "control": "Integrate the piecewise frequency and solve the amplitude relaxation in closed form. A forced reset on every call erases both incoming phases.",
+  "validation": "At 24 and 48 kHz require motion error below 1e-9, phase error below 1e-8 rad, monotonic residual angle and recovery to 95% within one frame of the analytic time. Continuity must save over 5 ms. This is a single mode with prescribed drive.",
+  "sources": [
+    "src/submediant/wind_paths.py"
+  ],
+  "steps": [
+    {
+      "do": "finger_cut",
+      "with": {},
+      "expect": {
+        "motion": {
+          "lt": 1e-09
+        },
+        "phase": {
+          "lt": 1e-08
+        },
+        "recovery_frames": {
+          "lte": 1
+        },
+        "advantage_ms": {
+          "gt": 5
+        },
+        "angle_step": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}
