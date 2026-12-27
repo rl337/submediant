@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-No active assignments. See the [batch 23 closeout](luthier2-batches.md#batch-23-closeout). Retests remain on hold.
+No active assignments. See the [batch 25 closeout](luthier2-batches.md#batch-25-closeout). Retests remain on hold.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -414,15 +414,15 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] IR22 [ChowKick](luthier2-sources.md#chowkick) — Kick resonator, hold out excitation duration. [Verified](luthier2-drum-drive.md)
 - [x] NF23 [BYOD](luthier2-sources.md#byod) — Scanner tap weights and stereo phase. [Verified](luthier2-circuits.md)
 - [x] NF24 [WaveDigitalFilters](luthier2-sources.md#wavedigitalfilters) — Capacitor state between unequal pulses. [Verified](luthier2-circuits.md)
-- [ ] IR26 [setBfree](luthier2-sources.md#setbfree) — Tonewheel key, hold out drawbar position and foldback.
-- [ ] IR27 [dexed](luthier2-sources.md#dexed) — FM patch, change one feedback index and group results with P28.
-- [ ] IR28 [music-synthesizer-for-android](luthier2-sources.md#music-synthesizer-for-android) — FM operator pair at fixed ratio with a held-out attack.
+- [x] IR26 [setBfree](luthier2-sources.md#setbfree) — Tonewheel key, hold out drawbar position and foldback. [Verified](luthier2-pipe-ranks.md)
+- [x] IR27 [dexed](luthier2-sources.md#dexed) — FM patch, change one feedback index and group results with P28. [Verified](luthier2-choir-source.md)
+- [x] IR28 [music-synthesizer-for-android](luthier2-sources.md#music-synthesizer-for-android) — FM operator pair at fixed ratio with a held-out attack. [Verified](luthier2-choir-source.md)
 - [x] IR29 [violino](luthier2-sources.md#violino) — Bow junction, sweep sticking pressure alongside P06. [Verified](luthier2-bow-return.md)
 - [x] IR30 [GuitarPhys](luthier2-sources.md#guitarphys) — Guitar slide at two release speeds across a fret. [Verified](luthier2-string-release.md)
 - [x] IR31 [GayageumSynth](luthier2-sources.md#gayageumsynth) — Gayageum pluck with a held-out movable bridge setting. [Verified](luthier2-pluck-transfer.md)
 - [x] IR34 [qiano](luthier2-sources.md#qiano) — Hammer contact, hold out escape time at fixed impact. [Verified](luthier2-felt-contact.md)
 - [x] NF35 [fan455 piano synthesis](luthier2-sources.md#fan455-piano-synthesis) — Board force and velocity at held-out mesh positions. [Verified](luthier2-piano-support.md)
-- [ ] IR39 [Voc](luthier2-sources.md#voc) — Vocal tract, hold out an obstruction release time.
+- [x] IR39 [Voc](luthier2-sources.md#voc) — Vocal tract, hold out an obstruction release time. [Verified](luthier2-tract-motion.md)
 - [x] IR41 [Openhorn](luthier2-sources.md#openhorn) — Wind start at a held-out pressure with register checks. [Verified](luthier2-brass-starts.md)
 - [ ] IR43 [Aulos](luthier2-sources.md#aulos) — Wind pipe re-entry with residual motion.
 - [x] IR44 [Tao](luthier2-sources.md#tao) — Vibrating grid at an off-node strike. [Verified](luthier2-palm-motion.md)
@@ -530,7 +530,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XA03 [Shakuhachi](luthier2-review-air.md#clarinet-saxophone-oboe-bassoon-and-bagpipes) Separate edge offset from aperture change during tilt. Compare passive tuning and driven even harmonics for each and both together. [Verified](luthier2-flute-boundary.md)
 - [x] XA04 [Air losses](luthier2-sources.md#woodwind-geometry-controls-and-reed-references) Cross temperature and humidity at fixed geometry. Compare linewidth and phase with and without boundary losses. Check how the two ACMT revisions handle area before interpreting residuals. [Verified](luthier2-hole-network.md)
 - [x] XA05 [Reed breath](luthier2-review-air.md#clarinet-saxophone-oboe-bassoon-and-bagpipes) Replay identical slow modulation on mouth pressure and output gain. Match level variation and count register flips near threshold. Gain alone must leave reed motion unchanged. [Refuted](luthier2-reed-motion.md)
-- [ ] XA06 [Bagpipe ornaments](luthier2-review-air.md#clarinet-saxophone-oboe-bassoon-and-bagpipes) Compare a short chanter cut with a full note retrigger at fixed bag pressure. Track recovery time and residual phase while shortening the cut to zero.
+- [x] XA06 [Bagpipe ornaments](luthier2-review-air.md#clarinet-saxophone-oboe-bassoon-and-bagpipes) Compare a short chanter cut with a full note retrigger at fixed bag pressure. Track recovery time and residual phase while shortening the cut to zero. [Verified](luthier2-wind-paths.md)
 - [x] XA07 [Brass lip response](luthier2-review-air.md#brass-and-lip-driven-drones) Vary the displacement and velocity contributions at matched aperture amplitude. Measure pressure–flow phase and onset across cup volumes with swept flow disabled. [Verified](luthier2-pressure-controls.md)
 - [ ] XA27 [Brazz](luthier2-brass-starts.md) Measure bell and diode spectra separately at fixed input and multiple drive levels.
 - [x] XA28 [Trombolese](luthier2-vent-controls.md) Map waveguide dispersion and separate sustained registers from quiet peaks during decay across vent openings. [Verified](luthier2-register-tracks.md)
@@ -541,12 +541,12 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] XA33 [Flute timing](luthier2-incoming-forecast.md) Measure propagation delay and carrier drift on known chirps and development attacks only. Preserve the previous fixed-frequency clock.
 - [x] XA08 [Valve junctions](luthier2-review-air.md#brass-and-lip-driven-drones) Sweep unequal bore and bypass areas. Compare pressure-normalized and power-normalized scattering against signed acoustic power at both ports. Recover the equal-area result. [Verified](luthier2-trombone.md)
 - [x] XA09 [Free-reed chamber](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Vary cell compliance and air inertance independently at fixed clearance. Compare flow lag and start pressure over fast and slow ramps. [Verified](luthier2-reed-ports.md)
-- [ ] XA10 [Bellows and ranks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Reverse a bellows ramp with one rank, then two detuned ranks. Compare directional onset and beat rate at regulated pressure before restoring common demand.
-- [ ] XA11 [Pipe attacks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Compare an added chiff with a pressure-driven attack across held-out wind ramps. Measure noise onset relative to stable pitch for flue and reed pipes separately.
-- [ ] XA12 [Organ chimney](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Match the fundamental of a chimney pipe and a simple stopped pipe. Sweep chimney area and compare upper-mode drift. Recover the closed limit at zero opening.
-- [ ] XA13 [Vocal tract](luthier2-review-air.md#voice-choir-and-electronic-paths) Sweep tract length smoothly across delay boundaries. Measure spurious sidebands and notch depth before and after adding the parallel formant cascade.
-- [ ] XA14 [Glottal source](luthier2-review-air.md#voice-choir-and-electronic-paths) Inject timing jitter, amplitude shimmer and aspiration separately at fixed jaw position. Test whether period, cycle amplitude and residual-noise measures recover the intended changes independently.
-- [ ] XA15 [Choir tuning](luthier2-review-air.md#voice-choir-and-electronic-paths) Compare fixed vowels with range-specific jaw adjustment. Track first resonance relative to fundamental by vowel and section before introducing singer dispersion.
+- [x] XA10 [Bellows and ranks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Reverse a bellows ramp with one rank, then two detuned ranks. Compare directional onset and beat rate at regulated pressure before restoring common demand. [Verified](luthier2-wind-paths.md)
+- [x] XA11 [Pipe attacks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Compare an added chiff with a pressure-driven attack across held-out wind ramps. Measure noise onset relative to stable pitch for flue and reed pipes separately. [Verified](luthier2-pipe-ranks.md)
+- [x] XA12 [Organ chimney](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Match the fundamental of a chimney pipe and a simple stopped pipe. Sweep chimney area and compare upper-mode drift. Recover the closed limit at zero opening. [Verified](luthier2-pipe-ranks.md)
+- [x] XA13 [Vocal tract](luthier2-review-air.md#voice-choir-and-electronic-paths) Sweep tract length smoothly across delay boundaries. Measure spurious sidebands and notch depth before and after adding the parallel formant cascade. [Verified](luthier2-tract-motion.md)
+- [x] XA14 [Glottal source](luthier2-review-air.md#voice-choir-and-electronic-paths) Inject timing jitter, amplitude shimmer and aspiration separately at fixed jaw position. Test whether period, cycle amplitude and residual-noise measures recover the intended changes independently. [Verified](luthier2-choir-source.md)
+- [x] XA15 [Choir tuning](luthier2-review-air.md#voice-choir-and-electronic-paths) Compare fixed vowels with range-specific jaw adjustment. Track first resonance relative to fundamental by vowel and section before introducing singer dispersion. [Verified](luthier2-choir-source.md)
 - [x] XA16 [Tonewheel defects](luthier2-review-air.md#voice-choir-and-electronic-paths) Compare wheel-local eccentricity with shaft-wide speed variation. Measure cross-wheel phase-error coherence on the dry bus with leakage disabled. [Verified](luthier2-wheel.md)
 - [x] XA17 [Foldback](luthier2-sources.md#setbfree) Enumerate edge-key drawbar assignments before mixing. Test which buses reuse physical wheels and whether foldback changes leakage attribution. [Verified](luthier2-wheel.md)
 - [x] XA18 [FM key synchronization](luthier2-sources.md#dexed) Retrigger a carrier after unequal silent intervals with envelopes fixed and feedback off. Verify elapsed-time phase in free-running mode and identical initial phase in reset mode. [Verified](luthier2-feedback.md)
@@ -580,11 +580,11 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P03b [PMS](luthier2-sources.md#pms) — Change each wear domain during ongoing contact and measure discontinuities. [Refuted](luthier2-history.md)
 - [x] P03c [PMS](luthier2-sources.md#pms) — Separate hand landing, unloading and old pluck nulls from course and pedal identity. [Verified](luthier2-string-release.md)
 - [x] P03d [PMS](luthier2-sources.md#pms) — Isolate snare wires, rim contact and mallet duration from fitted responses. [Refuted](luthier2-drum-drive.md)
-- [ ] P03e [PMS](luthier2-sources.md#pms) — Separate feedback from output expression for jets, reeds, valves, drones and nasal branches.
+- [x] P03e [PMS](luthier2-sources.md#pms) — Separate feedback from output expression for jets, reeds, valves, drones and nasal branches. [Verified](luthier2-wind-paths.md)
 - [x] P04a [Pajupilli](luthier2-sources.md#pajupilli) — Separate pick compliance, tension and pickup gap from signed polarization loading. [Verified](luthier2-pluck-transfer.md)
 - [x] P04b [Pajupilli](luthier2-sources.md#pajupilli) — Measure local bow shear and preserve ringing state through harp disc travel separately. [Verified](luthier2-shear.md)
 - [x] P04c [Pajupilli](luthier2-sources.md#pajupilli) — Test mallet restrike, torsion, tubes, pickups, pedals and longitudinal motion individually. [Verified](luthier2-bar-impact.md)
-- [ ] P04d [Pajupilli](luthier2-sources.md#pajupilli) — Isolate hole, lip, tract, free-reed, organ chest and vocal controls.
+- [x] P04d [Pajupilli](luthier2-sources.md#pajupilli) — Isolate hole, lip, tract, free-reed, organ chest and vocal controls. [Verified](luthier2-pipe-ranks.md)
 - [x] P04e [Pajupilli](luthier2-sources.md#pajupilli) — Track directional cancellation with a moving source and fixed capture. [Verified](luthier2-direction.md)
 - [x] P05a [DustyTable](luthier2-sources.md#dustytable) — Test impact convergence separately for rim, stylus and felt laws. [Verified](luthier2-cymbal-motion.md)
 - [x] P05b [DustyTable](luthier2-sources.md#dustytable) — Drive defects by travel, stopping and reversal with distinct press and release thresholds. [Verified](luthier2-defect.md)
@@ -638,8 +638,8 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 
 ### Player and wind controls
 
-- [ ] P39a [Voc](luthier2-sources.md#voc) — Preserve oral constriction and velum history between events.
-- [ ] P39b [Voc](luthier2-sources.md#voc) — Test vent-dependent release bursts after closure.
+- [x] P39a [Voc](luthier2-sources.md#voc) — Preserve oral constriction and velum history between events. [Verified](luthier2-tract-motion.md)
+- [x] P39b [Voc](luthier2-sources.md#voc) — Test vent-dependent release bursts after closure. [Verified](luthier2-tract-motion.md)
 - [x] P40a [Dizi Modeler](luthier2-sources.md#dizi-modeler) — Compare post-bore membrane buzz with reciprocal loading. [Verified](luthier2-duct-studies.md)
 - [x] P40b [Dizi Modeler](luthier2-sources.md#dizi-modeler) — Measure threshold and startup separately from sustained harmonic enrichment. [Verified](luthier2-duct-studies.md)
 - [x] P41a [Openhorn](luthier2-sources.md#openhorn) — Detect brief register errors using several period lags. [Verified](luthier2-onset.md#register-controls)

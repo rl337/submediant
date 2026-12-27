@@ -133,6 +133,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **[Batch 17](luthier2-reed-motion.md).** XA05 replayed slow breath wander inside a reduced reed and on output gain alone. At matched level variation the blade opening changed by over 0.085 of rest only under pressure modulation. Neither arm changed registers. Verify competing registers on held fingerings before claiming a gain advantage.
 
+**Batch 25.** [XA06 and P03e](luthier2-wind-paths.md) distinguish cut recovery from a retrigger and drive modulation from changing output level in five linear return paths. [XA11](luthier2-pipe-ranks.md) ties noise timing to pressure. [XA13](luthier2-tract-motion.md) checks moving delays before a parallel cascade fills the notch. Each is a synthetic mechanism test.
+
 **Next check.** Begin with [strings 2 and 4](luthier2-review-strings.md#ranked-experiments). For wear repeat W01 across switch phases with an absolute error limit. For valves measure incident and returned power.
 
 **Batch 19.** [XS03](luthier2-pluck-transfer.md) recovered five missing harmonics from two synthetic pluck positions. Mode 20 remained a node of both. [P03c](luthier2-string-release.md) separated course and pedal identity from landing and unloading in analytic controls with amplitude errors under 4e-15. The same report refutes XS04 at its declared threshold. The modeled board and nail changed onset centroid by only 0.017 and 0.041 Hz on the specified attacks. These numerical controls leave measured release spectra open.
@@ -210,6 +212,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **[Batch 17](luthier2-face-clock.md).** XA29 aligned the finite observation windows on growing traveling waves. Worst held synthetic phase error was below 0.00353 rad. RE39 retained the separator and recovered intact phase within 0.00975 rad across 32 host attacks. In [RE29 and RE30](luthier2-incoming-forecast.md), growth beat net pressure only at 100 µm and missed the rotated-control margin. Phase lost to net pressure in every group. Measure travel time and carrier drift before retrying.
 
 **Batch 24.** [XK25 and XK26](luthier2-grip-cavity.md) separate grip redistribution from an overall fade and cavity loading from a bare roof. [XK27 and XK28](luthier2-grain-motion.md) separate grain packets and secondary contacts from count and tooth rate. [XA09](luthier2-reed-ports.md) isolates chamber compliance and duct inertia at fixed reed clearance. These are reduced tests.
+
+**Batch 25.** [XA10](luthier2-wind-paths.md) separates directional onset from loaded beat rates. [XA11, XA12 and P04d](luthier2-pipe-ranks.md) test attack timing, chimney area and six isolated controls. [XA14 and XA15](luthier2-choir-source.md) recover ideal pulse changes and move the first resonance closer to its target in ten of sixteen vowel and range cases. Two high rounded vowels remain below the fundamental.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -574,6 +578,8 @@ A tonewheel organ simulator with explicit leakage locations and foldback.
 
 [AIR08](luthier2-wheel.md) — Staggered gates preserved shared phase, foldback and leakage on a synthetic wheel bank.
 
+**Batch 25.** [IR26](luthier2-pipe-ranks.md) matched the terminal, peak bin and relative level for two upper-manual keys with low foldback and two drawbar settings. A steady key tests routing and gain. It leaves startup and absolute level unqualified.
+
 **Next check.** Stagger key gates and compare the phase and leakage spectrum of two keys sharing a wheel.
 
 ### dexed
@@ -588,6 +594,8 @@ A digital FM instrument. Its credits trace the synthesis engine to Google’s An
 
 [AIR09](luthier2-feedback.md) — Two-operator history matched the Pajupilli control across host partitions.
 
+**Batch 25.** [IR27](luthier2-choir-source.md) matched the scalar operator pair under a held feedback setting. Baseline samples matched Android exactly. Count both engines as one related family.
+
 **Next check.** Use one documented algorithm with original numeric settings. Verify envelope timing separately from feedback.
 
 ### music-synthesizer-for-android
@@ -601,6 +609,8 @@ Google’s FM synthesis engine routes operator outputs through buses and maintai
 * Wiggle’s oscillator behavior cannot serve as an FM feedback reference. A new path needs persistent operator state independent of render block size.
 
 [AIR09](luthier2-feedback.md) — Two-operator history matched the Pajupilli control across host partitions.
+
+**Batch 25.** [IR28](luthier2-choir-source.md) reproduced a held carrier attack under a fixed frequency ratio. The direct kernel shares ancestry and baseline samples with Dexed. No complete patch or device claim.
 
 **Next check.** Check a two-operator analytic control, enable feedback, then change block partitions without resetting history.
 
@@ -788,6 +798,8 @@ Paul Batchelor's vocal tract model follows Pink Trombone. When the last oral obs
 
 * A [performance voice](../../src/submediant/performance_model.py#L34-L66) identifies a part. A tract needs a time history of constriction position, aperture and velum opening across notes.
 * A [noise layer](../../src/submediant/sound_effects.py#L42-L115) can imitate a timed release. It cannot infer whether nasal venting relieved the oral pressure before release.
+
+**Batch 25.** [P39a, P39b and IR39](luthier2-tract-motion.md) distinguish carried geometry, a simulated pressure release and the direct silent-drive Voc release. The independent two-pocket reference supports a pressure proxy. The direct comparison preserves the upstream vent gate.
 
 **Next check.** Hold excitation and closure duration fixed. Compare a timed burst, an area gate and a pressure-dependent release against a separate tract simulation. Reject the extra pressure state if it fails to reduce held-out burst energy error across velum openings. Require zero release events without a preceding closure.
 

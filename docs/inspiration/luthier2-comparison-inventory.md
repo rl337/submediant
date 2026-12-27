@@ -183,3 +183,10 @@ Batch 24 closed [IR48](luthier2-grip-cavity.md) on the FM1 Fimba left
 body path with identical analytical tine input. The held 73% cover
 comparison excludes excitation and effects. One numerical fixture and
 12 instrument comparisons remain before retries.
+
+Batch 25 closed [IR26](luthier2-pipe-ranks.md) on setBfree terminal
+routing and relative drawbar level, [IR27 and IR28](luthier2-choir-source.md)
+on related Dexed and Android scalar kernels and [IR39](luthier2-tract-motion.md)
+on a silent-drive Voc closure release. The two FM hosts have identical
+baseline output and count as one lineage. One numerical fixture and eight
+instrument comparisons remain before retries.

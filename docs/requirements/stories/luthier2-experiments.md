@@ -154,6 +154,19 @@ synthetic controls. No earlier verdict changed.
 | [carriers](../../../tests/fixtures/acceptance/carriers) | [P53a](../../inspiration/luthier2-carrier.md) for modulation versus carrier glide |
 | [reedports](../../../tests/fixtures/acceptance/reedports) | [P11a P72b XA09](../../inspiration/luthier2-reed-ports.md) for pickup conversion, pipe loading and onset |
 
+The [batch 25 executable revision](https://github.com/rl337/submediant/tree/4110670f684ccdd009e0ba3456b924cbe65745e2/tests/fixtures/acceptance)
+adds fifteen LUT-10 stages. Use `PYTHONPATH=src:tests python -m acceptance run`
+with an ID from the [guide](../../guides/luthier2-acceptance.md).
+Four stages use upstream summaries. The eleven remaining comparisons
+use synthetic controls. No historical failure was retried.
+
+| Directory | Investigations and controls |
+|---|---|
+| [airpaths](../../../tests/fixtures/acceptance/airpaths) | [XA06 XA10 P03e](../../inspiration/luthier2-wind-paths.md) for chanter phase, bellows direction and feedback |
+| [ranks](../../../tests/fixtures/acceptance/ranks) | [XA11 XA12 P04d IR26](../../inspiration/luthier2-pipe-ranks.md) for attack noise, chimney area, isolated motion and manual routing |
+| [tracts](../../../tests/fixtures/acceptance/tracts) | [XA13 P39a P39b IR39](../../inspiration/luthier2-tract-motion.md) for moving delay, closure history, release pressure and Voc timing |
+| [choirs](../../../tests/fixtures/acceptance/choirs) | [XA14 XA15 IR27 IR28](../../inspiration/luthier2-choir-source.md) for cycle variation, section tuning, feedback and carrier attack |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

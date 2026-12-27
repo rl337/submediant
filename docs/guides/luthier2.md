@@ -750,6 +750,27 @@ and ten installed stories. These research providers leave playback unchanged.
 Run `python -m unittest test_grip_cavity test_grain_motion test_phase_readout test_reed_ports`
 with `PYTHONPATH=src:tests` for adverse controls and boundary checks.
 
+### Batch twenty-five · air supply and voice
+
+Reviewed modeling, DI, user story, acceptance and studio skills against
+[batch 25](../inspiration/luthier2-batches.md#batch-25-closeout). Existing
+guidance covers the new paths through source attribution, independent
+controls, injected substitutions and fresh replay. Keep related upstream
+engines grouped when reviewing agreement. No new public command, playback
+default or change to the skills is needed. Checked installed discovery,
+comparison help and missing-argument rejection, fresh playback and all
+fifteen installed stages.
+
+| Owner and sources | Replay boundary |
+|---|---|
+| WindPathConfig · PMS e788369a3627 and Pajupilli 066976b4340e | [Wind paths](../inspiration/luthier2-wind-paths.md) use prescribed drive, small-signal growth and linear returns. |
+| PipeRankConfig · PMS e788369a3627, Pajupilli 066976b4340e and setBfree 39a2106444ed | [Pipe ranks](../inspiration/luthier2-pipe-ranks.md) separate simulated wind from observed key routing, pitch and relative level. |
+| TractMotionConfig · PMS e788369a3627 and Voc 35b38ac3f7f9 | [Tract motion](../inspiration/luthier2-tract-motion.md) checks movement separately from simulated pressure and the direct release gate. |
+| ChoirSourceConfig · Pajupilli 066976b4340e, Dexed 6b85c8e3f81e and Android f67d41d313b7 | [Choir and operators](../inspiration/luthier2-choir-source.md) separate idealized vowel control from two related FM kernels. |
+
+Run `PYTHONPATH=src:tests python -m unittest test_wind_paths test_pipe_ranks test_tract_motion test_choir_source`
+to exercise the boundary and substitution tests.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

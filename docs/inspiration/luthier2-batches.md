@@ -265,6 +265,27 @@ permission. All earlier failures stay deferred. No playback changes.
 
 79 investigations remain open. Batch 25 covers air supply and voice.
 
+## Batch 25 closeout
+
+At `66cdc32` the integrator and three investigators split eleven new
+questions and four engine comparisons. All met their scoped gates.
+Playback defaults and earlier verdicts are unchanged.
+
+* [Wind paths](luthier2-wind-paths.md) covered XA06, XA10 and P03e.
+  Measure the ringing state, signed rank pressure and the output separately.
+* [Pipe ranks](luthier2-pipe-ranks.md) covered XA11, XA12, P04d and IR26.
+  A matched fundamental can conceal large changes in the upper modes.
+* [Tract motion](luthier2-tract-motion.md) covered XA13, P39a, P39b and
+  IR39. Keep the two-pocket energy proxy separate from the Voc release.
+* [Choir and operators](luthier2-choir-source.md) covered XA14, XA15,
+  IR27 and IR28. Count the two FM hosts as one related family.
+
+This completes the scheduled sequence through batch 25. Of 64 open
+investigations, 18 are deferred retests. For the next allocation prioritize
+new comparisons where controls are available. Pair P85a with IR66 and
+IR67, P86a with IR86, and P88a with IR88. Check NF14 access separately.
+Keep permission, primary data and human listening requirements explicit.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.
