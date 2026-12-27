@@ -1,0 +1,15 @@
+{
+  "id": "taloneth_bow_load",
+  "persona": "taloneth",
+  "title": "Check whether faster bowing also presses harder",
+  "requirement": "LUT-10",
+  "description": "Taloneth wants to compare how two cello simulators respond to a faster bow stroke. If the virtual player also presses harder, he could mistake the sound of extra force for a change caused by speed alone. He holds the pressure knob and output volume steady, doubles the commanded travel speed and reads the speed and force actually applied at the string. He repeats the test at another pressure. If force shifts with speed, he knows that matching knob settings would give him an unfair comparison.",
+  "implementation": "BowIsolation compares paired speed and load means from the same 100 ms windows in fresh PMS cello voices at two pressure settings.",
+  "control": "Substituting the fixed pressure setting for the observed force would report no load change and must fail.",
+  "validation": "For both seeds, require speed error, doubling error and speed variation across pressures below 5%. Confirm that even the smallest relative load increase exceeds 5%, disqualifying this control for isolated speed comparisons. The observations are in engine units.",
+  "sources": ["src/submediant/bow_return.py"],
+  "steps": [
+    {"do": "bow_load", "with": {"seed": 37}, "expect": {"speed_error": {"lt": 0.05}, "ratio_error": {"lt": 0.05}, "pressure_leak": {"lt": 0.05}, "least_rise": {"gt": 0.05}}},
+    {"do": "bow_load", "with": {"seed": 61}, "expect": {"speed_error": {"lt": 0.05}, "ratio_error": {"lt": 0.05}, "pressure_leak": {"lt": 0.05}, "least_rise": {"gt": 0.05}}}
+  ]
+}

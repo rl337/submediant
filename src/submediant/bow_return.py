@@ -122,11 +122,38 @@ class PressureBow:
         return PressureTrace(bridge, sticking)
 
 
+@dataclass(frozen=True)
+class BowCoupling:
+    command_error: float
+    ratio_error: float
+    pressure_leak: float
+    load_change: tuple[float, ...]
+
+
+class BowIsolation:
+    """Check two positive travel speeds at each of two or more pressure settings."""
+
+    def measure(self, commands, velocity, load) -> BowCoupling:
+        """Compare simultaneous window means. Rows are pressures, columns are speeds."""
+        target, v, force = (np.asarray(x, float) for x in (commands, velocity, load))
+        require(target.shape == (2,) and target[1] > target[0] and v.ndim == 2
+                and v.shape[0] >= 2 and v.shape[1] == 2 and force.shape == v.shape
+                and all(np.isfinite(x).all() and (x > 0).all() for x in (target, v, force)),
+                'Expected paired positive speed and load observations')
+        relative = v/target
+        return BowCoupling(float(abs(relative-1).max()),
+                           float(abs(relative[:, 1]/relative[:, 0]-1).max()),
+                           float((v.max(axis=0)/v.min(axis=0)-1).max()),
+                           tuple(map(float, force[:, 1]/force[:, 0]-1)))
+
+
 class BowReturnConfig(Config):
+    def get_bow_isolation_class(self): return BowIsolation
     def get_surface_bow_class(self): return SurfaceBow
     def get_pressure_bow_class(self): return PressureBow
 
     def configure(self):
         super().configure()
+        self.register(BowIsolation, self.get_bow_isolation_class(), singleton=True)
         self.register(SurfaceBow, self.get_surface_bow_class(), singleton=True)
         self.register(PressureBow, self.get_pressure_bow_class(), singleton=True)
