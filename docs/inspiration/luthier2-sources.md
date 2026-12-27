@@ -400,6 +400,8 @@ An Inria wind acoustics solver with multi-fingering impedance and separate reson
 
 **[Batch 16](luthier2-bore-controls.md).** REF01 used 0.12.4 to regenerate the hose response. The normalized Cartesian convention recovered the solver impedance. P60a also preserved both steps in an independent tube test. [REF03](luthier2-brass-evidence.md) found different low-frequency slopes for flanged and unflanged ends in the implementation. The paper and correction still need review. NF14 still needs an unseen fingering.
 
+**Batch 26.** [NF14](luthier2-vent-sweep.md) matched the first three maxima and minima in every fingering. Worst frequency error dropped from 39 Hz to zero bins on the reserved cross-fingering. Both models matched on the closed grid, refuting strict improvement everywhere. XA34 and RE50 preserve this distinction.
+
 **Next check.** Inspect input impedance over fingerings. Match dips as well as peaks before adding a reed. See release details below.
 
 ## Mode shapes, estimation and propagation
@@ -1242,6 +1244,8 @@ Nicolas Brochec’s Python and Max studies, found through GitHub search. The Vä
 
 [P66a/b](luthier2-vent.md) measured a 28-frame return shift when moving a port 100 mm and separate flow changes with area.
 
+**Batch 26.** [IR66](luthier2-flute-loop.md) matched the notebook windows for a held 31-frame jet delay. Published unity gain overflowed during qualification. The frozen half-gain challenge leaves a stability question for XA35.
+
 **Next check.** Move one isolated open branch 10 cm down a uniform bore at 343 m/s. Its first return to the input should arrive 0.583 ms later within one sample. Keep the second branch disconnected. Repeat with coincident taps as the zero-shift control.
 
 ### Flute_DigitalWaveguide
@@ -1256,6 +1260,8 @@ A JUCE flute by mariusono, found through GitHub search. The bore return enters b
 * [Downstream equipment](../../src/submediant/equipment_model.py#L439-L538) cannot reproduce a pressure return that bypasses the nonlinear drive. Give each return path its own gain in the test fixture.
 
 [P67a/b](luthier2-jet-growth.md) isolated passive return, delayed drive and pressure bypass on independent clocks.
+
+**Batch 26.** [IR67](luthier2-flute-loop.md) matched the isolated process loop under an unseen .31 bypass gain at fixed .4 pre-jet return. No JUCE interface or complete plugin comparison.
 
 **Next check.** Hold the passive bore fixed and sweep breath across an integer delay boundary. Compare whole-sample and fractional jet delays with the same input ramp. Reject the fractional-delay change if it fails to reduce the largest first-arrival timing error against continuous transit time. Report register jumps independently.
 
@@ -1548,6 +1554,8 @@ The piano project links the grand piano simulation paper and [Plath’s experime
 
 * Matching pitch alone leaves unresolved whether a delay compensates for a feedback tap or hides filter phase in the bore.
 
+**Batch 26.** [P85a](luthier2-flute-loop.md) isolated one sample of tap compensation from the blocker and jet phase contributions on a reduced serial path. No Faust host was run.
+
 **Next check.** Measure the passive round trip with and without tap compensation. Reintroduce the DC blocker and jet delay separately.
 
 ### synthetic-instruments
@@ -1559,6 +1567,8 @@ A GitHub search for the Almeida double-reed paper during [REF07](luthier2-reed-g
 **Submediant gaps**
 
 * P74a models an omitted cone by a lumped volume. Even when low-frequency inlet response is matched, that test cannot identify the phase accumulated along a finite apex return or its interaction with a register vent.
+
+**Batch 26.** [P86a and IR86](luthier2-apex-motion.md) separated finite and lumped upper poles under a near-identical low-frequency response. The direct host comparison covered first-register pressure at a held 60 mm apex with wander and tuning corrections disabled.
 
 **Next check.** Compare finite and lumped apex returns with tuning correction off. Match the low-frequency inlet response, hold the main bore and vent inertia fixed and withhold upper peaks from calibration. Move the vent around the second-mode pressure node.
 
@@ -1583,6 +1593,8 @@ Silvin Willemsen projects modal velocities onto the bow and uses the friction ta
 **Submediant gaps**
 
 * Our contact studies leave the conditioning and cost of this update across zero or negative friction slopes unresolved.
+
+**Batch 26.** [P88a and IR88](luthier2-bow-update.md) recovered all 19 slope crossings in the dense control and matched the pinned processor at an unseen bow site. Its stiffness and linear loss terms were inactive. XS24 tracks the missing material controls.
 
 **Next check.** Match a dense implicit solve at fixed mode count. Compare slip timing, work residual, conditioning and runtime separately.
 

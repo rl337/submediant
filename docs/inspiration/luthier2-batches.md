@@ -286,6 +286,25 @@ new comparisons where controls are available. Pair P85a with IR66 and
 IR67, P86a with IR86, and P88a with IR88. Check NF14 access separately.
 Keep permission, primary data and human listening requirements explicit.
 
+## Batch 26 closeout
+
+From `d70351d`, seven questions verified and one strict improvement
+claim was refuted. No old failures were retried or playback defaults
+changed. Add XA34, RE50, XA35 and XS24 for the remaining limits.
+
+* [OpenWInD](luthier2-vent-sweep.md) supplied the last numerical
+  comparison NF14. All 24 extrema matched but the closed row tied.
+* [Flute loops](luthier2-flute-loop.md) covered P85a, IR66 and IR67.
+  Preserve the overflow during qualification separately from IR66.
+* [Oboe apex](luthier2-apex-motion.md) covered P86a and IR86.
+  Distinguish passive vent changes from direct closed-vent pressure.
+* [Bow updates](luthier2-bow-update.md) covered P88a and IR88.
+  The direct host covers tension only.
+
+60 investigations remain open, including 19 deferred retests. Prioritize
+the remaining direct wind comparisons IR43, IR74 and IR75. IR80 still
+requires an electric action and pickup control.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.
@@ -330,6 +349,7 @@ The first three batches set priorities for the next work. Later batches group sh
 | 23 | Drums and cymbals | XK18 XK24 XK29 P50a | XK19 P22a XK20 P03d | XK21 XK22 P05a | XK23 P45b P44a |
 | 24 | Hand percussion and contact timing | P53a | XK27 XK28 | XK25 XK26 P48a | P11a P72b XA09 |
 | 25 | Air supply and voice | XA06 XA10 P03e | XA11 XA12 P04d | XA13 P39a P39b | XA14 XA15 |
+| 26 | External wind and bow comparisons | NF14 | P85a IR66 IR67 | P86a IR86 | P88a IR88 |
 
 ## What each batch should establish
 
@@ -347,3 +367,4 @@ The first three batches set priorities for the next work. Later batches group sh
 * **23 · Drums and cymbals.** Use matched impacts and separate membrane energy, air loading, contact and observed sound.
 * **24 · Hand percussion and contact timing.** Test grip, cavity and pulsed contact. Keep the free-reed chamber study independent of percussion.
 * **25 · Air supply and voice.** Compare shared pressure with output expression. Measure tract state across gestures and distinguish source changes from tuning.
+* **26 · External wind and bow comparisons.** Freeze upstream observations before checking vent extrema, flute timing, oboe apex and bow friction.

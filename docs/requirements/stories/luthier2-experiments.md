@@ -167,6 +167,19 @@ use synthetic controls. No historical failure was retried.
 | [tracts](../../../tests/fixtures/acceptance/tracts) | [XA13 P39a P39b IR39](../../inspiration/luthier2-tract-motion.md) for moving delay, closure history, release pressure and Voc timing |
 | [choirs](../../../tests/fixtures/acceptance/choirs) | [XA14 XA15 IR27 IR28](../../inspiration/luthier2-choir-source.md) for cycle variation, section tuning, feedback and carrier attack |
 
+The [batch 26 executable revision](https://github.com/rl337/submediant/tree/877924677fd89d67025a4439b79537496027af98/tests/fixtures/acceptance)
+adds eight LUT-10 stages. Replay with `PYTHONPATH=src:tests python -m acceptance run`
+and the ID from the [guide](../../guides/luthier2-acceptance.md). The
+OpenWInD stage requires the original tie. A passing replay preserves
+that counterexample. No previous failures were retried.
+
+| Directory | Investigations and controls |
+|---|---|
+| [ventsweep](../../../tests/fixtures/acceptance/ventsweep) | [NF14](../../inspiration/luthier2-vent-sweep.md) for pressure extrema and the closed-fingering tie |
+| [fluteloops](../../../tests/fixtures/acceptance/fluteloops) | [P85a IR66 IR67](../../inspiration/luthier2-flute-loop.md) for passive period, jet delay and return gain |
+| [apices](../../../tests/fixtures/acceptance/apices) | [P86a IR86](../../inspiration/luthier2-apex-motion.md) for upper modes, register vent and apex pressure |
+| [bowupdates](../../../tests/fixtures/acceptance/bowupdates) | [P88a IR88](../../inspiration/luthier2-bow-update.md) for implicit friction and bow position |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

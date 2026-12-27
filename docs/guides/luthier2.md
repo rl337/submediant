@@ -771,6 +771,27 @@ fifteen installed stages.
 Run `PYTHONPATH=src:tests python -m unittest test_wind_paths test_pipe_ranks test_tract_motion test_choir_source`
 to exercise the boundary and substitution tests.
 
+### Batch twenty-six · external wind and bow comparisons
+
+Reviewed modeling, DI, story, acceptance and studio guidance against
+[batch 26](../inspiration/luthier2-batches.md#batch-26-closeout).
+Keep the skills unchanged. The current protocol already requires frozen
+comparators, preservation of misses and verification of effective settings.
+The NF14 story illustrates why absolute agreement and improvement need
+separate checks. Installed CLI discovery, comparison help, missing inputs,
+fresh playback and eight installed stages were checked. No new playback
+default or research command.
+
+| Owner and source | Limits on replay |
+|---|---|
+| HoleNetworkConfig · OpenWInD 0.12.4 | [Vent sweep](../inspiration/luthier2-vent-sweep.md) includes the zero-error baseline at half-hertz resolution. |
+| FluteLoopConfig · flute-lv2 f9c46c8a4a38, Brochec d0fbe3c1f943 and Flute_DigitalWaveguide 5818e83915a2 | [Flute loops](../inspiration/luthier2-flute-loop.md) separate passive phase from direct half-gain and bypass checks. |
+| ApexMotionConfig · synthetic-instruments a4edc872ce74 | [Apex motion](../inspiration/luthier2-apex-motion.md) uses an isolated first register without automatic tuning. |
+| BowUpdateConfig · FastBowedString 9b7c9ffbd52a | [Bow updates](../inspiration/luthier2-bow-update.md) separate numerical conditioning from tension-only host agreement. |
+
+Run `PYTHONPATH=src:tests python -m unittest test_vent_sweep test_flute_loop test_apex_motion test_bow_update`
+for boundary conditions and adverse provider substitutions.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

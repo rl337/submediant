@@ -34,7 +34,7 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P11 | [Moan](luthier2-sources.md#moan) | `9019bcb0ac50` | Hold | Mixed | Check ProWave and workstation terms separately before reed comparison. |
 | P12 | [cppBrass](luthier2-sources.md#cppbrass) | `40be9586d73f` | Hold | Unknown | P12a verified local spatial interpolation only. No upstream build or dynamic remeshing. |
 | P13 | [Ness-Brass-Interface](luthier2-sources.md#ness-brass-interface) | `09ffe84648f2` | Hold | Unknown | NESS input generator only. Do not count as a second renderer. |
-| P14 | [OpenWInD](luthier2-sources.md#openwind) | `0.12.4` | Tool | GPLv3 | REF01 regenerated hose columns. P60a tested steps. NF14 still needs an unseen fingering. |
+| P14 | [OpenWInD](luthier2-sources.md#openwind) | `0.12.4` | Tool | GPLv3 | REF01 regenerated hose columns. P60a tested steps. NF14 matched reserved extrema but tied on the closed control. |
 | P15 | [jaxdiffmodal](luthier2-sources.md#jaxdiffmodal) | `6980979dfb8a` | Tool | GPLv3 | Spatial modal gradients. Keep VKPlate and VKGong reference links explicit. |
 | P16 | [flamo](luthier2-sources.md#flamo) | `bf93df28b3aa` | Tool | MIT | Delay and scattering attenuation. Use an impulse response. |
 | P17 | [ddsp](luthier2-sources.md#ddsp) | `676aa9d8016e` | Tool | Apache-2.0 | Spectral analysis on synthetic signals. P10 belongs to this method family. |
@@ -106,7 +106,7 @@ Batch 12 classified four replayed hosts, 30 instrument build candidates, 16 nume
 | P83 | [LumiViz](luthier2-sources.md#lumiviz) | `299866174dbb` | Hold | MIT or Apache plus dependencies | P83a remains open. Secondary geometry only, unverified file terms and separate BASS dependency. |
 | P84 | [cantus-daw](luthier2-sources.md#cantus-daw) | `9a0a1cdde517` | Hold | MPL and GPL by crate | Design notes only. Shared Almeida reference with P74 and P83. |
 | P85 | [flute-lv2](luthier2-sources.md#flute-lv2) | `f9c46c8a4a38` | Hold | Unknown | Faust flute. Separate shared literature with P66 from code lineage. |
-| P86 | [synthetic-instruments](luthier2-sources.md#synthetic-instruments) | `a4edc872ce74` | Engine | MIT | Source review only. Compare finite apex return with P74. Shared Almeida citation. |
+| P86 | [synthetic-instruments](luthier2-sources.md#synthetic-instruments) | `a4edc872ce74` | Engine | MIT | IR86 covered closed-vent first-register pressure. Shared Almeida citation. |
 | P87 | [algo-piano](luthier2-sources.md#algo-piano) | `a1fe3bec9222` | Hold | Check code and archive terms separately | Plath report only. Shared data with P81. |
 | P88 | [FastBowedString](luthier2-sources.md#fastbowedstring) | `9b7c9ffbd52a` | Engine | MIT, verify JUCE build | Fixed pressure and speed, unseen bow position. Related to P07. |
 | P89 | [diff-apf](luthier2-sources.md#diff-apf) | `3c3eb98dc758` | Tool | MIT, check PyTorch and torchaudio | Synthetic allpass and delay only. |
@@ -190,3 +190,9 @@ on related Dexed and Android scalar kernels and [IR39](luthier2-tract-motion.md)
 on a silent-drive Voc closure release. The two FM hosts have identical
 baseline output and count as one lineage. One numerical fixture and eight
 instrument comparisons remain before retries.
+
+Batch 26 completed [NF14](luthier2-vent-sweep.md) with a refuted
+strict improvement claim and closed [IR66 and IR67](luthier2-flute-loop.md),
+[IR86](luthier2-apex-motion.md) and [IR88](luthier2-bow-update.md).
+No numerical fixtures remain untested. Four original engine comparisons
+remain before retries, IR43, IR74, IR75 and IR80.
