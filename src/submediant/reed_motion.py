@@ -238,7 +238,38 @@ class BladeContact:
         raise ValueError('Unresolved separation')
 
 
+@dataclass(frozen=True)
+class BladeEstimate:
+    rest_m: float
+    swept_m2: float
+    residual_m3_s: float
+
+
+class BladeFlow:
+    """Identify an always-open ideal slit under positive pressure and known tip motion."""
+    def estimate(self, motion_m, speed_m_s, drop_pa, net_m3_s, *, width_m, density):
+        motion, speed, drop, net = (np.asarray(v, float) for v in
+                                    (motion_m, speed_m_s, drop_pa, net_m3_s))
+        require(motion.ndim == 1 and motion.size >= 3
+                and all(v.shape == motion.shape and np.isfinite(v).all()
+                        for v in (motion, speed, drop, net))
+                and 0 < width_m < np.inf and 0 < density < np.inf
+                and (drop > 0).all(), 'Invalid slit observations')
+        flux = width_m*np.sqrt(2*drop/density)
+        matrix = np.column_stack((flux, -speed))
+        scale = np.linalg.norm(matrix, axis=0)
+        require(np.all(scale > 0), 'Missing blade motion')
+        target = net-motion*flux
+        fit, _, rank, _ = np.linalg.lstsq(matrix/scale, target, rcond=1e-8)
+        gap, area = fit/scale
+        require(rank == 2 and gap > 0 and np.min(gap+motion) > 0 and area > 0,
+                'Unresolved gap or swept area')
+        residual = np.sqrt(np.mean((matrix@(fit/scale)-target)**2))
+        return BladeEstimate(float(gap), float(area), float(residual))
+
+
 class ReedMotionConfig(Config):
+    def get_blade_flow_class(self): return BladeFlow
     def get_progressive_lay_class(self): return ProgressiveLay
     def get_reed_resonator_class(self): return ReedResonator
     def get_contact_impulse_class(self): return ContactImpulse
@@ -248,6 +279,7 @@ class ReedMotionConfig(Config):
 
     def configure(self):
         super().configure()
+        self.register(BladeFlow, self.get_blade_flow_class(), singleton=True)
         self.register(ProgressiveLay, self.get_progressive_lay_class(), singleton=True)
         self.register(ReedResonator, self.get_reed_resonator_class(), singleton=True)
         self.register(ContactImpulse, self.get_contact_impulse_class(), singleton=True)

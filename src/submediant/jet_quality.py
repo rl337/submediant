@@ -45,14 +45,16 @@ class JetQuality:
     def __init__(self, timing: JetTiming):
         self.timing = timing
 
-    def assess(self, jet, pressure, rate, fixed_hz, grid_hz, max_lag, limits: Resolution):
-        reading = self.timing.observe(jet, pressure, rate, fixed_hz, grid_hz, max_lag)
+    def assess(self, jet, pressure, rate, fixed_hz, grid_hz, max_lag, limits: Resolution,
+               *, width=None, emphasis=0.):
+        reading = self.timing.observe(jet, pressure, rate, fixed_hz, grid_hz, max_lag,
+                                      width=width, emphasis=emphasis)
         grid = np.asarray(grid_hz, float)
         n = len(jet)-max_lag
         segments = np.lib.stride_tricks.sliding_window_view(np.asarray(pressure, float), n)
         rival = np.abs(np.arange(max_lag+1)-reading.frames) >= limits.separation_frames
         require(rival.any(), 'No competing lag in search')
-        correlations = self.timing.similarities(np.asarray(jet, float)[:n], segments[rival])
+        correlations = self.timing.delay_scores(jet, pressure, n, emphasis)[rival]
         gap = reading.correlation-float(correlations.max())
 
         def margin(section, selected):
@@ -63,8 +65,8 @@ class JetQuality:
             require(peak > 0, 'No carrier energy')
             return 1-float(energy[alternative].max())/peak
 
-        halves = np.split(segments[reading.frames], 2)
-        margins = tuple(margin(s, h) for s, h in zip(halves, reading.carrier_hz, strict=True))
+        windows = self.timing.ends(segments[reading.frames], width)
+        margins = tuple(margin(s, h) for s, h in zip(windows, reading.carrier_hz, strict=True))
         return TimingQuality(reading, gap, margins,
                              weak=reading.correlation < limits.minimum_correlation,
                              repeated=gap < limits.minimum_lag_margin,

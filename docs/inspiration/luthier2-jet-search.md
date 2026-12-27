@@ -25,3 +25,32 @@ long fits), 0/60 adverse reports and the corresponding named warnings.
 Test all methods, even if a control fails. Freeze the full current
 comparison before adding alternatives. No forecast or physical delay
 claims follow from coverage alone.
+
+## Result
+
+**XA37 refuted** · `taloneth_timing_search`. The [baseline](https://github.com/rl337/submediant/blob/727bbf5/tests/fixtures/jetsearch/baseline.json)
+lists role, lag, leading and trailing frequencies and acceptance in
+generator order, then eight [Pajupilli development attacks](luthier2-jet-timing.md#replay).
+[JetTiming](../../src/submediant/jet_timing.py) estimates lag after
+optional emphasis and fits raw leading and trailing windows.
+[JetQuality](../../src/submediant/jet_quality.py) compares rivals on the
+same support as the winning estimates.
+
+| Search | Changed readings / 80 | Clear kept / 12 | Worst lag error, frames | Worst pitch error, Hz | Adverse accepted / 60 | Usable attacks / 8 |
+|---|---:|---:|---:|---:|---:|---:|
+| Frozen | 0 | 12 | 0 | 6 | 0 | 0 |
+| Wider | 21 | 12 | 0 | 6 | 0 | 0 |
+| Longer | 80 | 12 | 0 | 8 | 0 | 0 |
+| Emphasized | 80 | 12 | 0 | 6 | 0 | 0 |
+
+Every adverse pair retained its named exclusion. Each method gave 0/2
+at each of (0, 100 µm) × (8, 32 ms). More frequency choices, overlapping
+support and emphasizing fast variations separately did not recover timing.
+Changing the analysis of these eight samples cannot establish physical
+delay. Before any future forecast seek independent timing truth, e.g.
+synchronous jet and pressure taps under a known broadband perturbation.
+All forecast observations remain sealed.
+
+Replay `PYTHONPATH=src:tests python -m acceptance run taloneth_timing_search`.
+The [tests](../../tests/test_jet_search.py) check the original support
+and force the override to be ignored.

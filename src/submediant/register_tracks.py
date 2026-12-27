@@ -22,6 +22,30 @@ class RegisterReading:
 class RegisterMeter:
     """Check two disjoint settled windows against the attack under an ongoing drive."""
 
+    def periodic(self, samples, rate: int, window: int, *, band, minimum=.95,
+                 drift_cents=100.) -> bool:
+        """Confirm the strongest peak against the first repeating period in both windows."""
+        require(0 < minimum <= 1, 'Invalid repetition threshold')
+        reading = self.read(samples, rate, window, band=band, drift_cents=drift_cents)
+        if reading.state != 'sustained':
+            return False
+        low, high = band
+        start, end = int(np.ceil(rate/high)), int(rate/low)
+        require(start <= end and end+1 <= window//2, 'Insufficient period support')
+        for block in np.asarray(samples, float)[-2*window:].reshape(2, window):
+            x = block-block.mean()
+            energy = np.r_[0., np.cumsum(x*x)]
+            lag = np.arange(start-1, end+2)
+            norm = np.sqrt(energy[window-lag]*(energy[-1]-energy[lag]))
+            if np.any(norm <= 0):
+                return False
+            ac = fftconvolve(x, x[::-1])[window-1+lag]/norm
+            peaks = np.flatnonzero((ac[1:-1] >= minimum) & (ac[1:-1] > ac[:-2])
+                                   & (ac[1:-1] > ac[2:]))
+            if not peaks.size or abs(1200*log2(rate/(start+peaks[0])/reading.last_hz)) > drift_cents:
+                return False
+        return True
+
     def read(self, samples, rate: int, window: int, *, band=(20., 300.),
              floor_db=-40., tolerance_db=3., drift_cents=100.) -> RegisterReading:
         integer(rate, 8000, 384000, 'sample rate')

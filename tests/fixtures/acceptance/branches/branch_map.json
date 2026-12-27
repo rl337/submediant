@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_branch_map",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish a stable higher note from a strong overtone",
+  "description": "Taloneth is deciding which simulated wind instruments can play two distinct notes by changing breath pressure alone. A loud upper vibration can hide the lower note, and a brief squeak can die away before a player could hold it. Either mistake would make an unreliable control look playable. He holds the fingering and tuning steady, starts each breath from rest and checks how loudly and how regularly the sound repeats near the end. He uses the surviving pairs to decide where a later test of register changes would make sense.",
+  "implementation": "Drive GuideBreath and TonguedReed at fixed supplies. Compare RegisterMeter duration labels and late peaks with frozen readings, then check the repeating period in both final quarters.",
+  "control": "Reject a decaying tone and a lower note with a stronger third harmonic while retaining isolated low and high tones.",
+  "validation": "Preserve all 36 prior readings. Require 8 lip and 18 reed periodic cases. At least 700 cents separates two sustained pitches in two reed configurations and no lip configurations. This refutes the prediction for both families together.",
+  "sources": [
+    "src/submediant/register_tracks.py",
+    "src/submediant/reed_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "map_branches",
+      "with": {},
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "lip": {
+          "eq": 8
+        },
+        "reed": {
+          "eq": 18
+        },
+        "lip_pairs": {
+          "eq": 0
+        },
+        "reed_pairs": {
+          "eq": 2
+        },
+        "controls": {
+          "eq": true
+        }
+      }
+    }
+  ]
+}

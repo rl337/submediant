@@ -58,7 +58,24 @@ class JetTiming:
         require((scale > 0).all() and np.isfinite(scale).all(), 'Silent or invalid trace')
         return (segments@x)/scale
 
-    def observe(self, jet, pressure, rate: int, fixed_hz: float, grid_hz, max_lag: int):
+    def delay_scores(self, jet, pressure, n, emphasis):
+        """Normalize after optional causal pre-emphasis with zero initial history."""
+        require(0 <= emphasis < 1, 'Invalid delay emphasis')
+        x, y = np.asarray(jet, float)[:n], np.asarray(pressure, float)
+        if emphasis:
+            x = x-emphasis*np.r_[0., x[:-1]]
+            y = y-emphasis*np.r_[0., y[:-1]]
+        return self.similarities(x, np.lib.stride_tricks.sliding_window_view(y, n))
+
+    @staticmethod
+    def ends(trace, width):
+        width = len(trace)//2 if width is None else width
+        require(type(width) is int and 4 <= width <= len(trace) and width % 2 == 0,
+                'Invalid carrier support')
+        return trace[:width], trace[-width:]
+
+    def observe(self, jet, pressure, rate: int, fixed_hz: float, grid_hz, max_lag: int,
+                *, width=None, emphasis=0.):
         x, y, grid = (np.asarray(a, float) for a in (jet, pressure, grid_hz))
         require(x.ndim == 1 and x.shape == y.shape and np.isfinite([x, y]).all()
                 and type(rate) is int and 0 < fixed_hz < rate/2
@@ -69,15 +86,15 @@ class JetTiming:
         n = len(x)-max_lag
         x = x[:n]
         segments = np.lib.stride_tricks.sliding_window_view(y, n)
-        similarity = self.similarities(x, segments)
+        similarity = self.delay_scores(x, y, n, emphasis)
         lag = int(np.argmax(similarity))
         aligned = segments[lag]
-        halves = tuple(zip(np.split(x, 2), np.split(aligned, 2)))
-        hz = tuple(self.dominant(p, rate, grid) for _, p in halves)
+        windows = tuple(zip(self.ends(x, width), self.ends(aligned, width)))
+        hz = tuple(self.dominant(p, rate, grid) for _, p in windows)
         return TravelReading(lag, float(similarity[lag]), self.lead(x, y[:n], rate, fixed_hz),
                              self.lead(x, aligned, rate, fixed_hz), hz,
-                             tuple(self.lead(j, p, rate, f) for (j, p), f in zip(halves, hz)),
-                             tuple(self.lead(j, p, rate, fixed_hz) for j, p in halves))
+                             tuple(self.lead(j, p, rate, f) for (j, p), f in zip(windows, hz)),
+                             tuple(self.lead(j, p, rate, fixed_hz) for j, p in windows))
 
 
 class JetTimingConfig(FeedbackMeterConfig):

@@ -1,0 +1,148 @@
+{
+  "id": "taloneth_timing_search",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether a different search can recover flute timing",
+  "description": "Taloneth wants to use the delay between an air disturbance and returning pressure to time the start of a simulated flute note. Every practice attack has yielded an ambiguous match. Relaxing the rejection rules might give him a number even when the disturbance and pressure are unrelated. He checks three ways to use the same short history against noisy signals with known delays, then counts usable readings for each breath speed and jet aim. He can proceed only if he gets reliable timings across those playing conditions.",
+  "implementation": "Use JetQuality and JetTiming with a wider frequency grid, longer overlapping pitch windows or broadband emphasis on the delay signals, one change per run.",
+  "control": "Retain the original search on the same 80 pairs. Require a changed reading, exact clear delays and rejection of each weak, repeated, mixed or edge case.",
+  "validation": "For each search accept all 12 clear pairs with pitch error below 20 Hz and reject all 60 adverse pairs. Observe zero usable attacks in each of four groups of two, refuting the coverage prediction.",
+  "sources": [
+    "src/submediant/jet_quality.py",
+    "src/submediant/jet_timing.py"
+  ],
+  "steps": [
+    {
+      "do": "search_coverage",
+      "with": {
+        "width": 128,
+        "emphasis": 0.0,
+        "lower": 510,
+        "upper": 2110
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "different": {
+          "gt": 0
+        },
+        "clear": {
+          "eq": 12
+        },
+        "lag": {
+          "eq": 0
+        },
+        "pitch": {
+          "lt": 20
+        },
+        "false_accepts": {
+          "eq": 0
+        },
+        "missing": {
+          "eq": 0
+        },
+        "center_fast": {
+          "eq": 0
+        },
+        "center_slow": {
+          "eq": 0
+        },
+        "offset_fast": {
+          "eq": 0
+        },
+        "offset_slow": {
+          "eq": 0
+        }
+      }
+    },
+    {
+      "do": "search_coverage",
+      "with": {
+        "width": 192,
+        "emphasis": 0.0,
+        "lower": 910,
+        "upper": 1710
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "different": {
+          "gt": 0
+        },
+        "clear": {
+          "eq": 12
+        },
+        "lag": {
+          "eq": 0
+        },
+        "pitch": {
+          "lt": 20
+        },
+        "false_accepts": {
+          "eq": 0
+        },
+        "missing": {
+          "eq": 0
+        },
+        "center_fast": {
+          "eq": 0
+        },
+        "center_slow": {
+          "eq": 0
+        },
+        "offset_fast": {
+          "eq": 0
+        },
+        "offset_slow": {
+          "eq": 0
+        }
+      }
+    },
+    {
+      "do": "search_coverage",
+      "with": {
+        "width": 128,
+        "emphasis": 0.6,
+        "lower": 910,
+        "upper": 1710
+      },
+      "expect": {
+        "changed": {
+          "eq": 0
+        },
+        "different": {
+          "gt": 0
+        },
+        "clear": {
+          "eq": 12
+        },
+        "lag": {
+          "eq": 0
+        },
+        "pitch": {
+          "lt": 20
+        },
+        "false_accepts": {
+          "eq": 0
+        },
+        "missing": {
+          "eq": 0
+        },
+        "center_fast": {
+          "eq": 0
+        },
+        "center_slow": {
+          "eq": 0
+        },
+        "offset_fast": {
+          "eq": 0
+        },
+        "offset_slow": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

@@ -30,3 +30,33 @@ and the integrated shape area (3/8 of the face), with RMS flow residual
 below 1e−12 m³/s. A rigid piston must miss by over 1e−6 m³/s RMS.
 Require rank rejection for missing tip motion. This validates the
 observer only. Stop before assigning any physical parameter to a model.
+
+## Numerical result and empirical boundary
+
+**Numerical control verified. XA31 remains open.** The
+[frozen observations](https://github.com/rl337/submediant/blob/581e025/tests/fixtures/bladeflow/flows.json)
+give flows in length, gap and pressure order. [BladeFlow](../../src/submediant/reed_motion.py)
+subtracts the known displacement times width times jet speed. It fits
+the remainder against width times jet speed and negative tip velocity.
+These coefficients are rest gap and swept area. Normalize both columns
+before checking numerical rank. A clamped or constant-velocity trial
+at fixed pressure cannot identify both quantities.
+
+| Eight synthetic cases | Result |
+|---|---:|
+| Maximum relative gap error | 7.78e−16 |
+| Maximum relative swept area error | 1.34e−15 |
+| Maximum RMS residual | 6.91e−20 m³/s |
+| Minimum rigid piston RMS residual | 1.066e−5 m³/s |
+
+The two ideal swept areas were 60 and 78.75 mm². The [pinned source](https://github.com/5aola/ClarinetModelling/tree/77c634017adbe9672aa712fada831639f0147c2c)
+still contains 33 recursive entries, with no synchronized physical
+motion and flow series identified. The [additional data review](luthier2-double-probes.md)
+located no substitute with traceable geometry. Require synchronized tip
+displacement, velocity, pressure and calibrated net flow for the same
+blade, with known slit width, discharge losses and uncertainty. A
+discharge coefficient below unity would bias this ideal calibration.
+Do not use the synthetic area for RE41.
+
+Replay `PYTHONPATH=src:tests python -m acceptance run taloneth_blade_area`
+and the [rank and substitution tests](../../tests/test_blade_area.py).
