@@ -36,3 +36,34 @@ At both rates the unchanged comparator measured 219.99405 and
 the stated bowed interval, multiply each column state by the exponential
 of [[0, 1], [−ω², −drag]] divided by the rate inside the exponential at
 each tick, and fit the resulting free displacement.
+
+## Result
+
+**Verified** · `taloneth_bow_material`. [BowMaterial and ModalBow](../../src/submediant/bow_update.py)
+now support explicit material inputs and an optional initial state. Release
+uses the previous displacement and velocity with load set to zero. Inputs
+are copied so continuing one voice cannot alter its previous trace.
+
+The candidate adds EI k⁴/μ to squared angular frequency, with second moment
+I = πr⁴/4, mass per length μ and wavenumber k = nπ/L. The [independent
+target and observer](https://github.com/rl337/submediant/blob/952cb38/tests/acceptance/bowmaterial.py)
+use harmonic ratios and the damped continuous solution. For each mode the
+amplitude decay rate is half the velocity coefficient. The phase angle and
+log modulus of the recovered complex pole give frequency and decay. The
+clock comparison includes numerical dispersion and explicit damping bias.
+
+| Observation across both clocks | Result |
+|---|---:|
+| Worst pitch error at 192 and 384 kHz | .501452 and .124764 Hz or less |
+| Reduction factor | 4.019 |
+| Worst amplitude decay error | .003760/s |
+| Stiffness shift of first and eighth partials | ≤ .04167 and ≥ 21.187 Hz |
+| Maximum decay change from stiffness | .000092/s |
+| Error in the expected 4/s added decay | ≤ .00329/s |
+| Maximum pitch shift from added loss | .01840 Hz |
+
+The result applies to a released wire with pinned ends and fixed air drag.
+It does not calibrate real materials, sustained pitch during slip, or an
+audible mixed signal. Use `PYTHONPATH=src:tests python -m unittest test_bow_material test_bow_update`
+to check both parameter substitutions, exact split-block continuity,
+cutoff behavior and the original tension-only cases.

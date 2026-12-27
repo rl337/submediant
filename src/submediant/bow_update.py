@@ -48,6 +48,21 @@ class TensionString:
         return sqrt(2/self.length_m)*np.sin(pi*location*np.arange(1, modes+1))
 
 
+class BowMaterial:
+    """Pinned circular wire, holding background air drag at its tension-only value."""
+
+    def spectrum(self, wire: TensionString, cutoff_hz: float, young_pa: float, loss_per_s: float):
+        require(0 <= young_pa < np.inf and 0 <= loss_per_s < np.inf,
+                'Invalid flexural modulus or velocity loss')
+        base, drag = wire.spectrum(cutoff_hz)
+        k = pi*np.arange(1, len(base)+1)/wire.length_m
+        rigidity_mass_ratio = young_pa*wire.radius_m**2/(4*wire.density_kg_m3)
+        omega = np.sqrt(base**2+rigidity_mass_ratio*k**4)
+        kept = omega <= tau*cutoff_hz
+        require(kept.any(), 'No retained bending modes')
+        return omega[kept], drag[kept]+loss_per_s
+
+
 class BowTangent:
     """Force on the string and the negative of its derivative with slip speed."""
 
@@ -61,8 +76,8 @@ class ModalBow:
     def __init__(self, tangent: BowTangent):
         self.tangent = tangent
 
-    def motion(self, omega, damping, contact, drive: BowDrive, rate_hz: int, frames: int):
-        """Advance from rest. Each row gives displacement then velocity after the step."""
+    def motion(self, omega, damping, contact, drive: BowDrive, rate_hz: int, frames: int, *, initial=None):
+        """Advance from rest or a previous row of displacement followed by velocity."""
         integer(rate_hz, 1, 768000, 'bow clock')
         integer(frames, 1, 10000000, 'bow frames')
         w, decay, a = (np.asarray(x, float) for x in (omega, damping, contact))
@@ -75,7 +90,9 @@ class ModalBow:
         inverse = 1/(1+(.5*dt)**2*square)
         response = inverse*a
         mobility = a@response
-        q, v = np.zeros_like(w), np.zeros_like(w)
+        state = np.zeros(2*w.size) if initial is None else np.array(initial, dtype=float, copy=True)
+        require(state.shape == (2*w.size,) and np.isfinite(state).all(), 'Invalid modal state')
+        q, v = np.split(state, 2)
         history = np.empty((frames, 2*w.size))
         for row in history:
             force, slope = self.tangent.coefficients(drive, a@v-drive.speed_m_s)
@@ -92,10 +109,12 @@ class ModalBow:
 
 
 class BowUpdateConfig(Config):
+    def get_bow_material_class(self): return BowMaterial
     def get_bow_tangent_class(self): return BowTangent
     def get_modal_bow_class(self): return ModalBow
 
     def configure(self):
         super().configure()
+        self.register(BowMaterial, self.get_bow_material_class(), singleton=True)
         self.register(BowTangent, self.get_bow_tangent_class(), singleton=True)
         self.register(ModalBow, self.get_modal_bow_class(), singleton=True)

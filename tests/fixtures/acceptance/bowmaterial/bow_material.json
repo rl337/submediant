@@ -1,0 +1,28 @@
+{
+  "id": "taloneth_bow_material",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate string stiffness from damping after a bow stroke",
+  "description": "Taloneth is matching a bowed string whose high overtones sound sharp and fade quickly. Moving the bow changes which overtones are excited and can hide a mismatch in the string itself. He holds the bow position, speed and pressure steady, changes the wire stiffness and resistance to motion separately, then lifts the bow. Listening to the string alone and measuring how each vibration rings lets him decide whether to change the wire or the playing technique.",
+  "implementation": "BowMaterial extends the pinned TensionString spectrum with bending stiffness and linear drag. The injected ModalBow carries displacement and velocity through release. Fit oscillation frequencies and amplitude decay from eight free displacement traces at two clock rates.",
+  "control": "Compute independent continuous pinned wire poles for four material settings. Suppressing either the bending or damping term must fail while the unchanged wire remains a tension control.",
+  "validation": "Require pitch errors below 0.6 and 0.15 Hz at 192 and 384 kHz with at least threefold refinement, and decay errors below 0.01 per second. Stiffness must raise mode eight by over 15 Hz and move mode one by under 0.1 Hz with decay change below 0.01 per second. Added drag must increase decay by four per second within 0.01 and change pitch by under 0.06 Hz. Scope is a synthetic pinned wire with fixed background drag.",
+  "sources": ["src/submediant/bow_update.py"],
+  "steps": [
+    {
+      "do": "release_poles",
+      "with": {},
+      "expect": {
+        "coarse": {"lt": 0.6},
+        "fine": {"lt": 0.15},
+        "refinement": {"gte": 3},
+        "decay": {"lt": 0.01},
+        "fundamental": {"lt": 0.1},
+        "eighth": {"gt": 15},
+        "loss_error": {"lt": 0.01},
+        "loss_pitch": {"lt": 0.06},
+        "stiff_decay": {"lt": 0.01}
+      }
+    }
+  ]
+}
