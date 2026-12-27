@@ -217,6 +217,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **Batch 28.** [XA33](luthier2-jet-timing.md) recovered all twelve known delays. Ten of sixteen carrier fits reached a search limit on development attacks. XA36 will measure how reliably we can reject ambiguous estimates.
 
+**Batch 29.** [XA36](luthier2-jet-quality.md) retained 18 of 18 clear sweeps and rejected 90 of 90 adverse controls. All eight development attacks were too weak to qualify. XA37 must establish usable coverage before forecasts.
+
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
 **[Batch 15](luthier2-bore-waves.md).** XA26 used the grid convention to test known pulses. False return exceeded 0.005 Pa on a narrow pulse. Require RE32 before the next intact forecast.
@@ -1254,6 +1256,8 @@ Nicolas Brochec’s Python and Max studies, found through GitHub search. The Vä
 
 **Batch 26.** [IR66](luthier2-flute-loop.md) matched the notebook windows for a held 31-frame jet delay. Published unity gain overflowed during qualification. The frozen half-gain challenge leaves a stability question for XA35.
 
+**Batch 29.** [XA35](luthier2-loop-stability.md) matched attack growth and both failure clocks across 27 notebook trials. Eight unity-gain attacks produced nonfinite output. Finite attacks at lower gains only establish behavior through 100 ms.
+
 **Next check.** Move one isolated open branch 10 cm down a uniform bore at 343 m/s. Its first return to the input should arrive 0.583 ms later within one sample. Keep the second branch disconnected. Repeat with coincident taps as the zero-shift control.
 
 ### Flute_DigitalWaveguide
@@ -1320,7 +1324,9 @@ Gary Scavone's MATLAB toolkit at McGill compares frequency-domain transfer matri
 
 **[Batch 17](luthier2-hole-network.md).** REF04 checked the two versions independently. XA01 followed a moving junction at three lifts with fine-grid error below 0.027 Hz. XA04 found 5.17–5.50 Hz of broadening from the walls at matched gas absorption. P70a matched the directed end convention across three spacings within 5.15e−14 relative L2. P70b improved phase and minima against retuned independent holes but tied upper peak bins at 120 mm. The strict comparison failed.
 
-**Next check.** Compare interpolated peaks under frequency refinement. Use independent measured impedance to test physical accuracy of the exterior coupling.
+**Batch 29.** [XA32](luthier2-hole-sweeps.md) checked five-point peak interpolation against finer ACMT solves, including 95 mm hole separation. Keep that spacing out of future validation. Independent measurements are still needed to judge the physical interaction.
+
+**Next check.** Use independent measured impedance to test physical accuracy of the exterior coupling.
 
 ### ClarinetModelling
 

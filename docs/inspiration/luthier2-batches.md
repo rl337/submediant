@@ -344,6 +344,26 @@ Keep all retries on hold through ARCH01. Prioritize XA36 confidence,
 XA35 flute stability and XA32 finer hole spacing sweeps next. IR80
 still requires a reference with adjustable pickup clearance.
 
+## Batch 29 closeout
+
+Three measurement studies verified from `5cf6bce`. No retry ran and
+no forecast holdout was opened. Playback defaults are unchanged.
+
+* [XA36](luthier2-jet-quality.md) kept 18 clear sweeps with exact delays
+  and at most 6 Hz pitch error. It rejected all 90 ambiguous pairs and
+  all eight development attacks. XA37 now gates RE43 and RE44 on usable
+  coverage at both aims and ramps.
+* [XA35](luthier2-loop-stability.md) matched attack growth, overload
+  and failure frames in 27 notebook trials. Eight of nine unity-gain
+  outputs failed within 100 ms. All 18 lower-gain outputs stayed finite.
+* [XA32](luthier2-hole-sweeps.md) measured three peaks per spacing at
+  two grid resolutions against direct ACMT solves. The 95 mm spacing
+  served as validation here. Reserve 55 mm for the future RE42 comparison.
+
+53 checks remain open including ARCH01 and 20 deferred retries counting
+CORE15. For batch 30 prioritize XA37 timing coverage, XA27 brass spectra
+and XK31 hammer contact convergence. Keep retries behind ARCH01.
+
 ## After the outstanding experiments
 
 Run [ARCH01](luthier2-plan.md#object-model-and-body-review) before reopening
@@ -398,6 +418,7 @@ The first three batches set priorities for the next work. Later batches group sh
 | 26 | External wind and bow comparisons | NF14 | P85a IR66 IR67 | P86a IR86 | P88a IR88 |
 | 27 | Wind voices and frequency measurement | XA34 | IR43 | IR74 | IR75 |
 | 28 | Timing, drift and material controls | Replay and integration | XA33 | XK32 | XS24 |
+| 29 | Wind measurements | Replay and integration | XA36 | XA35 | XA32 |
 
 ## What each batch should establish
 
@@ -418,3 +439,4 @@ The first three batches set priorities for the next work. Later batches group sh
 * **26 · External wind and bow comparisons.** Freeze upstream observations before checking vent extrema, flute timing, oboe apex and bow friction.
 * **27 · Wind voices and frequency measurement.** Separate pipe memory, reed loss and output filtering. Bound peak and dip error on independent controls.
 * **28 · Timing, drift and material controls.** Measure timing ambiguity, apparent damping and material effects independently.
+* **29 · Wind measurements.** Distinguish usable timing from a best fit, numerical failure from loudness and peak resolution from physical accuracy.

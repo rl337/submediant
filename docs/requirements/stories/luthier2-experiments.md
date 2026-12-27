@@ -204,6 +204,17 @@ Only the flute study uses development traces. Forecast holdouts remain sealed.
 | [drift](../../../tests/fixtures/acceptance/drift) | [XK32](../../inspiration/luthier2-partial-drift.md) separates amplitude decay from a changing frequency |
 | [bowmaterial](../../../tests/fixtures/acceptance/bowmaterial) | [XS24](../../inspiration/luthier2-bow-material.md) separates bending stiffness and drag during release |
 
+The [batch 29 executable revision](https://github.com/rl337/submediant/tree/0985ad1543b0bb5e16c52ffd13d09135f85d0506/tests/fixtures/acceptance)
+adds three stages. Replay with `PYTHONPATH=src:tests python -m acceptance run`
+and the ID in the [guide](../../guides/luthier2-acceptance.md).
+These measurements leave all earlier verdicts intact.
+
+| Directory | Investigation and control |
+|---|---|
+| [jetquality](../../../tests/fixtures/acceptance/jetquality) | [XA36](../../inspiration/luthier2-jet-quality.md) checks which delay and pitch estimates survive ambiguity tests |
+| [jetgrowth](../../../tests/fixtures/acceptance/jetgrowth) | [XA35](../../inspiration/luthier2-loop-stability.md) compares attack growth, overload and numerical failure with the pinned notebook |
+| [holesweeps](../../../tests/fixtures/acceptance/holesweeps) | [XA32](../../inspiration/luthier2-hole-sweeps.md) bounds peak errors against finer complex impedance solves |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

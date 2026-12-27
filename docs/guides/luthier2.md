@@ -831,6 +831,26 @@ all three installed stories.
 Run `PYTHONPATH=src:tests python -m unittest test_jet_timing test_partial_drift test_bow_material`
 for focused checks.
 
+### Batch twenty-nine · flute timing, feedback and tone-hole peaks
+
+Reviewed modeling, DI, user story, acceptance and studio skills against
+[batch 29](../inspiration/luthier2-batches.md#batch-29-closeout).
+The existing workflow covers frozen controls and qualified external
+comparisons. Record the denominator when an estimator withholds results.
+A recorded numerical failure is useful evidence for an observer, while
+the renderer must still reject a failed trace. No new command, skill
+revision or playback default is needed.
+
+| Owner and source | Limits on replay |
+|---|---|
+| JetQualityConfig · Pajupilli 066976b4340e | [Timing confidence](../inspiration/luthier2-jet-quality.md) checks reserved sweeps separately from development attacks. A rejected estimate supplies no travel time for a forecast. |
+| FluteLoopConfig · Brochec d0fbe3c1f943 | [Stability](../inspiration/luthier2-loop-stability.md) tracks the first nonfinite sample. A finite prefix only establishes survival through the last measured frame. |
+| AcousticModelConfig · ACMT 122453847896 | [Peak resolution](../inspiration/luthier2-hole-sweeps.md) uses finer numerical solves as the reference. Agreement cannot establish the accuracy of the physical model. |
+
+Run `PYTHONPATH=src:tests python -m unittest test_jet_quality test_jet_growth test_hole_sweeps`
+for focused checks. Installed checks covered CLI discovery, comparison
+help, missing input rejection, fresh playback and all three new stories.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).
