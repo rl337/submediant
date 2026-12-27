@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_moving_grip",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate a traveling cymbal grip from a common release",
+  "description": "Taloneth is comparing a drummer sliding a hand over a ringing cymbal with a simple fade. A fade can match the remaining energy while leaving the wrong pitches audible. He checks which vibrations survive the moving grip after different strike widths and positions so he can decide when to keep the hand motion in the model.",
+  "implementation": "Average four radial shapes over tip, shoulder, brush and mallet footprints at the bell, bow and edge. Integrate local squared motion under a grip moving outward for 80 ms.",
+  "control": "Use continuous quadrature for signed amplitudes and fit a common release to the final modal energy of each strike. Exclude residual noise.",
+  "validation": "Require 12 cases with absolute amplitude error under 1e-6 and additional decay rates spanning over one per second. Keep the energy mismatch below 1e-10 relative while the common fade misses the final modal vector by over 1%.",
+  "sources": [
+    "src/submediant/cymbal_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "sweep_grip",
+      "with": {},
+      "expect": {
+        "cases": {
+          "eq": 12
+        },
+        "error": {
+          "lt": 1e-06
+        },
+        "loss_span": {
+          "gt": 1
+        },
+        "fixed_error": {
+          "gt": 0.01
+        },
+        "energy": {
+          "lt": 1e-10
+        }
+      }
+    }
+  ]
+}

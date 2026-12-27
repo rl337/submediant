@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_impact_clock",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Choose a clock for brief stylus, rim and felt impacts",
+  "description": "Taloneth is comparing the impacts that excite a cymbal rim, a record stylus and a felt hammer. A stylus can finish its collision in little more than an audio sample. Missing the force peak could make an integration error sound like a softer material. He checks how many internal steps each contact needs before trusting the resulting force.",
+  "implementation": "Launch each reduced mass at its specified speed against a stationary surface and integrate the unilateral contact at 2, 8, 32 and 128 steps per 48 kHz frame.",
+  "control": "Compare force peak, impulse and first separation with an adaptive integration. Keep the unresolved coarse peak as a control. The stylus experiment excludes the arm and tracking preload.",
+  "validation": "For all three impacts at the finest rate require relative impulse error below 1%, peak error below 2%, duration error at most two internal steps and no tension at any rate. Require at least one coarse peak miss above 2%.",
+  "sources": [
+    "src/submediant/cymbal_motion.py",
+    "src/submediant/felt_contact.py"
+  ],
+  "steps": [
+    {
+      "do": "resolve_impacts",
+      "with": {},
+      "expect": {
+        "laws": {
+          "eq": 3
+        },
+        "impulse": {
+          "lt": 0.01
+        },
+        "peak": {
+          "lt": 0.02
+        },
+        "duration": {
+          "lte": 2
+        },
+        "minimum": {
+          "gte": 0
+        },
+        "coarse": {
+          "gt": 0.02
+        }
+      }
+    }
+  ]
+}

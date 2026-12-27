@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_crash_pressure",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Preserve the changing balance of ring and wash during a choke",
+  "description": "Taloneth is matching a cymbal whose clear ringing tones and diffuse wash fade at different rates when a drummer grabs the edge. If he uses one pressure curve for both, the overall level can drop while too much wash remains. He checks a grip pressure held out of the initial comparison before accepting the two decay curves.",
+  "implementation": "Apply separate per-sample gains to the ringing and wash channels of an unchoked Los Platos crash. Compare signed samples during and after a 32-tick pressure pulse.",
+  "control": "Use the original standalone engine at pressures 0.2, 0.5 and 0.9, then test 0.76. Apply the modal gain to the wash as a negative control on the held pressure. Compare before final mixing.",
+  "validation": "Require four pressure cases and worst relative channel errors below 0.2%. Using the modal gain alone must miss the held wash by over 5%.",
+  "sources": [
+    "src/submediant/cymbal_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "pressure_choke",
+      "with": {},
+      "expect": {
+        "pressures": {
+          "eq": 4
+        },
+        "modal": {
+          "lt": 0.002
+        },
+        "wash": {
+          "lt": 0.002
+        },
+        "shared": {
+          "gt": 0.05
+        }
+      }
+    }
+  ]
+}

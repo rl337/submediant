@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_seat_arc",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Track how the hi-hat opens after a tilted landing",
+  "description": "Taloneth is modeling a drummer closing and reopening the hi-hat with the foot alone. A tilted seat brings one rim into contact before the other side. Air escaping between the plates can change the force at the foot without changing which parts touch on the same prescribed path. He needs to distinguish those effects before adjusting the pedal response.",
+  "implementation": "Move the upper rim at 0.13 m/s in both directions. At 1024 points around the edge measure the touching fraction and integrate the signed force during opening.",
+  "control": "Compare the contact arc with circular geometry and the opening impulse with 16384 sectors. Remove wobble and squeeze pressure separately while retaining the center trajectory.",
+  "validation": "Keep arc error below 0.003 of circumference and relative impulse error below 0.1%. Removing wobble must change the arc by over 0.05 at some point. Removing air must preserve the arc and change impulse by over 1%.",
+  "sources": [
+    "src/submediant/cymbal_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "tilt_rims",
+      "with": {},
+      "expect": {
+        "arc_error": {
+          "lt": 0.003
+        },
+        "impulse_error": {
+          "lt": 0.001
+        },
+        "wobble": {
+          "gt": 0.05
+        },
+        "dry_arc": {
+          "eq": 0
+        },
+        "squeeze": {
+          "gt": 0.01
+        }
+      }
+    }
+  ]
+}
