@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_rank_attack",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Time the puff before a pipe settles",
+  "description": "Taloneth is voicing an organ whose first puff of air should lead naturally into a steady note. A fixed noise burst can sound convincing when the valve opens at one speed and arrive too early or too late when the player changes touch. He tests quick and slow pressure rises on both a flue and a reed pipe to decide whether the puff needs to follow the wind.",
+  "implementation": "Use PipeAttack to lag the pressure feed and recover the first noise sample relative to pitch entering a one percent band. Fix the added burst at the forty millisecond calibration onset.",
+  "control": "Compare with the analytical pressure convolution. Keep the tone path unchanged when substituting the added burst.",
+  "validation": "At 24 kHz require calibration within one sample and pressure-driven lead error below two samples. The fixed burst must miss by over 2 ms on each held 15 and 85 ms rise for both simulated pipe types.",
+  "sources": [
+    "src/submediant/pipe_ranks.py"
+  ],
+  "steps": [
+    {
+      "do": "rank_attack",
+      "with": {},
+      "expect": {
+        "driven_frames": {
+          "lt": 2
+        },
+        "calibration_frames": {
+          "lt": 1
+        },
+        "flue_ms": {
+          "gt": 2
+        },
+        "reed_ms": {
+          "gt": 2
+        }
+      }
+    }
+  ]
+}

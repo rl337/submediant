@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_chimney_pitch",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Hear a chimney change color at matched tuning",
+  "description": "Taloneth wants to replace a stopped organ pipe with one that has a narrow opening in its cap. The opening can change the note itself, which would obscure the reason for any change in tone color. He adjusts the body length to restore the original pitch and checks whether the upper resonances still move enough to distinguish the pipes.",
+  "implementation": "Tune the injected ChimneyModes solver to 172 Hz at zero, two, eight and twenty percent chimney area. Compare the first three lossless modes.",
+  "control": "Find independent pressure and volume-flow determinant zeros. With the opening closed the modes must follow the odd series.",
+  "validation": "Require frequency and closed-limit errors below 1e-6 Hz. Both upper modes must shift by over 5 Hz for each positive area.",
+  "sources": [
+    "src/submediant/pipe_ranks.py"
+  ],
+  "steps": [
+    {
+      "do": "chimney_match",
+      "with": {},
+      "expect": {
+        "frequency_error": {
+          "lt": 1e-06
+        },
+        "upper_change": {
+          "gt": 5
+        },
+        "closed_error": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}

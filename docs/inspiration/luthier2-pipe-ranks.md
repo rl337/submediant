@@ -37,3 +37,63 @@ for the pinned PMS edge noise and Pajupilli flue, reed and chest mechanisms.
   tuning uses equal temperament from 32.70319566 Hz at terminal 1.
   Suppressing low foldback must miss the pitch by over 40%. No
   assertion of absolute gain, taper, percussion, leakage or attack.
+
+## Results
+
+[Control revision](https://github.com/rl337/submediant/tree/2fd2eb6470c68c524f86e6b0628f2626c6a09a5c/scripts/ranks)
+holds the original collectors. Replay all comparisons from the saved
+observations with `PYTHONPATH=src:tests python -m unittest test_pipe_ranks`.
+The reduced models have no empirical calibration or human timing uncertainty
+estimate. These tests qualify specific observables for offline use.
+
+* **XA11 verified.** The calibration gave identical first noise frames.
+  At 15 and 85 ms the ideal noise starts were 3.595 and 11.434 ms
+  for the flue, 7.190 and 22.867 ms for the reed. The fixed burst began
+  at 6.676 or 13.352 ms before sampling. Minimum held lead errors for
+  fixed timing were 3.09 and 6.14 ms respectively. Time-stepping
+  pressure under a linear feed reduced the worst lead error to 0.779
+  frames or less. These are logged pitch and separated noise channels.
+* **XA12 verified.** The odd series started at 172, 516 and 860 Hz.
+  At fixed fundamental, modes two and three fell to 489.34 and 811.77,
+  430.49 and 702.95, then 375.69 and 594.55 Hz. Maximum error against
+  independent roots was below 1.5e-10 Hz. During control construction
+  a fixed bracket included two roots at .2 opening and integer sampling
+  missed an exact zero. The frozen control scans half-integer endpoints
+  and keeps the first three roots before any candidate comparison.
+* **P04d verified.** Opening the hole reduced normalized input reactance
+  from .901 to .426. Extending the tract from 13 to 16 cm raised it
+  from .514 to .662. Lip displacement added .2 L/s to 1 L/s. Doubling
+  clearance from 50 µm doubled slot area from 1.1 mm². Sharing the chest
+  dropped pressure 9.502 Pa at 10 ms. Alternating ±150 µs around 5 ms
+  raised period spread from zero to .03. Reference scales were unit
+  normalized load, 1 L/s, 1.1 mm², 10 Pa and unit period variation.
+  No unrelated row changed. Maximum scaled error was below 1.4e-10.
+* **IR26 verified.** Both keys reached terminal 13, the measured peak
+  was 65 Hz at 1 Hz resolution in all cases and gain was 1 or .625.
+  Relative to each key at full drawbar, the native and reference RMS
+  ratios differed by less than 1.64e-8. Without foldback the ideal
+  peak missed by 49.7%. Native equal temperament does not reproduce
+  the difference in full RMS (.02190 versus .01562) due to key-dependent
+  rendering. The comparison is restricted to routing and relative gain.
+
+## Direct engine reproduction
+
+Use [setBfree tonegen](https://github.com/pantherb/setBfree/blob/39a2106444ed253912ccae10ee0e2ec1476f5863/src/tonegen.c#L623-L690)
+under its GPL v2 or later terms. No upstream source or binary is included.
+The GitHub tar.gz SHA-256 was
+`16181e7c4fd8902be4d90b50a0612308d9c74fd5ec95956930f476af6d9bc1d3`.
+With the archived host and collector in a private build directory, set
+`s` to the extracted repository root and run on little-endian Linux.
+
+```sh
+gcc -O2 -ffunction-sections -fdata-sections -Wl,--gc-sections \
+  -I$s/src -I$s/b_overdrive -I$s/b_whirl -I$s/b_reverb \
+  wheel_host.c $s/src/vibrato.c -lm -o host
+python capture.py
+```
+
+The host uses the live tone generator at 48 kHz with seed 11, no MIDI
+callbacks, default variant and one manual bus. No effects or recordings
+are used. Two fresh processes agreed byte-for-byte per setting. The
+[fixture](../../tests/fixtures/ranks/upper_manual.json) records terminal,
+gain, peak, RMS and SHA-256 of the float32 fragments for each run.

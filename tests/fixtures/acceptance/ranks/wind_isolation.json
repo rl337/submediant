@@ -1,0 +1,32 @@
+{
+  "id": "taloneth_wind_isolation",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate wind adjustments before combining them",
+  "description": "Taloneth is preparing a set of wind and voice models. A pressure change can come from a hole, a moving lip, the player\u2019s throat, the gap beside a reed or another stop drawing air. A singer can also vary the time between cycles. He changes one setting at a time on separate test instruments so that later he can tell a deliberate interaction from a control accidentally changing another measurement.",
+  "implementation": "Measure normalized branch and tract impedances, displaced lip flow, tongue area, shared chest pressure and cycle duration spread with injected wind and motion services.",
+  "control": "Check each result against independent parallel loads, constant motion, rectangular clearance, adaptive circuit integration and alternating cycle lengths.",
+  "validation": "Each intended change must exceed 1% of its reference scale. Bound unrelated changes below 1e-9 and numerical error below 1e-6 on those scales. Independent probes establish control isolation only.",
+  "sources": [
+    "src/submediant/pipe_ranks.py",
+    "src/submediant/wind_acoustics.py",
+    "src/submediant/air_supply.py"
+  ],
+  "steps": [
+    {
+      "do": "isolate_wind",
+      "with": {},
+      "expect": {
+        "intended": {
+          "gt": 0.01
+        },
+        "unintended": {
+          "lt": 1e-09
+        },
+        "error": {
+          "lt": 1e-06
+        }
+      }
+    }
+  ]
+}
