@@ -44,3 +44,22 @@ every designated case. Use no fitted envelopes or recordings.
   retained indices against independent 256 and 512 per-axis sweeps,
   relative frequency error below 1e-10, pure-case scaling within
   1e-10 of 1/√2 or 2 and more modes at the higher rate.
+
+### P50a control qualification, before candidate code
+
+The first reference extent was insufficient in the 2 mm tension-only
+case at 24 kHz. Index 256 still passes the cutoff. Truncating there
+retains 50,098 modes versus 52,504 at both 512 and 1024. The maximum
+indices are (289, 231) on separate axes. Preserve the comparison on
+the original 256 square and require exactly 2,406 additional modes
+in this case alone. Require identical complete sets at 512 and 1024
+and compare the full candidate to both. No tolerance changes.
+
+### Other reference readings
+
+Adaptive DOP853 upward crossings at 10 and 12 g respectively give
+2.23734 and 2.28481 cents of fall on the light strike with stretching,
+75.67302 and 77.83314 cents on the strong strike and less than 1e-8
+cent in linear controls. The (2,4) dry stencil predicts 442.20751,
+447.18521 and 448.37275 Hz at successive resolutions. The integrated
+pitch target reaches 17.6045 cycles at the turn, away from zero phase.
