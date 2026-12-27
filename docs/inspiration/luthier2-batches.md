@@ -364,6 +364,26 @@ no forecast holdout was opened. Playback defaults are unchanged.
 CORE15. For batch 30 prioritize XA37 timing coverage, XA27 brass spectra
 and XK31 hammer contact convergence. Keep retries behind ARCH01.
 
+## Batch 30 closeout
+
+Twelve investigations started at `367c907`. Five closed, including two
+refutations. Seven need more evidence. Seven new executable stories
+cover measurements, including the negative and partial results.
+
+| Outcome | Investigations and decision |
+|---|---|
+| Verified | [XA27](luthier2-brass-color.md) isolated bell and diode coloration across drives. |
+| Verified | [XK31 and REF22](luthier2-piano-ports.md) separated patch width from prescribed force and microphone filtering from bridge motion. No coupled strike or transfer retry. |
+| Refuted | [XA30](luthier2-branch-map.md) found sustained pairs only for reeds. RE51 must establish competing lip registers before RE40. |
+| Refuted | [XA37](luthier2-jet-search.md) found no usable development timing. RE52 gates both forecast retries. |
+| Open | [REF21](luthier2-bow-speed.md) ruled out the fixed pressure knob as a load control. [XA31](luthier2-blade-area.md) still needs matched blade and flow measurements. |
+| Open | [REF07](luthier2-double-probes.md) needs synchronized double-reed data. [REF03 and REF08](luthier2-brass-primary.md) need the remaining primary equations, calibrated files and permissions. |
+| Open | [REF19 and P81a](luthier2-piano-sources.md) need primary texts and verified rights, channels and alignment. |
+
+50 items remain open. Of these, 27 precede the architecture review,
+one is ARCH01 itself and 22 are deferred retries including CORE15.
+No previous verdict changed. Keep all retries behind ARCH01.
+
 ## After the outstanding experiments
 
 Run [ARCH01](luthier2-plan.md#object-model-and-body-review) before reopening
@@ -419,6 +439,7 @@ The first three batches set priorities for the next work. Later batches group sh
 | 27 | Wind voices and frequency measurement | XA34 | IR43 | IR74 | IR75 |
 | 28 | Timing, drift and material controls | Replay and integration | XA33 | XK32 | XS24 |
 | 29 | Wind measurements | Replay and integration | XA36 | XA35 | XA32 |
+| 30 | Controls and reference qualification | REF21 and integration | XA37 XA30 XA31 REF07 | XK31 REF22 REF19 P81a | XA27 REF03 REF08 |
 
 ## What each batch should establish
 
@@ -440,3 +461,4 @@ The first three batches set priorities for the next work. Later batches group sh
 * **27 · Wind voices and frequency measurement.** Separate pipe memory, reed loss and output filtering. Bound peak and dip error on independent controls.
 * **28 · Timing, drift and material controls.** Measure timing ambiguity, apparent damping and material effects independently.
 * **29 · Wind measurements.** Distinguish usable timing from a best fit, numerical failure from loudness and peak resolution from physical accuracy.
+* **30 · Controls and reference qualification.** Separate control inputs from measured responses. Trace data rights and calibration to primary records.

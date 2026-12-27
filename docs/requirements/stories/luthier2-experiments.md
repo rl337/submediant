@@ -215,6 +215,21 @@ These measurements leave all earlier verdicts intact.
 | [jetgrowth](../../../tests/fixtures/acceptance/jetgrowth) | [XA35](../../inspiration/luthier2-loop-stability.md) compares attack growth, overload and numerical failure with the pinned notebook |
 | [holesweeps](../../../tests/fixtures/acceptance/holesweeps) | [XA32](../../inspiration/luthier2-hole-sweeps.md) bounds peak errors against finer complex impedance solves |
 
+The [batch 30 executable revision](https://github.com/rl337/submediant/tree/f41bd9001ec812991b69f9ba2ff0d1725fae30ee/tests/fixtures/acceptance)
+adds seven stages. Replay with `PYTHONPATH=src:tests python -m acceptance run`
+and the ID in the [guide](../../guides/luthier2-acceptance.md).
+Successful replay includes detecting confounds and reproducing negative
+results. No earlier comparison was retried.
+
+| Directory | Investigation and control |
+|---|---|
+| [jetsearch](../../../tests/fixtures/acceptance/jetsearch) | [XA37](../../inspiration/luthier2-jet-search.md) scores three timing alternatives with the same ambiguity safeguards |
+| [branches](../../../tests/fixtures/acceptance/branches) | [XA30](../../inspiration/luthier2-branch-map.md) excludes decay and dominant harmonics before counting register pairs |
+| [bladeflow](../../../tests/fixtures/acceptance/bladeflow) | [XA31](../../inspiration/luthier2-blade-area.md) recovers synthetic gap and area independently |
+| [brasscolor](../../../tests/fixtures/acceptance/brasscolor) | [XA27](../../inspiration/luthier2-brass-color.md) isolates bell and diode paths at fixed input |
+| [pianoports](../../../tests/fixtures/acceptance/pianoports) | [XK31 and REF22](../../inspiration/luthier2-piano-ports.md) use separate stories for prescribed force and synchronized receiver measurements |
+| [bowspeed](../../../tests/fixtures/acceptance/bowspeed) | [REF21](../../inspiration/luthier2-bow-speed.md) detects the change in contact load at fixed pressure settings |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.

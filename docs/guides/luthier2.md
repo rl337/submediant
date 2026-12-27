@@ -851,6 +851,30 @@ Run `PYTHONPATH=src:tests python -m unittest test_jet_quality test_jet_growth te
 for focused checks. Installed checks covered CLI discovery, comparison
 help, missing input rejection, fresh playback and all three new stories.
 
+### Batch thirty · independent controls and reference qualification
+
+Reviewed the modeling, DI, user story, acceptance and studio skills
+against [batch 30](../inspiration/luthier2-batches.md#batch-30-closeout).
+The existing instructions cover frozen inputs, separate evidence for
+control and response, and partial access. No workflow revision needed.
+In a control study, measure the physical variable at the point of use.
+A pressure setting can remain unchanged even as normal load doubles.
+In a source review, distinguish a file reader's assumptions from the
+instrument maker's or laboratory's calibration records.
+
+| Owner and source | Replay limit |
+|---|---|
+| JetQualityConfig · Pajupilli 066976b4340e | [Timing alternatives](../inspiration/luthier2-jet-search.md) report rejected readings and leave forecasts sealed. |
+| RegisterTracksConfig and ReedMotionConfig · Trombolese and two-mode reed | [Sustained branches](../inspiration/luthier2-branch-map.md) start at rest. No switch count follows from a pair. |
+| ReedMotionConfig · 5aola 77c634017adb | [Blade area](../inspiration/luthier2-blade-area.md) checks synthetic observations only. |
+| BrassColorConfig · Brazz 5c122f1f166f | [Digital responses](../inspiration/luthier2-brass-color.md) use isolated inputs, with no full loop claim. |
+| PianoPortsConfig · native force and Resonant Grand 1f0ba8f7daed | [Wire and board](../inspiration/luthier2-piano-ports.md) distinguish prescribed loading from coupled contact, and microphone transfer from key-dependent motion. |
+| BowReturnConfig · PMS e788369a3627 | [Travel](../inspiration/luthier2-bow-speed.md) compares simultaneous means in engine units. The shared physical speed axis remains open. |
+
+Run `PYTHONPATH=src:tests python -m unittest test_jet_search test_branch_map test_blade_area test_brass_color test_piano_ports test_bow_isolation`.
+Installed checks covered CLI discovery, comparison help, missing inputs,
+fresh playback and all seven stories. Playback defaults are unchanged.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).
