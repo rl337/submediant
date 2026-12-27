@@ -33,7 +33,7 @@ from submediant.flute_boundary import BoundaryConfig
 from submediant.filter_transfer import FilterTransferConfig
 from submediant.reference_outlet import OutletConfig
 from submediant.reference_provenance import ProvenanceConfig
-from submediant.jet_timing import JetTimingConfig
+from submediant.jet_quality import JetQualityConfig
 from submediant.modal_ports import ModalPortsConfig
 from submediant.spectral_distance import SpectralDistanceConfig
 from submediant.circuit_response import CircuitConfig
@@ -145,6 +145,9 @@ from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
 from .jettiming import JettimingActions
+from .holesweeps import HolesweepsActions
+from .jetgrowth import JetgrowthActions
+from .jetquality import JetqualityActions
 from .bowmaterial import BowmaterialActions
 from .drift import DriftActions
 from .staples import StaplesActions
@@ -212,7 +215,7 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        PluckConfig, ResponseConfig, TimbreAnalysisConfig, ShearConfig,
                        ReedPortsConfig, TransferConfig, LimbMotionConfig,
                        BoundaryConfig, FilterTransferConfig, OutletConfig, ProvenanceConfig,
-                       JetTimingConfig,
+                       JetQualityConfig,
                        ModalPortsConfig,
                        SpectralDistanceConfig,
                        CircuitConfig,
@@ -330,6 +333,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
     def get_jettiming_actions_class(self): return JettimingActions
+    def get_holesweeps_actions_class(self): return HolesweepsActions
+    def get_jetgrowth_actions_class(self): return JetgrowthActions
+    def get_jetquality_actions_class(self): return JetqualityActions
     def get_bowmaterial_actions_class(self): return BowmaterialActions
     def get_drift_actions_class(self): return DriftActions
     def get_staples_actions_class(self): return StaplesActions
@@ -467,6 +473,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
         self.register(JettimingActions, self.get_jettiming_actions_class(), singleton=True)
+        self.register(HolesweepsActions, self.get_holesweeps_actions_class(), singleton=True)
+        self.register(JetgrowthActions, self.get_jetgrowth_actions_class(), singleton=True)
+        self.register(JetqualityActions, self.get_jetquality_actions_class(), singleton=True)
         self.register(BowmaterialActions, self.get_bowmaterial_actions_class(), singleton=True)
         self.register(DriftActions, self.get_drift_actions_class(), singleton=True)
         self.register(StaplesActions, self.get_staples_actions_class(), singleton=True)

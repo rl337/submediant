@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 466 stages. New claims account for 194 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 469 stages. New claims account for 197 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -4388,6 +4388,26 @@ Require first peaks within two bins and the coupled result within 1e-7 rad, 1 Hz
 
 **Control** — Use the ACMT reference with the 70 mm pair held out. A win needs a strict reduction in all three upper-band errors against the retuned control.
 
+## Resolve small pitch shifts when two open holes share the surrounding air
+
+Taloneth · [`taloneth_exterior_grid`](../../tests/fixtures/acceptance/holesweeps/exterior_grid.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is testing how a wind instrument design tool should measure the frequencies at which its tube resonates. Sound leaving one open hole affects the air at the next hole. A small change in their separation can shift the frequency of strongest response between two sampled frequencies. If he reports only the louder sample, he could tell a builder that two designs tune alike even when their peaks differ. He estimates the peak from nearby samples and checks it against much finer calculations, including a hole separation he kept aside. The largest discrepancy tells him how small a tuning change this measurement can hope to distinguish.
+
+### Implementation
+
+Use the injected ResonancePeaks to compare a five-point inverse-power quartic, a three-point inverse-power quadratic and the peak bin. Check the first low and first two upper peaks with 0.25 and 0.125 Hz grids for each gap in millimeters.
+
+[`wind_valve.py`](../../src/submediant/wind_valve.py)
+
+### Validation
+
+Per gap and grid add one reference step to each fitted absolute error. Require the worst adjusted error below 0.001 Hz, below one tenth of the worst raw bin error and at most 0.00005 Hz above the worst adjusted quadratic error. Applies only to the smooth isolated peaks on these simulated tubes.
+
+**Control** — Independent ACMT complex solves bracket each maximum with neighbors 1/65536 Hz away. Substituting the sample bin must lose the accuracy advantage. The 95 mm geometry was reserved until the estimator was frozen.
+
 ## Compare soft and hard mallets on a flexible bar
 
 Taloneth · [`taloneth_moving_mallet`](../../tests/fixtures/acceptance/impact/moving_mallet.json) · [HIT02 — Change the hardness of a mallet](../inspiration/luthier2-mallet.md) · `luthier2_mallet`
@@ -4547,6 +4567,46 @@ Use FeedbackMeter on six synchronized 48-frame windows at 48 kHz from Pajupilli 
 Require 10% onset median absolute error at most 96 frames, over two frames better than output and lower than lag, net pressure and both jet forecasts. Limit combined 5% and 20% median loss to two frames against output. Beat unchanged and rotated at both aims on both grids. Preserve the refutation because lag and net pressure win everywhere. Check all failures, medians in tenths of a microsecond and signed errors rounded to microseconds. Simulated dry onsets alone cannot establish player timing.
 
 **Control** — Verify direct projections within 1e−10 in Pa and m/s and phase and scaled growth within 1e−8, positive margins and disjoint training seeds and ramps. Keep net pressure forecasts separate. Baseline order is output, matched output, previous lag, unchanged ramp forecast, broadband jet and modal jet. Insert rotated and paired return trials immediately after unchanged for final scores.
+
+## Locate runaway feedback in a flute attack
+
+Taloneth · [`taloneth_jet_growth`](../../tests/fixtures/acceptance/jetgrowth/jet_growth.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding which settings to use when comparing simulated flutes. Some of the sound in a flute returns through the tube and changes how the player’s air jet vibrates. If the simulation feeds back too much of that sound, a promising attack can grow until the computer can no longer represent it. A failed render alone gives him no way to tell when that happens. He varies the strength and travel time of the feedback, repeats each attack with different breath noise and compares how quickly it grows and when the output breaks down. That lets him separate a loud but finite attack from a setting that would spoil the comparison.
+
+### Implementation
+
+Inject ReflectedJet and measure the finite output prefix for each voice gain, jet delay and noise seed. Compare the two attack windows and both event clocks with raw observations from Brochec’s notebook. Normal rendering still rejects a truncated prefix.
+
+[`flute_loop.py`](../../src/submediant/flute_loop.py)
+
+### Validation
+
+For each gain require nine comparisons, growth error below 1e-6 dB, exact first absolute output above one and exact first nonfinite frame within 4410 frames at 44100 Hz. Require eight failed unity runs and none at the lower gains. A complete trace makes no longer-term stability claim.
+
+**Control** — Hold the voice gain at half for each failed reference run and count missed failures. An injected provider that ignores the requested gain must fail this stage.
+
+## Decide when to withhold a flute travel estimate
+
+Taloneth · [`taloneth_jet_quality`](../../tests/fixtures/acceptance/jetquality/jet_quality.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is trying to time the first puff of air in a flute model. He can compare a disturbance in the jet with the pressure returning through the tube, but repeated waves can match at several delays and noise can hide the pitch. Using the strongest match blindly could make him move the attack in the wrong direction. He checks whether he can keep reliable delays on noisy pitch sweeps while setting ambiguous ones aside. He then counts how often the same checks leave him a usable reading for each jet aim and pressure rise time on practice attacks.
+
+### Implementation
+
+JetQuality uses the injected JetTiming search and measures separation from rival lag and frequency fits. Apply fixed margins and bound checks to reserved synthetic signals and eight development prefixes from Pajupilli. Preserve each original estimate for inspection.
+
+[`jet_quality.py`](../../src/submediant/jet_quality.py) · [`jet_timing.py`](../../src/submediant/jet_timing.py)
+
+### Validation
+
+Keep all 18 clear cases with zero frames of lag error and less than 20 Hz midpoint error. Reject all 90 adverse cases. Preserve all 116 baseline lags, correlations to nine decimals and frequency choices. Each of the four development groups must have zero accepted readings out of two. No physical delay or forecast accuracy is assumed.
+
+**Control** — Analytic sweeps prescribe delays and midpoint pitches. Weak, periodic, two-tone, delay-bound and out-of-band pairs must each trigger the corresponding warning. An injected observer reporting everything must fail.
 
 ## Check whether a flute pressure lead really measures travel
 

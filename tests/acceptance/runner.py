@@ -122,6 +122,9 @@ from . import bending
 from .bending import BendingActions
 from . import headwaves
 from . import jettiming
+from . import holesweeps
+from . import jetgrowth
+from . import jetquality
 from . import bowmaterial
 from . import drift
 from . import staples
@@ -142,6 +145,9 @@ from . import grains
 from . import carriers
 from .headwaves import HeadwavesActions
 from .jettiming import JettimingActions
+from .holesweeps import HolesweepsActions
+from .jetgrowth import JetgrowthActions
+from .jetquality import JetqualityActions
 from .bowmaterial import BowmaterialActions
 from .drift import DriftActions
 from .staples import StaplesActions
@@ -283,6 +289,9 @@ class Runner:
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
                  jettiming_actions: JettimingActions,
+                 holesweeps_actions: HolesweepsActions,
+                 jetgrowth_actions: JetgrowthActions,
+                 jetquality_actions: JetqualityActions,
                  bowmaterial_actions: BowmaterialActions,
                  drift_actions: DriftActions,
                  staples_actions: StaplesActions,
@@ -390,6 +399,9 @@ class Runner:
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
                         (jettiming_actions, jettiming.OBSERVATIONS),
+                        (holesweeps_actions, holesweeps.OBSERVATIONS),
+                        (jetgrowth_actions, jetgrowth.OBSERVATIONS),
+                        (jetquality_actions, jetquality.OBSERVATIONS),
                         (bowmaterial_actions, bowmaterial.OBSERVATIONS),
                         (drift_actions, drift.OBSERVATIONS),
                         (staples_actions, staples.OBSERVATIONS),
