@@ -82,13 +82,52 @@ class NormalizedImpedance:
         return rows
 
 
+@dataclass(frozen=True)
+class ProbePlane:
+    """Three standards and pressure ratios at one frequency and reference plane."""
+    ratios: tuple[complex, complex, complex]
+    loads_pa_s_m3: tuple[complex, complex, complex]
+
+    def impedance(self, ratio: complex) -> complex:
+        """Invert the ratio of two linear pressure readings by cross-ratio invariance."""
+        x, y, z = self.ratios
+        a, b, c = self.loads_pa_s_m3
+        # Keep both terms homogeneous so the third standard remains measurable.
+        left = (ratio-x)*(y-z)*(b-a)
+        right = (ratio-z)*(y-x)*(b-c)
+        scale = max(abs(left), abs(right))
+        require(isfinite(abs(ratio)) and isfinite(scale) and abs(left-right) > 1e-12*scale,
+                'Unresolved impedance pole')
+        value = (left*c-right*a)/(left-right)
+        require(isfinite(abs(value)), 'Nonfinite impedance')
+        return value
+
+
+class ProbeCalibration:
+    """Calibrate a linear probe from three distinct loads in Pa s/m³."""
+
+    def fit(self, ratios, loads_pa_s_m3) -> ProbePlane:
+        def standards(values):
+            points = tuple(map(complex, values))
+            require(len(points) == 3 and all(isfinite(abs(p)) for p in points),
+                    'Expected three finite standards')
+            limit = 1e-10*max(map(abs, points))
+            require(all(abs(p-q) > limit for p, q in zip(points, points[1:]+points[:1])),
+                    'Unresolved calibration standards')
+            return points
+
+        return ProbePlane(standards(ratios), standards(loads_pa_s_m3))
+
+
 class BoreGeometryConfig(Config):
+    def get_probe_calibration_class(self): return ProbeCalibration
     def get_exponential_bore_class(self): return ExponentialBore
     def get_aperture_load_class(self): return ApertureLoad
     def get_normalized_impedance_class(self): return NormalizedImpedance
 
     def configure(self):
         super().configure()
+        self.register(ProbeCalibration, self.get_probe_calibration_class(), singleton=True)
         self.register(ExponentialBore, self.get_exponential_bore_class(), singleton=True)
         self.register(ApertureLoad, self.get_aperture_load_class(), singleton=True)
         self.register(NormalizedImpedance, self.get_normalized_impedance_class(), singleton=True)
