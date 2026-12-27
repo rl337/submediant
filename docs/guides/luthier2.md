@@ -668,6 +668,26 @@ missing-input rejection, all 14 installed stories and fresh playback.
 Use test_bow_recovery, test_bow_return, test_bow_spatial and
 test_cello_motion for adverse provider and boundary checks.
 
+### Batch twenty-one · loading and coupled strings
+
+Reviewed modeling, DI, user story, acceptance test and studio guidance
+against [batch 21](../inspiration/luthier2-batches.md#batch-21-closeout).
+The existing workflow covers independent numerical controls, pinned hosts,
+scope corrections and injected alternatives. Skills remain unchanged.
+Checked installed `luthier list --json` and `luthier compare --help`,
+missing-input rejection, all 16 new installed stories and fresh playback.
+These offline probes leave playback defaults and public commands unchanged.
+
+| Owner | Evaluation guidance |
+|---|---|
+| BridgeLoadingConfig | [Loading and mute](../inspiration/luthier2-bridge-loading.md) require both pole frequencies and damping. Separate observation gain from the bank activity clock. |
+| LoopPhaseConfig | [Loop tuning](../inspiration/luthier2-loop-phase.md) needs measured partial stretch after pitch correction and complete round-trip attenuation for decay. |
+| CourseMotionConfig | [Course motion](../inspiration/luthier2-course-motion.md) separates retuning work from contact, initial cancellation from beating and each string's bridge state. |
+| StringFeedbackConfig | [Feedback](../inspiration/luthier2-string-feedback.md) requires a matched-level output control. Count protective resets independently of hysteresis and vary integration step independently of drive phase. |
+
+Use test_bridge_loading, test_loop_phase, test_course_motion and
+test_string_feedback to check adverse substitutions.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

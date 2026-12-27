@@ -37,6 +37,8 @@ Component-based simulation by Jeffrey Emanuel. The existing summary describes un
 
 **[Batch 20](luthier2-bow-recovery.md).** REF10 found separate transcriptions for bow-hair properties and rosin heat transport. Confirm the primary sources and uncertainty before use as measured targets.
 
+**[Batch 21](luthier2-bridge-loading.md).** P01a tested the idle receiver concept independently. Raising its damping changed donor velocity by 81.32% over three frequencies. Detachment recovered the isolated response. No upstream implementation used.
+
 ### Resonant Grand
 
 [Repository](https://github.com/cyrcule/ResonantGand/tree/1f0ba8f7daed7e1bf708101642479e5c3047859d) · [Source](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/src/board.cpp#L183)
@@ -137,6 +139,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **[Batch 20](luthier2-bow-return.md).** P03a confirmed both end returns. XS12 reduced summed reversal error from 12.25 to 1.25 ticks with delayed torsion. [XS11](luthier2-bow-recovery.md) isolated lift diffusion. [XS14 and XS15](luthier2-cello-motion.md) found no qualifying wolf bursts with a saturating drive but measured transmission past a compliant stop. The two PMS page ranges for Mansour remain unverified.
 
+**[Batch 21](luthier2-course-motion.md).** XS16–18 separated harp retuning work, paired release timing and transfer beyond the bridge. [XS19–20](luthier2-string-feedback.md) found enhanced decay at a tuned head and a different trajectory for in-loop grazing at matched output level. [XS08](luthier2-bridge-loading.md) located the pitch split missed by scalar bridge loss. These are controlled models.
+
 ### Pajupilli
 
 [Repository](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) · [Source](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1407)
@@ -211,6 +215,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **[Batch 20](luthier2-bow-spatial.md).** XS13 found lift and recontact timing changes at both tilt rates and residual load after leveling. This is a two-support stick comparison, without individual hair shear.
 
+**[Batch 21](luthier2-course-motion.md).** XS16 matched intermittent fork contact to two joined analytic arcs. Disengaging the disc silenced its reaction without removing retune work. Redistribution among upper modes remains outside this test.
+
 ### DustyTable
 
 [Repository](https://github.com/aike/DustyTable/tree/95db756f1563b50ee120641cd7686458130ffbd2) · [Source](https://github.com/aike/DustyTable/blob/95db756f1563b50ee120641cd7686458130ffbd2/Source/dsp/VinylEngine.cpp#L69)
@@ -249,6 +255,8 @@ Cook and Scavone’s Synthesis ToolKit provides compact waveguide, modal and mes
 **Next check.** Split the propagation delay at the bow. Also inspect [replucking](https://github.com/thestk/stk/blob/6aacd357d76250bb7da2b1ddf675651828784bbc/src/StifKarp.cpp#L135) for retained wave state before a second attack.
 
 **[Batch 20](luthier2-bow-return.md).** IR29 used the STK settings as a control. A shared bow law alone did not transfer the controller mapping and loop settings to violino.
+
+**[Batch 21](luthier2-loop-phase.md).** XS21 and P06a separated filter phase from dispersion, verified two path delays and pickup cancellation, and measured grid dispersion independently. No STK renderer parity is implied.
 
 ### BowedStringJUCE
 
@@ -629,6 +637,8 @@ David Hilowitz’s JUCE model of the twelve-string Korean gayageum, found throug
 
 **Batch 19.** [IR31](luthier2-pluck-transfer.md) ran the pinned string class directly with a triangular pluck and fixed damping. Both the 0.55 m bridge setting and held 0.72 m setting gave relative tail waveform errors under 0.003%. This leaves plugin behavior and adjacent strings outside the comparison.
 
+**[Batch 21](luthier2-course-motion.md).** P31a directly compared two C++ strings at different movable bridge settings. Both the step and gradual moves matched within 2.51e-5 relative suffix error. [P31b](luthier2-loop-phase.md) recovered the target decay in the isolated native loop after accounting for filter and return losses.
+
 ### Yaybahar
 
 [Repository](https://github.com/PelleJuul/yaybahar/tree/53cb71b465509732add3e04f9575c194203d4641) · [Source](https://github.com/PelleJuul/yaybahar/blob/53cb71b465509732add3e04f9575c194203d4641/source/Yaybahar.cpp#L23-L100) · [Spring](https://github.com/PelleJuul/yaybahar/blob/53cb71b465509732add3e04f9575c194203d4641/source/Spring.cpp#L30-L50) · [String tension](https://github.com/PelleJuul/yaybahar/blob/53cb71b465509732add3e04f9575c194203d4641/source/BowedString.cpp#L51-L65)
@@ -641,6 +651,8 @@ PelleJuul’s finite-difference model, found through GitHub search. Two distribu
 * [GuitarBridge](../../src/submediant/luthier_strings.py#L94) has shared mechanical coordinates but a separate impulse drives them. Dispersive propagation between a string and a remote radiator needs a two-way connection to the actual string state.
 
 **Next check.** Start with symmetrical branches and a single displacement on the string. Swap branch labels and require mirrored traces. Increase damping on one membrane only. A change at the opposite membrane must vanish when the altered branch is detached. Reject any sustained energy growth during free decay.
+
+**[Batch 21](luthier2-bridge-loading.md).** P32a found 10.13% donor change with remote damping in a symmetric lumped model. [P32b](luthier2-loop-phase.md) found 19.28% in the distributed model against no donor change from an overlay. The models use different geometries.
 
 ### cellophysicalmodelling
 
@@ -928,6 +940,8 @@ This waveguide bank keeps enabled silent resonators advancing. On reassignment i
 
 **[Batch 15](luthier2-history.md).** P51a verified silent advancement, same-pitch reassignment and a later bend on one local delay voice. IR51 remains open.
 
+**[Batch 21](luthier2-bridge-loading.md).** IR51 directly verified a distinction missing from the earlier lane control. Silent enabled lanes advance while bank normalization remains possible. With all gains zero the host skips the entire block. The offline solo comparison excludes reassignment.
+
 ### GutterSynth
 
 [Repository](https://github.com/madskjeldgaard/guttersynth-sc/tree/fb481d47336cdf45c1c19ca8392d982657a8c136) · [Source](https://github.com/madskjeldgaard/guttersynth-sc/blob/fb481d47336cdf45c1c19ca8392d982657a8c136/plugins/GutterSynth/GutterSynth.cpp#L237-L305) · GPLv3 license file
@@ -939,6 +953,8 @@ This SuperCollider instrument feeds a bank response into a nonlinear Duffing osc
 * Our [body feed](../../src/submediant/luthier_body_feed.py) can color an excitation. A downstream distortion test cannot establish whether a bowed or reed oscillator changes its stable regime when the load changes.
 
 **Next check.** Compare the same filter in the return loop and on the output under matched up and down drive sweeps. Record pre-filter motion, switching points and resets. Reject apparent hysteresis that vanishes at smaller steps or occurs only when state is clipped.
+
+**[Batch 21](luthier2-string-feedback.md).** IR52 verified the pinned cubic oscillator and one filtered band through held feedback gain 1.1 without clipping. The original string label was incorrect. P52a measured hysteresis separately in a continuous double well. The plugin time control alone cannot establish integration convergence.
 
 ### Bing Bong
 

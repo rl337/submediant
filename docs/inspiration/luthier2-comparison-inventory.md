@@ -160,3 +160,10 @@ Batch 20 closed [IR08](luthier2-bow-spatial.md) on the NESS moving
 finger network and [IR29](luthier2-bow-return.md) on the violino
 pre-body junction. These direct probes leave four numerical fixtures
 and 19 instrument comparisons before retries.
+
+Batch 21 closed [IR51](luthier2-bridge-loading.md) with the Resonarium
+solo lane across two kinds of silence and [IR52](luthier2-string-feedback.md)
+with GutterSynth's actual Duffing oscillator and one active band.
+[GayageumSynth](luthier2-course-motion.md) also supplied a two-string
+host for P31a. Four numerical fixtures and 17 instrument comparisons remain
+before retries.

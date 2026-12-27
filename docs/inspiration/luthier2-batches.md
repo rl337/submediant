@@ -193,6 +193,25 @@ were retried.
 
 134 tasks remain open. Batch 21 covers loading and coupled strings.
 
+## Batch 21 closeout
+
+All 14 scheduled investigations and both additional instrument comparisons
+passed their stated numerical controls. No earlier failures were revisited.
+
+* [Bridge loading](luthier2-bridge-loading.md) verified XS08, P01a, P32a
+  and IR51. The scalar approximation misses the split near coincidence.
+  Check the bank activity clock before assuming silent lanes advance.
+* [Loop phase](luthier2-loop-phase.md) verified XS21, P06a, P31b and P32b.
+  Account for loss and phase separately through the entire return path.
+* [Course motion](luthier2-course-motion.md) verified XS16, XS17, XS18
+  and P31a. Two hosted strings retained independent bridge trajectories.
+* [String feedback](luthier2-string-feedback.md) verified XS19, XS20,
+  P52a and IR52. The source for IR52 contains a Duffing oscillator.
+  The corrected checklist identifies the actual host. The hysteresis
+  experiment uses its own continuous system.
+
+118 investigations remain open. Batch 22 covers bars and struck resonators.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

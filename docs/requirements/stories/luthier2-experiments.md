@@ -100,6 +100,19 @@ No earlier failures were revisited.
 | [spatial](../../../tests/fixtures/acceptance/spatial) | [XS13 P08a P29a IR08](../../inspiration/luthier2-bow-spatial.md) for crossing inertia, NESS moving contact, grid comparisons and delay floors |
 | [cellos](../../../tests/fixtures/acceptance/cellos) | [XS14 XS15 P33a P33b](../../inspiration/luthier2-cello-motion.md) for wolf instability, compliant stops, vibrato and lift |
 
+The [batch 21 executable revision](https://github.com/rl337/submediant/tree/7c62b69d83bd7aab77ef8ce5cf7ab8d6c297609c/tests/fixtures/acceptance)
+adds 16 LUT-10 stages. Run `PYTHONPATH=src:tests python -m acceptance run`
+with a story ID from the [guide](../../guides/luthier2-acceptance.md).
+IR52 follows the oscillator in the original source. The separate P52a
+hysteresis result applies to its normalized model. No prior failure was retried.
+
+| Directory | Investigations and controls |
+|---|---|
+| [loading](../../../tests/fixtures/acceptance/loading) | [XS08 P01a P32a IR51](../../inspiration/luthier2-bridge-loading.md) for pole splitting, receiver damping, symmetry and bank activity |
+| [loops](../../../tests/fixtures/acceptance/loops) | [XS21 P06a P31b P32b](../../inspiration/luthier2-loop-phase.md) for phase, pickup cancellation, mesh dispersion, decay and spring returns |
+| [courses](../../../tests/fixtures/acceptance/courses) | [XS16 XS17 XS18 P31a](../../inspiration/luthier2-course-motion.md) for disc contact, paired notes, afterlengths and individual bridges |
+| [grazing](../../../tests/fixtures/acceptance/grazing) | [XS19 XS20 P52a IR52](../../inspiration/luthier2-string-feedback.md) for membrane loading, contact, hysteresis and the GutterSynth oscillator |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.
