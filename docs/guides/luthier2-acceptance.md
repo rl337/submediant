@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 451 stages. New claims account for 179 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 459 stages. New claims account for 187 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -367,6 +367,46 @@ JetQuadrature.resolve rotates six local sine and cosine sums onto one 1310 Hz cl
 Require all twenty pairs, a minimum margin of 95 frames to the first onset bracket and a worst mean-based error above 0.003 m/s. Each pair must improve and both component and calibration errors must stay within 1e-10 m/s. Every swap must miss by more than 1e-6 m/s. This validates an internal velocity meter only.
 
 **Control** — Fit the 288 samples reconstructed from signed means. Compare each result to independent direct integration with hiss enabled, then interchange the two seeds at fixed aim and ramp. Calibrate local projections with four known starting phases.
+
+## Measure how a shorter virtual cone changes the reed pressure
+
+Taloneth · [`taloneth_apex_pressure`](../../tests/fixtures/acceptance/apices/apex_pressure.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing two digital oboes before choosing how to represent the missing tip of the cone beyond the reed. A pitch correction or a change in the sound radiated by the bell could disguise the effect of shortening that tip. He turns off automatic tuning, gives both oboes the same breath and tongue motion and checks the pressure at the reed from the start of the note through the sustained sound.
+
+### Implementation
+
+Drive ParallelReed at 96 kHz with a prescribed opening and breath curve. Compare four 40 ms windows of internal pressure at 80 and 60 mm apex lengths.
+
+[`apex_motion.py`](../../src/submediant/apex_motion.py)
+
+### Validation
+
+Relative vector error for RMS and three complex harmonics must stay below 1e-5 per window at both lengths. Retaining the original length must exceed 0.2. Only first-register pressure with drift disabled is compared.
+
+**Control** — Use saved pressure observations from the pinned external oboe. Reusing the original length on the reserved shorter cone must miss every window.
+
+## Check the octave vent against upper resonances
+
+Taloneth · [`taloneth_apex_vent`](../../tests/fixtures/acceptance/apices/apex_vent.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is shaping an oboe model whose cone stops short of its imaginary tip at the reed. A simple air load and a short returning wave can seem interchangeable at very low frequencies. He needs to know whether this shortcut will mistune the upper register. He moves the vent on either side of a point where the second resonance has no pressure swing and checks how the upper resonances respond.
+
+### Implementation
+
+Resolve four poles with ApexModes for each vent position and both matched terminations. Measure the low-frequency reactance separately without retuning.
+
+[`apex_motion.py`](../../src/submediant/apex_motion.py)
+
+### Validation
+
+Require relative mismatch below 1e-6 at 1 Hz and pole errors below 1e-6 Hz. Fourth poles must differ by over 50 Hz. The finite second pole must match the node prediction within 1e-6 Hz and move over 1 Hz on either side. This is a lossless two-path calculation.
+
+**Control** — Match pressure and flow with a separate three-variable determinant. A substitute that always uses the lumped termination must miss the finite-branch peaks.
 
 ## Catch a threshold change caused by air noise
 
@@ -1047,6 +1087,46 @@ RosinContact warms under 1 N at 0.6 m/s for 400 ms, lifts for 10 or 480 ms, then
 Match all 16 archived S01 onsets. All eight torsional cases already have zero whole-frame error, leaving the proposed reduction inconclusive. Preserve the one-frame discrepancy at the cold boundary, zero force and displacement after lifting and cooling error within 1e−10.
 
 **Control** — Compare with the first frame ending at or after the intersection of the continuous sticking force and cooling cap. Snap roots within 1e−8 frame of an integer to that boundary. The cold 0.14 m/s zero-admittance crossing lies exactly on frame 15.
+
+## Match the response to moving the bow along a cello string
+
+Taloneth · [`taloneth_bow_site`](../../tests/fixtures/acceptance/bowupdates/bow_site.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is comparing two cello simulations before borrowing one for a virtual player. A change in where the bow touches the string should change which vibrations grow, even when pressure and speed stay fixed. He needs the response at a second contact point to agree without retuning the instrument, or the player could get the wrong tone when moving the bow toward the fingerboard.
+
+### Implementation
+
+Build the tension string with the reference geometry and inject ModalBow to advance ninety modes. Observe displacement at 37 percent of the length as the bow moves from 13 to a reserved 21.5 percent in separate launches.
+
+[`bow_update.py`](../../src/submediant/bow_update.py)
+
+### Validation
+
+Use eight consecutive 256-frame windows at 48 kHz and require relative error below 0.005 in every vector of RMS and complex projections at 220, 440 and 880 Hz. Only the tension-only processor attack is covered.
+
+**Control** — Compare frozen FastBowedString processor observations. Leaving the bow at the first location must miss at least one reserved window by over five percent.
+
+## Keep grip transitions when simplifying the bow calculation
+
+Taloneth · [`taloneth_friction_slope`](../../tests/fixtures/acceptance/bowupdates/friction_slope.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to hear a bowed string respond to changing grip without spending most of each rehearsal render solving for the motion of every vibration mode together. Friction can weaken as the bow slides faster, so a shortcut that assumes increasing resistance could shift the moment the string lets go. He compares the faster calculation with a simultaneous solution and checks when friction changes direction and how much energy the bow transfers.
+
+### Implementation
+
+Inject ModalBow and BowTangent. Solve for the velocity increment of sixteen modes with one contact correction. Compare positive, zero and negative slopes at rest and a moving stroke with repeated slope reversals.
+
+[`bow_update.py`](../../src/submediant/bow_update.py)
+
+### Validation
+
+At 48 kHz require modal position and velocity errors below 1e-9, peak energy normalized work error below 1e-10 and the same nonempty set of transition frames. Slope reversal is a slip proxy. Unit tests also check singular rejection.
+
+**Control** — Solve all displacement and velocity equations together. Independently compare energy changes with midpoint work after damping. Clamping the slope to zero must fail.
 
 ## Distinguish the rate of a bell beat from its depth
 
@@ -2767,6 +2847,66 @@ FilterTransfer.errors reconstructs normalized shape and full magnitude errors fr
 Require at least 15% lower shape error than dry on each event. The first event must pass as calibration. 1 of 5 held-out events pass and 2 regress against dry. The family hypothesis remains refuted. Both percentage scores must match within 1e-9 points. Require probe errors within 1e-12 and a change above 0.09 after smoothing. Require distinct native PCM across controls and dry power within 1e-5 relative error. Public checks replay the paired measurements. Private replay additionally requires exact PCM hashes.
 
 **Control** — Check the pinned Luthier scores and every event label independently, including failures. Compare the filter output with direct convolution and the smoothed taps with a cosine transform of an explicitly windowed reference.
+
+## Distinguish the pressure passing around the jet during a flute attack
+
+Taloneth · [`taloneth_flute_bypass`](../../tests/fixtures/acceptance/fluteloops/flute_bypass.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is matching the beginning of a flute note to another synthesizer. Some of the returning pressure changes the jet itself while some bypasses the jet and joins the sound later. He changes only the bypass level to find out whether the attack is right for the intended reason before adjusting breath strength.
+
+### Implementation
+
+Drive SplitJet through the pressure ramp with the inlet return held at 0.4. Compare three bypass gains with the isolated DigitalWaveguide processor, including its moving whole-sample delays.
+
+[`flute_loop.py`](../../src/submediant/flute_loop.py)
+
+### Validation
+
+Require relative vector error below 1e-5 in each of sixteen 256-frame windows at 44100 Hz using RMS and three complex Fourier bins. The unchanged control must miss the reserved table by over 1% in relative norm. This comparison covers only the first 4096 frames.
+
+**Control** — Compare the reserved 0.31 bypass to frozen processor measurements. Reusing 0.4 must miss the reserve.
+
+## Keep the return path when changing air jet travel time
+
+Taloneth · [`taloneth_flute_distance`](../../tests/fixtures/acceptance/fluteloops/flute_distance.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to adjust how far the air travels from the lips to the flute edge without changing the length of the instrument. A shift in recorded pitch alone cannot tell him whether he moved the jet or altered the returning wave. He keeps the same breath noise and tube and compares the start of the vibration with a reference at two travel times.
+
+### Implementation
+
+Drive ReflectedJet with the same noise realization and 80-frame bore. Compare the two direct taps and filtered return against the raw summed output of the Brochec notebook with voiced gain set to one half.
+
+[`flute_loop.py`](../../src/submediant/flute_loop.py)
+
+### Validation
+
+Require relative vector error below 1e-5 in each of sixteen 256-frame windows at 44100 Hz using RMS and three complex Fourier bins. The unchanged control must miss the reserved table by over 1% in relative norm. This comparison covers only the first 4096 frames.
+
+**Control** — Reserve the 31-frame delay and compare with frozen notebook observations. Reusing the 20-frame jet must miss the reserve.
+
+## Separate a flute timing correction from the effect of a filter
+
+Taloneth · [`taloneth_flute_period`](../../tests/fixtures/acceptance/fluteloops/flute_period.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is tuning a simulated flute whose returning pressure wave arrives a sample late. Shortening the bore could hide a delay in the feedback connection and then mistune other notes when the filter changes. He measures the passive round trip first, then adds the filter that removes a constant offset and the travel time of the air jet separately to decide which delay to correct.
+
+### Implementation
+
+Use LoopClock to find the first phase closure of two interpolated delays with an extra feedback sample. Enable the correction, blocker and jet leg independently.
+
+[`flute_loop.py`](../../src/submediant/flute_loop.py)
+
+### Validation
+
+At three nominal periods require corrected and raw timing errors below 1e-7 frame, blocker shortening over 0.1 frame, error in the 12-frame jet increment below 1e-7 and all phase periods within 1e-6 frame of the impulse solution. This ideal serial path isolates timing only.
+
+**Control** — Sample an isolated impulse response and find the crossing of its imaginary spectrum. Ignoring the tap correction must fail even without either extra element.
 
 ## Check whether the direction of a puff predicts a flute entrance
 
@@ -8767,6 +8907,26 @@ Use RegisterResponse.impedance and shunt on a 2.8 m cylinder with the vent at on
 For both pipes require shut drift below 10 cents, upper drift below 60 cents and upper peak loss below 3 dB. Full opening must suppress the 20–50 Hz maximum by over 6 dB. Require native determinant error below 1e−12 and upper track within 10 cents of the host. No claim about sounding pitch.
 
 **Control** — Use a plain cylinder and independent Trombolese impedance sweeps. Choosing the loudest peak instead must cause over 100 cents of error on both sweeps.
+
+## Check what a change of fingering does to pressure peaks and dips
+
+Taloneth · [`taloneth_vent_extrema`](../../tests/fixtures/acceptance/ventsweep/vent_extrema.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding how to model the holes on a woodwind. A simple opening can give the right pitch with every hole covered yet miss which frequencies the air column reinforces or suppresses when a finger lifts. He compares the pressure peaks and dips with an independent calculation, including an unfamiliar combination of open and closed holes, so he can tell where modeling the air in each chimney helps and where the frequency grid hides any difference.
+
+### Implementation
+
+Compare the injected BoreSolver with VentedBore on four fingerings. Use a common unflanged foot load and the air constants in the saved OpenWInD reference. Inspect three maxima and three minima and the complex impedance at each reference frequency.
+
+[`hole_network.py`](../../src/submediant/hole_network.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py)
+
+### Validation
+
+Require extrema within 0.5 Hz and complex relative error below 1% in every row. Check the original worst frequency errors and strict improvement on the three vented rows only. The all-closed row refutes universal improvement. This is a numerical comparison with lossless tube walls.
+
+**Control** — Preserve the ideal junction errors including the closed-hole tie. Removing radiation from the chimneys must break the comparison. The proximal-only opening was reserved.
 
 ## Keep an organ tone turning across overlapping keys
 

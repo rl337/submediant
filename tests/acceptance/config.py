@@ -68,6 +68,9 @@ from submediant.box_response import BoxResponseConfig
 from submediant.gong_motion import GongMotionConfig
 from submediant.bar_bending import BarBendingConfig
 from submediant.head_waves import HeadWaveConfig
+from submediant.apex_motion import ApexMotionConfig
+from submediant.flute_loop import FluteLoopConfig
+from submediant.bow_update import BowUpdateConfig
 from submediant.pipe_ranks import PipeRankConfig
 from submediant.choir_source import ChoirSourceConfig
 from submediant.tract_motion import TractMotionConfig
@@ -138,6 +141,10 @@ from .boxes import BoxesActions
 from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
+from .apices import ApicesActions
+from .fluteloops import FluteloopsActions
+from .ventsweep import VentsweepActions
+from .bowupdates import BowupdatesActions
 from .ranks import RanksActions
 from .choirs import ChoirsActions
 from .tracts import TractsActions
@@ -230,6 +237,9 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        GongMotionConfig,
                        BarBendingConfig,
                        HeadWaveConfig,
+                       ApexMotionConfig,
+                       FluteLoopConfig,
+                       BowUpdateConfig,
                        PipeRankConfig,
                        ChoirSourceConfig,
                        TractMotionConfig,
@@ -306,6 +316,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_gongs_actions_class(self): return GongsActions
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
+    def get_apices_actions_class(self): return ApicesActions
+    def get_fluteloops_actions_class(self): return FluteloopsActions
+    def get_ventsweep_actions_class(self): return VentsweepActions
+    def get_bowupdates_actions_class(self): return BowupdatesActions
     def get_ranks_actions_class(self): return RanksActions
     def get_choirs_actions_class(self): return ChoirsActions
     def get_tracts_actions_class(self): return TractsActions
@@ -432,6 +446,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(GongsActions, self.get_gongs_actions_class(), singleton=True)
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
+        self.register(ApicesActions, self.get_apices_actions_class(), singleton=True)
+        self.register(FluteloopsActions, self.get_fluteloops_actions_class(), singleton=True)
+        self.register(VentsweepActions, self.get_ventsweep_actions_class(), singleton=True)
+        self.register(BowupdatesActions, self.get_bowupdates_actions_class(), singleton=True)
         self.register(RanksActions, self.get_ranks_actions_class(), singleton=True)
         self.register(ChoirsActions, self.get_choirs_actions_class(), singleton=True)
         self.register(TractsActions, self.get_tracts_actions_class(), singleton=True)

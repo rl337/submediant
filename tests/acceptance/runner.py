@@ -121,6 +121,10 @@ from .gongs import GongsActions
 from . import bending
 from .bending import BendingActions
 from . import headwaves
+from . import apices
+from . import fluteloops
+from . import ventsweep
+from . import bowupdates
 from . import ranks
 from . import choirs
 from . import tracts
@@ -130,6 +134,10 @@ from . import reedports
 from . import grains
 from . import carriers
 from .headwaves import HeadwavesActions
+from .apices import ApicesActions
+from .fluteloops import FluteloopsActions
+from .ventsweep import VentsweepActions
+from .bowupdates import BowupdatesActions
 from .ranks import RanksActions
 from .choirs import ChoirsActions
 from .tracts import TractsActions
@@ -260,6 +268,10 @@ class Runner:
                  gongs_actions: GongsActions,
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
+                 apices_actions: ApicesActions,
+                 fluteloops_actions: FluteloopsActions,
+                 ventsweep_actions: VentsweepActions,
+                 bowupdates_actions: BowupdatesActions,
                  ranks_actions: RanksActions,
                  choirs_actions: ChoirsActions,
                  tracts_actions: TractsActions,
@@ -356,6 +368,10 @@ class Runner:
                         (gongs_actions, gongs.OBSERVATIONS),
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
+                        (apices_actions, apices.OBSERVATIONS),
+                        (fluteloops_actions, fluteloops.OBSERVATIONS),
+                        (ventsweep_actions, ventsweep.OBSERVATIONS),
+                        (bowupdates_actions, bowupdates.OBSERVATIONS),
                         (ranks_actions, ranks.OBSERVATIONS),
                         (choirs_actions, choirs.OBSERVATIONS),
                         (tracts_actions, tracts.OBSERVATIONS),
