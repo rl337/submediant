@@ -1,0 +1,14 @@
+{
+  "id": "taloneth_guitar_axes",
+  "persona": "taloneth",
+  "title": "Locate the signal before correcting a guitar pickup",
+  "requirement": "LUT-10",
+  "description": "Taloneth wants to know whether a guitar sounds different because of the string or because of how its motion is heard. One simulation follows the wooden body where the strings pull on it. Another senses a moving section of string with a magnetic pickup. Treating those signals as interchangeable could lead him to change a good string to compensate for the wrong sensor. He tests both directions of a bridge push and checks which vibrations the pickup reinforces or cancels. The results tell him whether he can compare the two signals directly.",
+  "implementation": "Use BridgeTransfer with measured Pajupilli forces and axis responses. Compare the native GuitarPhysicsCompiler with independent integration over the pluck and pickup.",
+  "control": "Reverse the impulses and require cancellation. The wrong polarity or a shifted body kernel breaks the signed reconstruction.",
+  "validation": "Require immediate body response and relative errors under 1e-4 for reconstruction and 1e-5 for polarity. Keep eight signed gains per key within 1e-10 of quadrature and 128 positive electrical taps. Retain original responses within 1e-12. No common force scale is established.",
+  "sources": ["src/submediant/string_ports.py", "src/submediant/guitar_candidate.py"],
+  "steps": [
+    {"do": "guitar_ports", "with": {}, "expect": {"body_error": {"lt": 0.0001}, "reversal": {"lt": 0.00001}, "immediate": {"eq": true}, "pickup_error": {"lt": 1e-10}, "support": {"eq": 128}, "changed": {"lt": 1e-12}}}
+  ]
+}

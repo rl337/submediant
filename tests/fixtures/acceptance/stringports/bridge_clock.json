@@ -1,0 +1,14 @@
+{
+  "id": "taloneth_harp_markers",
+  "persona": "taloneth",
+  "title": "Time a harp release independently of its sound",
+  "requirement": "LUT-10",
+  "description": "Taloneth is trying to tell why a plucked harp note starts with a sharp knock. The nail slips off the string and the wooden board starts ringing so close together that either could explain a bright attack. If he guesses the times from the sound he is trying to explain, he could fit the wrong cause. He reads both event markers in a harp simulator, measures how its body responds to separate pushes and checks whether the recorded bridge inputs predict the actual board output. He sets aside a longer pull to test whether the same timing rule still works.",
+  "implementation": "BridgeTransfer reads two event channels and convolves the two simultaneous PMS body drives with their independently measured responses from rest.",
+  "control": "A one-frame delay must break waveform agreement even if the two event times coincide.",
+  "validation": "Require exact zero-based wood trigger and nail decay frames for 240 and 324 sample pulls at 48 kHz. Require relative L2 error below 1e-8 and delayed error above 1e-4 in both cases. Only the simulator clock and isolated board are qualified.",
+  "sources": ["src/submediant/string_ports.py"],
+  "steps": [
+    {"do": "bridge_clock", "with": {}, "expect": {"event_error": {"eq": 0}, "error": {"lt": 1e-8}, "delayed_error": {"gt": 0.0001}}}
+  ]
+}
