@@ -1,0 +1,42 @@
+{
+  "id": "taloneth_gong_launch",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check where the bright ring of a harder gong strike comes from",
+  "description": "Taloneth is investigating why a harder gong strike can bring out a bright upper tone after the mallet leaves. A harder strike could excite that tone directly, or stretching in the plate could transfer energy from a lower vibration. He drives only the lower vibration and checks whether a larger share reaches the upper one as he increases the initial energy.",
+  "implementation": "Excite a flat two-mode plate with three one-millisecond impulses at 48 kHz. Measure both modal displacements and velocities, counting energy stored in stretching when computing the upper fraction.",
+  "control": "Compare with the original VKGong strike and time integrator at identical times. Use the same synthetic mode shapes and coupling for each impulse. Withhold the highest impulse from any tuning.",
+  "validation": "Require relative channel errors and absolute peak fraction error below 1e-6. Initial energy and peak upper share must increase at each step with over fourfold growth in the latter.",
+  "sources": [
+    "src/submediant/gong_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "launch_gong",
+      "with": {
+        "impulses": [
+          0.5,
+          1.0,
+          1.5
+        ]
+      },
+      "expect": {
+        "trace_error": {
+          "lt": 1e-06
+        },
+        "fraction_error": {
+          "lt": 1e-06
+        },
+        "energy_step": {
+          "gt": 0
+        },
+        "transfer_step": {
+          "gt": 0
+        },
+        "growth": {
+          "gt": 4
+        }
+      }
+    }
+  ]
+}

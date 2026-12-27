@@ -43,7 +43,7 @@ and is outside these comparisons.
 ## Independent references
 
 [VK-Gong](https://github.com/rodrigodzf/VKGong/tree/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3)
-is an unofficial mirror published by Rodrigo Diaz under
+is an unofficial mirror published by rodrigodzf under
 [CC BY-SA 4.0](https://github.com/rodrigodzf/VKGong/blob/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3/LICENSE).
 Used its original [raised cosine](https://github.com/rodrigodzf/VKGong/blob/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3/matlab/VK-Gong/Code/Excitation%20and%20damping%20functions/Common/StrikeExcitation.m)
 and [time integrator](https://github.com/rodrigodzf/VKGong/blob/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3/matlab/VK-Gong/Code/Time%20integration%20functions/Common/ftime_imperfect_verlet.m)
@@ -79,3 +79,61 @@ Then x² + y² is constant. From x(0) = A and y(0) = 0 the solution
 is A times sech and tanh of A g t. Without feedback x stays constant
 and y grows linearly. This is a mechanism check, excluding the PMS
 oscillator phases, decay, noise and radiation.
+
+## Results
+
+The [protocol](https://github.com/rl337/submediant/commit/60439826d6cf873271c4f9bc2c6af97bac45ebf0)
+and [controls](https://github.com/rl337/submediant/commit/293520d53117b3e8265ca1027c3472fe0d0822b1)
+precede the new [GongMotionConfig providers](../../src/submediant/gong_motion.py).
+StressModes takes real symmetric stress fields and updates staggered
+velocities. HarmonicExchange integrates normalized amplitudes with
+fourth-order Runge–Kutta. Both are offline. [Substitution checks](../../tests/test_gong_motion.py)
+reject a weakened field and a one-way pair.
+
+* **NF21 verified** · `taloneth_gong_launch`. The signed channels
+  matched within 2.34e-12 relative error. At 48 kHz the first sampled
+  energy increased by at least 0.3701 normalized units per step.
+  Peak upper fraction increased from 0.0312% through 0.3927% to
+  0.8843%, a factor of 28.315. Maximum absolute fraction error was
+  below 2.34e-14. This is the original integration kernel with a
+  synthetic tensor, excluding prediction of a particular gong's modes.
+* **P21a verified** · `taloneth_gong_duration`. Across eight settings
+  the signed channels matched within 2.10e-12 relative error, fraction
+  error was below 2.91e-14 and the impulse matched within 1e-12.
+  Without stress coupling the upper mode remained silent. With it the
+  peak upper share was at least 0.858% and peak strain share at least
+  5.76%. Peak upper share changed by at most 0.823% across rates.
+  Total drift stayed below 0.0183%. The longer strike reduced injected
+  energy at fixed impulse. Keep that difference separate from stress
+  transfer when comparing strike durations.
+* **XK17 verified** · `taloneth_pan_budget`. Maximum absolute amplitude
+  error was below 5.11e-10, passive relative energy drift below
+  2.76e-10. With input amplitudes 0.5 and 1 the second mode received
+  28.84% and 69.50% of initial energy. With no return the total grew
+  by 36% and 144%. Disconnecting left the upper mode silent. This
+  does not establish a physical gain for a steelpan.
+
+## Replay
+
+Run `PYTHONPATH=src:tests python -m acceptance run` and a story ID at
+the [integrated revision](../requirements/stories/luthier2-experiments.md).
+To regenerate the original fixture, check out the [archived controls](https://github.com/rl337/submediant/tree/293520d53117b3e8265ca1027c3472fe0d0822b1/scripts/gong22)
+separately. Place the two upstream functions linked above in a directory
+named `originals` in that checkout and run from its root.
+
+```sh
+OPENBLAS_NUM_THREADS=1 octave-cli -qf --eval "addpath('scripts/gong22');addpath('originals');capture('capture.txt');"
+PYTHONPATH=src:tests python scripts/gong22/measure.py capture.txt
+```
+
+SHA-256 checks follow. The two original Octave runs produced identical
+numerical files. Keep the committed checksum for the acceptance runner.
+For a new math library compare the arrays under the numerical gates
+before considering any changed bytes.
+
+| File | SHA-256 |
+|---|---|
+| StrikeExcitation.m | `828af3f7acdd784e260121a4d0f3e0b2133009bcc43bda6407a9c4e84477040e` |
+| ftime_imperfect_verlet.m | `9521ae31bde6ed5e750bdfd75c5cd62bc2c0277c02c8b6c790336cff7257a41c` |
+| state.npy | `040c8c2f64189c052e48bfd6f8b4d6ff5b35f8dc948c23e6d9ae98b2c4792db3` |
+| PMS mallet.rs, MIT or Apache 2.0, inspection only | `b6917b7170a4b2c3eaef8f906083f93b0b6004b39a792a44912f9c7782b67b91` |

@@ -1,0 +1,50 @@
+{
+  "id": "taloneth_gong_duration",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate plate stretching from the time a mallet touches a gong",
+  "description": "Taloneth is comparing gong strikes rendered at different sample rates. A short contact can excite brighter vibrations, and keeping a contact fixed in samples would shorten it when the rate doubles. To decide whether stretching within the plate carries energy into an upper mode, he repeats each physical contact duration at both rates and disconnects the stretching field in a separate control.",
+  "implementation": "Drive only the lower vibration with the same total impulse for one and three milliseconds at 24 and 48 kHz. Measure the upper energy fraction, stretching potential and energy drift after release.",
+  "control": "Compare signed motion against original VKGong solver traces with and without the stress field at every setting. Keep the upper mode free of direct excitation.",
+  "validation": "Require trace and fraction errors below 1e-6 and impulse error below 1e-12. Disconnected leakage must be below 1e-12. Require nonzero strain and upper fraction above 1e-5 when connected. Bound drift below 1% and peak fraction change across rates below 5%.",
+  "sources": [
+    "src/submediant/gong_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "vary_strike",
+      "with": {
+        "durations_ms": [
+          1,
+          3
+        ]
+      },
+      "expect": {
+        "trace_error": {
+          "lt": 1e-06
+        },
+        "fraction_error": {
+          "lt": 1e-06
+        },
+        "impulse_error": {
+          "lt": 1e-12
+        },
+        "silent": {
+          "lt": 1e-12
+        },
+        "upper": {
+          "gt": 1e-05
+        },
+        "stress": {
+          "gt": 0
+        },
+        "energy_drift": {
+          "lt": 0.01
+        },
+        "rate_change": {
+          "lt": 0.05
+        }
+      }
+    }
+  ]
+}

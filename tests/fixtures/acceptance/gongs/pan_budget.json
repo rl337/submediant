@@ -1,0 +1,41 @@
+{
+  "id": "taloneth_pan_budget",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Account for a growing steelpan overtone after a strike",
+  "description": "Taloneth is modeling a steelpan note whose second harmonic keeps growing after the player lifts the stick. Adding energy to that harmonic without taking any from the fundamental could make an unpowered instrument get louder on its own. He needs to see the energy leave one vibration and enter the other before trusting that brightness change.",
+  "implementation": "Start the fundamental at two amplitudes, couple it to an initially silent second harmonic and track both energy-normalized envelopes for 80 milliseconds in a phase-locked model.",
+  "control": "Check the numerical motion against exact envelopes. Compare two-way transfer with one-way excitation and a disconnected harmonic at each amplitude.",
+  "validation": "Require amplitude errors below 1e-7 and relative energy drift below 1e-8 for passive cases. Require over 10% transfer with feedback, over 10% artificial growth without feedback and no disconnected transfer.",
+  "sources": [
+    "src/submediant/gong_motion.py"
+  ],
+  "steps": [
+    {
+      "do": "fund_upper",
+      "with": {
+        "amplitudes": [
+          0.5,
+          1.0
+        ]
+      },
+      "expect": {
+        "amplitude_error": {
+          "lt": 1e-07
+        },
+        "drift": {
+          "lt": 1e-08
+        },
+        "conversion": {
+          "gt": 0.1
+        },
+        "artificial": {
+          "gt": 0.1
+        },
+        "disconnected": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}
