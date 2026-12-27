@@ -1,0 +1,22 @@
+{
+  "id": "taloneth_apex_pressure",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Measure how a shorter virtual cone changes the reed pressure",
+  "description": "Taloneth is comparing two digital oboes before choosing how to represent the missing tip of the cone beyond the reed. A pitch correction or a change in the sound radiated by the bell could disguise the effect of shortening that tip. He turns off automatic tuning, gives both oboes the same breath and tongue motion and checks the pressure at the reed from the start of the note through the sustained sound.",
+  "implementation": "Drive ParallelReed at 96 kHz with a prescribed opening and breath curve. Compare four 40 ms windows of internal pressure at 80 and 60 mm apex lengths.",
+  "control": "Use saved pressure observations from the pinned external oboe. Reusing the original length on the reserved shorter cone must miss every window.",
+  "validation": "Relative vector error for RMS and three complex harmonics must stay below 1e-5 per window at both lengths. Retaining the original length must exceed 0.2. Only first-register pressure with drift disabled is compared.",
+  "sources": ["src/submediant/apex_motion.py"],
+  "steps": [
+    {
+      "do": "apex_pressure",
+      "with": {},
+      "expect": {
+        "base": {"lt": 1e-5},
+        "reserve": {"lt": 1e-5},
+        "unchanged": {"gt": 0.2}
+      }
+    }
+  ]
+}

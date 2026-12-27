@@ -1,0 +1,24 @@
+{
+  "id": "taloneth_apex_vent",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check the octave vent against upper resonances",
+  "description": "Taloneth is shaping an oboe model whose cone stops short of its imaginary tip at the reed. A simple air load and a short returning wave can seem interchangeable at very low frequencies. He needs to know whether this shortcut will mistune the upper register. He moves the vent on either side of a point where the second resonance has no pressure swing and checks how the upper resonances respond.",
+  "implementation": "Resolve four poles with ApexModes for each vent position and both matched terminations. Measure the low-frequency reactance separately without retuning.",
+  "control": "Match pressure and flow with a separate three-variable determinant. A substitute that always uses the lumped termination must miss the finite-branch peaks.",
+  "validation": "Require relative mismatch below 1e-6 at 1 Hz and pole errors below 1e-6 Hz. Fourth poles must differ by over 50 Hz. The finite second pole must match the node prediction within 1e-6 Hz and move over 1 Hz on either side. This is a lossless two-path calculation.",
+  "sources": ["src/submediant/apex_motion.py"],
+  "steps": [
+    {
+      "do": "apex_vent",
+      "with": {},
+      "expect": {
+        "poles_hz": {"lt": 1e-6},
+        "fourth_hz": {"gt": 50},
+        "node_hz": {"lt": 1e-6},
+        "shift_hz": {"gt": 1},
+        "low": {"lt": 1e-6}
+      }
+    }
+  ]
+}
