@@ -9,7 +9,6 @@ from submediant.luthier_room import GroupedRoom
 from submediant.percussion_config import PercussionConfig
 from submediant.physical_modeler import CorpusReader
 from submediant.signal_spool import SpoolOptions
-from submediant.feedback import FeedbackConfig
 from submediant.rim_contact import RimContactConfig
 from submediant.stick_motion import StickMotionConfig
 from submediant.tonewheel import TonewheelConfig
@@ -69,6 +68,10 @@ from submediant.box_response import BoxResponseConfig
 from submediant.gong_motion import GongMotionConfig
 from submediant.bar_bending import BarBendingConfig
 from submediant.head_waves import HeadWaveConfig
+from submediant.pipe_ranks import PipeRankConfig
+from submediant.choir_source import ChoirSourceConfig
+from submediant.tract_motion import TractMotionConfig
+from submediant.wind_paths import WindPathConfig
 from submediant.grip_cavity import GripCavityConfig
 from submediant.reed_ports import ReedPortsConfig
 from submediant.grain_motion import GrainMotionConfig
@@ -135,6 +138,10 @@ from .boxes import BoxesActions
 from .gongs import GongsActions
 from .bending import BendingActions
 from .headwaves import HeadwavesActions
+from .ranks import RanksActions
+from .choirs import ChoirsActions
+from .tracts import TractsActions
+from .airpaths import AirpathsActions
 from .gripcavity import GripCavityActions
 from .reedports import ReedportsActions
 from .grains import GrainsActions
@@ -223,13 +230,17 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        GongMotionConfig,
                        BarBendingConfig,
                        HeadWaveConfig,
+                       PipeRankConfig,
+                       ChoirSourceConfig,
+                       TractMotionConfig,
+                       WindPathConfig,
                        GripCavityConfig,
                        GrainMotionConfig,
                        CymbalMotionConfig,
                        DrumDriveConfig,
                        PalmMotionConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
-                       StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
+                       StickMotionConfig, RimContactConfig, TonewheelConfig,
                        PerformanceRoomConfig, PercussionConfig):
     def get_spool_options(self): return SpoolOptions()
     def get_wire_actions_class(self): return WireActions
@@ -295,6 +306,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_gongs_actions_class(self): return GongsActions
     def get_bending_actions_class(self): return BendingActions
     def get_headwaves_actions_class(self): return HeadwavesActions
+    def get_ranks_actions_class(self): return RanksActions
+    def get_choirs_actions_class(self): return ChoirsActions
+    def get_tracts_actions_class(self): return TractsActions
+    def get_airpaths_actions_class(self): return AirpathsActions
     def get_gripcavity_actions_class(self): return GripCavityActions
     def get_reedports_actions_class(self): return ReedportsActions
     def get_grains_actions_class(self): return GrainsActions
@@ -417,6 +432,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(GongsActions, self.get_gongs_actions_class(), singleton=True)
         self.register(BendingActions, self.get_bending_actions_class(), singleton=True)
         self.register(HeadwavesActions, self.get_headwaves_actions_class(), singleton=True)
+        self.register(RanksActions, self.get_ranks_actions_class(), singleton=True)
+        self.register(ChoirsActions, self.get_choirs_actions_class(), singleton=True)
+        self.register(TractsActions, self.get_tracts_actions_class(), singleton=True)
+        self.register(AirpathsActions, self.get_airpaths_actions_class(), singleton=True)
         self.register(GripCavityActions, self.get_gripcavity_actions_class(), singleton=True)
         self.register(ReedportsActions, self.get_reedports_actions_class(), singleton=True)
         self.register(GrainsActions, self.get_grains_actions_class(), singleton=True)

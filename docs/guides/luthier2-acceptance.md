@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 436 stages. New claims account for 164 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 451 stages. New claims account for 179 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -227,6 +227,66 @@ BoreSolver.impedance propagates pressure and flow along six cylindrical sections
 Keep relative complex error within 1e−8 and all five peaks within 0.25 Hz. Require neutral agreement within 1e−8 and strictly lower complex and higher-peak pitch errors than retuning in every changed case. The unfolded model excludes bend losses and measured instruments.
 
 **Control** — Independently solve the flow balance at seven junctions. Scale the uniform response to match only the first peak. Check its mean absolute error for peaks two through five against the archived hundredths of a cent.
+
+## Separate bellows direction from the effect of opening a second rank
+
+Taloneth · [`taloneth_bellows_turn`](../../tests/fixtures/acceptance/airpaths/bellows_turn.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears an accordion hesitate when the player reverses the bellows. A second set of reeds also makes the sound pulse because its tuning differs slightly. He wants to know whether the changed response comes from the reeds selected by direction or from the extra air they draw together. He compares one and two sets under steady regulation before letting them share a limited supply.
+
+### Implementation
+
+ReedBank reverses signed pressure through zero and samples FreeReed growth with one and two ranks. WindSupply adds demand at full pressure with independent and common feeds.
+
+[`wind_paths.py`](../../src/submediant/wind_paths.py) · [`air_supply.py`](../../src/submediant/air_supply.py)
+
+### Validation
+
+Require identical onset bins with at least 10 Pa directional separation, solo tuning and beat errors below 1e-5 Hz, directional beat contrast above 0.5 Hz and a shift above 0.001 Hz with over 100 Pa sag. Growth estimates instability rather than audible onset.
+
+**Control** — Compare first positive growth and frequency differences against independently derived polynomial roots and an adaptive supply solution. Forcing the pressure to stay positive hides the reversal.
+
+## Keep the ringing note through a bagpipe ornament
+
+Taloneth · [`taloneth_chanter_cut`](../../tests/fixtures/acceptance/airpaths/chanter_cut.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to separate repeated pitches on a bagpipe while the bag keeps supplying air. Restarting each note makes even a very quick finger lift sound like a fresh attack. He shortens the change of fingering all the way to zero and checks how soon the chanter regains its strength and how much of the original oscillation survives.
+
+### Implementation
+
+Use SustainedMode with constant bag pressure and two incoming phases. Compare a temporary pitch change with interrupted excitation against a full amplitude and phase reset at reopening.
+
+[`wind_paths.py`](../../src/submediant/wind_paths.py)
+
+### Validation
+
+At 24 and 48 kHz require motion error below 1e-9, phase error below 1e-8 rad, monotonic residual angle and recovery to 95% within one frame of the analytic time. Continuity must save over 5 ms. This is a single mode with prescribed drive.
+
+**Control** — Integrate the piecewise frequency and solve the amplitude relaxation in closed form. A forced reset on every call erases both incoming phases.
+
+## Decide where breath expression should enter a returning wave
+
+Taloneth · [`taloneth_pressure_expression`](../../tests/fixtures/acceptance/airpaths/pressure_expression.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a player to soften a sustained sound briefly without disturbing the vibration that carries into the next phrase. A change to the breath driving the instrument can keep returning through the air column after the player restores the original level. He compares the lingering pressure with a change applied only to the sound reaching the listener.
+
+### Implementation
+
+Use PressureReturn to route one pulse before or after the loop on five linear paths representing jet, reed, valve, drone and oral and nasal returns. Record internal pressure and audible output separately.
+
+[`wind_paths.py`](../../src/submediant/wind_paths.py)
+
+### Validation
+
+Require trace and output-only tail errors below 1e-10 normalized pressure units, drive tail change above 0.001 and disconnected difference below 1e-10. The linear paths test routing only.
+
+**Control** — Convolve each drive with an independent impulse response. Disconnect all paths to remove memory. Moving output gain inside the loop must fail.
 
 ## Account for the return from a flute cork
 
@@ -1167,6 +1227,86 @@ Send 150 and 200 Hz complex tones through a fractional delay modulated by 30 cen
 Require peak errors under 0.001 sample and 0.01 Hz. The fixed tap must miss by over three samples and 0.3 Hz on both tones.
 
 **Control** — Compare with ideal continuous sampling and a fixed tap that receives the same nominal period without modulation.
+
+## Check the rise of a modulated tone
+
+Taloneth · [`taloneth_carrier_attack`](../../tests/fixtures/acceptance/choirs/carrier_attack.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a synthetic note to swell at the same speed as a reference. An attack that restarts between audio chunks can sound like repeated strikes, and a change in modulation can disguise the problem. He keeps both oscillator speeds and feedback fixed while lengthening the attack and listens for a single continuous swell through the measured tone envelope.
+
+### Implementation
+
+Inject CarrierEnvelope around OperatorPair and extend the carrier attack from 128 to 256 samples. Compare eight windows of level and complex projections with the Android kernel.
+
+[`choir_source.py`](../../src/submediant/choir_source.py) · [`feedback.py`](../../src/submediant/feedback.py)
+
+### Validation
+
+Require worst relative window errors below 0.0001 in both settings, exact partition equality and over 1% mismatch on at least one window with the wrong setting. Only the isolated operator pair is covered.
+
+**Control** — Apply the original settings to the reserved input and compare irregular chunks against one continuous pass. The two upstream engines share ancestry.
+
+## Separate oscillator feedback from a volume change
+
+Taloneth · [`taloneth_feedback_shift`](../../tests/fixtures/acceptance/choirs/feedback_shift.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is recreating the bite of a synthetic tone. Feeding a little of the previous vibration back into the oscillator changes the shape of the tone even if the volume setting stays the same. He keeps the attack fixed and checks whether changing only the feedback reproduces the reference, including when the sound is processed in uneven chunks.
+
+### Implementation
+
+Inject CarrierEnvelope around OperatorPair and change feedback from one sixteenth to one quarter. Compare eight windows of level and complex projections with the Dexed kernel.
+
+[`choir_source.py`](../../src/submediant/choir_source.py) · [`feedback.py`](../../src/submediant/feedback.py)
+
+### Validation
+
+Require worst relative window errors below 0.0001 in both settings, exact partition equality and over 1% mismatch on at least one window with the wrong setting. Only the isolated operator pair is covered.
+
+**Control** — Apply the original settings to the reserved input and compare irregular chunks against one continuous pass. The two upstream engines share ancestry.
+
+## Find the cause of an uneven sung tone
+
+Taloneth · [`taloneth_glottal_cycles`](../../tests/fixtures/acceptance/choirs/glottal_cycles.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is shaping an exposed vocal line. The voice sounds uneven, and he needs to know whether to steady the timing of the vocal folds, smooth the strength of each pulse or reduce escaping breath. He holds the jaw still and varies those three features in isolation and together, checking whether each can be read from the air pulses alone.
+
+### Implementation
+
+Use FlowCycles to detect complete openings, project gain onto a raised cosine and measure relative residual energy as a root mean square ratio.
+
+[`choir_source.py`](../../src/submediant/choir_source.py)
+
+### Validation
+
+Require exact spacing in samples and gain and breath fraction errors below 1e-9. These ideal pulses have silent closed phases and symmetric opening shapes.
+
+**Control** — Use six known spacings and gains with two opposed breath sign sequences. Include dry and single-change conditions that expose cross-talk.
+
+## Decide when to adjust a choir vowel
+
+Taloneth · [`taloneth_section_tuning`](../../tests/fixtures/acceptance/choirs/section_tuning.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants the high and low sections of a choir to sustain a vowel without losing its color. Opening the mouth can bring the first resonance closer to a strong harmonic, but indiscriminate movement can spoil an already suitable vowel. He compares a fixed mouth opening with small adjustments across the bass, tenor, alto and soprano ranges.
+
+### Implementation
+
+Use JawAdjustment and SplitTract to change front area near the second harmonic for lower parts and toward the fundamental for upper parts. Repeat for two vowel shapes and two pitches per part.
+
+[`choir_source.py`](../../src/submediant/choir_source.py)
+
+### Validation
+
+Require first resonance errors below 1e-6 Hz, a best improvement above 1 Hz per part, zero regression and at least one unchanged case. No singer dispersion or measured anatomy.
+
+**Control** — Find pressure zeros of two ideal tube sections independently and include vowels that should stay fixed.
 
 ## Preserve charge between two electronic hi-hat hits
 
@@ -6168,6 +6308,86 @@ Match all 99 interior sets of three strict peaks, improving on positive mean err
 
 **Control** — Compare with a four-pressure nodal solve and an area-weighted blend of straight tubes from BoreSolver. The blend loses all power for opposite equal pressures at half travel. Require the joint solution to send the missing differential power back. Check exact peak decisions at the tied endpoints in the pinned Linux report because roundoff changes strict ties.
 
+## Hear a chimney change color at matched tuning
+
+Taloneth · [`taloneth_chimney_pitch`](../../tests/fixtures/acceptance/ranks/chimney_pitch.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to replace a stopped organ pipe with one that has a narrow opening in its cap. The opening can change the note itself, which would obscure the reason for any change in tone color. He adjusts the body length to restore the original pitch and checks whether the upper resonances still move enough to distinguish the pipes.
+
+### Implementation
+
+Tune the injected ChimneyModes solver to 172 Hz at zero, two, eight and twenty percent chimney area. Compare the first three lossless modes.
+
+[`pipe_ranks.py`](../../src/submediant/pipe_ranks.py)
+
+### Validation
+
+Require frequency and closed-limit errors below 1e-6 Hz. Both upper modes must shift by over 5 Hz for each positive area.
+
+**Control** — Find independent pressure and volume-flow determinant zeros. With the opening closed the modes must follow the odd series.
+
+## Keep the bottom key on the intended wheel
+
+Taloneth · [`taloneth_folded_manual`](../../tests/fixtures/acceptance/ranks/folded_manual.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is matching the deep stop of a tonewheel organ. At the bottom of the keyboard the wiring reuses a higher wheel, so a simple downward pitch shift would invent a bass note that the manual cannot play. He compares two keys and pulls the drawbar back on each to check that the lower key keeps the shared pitch while the level changes.
+
+### Implementation
+
+Use ManualRouting and TonewheelBank to compare upper manual keys twelve and zero at positions eight and five on the sixteen-foot stop. Measure the second full second.
+
+[`pipe_ranks.py`](../../src/submediant/pipe_ranks.py) · [`tonewheel.py`](../../src/submediant/tonewheel.py)
+
+### Validation
+
+Require exact terminal and drawbar routing, peak error under 1% and absolute level ratio error below .01 for each key. This excludes attack and absolute taper.
+
+**Control** — Use frozen direct setBfree terminal, gain, spectral peak and level measurements. Omitting low foldback must miss pitch by over 40%.
+
+## Time the puff before a pipe settles
+
+Taloneth · [`taloneth_rank_attack`](../../tests/fixtures/acceptance/ranks/rank_attack.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is voicing an organ whose first puff of air should lead naturally into a steady note. A fixed noise burst can sound convincing when the valve opens at one speed and arrive too early or too late when the player changes touch. He tests quick and slow pressure rises on both a flue and a reed pipe to decide whether the puff needs to follow the wind.
+
+### Implementation
+
+Use PipeAttack to lag the pressure feed and recover the first noise sample relative to pitch entering a one percent band. Fix the added burst at the forty millisecond calibration onset.
+
+[`pipe_ranks.py`](../../src/submediant/pipe_ranks.py)
+
+### Validation
+
+At 24 kHz require calibration within one sample and pressure-driven lead error below two samples. The fixed burst must miss by over 2 ms on each held 15 and 85 ms rise for both simulated pipe types.
+
+**Control** — Compare with the analytical pressure convolution. Keep the tone path unchanged when substituting the added burst.
+
+## Separate wind adjustments before combining them
+
+Taloneth · [`taloneth_wind_isolation`](../../tests/fixtures/acceptance/ranks/wind_isolation.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is preparing a set of wind and voice models. A pressure change can come from a hole, a moving lip, the player’s throat, the gap beside a reed or another stop drawing air. A singer can also vary the time between cycles. He changes one setting at a time on separate test instruments so that later he can tell a deliberate interaction from a control accidentally changing another measurement.
+
+### Implementation
+
+Measure normalized branch and tract impedances, displaced lip flow, tongue area, shared chest pressure and cycle duration spread with injected wind and motion services.
+
+[`pipe_ranks.py`](../../src/submediant/pipe_ranks.py) · [`wind_acoustics.py`](../../src/submediant/wind_acoustics.py) · [`air_supply.py`](../../src/submediant/air_supply.py)
+
+### Validation
+
+Each intended change must exceed 1% of its reference scale. Bound unrelated changes below 1e-9 and numerical error below 1e-6 on those scales. Independent probes establish control isolation only.
+
+**Control** — Check each result against independent parallel loads, constant motion, rectangular clearance, adaptive circuit integration and alternating cycle lengths.
+
 ## Check the direction of slip when a bow reverses
 
 Taloneth · [`taloneth_reversal_root`](../../tests/fixtures/acceptance/recovery/reversal_root.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -8147,6 +8367,86 @@ Use VentTransfer with four area fractions and wall delay references of 150 and 3
 Resolve all 48 bins. Keep absolute modulus error below 1e-5 and wrapped phase error below 0.001 rad. Require a phase change over 0.01 rad at fixed vent and a complex error above 0.01 without wall delay.
 
 **Control** — Compare against repeated one-pascal impulses into the pinned Trombolese guide. Hold the bell termination fixed and remove the extra wall delay for a negative control.
+
+## Reproduce a reference tract release at a new time
+
+Taloneth · [`taloneth_branch_release`](../../tests/fixtures/acceptance/tracts/branch_release.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants a repeatable check for a consonant click before adding a vibrating voice source. A delayed onset or changed decay could make a phrase sound mistimed even with correct note placement. He compares the click from a silent tract with a separate simulator, reserves a later reopening and checks that opening the nasal passage removes the click.
+
+### Implementation
+
+Use VocalBranch and MouthMotion to reopen an oral obstruction. Compare first nonzero frame and four consecutive output energies to the frozen Voc host observations.
+
+[`tract_motion.py`](../../src/submediant/tract_motion.py)
+
+### Validation
+
+Require zero frame discrepancy and relative window errors below .001 on development and reserved releases. Check silence within 1e-20 squared sample sum. Scope is the first 512 release samples at 48 kHz under zero external drive.
+
+**Control** — Require exact onset without shifting the recorded output. Repeat the reserved timing with a wide vent and require silence.
+
+## Hear whether vowel shaping hides a nasal cancellation
+
+Taloneth · [`taloneth_length_sweep`](../../tests/fixtures/acceptance/tracts/length_sweep.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a faint buzz while a simulated singer changes the length of the vocal tract. A tube whose travel time jumps between whole samples can create that buzz. A second filter that shapes the vowel may also hide a frequency cancelled by air returning through the nose. He listens to the tube in isolation and measures the blend to decide which part needs adjustment.
+
+### Implementation
+
+Use TractPath to sweep travel time through sample boundaries. Compare rounded and interpolated paths with and without two parallel-path resonances.
+
+[`tract_motion.py`](../../src/submediant/tract_motion.py)
+
+### Validation
+
+Require over 10 dB suppression outside 200 Hz on either side of 1 kHz in both routes and isolated RMS error below .01. Require a notch deeper than 60 dB alone and shallower than 30 dB after blending. This measures a reduced path only.
+
+**Control** — Compare the isolated path to the continuous-time sum of two delayed sinusoids. A six-sample return at 24 kHz cancels a 2 kHz sine.
+
+## Carry a tongue closure into the next syllable
+
+Taloneth · [`taloneth_mouth_history`](../../tests/fixtures/acceptance/tracts/mouth_history.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is connecting two sung syllables. A singer can keep the tongue pressed against the palate across a note change while the passage into the nose opens. Restarting the mouth on the second note could invent a click or erase a real release. He checks that dividing the gesture between notes keeps both openings and the location of the last seal intact.
+
+### Implementation
+
+Pass MouthState between MouthMotion steps. Compare a split sequence with a continuous one and move a closed constriction before reopening.
+
+[`tract_motion.py`](../../src/submediant/tract_motion.py)
+
+### Validation
+
+Require trajectory and split errors below 1e-9 model units, reset difference above .1 and the expected release sequence. One moving constriction only.
+
+**Control** — Check a hand-scheduled sequence and deliberately reset the second event. The vented sequence must suppress the release and the sealed one must retain the last obstruction position.
+
+## Predict how a nasal opening softens a release
+
+Taloneth · [`taloneth_vent_burst`](../../tests/fixtures/acceptance/tracts/vent_burst.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is shaping a consonant before a sustained vowel. When air escapes through the nose during a tongue closure, the pressure available to make a burst can fall. He compares a timed click, a switch based on nasal opening and a pressure estimate to decide whether the model needs to remember trapped air.
+
+### Implementation
+
+Charge ClosurePressure for 40 ms under fixed drive, then release it. Normalize squared pressure to the sealed case and vary the vent area.
+
+[`tract_motion.py`](../../src/submediant/tract_motion.py)
+
+### Validation
+
+Require maximum normalized energy error below .03 and improvement over both controls for all three vent areas. No event may occur without closure. Pressure squared is a proxy without measured acoustic calibration.
+
+**Control** — Use a separate two-pocket flow network solved by matrix exponential. Compare with constant energy and a binary vent threshold, then remove the preceding closure.
 
 ## Check whether a struck plate brightens after release
 

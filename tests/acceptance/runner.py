@@ -121,11 +121,19 @@ from .gongs import GongsActions
 from . import bending
 from .bending import BendingActions
 from . import headwaves
+from . import ranks
+from . import choirs
+from . import tracts
+from . import airpaths
 from . import gripcavity
 from . import reedports
 from . import grains
 from . import carriers
 from .headwaves import HeadwavesActions
+from .ranks import RanksActions
+from .choirs import ChoirsActions
+from .tracts import TractsActions
+from .airpaths import AirpathsActions
 from .gripcavity import GripCavityActions
 from .reedports import ReedportsActions
 from .grains import GrainsActions
@@ -252,6 +260,10 @@ class Runner:
                  gongs_actions: GongsActions,
                  bending_actions: BendingActions,
                  headwaves_actions: HeadwavesActions,
+                 ranks_actions: RanksActions,
+                 choirs_actions: ChoirsActions,
+                 tracts_actions: TractsActions,
+                 airpaths_actions: AirpathsActions,
                  gripcavity_actions: GripCavityActions,
                  reedports_actions: ReedportsActions,
                  grains_actions: GrainsActions,
@@ -344,6 +356,10 @@ class Runner:
                         (gongs_actions, gongs.OBSERVATIONS),
                         (bending_actions, bending.OBSERVATIONS),
                         (headwaves_actions, headwaves.OBSERVATIONS),
+                        (ranks_actions, ranks.OBSERVATIONS),
+                        (choirs_actions, choirs.OBSERVATIONS),
+                        (tracts_actions, tracts.OBSERVATIONS),
+                        (airpaths_actions, airpaths.OBSERVATIONS),
                         (gripcavity_actions, gripcavity.OBSERVATIONS),
                         (reedports_actions, reedports.OBSERVATIONS),
                         (grains_actions, grains.OBSERVATIONS),
