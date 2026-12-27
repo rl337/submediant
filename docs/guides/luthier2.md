@@ -708,6 +708,27 @@ No equipment defaults or public commands changed.
 Use test_bar_bending, test_bar_impact, test_box_response and
 test_gong_motion for provider substitution and boundary checks.
 
+### Batch twenty-three · drums and cymbals
+
+Reviewed modeling, DI, user story, acceptance and studio guidance
+against [batch 23](../inspiration/luthier2-batches.md#batch-23-closeout).
+The existing skills already require control qualification before
+implementation, negative controls and preserved counterexamples.
+Keep the skills and public workflow unchanged. Checked installed
+`luthier list --json` and `luthier compare --help`, rejection of missing
+comparison inputs, all 17 new installed stories and fresh playback.
+The providers are offline research tools. Playback defaults did not change.
+
+| Owner | Evaluation guidance |
+|---|---|
+| HeadWaveConfig | [Head modes](../inspiration/luthier2-head-waves.md) require independent mesh and air checks. Increase the reference extent when the cutoff still intersects its last row. |
+| DrumDriveConfig | [Kick and snare](../inspiration/luthier2-drum-drive.md) need early and late pitch estimates, separate port work and the missed long-stroke threshold. |
+| CymbalMotionConfig | [Grip and motion](../inspiration/luthier2-cymbal-motion.md) need mode-specific loss, separate wash and contact arc measurements and step refinement by force law. |
+| PalmMotionConfig | [Off-grid contact](../inspiration/luthier2-palm-motion.md) needs matching velocity and force weights. Separate palm rotation from area, force and filter changes. |
+
+Run test_head_waves, test_drum_drive, test_cymbal_motion and
+test_palm_motion for boundary cases and adverse provider substitutions.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

@@ -143,6 +143,8 @@ A Rust instrument collection by xirtus. It separates wear domains and uses retur
 
 **[Batch 22](luthier2-gong-motion.md).** XK17 separated passive steelpan energy exchange from unbounded one-way growth on a synthetic pair. [XK13](luthier2-bar-impact.md) separated bandwidth and restrike phase. [XK14](luthier2-box-response.md) distinguished rotating aperture loading from output gain.
 
+**[Batch 23](luthier2-drum-drive.md).** XK20 separated snare contact and decay. P03d missed the minimum net work on the long rim drive. Keep gross and returned work separate before any later trial. [XK21](luthier2-cymbal-motion.md) distinguished a localized choke from fixed release.
+
 ### Pajupilli
 
 [Repository](https://github.com/jyrkialakuijala/pajupilli/tree/066976b4340ef19eb4c53dccdb098b36f41644bf) · [Source](https://github.com/jyrkialakuijala/pajupilli/blob/066976b4340ef19eb4c53dccdb098b36f41644bf/src/guitar.cc#L1407)
@@ -221,6 +223,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 **[Batch 22](luthier2-bar-bending.md).** XK11 improved upper bending frequencies with shear and rotation. [P04c](luthier2-bar-impact.md) isolated restrike, torsion, pickup, damper, tube and axial motion. [XK15](luthier2-box-response.md) used estimated geometry. XK16 still needs strike labels independent of the partials. The bar and mallet citations remain leads under REF11.
 
+**[Batch 23](luthier2-head-waves.md).** XK18 separated angular stiffness, air mass and relative head motion. XK24 preserved phase through pedal reversal at prescribed ratios. [XK19 and XK20](luthier2-drum-drive.md) measured head restraint and wire contact. [XK21 and XK22](luthier2-cymbal-motion.md) isolated grip and tilted rim effects. [XK23](luthier2-palm-motion.md) measured palm rotation at fixed area. These are isolated numerical controls.
+
 ### DustyTable
 
 [Repository](https://github.com/aike/DustyTable/tree/95db756f1563b50ee120641cd7686458130ffbd2) · [Source](https://github.com/aike/DustyTable/blob/95db756f1563b50ee120641cd7686458130ffbd2/Source/dsp/VinylEngine.cpp#L69)
@@ -242,6 +246,8 @@ A turntable mechanics model by aike. Stylus penetration runs on a finer clock wi
 
 **Next check.** Compare contact impulse at two time steps and event positions at two speeds in [shared trial 3](luthier2-review.md#shared-mechanics-and-capture).
 
+**[Batch 23](luthier2-cymbal-motion.md).** P05a measured convergence separately by force law. Coarse stylus peak error reached 11.92%. The rim and felt results cannot set a common step budget for every contact.
+
 ## String, keyboard and contact models
 
 ### stk
@@ -261,6 +267,8 @@ Cook and Scavone’s Synthesis ToolKit provides compact waveguide, modal and mes
 **[Batch 20](luthier2-bow-return.md).** IR29 used the STK settings as a control. A shared bow law alone did not transfer the controller mapping and loop settings to violino.
 
 **[Batch 21](luthier2-loop-phase.md).** XS21 and P06a separated filter phase from dispersion, verified two path delays and pickup cancellation, and measured grid dispersion independently. No STK renderer parity is implied.
+
+**[Batch 23](luthier2-head-waves.md).** XK29 reduced worst rectangular mesh dispersion error by 94.04% when refining both axes fourfold. The air comparison uses a separate supported plate.
 
 ### BowedStringJUCE
 
@@ -291,6 +299,8 @@ Edinburgh’s network simulator resolves spatial finger, fret and board collisio
 **Next check.** Separate finger motion, fret and backboard collisions. Check interpenetration and work as the active contact set changes.
 
 **[Batch 20](luthier2-bow-spatial.md).** IR08 matched the directly hosted coupled strings and moving finger. P08a separately tested modal bow axes and a nonlinear plate against spatial grids. The pressure comparison covers sealed uniform air only.
+
+**[Batch 23](luthier2-head-waves.md).** XK29 compared dry and loaded bending poles with an independent fluid energy integral. This is an ideal two-sided inertial limit, without full room or radiation dynamics.
 
 ### faustlibraries
 
@@ -497,6 +507,8 @@ An electronic kick synthesizer with separate pulse shaping and a resonant filter
 * Pitch changes in a kick profile can come from excitation or resonance. Our fitted hit alone cannot attribute the glide to membrane tension.
 
 **Next check.** Vary pulse shaping independently of the [resonator](https://github.com/Chowdhury-DSP/ChowKick/blob/4a11869c961f1580b6cf5e8be2eb3aebdb42b1d2/src/dsp/ResonantFilter.cpp#L5). An electronic kick provides a control for apparent pitch glide.
+
+**[Batch 23](luthier2-drum-drive.md).** IR22 matched the isolated linear processor on withheld excitation duration. P22a found a 10.953 Hz apparent shift early versus 0.097 Hz late with unchanged resonance. Separate estimator timing from true pitch change.
 
 ### BYOD
 
@@ -854,6 +866,8 @@ Tao connects vibrating grids through movable contact points. For four populated 
 
 **Next check.** At fixed off-grid coordinates require contact power to equal the sum of nodal powers. Retain the separation count when the coupled grid drives the return.
 
+**[Batch 23](luthier2-palm-motion.md).** IR44 matched the direct off-grid host. P44a exposed force loss at missing corners and redistribution to connected cells. Use the same interpolation weights and boundary treatment on velocity and force when testing reciprocal power.
+
 ### Darbuka Plugin
 
 [Repository](https://github.com/JoeCleveland/Darbuka-Plugin/tree/64087aa57a35588cefa9720f2f1d7fec814efedc) · [Source](https://github.com/JoeCleveland/Darbuka-Plugin/blob/64087aa57a35588cefa9720f2f1d7fec814efedc/source/PluginProcessor.cpp#L135-L202) · No top-level license located
@@ -871,6 +885,8 @@ This hand drum instrument maps strike position and velocity to an excitation, af
 
 **Next check.** Cross two impact footprints with two return filters, retaining dry head motion. Then press at a modal node and an antinode between hits. Reject a purely mechanical explanation if only the filtered trace changes.
 
+**[Batch 23](luthier2-palm-motion.md).** P45b crossed gesture force with an independently varied filter on synthetic impulses. The project supplied a concept only. A change in convolution does not identify a new hand force.
+
 ### Los Platos
 
 [Repository](https://github.com/kuttor/Disting-NT-Plugin--Los-Platos/tree/ecfc416508ec478efdd74ac7b076dc89cbc3b2e4) · [Source](https://github.com/kuttor/Disting-NT-Plugin--Los-Platos/blob/ecfc416508ec478efdd74ac7b076dc89cbc3b2e4/losPlatos.cpp#L621-L648) · MIT
@@ -885,6 +901,8 @@ This cymbal model leaves light pressure undamped, damps wash and modes at differ
 [MOVE10](luthier2-pedal.md) — Foot release changed residual energy and separate grip thresholds suppressed chatter.
 
 **Next check.** Apply ascending and descending ramps with bounded jitter. Require one transition each way, unchanged open decay under light contact and greater integrated loss at full pressure. Match smoothing time in seconds across rates. Check for a jump at the change of damping law.
+
+**[Batch 23](luthier2-cymbal-motion.md).** IR46 directly measured the crash modal and wash channels before mixing. Assigning both a shared decay missed the held wash by 22.68%. The comparison concerns damping of an already sounding crash.
 
 ### Bell Web
 
@@ -939,6 +957,8 @@ A square membrane and plate model uses thickness cubed in flexural rigidity, thi
 * The [kit models](../../src/submediant/percussion_models.py) do not derive a spatial mode budget from head geometry, tension and bending together. Fitting decay after a global envelope can double-count loss.
 
 **Next check.** Compare the tension-dominated and bending-dominated limits at fixed density and dimensions. Doubling thickness should scale limiting frequencies by 1/√2 and 2 respectively at fixed force per length. Disable the envelope and compare retained poles across two rates against a refined reference.
+
+**[Batch 23](luthier2-head-waves.md).** P50a recovered opposite thickness limits and the full spatial cutoff without a gain envelope. A 256 by 256 control missed 2406 qualifying modes on the thick tension-only head at 24 kHz. Independent 512 and 1024 sweeps agreed.
 
 ### Resonarium
 

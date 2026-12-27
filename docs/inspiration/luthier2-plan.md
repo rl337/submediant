@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-Batch 23 on 2d637c9. head23 owns XK18 XK24 XK29 P50a, kick23 owns XK19 P22a XK20 P03d IR22, hat23 owns XK21 XK22 P05a IR46, palm23 owns XK23 P45b P44a IR44. Scratch under build/luthier2 by owner. Freeze comparisons before intervention. No retries.
+No active assignments. See the [batch 23 closeout](luthier2-batches.md#batch-23-closeout). Retests remain on hold.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -111,6 +111,8 @@ These are proposed reuse relationships, not restrictions on independent research
 | XS14 | XS23 | Separate instability from a small response maximum |
 | XS23 | RE48 | Require measured impedance and an independently observed wolf |
 | XS22 | RE47 | Require synchronized bridge and separation measurements |
+| P03d | XK33 | Resolve the long rim contact work deficit |
+| XK33 | RE49 | Require time-aligned force and velocity with separate returned work |
 | XK32 | RE46 | Require a qualified decay estimator |
 | XK30 | RE16 | Keyboard cleanup and numerical parity |
 | XS01 | RE17 | Independent block sizes and PCM parity |
@@ -229,6 +231,7 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [ ] RE46 Revisit `XK10` after XK32 with carrier tracking, the original matched-band controls and additional unseen keys and noise seeds.
 - [ ] RE47 Revisit `XS04` ([release transients](luthier2-string-release.md)) after XS22. Keep both pulls, signed impulses and the 0.1 Hz threshold. Test additional pulls without selecting for shift size.
 - [ ] RE48 Revisit `XS14` ([wolf bursts](luthier2-cello-motion.md)) after XS23. Preserve both resonance centers, pitch sweep, uncoupled control and burst criteria, then test held pitches.
+- [ ] RE49 Revisit `P03d` ([rim work](luthier2-drum-drive.md)) after XK33. Retain the one and eight millisecond pulses, one microjoule minimum, silent controls and disconnected wires. Hold out additional measured strikes.
 
 - [CORE04](luthier2-cold.md) revisits [S01](luthier2-experiments.md#l2-s01-and-s02--rosin-memory-and-slip-onset) with finer timing. [CORE05](luthier2-fade.md) revisits [W01](luthier2-experiments.md#l2-w01--switching-component-faults) with a phase sweep and absolute bounds.
 
@@ -408,7 +411,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] NF19 [VKPlate](luthier2-sources.md#vkplate) — Plate eigenvectors up to sign on a common spatial grid. [Verified](luthier2-bar-bending.md)
 - [x] NF20 [magpie-python](luthier2-sources.md#magpie-python) — Modal identification against unseen mode indices. [Verified](luthier2-bar-bending.md)
 - [x] NF21 [VKGong](luthier2-sources.md#vkgong) — Gong mode conversion versus launch energy. [Verified](luthier2-gong-motion.md)
-- [ ] IR22 [ChowKick](luthier2-sources.md#chowkick) — Kick resonator, hold out excitation duration.
+- [x] IR22 [ChowKick](luthier2-sources.md#chowkick) — Kick resonator, hold out excitation duration. [Verified](luthier2-drum-drive.md)
 - [x] NF23 [BYOD](luthier2-sources.md#byod) — Scanner tap weights and stereo phase. [Verified](luthier2-circuits.md)
 - [x] NF24 [WaveDigitalFilters](luthier2-sources.md#wavedigitalfilters) — Capacitor state between unequal pulses. [Verified](luthier2-circuits.md)
 - [ ] IR26 [setBfree](luthier2-sources.md#setbfree) — Tonewheel key, hold out drawbar position and foldback.
@@ -422,8 +425,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [ ] IR39 [Voc](luthier2-sources.md#voc) — Vocal tract, hold out an obstruction release time.
 - [x] IR41 [Openhorn](luthier2-sources.md#openhorn) — Wind start at a held-out pressure with register checks. [Verified](luthier2-brass-starts.md)
 - [ ] IR43 [Aulos](luthier2-sources.md#aulos) — Wind pipe re-entry with residual motion.
-- [ ] IR44 [Tao](luthier2-sources.md#tao) — Vibrating grid at an off-node strike.
-- [ ] IR46 [Los Platos](luthier2-sources.md#los-platos) — Cymbal strike and choke at a held-out pressure.
+- [x] IR44 [Tao](luthier2-sources.md#tao) — Vibrating grid at an off-node strike. [Verified](luthier2-palm-motion.md)
+- [x] IR46 [Los Platos](luthier2-sources.md#los-platos) — Cymbal strike and choke at a held-out pressure. [Verified](luthier2-cymbal-motion.md)
 - [ ] IR48 [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Kalimba tine under different cover fractions.
 - [x] IR49 [Balatube](luthier2-sources.md#balatube) — Free bar and stopped tube with matched hit duration. [Verified](luthier2-bar-impact.md)
 - [x] IR51 [Resonarium](luthier2-sources.md#resonarium) — Resonator bank after a silent interval. [Verified](luthier2-bridge-loading.md)
@@ -503,21 +506,22 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 
 #### [Drums, cymbals and auxiliary percussion](luthier2-review-struck.md#from-independent-kit-hits-to-interacting-bodies)
 
-- [ ] XK18 Separate uneven lug splitting from two-head cavity coupling. Vary air loading and impact energy independently to identify pitch glide.
-- [ ] XK19 Compare buried and rebounding kick beaters at equal speed. Vary vent area and pillow damping separately. Log repeat impacts and both head decays.
-- [ ] XK20 Match snare ghost and accent velocities across wire tensions. Compare contact fraction and decay. Isolate rim and shell work for cross-stick and brush strokes.
-- [ ] XK21 Sweep bell, bow and edge with tip, shoulder, brush and mallet. Compare moving choke locations with a fixed release using mode-specific decay.
-- [ ] XK22 Close and reopen tilted hats at equal speed. Disable squeezed air and wobble separately. Track contact arc and release impulse.
-- [ ] XK23 Vary palm angle at fixed area and hold time on a hand drum. Check angular mode balance and damping after release.
-- [ ] XK24 Retune a ringing timpani head continuously. Check phase continuity independently of kettle-induced frequency ratios.
+- [x] XK18 Separate uneven lug splitting from two-head cavity coupling. Vary air loading and impact energy independently to identify pitch glide. [Verified](luthier2-head-waves.md)
+- [x] XK19 Compare buried and rebounding kick beaters at equal speed. Vary vent area and pillow damping separately. Log repeat impacts and both head decays. [Verified](luthier2-drum-drive.md)
+- [x] XK20 Match snare ghost and accent velocities across wire tensions. Compare contact fraction and decay. Isolate rim and shell work for cross-stick and brush strokes. [Verified](luthier2-drum-drive.md)
+- [x] XK21 Sweep bell, bow and edge with tip, shoulder, brush and mallet. Compare moving choke locations with a fixed release using mode-specific decay. [Verified](luthier2-cymbal-motion.md)
+- [x] XK22 Close and reopen tilted hats at equal speed. Disable squeezed air and wobble separately. Track contact arc and release impulse. [Verified](luthier2-cymbal-motion.md)
+- [x] XK23 Vary palm angle at fixed area and hold time on a hand drum. Check angular mode balance and damping after release. [Verified](luthier2-palm-motion.md)
+- [x] XK24 Retune a ringing timpani head continuously. Check phase continuity independently of kettle-induced frequency ratios. [Verified](luthier2-head-waves.md)
 - [ ] XK25 Move a triangle or cowbell grip during decay. Compare mode-specific loss against an equal overall fade.
 - [ ] XK26 Change block cavity volume at fixed roof stiffness. Compare coupled roof and air resonances to the vented control.
 - [ ] XK27 Compare explicit shaker grains and stochastic collisions over fixed seeds using inter-impact distributions and burst lengths.
 - [ ] XK28 Double scraper speed at fixed ridge spacing. Distinguish tooth-rate changes from stick-slip and rattling pin events at unchanged resonator pitch.
-- [ ] XK29 [Check mesh dispersion and air loading](luthier2-review-struck.md#following-the-references) separately. Refine a rectangular mesh at matched supports, then compare dry and air-loaded plate poles.
+- [x] XK29 [Check mesh dispersion and air loading](luthier2-review-struck.md#following-the-references) separately. Refine a rectangular mesh at matched supports, then compare dry and air-loaded plate poles. [Verified](luthier2-head-waves.md)
 - [x] XK30 [Check exported behavior](luthier2-review-struck.md#where-state-survives-today) for retained bar mobility, keyboard coupling and kit event order across block sizes. Preserve Pocket and Rock v1 replay and Rock v2 controls. [Refuted](luthier2-playback-coverage.md)
 - [ ] XK31 [Hammer footprint](luthier2-felt-contact.md) Check convergence with mode count and replay the same measured force through different spatial patches before allowing force feedback.
 - [ ] XK32 [Drift and damping](luthier2-piano-partials.md) Quantify the amplitude bias of fixed and moving analysis windows on constant-energy chirps and independently damped tones.
+- [ ] XK33 [Rim and shell work](luthier2-drum-drive.md) Qualify measured cross-stick and brush forces with synchronized contact velocity. Separate gross delivered work from energy returned to the hand and net work at each port.
 
 ### Additional investigations for air, voice and electronic instruments
 
@@ -575,14 +579,14 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P03a [PMS](luthier2-sources.md#pms) — Close the bow loop with nut and bridge returns before adding torsion or thermal history. [Verified](luthier2-bow-return.md)
 - [x] P03b [PMS](luthier2-sources.md#pms) — Change each wear domain during ongoing contact and measure discontinuities. [Refuted](luthier2-history.md)
 - [x] P03c [PMS](luthier2-sources.md#pms) — Separate hand landing, unloading and old pluck nulls from course and pedal identity. [Verified](luthier2-string-release.md)
-- [ ] P03d [PMS](luthier2-sources.md#pms) — Isolate snare wires, rim contact and mallet duration from fitted responses.
+- [x] P03d [PMS](luthier2-sources.md#pms) — Isolate snare wires, rim contact and mallet duration from fitted responses. [Refuted](luthier2-drum-drive.md)
 - [ ] P03e [PMS](luthier2-sources.md#pms) — Separate feedback from output expression for jets, reeds, valves, drones and nasal branches.
 - [x] P04a [Pajupilli](luthier2-sources.md#pajupilli) — Separate pick compliance, tension and pickup gap from signed polarization loading. [Verified](luthier2-pluck-transfer.md)
 - [x] P04b [Pajupilli](luthier2-sources.md#pajupilli) — Measure local bow shear and preserve ringing state through harp disc travel separately. [Verified](luthier2-shear.md)
 - [x] P04c [Pajupilli](luthier2-sources.md#pajupilli) — Test mallet restrike, torsion, tubes, pickups, pedals and longitudinal motion individually. [Verified](luthier2-bar-impact.md)
 - [ ] P04d [Pajupilli](luthier2-sources.md#pajupilli) — Isolate hole, lip, tract, free-reed, organ chest and vocal controls.
 - [x] P04e [Pajupilli](luthier2-sources.md#pajupilli) — Track directional cancellation with a moving source and fixed capture. [Verified](luthier2-direction.md)
-- [ ] P05a [DustyTable](luthier2-sources.md#dustytable) — Test impact convergence separately for rim, stylus and felt laws.
+- [x] P05a [DustyTable](luthier2-sources.md#dustytable) — Test impact convergence separately for rim, stylus and felt laws. [Verified](luthier2-cymbal-motion.md)
 - [x] P05b [DustyTable](luthier2-sources.md#dustytable) — Drive defects by travel, stopping and reversal with distinct press and release thresholds. [Verified](luthier2-defect.md)
 
 ### First citation search
@@ -603,7 +607,7 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 - [x] P19a [VKPlate](luthier2-sources.md#vkplate) — Track common-grid shape overlap and sign through a crossing. [Verified](luthier2-tracking.md)
 - [x] P20a [magpie-python](luthier2-sources.md#magpie-python) — Infer modulus from training modes and predict held-out supports. [Verified](luthier2-bar-bending.md)
 - [x] P21a [VKGong](luthier2-sources.md#vkgong) — Separate in-plane transfer from strike duration across rates. [Verified](luthier2-gong-motion.md)
-- [ ] P22a [ChowKick](luthier2-sources.md#chowkick) — Vary pulse shape at fixed kick resonance and measure apparent glide.
+- [x] P22a [ChowKick](luthier2-sources.md#chowkick) — Vary pulse shape at fixed kick resonance and measure apparent glide. [Verified](luthier2-drum-drive.md)
 - [x] P23a [BYOD](luthier2-sources.md#byod) — Separate scanner taps and channel phase from rotor motion. [Verified](luthier2-pickup-observations.md)
 - [x] P24a [WaveDigitalFilters](luthier2-sources.md#wavedigitalfilters) — Measure capacitor memory under paired pulses without hat contact. [Verified](luthier2-circuits.md)
 - [x] P25a [flute-thesis](luthier2-sources.md#flute-thesis) — Validate flute geometry units, chimney mass and upper resonances against a second solver. [Verified](luthier2-duct-studies.md)
@@ -647,16 +651,16 @@ Each P item follows one bullet in the linked project’s **Submediant gaps** sec
 
 ### Percussion and resonator discoveries
 
-- [ ] P44a [Tao](luthier2-sources.md#tao) — Balance contact and nodal power at interpolated interior and boundary points.
+- [x] P44a [Tao](luthier2-sources.md#tao) — Balance contact and nodal power at interpolated interior and boundary points. [Verified](luthier2-palm-motion.md)
 - [x] P44b [Tao](luthier2-sources.md#tao) — Count converged recontacts after separation. [Verified](luthier2-felt-contact.md)
 - [x] P45a [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Hold finger pressure at a separate head position during a strike. [Verified](luthier2-coordination.md)
-- [ ] P45b [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Cross gesture force and convolution independently.
+- [x] P45b [Darbuka Plugin](luthier2-sources.md#darbuka-plugin) — Cross gesture force and convolution independently. [Verified](luthier2-palm-motion.md)
 - [x] P46a [Los Platos](luthier2-sources.md#los-platos) — Measure sustained grip effects on wash and ping decay. [Verified](luthier2-pedal.md)
 - [x] P46b [Los Platos](luthier2-sources.md#los-platos) — Test noisy ramps for chatter and direction-dependent reopening. [Verified](luthier2-pedal.md)
 - [x] P47a [Bell Web](luthier2-sources.md#bell-web) — Measure doublet beat spacing and null depth at fixed summed squared weights. [Verified](luthier2-box-response.md)
 - [ ] P48a [FM1 Fimba](luthier2-sources.md#fm1-fimba) — Separate cavity pole shift and muffling under changing aperture with a solid-board control.
 - [x] P49a [Balatube](luthier2-sources.md#balatube) — Vary burst duration and recover material gains on held-out impacts. [Verified](luthier2-bar-impact.md)
-- [ ] P50a [PercPhysicalModel](luthier2-sources.md#percphysicalmodel) — Test thickness scaling and mode budget in tension and bending limits without a gain envelope.
+- [x] P50a [PercPhysicalModel](luthier2-sources.md#percphysicalmodel) — Test thickness scaling and mode budget in tension and bending limits without a gain envelope. [Verified](luthier2-head-waves.md)
 - [x] P51a [Resonarium](luthier2-sources.md#resonarium) — Verify silent state advance, equal-pitch reassignment and the first later bend. [Verified](luthier2-history.md)
 - [x] P52a [GutterSynth](luthier2-sources.md#guttersynth) — Compare in-loop and output filtering for genuine hysteresis under step refinement. [Verified](luthier2-string-feedback.md)
 - [ ] P53a [Bing Bong](luthier2-sources.md#bing-bong) — Distinguish carrier glide from moving modulation sidebands.

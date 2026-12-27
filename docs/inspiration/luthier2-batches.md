@@ -229,6 +229,25 @@ The other twelve primary questions and four direct comparisons yielded
 
 104 investigations remain open. Batch 23 covers drums and cymbals.
 
+## Batch 23 closeout
+
+Fourteen scheduled questions and three additional instrument comparisons
+yielded 16 verified investigations and one refutation. No previous failures
+were retried.
+
+* [Head waves](luthier2-head-waves.md) verified XK18, XK24, XK29 and P50a.
+  The small reference grid omitted valid modes. Keep its deficit and
+  compare the full spectrum with two larger grids.
+* [Drum drive](luthier2-drum-drive.md) verified XK19, XK20, P22a and IR22.
+  P03d missed its minimum work on the long rim pulse. XK33 and RE49
+  reserve the measurement and retry for later.
+* [Cymbal motion](luthier2-cymbal-motion.md) verified XK21, XK22, P05a
+  and IR46. Measure pressure effects on the wash and modal tail separately.
+* [Palm motion](luthier2-palm-motion.md) verified XK23, P45b, P44a and IR44.
+  Distinguish reproducing grid behavior from demonstrating power balance.
+
+89 investigations remain open. Batch 24 covers hand percussion and contact timing.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

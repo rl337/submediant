@@ -173,3 +173,8 @@ and MAGPIE, [NF21](luthier2-gong-motion.md) with the VKGong kernel on
 synthetic modes and [IR49](luthier2-bar-impact.md) with the Balatube
 voice host. One numerical fixture and 16 instrument comparisons remain
 before retries.
+
+Batch 23 closed [IR22](luthier2-drum-drive.md) on the ChowKick linear
+resonator, [IR44](luthier2-palm-motion.md) on an off-node Tao strike
+and [IR46](luthier2-cymbal-motion.md) on Los Platos crash pressure.
+One numerical fixture and 13 instrument comparisons remain before retries.

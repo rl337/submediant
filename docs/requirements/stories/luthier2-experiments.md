@@ -127,6 +127,20 @@ remain open. No prior failure was retried.
 | [boxes](../../../tests/fixtures/acceptance/boxes) | [XK14 XK15 XK16 P47a](../../inspiration/luthier2-box-response.md) for shutters, chambers, tube pitch and beating |
 | [gongs](../../../tests/fixtures/acceptance/gongs) | [XK17 P21a NF21](../../inspiration/luthier2-gong-motion.md) for steelpan energy, stress transfer and gong launch |
 
+The [batch 23 executable revision](https://github.com/rl337/submediant/tree/473d5e469e431c63b06a4ebd011ec2919da86d1f/tests/fixtures/acceptance)
+adds 17 LUT-10 stages. Use `PYTHONPATH=src:tests python -m acceptance run`
+with the exact ID from the [guide](../../guides/luthier2-acceptance.md).
+The rim budget stage requires the P03d counterexample. The sheet cutoff
+stage preserves the original reference truncation. No earlier failure
+was revisited.
+
+| Directory | Investigations and controls |
+|---|---|
+| [headwaves](../../../tests/fixtures/acceptance/headwaves) | [XK18 XK24 XK29 P50a](../../inspiration/luthier2-head-waves.md) for head splitting, pitch motion, dispersion, air loading and mode counts |
+| [drives](../../../tests/fixtures/acceptance/drives) | [XK19 XK20 P22a IR22 P03d](../../inspiration/luthier2-drum-drive.md) for kick pulse, beater restraint, snare tension and rim work |
+| [cymbals](../../../tests/fixtures/acceptance/cymbals) | [XK21 XK22 P05a IR46](../../inspiration/luthier2-cymbal-motion.md) for moving choke, hat motion, impact convergence and crash damping |
+| [palms](../../../tests/fixtures/acceptance/palms) | [XK23 P45b P44a IR44](../../inspiration/luthier2-palm-motion.md) for hand orientation, filter isolation and grid contact |
+
 ## Replay a historical experiment
 
 The implementation links below open immutable source files in Git. Use the linked revision in a separate checkout. The last [integrated research tree](https://github.com/rl337/submediant/tree/dec7828bb17822aa3d16089fbd4f3302c4fe4e70) contains all the retired commands, adapters, test fixtures and original scripts. Where the initial implementation changed, consult the linked record for its generating revision and environment. Original private audio, generated tables and external checkouts are still required where specified. A Git checkout alone cannot reproduce machine timings or recover private samples.
