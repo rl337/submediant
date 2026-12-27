@@ -1,0 +1,40 @@
+{
+  "id": "taloneth_stick_crossing",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish bow rebound from static load sharing",
+  "description": "Taloneth is designing a performance that moves a bow across adjacent strings and back. A static load split assumes the stick settles immediately. If the stick rebounds, the player could lose contact or hear a second attack after leveling the bow. He needs the timing of contact and the strength of residual force before deciding whether static pressure is enough.",
+  "implementation": "Sweep one tilt cycle at 40 and 60 Hz under 1 N. Compare two unilateral supports with a damped stick against a flexible ribbon in equilibrium at the same angle.",
+  "control": "Check lift and return on both strings. Compare total force over the first five milliseconds after leveling and repeat at double integration resolution.",
+  "validation": "Require at least two transitions per string, a timing change of one frame per sweep or more, nonnegative loads and residual RMS above 0.001 N versus static deviation below 1e-10 N. Require refinement below 0.5%.",
+  "sources": [
+    "src/submediant/bow_spatial.py",
+    "src/submediant/luthier_ribbon.py"
+  ],
+  "steps": [
+    {
+      "do": "cross_pair",
+      "with": {},
+      "expect": {
+        "transitions": {
+          "gte": 2
+        },
+        "shift": {
+          "gte": 1
+        },
+        "minimum": {
+          "gte": 0
+        },
+        "static": {
+          "lt": 1e-10
+        },
+        "residual": {
+          "gt": 0.001
+        },
+        "refinement": {
+          "lt": 0.005
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "id": "taloneth_clamped_return",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Locate detuning near the bridge",
+  "description": "Taloneth is moving a virtual bow close to the bridge to change a note\u2019s color. The short section of string may have less travel time than the simulation can represent. If the delay is rounded up, the entire string can sound flat. He checks which positions change the loop tuning before adjusting the player\u2019s pitch.",
+  "implementation": "Solve the phase condition across both fractional segments, registered returns and a single loss pole at requested pitches of 200 and 600 Hz.",
+  "control": "Compare three positions with and without the two-sample segment floor against direct complex frequency responses. Keep the ordinary position as a negative control.",
+  "validation": "Require under 0.01 cent error, over 5 cents flattening at the shortest segment and a change below 0.01 cent at the ordinary position. This checks the linear loop alone.",
+  "sources": [
+    "src/submediant/bow_spatial.py",
+    "src/submediant/tine_response.py"
+  ],
+  "steps": [
+    {
+      "do": "segment_pitch",
+      "with": {},
+      "expect": {
+        "cents": {
+          "lt": 0.01
+        },
+        "floor": {
+          "gt": 5
+        },
+        "unaffected": {
+          "lt": 0.01
+        }
+      }
+    }
+  ]
+}

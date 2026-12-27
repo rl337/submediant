@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_spatial_modes",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check two directions of bow motion and a sealed plate",
+  "description": "Taloneth wants to simplify a bowed instrument while keeping the motion that a microphone might miss. The bow pushes the wire down and drags it sideways. A wooden plate stretches and compresses the air beneath it. If the simpler equations omit one of these effects, he could tune the wrong part of the instrument. He checks the wire and the plate independently before trying to connect them.",
+  "implementation": "Use a complete sine basis to predict normal and sideways wire displacement and a plate receiver under two launch speeds. Use uniform sealed pressure and a global stretching term.",
+  "control": "Compare 512 samples per trace against independent spatial finite differences. Remove bow friction, stretching and sealed pressure one at a time.",
+  "validation": "Require relative errors below 1e-7 and changes above 0.001 when each mechanism is removed. The pressure check excludes spatial air modes.",
+  "sources": [
+    "src/submediant/bow_spatial.py"
+  ],
+  "steps": [
+    {
+      "do": "grid_response",
+      "with": {},
+      "expect": {
+        "normal": {
+          "lt": 1e-07
+        },
+        "friction": {
+          "lt": 1e-07
+        },
+        "pressure": {
+          "lt": 1e-07
+        },
+        "shear": {
+          "gt": 0.001
+        },
+        "linear": {
+          "gt": 0.001
+        },
+        "vented": {
+          "gt": 0.001
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_sliding_network",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Follow a sliding finger across a coupled string pair",
+  "description": "Taloneth is building a guitar in which pressing one string can set another ringing through a shared support. A stationary finger could match one note but miss how the neighboring string responds during a slide. He wants to predict the motion of the fingertip and both strings on a slide in a direction that he kept out of calibration.",
+  "implementation": "Move a spring contact along the first of two stiff strings joined at a single point. Compare the first 384 samples of midpoint and finger displacements at 24 kHz.",
+  "control": "Use a fixed finger and two trajectories from the original NESS network, holding out the slide toward the nut. Repeat with a parked finger and a disconnected spring.",
+  "validation": "Require under 1% relative error per channel on each trajectory. Parking must cost over 5% on both moving first strings. The disconnected second string must be silent.",
+  "sources": [
+    "src/submediant/bow_spatial.py"
+  ],
+  "steps": [
+    {
+      "do": "slide_stop",
+      "with": {},
+      "expect": {
+        "wire": {
+          "lt": 0.01
+        },
+        "receiver": {
+          "lt": 0.01
+        },
+        "finger": {
+          "lt": 0.01
+        },
+        "parked": {
+          "gt": 0.05
+        },
+        "disconnected": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}
