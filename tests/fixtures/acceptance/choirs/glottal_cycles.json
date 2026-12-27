@@ -1,0 +1,30 @@
+{
+  "id": "taloneth_glottal_cycles",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Find the cause of an uneven sung tone",
+  "description": "Taloneth is shaping an exposed vocal line. The voice sounds uneven, and he needs to know whether to steady the timing of the vocal folds, smooth the strength of each pulse or reduce escaping breath. He holds the jaw still and varies those three features in isolation and together, checking whether each can be read from the air pulses alone.",
+  "implementation": "Use FlowCycles to detect complete openings, project gain onto a raised cosine and measure relative residual energy as a root mean square ratio.",
+  "control": "Use six known spacings and gains with two opposed breath sign sequences. Include dry and single-change conditions that expose cross-talk.",
+  "validation": "Require exact spacing in samples and gain and breath fraction errors below 1e-9. These ideal pulses have silent closed phases and symmetric opening shapes.",
+  "sources": [
+    "src/submediant/choir_source.py"
+  ],
+  "steps": [
+    {
+      "do": "recover_pulses",
+      "with": {},
+      "expect": {
+        "period": {
+          "eq": 0
+        },
+        "gain": {
+          "lt": 1e-09
+        },
+        "noise": {
+          "lt": 1e-09
+        }
+      }
+    }
+  ]
+}

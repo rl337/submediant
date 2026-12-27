@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_section_tuning",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Decide when to adjust a choir vowel",
+  "description": "Taloneth wants the high and low sections of a choir to sustain a vowel without losing its color. Opening the mouth can bring the first resonance closer to a strong harmonic, but indiscriminate movement can spoil an already suitable vowel. He compares a fixed mouth opening with small adjustments across the bass, tenor, alto and soprano ranges.",
+  "implementation": "Use JawAdjustment and SplitTract to change front area near the second harmonic for lower parts and toward the fundamental for upper parts. Repeat for two vowel shapes and two pitches per part.",
+  "control": "Find pressure zeros of two ideal tube sections independently and include vowels that should stay fixed.",
+  "validation": "Require first resonance errors below 1e-6 Hz, a best improvement above 1 Hz per part, zero regression and at least one unchanged case. No singer dispersion or measured anatomy.",
+  "sources": [
+    "src/submediant/choir_source.py"
+  ],
+  "steps": [
+    {
+      "do": "adjust_sections",
+      "with": {},
+      "expect": {
+        "pole_hz": {
+          "lt": 1e-06
+        },
+        "minimum_best_hz": {
+          "gt": 1
+        },
+        "regression_hz": {
+          "eq": 0
+        },
+        "fixed": {
+          "gt": 0
+        }
+      }
+    }
+  ]
+}

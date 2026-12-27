@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_carrier_attack",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check the rise of a modulated tone",
+  "description": "Taloneth wants a synthetic note to swell at the same speed as a reference. An attack that restarts between audio chunks can sound like repeated strikes, and a change in modulation can disguise the problem. He keeps both oscillator speeds and feedback fixed while lengthening the attack and listens for a single continuous swell through the measured tone envelope.",
+  "implementation": "Inject CarrierEnvelope around OperatorPair and extend the carrier attack from 128 to 256 samples. Compare eight windows of level and complex projections with the Android kernel.",
+  "control": "Apply the original settings to the reserved input and compare irregular chunks against one continuous pass. The two upstream engines share ancestry.",
+  "validation": "Require worst relative window errors below 0.0001 in both settings, exact partition equality and over 1% mismatch on at least one window with the wrong setting. Only the isolated operator pair is covered.",
+  "sources": [
+    "src/submediant/choir_source.py",
+    "src/submediant/feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "operator_attack",
+      "with": {},
+      "expect": {
+        "baseline": {
+          "lt": 0.0001
+        },
+        "held": {
+          "lt": 0.0001
+        },
+        "reset": {
+          "gt": 0.01
+        },
+        "partition": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}

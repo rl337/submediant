@@ -1,0 +1,34 @@
+{
+  "id": "taloneth_feedback_shift",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Separate oscillator feedback from a volume change",
+  "description": "Taloneth is recreating the bite of a synthetic tone. Feeding a little of the previous vibration back into the oscillator changes the shape of the tone even if the volume setting stays the same. He keeps the attack fixed and checks whether changing only the feedback reproduces the reference, including when the sound is processed in uneven chunks.",
+  "implementation": "Inject CarrierEnvelope around OperatorPair and change feedback from one sixteenth to one quarter. Compare eight windows of level and complex projections with the Dexed kernel.",
+  "control": "Apply the original settings to the reserved input and compare irregular chunks against one continuous pass. The two upstream engines share ancestry.",
+  "validation": "Require worst relative window errors below 0.0001 in both settings, exact partition equality and over 1% mismatch on at least one window with the wrong setting. Only the isolated operator pair is covered.",
+  "sources": [
+    "src/submediant/choir_source.py",
+    "src/submediant/feedback.py"
+  ],
+  "steps": [
+    {
+      "do": "operator_feedback",
+      "with": {},
+      "expect": {
+        "baseline": {
+          "lt": 0.0001
+        },
+        "held": {
+          "lt": 0.0001
+        },
+        "reset": {
+          "gt": 0.01
+        },
+        "partition": {
+          "eq": 0
+        }
+      }
+    }
+  ]
+}
