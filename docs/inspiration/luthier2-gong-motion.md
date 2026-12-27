@@ -39,3 +39,43 @@ and is outside these comparisons.
   below 1e-8 in the passive cases, at least 10% transfer when connected,
   at least 10% artificial growth one-way and zero disconnected transfer.
   This tests a reduced resonant pair after launch, excluding radiation.
+
+## Independent references
+
+[VK-Gong](https://github.com/rodrigodzf/VKGong/tree/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3)
+is an unofficial mirror published by Rodrigo Diaz under
+[CC BY-SA 4.0](https://github.com/rodrigodzf/VKGong/blob/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3/LICENSE).
+Used its original [raised cosine](https://github.com/rodrigodzf/VKGong/blob/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3/matlab/VK-Gong/Code/Excitation%20and%20damping%20functions/Common/StrikeExcitation.m)
+and [time integrator](https://github.com/rodrigodzf/VKGong/blob/35dfbf41f0f9d197a2e64fc44841d611dad8b9f3/matlab/VK-Gong/Code/Time%20integration%20functions/Common/ftime_imperfect_verlet.m)
+unchanged under Octave 9.4. Inputs are synthetic. No bundled example
+data, original source, instrument geometry or fitted coefficients are
+redistributed. The [trace](../../tests/fixtures/gongs/state.npy) comprises
+downsampled numerical output, with centered velocity and four metadata
+columns added. It is available under the same CC BY-SA 4.0 terms.
+
+Time zero labels the first output of the update, corresponding to
+force sample zero. The two samples on each side of a reporting instant
+supply the centered derivative. First sampled energy, peak upper fraction,
+peak strain fraction and maximum relative total drift after release follow.
+
+| kHz | ms | Field | Impulse | Energy | Upper | Strain | Drift |
+|---:|---:|---|---:|---:|---:|---:|---:|
+| 24 | 1 | off | 1.5 | 1.110588 | 0 | 0 | 0.000158 |
+| 24 | 1 | on | 1.5 | 1.110556 | 0.008916 | 0.063668 | 0.000183 |
+| 24 | 3 | off | 1.5 | 1.001121 | 0 | 0 | 0.000108 |
+| 24 | 3 | on | 1.5 | 0.999818 | 0.008643 | 0.057846 | 0.000104 |
+| 48 | 1 | off | 1.5 | 1.110577 | 0 | 0 | 0.000039 |
+| 48 | 1 | on | 0.5 | 0.123397 | 0.000312 | 0.007759 | 0.000040 |
+| 48 | 1 | on | 1.0 | 0.493585 | 0.003927 | 0.029804 | 0.000042 |
+| 48 | 1 | on | 1.5 | 1.110554 | 0.008843 | 0.063793 | 0.000046 |
+| 48 | 3 | off | 1.5 | 1.001046 | 0 | 0 | 0.000027 |
+| 48 | 3 | on | 1.5 | 0.999762 | 0.008581 | 0.057651 | 0.000025 |
+
+For XK17 the [PMS mallet](https://github.com/xirtus/pms/blob/e788369a3627d0229de073af0173968975e3efc7/src/mallet.rs#L1361-L1375)
+uses a product of two fundamental quadratures to excite upper modes.
+PMS inspired the one-way control. Here the phase-locked envelopes obey
+dy/dt = g x². Reciprocal feedback adds dx/dt = −g x y.
+Then x² + y² is constant. From x(0) = A and y(0) = 0 the solution
+is A times sech and tanh of A g t. Without feedback x stays constant
+and y grows linearly. This is a mechanism check, excluding the PMS
+oscillator phases, decay, noise and radiation.
