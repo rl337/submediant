@@ -104,6 +104,14 @@ from . import cellos
 from .cellos import CellosActions
 from . import spatial
 from .spatial import SpatialActions
+from . import loops
+from .loops import LoopsActions
+from . import courses
+from .courses import CoursesActions
+from . import loading
+from .loading import LoadingActions
+from . import grazing
+from .grazing import GrazingActions
 from .radiation import RadiationActions
 from .excitation import ExcitationActions
 from .impact import ImpactActions
@@ -211,6 +219,10 @@ class Runner:
                  returns_actions: ReturnsActions,
                  cellos_actions: CellosActions,
                  spatial_actions: SpatialActions,
+                 loops_actions: LoopsActions,
+                 courses_actions: CoursesActions,
+                 loading_actions: LoadingActions,
+                 grazing_actions: GrazingActions,
                  loads: RadiationActions, line: ExcitationActions, strikes: ImpactActions,
                  stick_actions: StickActions,
                  hats_actions: HatsActions,
@@ -287,6 +299,10 @@ class Runner:
                         (returns_actions, returns.OBSERVATIONS),
                         (cellos_actions, cellos.OBSERVATIONS),
                         (spatial_actions, spatial.OBSERVATIONS),
+                        (loops_actions, loops.OBSERVATIONS),
+                        (courses_actions, courses.OBSERVATIONS),
+                        (loading_actions, loading.OBSERVATIONS),
+                        (grazing_actions, grazing.OBSERVATIONS),
                         (loads, radiation.OBSERVATIONS),
                         (line, excitation.OBSERVATIONS), (strikes, impact.OBSERVATIONS),
                         (stick_actions, stick.OBSERVATIONS),

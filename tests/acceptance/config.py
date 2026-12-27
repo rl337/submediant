@@ -61,6 +61,10 @@ from submediant.bow_recovery import BowRecoveryConfig
 from submediant.bow_return import BowReturnConfig
 from submediant.cello_motion import CelloMotionConfig
 from submediant.bow_spatial import BowSpatialConfig
+from submediant.loop_phase import LoopPhaseConfig
+from submediant.course_motion import CourseMotionConfig
+from submediant.bridge_loading import BridgeLoadingConfig
+from submediant.string_feedback import StringFeedbackConfig
 from submediant.kick_motion import KickConfig
 from .wire import WireActions
 from .landing import LandingActions
@@ -112,6 +116,10 @@ from .recovery import RecoveryActions
 from .returns import ReturnsActions
 from .cellos import CellosActions
 from .spatial import SpatialActions
+from .loops import LoopsActions
+from .courses import CoursesActions
+from .loading import LoadingActions
+from .grazing import GrazingActions
 from .radiation import RadiationActions
 from .impact import ImpactActions
 from .excitation import ExcitationActions
@@ -184,6 +192,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
                        BowReturnConfig,
                        CelloMotionConfig,
                        BowSpatialConfig,
+                       LoopPhaseConfig,
+                       CourseMotionConfig,
+                       BridgeLoadingConfig,
+                       StringFeedbackConfig,
                        MalletConfig, HarpConfig, WindExcitationConfig,
                        StickMotionConfig, RimContactConfig, TonewheelConfig, FeedbackConfig,
                        PerformanceRoomConfig, PercussionConfig):
@@ -242,6 +254,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
     def get_returns_actions_class(self): return ReturnsActions
     def get_cellos_actions_class(self): return CellosActions
     def get_spatial_actions_class(self): return SpatialActions
+    def get_loops_actions_class(self): return LoopsActions
+    def get_courses_actions_class(self): return CoursesActions
+    def get_loading_actions_class(self): return LoadingActions
+    def get_grazing_actions_class(self): return GrazingActions
     def get_radiation_actions_class(self): return RadiationActions
     def get_impact_actions_class(self): return ImpactActions
     def get_excitation_actions_class(self): return ExcitationActions
@@ -348,6 +364,10 @@ class AcceptanceConfig(WindMotionConfig, FamilyCandidateConfig,
         self.register(ReturnsActions, self.get_returns_actions_class(), singleton=True)
         self.register(CellosActions, self.get_cellos_actions_class(), singleton=True)
         self.register(SpatialActions, self.get_spatial_actions_class(), singleton=True)
+        self.register(LoopsActions, self.get_loops_actions_class(), singleton=True)
+        self.register(CoursesActions, self.get_courses_actions_class(), singleton=True)
+        self.register(LoadingActions, self.get_loading_actions_class(), singleton=True)
+        self.register(GrazingActions, self.get_grazing_actions_class(), singleton=True)
         self.register(RadiationActions, self.get_radiation_actions_class(), singleton=True)
         self.register(ImpactActions, self.get_impact_actions_class(), singleton=True)
         self.register(ExcitationActions, self.get_excitation_actions_class(), singleton=True)

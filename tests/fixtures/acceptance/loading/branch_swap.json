@@ -1,0 +1,33 @@
+{
+  "id": "taloneth_branch_swap",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Check whether either remote drum can load the string",
+  "description": "Taloneth is exploring an instrument where two springs carry motion from a string to distant drumheads. Adding a drum sound after the string has been calculated could sound convincing while missing the pull back through the springs. He damps one head and swaps the branches to check that the effect travels back to the string and follows the physical connection.",
+  "implementation": "Measure the five velocities at three frequencies with equal membrane losses, then with damping raised on each side separately.",
+  "control": "Compare a reciprocal spring assembly with recursive impedance elimination and exchange the two branches before comparing the traces.",
+  "validation": "Require velocity error below 1e-9 m/s, relative power error below 1e-9 and exchange error below 1e-10 m/s. Require over 1% change in the driven string from remote damping.",
+  "sources": [
+    "src/submediant/bridge_loading.py"
+  ],
+  "steps": [
+    {
+      "do": "exchange_branches",
+      "with": {},
+      "expect": {
+        "mobility": {
+          "lt": 1e-09
+        },
+        "power": {
+          "lt": 1e-09
+        },
+        "damped": {
+          "gt": 0.01
+        },
+        "swap": {
+          "lt": 1e-10
+        }
+      }
+    }
+  ]
+}

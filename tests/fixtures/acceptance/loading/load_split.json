@@ -1,0 +1,44 @@
+{
+  "id": "taloneth_load_split",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Know when a vibrating bridge splits a string note",
+  "description": "Taloneth is tuning a guitar model whose bridge moves strongly at one pitch. Treating the bridge as a source of damping can shorten a note, but a player might hear two pitches when the bridge and string vibrate together. He needs to locate that split and check whether an older decay correction is charging the string twice for the same energy transfer.",
+  "implementation": "Sweep a body resonance across a 220 Hz string in nine steps and measure both complex poles with intrinsic loss alone. Add scalar bridge loss again at coincidence as a control.",
+  "control": "Compare with an independently expanded determinant and the original fixed-frequency bridge conductance model.",
+  "validation": "Require errors below 1e-6 Hz and 1e-6 per second, over 10 Hz splitting and over 3 Hz departure at coincidence. Check that all nine settings miss by over 1 Hz, the extra scalar rate exceeds 200 per second and double counting raises mean loss by over one per second.",
+  "sources": [
+    "src/submediant/bridge_loading.py",
+    "src/submediant/guitar_scale.py",
+    "src/submediant/luthier_bridge.py"
+  ],
+  "steps": [
+    {
+      "do": "sweep_load",
+      "with": {},
+      "expect": {
+        "hz_error": {
+          "lt": 1e-06
+        },
+        "loss_error": {
+          "lt": 1e-06
+        },
+        "split_hz": {
+          "gt": 10
+        },
+        "departure_hz": {
+          "gt": 3
+        },
+        "duplicate_loss": {
+          "gt": 1
+        },
+        "misses": {
+          "eq": 9
+        },
+        "scalar_peak": {
+          "gt": 200
+        }
+      }
+    }
+  ]
+}

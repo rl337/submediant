@@ -1,0 +1,36 @@
+{
+  "id": "taloneth_idle_load",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Distinguish damping an idle string from disconnecting it",
+  "description": "Taloneth is deciding how to represent a guitarist resting a finger on an unplayed string. A damped string still pulls on the shared support, so simply removing it can change the note that the guitarist is playing. He measures motion at the driven string to find out whether the distinction matters even when the idle string has no audible channel.",
+  "implementation": "Drive a mode at three frequencies and measure complex velocities and absorbed power with a lightly damped, heavily damped or disconnected neighbor.",
+  "control": "Eliminate the passive receiver analytically and check the disconnected port against a single free mode.",
+  "validation": "Keep velocity error below 1e-9 m/s, relative power error below 1e-9 and isolation error below 1e-12 m/s. Require damping and detachment each to change the donor response by over 5%.",
+  "sources": [
+    "src/submediant/bridge_loading.py"
+  ],
+  "steps": [
+    {
+      "do": "damp_receiver",
+      "with": {},
+      "expect": {
+        "mobility": {
+          "lt": 1e-09
+        },
+        "power": {
+          "lt": 1e-09
+        },
+        "damped": {
+          "gt": 0.05
+        },
+        "detached": {
+          "gt": 0.05
+        },
+        "isolation": {
+          "lt": 1e-12
+        }
+      }
+    }
+  ]
+}

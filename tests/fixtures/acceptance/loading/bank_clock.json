@@ -1,0 +1,39 @@
+{
+  "id": "taloneth_bank_clock",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Restore a muted resonator at the expected instant",
+  "description": "Taloneth is matching a bank of ringing resonators. A player briefly mutes one resonator while the other keeps sounding, then repeats the gesture by muting the whole bank. If the muted loop pauses in both cases, a restored echo can arrive at the wrong instant. He compares the surviving tail to decide when to advance each loop.",
+  "implementation": "Apply a unit impulse to two parallel Resonarium lanes and observe the first after a 512-sample silent window at two block sizes. Use the measured loop controls to predict the solo signal.",
+  "control": "Compare with the pinned C++ kernel and its uninterrupted and paused suffixes. Leave a second lane active in only one of the two mute trials.",
+  "validation": "Require two block sizes, exact silence, correct host suffixes within 1e-6 relative error and the wrong clock over 10% error. Require native suffix error below 0.1%.",
+  "sources": [
+    "src/submediant/bridge_loading.py"
+  ],
+  "steps": [
+    {
+      "do": "restore_bank",
+      "with": {},
+      "expect": {
+        "suffix": {
+          "lt": 0.001
+        },
+        "silence": {
+          "eq": 0
+        },
+        "running": {
+          "lt": 1e-06
+        },
+        "paused": {
+          "lt": 1e-06
+        },
+        "wrong_clock": {
+          "gt": 0.1
+        },
+        "blocks": {
+          "eq": 2
+        }
+      }
+    }
+  ]
+}
