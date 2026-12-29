@@ -3,7 +3,8 @@ from dataclasses import dataclass
 from hashlib import sha256
 import struct
 import numpy as np
-from .audio_component import AudioComponent,DeviceAudio
+from .audio_component import DeviceAudio
+from .prepared_bar_bank import PreparedBarBank
 from .component_model import require,integer
 from .studio_instruments import RecipeRenderer
 from .xylophone_equipment import XylophoneDefinition
@@ -45,15 +46,15 @@ class XylophoneKernelProvider:
             raise
 
 
-class XylophoneBarBank(AudioComponent):
-    def __init__(self,definition,provider):self.definition,self.provider=definition,provider
-    def validate_events(self,notes):self.provider.plan(self.definition,notes)
-    def block_state(self,notes,frames):
-        hits=self.provider.plan(self.definition,notes)
-        ordered=tuple(sorted(notes,key=lambda n:(n.start_frame,n.pitch,n.id)))
-        require(all(n.start_frame+self.definition.profile.hit(n.pitch,self.definition.mallet).frames<=frames for n in ordered),
-                'Xylophone output would truncate a natural ring')
-        return dict(notes=ordered,kernels=self.provider.prepare(hits))
+class XylophoneBarBank(PreparedBarBank):
+    instrument_name = "Xylophone"
+
+    def _ring_frames(self, pitch):
+        return self.definition.profile.hit(pitch, self.definition.mallet).frames
+
+    def _prepare(self, plan):
+        return self.provider.prepare(plan)
+
     def process(self,notes,inputs,frames):
         """Independent whole-array oracle; normal export uses process_block."""
         require(not inputs,'Xylophone has no audio inputs')

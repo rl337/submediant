@@ -1,32 +1,18 @@
 """Opt-in reduced acoustic body correction, not an identified mechanical model."""
 from dataclasses import dataclass, asdict
-import numpy as np
 from scipy import signal
+from .centered_body_mode import CenteredBodyMode
 from .component_model import number, require, identity, RATE
-from .bowed_dsp import PassiveBowedBody, BowedBodyFactory, BodyState
+from .bowed_dsp import PassiveBowedBody, BowedBodyFactory
 from .bowed_source_response import SourceResponseConfig
 
 
 @dataclass(frozen=True)
-class ResponseMode:
-    frequency: float
-    t60: float
-    gain: float
-
+class ResponseMode(CenteredBodyMode):
     def __post_init__(self):
         number(self.frequency, 100, 4000, 'Response frequency')
         number(self.t60, .02, .2, 'Response amplitude T60')
         number(self.gain, -.5, .5, 'Signed response residue')
-
-    def coefficients(self):
-        theta = 2*np.pi*self.frequency/RATE
-        rho = 10**(-3/(RATE*self.t60))
-        a = np.array([1., -2*rho*np.cos(theta), rho*rho])
-        b = np.array([1., 0., -1.])
-        z = np.exp(-1j*theta*np.arange(3))
-        b *= self.gain/abs(np.dot(b,z)/np.dot(a,z))
-        return b,a
-
 
 @dataclass(frozen=True)
 class BodyResponseOptions:
@@ -58,8 +44,9 @@ class ReducedBowedBody(PassiveBowedBody):
         self.options=options
         self.extra=tuple(m.coefficients() for m in options.modes)
 
-    def block_state(self,notes,frames):
-        return BodyState(np.zeros((1,2)),[np.zeros(2) for _ in (*self.filters,*self.extra)])
+    @property
+    def state_mode_count(self):
+        return super().state_mode_count + len(self.extra)
 
     def apply(self,x,state):
         # Keep the inherited path and its floating-point operation order exact.

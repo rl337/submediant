@@ -5,6 +5,7 @@ from importlib.resources import files
 from typing import ClassVar
 import json
 from .equipment_model import EquipmentDefinition,panel,wire
+from .centered_body_mode import CenteredBodyMode
 from .component_model import *
 from .ranged_values import FixedRange,RangedNumber,RangedInteger,IntegerRange
 from .skin_model import GUITAR
@@ -25,10 +26,7 @@ class BowedStringSetup:
 
 
 @dataclass(frozen=True)
-class BodyMode:
-    frequency: float
-    t60: float
-    gain: float
+class BodyMode(CenteredBodyMode):
     def __post_init__(self):
         number(self.frequency,30,4000,'body frequency');number(self.t60,.02,.65,'body amplitude T60');number(self.gain,0,1,'body center gain')
 

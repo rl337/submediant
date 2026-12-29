@@ -256,12 +256,17 @@ class BowedStringAudio(CompositeAudioComponent):
 
 class PassiveBowedBody(AudioComponent):
     def __init__(self,definition):
-        self.definition=definition;self.feed=signal.butter(2,1000,btype='low',fs=RATE,output='sos');self.filters=[]
-        for mode in definition.profile.modes:
-            theta=2*np.pi*mode.frequency/RATE;rho=10**(-3/(RATE*mode.t60))
-            a=np.array([1,-2*rho*np.cos(theta),rho*rho]);b=np.array([1.,0,-1.])
-            z=np.exp(-1j*theta*np.arange(3));b*=mode.gain/abs(np.dot(b,z)/np.dot(a,z));self.filters.append((b,a))
-    def block_state(self,notes,frames):return BodyState(np.zeros((1,2)),[np.zeros(2) for _ in self.filters])
+        self.definition=definition;self.feed=signal.butter(2,1000,btype='low',fs=RATE,output='sos')
+        self.filters = [mode.coefficients() for mode in definition.profile.modes]
+
+    @property
+    def state_mode_count(self):
+        return len(self.filters)
+
+    def block_state(self, notes, frames):
+        return BodyState(np.zeros((len(self.feed), 2)),
+                         [np.zeros(2) for _ in range(self.state_mode_count)])
+
     def apply(self,x,state):
         drive,state.feed=signal.sosfilt(self.feed,x,zi=state.feed);out=np.zeros(len(x))
         for i,(b,a) in enumerate(self.filters):
