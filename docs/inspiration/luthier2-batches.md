@@ -407,12 +407,20 @@ listening session, independent measurement files for REF07 and REF19,
 and authorized group-specific sources for REF18. Do not substitute
 more synthetic runs for these observations.
 
-## After the outstanding experiments
+## Batch 32 ARCH01
 
-Run [ARCH01](luthier2-plan.md#object-model-and-body-review) before reopening
-any failed experiment. Review common abstract parents and the ownership of
-physical body simulations together. Include retries filed under shared work
-such as CORE15. Each retry still needs its own measurement prerequisites.
+Three parallel reviews traced [physical ownership](../architecture/physics-instrument-hierarchy.md#arch01-body-ownership)
+from excitation through observation. The [paired comparison](../architecture/body-preservation.md)
+at `2ce3229` and `fc95c92` preserved state and audio while sharing centered
+bowed mode coefficients, filter allocation and bar preparation.
+
+The 48 open items comprise 26 [evidence and recurring checks](luthier2-plan.md#evidence-holds)
+and 22 retries including CORE15. No retry ran. Twelve have no unfinished
+graph predecessors. Ten still depend on open work. Run the queue with
+`--evidence` for release conditions and `--retests` for each missing predecessor.
+For the next engineering batch check RE52 travel calibration, RE51 lip load
+and CORE15 timing isolation first. Graph readiness alone does not qualify
+the measurement. Preserve every original threshold and baseline.
 
 ## Why change the order?
 

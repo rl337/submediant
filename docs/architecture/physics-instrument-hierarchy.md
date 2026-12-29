@@ -165,3 +165,54 @@ The [coordinated scratch/extended batch](../guides/multi-family-physics-trials.m
 now covers both basses, cello and nine percussion states, alongside the existing
 solid-body comparison. Keep these calibration-only hypotheses separate from
 accepted native leaves: promising isolated-event error is not a replacement gate.
+
+## ARCH01 body ownership
+
+Start with the signal crossing the boundary. A velocity, a force, a
+dimensionless filtered signal and a pressure cannot share a transfer function
+just because all four arrays eventually reach a speaker. Follow the appropriate
+trace for clocks, state ownership, configuration hooks and comparison tests.
+
+| Trace | What can be shared | What stays with the instrument |
+|---|---|---|
+| [Plucked and bowed strings](body-strings.md) | Centered mode coefficients, bowed filter memory, hardware mode resolution | Bridge variables, FIR history, correction drive, cavity and pressure crossover |
+| [Pianos, mallets, membranes and vessels](body-struck.md) | Prepared bar event order and complete ring checks | Action and damper state, support, kernel identity, mallet lookup, summation order and choke |
+| [Air, voice and electrical paths](body-air.md) | Typed medium properties and, after verification, pressure increments | Reed and lip stops, delay and return state, port termination, radiation and pickup |
+
+### What changed
+
+[CenteredBodyMode](../../src/submediant/centered_body_mode.py) owns one
+amplitude-decay calculation with no service dependencies. Each leaf retains
+its own validation. Changing a signed correction cannot change a fitted
+passive mode. PassiveBowedBody allocates the delay lines once per render.
+ReducedBowedBody extends the count. Hollow and geometry wrappers own their
+additional state. Factory selection still belongs to the studio configuration.
+
+[PreparedBarBank](../../src/submediant/prepared_bar_bank.py) asks the injected
+provider for a plan, orders simultaneous hits and checks every tail before
+allocating kernels. The mallet and pin APIs remain local. Marimba accumulates
+strikes directly into a total and then applies level. Xylophone scales each
+strike and sums bar outputs. Keeping those operations in their existing order
+preserves rounding. See the [preservation record](body-preservation.md).
+
+### Order for further consolidation
+
+1. Keep the mechanism beside its physical inputs. Use the existing string
+   hardware resolver and struck-bar response owner. Move construction of
+   the renderer inside MarimbaResponseRenderer to the configuration boundary
+   after checking zero-argument callers, import direction and provider identity.
+   Extend the interrupted preparation test with a substituted renderer.
+2. Pin both brass return loops independently, including hard stops and closed
+   apertures. Only then consider injecting a common pressure increment. Keep
+   the different state transitions and observation ports in the two loops.
+3. Before moving board, membrane or cavity code, compare the force and
+   observation pairs in the linked traces. Group a solver with its state and
+   units. Leave fitted definitions with the instrument, playback orchestration
+   with its factory, measurements with analysis and reference adapters with
+   their studies. Require parity at every affected port before moving callers.
+   Avoid introducing an instrument-wide body base with optional methods for
+   missing physics.
+
+The [investigation plan](../inspiration/luthier2-plan.md#object-model-and-body-review)
+tracks the review separately from future experiments. No new default or
+acoustic verdict follows from this structural comparison.

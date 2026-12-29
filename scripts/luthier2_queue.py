@@ -36,15 +36,43 @@ def retests(plan: str):
             yield key, sorted(parents[key] - done), label
 
 
+def evidence_holds(plan: str):
+    """Read the open obligations parked outside the ranked work list."""
+    descriptions, done, *_ = dependencies(plan)
+    return _holds(plan, descriptions, done)
+
+
+def _holds(plan, descriptions, done):
+    heading = "## Evidence holds\n"
+    if plan.count(heading) > 1:
+        raise ValueError("Duplicate evidence section")
+    section = plan.partition(heading)[2].split("\n## ", 1)[0]
+    holds = {}
+    for row in section.splitlines():
+        if not row.startswith("| ") or row.startswith("| IDs |"):
+            continue
+        _, ids, reason, _ = row.split("|")
+        if not ids.strip() or not reason.strip():
+            raise ValueError("Evidence hold needs IDs and a release condition")
+        for key in ids.split():
+            if key not in descriptions or key in done or key in holds:
+                raise ValueError(f"Unknown, closed or duplicate evidence hold {key}")
+            if descriptions[key].startswith("Revisit `"):
+                raise ValueError(f"Track retry prerequisites in dependency order for {key}")
+            holds[key] = reason.strip()
+    return holds
+
+
 def ready(plan: str):
     descriptions, done, parents, children, order = dependencies(plan)
+    holds = _holds(plan, descriptions, done)
     downstream = {}
     for key in reversed(order):
         downstream[key] = children[key] - done
         for child in children[key]:
             downstream[key].update(downstream[child])
     available = [(key, len(downstream[key]), label) for key, label in descriptions.items()
-                 if key not in done and parents[key] <= done]
+                 if key not in done and key not in holds and parents[key] <= done]
     return sorted(available, key=lambda item: -item[1])
 
 
@@ -52,9 +80,15 @@ if __name__ == "__main__":
     path = Path(__file__).resolve().parents[1] / "docs/inspiration/luthier2-plan.md"
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--retests", action="store_true", help="Include pending retests and missing prerequisites")
+    views = parser.add_mutually_exclusive_group()
+    views.add_argument("--evidence", action="store_true", help="List parked investigations and their release conditions")
+    views.add_argument("--retests", action="store_true", help="Include pending retests and missing prerequisites")
     plan = path.read_text(encoding="utf-8")
-    if parser.parse_args().retests:
+    args = parser.parse_args()
+    if args.evidence:
+        for key, reason in evidence_holds(plan).items():
+            print(f"{key:8} {reason}")
+    elif args.retests:
         for key, missing, label in retests(plan):
             print(key, ", ".join(missing) if missing else "ready for review", label)
     else:

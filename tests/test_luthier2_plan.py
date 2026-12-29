@@ -64,7 +64,8 @@ class InvestigationPlanTests(unittest.TestCase):
 
         plan = research("plan")
         queue = ready(plan)
-        self.assertEqual(bool(queue), "- [ ] " in plan)
+        from scripts.luthier2_queue import evidence_holds
+        self.assertEqual(bool(queue or evidence_holds(plan)), "- [ ] " in plan)
         self.assertEqual([r[1] for r in queue], sorted((r[1] for r in queue), reverse=True))
         fixture = """## Dependency order
 | A | B C | first |
@@ -82,6 +83,30 @@ class InvestigationPlanTests(unittest.TestCase):
             ready(fixture.replace('| C | D', '| C | A'))
         with self.assertRaisesRegex(ValueError, 'Unknown dependency'):
             ready(fixture.replace('| C | D', '| C | E'))
+
+    def test_hold_keeps_scientific_prerequisites_and_release_is_not_completion(self):
+        from scripts.luthier2_queue import evidence_holds, ready, retests
+
+        fixture = """## Dependency order
+| A | B | measurement |
+## Evidence holds
+| IDs | Release condition |
+|---|---|
+| A | calibrated input |
+## Tasks
+- [ ] A source
+- [ ] B Revisit `trial`
+- [x] C complete
+"""
+        self.assertEqual(evidence_holds(fixture), {'A': 'calibrated input'})
+        self.assertEqual(ready(fixture), [])
+        released = fixture.replace('| A | calibrated input |', '')
+        self.assertEqual(ready(released), [('A', 1, 'source')])
+        self.assertEqual(list(retests(released)), [('B', ['A'], 'Revisit `trial`')])
+        self.assertEqual(ready(released.replace('[ ] A', '[x] A')), [('B', 0, 'Revisit `trial`')])
+        for ids in ('A A', 'B', 'C', 'missing', ''):
+            with self.subTest(ids=ids), self.assertRaises(ValueError):
+                ready(fixture.replace('| A | calibrated', f'| {ids} | calibrated'))
 
     def test_review_precedes_pending_retries_without_changing_reuse_counts(self):
         from scripts.luthier2_queue import dependencies, ready, retests

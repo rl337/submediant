@@ -57,8 +57,9 @@ Preserve provenance, rights, units, preparation, hashes and uncertainty. Report
 paired deltas, failures and a scoped verdict. Keep exploratory probes separate.
 
 Start Luthier2 work from the [investigation plan](../../../docs/inspiration/luthier2-plan.md).
-For the order of fresh experiments, architecture review and retests see
-[ARCH01](../../../docs/inspiration/luthier2-plan.md#object-model-and-body-review)
+Check [evidence holds](../../../docs/inspiration/luthier2-plan.md#evidence-holds)
+with `python scripts/luthier2_queue.py --evidence` and retry prerequisites with `--retests`.
+For shared mechanisms see [ARCH01 body ownership](../../../docs/architecture/physics-instrument-hierarchy.md#arch01-body-ownership)
 and the [physics parent extraction skill](../physics-parent-extraction/SKILL.md).
 See the [experiment stories and replay revisions](../../../docs/requirements/stories/luthier2-experiments.md) and [batch skill reviews](../../../docs/guides/luthier2.md#batch-skill-reviews).
 For piano work see [contact, support and partial measurements](../../../docs/guides/luthier2.md#batch-eighteen--piano-contact-and-support).

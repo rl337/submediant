@@ -896,6 +896,20 @@ Run `PYTHONPATH=src:tests python -m unittest test_string_ports test_array_ports 
 Installed checks covered CLI discovery, comparison help, missing inputs,
 fresh playback and eight stories. No playback defaults changed.
 
+### Batch 32 · Physical ownership and review order
+
+The [ownership map](../architecture/physics-instrument-hierarchy.md#arch01-body-ownership)
+and [paired measurements](../architecture/body-preservation.md) apply PMO-13,
+physics parent extraction and configuration-first injection without changing
+any playable option. Updated the modeling skill navigation. The family,
+story and acceptance skills still cover the same public behavior. No change
+to their criteria or claim of improved skill performance.
+
+Checked `python scripts/luthier2_queue.py --help`, `--evidence` and
+`--retests`. A duplicate or closed evidence ID fails validation. Releasing
+a hold leaves the scientific edge in place until the investigation passes
+its own check. The recurring CORE12 responsibility continues on each adoption.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).
