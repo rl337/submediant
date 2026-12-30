@@ -12,6 +12,22 @@ from submediant.piano_ports import PianoPortsConfig, PortTransfer
 from submediant.felt_contact import PatchImpact, WirePatch, FeltLaw
 
 trial='--trial' in sys.argv
+def select(solver, system, pitches):
+    from scipy.linalg import eigh
+    lam, modes=eigh(system.stiffness, system.mass)
+    ports=modes.T@system.ports
+    drive=ports[:,0]+1j*ports[:,3]
+    receiver=np.linalg.norm(ports[:,4:],axis=1)
+    damping=np.diag(modes.T@system.damping@modes)
+    w=2*np.pi*np.array(pitches)
+    stiffness=abs(lam[:,None]-w*w+1j*damping[:,None]*w).min(axis=1)
+    strength=abs(drive)*receiver/stiffness
+    return solver.project(system,modes[:,np.argsort(-strength,kind='stable')[:10]])
+
+def moving(service,target,centers,nominal):
+    values=service.harmonics(target,16000,nominal,6,centers,.128)
+    return -np.polyfit(centers,np.log(np.array(values).T),1)[0]
+
 def bridge():
     inject=get_injector(FamilyCandidateConfig()).inject
     solver=inject(BridgeSolver)
@@ -53,7 +69,7 @@ def motion():
         gain=max(abs(fit.project(target,clean,basis)[0]-1))
         tracks=inject(PartialTracker).measure(target,16000,nominal,6,centers,.128)
         decay=[t.decay_per_second for t in tracks]
-        if trial: decay=moving(inject(PartialEnvelope),target,centers,tracks)
+        if trial: decay=moving(inject(PartialEnvelope),target,centers,nominal)
         errors=[];retained=[]
         for slope,a in [(drift,amp),(0.,amp),(drift,partials.envelopes(v,.75)[1])]:
             raw=partials.band(inject(PartialBank).render(first,b,slope,a,16000))

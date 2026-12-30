@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 484 stages. New claims account for 212 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 485 stages. New claims account for 213 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -5627,6 +5627,26 @@ Track six partials per key from 100 to 900 ms through a 70–6500 Hz passband. F
 Require pitch within 0.15 cent, drift within 0.25 cent/s and gain errors below 1e-6. The decay miss must recur on 79 alone. Both wrong fits must retain 95% of their error and exceed three times the correct fit. Bound calibrated maximum and both adverse minimum RMS errors separately.
 
 **Control** — Reserve bass and treble keys and separate noise seeds. Compare the correct oscillator against no drift and 0.75/s excess damping. Preserve the original 0.05/s decay limit and identify the key that misses it.
+
+## Follow each component of a fading piano note
+
+Taloneth · [`taloneth_moving_decay`](../../tests/fixtures/acceptance/partials/moving_decay.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is tuning the decay of a virtual piano. As a struck string settles, its higher components can move out of a fixed measurement band. That makes a sustained component appear to fade too fast. Reducing damping to compensate would leave the player with an unnaturally long ring. Taloneth needs to follow each component through the noisy tail and still detect an oscillator whose pitch or damping is wrong after fitting the background noise.
+
+### Implementation
+
+Track six carriers together from nominal pitch in 128 ms windows between 100 and 900 ms. Fit decay to the log of coherent amplitudes along the measured phase paths. Retain the common 70–6500 Hz band and two real noise gains split at 2 kHz.
+
+[`partial_drift.py`](../../src/submediant/partial_drift.py) · [`partial_motion.py`](../../src/submediant/partial_motion.py)
+
+### Validation
+
+Across 30 partials require decay error below 0.05 per second, drift below 0.25 cent per second, first frequency within 0.15 cent and noise gains within 1e-6. Each wrong fit must retain at least 95% of its initial error and at least three times the correct error.
+
+**Control** — Use three pinned DDSP host captures and two independent geometric phase sums with separate seeds. Include clean controls, zero drift and excess damping of 0.75 per second. The fixed projection in taloneth_decay_mask must still expose the original treble error.
 
 ## Keep a piano key in tune when importing stiffness
 

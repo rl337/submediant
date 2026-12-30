@@ -3,7 +3,7 @@
 import numpy as np
 
 from .component_model import require
-from .luthier_bridge import BridgeAssembler
+from .luthier_bridge import BridgeAssembler, frozen
 
 
 class MomentBridge(BridgeAssembler):
@@ -31,3 +31,21 @@ class MomentBridge(BridgeAssembler):
         weights = [-(x-1)*(x-2)*(x-3)/6, x*(x-2)*(x-3)/2,
                    -x*(x-1)*(x-3)/2, x*(x-1)*(x-2)/6]
         return np.tensordot(weights,pins[start:start+4],axes=1)
+
+
+class PreparedMomentBridge(MomentBridge):
+    """Reuse one immutable pin layout and mass quadrature within this assembler."""
+    implementation_id = 'submediant.prepared-bridge-moments-v1'
+
+    def __init__(self):
+        self._prepared = None
+
+    def _pin_factors(self, board, indices, size):
+        key = board, indices, size
+        previous = self._prepared
+        if previous is not None and previous[0] == key:
+            return previous[1]
+        pins, masses = super()._pin_factors(board, indices, size)
+        factors = frozen(pins), frozen(masses)
+        self._prepared = key, factors
+        return factors

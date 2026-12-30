@@ -40,3 +40,17 @@ class PartialDriftTests(unittest.TestCase):
         new_runner().run(story)
         with self.assertRaisesRegex(AssertionError, 'expected'):
             new_runner(Adverse).run(story)
+
+    def test_multiple_carriers_reject_stationary_projection(self):
+        class Fixed(PartialEnvelope):
+            def harmonics(self, signal, rate_hz, nominal_hz, count, centers_s, width_s):
+                tracks = self.tracker.measure(signal, rate_hz, nominal_hz, count, centers_s, width_s)
+                return tuple(np.exp(-track.decay_per_second*centers_s) for track in tracks)
+
+        class Adverse(AcceptanceConfig):
+            def get_partial_envelope_class(self): return Fixed
+
+        story = next(s for s in read_stories() if s.id == 'taloneth_moving_decay')
+        new_runner().run(story)
+        with self.assertRaisesRegex(AssertionError, 'expected'):
+            new_runner(Adverse).run(story)

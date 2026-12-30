@@ -47,26 +47,7 @@ class PianoRadiationProfile:
 
     def kernel(self):
         """A finite sampled impulse response with nonnegative patch delays."""
-        board = PianoPanelObservation()
-        params = self.parameters()
-        # Relative far-field phases can advance a patch. Add a common
-        # propagation delay so the nearest patch has nonnegative delay.
-        span = (abs(self.view_x)*board.length_m + abs(self.view_y)*board.width_m)
-        advance = max(0.,self.view_x*board.length_m) + max(0.,self.view_y*board.width_m)
-        delay = 2/RATE + advance/SOUND_SPEED
-        nfft = 32768
-        freqs = np.fft.rfftfreq(nfft,1/RATE)
-        response = np.empty(len(freqs),complex)
-        for start in range(0,len(freqs),128):
-            block = freqs[start:start+128]
-            transfer = PanelRadiationTransfer(block,11000.)
-            response[start:start+len(block)] = transfer.pressure(params)*np.exp(-2j*np.pi*block*delay)
-        impulse = np.fft.irfft(response,nfft)[:self.frames]
-        fade = RATE//50
-        impulse[-fade:] *= .5+.5*np.cos(np.linspace(0,math.pi,fade))
-        require(np.isfinite(impulse).all() and span/SOUND_SPEED < self.frames/RATE,
-                'Invalid piano radiation kernel')
-        return impulse
+        return PanelRadiationTransfer.kernel(self)
 
 
 def sine_integral(order, length, wave_number):
@@ -79,6 +60,31 @@ def sine_integral(order, length, wave_number):
 
 class PanelRadiationTransfer:
     """Fixed modal inventory to keep gradients continuous across the search."""
+
+    integral = staticmethod(sine_integral)
+
+    @classmethod
+    def kernel(cls, profile: PianoRadiationProfile):
+        board = PianoPanelObservation()
+        params = profile.parameters()
+        # Relative far-field phases can advance a patch. Add a common
+        # propagation delay so the nearest patch has nonnegative delay.
+        span = (abs(profile.view_x)*board.length_m + abs(profile.view_y)*board.width_m)
+        advance = max(0.,profile.view_x*board.length_m) + max(0.,profile.view_y*board.width_m)
+        delay = 2/RATE + advance/SOUND_SPEED
+        nfft = 32768
+        freqs = np.fft.rfftfreq(nfft,1/RATE)
+        response = np.empty(len(freqs),complex)
+        for start in range(0,len(freqs),128):
+            block = freqs[start:start+128]
+            transfer = cls(block,11000.)
+            response[start:start+len(block)] = transfer.pressure(params)*np.exp(-2j*np.pi*block*delay)
+        impulse = np.fft.irfft(response,nfft)[:profile.frames]
+        fade = RATE//50
+        impulse[-fade:] *= .5+.5*np.cos(np.linspace(0,math.pi,fade))
+        require(np.isfinite(impulse).all() and span/SOUND_SPEED < profile.frames/RATE,
+                'Invalid piano radiation kernel')
+        return impulse
 
     def __init__(self, frequencies, mode_limit):
         panel = PianoPanelObservation()
@@ -120,8 +126,8 @@ class PanelRadiationTransfer:
             area = self.compact
         else:
             if self.last_view != (vx,vy):
-                self.last_area = (sine_integral(self.m,self.length,self.wave*vx)*
-                                  sine_integral(self.n,self.width,self.wave*vy))
+                self.last_area = (self.integral(self.m,self.length,self.wave*vx)*
+                                  self.integral(self.n,self.width,self.wave*vy))
                 self.last_view = (vx,vy)
             area = self.last_area
         pressure = -self.omega**2*AIR_DENSITY/(2*np.pi*self.mass)*np.sum(receptance*area,axis=1)
@@ -129,3 +135,13 @@ class PanelRadiationTransfer:
 
     def power(self, params):
         return abs(self.pressure(params))**2
+
+
+class GroupedPanelTransfer(PanelRadiationTransfer):
+    """Evaluate each spatial order once per axis, then restore modal order."""
+    implementation_id = 'submediant.grouped-panel-transfer-v1'
+
+    @staticmethod
+    def integral(order, length, wave_number):
+        unique, inverse = np.unique(order, return_inverse=True)
+        return sine_integral(unique, length, wave_number).take(inverse, axis=1)

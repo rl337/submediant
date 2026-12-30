@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 
 from submediant.component_model import require
+from submediant.partial_drift import PartialEnvelope
 from submediant.partial_motion import BridgePickup, PartialBank, PartialTracker, ResidualFit, StretchedPartials
 
 
@@ -54,13 +55,16 @@ OBSERVATIONS = {
     'separate_residual': ('partials', 'pitch', 'drift', 'decay', 'gain_error',
                           'drift_ratio', 'damping_ratio', 'retained', 'correct_rms',
                           'drift_rms', 'damping_rms', 'worst_key', 'other_decay'),
+    'follow_partials': ('partials', 'pitch', 'drift', 'decay', 'gain_error',
+                        'drift_ratio', 'damping_ratio', 'retained'),
     'sense_bridge': ('keys', 'fixed', 'peak_n', 'omitted'),
 }
 
 
 class PartialsActions:
     def __init__(self, stretch: StretchedPartials, bank: PartialBank, tracker: PartialTracker,
-                 residual: ResidualFit, pickup: BridgePickup):
+                 residual: ResidualFit, pickup: BridgePickup, envelope: PartialEnvelope):
+        self.envelope = envelope
         self.stretch, self.bank, self.tracker = stretch, bank, tracker
         self.residual, self.pickup = residual, pickup
 
@@ -89,23 +93,48 @@ class PartialsActions:
                     improvement=float(min(ratios)))
 
     def separate_residual(self, *, keys: list, seeds: list, noise_rms: list):
+        return self._residual(cases(keys), seeds, noise_rms, moving=False)
+
+    def follow_partials(self, *, keys: list, seeds: list, noise_rms: list):
+        rows = cases(keys) + [(53, .42, .0005, 4, None, None, None),
+                              (71, .71, .0009, -4, None, None, None)]
+        result = self._residual(rows, seeds, noise_rms, moving=True)
+        return {field: result[field] for field in OBSERVATIONS['follow_partials']}
+
+    def _residual(self, rows, seeds, noise_rms, moving):
+        keys = [row[0] for row in rows]
         pitch, drift_errors, decay, gain, retained, fits = [], [], [], [], [], []
-        for row, seed, level in zip(cases(keys), seeds, noise_rms, strict=True):
+        for row, seed, level in zip(rows, seeds, noise_rms, strict=True):
             key, v, b, drift, measured, _, _ = row
-            clean = band(np.frombuffer(reference(f'{key}.f32'), '<f4').astype(float))
+            nominal = 440*2**((key-69)/12)
+            damping, amp = envelopes(v)
+            if measured is None:
+                # Closed sum of an exponential frequency sweep, independent of PartialBank.
+                n = np.arange(1, 7)
+                ratio = 2**(drift/(1200*16000))
+                frames = (np.arange(16000)+1)[:, None]
+                frequencies = nominal*n*np.sqrt(1+b*n*n)
+                cycles = frequencies*np.expm1(frames*np.log(ratio))/(ratio-1)/16000
+                clean = band((np.cos(2*np.pi*cycles)*amp).sum(axis=1))
+                measured = frequencies
+            else:
+                clean = band(np.frombuffer(reference(f'{key}.f32'), '<f4').astype(float))
             white = np.random.default_rng(seed).standard_normal(16000)
             basis = np.stack((band(white, 70, 1999), .5*band(white, 2000, 6500)))
             basis *= level/rms(basis.sum(axis=0))
             target = clean + basis.sum(axis=0)
             gains, _ = self.residual.project(target, clean, basis)
             gain.append(max(abs(gains-1)))
-            damping, amp = envelopes(v)
-            tracks = self.tracker.measure(target, 16000, 440*2**((key-69)/12), 6,
-                                          np.linspace(.1, .9, 81), .128)
+            centers = np.linspace(.1, .9, 81)
+            tracks = self.tracker.measure(target, 16000, nominal, 6, centers, .128)
+            estimates = [track.decay_per_second for track in tracks]
+            if moving:
+                levels = self.envelope.harmonics(target, 16000, nominal, 6, centers, .128)
+                estimates = -np.polyfit(centers, np.log(np.array(levels).T), 1)[0]
             pitch.append(abs(1200*np.log2(tracks[0].initial_hz/measured[0])))
-            for track, rate in zip(tracks, damping, strict=True):
+            for track, estimate, rate in zip(tracks, estimates, damping, strict=True):
                 drift_errors.append(abs(track.cents_per_second-drift))
-                decay.append(abs(track.decay_per_second-rate))
+                decay.append(abs(estimate-rate))
             errors = []
             for index, (slope, envelope) in enumerate(((drift, amp), (0., amp),
                                                       (drift, envelopes(v, .75)[1]))):

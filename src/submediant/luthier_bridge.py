@@ -197,6 +197,16 @@ class BridgeAssembler:
         rib = np.sin(n*np.pi*board.rib_station)
         return board.length_m*.5*rib*np.sin(k*np.pi*board.rib_station)*board.rib_width_m
 
+    def _pin_factors(self, board, indices, size):
+        grid = np.linspace(.25, .75, board.pins)
+        pins = np.zeros((board.pins, 2, size))
+        for i,(m,n) in enumerate(indices):
+            shape = np.sin(m*np.pi*.61)
+            pins[:,0,i] = shape*np.sin(n*np.pi*grid)
+            # Effective rocking arm converts transverse slope to lateral motion.
+            pins[:,1,i] = .012*shape*n*np.pi/board.width_m*np.cos(n*np.pi*grid)
+        return pins, self.pin_masses(board)
+
     def assemble(self, board: Soundboard, strings: tuple[BridgeString,...]):
         require(type(board) is Soundboard and isinstance(strings, tuple) and 1 <= len(strings) <= 24
                 and all(type(s) is BridgeString for s in strings), 'Invalid string assembly')
@@ -230,14 +240,8 @@ class BridgeAssembler:
                 mass[i,j] += weight*plate.density_kg_m3*board.rib_height_m
                 stiffness[i,j] += weight*plate.longitudinal_pa*board.rib_height_m**3/12*(m*np.pi/length)**4
         stiffness += 1.2*343**2/board.cavity_m3*np.outer(volume, volume)
-        grid = np.linspace(.25, .75, board.pins)
-        pins = np.zeros((board.pins, 2, size))
-        for i,(m,n) in enumerate(indices):
-            shape = np.sin(m*np.pi*.61)
-            pins[:,0,i] = shape*np.sin(n*np.pi*grid)
-            # Effective rocking arm converts transverse slope to lateral motion.
-            pins[:,1,i] = .012*shape*n*np.pi/width*np.cos(n*np.pi*grid)
-        for pin, kg in zip(pins,self.pin_masses(board),strict=True):
+        pins, pin_masses = self._pin_factors(board, indices, size)
+        for pin, kg in zip(pins,pin_masses,strict=True):
             mass += kg*pin.T@pin
         ports = np.zeros((size, 2*len(strings)))
         for j,(string, start) in enumerate(zip(strings, offsets)):

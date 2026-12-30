@@ -1,0 +1,18 @@
+{
+  "id": "taloneth_moving_decay",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Follow each component of a fading piano note",
+  "description": "Taloneth is tuning the decay of a virtual piano. As a struck string settles, its higher components can move out of a fixed measurement band. That makes a sustained component appear to fade too fast. Reducing damping to compensate would leave the player with an unnaturally long ring. Taloneth needs to follow each component through the noisy tail and still detect an oscillator whose pitch or damping is wrong after fitting the background noise.",
+  "implementation": "Track six carriers together from nominal pitch in 128 ms windows between 100 and 900 ms. Fit decay to the log of coherent amplitudes along the measured phase paths. Retain the common 70–6500 Hz band and two real noise gains split at 2 kHz.",
+  "control": "Use three pinned DDSP host captures and two independent geometric phase sums with separate seeds. Include clean controls, zero drift and excess damping of 0.75 per second. The fixed projection in taloneth_decay_mask must still expose the original treble error.",
+  "validation": "Across 30 partials require decay error below 0.05 per second, drift below 0.25 cent per second, first frequency within 0.15 cent and noise gains within 1e-6. Each wrong fit must retain at least 95% of its initial error and at least three times the correct error.",
+  "sources": ["src/submediant/partial_drift.py", "src/submediant/partial_motion.py"],
+  "steps": [
+    {
+      "do": "follow_partials",
+      "with": {"keys": [60, 48, 79], "seeds": [37, 53, 91, 103, 127], "noise_rms": [0.00015, 0.00010, 0.00025, 0.0002, 0.0002]},
+      "expect": {"partials": {"eq": 30}, "pitch": {"lt": 0.15}, "drift": {"lt": 0.25}, "decay": {"lt": 0.05}, "gain_error": {"lt": 1e-6}, "drift_ratio": {"gte": 3}, "damping_ratio": {"gte": 3}, "retained": {"gte": 0.95}}
+    }
+  ]
+}
