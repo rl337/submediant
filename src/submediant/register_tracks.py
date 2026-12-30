@@ -140,6 +140,16 @@ class GuideBreath:
     def __init__(self, transfer: VentTransfer):
         self.transfer = transfer
 
+    def _opening_scale(self, impedance, gap):
+        # Rest slit 12 mm wide by 0.3 mm high. Preserve the original order.
+        return impedance*.012*.0003*gap
+
+    def _flow_pressure(self, delta, impedance, gap):
+        """Pressure contribution from signed flow at the current relative gap."""
+        scale = self._opening_scale(impedance, gap)
+        density = self.transfer.density
+        return 2*scale*delta/(scale+sqrt(scale**2+2*density*abs(delta))) if scale else 0.
+
     def blow(self, guide: VentGuide, pressure_pa: float, lip_hz: float, frames: int):
         integer(frames, 1, 480000, 'breath duration')
         number(lip_hz, 20., 500., 'lip frequency')
@@ -189,8 +199,7 @@ class GuideBreath:
                 return
             for i in range(start, end):
                 delta = pressure_pa-2*returned[i]
-                scale = impedance*.012*.0003*(1+offset)
-                flow_pa = 2*scale*delta/(scale+sqrt(scale**2+2*density*abs(delta))) if scale else 0.
+                flow_pa = self._flow_pressure(delta, impedance, 1+offset)
                 step = steps[i]
                 velocity += step*((delta-flow_pa)/12000-offset-velocity/15)
                 offset += step*velocity
