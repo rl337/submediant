@@ -11,6 +11,7 @@ from submediant.piano_ports import PatchWork, PortTransfer
 
 OBSERVATIONS = {
     'force_patch': ('cases', 'error', 'change', 'drop_db'),
+    'impulse_pressure': ('cases', 'error_pa', 'frames'),
     'receiver_taps': ('bins', 'error', 'product', 'changed', 'motion_db', 'output_db'),
 }
 
@@ -72,3 +73,20 @@ class PianoportsActions:
                     changed=int(np.count_nonzero(taps[:, 0, :, :4] != taps[:, 1, :, :4])),
                     motion_db=np.ptp(20*np.log10(np.abs(motion)), axis=0).max(),
                     output_db=np.ptp(20*np.log10(abs(taps[:, 0, :, 4])), axis=0).max())
+
+    def impulse_pressure(self, *, rates_hz: list):
+        errors = []
+        frames = 0
+        for rate in rates_hz:
+            # Two signed paths at fixed physical delays. Accumulate their
+            # contributions independently of the measured impulse replay.
+            drive = np.array([.5, -.25, 0., .75])
+            response = np.zeros(rate//500 + 1)
+            expected = np.zeros(len(response)+len(drive)-1)
+            for delay, gain in ((rate//1000, 320.), (rate//500, -80.)):
+                response[delay] = gain*(-.002)
+                expected[delay:delay+len(drive)] += gain*drive/rate
+            actual = self.transfer.radiate(drive, rate, impulse_ns=-.002, pressure_pa=response)
+            errors.append(max(abs(actual-expected)))
+            frames += len(actual)
+        return dict(cases=len(errors), error_pa=float(max(errors)), frames=frames)

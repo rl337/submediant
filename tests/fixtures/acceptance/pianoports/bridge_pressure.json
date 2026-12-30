@@ -1,0 +1,14 @@
+{
+  "id": "taloneth_bridge_pressure",
+  "requirement": "LUT-10",
+  "persona": "taloneth",
+  "title": "Replay a measured piano board response at the correct level",
+  "description": "Taloneth wants to hear how the same piano string would sound through a different soundboard. He has a recording of the pressure after a short push at the bridge. The model supplies force at each instant, while the strength of the recorded push depends on how long it lasted. Treating each force reading as a whole push makes the piano louder when the sample rate increases. He checks that the predicted pressure accounts for the duration of each frame and preserves both the delayed sound and the weaker reflection after the string stops.",
+  "implementation": "Use the injected PortTransfer to replay a signed pressure response measured from a known impulse. Test four held force samples at 24 and 48 kHz.",
+  "control": "Add two paths of opposite polarity independently at delays of one and two milliseconds. Use a negative calibration impulse. Omitting the frame duration must fail.",
+  "validation": "Require the complete 152 output frames across both cases and worst absolute pressure error below 1e-12 Pa. The test covers linear responses measured on the same clock as the drive.",
+  "sources": ["src/submediant/piano_ports.py"],
+  "steps": [
+    {"do": "impulse_pressure", "with": {"rates_hz": [24000, 48000]}, "expect": {"cases": {"eq": 2}, "frames": {"eq": 152}, "error_pa": {"lt": 1e-12}}}
+  ]
+}

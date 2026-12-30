@@ -33,12 +33,23 @@ class PianoPortsTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 transfer.separate(1., 1., value, 1., floor=1e-6)
 
+    def test_pressure_calibration_and_silent_drive(self):
+        transfer = get_injector(PianoPortsConfig()).inject(PortTransfer)
+        for impulse, response in ((0., [1]), (np.inf, [1]), (1., [0]), (1., []), (1., [np.nan])):
+            with self.assertRaises(ValueError):
+                transfer.radiate([1.], 24000, impulse_ns=impulse, pressure_pa=response)
+        np.testing.assert_array_equal(
+            transfer.radiate([0., 0.], 24000, impulse_ns=.001, pressure_pa=[0., 1.]), np.zeros(3))
+
     def test_substitutions(self):
         class Point(PatchWork):
             def energies(self, wire, force_n, rate_hz):
                 return super().energies(replace(wire, width=0.), force_n, rate_hz)
 
         class Combined(PortTransfer):
+            def radiate(self, force_n, rate_hz, **kwargs):
+                return rate_hz*super().radiate(force_n, rate_hz, **kwargs)
+
             def separate(self, force, velocity, pressure, output, *, floor):
                 result = super().separate(force, velocity, pressure, output, floor=floor)
                 return replace(result, output_per_pressure=output/force)
@@ -47,7 +58,7 @@ class PianoPortsTests(unittest.TestCase):
             def get_patch_work_class(self): return Point
             def get_port_transfer_class(self): return Combined
 
-        for name in ('taloneth_force_patch', 'taloneth_paired_receiver'):
+        for name in ('taloneth_force_patch', 'taloneth_paired_receiver', 'taloneth_bridge_pressure'):
             story = next(s for s in read_stories() if s.id == name)
             with self.subTest(name=name):
                 new_runner().run(story)

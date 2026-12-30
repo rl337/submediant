@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 485 stages. New claims account for 213 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 488 stages. New claims account for 216 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -1328,6 +1328,26 @@ Require all three estimates within 15 cents and the closest lowest-frequency pre
 
 **Control** — Compare the lowest frequency with each imposed pitch in cents. These synthetic inputs have known labels and cannot establish perceived pitch on real tubes.
 
+## Carry lip motion into the next pitch
+
+Taloneth · [`taloneth_approach_note`](../../tests/fixtures/acceptance/branches/approach_note.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is testing a brass player who changes lip tension during one breath. Starting a fresh simulation each time the tension changes would erase the pressure already travelling through the instrument. That could make a smooth pitch change sound like a second attack. He approaches the same pitch from above and below on one fingering, then compares both arrivals with a fresh attack to check that the instrument retains its history.
+
+### Implementation
+
+Use the injected GuideBreath at 48 kHz with the half-open cylinder. Hold each starting frequency for 50 ms, glide to 95 Hz in 25 ms and compare the next 50 ms at constant pressure.
+
+[`register_tracks.py`](../../src/submediant/register_tracks.py)
+
+### Validation
+
+Require absolute prefix error below 1e-8 and exact repeat equality. Each arrival must differ from rest and from the other approach by more than .01 in waveform norm. This checks short-term history only.
+
+**Control** — Compare the unchanged start with a separate steady breath, the arrival with a new attack and the two approaches with each other. Repeat after intervening calls to check state isolation.
+
 ## Distinguish a stable higher note from a strong overtone
 
 Taloneth · [`taloneth_branch_map`](../../tests/fixtures/acceptance/branches/branch_map.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -1367,6 +1387,26 @@ Inject BellShelf and DiodeLowpass. Use two cycles of a fixed probe at 48 kHz and
 Require relative complex spectrum error and absolute power fraction error above 2 kHz each below 1e-5. Require every bypass or fixed-drive control to miss by more than .05 relative spectral error. The comparison concerns isolated digital stages only.
 
 **Control** — Bypassing each stage must miss its spectrum. Holding drive at .2 must miss the other two settings. A substitute ignoring drive must fail.
+
+## Follow changing brass brightness without resetting the filter
+
+Taloneth · [`taloneth_move_cutoff`](../../tests/fixtures/acceptance/brasscolor/move_cutoff.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth hears a dull attack in a simulated brass voice. The electronic filter changes brightness while the note grows, so a fixed setting might make a healthy oscillator sound weak. Restarting the filter at each change could introduce an extra transient. Before adjusting the instrument he tests whether the filter follows a sequence of changes while preserving the energy already in its internal state.
+
+### Implementation
+
+Drive the injected DiodeLowpass with a two-tone probe through four 48-frame blocks at 48 kHz. Combine low-pass and band-pass outputs and compare with an independent simultaneous solution of both integrator equations.
+
+[`brass_color.py`](../../src/submediant/brass_color.py)
+
+### Validation
+
+Require relative waveform error below 1e-10 with memory and above .01 for both adverse controls. The synthetic probe isolates the electronic stage.
+
+**Control** — Hold cutoff fixed at 3800 Hz and separately reset at each block. Both must lose agreement at both drive settings.
 
 ## Check whether a falling drum peak means the pitch changed
 
@@ -5907,6 +5947,26 @@ The injected PercussionKitFactory renders RockDrumKitDefinition outputs from Mus
 A tom alone leaves exact silence on the isolated snare. Directly striking the snare produces two active heads and a wire difference above 1e-6 peak. The active tom stays bit-identical. This preserves the disconnected HIT07 baseline.
 
 **Control** — A direct snare strike must expose the gain change so a dead wire path cannot pass the isolation test.
+
+## Replay a measured piano board response at the correct level
+
+Taloneth · [`taloneth_bridge_pressure`](../../tests/fixtures/acceptance/pianoports/bridge_pressure.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth wants to hear how the same piano string would sound through a different soundboard. He has a recording of the pressure after a short push at the bridge. The model supplies force at each instant, while the strength of the recorded push depends on how long it lasted. Treating each force reading as a whole push makes the piano louder when the sample rate increases. He checks that the predicted pressure accounts for the duration of each frame and preserves both the delayed sound and the weaker reflection after the string stops.
+
+### Implementation
+
+Use the injected PortTransfer to replay a signed pressure response measured from a known impulse. Test four held force samples at 24 and 48 kHz.
+
+[`piano_ports.py`](../../src/submediant/piano_ports.py)
+
+### Validation
+
+Require the complete 152 output frames across both cases and worst absolute pressure error below 1e-12 Pa. The test covers linear responses measured on the same clock as the drive.
+
+**Control** — Add two paths of opposite polarity independently at delays of one and two milliseconds. Use a negative calibration impulse. Omitting the frame duration must fail.
 
 ## Isolate the width of a hammer strike
 
