@@ -56,3 +56,21 @@ class RegisterTrackTests(unittest.TestCase):
                 new_runner().run(story)
                 with self.assertRaisesRegex(AssertionError, 'expected'):
                     new_runner(Broken).run(story)
+
+    def test_tuning_history_and_invalid_paths(self):
+        class FlatPitch(GuideBreath):
+            def follow(self, guide, pressure_pa, tuning_hz):
+                return super().follow(guide, pressure_pa, np.full(len(tuning_hz), tuning_hz[-1]))
+
+        class FlatConfig(AcceptanceConfig):
+            def get_guide_breath_class(self): return FlatPitch
+
+        guide = VentGuide(cylinder(), 48000, .5, .9997, .37)
+        voice = get_injector(RegisterTracksConfig()).inject(GuideBreath)
+        for invalid in ([], [20., 501.], [np.nan], [np.inf], [[200.]]):
+            with self.assertRaises(ValueError):
+                voice.follow(guide, 3300., invalid)
+        story = next(s for s in read_stories() if s.id == 'taloneth_approach_note')
+        new_runner().run(story)
+        with self.assertRaisesRegex(AssertionError, 'expected'):
+            new_runner(FlatConfig).run(story)

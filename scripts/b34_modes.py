@@ -24,6 +24,17 @@ def select(solver, system, pitches):
     strength=abs(drive)*receiver/stiffness
     return solver.project(system,modes[:,np.argsort(-strength,kind='stable')[:10]])
 
+def prune(solver,system,hz):
+    _,base=eigh(system.stiffness,system.mass)
+    target=response(system,hz)
+    while base.shape[1]>10:
+        def score(j):
+            reduced=solver.project(system,np.delete(base,j,axis=1))
+            return np.linalg.norm(response(reduced,hz)-target)
+        remove=min(range(base.shape[1]),key=score)
+        base=np.delete(base,remove,axis=1)
+    return solver.project(system,base)
+
 def compare(method):
     inject=get_injector(FamilyCandidateConfig()).inject
     solver=inject(BridgeSolver)

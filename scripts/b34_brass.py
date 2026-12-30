@@ -76,5 +76,66 @@ def baseline():
         compare('RE37-fixed',level,target,colored(LAB,True)(level,PITCH,48000,24000))
 
 
+
+def continuation():
+    voice = LAB.inject(GuideBreath)
+    meter = LAB.inject(RegisterMeter)
+    starts = {}
+    pairs = []
+    groups = {}
+    for lip, vent, pressure in product((50,95,145), (0.,.5), (2400,4600,7800)):
+        guide = VentGuide(cylinder(),48000,vent,.9997247107409202,.37)
+        steady = voice.blow(guide,pressure,lip,72000)
+        hz = []
+        for start in (lip,50,145):
+            tuning = np.r_[np.full(12000,start), np.linspace(start,lip,12000,endpoint=False),
+                           np.full(48000,lip)]
+            wave = voice.follow(guide,pressure,tuning)
+            if start == lip:
+                assert np.max(abs(wave-steady)) < 1e-9
+            prefix = starts.setdefault((start,vent,pressure), wave[:12000])
+            assert np.max(abs(prefix-wave[:12000])) < 1e-8
+            measured = meter.read(wave,48000,12000,band=(20.,450.))
+            ok = [meter.periodic(x,48000,12000,band=(20.,450.)) for x in (wave,wave[-48000:])]
+            print('path',lip,vent,pressure,start,*ok,measured.last_hz,
+                  measured.minimum_db,measured.change_db)
+            hz.append(measured.last_hz if all(ok) else 0.)
+        retained = [v for v in hz[1:] if v]
+        groups.setdefault((lip,vent),[]).extend(retained)
+        spread = 1200*np.log2(max(retained)/min(retained)) if len(retained)==2 else None
+        pairs.append(spread is not None and spread>=700)
+        print('RE54',lip,vent,pressure,*hz,spread)
+    for key, hz in groups.items():
+        print('supply',*key,len(hz),1200*np.log2(max(hz)/min(hz)) if hz else None)
+    print('RE54 pairs',sum(pairs))
+
+
+
+def attack():
+    diode, shelf, voice = map(LAB.inject, (DiodeLowpass,BellShelf,BrassVoices))
+    success=[]
+    for level, target, horn, cutoff, q, filtered, gain in rows():
+        fixed = np.full_like(cutoff,3800.)
+        def apply(x,schedule,mix=True):
+            gains = dict(low_gain=.74,band_gain=.52) if mix else {}
+            return diode.modulated(x,48000,schedule,48,float(q),level,**gains)
+        matched = apply(horn,cutoff)
+        def relative(x): return np.linalg.norm(x-filtered)/np.linalg.norm(filtered)
+        quiet = relative(apply(horn,fixed))
+        error = relative(matched)
+        print('tapped',level,error,quiet,relative(apply(horn,cutoff,False)))
+        assert error < 1e-5 and quiet > .01
+        compare('host-replay',level,target,matched*gain)
+        dry = np.arctanh(voice.hybrid(0.,PITCH,48000,24000))
+        native = shelf.radiate(dry,.56)
+        np.testing.assert_array_equal(diode.modulated(native,48000,fixed,48,.65+11.5*.26**2,level),colored(LAB,True)(level,PITCH,48000,24000))
+        compare('fixed-mix',level,target,apply(native,fixed))
+        compare('moving-LP',level,target,apply(native,cutoff,False))
+        candidate = apply(native,cutoff)
+        np.testing.assert_array_equal(candidate,apply(native,cutoff))
+        success.append(compare('RE58',level,target,candidate))
+    print('RE58 passed',sum(success))
+
+
 if __name__ == '__main__':
-    {'capture':capture, 'baseline':baseline}[sys.argv[1]]()
+    {'capture':capture, 'baseline':baseline, 'continuation':continuation, 'attack':attack}[sys.argv[1]]()

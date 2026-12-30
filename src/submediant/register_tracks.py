@@ -142,8 +142,16 @@ class GuideBreath:
 
     def blow(self, guide: VentGuide, pressure_pa: float, lip_hz: float, frames: int):
         integer(frames, 1, 480000, 'breath duration')
-        number(pressure_pa, 0., 15000., 'supply pressure')
         number(lip_hz, 20., 500., 'lip frequency')
+        return self.follow(guide, pressure_pa, np.full(frames, lip_hz, dtype=float))
+
+    def follow(self, guide: VentGuide, pressure_pa: float, tuning_hz):
+        """Follow one tuning per frame without resetting lip or propagation history."""
+        number(pressure_pa, 0., 15000., 'supply pressure')
+        tuning = np.asarray(tuning_hz, dtype=float)
+        require(tuning.ndim == 1 and 1 <= tuning.size <= 480000 and
+                np.all((tuning >= 20.) & (tuning <= 500.)), 'Invalid lip trajectory')
+        frames = len(tuning)
         rate = guide.rate
         # Increase frequency resolution until folding from previous periods is negligible.
         count = 1 << (2*frames-1).bit_length()
@@ -164,7 +172,7 @@ class GuideBreath:
         incident = np.zeros(frames)
         returned = np.zeros(frames)
         velocity = offset = 0.
-        step = 2*pi*lip_hz/rate
+        steps = 2*pi*tuning/rate
         density = self.transfer.density
         impedance = density*self.transfer.speed/(pi*guide.pipe.radius_m**2)
 
@@ -183,6 +191,7 @@ class GuideBreath:
                 delta = pressure_pa-2*returned[i]
                 scale = impedance*.012*.0003*(1+offset)
                 flow_pa = 2*scale*delta/(scale+sqrt(scale**2+2*density*abs(delta))) if scale else 0.
+                step = steps[i]
                 velocity += step*((delta-flow_pa)/12000-offset-velocity/15)
                 offset += step*velocity
                 if offset < -1. or offset > 2.:

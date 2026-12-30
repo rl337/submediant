@@ -35,20 +35,38 @@ class DiodeLowpass:
         return x*(27+x*x)/(27+9*x*x)
 
     def filter(self, samples, rate_hz: int, cutoff_hz: float, q: float, drive: float):
-        require(type(rate_hz) is int and 22 <= cutoff_hz <= .44*rate_hz
-                and .5 <= q <= 18 and 0 <= drive <= 1, 'Invalid diode settings')
         x = _input(samples)
+        return self.modulated(x, rate_hz, [cutoff_hz], len(x), q, drive)
+
+    def modulated(self, samples, rate_hz: int, cutoffs_hz, block_frames: int,
+                  q: float, drive: float, *, low_gain=1., band_gain=0.):
+        """Retune at each block boundary, keeping both integrators alive.
+
+        One cutoff per block, including the final partial block. A fresh call
+        begins at rest. Linear gains mix the low and band outputs before the
+        nonlinear update of the feedback state.
+        """
+        x = _input(samples)
+        cutoffs = np.asarray(cutoffs_hz, dtype=float)
+        require(type(rate_hz) is int and type(block_frames) is int and block_frames > 0
+                and cutoffs.shape == ((len(x)+block_frames-1)//block_frames,)
+                and np.all((22 <= cutoffs) & (cutoffs <= .44*rate_hz))
+                and .5 <= q <= 18 and 0 <= drive <= 1
+                and np.isfinite([low_gain, band_gain]).all(), 'Invalid diode settings')
         gain = 1+2.8*drive
-        step = tan(pi*cutoff_hz/rate_hz)
-        scale = 1/(1+step*(step+1/q))
         band = low = 0.
         output = np.empty_like(x)
-        for i, sample in enumerate(x):
-            source = self._limit(float(sample)*gain)
-            middle = (band+step*(source-low))*scale
-            output[i] = low+step*middle
-            low += 2*step*middle
-            band = 1.176*self._limit(.85*(2*middle-band))
+        for block, cutoff in enumerate(cutoffs):
+            step = tan(pi*float(cutoff)/rate_hz)
+            scale = 1/(1+step*(step+1/q))
+            start = block*block_frames
+            for i in range(start, min(start+block_frames, len(x))):
+                source = self._limit(float(x[i])*gain)
+                middle = (band+step*(source-low))*scale
+                output[i] = low_gain*(low+step*middle)+band_gain*middle
+                low += 2*step*middle
+                band = 1.176*self._limit(.85*(2*middle-band))
+        require(np.isfinite(output).all(), 'Nonfinite diode output')
         return output
 
 

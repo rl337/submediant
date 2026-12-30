@@ -19,7 +19,8 @@ def runs(voice: GuideBreath, reed: TonguedReed):
         yield (tune, hz, level), wave.pressure, 12000, (.6*hz, 3.5*hz)
 
 
-OBSERVATIONS = {'map_branches': ('changed', 'lip', 'reed', 'lip_pairs', 'reed_pairs', 'controls')}
+OBSERVATIONS = {'approach_note': ('prefix_error', 'memory', 'history', 'repeat_error'),
+                'map_branches': ('changed', 'lip', 'reed', 'lip_pairs', 'reed_pairs', 'controls')}
 
 
 class BranchesActions:
@@ -46,3 +47,20 @@ class BranchesActions:
                   for w in (a, b, a+2*b, a*np.exp(-10*t))]
         return dict(changed=changed, lip=retained[0], reed=retained[1],
                     lip_pairs=pairs[0], reed_pairs=pairs[1], controls=checks == [True, True, False, False])
+
+    def approach_note(self, *, pressure_pa: float):
+        guide = VentGuide(cylinder(), 48000, .5, .9997247107409202, .37)
+        # Preserve the original attack, sweep for 25 ms, then hold for 50 ms.
+        paths, errors = [], []
+        for start in (50., 145.):
+            tuning = np.r_[np.full(2400, start), np.linspace(start, 95., 1200, endpoint=False),
+                           np.full(2400, 95.)]
+            full = self.voice.follow(guide, pressure_pa, tuning)
+            held = self.voice.blow(guide, pressure_pa, start, 2400)
+            errors.append(np.max(abs(held-full[:2400])))
+            paths.append(full[-2400:])
+        fresh = self.voice.blow(guide, pressure_pa, 95., 2400)
+        repeat = self.voice.follow(guide, pressure_pa, tuning)
+        return dict(prefix_error=max(errors), memory=min(np.linalg.norm(y-fresh) for y in paths),
+                    history=np.linalg.norm(paths[1]-paths[0]),
+                    repeat_error=np.max(abs(repeat-full)))

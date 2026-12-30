@@ -1,0 +1,15 @@
+{
+  "id": "taloneth_approach_note",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Carry lip motion into the next pitch",
+  "description": "Taloneth is testing a brass player who changes lip tension during one breath. Starting a fresh simulation each time the tension changes would erase the pressure already travelling through the instrument. That could make a smooth pitch change sound like a second attack. He approaches the same pitch from above and below on one fingering, then compares both arrivals with a fresh attack to check that the instrument retains its history.",
+  "implementation": "Use the injected GuideBreath at 48 kHz with the half-open cylinder. Hold each starting frequency for 50 ms, glide to 95 Hz in 25 ms and compare the next 50 ms at constant pressure.",
+  "control": "Compare the unchanged start with a separate steady breath, the arrival with a new attack and the two approaches with each other. Repeat after intervening calls to check state isolation.",
+  "validation": "Require absolute prefix error below 1e-8 and exact repeat equality. Each arrival must differ from rest and from the other approach by more than .01 in waveform norm. This checks short-term history only.",
+  "sources": ["src/submediant/register_tracks.py"],
+  "steps": [
+    {"do": "approach_note", "with": {"pressure_pa": 4600.0},
+     "expect": {"prefix_error": {"lt": 1e-8}, "memory": {"gt": 0.01}, "history": {"gt": 0.01}, "repeat_error": {"eq": 0.0}}}
+  ]
+}

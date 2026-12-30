@@ -47,3 +47,26 @@ class BrassColorTests(unittest.TestCase):
         new_runner().run(story)
         with self.assertRaisesRegex(AssertionError, 'expected'):
             new_runner(Adverse).run(story)
+
+    def test_partial_blocks_and_ignored_cutoff(self):
+        class Frozen(DiodeLowpass):
+            def modulated(self, samples, rate_hz, cutoffs_hz, *args, **kwargs):
+                return super().modulated(samples, rate_hz, np.full(len(cutoffs_hz), 3800.),
+                                         *args, **kwargs)
+
+        class FrozenConfig(AcceptanceConfig):
+            def get_diode_lowpass_class(self): return Frozen
+
+        low = get_injector(BrassColorConfig()).inject(DiodeLowpass)
+        signal = probe()[:101]
+        expected = low.filter(signal, 48000, 3800., 1.4, .2)
+        actual = low.modulated(signal, 48000, [3800.]*3, 48, 1.4, .2)
+        np.testing.assert_array_equal(expected, actual)
+        for schedule, frames in (([3800.]*2, 48), ([3800.], 0), ([np.nan], 101),
+                                 ([22., 3800., 24000.], 48)):
+            with self.assertRaises(ValueError):
+                low.modulated(signal, 48000, schedule, frames, 1.4, .2)
+        story = next(s for s in read_stories() if s.id == 'taloneth_move_cutoff')
+        new_runner().run(story)
+        with self.assertRaisesRegex(AssertionError, 'expected'):
+            new_runner(FrozenConfig).run(story)

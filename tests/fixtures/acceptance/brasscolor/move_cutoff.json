@@ -1,0 +1,17 @@
+{
+  "id": "taloneth_move_cutoff",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Follow changing brass brightness without resetting the filter",
+  "description": "Taloneth hears a dull attack in a simulated brass voice. The electronic filter changes brightness while the note grows, so a fixed setting might make a healthy oscillator sound weak. Restarting the filter at each change could introduce an extra transient. Before adjusting the instrument he tests whether the filter follows a sequence of changes while preserving the energy already in its internal state.",
+  "implementation": "Drive the injected DiodeLowpass with a two-tone probe through four 48-frame blocks at 48 kHz. Combine low-pass and band-pass outputs and compare with an independent simultaneous solution of both integrator equations.",
+  "control": "Hold cutoff fixed at 3800 Hz and separately reset at each block. Both must lose agreement at both drive settings.",
+  "validation": "Require relative waveform error below 1e-10 with memory and above .01 for both adverse controls. The synthetic probe isolates the electronic stage.",
+  "sources": ["src/submediant/brass_color.py"],
+  "steps": [
+    {"do": "move_cutoff", "with": {"drive": 0.2},
+     "expect": {"relative": {"lt": 1e-10}, "fixed": {"gt": 0.01}, "reset": {"gt": 0.01}}},
+    {"do": "move_cutoff", "with": {"drive": 0.8},
+     "expect": {"relative": {"lt": 1e-10}, "fixed": {"gt": 0.01}, "reset": {"gt": 0.01}}}
+  ]
+}

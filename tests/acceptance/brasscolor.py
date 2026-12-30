@@ -38,7 +38,8 @@ def references():
     return np.frombuffer(raw, '<f4').reshape(4, 4096)
 
 
-OBSERVATIONS = {'brass_color': ('spectral_error', 'fraction_error', 'bypass_error')}
+OBSERVATIONS = {'move_cutoff': ('relative', 'fixed', 'reset'),
+                'brass_color': ('spectral_error', 'fraction_error', 'bypass_error')}
 
 
 class BrasscolorActions:
@@ -60,3 +61,32 @@ class BrasscolorActions:
         err, delta = errors(candidate, target)
         return dict(spectral_error=err, fraction_error=delta,
                     bypass_error=min(errors(x, target)[0], errors(control, target)[0]))
+
+    def move_cutoff(self, *, drive: float):
+        # Independent implicit trapezoid solve using the two integrator equations.
+        signal = probe()[:192]
+        cutoffs = (2400., 8200., 5100., 13000.)
+        q = 1.4
+        def limit(x):
+            if abs(x) > 3.5:
+                return np.sign(x)
+            return (27*x+x**3)/(27+9*x*x)
+        band = low = 0.
+        reference = []
+        for block, hz in zip(signal.reshape(-1, 48), cutoffs, strict=True):
+            g = np.tan(np.pi*hz/48000)
+            matrix = np.array([[1+g/q, g], [-g, 1.]])
+            for sample in block:
+                source = limit(float(sample)*(1+2.8*drive))
+                bp, lp = np.linalg.solve(matrix, [band+g*source, low])
+                reference.append(.74*lp+.52*bp)
+                low, band = 2*lp-low, 1.176*limit(.85*(2*bp-band))
+        def run(samples, hz):
+            return self.diode.modulated(samples, 48000, hz, 48, q, drive,
+                                        low_gain=.74, band_gain=.52)
+        def distance(y):
+            return np.linalg.norm(y-reference)/np.linalg.norm(reference)
+        reset = np.concatenate([run(block, [hz]) for block, hz in
+                                zip(signal.reshape(-1, 48), cutoffs, strict=True)])
+        return dict(relative=distance(run(signal, cutoffs)),
+                    fixed=distance(run(signal, [3800.]*4)), reset=distance(reset))
