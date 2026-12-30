@@ -974,6 +974,15 @@ Checked the live Luthier list, compare help and invalid acceptance input.
 No skill performance claim. See the [batch record](../inspiration/luthier2-batches.md#batch-34-retries)
 for limits on generalization and the next independent controls.
 
+### Batch 35 · Reflections and receiver controls
+
+* For [hammer contact](../inspiration/luthier2-piano-forces.md), inject MovingPort via FeltContactConfig. Supply FixedStringPoint and past forces to returns. Add direct mobility exactly once in trace. Verify signed arrivals before varying contact width. Label host front forces as conditional inputs.
+* For [panel pressure](../inspiration/luthier2-bridge-reduction.md), hold distance and direction fixed when comparing reductions. Preserve string mobility as a separate control. Require matrix identity before using setup timings.
+* For [brass controls](../inspiration/luthier2-brass-controls.md), predict cutoff from the native gesture and compare block boundaries against independent schedules. Count distinct matched notes separately from surviving trajectories.
+* For [jet timing](../inspiration/luthier2-first-pass.md), keep the causal window fixed even when a later peak is stable.
+
+Skill review retained the DI and acceptance workflow. The modeling skill now points here for choosing measurements. Exercise the signed pulse, panel pressure and cutoff stories before interpreting full instruments. These controls establish numerical behavior only. Skill performance and listening quality remain untested.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

@@ -465,6 +465,17 @@ XK34 tests another physical receiver, XK35 targets board replacement costs
 and XA38 tests prediction of the measured cutoff. No preview or playback
 default changed. See the [skill review](../guides/luthier2.md#batch-34--continuous-controls-and-calibrated-pressure).
 
+## Batch 35
+
+All seven available studies on `61827a2` ran with controls before comparison.
+
+* [RE60](luthier2-first-pass.md) failed timing in all eight loaded cases. Start RE64 first. Keep RE43 and RE44 blocked.
+* [RE61 and XA38](luthier2-brass-controls.md) found no distinct competing lip notes. Prioritize RE65 before RE40. Native cutoff prediction passed on the registered attacks.
+* [RE62 and RE63](luthier2-piano-forces.md) contradicted the width prediction and failed transfer to both new keys. Split force from footprint in RE69 and couple native motion in RE66.
+* [XK34 and XK35](luthier2-bridge-reduction.md) missed register coverage and matrix identity. Test receiver weighting and exact construction separately in RE67 and RE68.
+
+Frozen drivers are available together at [9d466cd](https://github.com/rl337/submediant/tree/9d466cd/scripts). Each report records its own controls and replay inputs. No playback defaults changed.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

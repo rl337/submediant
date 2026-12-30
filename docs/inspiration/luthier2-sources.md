@@ -75,7 +75,9 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 
 [Batch 34 · RE55, RE57 and RE59](luthier2-piano-boundaries.md) measured pressure and velocity on the corresponding bridge pins. Pin thinning still dominated modal deletion at the third string. Point loading had not converged by 512 modes. [RE35 and RE56](luthier2-edit-cost.md) found savings in repeated spatial orders and unchanged board layouts. Changing the board still invalidates the preparation.
 
-**Next check.** Isolate the effect of changing the force history from the effect of spatial averaging. Keep board work and each wire’s velocity observable before fitting radiation.
+**Batch 35.** [Point and front forces](luthier2-piano-forces.md) isolated a width increase and only two passing strikes despite exact host replay. [Reduced boards](luthier2-bridge-reduction.md) changed error ordering only in bass and missed exact matrix parity.
+
+**Next check.** Separate width from force history, couple bearing velocity to the native board and check pressure and matrix identity independently.
 
 **[Batch 15](luthier2-ports.md).** P02b found greater transfer error from thinning linear pins than from removing three modes. CORE02 saved allocation but missed the assembly speed target.
 
@@ -235,7 +237,9 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 
 [Batch 34 · RE53](luthier2-jet-return.md) found the expected direction of the late return at two faces, but the peaks lay beyond the original causal window. The slower early ramps reached both search boundaries. Isolate a known first pass before using jet timing as an onset predictor.
 
-**Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
+**Batch 35.** [First-pass timing](luthier2-first-pass.md) recovered lossless delays. Loaded returns arrived at 56 and 59 frames, too late for either forecast.
+
+**Next check.** Isolate an earlier reflection from outgoing leakage before using the first 32 frames.
 
 **[Batch 15](luthier2-bore-waves.md).** XA26 used the grid convention to test known pulses. False return exceeded 0.005 Pa on a narrow pulse. Require RE32 before the next intact forecast.
 
@@ -1171,7 +1175,9 @@ A hybrid synthesizer approximates brass brightness with a modulated delay, sampl
 
 [Batch 34 · RE58](luthier2-brass-continuation.md) isolated the changing cutoff and low-pass and band-pass mixture. With the measured schedule the native excitation passed seven attacks. XA38 still needs an independent source for the control trajectory.
 
-**Next check.** Predict the block cutoff from native controls, then compare the same intermediate stations on fresh attacks.
+**Batch 35.** [Native controls](luthier2-brass-controls.md) predicted eleven schedules and passed nine attack comparisons. Curved lips sustained more histories without producing a second note at matched pressure.
+
+**Next check.** Use measured opening curves and demonstrate independent branches before modulation.
 
 ### Simplified Trumpet Lab
 

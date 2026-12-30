@@ -66,6 +66,8 @@ For piano work see [contact, support and partial measurements](../../../docs/gui
 and the [fixed and moving carrier comparison](../../../docs/guides/luthier2.md#batch-33--measuring-moving-partials).
 For tuning trajectories, block cutoff changes and impulse-calibrated
 pressure, see [continuous controls and calibrated pressure](../../../docs/guides/luthier2.md#batch-34--continuous-controls-and-calibrated-pressure).
+For signed string returns, panel pressure and native cutoff prediction see
+[reflections and receiver controls](../../../docs/guides/luthier2.md#batch-35--reflections-and-receiver-controls).
 When authorized, dispatch independent subagents early for related investigations.
 Give each a separate question, fixed base and isolated workspace or file scope.
 Keep references and baselines independent of candidate edits. One integrator

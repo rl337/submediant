@@ -145,6 +145,7 @@ class InvestigationPlanTests(unittest.TestCase):
         for prerequisite, downstream in (
             ("RE53", ("RE43", "RE44")), ("RE54", ("RE40",)),
             ("RE60", ("RE43", "RE44")), ("RE61", ("RE40",)),
+            ("RE64", ("RE43", "RE44")), ("RE65", ("RE40",)),
         ):
             for key in downstream:
                 with self.subTest(key=key):

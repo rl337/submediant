@@ -20,7 +20,7 @@ Compare the [Luthier modeling skill](../../.cursor/skills/luthier-modeling/SKILL
 
 ### Active assignments
 
-Batch 35 on `61827a2` · jet35 owns RE60 (first-pass), brass35 RE61 and XA38 (brass-controls), pins35 XK34 and XK35 (bridge-reduction), integrator RE62 and RE63 (piano-forces). Freeze controls and review dependencies before opening forecasts.
+Batch 35 closed on base `61827a2`. See the [paired results](luthier2-batches.md#batch-35). Prioritize RE64 and RE65 before attack or modulation forecasts.
 
 The [first eight studies](../guides/luthier2.md#foundation-studies) used base `3093a7b`. The next four studies used base `3b7a251`. The [third batch](../guides/luthier2.md#foundation-studies) used base `2298a7a`. The fourth batch used base `fff5e98` and covered CORE07, AIR05–09, MOVE10, HIT08 and BODY01–04. The fifth batch used base `b4f5332`. Its 14 studies include three [retests](#retests). Batch six at `6c6f2e8` covered 13 questions in four paired reports, including RE01 and RE02. Batch seven at `58ee04c` covered 12 questions in six paired studies, including the RE04 prerequisites and retest. Batch eight at `e5f0fa7` covered 11 questions in five studies including RE05 and RE06. Batch nine at `0a35645` covered 13 questions in six paired studies, including XA20, RE07 and the shared RE08 refinement. Batch ten at `494185c` covered 11 questions in six paired reports, including XA21, RE09 and the RE10 bell resolution check. Batch eleven on `134cd57` covered piano sources and controls, mallet grip, string observation and independent flute replications. Batch twelve at `af8e8c6` verified the private R01 archive, inventoried 85 projects, tested pre-onset jet observation and fixed portable keyboard cleanup. Batch thirteen at `97972f5` tested reference transfer, playback edits, jet forecasts and double-reed geometry. Batch fourteen at `f83f0a8` compared external hosts, smooth transfer, jet phase, flute boundaries, wire scale, playback and archival evidence. The records include scope and replay instructions.
 
@@ -203,6 +203,15 @@ These are proposed reuse relationships, not restrictions on independent research
 | RE57 | XK34 | Move beyond the repeatedly tested position and pin ordering |
 | RE56 | XK35 | Amortization cannot speed up a stream of different boards |
 | RE55 | RE63 | A matched direct path still missed five strikes |
+| RE60 | RE64 | Loaded peak arrives outside the observation window |
+| RE64 | RE43 RE44 | Qualify an earlier return before forecasting |
+| RE61 | RE65 | Opening curvature produced no second note |
+| RE65 | RE40 | Verify distinct branches at matched controls |
+| RE63 | RE66 | Independent front inputs missed both held keys |
+| XK34 | RE67 | Receiver changed the ordering only in bass |
+| XK35 | RE68 | Matrix parity failed |
+| RE62 | RE69 | Separate footprint averaging from contact force |
+| ARCH01 | RE64 RE65 RE66 RE67 RE68 RE69 | Schedule only |
 | ARCH01 | RE60 RE61 RE62 RE63 | Schedule only |
 | ARCH01 | RE53 RE54 RE55 RE56 RE57 RE58 RE59 | Schedule only |
 | ARCH01 | RE11 RE23 RE27 RE33 RE34 RE35 RE36 RE37 RE40 RE41 RE42 RE43 RE44 RE45 RE46 RE47 RE48 RE49 RE50 RE51 RE52 CORE15 | Schedule only |
@@ -297,11 +306,11 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [x] RE37 Revisit `IR59` after XA27 with frequency-dependent radiation and isolated drive on the original and unseen Brazz attacks. Retain onset, register and brightness limits. [Refuted](luthier2-drive-retries.md)
 - [x] RE38 Revisit `IR65` after XA28. Reproduce the held Trombolese pressure crossing and a fresh sweep with sustained register checks. [Verified](luthier2-register-tracks.md)
 - [x] RE39 Revisit `RE32` after XA29 with matched pressure and flow apertures. Keep all pulse, work and phase limits on intact and new attacks. [Verified](luthier2-face-clock.md)
-- [ ] RE40 Revisit `XA05` after XA30, RE51, RE54 and RE61 on independently established competing branches. Retain identical modulation and equal output level variation.
+- [ ] RE40 Revisit `XA05` after XA30, RE51, RE54, RE61 and RE65 on independently established competing branches. Retain identical modulation and equal output level variation.
 - [ ] RE41 Revisit `P71a` after XA31. Preserve release, displacement flow and peak limits on new and old openings.
 - [x] RE42 Revisit `P70b` after XA32 with all original phase, minimum and upper peak requirements, plus unseen spacing. [Verified](luthier2-air-retries.md)
-- [ ] RE43 Revisit `RE29` after XA33, XA36, XA37, RE52, RE53 and RE60 with delay-aligned incoming growth on fresh attacks. Preserve net pressure, rotated, ramp and jet controls at both aims.
-- [ ] RE44 Revisit `RE30` after XA33, XA36, XA37, RE52, RE53 and RE60 with a tracked return carrier. Require both aims and both fresh and pooled success before RE11.
+- [ ] RE43 Revisit `RE29` after XA33, XA36, XA37, RE52, RE53, RE60 and RE64 with delay-aligned incoming growth on fresh attacks. Preserve net pressure, rotated, ramp and jet controls at both aims.
+- [ ] RE44 Revisit `RE30` after XA33, XA36, XA37, RE52, RE53, RE60 and RE64 with a tracked return carrier. Require both aims and both fresh and pooled success before RE11.
 - [x] RE45 Revisit `XK02` after XK31 with independent pitches, modal convergence and matched transferred work. Keep the original upper-band and felt-memory gates. [Refuted](luthier2-piano-retries.md)
 - [x] RE46 Revisit `XK10` after XK32 with carrier tracking, the original matched-band controls and additional unseen keys and noise seeds. [Verified](luthier2-piano-retries.md)
 - [x] RE47 Revisit `XS04` ([release transients](luthier2-string-release.md)) after XS22. Keep both pulls, signed impulses and the 0.1 Hz threshold. Test additional pulls without selecting for shift size. [Verified](luthier2-drive-retries.md)
@@ -319,10 +328,17 @@ For each refuted or inconclusive trial, add a linked checkbox starting with Revi
 - [x] RE58 Revisit `RE37` ([hybrid attacks](luthier2-drive-retries.md)) with synchronized pre-diode drive and blockwise cutoff observations. Keep both fresh and original brightness, onset and register gates. [Verified](luthier2-brass-continuation.md)
 - [x] RE59 Revisit `RE45` ([coupled loading](luthier2-piano-retries.md)) after bracketing point-contact convergence beyond 192 modes. Keep modes 17–32, two pitches, matched work, release, memory and width gates. [Refuted](luthier2-piano-boundaries.md)
 
-- [ ] RE60 Revisit `RE53` ([jet return](luthier2-jet-return.md)) after isolating the first pass with frozen jet feedback, a known lossless path and a matched outgoing pulse. Then restore the load and require the original causal support, negative controls and coverage before RE43 or RE44.
-- [ ] RE61 Revisit `RE54` ([lip states](luthier2-brass-continuation.md)) with independently qualified bore spacing and a lip opening law checked against two pressure branches. Retain fixed tuning, fingering, level, stability and nonharmonic separation before RE40.
-- [ ] RE62 Revisit `RE59` ([hammer contact](luthier2-piano-boundaries.md)) with an independent traveling-wave reference for the point limit. Keep both finite patches, signed contact work, the two pitches, upper band, memory and rebound gates.
-- [ ] RE63 Revisit `RE55` ([isolated board](luthier2-piano-boundaries.md)) after separately measuring front bearing and action rail forces alongside bridge motion. Preserve direct-only replay and the ten dry and R01 comparisons. Reserve new keys and strikes before adding any path.
+- [x] RE60 Revisit `RE53` ([jet return](luthier2-jet-return.md)) after isolating the first pass with frozen jet feedback, a known lossless path and a matched outgoing pulse. Then restore the load and require the original causal support, negative controls and coverage before RE43 or RE44. [Refuted](luthier2-first-pass.md)
+- [x] RE61 Revisit `RE54` ([lip states](luthier2-brass-continuation.md)) with independently qualified bore spacing and a lip opening law checked against two pressure branches. Retain fixed tuning, fingering, level, stability and nonharmonic separation before RE40. [Refuted](luthier2-brass-controls.md)
+- [x] RE62 Revisit `RE59` ([hammer contact](luthier2-piano-boundaries.md)) with an independent traveling-wave reference for the point limit. Keep both finite patches, signed contact work, the two pitches, upper band, memory and rebound gates. [Refuted](luthier2-piano-forces.md)
+- [x] RE63 Revisit `RE55` ([isolated board](luthier2-piano-boundaries.md)) after separately measuring front bearing and action rail forces alongside bridge motion. Preserve direct-only replay and the ten dry and R01 comparisons. Reserve new keys and strikes before adding any path. [Refuted](luthier2-piano-forces.md)
+
+- [ ] RE64 Revisit `RE60` with a first-reflection marker separated from outgoing leakage. Check known lossless junctions before restoring load. Retain 0–32 frames, both aims, ramps and negative controls.
+- [ ] RE65 Revisit `RE61` using independently measured pressure and opening curves to select self-sustaining branches. Require distinct matched notes with unchanged tuning, level, stability and fingering before RE40.
+- [ ] RE66 Revisit `RE63` with native bearing motion coupled to wire velocity and board reaction. Check phase and work before scoring the same fourteen strikes against all baselines.
+- [ ] RE67 Revisit `XK34` with pressure-weighted mode selection. Reserve directions and positions independently and retain string mobility controls across all registers.
+- [ ] RE68 Revisit `XK35` preserving cubic weight rounding and exact matrix identity while timing setup on changing boards. Retain response parity.
+- [ ] RE69 Revisit `RE62` by replaying a frozen force across both footprints before restoring feedback. Measure spatial attenuation separately from force redistribution at both pitches. Preserve the negative coupled result.
 
 Retired `RE57` for the specified 64 and nine linear pins and ten-mode budget. Three selection rules contradict the same ordering. [XK34](#family-follow-ups) changes the physical receiver and tests a separate prediction.
 
@@ -616,8 +632,8 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XK31 [Hammer footprint](luthier2-felt-contact.md) Check convergence with mode count and replay the same measured force through different spatial patches before allowing force feedback. [Verified](luthier2-piano-ports.md)
 - [x] XK32 [Drift and damping](luthier2-piano-partials.md) Quantify the amplitude bias of fixed and moving analysis windows on constant-envelope chirps (fixed analytic signal power) and independently damped tones. [Verified](luthier2-partial-drift.md)
 - [ ] XK33 [Rim and shell work](luthier2-drum-drive.md) Qualify measured cross-stick and brush forces with synchronized contact velocity. Separate gross delivered work from energy returned to the hand and net work at each port. [Signed work verified on controls only](luthier2-control-audit.md)
-- [ ] XK34 [Bridge reduction](luthier2-piano-boundaries.md) Compare modal and pin errors at an independently calibrated pressure receiver as well as at the third string. Keep the previous positions as controls and reserve additional directions.
-- [ ] XK35 [Board changes](luthier2-edit-cost.md) Test analytic pin integration on cold and alternating boards against uncached dense and cubic assembly. Keep warm gains, transfer, retained storage and matrix accuracy controls.
+- [x] XK34 [Bridge reduction](luthier2-piano-boundaries.md) Compare modal and pin errors at an independently calibrated pressure receiver as well as at the third string. Keep the previous positions as controls and reserve additional directions. [Refuted](luthier2-bridge-reduction.md)
+- [x] XK35 [Board changes](luthier2-edit-cost.md) Test analytic pin integration on cold and alternating boards against uncached dense and cubic assembly. Keep warm gains, transfer, retained storage and matrix accuracy controls. [Refuted](luthier2-bridge-reduction.md)
 
 ### Additional investigations for air, voice and electronic instruments
 
@@ -639,7 +655,7 @@ The [earlier inventory](luthier2-experiments.md#integration-and-validation-inven
 - [x] XA35 [Flute stability](luthier2-flute-loop.md) Measure growth and first nonfinite frame across voiced gain, delay and seed. Keep the registered half-gain observations separate from unity-gain behavior. [Verified](luthier2-loop-stability.md)
 - [x] XA36 [Flute timing confidence](luthier2-jet-timing.md) Distinguish a unique travel delay and carrier from weak correlation, competing maxima and search limits. Freeze rejection criteria on independent noisy sweeps with known delays. Report false acceptance, error and retained coverage on reserved synthetic cases and coverage by aim and ramp on development attacks. Leave forecast holdouts sealed. [Verified](luthier2-jet-quality.md)
 - [x] XA37 [Usable flute timing](luthier2-jet-quality.md) The current filter rejects all eight development attacks. Test a wider frequency search, longer causal windows within the available history and broadband delay estimation separately. Freeze error and false acceptance limits on fresh noisy controls before scoring coverage by aim and ramp. Require usable observations in every group without relaxing XA36 safeguards or reading forecast holdouts. [Refuted](luthier2-jet-search.md)
-- [ ] XA38 [Brass filter motion](luthier2-brass-continuation.md) Predict the cutoff trajectory from native control signals without importing Brazz observations. Retain seven drives, unseen settings and all onset, register and brightness limits.
+- [x] XA38 [Brass filter motion](luthier2-brass-continuation.md) Predict the cutoff trajectory from native control signals without importing Brazz observations. Retain seven drives, unseen settings and all onset, register and brightness limits. [Verified](luthier2-brass-controls.md)
 - [x] XA08 [Valve junctions](luthier2-review-air.md#brass-and-lip-driven-drones) Sweep unequal bore and bypass areas. Compare pressure-normalized and power-normalized scattering against signed acoustic power at both ports. Recover the equal-area result. [Verified](luthier2-trombone.md)
 - [x] XA09 [Free-reed chamber](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Vary cell compliance and air inertance independently at fixed clearance. Compare flow lag and start pressure over fast and slow ramps. [Verified](luthier2-reed-ports.md)
 - [x] XA10 [Bellows and ranks](luthier2-review-air.md#free-reeds-pipe-ranks-and-organ-wind) Reverse a bellows ramp with one rank, then two detuned ranks. Compare directional onset and beat rate at regulated pressure before restoring common demand. [Verified](luthier2-wind-paths.md)
