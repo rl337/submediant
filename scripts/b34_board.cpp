@@ -4,6 +4,8 @@
 #include <cstdio>
 using namespace grand::detail;
 int main() {
+    // Mirror Piano::render on the pinned x86-64 host.
+    _mm_setcsr(_mm_getcsr() | 0x8040u);
     Team team;
     for (int key : {48,57,60,63,72}) for (int control : {0,1}) {
         Board board(48000,1,0,false,false,.20);
