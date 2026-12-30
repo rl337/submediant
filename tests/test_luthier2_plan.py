@@ -135,6 +135,21 @@ class InvestigationPlanTests(unittest.TestCase):
         reviewed = both.replace('[ ] REVIEW', '[x] REVIEW')
         self.assertEqual([key for key, _, _ in ready(reviewed)], ['RETRY'])
 
+    def test_completed_negative_wind_results_cannot_unlock_forecasts(self):
+        from scripts.luthier2_queue import dependencies, ready, retests
+
+        plan = research("plan")
+        _, done, parents, _, _ = dependencies(plan)
+        waiting = {key: missing for key, missing, _ in retests(plan)}
+        ranked = {key for key, _, _ in ready(plan)}
+        for prerequisite, downstream in (("RE53", ("RE43", "RE44")), ("RE54", ("RE40",))):
+            for key in downstream:
+                with self.subTest(key=key):
+                    self.assertIn(prerequisite, parents[key])
+                    if prerequisite not in done:
+                        self.assertIn(prerequisite, waiting[key])
+                        self.assertNotIn(key, ranked)
+
     def test_retests_keep_original_evidence_and_wait_for_prerequisites(self):
         from scripts.luthier2_queue import ready, retests
         plan = research("plan")

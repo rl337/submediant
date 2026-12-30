@@ -162,3 +162,10 @@ after correcting the adapter, reserve **85 mm** as a fresh spacing. Run the
 exact directed and reciprocal comparisons from `4a078b7` with 85 replacing
 55 in the four gap-specific literals only. Keep both controls and every
 threshold. Score once and retain the outcome even if it fails.
+
+Registered at `f20fb44`. **85 mm passed.** At .161827 mm inlet correction
+the first peak coincided. Upper phase error fell from .016658 rad to
+2.44e−13, upper peak error from .3125 Hz to zero, depth error from .68428
+to 3.38e−15 dB and quartic error from .244411 Hz to .00000604 Hz.
+Reciprocal phase error remained .004441 rad. Both ACMT output sets hashed
+to `3dec05d6e84233b763cc3f6fc4ba9b8fa874dad3fd548f34955236a71c8cc343`.

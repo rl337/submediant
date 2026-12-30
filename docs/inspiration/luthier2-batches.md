@@ -422,6 +422,27 @@ For the next engineering batch check RE52 travel calibration, RE51 lip load
 and CORE15 timing isolation first. Graph readiness alone does not qualify
 the measurement. Preserve every original threshold and baseline.
 
+## Batch 33 retries
+
+From `98f2b5b` all 12 eligible questions received paired measurements.
+Five verified within the registered scope and seven failed. Each historical
+result remains in place. The replay revisions below retain the one-off
+drivers. Generated samples and private archives stay outside Git.
+
+| Measurements | Verified | Refuted | Replay |
+|---|---|---|---|
+| [Jet timing, open holes and closed chimneys](luthier2-air-retries.md) | RE42 RE50 | RE52 | [4a078b7](https://github.com/rl337/submediant/tree/4a078b7/scripts) and [85 mm registration](https://github.com/rl337/submediant/commit/f20fb44) |
+| [Brass branches, hybrid attacks and release](luthier2-drive-retries.md) | RE47 | RE51 RE37 | [4a078b7](https://github.com/rl337/submediant/tree/4a078b7/scripts) |
+| [Board and assembly time](luthier2-cost-retries.md) | CORE15 | RE33 | [691681d](https://github.com/rl337/submediant/tree/691681d/scripts) |
+| [Piano observation and contact](luthier2-piano-retries.md) | RE46 | RE27 RE34 RE45 | [691681d](https://github.com/rl337/submediant/tree/691681d/scripts) |
+
+The 43 open items comprise 26 held or continuing obligations and 17 retries.
+Eight have no unfinished graph predecessors. Prioritize RE53 jet calibration
+and RE54 sustained lip states, which still block RE43, RE44 and RE40.
+RE35 can now test end-to-end editing and full releases. RE55–RE59 retain
+the remaining failed questions. Require the specified controls before scoring.
+Neither a better estimator nor a faster timing run changes playback defaults.
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

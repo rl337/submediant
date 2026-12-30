@@ -910,6 +910,35 @@ Checked `python scripts/luthier2_queue.py --help`, `--evidence` and
 a hold leaves the scientific edge in place until the investigation passes
 its own check. The recurring CORE12 responsibility continues on each adoption.
 
+### Batch 33 · Measuring moving partials
+
+A fixed analysis bin can lose energy as a partial drifts. For resolved
+piano harmonics the injected [PartialEnvelope.harmonics](../../src/submediant/partial_drift.py)
+uses the same fundamental for all search neighborhoods, then follows each
+carrier separately. In [RE46](../inspiration/luthier2-piano-retries.md#re46--moving-carriers)
+this removed the treble bias on the tested mixtures. The fixed comparison
+still exposes it. These checks do not identify damping from arbitrary
+recordings with overlapping sources.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:tests
+python -m acceptance run taloneth_decay_mask
+python -m acceptance run taloneth_moving_decay
+python -m unittest test_partial_drift
+```
+
+Reviewed modeling, injection, story and acceptance guidance. Added navigation
+to this paired example in the modeling skill. The existing story and
+acceptance rules cover the new operation and adverse substitution. Checked
+live help and rejection of an unknown run flag. A substituted stationary
+projection fails the new story. No isolated skill performance claim.
+
+Keep [panel and bridge reuse](../inspiration/luthier2-cost-retries.md)
+opt-in. CORE15 qualifies a numerical kernel for further testing. RE33
+missed the original timing rule even though the longer warm runs improved.
+The [batch schedule](../inspiration/luthier2-batches.md#batch-33-retries)
+records the other controls, including the independent wind spacing.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).

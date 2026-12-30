@@ -30,3 +30,14 @@ class PianoPanelRadiationTests(unittest.TestCase):
         exact=PanelRadiationTransfer(frequencies[indices],11000.).power(tuple(asdict(profile).values()))
         realized=abs(np.fft.rfft(response,nfft)[indices])**2
         np.testing.assert_allclose(realized,exact,rtol=.11,atol=1e-8)
+
+    def test_repeated_order_integrals_preserve_modal_sum_and_kernel(self):
+        from submediant.piano_panel_radiation import GroupedPanelTransfer
+        profile = PianoRadiationProfile(.40, .31, .93, 1.10, 1.64, .158, -.04)
+        grid = np.linspace(0., 11000., 29)
+        full = PanelRadiationTransfer(grid, 11000.)
+        grouped = GroupedPanelTransfer(grid, 11000.)
+        for x, y in ((0., 0.), (.158, -.04), (-.25, .31), (.158, -.04)):
+            params = replace(profile, view_x=x, view_y=y).parameters()
+            np.testing.assert_array_equal(full.pressure(params), grouped.pressure(params))
+        np.testing.assert_array_equal(profile.kernel(), GroupedPanelTransfer.kernel(profile))
