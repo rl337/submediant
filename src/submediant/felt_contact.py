@@ -36,8 +36,62 @@ class ContactTrace:
     departures: int
 
 
+@dataclass(frozen=True)
+class FixedStringPoint:
+    """Transverse drive on an ideal lossless string with two fixed ends."""
+
+    length_m: float
+    position_m: float
+    wave_speed_m_s: float
+    density_kg_m: float
+
+    def __post_init__(self):
+        require(all(isfinite(x) and x > 0 for x in
+                    (self.length_m, self.position_m, self.wave_speed_m_s, self.density_kg_m))
+                and self.position_m < self.length_m, 'Invalid string point')
+
+    @property
+    def mobility(self):
+        """Instantaneous velocity per newton into two traveling waves."""
+        return 1 / (2 * self.density_kg_m * self.wave_speed_m_s)
+
+    def echoes(self, rate_hz, frames):
+        """Signed returns in frames, excluding the direct force response."""
+        require(type(rate_hz) is int and rate_hz > 0 and type(frames) is int and frames > 0,
+                'Invalid contact clock')
+        scale = 2 * rate_hz / self.wave_speed_m_s
+        period = self.length_m * scale
+        left = self.position_m * scale
+        right = (self.length_m - self.position_m) * scale
+        require(min(left, right) >= 1, 'Unresolved first reflection')
+        for n in range(1 + int(frames / period)):
+            for delay, sign in ((left, -1), (right, -1), (period, 2)):
+                lag = n * period + delay
+                if lag < frames:
+                    yield lag, sign
+
+
 class MovingPort:
     """Evaluate a free hammer with prescribed arrivals and local wire mobility."""
+    def returns(self, point: FixedStringPoint, force_n, rate_hz: int):
+        """Velocity arriving at the contact, with a final boundary sample.
+
+        Shift the original force for each image to avoid compounding
+        interpolation loss. The local mobility belongs in trace exactly once.
+        """
+        force = np.asarray(force_n, float)
+        require(force.ndim == 1 and force.size and np.isfinite(force).all(),
+                'Invalid string force')
+        incident = np.zeros(force.size + 1)
+        for lag, sign in point.echoes(rate_hz, len(incident)):
+            start = int(lag)
+            weight = lag - start
+            length = len(incident) - start
+            incident[start:] += sign * (1 - weight) * force[:length]
+            if weight:
+                incident[start+1:] += sign * weight * force[:length-1]
+        return point.mobility * incident
+
     def trace(self, law: FeltLaw, speed_m_s: float, incident_m_s, rate_hz: int, *,
               mobility: float, escape_s: float | None = None,
               impact_limit: int | None = None, substeps=1) -> ContactTrace:

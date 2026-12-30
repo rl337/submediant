@@ -74,3 +74,14 @@ class RegisterTrackTests(unittest.TestCase):
         new_runner().run(story)
         with self.assertRaisesRegex(AssertionError, 'expected'):
             new_runner(FlatConfig).run(story)
+
+    def test_signed_flow_balance(self):
+        voice = get_injector(RegisterTracksConfig()).inject(GuideBreath)
+        impedance = 1.2e6
+        for delta in (-4600., 0., 4600.):
+            self.assertEqual(voice._flow_pressure(delta, impedance, 0.), 0.)
+            for gap in (.25, 1., 2.):
+                pressure = voice._flow_pressure(delta, impedance, gap)
+                speed = np.sign(delta)*np.sqrt(2*abs(delta-pressure)/voice.transfer.density)
+                expected = impedance*12e-3*.3e-3*gap*speed
+                self.assertAlmostEqual(pressure, expected)

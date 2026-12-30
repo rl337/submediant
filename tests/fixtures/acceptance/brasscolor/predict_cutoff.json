@@ -1,0 +1,19 @@
+{
+  "id": "taloneth_predict_cutoff",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Predict brass brightness from a player's gesture",
+  "description": "Taloneth is building a synthetic brass voice. A filter controls how much high frequency energy reaches the listener as a note grows. A late rise in its cutoff can make an expressive entrance sound dull even when the lips respond on time. To play new notes without a recording of the original synthesizer, he needs the voice to predict that rise from the key and strike strength. He checks several gestures before deciding whether to adjust the lip model.",
+  "implementation": "Predict the cutoff at every block entrance using the injected BrassCutoff. Compare the first half second of each held note against 500 independent Brazz observations at 48 kHz with 48 frames per block.",
+  "control": "Compare a fixed 3800 Hz cutoff and a one-block delay of the observed trajectory, retaining its first value at note onset.",
+  "validation": "Every predicted block must agree within 1 Hz. Both adverse controls must miss by over 1 Hz for each gesture. This checks the filter controls alone.",
+  "sources": ["src/submediant/brass_color.py"],
+  "steps": [
+    {"do": "predict_cutoff", "with": {"gesture": "middle"},
+     "expect": {"error_hz": {"lt": 1}, "fixed_hz": {"gt": 1}, "lag_hz": {"gt": 1}}},
+    {"do": "predict_cutoff", "with": {"gesture": "soft"},
+     "expect": {"error_hz": {"lt": 1}, "fixed_hz": {"gt": 1}, "lag_hz": {"gt": 1}}},
+    {"do": "predict_cutoff", "with": {"gesture": "strong"},
+     "expect": {"error_hz": {"lt": 1}, "fixed_hz": {"gt": 1}, "lag_hz": {"gt": 1}}}
+  ]
+}

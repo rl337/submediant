@@ -2,7 +2,7 @@
 
 Generated from [authored stages](../../tests/fixtures/acceptance). Run `PYTHONPATH=src:tests python -m acceptance sync` to regenerate.
 
-The suite contains 488 stages. New claims account for 216 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
+The suite contains 491 stages. New claims account for 219 stages. Historical comparisons account for 272 stages from 101 of 101 [historical entries](../requirements/stories/luthier2-experiments.md). Passing a stage establishes only its stated claim. Historical verdicts remain separate.
 
 See the [partial migration checklist](luthier2-partial-migrations.md) for review status and evidence limits.
 
@@ -1408,6 +1408,26 @@ Require relative waveform error below 1e-10 with memory and above .01 for both a
 
 **Control** — Hold cutoff fixed at 3800 Hz and separately reset at each block. Both must lose agreement at both drive settings.
 
+## Predict brass brightness from a player's gesture
+
+Taloneth · [`taloneth_predict_cutoff`](../../tests/fixtures/acceptance/brasscolor/predict_cutoff.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is building a synthetic brass voice. A filter controls how much high frequency energy reaches the listener as a note grows. A late rise in its cutoff can make an expressive entrance sound dull even when the lips respond on time. To play new notes without a recording of the original synthesizer, he needs the voice to predict that rise from the key and strike strength. He checks several gestures before deciding whether to adjust the lip model.
+
+### Implementation
+
+Predict the cutoff at every block entrance using the injected BrassCutoff. Compare the first half second of each held note against 500 independent Brazz observations at 48 kHz with 48 frames per block.
+
+[`brass_color.py`](../../src/submediant/brass_color.py)
+
+### Validation
+
+Every predicted block must agree within 1 Hz. Both adverse controls must miss by over 1 Hz for each gesture. This checks the filter controls alone.
+
+**Control** — Compare a fixed 3800 Hz cutoff and a one-block delay of the observed trajectory, retaining its first value at note onset.
+
 ## Check whether a falling drum peak means the pitch changed
 
 Taloneth · [`taloneth_carrier_glide`](../../tests/fixtures/acceptance/carriers/carrier_glide.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
@@ -2787,6 +2807,26 @@ Drive a linear 80000 N/m contact with a prescribed returning motion. Compare one
 Require one versus two completed contacts and no count discrepancies across six cases. First and last impulse errors and changes under refinement must be below 1%.
 
 **Control** — Compare with the isolated Tao hammer update with gravity disabled and no velocity loss. At the single-impact limit a later arrival cannot cause another blow.
+
+## Separate the first string reflections at a hammer
+
+Taloneth · [`taloneth_string_reflections`](../../tests/fixtures/acceptance/felt/string_reflections.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is deciding how a piano hammer should rebound. The hammer launches waves in both directions along a string. A wave can reach a fixed end, turn back and change the string velocity while the felt is still touching it. If the simulation gets that timing or direction wrong, a change in hammer width could be blamed for an error in string motion. He moves a short push from near one end to the center and checks when the reflected waves reach the hammer and whether they add together.
+
+### Implementation
+
+Use the injected MovingPort to measure signed incoming velocity at 20 kHz on a one-metre string with 200 m/s wave speed and .008 kg/m linear density. Apply 2 N in the first frame.
+
+[`felt_contact.py`](../../src/submediant/felt_contact.py)
+
+### Validation
+
+Check the entire velocity trace including the quiet interval before either return. Allow 1e-12 m/s absolute error and require identical repeated traces. Scope is an ideal string with fixed ends.
+
+**Control** — Compute both distances independently and check the two coincident returns after a full round trip. A substitute that reverses the polarity of negative returns must fail.
 
 ## Restore an electric bass edit from its equipment definition
 
@@ -6607,6 +6647,26 @@ Advance one 13-mode body at 24 kHz with MidpointBridge, four HeldMidpoint subdiv
 Require exact drift below 1e−6 Hz and one-step drift above 1 Hz. Four substeps must reduce maximum pole and phase errors at least fourfold. Bound unexplained gain and baseline work differences by 1e−10 J. Preserve positive injected work and a smaller peak shift on the 0.25 Hz scan. This is a numerical control on held forces.
 
 **Control** — Compare the exact transition with independent continuous generator eigenvalues. Retain the original one-step and exact work totals. Run the same 768-frame history in blocks of one and 37 with exact state equality.
+
+## Check which soundboard vibrations reach a distant listener
+
+Taloneth · [`taloneth_panel_pressure`](../../tests/fixtures/acceptance/ports/panel_pressure.json) · [Luthier2 experiments](../requirements/luthier.md#lut-10--luthier2-experiments) · `LUT-10`
+
+### Description
+
+Taloneth is simplifying a piano model so players can hear edits sooner. A string sensor tells him how the bridge moves, but a listener hears the pressure radiated by the whole board. Two halves of the board moving in opposite directions can cancel for a listener centered above the piano. Moving to the side changes their arrival times and can reveal that same vibration. Before dropping a vibration from the model, Taloneth checks whether his virtual microphone preserves this directional difference and the delay to the listener.
+
+### Implementation
+
+Use the injected BaffledPanelReceiver on a flat six-mode soundboard. Calculate the complex pressure at three frequencies and three directions for each mode moving with unit velocity. Repeat at two distances.
+
+[`modal_ports.py`](../../src/submediant/modal_ports.py) · [`luthier_bridge.py`](../../src/submediant/luthier_bridge.py) · [`piano_panel_radiation.py`](../../src/submediant/piano_panel_radiation.py)
+
+### Validation
+
+At each distance require all 54 complex coefficients, relative error below 1e-10 per direction and second-mode response below 1e-12 Pa on axis and above 0.001 Pa off axis at 1 m/s. This is a numerical far-field check for a baffled plate.
+
+**Control** — Integrate each sine shape over the board with independent two-dimensional Gauss quadrature and propagation phase. A substituted receiver that always faces the board on axis must fail.
 
 ## Distinguish a wider strike from a change to the instrument
 

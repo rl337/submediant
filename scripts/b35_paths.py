@@ -30,6 +30,24 @@ def score(trial):
             if i<10: assert values[0]==float((prior/'scores').read_text().splitlines()[i].split()[4])
             print(k,v,dry['shape'],old['shape'],*values,flush=True)
 
+def add_paths(key,service,x,direct,refs):
+    # Convert host impulses to held forces at each support. Apply the
+    # archived global piano and hammer gains exactly once, as on the wire.
+    raw=np.fromfile(d/f'{key}.raw','<f4').astype(float).reshape(48000,11)
+    assert np.isfinite(raw).all() and np.all(np.linalg.norm(raw[:,:2],axis=0)>0)
+    bearing,rail,net=np.split(raw[:,2:],3,axis=1)
+    error=np.linalg.norm(bearing+rail-net)/np.linalg.norm(net)
+    assert error<1e-5
+    def observe(drives):
+        return resample_poly(sum(service.radiate(48000*j,48000,**refs[-i])
+                                 for i,j in enumerate(drives.T,1)),1,2)[:24000]
+    factor=x['level']*.44999802748305723*.36
+    a,b=factor*observe(bearing),factor*observe(rail)
+    print(key,error,np.linalg.norm(raw[:,0]),np.linalg.norm(raw[:,1]),
+          np.linalg.norm(bearing),np.linalg.norm(rail),np.linalg.norm(a),np.linalg.norm(b))
+    for name,delta in zip(names[1:],(a,b,a+b),strict=True):
+        np.save(d/f'{key}-{name}.npy',direct+delta)
+
 def measure(trial):
     from submediant.piano_ports import PianoPortsConfig,PortTransfer
     service=get_injector(PianoPortsConfig()).inject(PortTransfer)

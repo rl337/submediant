@@ -56,7 +56,9 @@ int main(int argc,char** argv){
 ''')
 run(['g++','-std=c++20','-O2','-pthread','-I'+str(src),'-I'+str(table),'-I'+str(grand/'include'),
      out/'probe.cpp',src/'board.cpp',src/'flight.cpp','-o',out/'probe'],check=True)
-for row in (root/'batch34/ports').read_text().splitlines()+(out/'new').read_text().splitlines():
+rows=(root/'batch34/ports').read_text().splitlines()+(out/'new').read_text().splitlines()
+assert len(rows)==14
+for row in rows:
     k,v,h=row.split()[:3]
     result=run([out/'probe',k,v],capture_output=True,check=True)
     assert sha256(result.stdout).hexdigest()==h,(k,v)

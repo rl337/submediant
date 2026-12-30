@@ -1,0 +1,15 @@
+{
+  "id": "taloneth_string_reflections",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Separate the first string reflections at a hammer",
+  "description": "Taloneth is deciding how a piano hammer should rebound. The hammer launches waves in both directions along a string. A wave can reach a fixed end, turn back and change the string velocity while the felt is still touching it. If the simulation gets that timing or direction wrong, a change in hammer width could be blamed for an error in string motion. He moves a short push from near one end to the center and checks when the reflected waves reach the hammer and whether they add together.",
+  "implementation": "Use the injected MovingPort to measure signed incoming velocity at 20 kHz on a one-metre string with 200 m/s wave speed and .008 kg/m linear density. Apply 2 N in the first frame.",
+  "control": "Compute both distances independently and check the two coincident returns after a full round trip. A substitute that reverses the polarity of negative returns must fail.",
+  "validation": "Check the entire velocity trace including the quiet interval before either return. Allow 1e-12 m/s absolute error and require identical repeated traces. Scope is an ideal string with fixed ends.",
+  "sources": ["src/submediant/felt_contact.py"],
+  "steps": [
+    {"do": "return_string_pulse", "with": {"position_m": 0.13}, "expect": {"cases": {"eq": 2}, "error": {"lt": 1e-12}, "early": {"lt": 1e-12}, "repeat": {"eq": 0}}},
+    {"do": "return_string_pulse", "with": {"position_m": 0.5}, "expect": {"cases": {"eq": 2}, "error": {"lt": 1e-12}, "early": {"lt": 1e-12}, "repeat": {"eq": 0}}}
+  ]
+}

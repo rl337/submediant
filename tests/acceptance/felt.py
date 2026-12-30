@@ -7,7 +7,7 @@ from math import pi
 import numpy as np
 
 from submediant.component_model import require
-from submediant.felt_contact import FeltLaw, MovingPort, PatchImpact, WirePatch
+from submediant.felt_contact import FeltLaw, FixedStringPoint, MovingPort, PatchImpact, WirePatch
 
 
 def pulse_runs(rate, force, compression):
@@ -40,6 +40,7 @@ def measured(name):
 
 
 OBSERVATIONS = {
+    'return_string_pulse': ('cases', 'error', 'early', 'repeat'),
     'release_echo': ('rows', 'mismatches', 'short', 'long', 'held', 'silent', 'error', 'refinement'),
     'power_rate': ('rows', 'mismatches', 'rise', 'drop', 'loop_error', 'speed_error', 'error',
                    'refinement', 'elastic'),
@@ -146,3 +147,20 @@ class FeltActions:
                     loop_error=float(max(loops)), speed_error=float(max(speeds)),
                     width_db=float(min(contrast)), memory_mj=min(hysteresis),
                     rebound=float(min(rebound)), balance=float(max(balance)))
+
+    def return_string_pulse(self, *, position_m: float):
+        # A wave travels 1 cm per frame. At a fixed end its velocity
+        # reverses. The two paths meet in phase after a whole round trip.
+        force = np.zeros(215)
+        force[0] = 2.
+        string = FixedStringPoint(1., position_m, 200., .008)
+        expected = np.zeros(len(force)+1)
+        delays = (round(200*position_m), round(200*(1-position_m)))
+        for delay in delays:
+            expected[delay] -= .625
+        expected[200] += 1.25
+        actual = self.port.returns(string, force, 20000)
+        repeat = self.port.returns(string, force, 20000)
+        return dict(cases=len(delays), error=float(max(abs(actual-expected))),
+                    early=float(max(abs(actual[:min(delays)]))),
+                    repeat=float(max(abs(actual-repeat))))

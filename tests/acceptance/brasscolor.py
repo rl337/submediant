@@ -4,7 +4,7 @@ from pathlib import Path
 
 import numpy as np
 
-from submediant.brass_color import BellShelf, DiodeLowpass
+from submediant.brass_color import BellShelf, BrassCutoff, DiodeLowpass
 
 
 def probe():
@@ -38,14 +38,33 @@ def references():
     return np.frombuffer(raw, '<f4').reshape(4, 4096)
 
 
-OBSERVATIONS = {'move_cutoff': ('relative', 'fixed', 'reset'),
+OBSERVATIONS = {'predict_cutoff': ('error_hz', 'fixed_hz', 'lag_hz'),
+                'move_cutoff': ('relative', 'fixed', 'reset'),
                 'brass_color': ('spectral_error', 'fraction_error', 'bypass_error')}
 
 
 class BrasscolorActions:
-    def __init__(self, bell: BellShelf, diode: DiodeLowpass):
+    def __init__(self, bell: BellShelf, diode: DiodeLowpass, cutoff: BrassCutoff):
+        self.cutoff = cutoff
         self.bell = bell
         self.diode = diode
+
+    def predict_cutoff(self, gesture: str):
+        # Independent host block observations. See luthier2-brass-controls.md.
+        path = Path(__file__).parents[1]/'fixtures/brasscolor/cutoffs.f32'
+        raw = path.read_bytes()
+        if sha256(raw).hexdigest() != '75c44422cf2f944057e64e43503a4b8ae00942a42235c0f5e6dfc2aca7ddf37c':
+            raise ValueError('Changed cutoff reference')
+        row, key, velocity = {'middle': (0, 60, .8), 'soft': (1, 54, .4),
+                              'strong': (2, 67, .95)}[gesture]
+        reference = np.frombuffer(raw, '<f4').reshape(3, 500)[row]
+        candidate = self.cutoff.held(key, velocity, 48000, 24000, 48)
+        if candidate.shape != reference.shape or not np.isfinite(candidate).all():
+            raise ValueError('Invalid cutoff schedule')
+        lag = np.r_[reference[0], reference[:-1]]
+        return dict(error_hz=float(np.max(abs(reference-candidate))),
+                    fixed_hz=float(np.max(abs(reference-3800.))),
+                    lag_hz=float(np.max(abs(reference-lag))))
 
     def brass_color(self, stage: str):
         x = probe()

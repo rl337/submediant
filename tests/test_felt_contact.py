@@ -7,7 +7,7 @@ from pyiv import get_injector
 
 from acceptance.catalog import read_stories
 from acceptance.config import AcceptanceConfig, new_runner
-from submediant.felt_contact import FeltContactConfig, FeltLaw, MovingPort, PatchImpact, WirePatch
+from submediant.felt_contact import FeltContactConfig, FixedStringPoint, FeltLaw, MovingPort, PatchImpact, WirePatch
 
 
 class FeltTests(unittest.TestCase):
@@ -54,3 +54,26 @@ class FeltTests(unittest.TestCase):
                 new_runner().run(stage)
                 with self.assertRaisesRegex(AssertionError, 'expected'):
                     new_runner(Broken).run(stage)
+
+    def test_causal_fractional_reflections_and_substituted_polarity(self):
+        point = FixedStringPoint(1., .125, 100., .01)
+        port = get_injector(FeltContactConfig()).inject(MovingPort)
+        np.testing.assert_allclose(port.returns(point, [2., 0., 0.], 1000),
+                                   [0., 0., -.5, -.5])
+        for samples, rate in (([], 1000), ([np.nan], 1000), ([1.], 50), ([1.], 0)):
+            with self.assertRaises(ValueError):
+                port.returns(point, samples, rate)
+        with self.assertRaises(ValueError):
+            FixedStringPoint(1., 1., 100., .01)
+
+        class FreeEnd(MovingPort):
+            def returns(self, point, force_n, rate_hz):
+                return abs(super().returns(point, force_n, rate_hz))
+
+        class Adverse(AcceptanceConfig):
+            def get_moving_port_class(self): return FreeEnd
+
+        story = next(s for s in read_stories() if s.id == 'taloneth_string_reflections')
+        new_runner().run(story)
+        with self.assertRaisesRegex(AssertionError, 'expected'):
+            new_runner(Adverse).run(story)

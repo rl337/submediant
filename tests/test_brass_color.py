@@ -6,7 +6,7 @@ from pyiv import get_injector
 from acceptance.brasscolor import probe, spectrum
 from acceptance.catalog import read_stories
 from acceptance.config import AcceptanceConfig, new_runner
-from submediant.brass_color import BrassColorConfig, BellShelf, DiodeLowpass
+from submediant.brass_color import BrassColorConfig, BellShelf, BrassCutoff, DiodeLowpass
 
 
 class BrassColorTests(unittest.TestCase):
@@ -67,6 +67,26 @@ class BrassColorTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 low.modulated(signal, 48000, schedule, frames, 1.4, .2)
         story = next(s for s in read_stories() if s.id == 'taloneth_move_cutoff')
+        new_runner().run(story)
+        with self.assertRaisesRegex(AssertionError, 'expected'):
+            new_runner(FrozenConfig).run(story)
+
+    def test_predicted_cutoff(self):
+        cutoff = get_injector(BrassColorConfig()).inject(BrassCutoff)
+        exact = cutoff.held(60, .8, 48000, 9001, 1)
+        np.testing.assert_array_equal(exact[::48], cutoff.held(60, .8, 48000, 9001, 48))
+        self.assertGreater(np.max(exact), max(exact[0], exact[-1]))
+        for args in ((-1, .1, 48000, 100, 48), (60, np.nan, 48000, 100, 48),
+                     (60, .8, 48000, 0, 48), (60, .8, 48000, 100, 0)):
+            with self.assertRaises(ValueError):
+                cutoff.held(*args)
+        with self.assertRaises(ValueError):
+            BrassCutoff(depth=np.inf)
+
+        class FrozenConfig(AcceptanceConfig):
+            def get_brass_cutoff(self): return BrassCutoff(depth=0.)
+
+        story = next(s for s in read_stories() if s.id == 'taloneth_predict_cutoff')
         new_runner().run(story)
         with self.assertRaisesRegex(AssertionError, 'expected'):
             new_runner(FrozenConfig).run(story)
