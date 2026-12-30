@@ -8,7 +8,7 @@ from pyiv import get_injector
 from acceptance.catalog import read_stories
 from acceptance.config import AcceptanceConfig, new_runner
 from submediant.luthier_bridge import BridgeAssembler, BridgeString, Soundboard
-from submediant.modal_ports import DelayLattice, HeldMidpoint, ModalPortsConfig, PlateContact
+from submediant.modal_ports import BaffledPanelReceiver, DelayLattice, HeldMidpoint, ModalPortsConfig, PlateContact
 from submediant.string_response import MidpointBridge
 
 
@@ -44,6 +44,31 @@ class ModalPortTests(unittest.TestCase):
             np.testing.assert_array_equal(trace.stored_energy, np.ones(7))
         with self.assertRaisesRegex(ValueError, 'orthogonal'):
             line.impulse((3,), 1.01*np.eye(1), np.ones(1), 0., 7)
+
+    def test_panel_receiver_scales_distance_with_phase_delay(self):
+        receiver = self.injector.inject(BaffledPanelReceiver)
+        board = Soundboard()
+        profile = receiver.coefficients(board, [343.], (0., 0.), 10.)
+        # Half a wavelength farther in the same direction reverses pressure.
+        farther = receiver.coefficients(board, [343.], (0., 0.), 10.5)
+        np.testing.assert_allclose(farther, -profile*10/10.5, atol=1e-12)
+        for hz, view, distance in (([], (0., 0.), 1.), ([0.], (0., 0.), 1.),
+                                   ([123.], (1., 1.), 1.), ([123.], (0., 0.), 0.)):
+            with self.assertRaises(ValueError):
+                receiver.coefficients(board, hz, view, distance)
+
+    def test_panel_receiver_rejects_dropped_direction(self):
+        class Axial(BaffledPanelReceiver):
+            def coefficients(self, board, frequencies_hz, view_xy, distance_m):
+                return super().coefficients(board, frequencies_hz, (0., 0.), distance_m)
+
+        class Broken(AcceptanceConfig):
+            def get_panel_receiver_class(self): return Axial
+
+        story = next(s for s in read_stories() if s.id == 'taloneth_panel_pressure')
+        new_runner().run(story)
+        with self.assertRaisesRegex(AssertionError, 'expected error'):
+            new_runner(Broken).run(story)
 
     def test_mutations_reach_real_operations(self):
         class SingleStep(HeldMidpoint):

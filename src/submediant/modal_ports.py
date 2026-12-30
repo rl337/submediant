@@ -9,7 +9,8 @@ import numpy as np
 from pyiv import Config
 
 from .component_model import RATE, integer, require
-from .luthier_bridge import BridgeStep, MechanicalSystem, frozen
+from .luthier_bridge import BridgeStep, MechanicalSystem, PANEL_ORDERS, Soundboard, frozen
+from .piano_panel_radiation import AIR_DENSITY, SOUND_SPEED, sine_integral
 
 
 class HeldMidpoint:
@@ -104,13 +105,41 @@ class DelayLattice:
         return WaveTrace(frozen(outgoing), frozen(energy))
 
 
+class BaffledPanelReceiver:
+    """Far-field pressure from a baffled flat plate with sine mode shapes."""
+
+    def coefficients(self, board: Soundboard, frequencies_hz, view_xy: tuple[float, float],
+                     distance_m: float):
+        """Return complex Pa per m/s in the assembled panel coordinate order.
+
+        Positive harmonic time convention, distance from the (0, 0) corner.
+        Apply to panel velocities only, after backprojecting any reduced basis.
+        The caller chooses a distance in the far field of the aperture.
+        """
+        hz = np.asarray(frequencies_hz, float)
+        view = np.asarray(view_xy, float)
+        require(type(board) is Soundboard and hz.ndim == 1 and hz.size > 0
+                and np.all((hz > 0) & (hz <= RATE/2))
+                and view.shape == (2,) and view @ view <= 1.
+                and type(distance_m) in (int, float) and np.isfinite(distance_m) and distance_m > 0,
+                'Invalid panel observation')
+        wave = 2*np.pi*hz/SOUND_SPEED
+        m, n = np.asarray(PANEL_ORDERS).T
+        area = (sine_integral(m, board.length_m, wave*view[0])
+                * sine_integral(n, board.width_m, wave*view[1]))
+        propagation = 1j*AIR_DENSITY*hz*np.exp(-1j*wave*distance_m)/distance_m
+        return propagation[:, None]*area
+
+
 class ModalPortsConfig(Config):
+    def get_panel_receiver_class(self): return BaffledPanelReceiver
     def get_held_midpoint_class(self): return HeldMidpoint
     def get_plate_contact_class(self): return PlateContact
     def get_delay_lattice_class(self): return DelayLattice
 
     def configure(self):
         super().configure()
+        self.register(BaffledPanelReceiver, self.get_panel_receiver_class(), singleton=True)
         self.register(HeldMidpoint, self.get_held_midpoint_class(), singleton=True)
         self.register(PlateContact, self.get_plate_contact_class(), singleton=True)
         self.register(DelayLattice, self.get_delay_lattice_class(), singleton=True)

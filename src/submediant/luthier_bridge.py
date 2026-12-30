@@ -166,6 +166,10 @@ class PartialPort:
                 and abs(self.participation) <= 1, "Invalid partial port")
 
 
+# Leading coordinates of each assembled soundboard, before the cavity and strings.
+PANEL_ORDERS = ((1, 1), (2, 1), (1, 2), (3, 1), (2, 2), (1, 3))
+
+
 class BridgeAssembler:
     implementation_id = 'submediant.ribbed-bridge-v1'
 
@@ -210,7 +214,7 @@ class BridgeAssembler:
     def assemble(self, board: Soundboard, strings: tuple[BridgeString,...]):
         require(type(board) is Soundboard and isinstance(strings, tuple) and 1 <= len(strings) <= 24
                 and all(type(s) is BridgeString for s in strings), 'Invalid string assembly')
-        indices = ((1,1),(2,1),(1,2),(3,1),(2,2),(1,3))
+        indices = PANEL_ORDERS
         length, width, plate = board.length_m, board.width_m, board.plate
         modes = [plate.modal(length, width, m, n) for m,n in indices]
         # Panel, air plug displacement, then individual string coordinates.

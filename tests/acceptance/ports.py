@@ -8,7 +8,7 @@ import numpy as np
 from submediant.component_model import RATE, require
 from submediant.luthier_bridge import BridgeSolver, BridgeAssembler, BridgeString, Soundboard
 from submediant.luthier_sparse_bridge import MomentBridge
-from submediant.modal_ports import DelayLattice, HeldMidpoint, PlateContact
+from submediant.modal_ports import BaffledPanelReceiver, DelayLattice, HeldMidpoint, PlateContact
 from submediant.string_response import MidpointBridge
 
 
@@ -91,6 +91,7 @@ def echoes(delays, matrices, frames):
 
 
 OBSERVATIONS = {
+    'panel_pressure': ('rows', 'error', 'null', 'active'),
     'register_transfer': ('norm_error', 'linear_delta', 'sparse', 'pruned', 'combined',
                           'prune_less_pin', 'sparse_prune_less_pin'),
     'mixed_transitions': ('gain_j', 'exact_hz', 'base_hz', 'refined_hz', 'base_deg',
@@ -104,9 +105,35 @@ OBSERVATIONS = {
 
 class PortsActions:
     def __init__(self, assembler: BridgeAssembler, sparse: MomentBridge, solver: BridgeSolver,
-                 midpoint: MidpointBridge, refined: HeldMidpoint, patch: PlateContact, line: DelayLattice):
+                 midpoint: MidpointBridge, refined: HeldMidpoint, patch: PlateContact, line: DelayLattice,
+                 receiver: BaffledPanelReceiver):
+        self.receiver = receiver
         self.assembler, self.sparse, self.solver = assembler, sparse, solver
         self.midpoint, self.refined, self.patch, self.line = midpoint, refined, patch, line
+
+    def panel_pressure(self, *, distance_m: float):
+        board = Soundboard()
+        hz = np.array([123., 492., 1968.])
+        # Independent direct surface integration for each unit modal velocity.
+        nodes, weights = np.polynomial.legendre.leggauss(48)
+        modes = ((1, 1), (2, 1), (1, 2), (3, 1), (2, 2), (1, 3))
+        x, y = (nodes+1)*board.length_m/2, (nodes+1)*board.width_m/2
+        k = 2*np.pi*hz/343
+        calibrated = np.outer(weights, weights)*board.length_m*board.width_m/4
+        observed, errors = [], []
+        for vx, vy in ((0., 0.), (.3, -.4), (-.65, .15)):
+            rows = self.receiver.coefficients(board, hz, (vx, vy), distance_m)
+            travel = distance_m - vx*x[:, None] - vy*y[None, :]
+            phase = np.exp(-1j*k[:, None, None]*travel)
+            reference = []
+            for m, n in modes:
+                shape = np.outer(np.sin(m*np.pi*x/board.length_m), np.sin(n*np.pi*y/board.width_m))
+                reference.append(1j*1.2*hz/distance_m*(phase*calibrated*shape).sum(axis=(1, 2)))
+            errors.append(np.linalg.norm(rows-np.array(reference).T)/np.linalg.norm(reference))
+            observed.append(rows)
+        return dict(rows=sum(row.size for row in observed), error=float(max(errors)),
+                    null=float(abs(observed[0][:, 1]).max()),
+                    active=float(abs(observed[1][:, 1]).max()))
 
     def register_transfer(self, *, pitches: list, dense_norm: float, linear_error: float):
         strings = contact_points(pitches)

@@ -140,9 +140,55 @@ def run_cases(cls):
         cost['compare_time'](p,cls,'miss',None)
     cost['stat']()
 
+def exact_weights():
+    # w = A.T (A A.T)^-1 t. Use symmetry to retain only even powers.
+    from fractions import Fraction as Q
+    dense=[Q(2*i-63,63) for i in range(64)]
+    nodes=[Q(i-4,4) for i in range(9)]
+    matrix=[[sum(x**(2*i+2*j) for x in nodes) for j in range(4)]+
+            [sum(x**(2*i) for x in dense)/64] for i in range(4)]
+    for i in range(4):
+        matrix[i]=[v/matrix[i][i] for v in matrix[i]]
+        for j in range(4):
+            if i!=j:matrix[j]=[a-matrix[j][i]*b for a,b in zip(matrix[j],matrix[i],strict=True)]
+    result=[sum(row[-1]*x**(2*i) for i,row in enumerate(matrix)) for x in nodes]
+    assert min(result)>0
+    for n in range(7):
+        assert sum(w*x**n for w,x in zip(result,nodes,strict=True))==sum(x**n for x in dense)/64
+    return np.array(result,float)
+
+class Analytic(PreparedMomentBridge):
+    implementation_id='nine-node-rational'
+    weights=exact_weights()
+    def pin_masses(self,board):
+        assert board.pins==9
+        return self.weights*board.bridge_kg
+
+def analytic():
+    for group in pitches:
+        models=[cost['assembler'](cls) for cls in [BridgeAssembler,MomentBridge,Analytic]]
+        for i,j in [(0,0),(0,1),(1,0),(1,1),(0,1),(0,0)]:
+            strings=cost['sets'](group)[j]
+            systems=[m.assemble(cost['boards'](type(m))[i],strings) for m in models]
+            matrices=[fields(s) for s in systems]
+            readings=[cost['system_reading'](s,group) for s in systems]
+            a,b,c=(r[1] for r in readings)
+            emit(group=group,layout=(i,j),delta=[float(np.max(abs(x-y))) for x,y in
+                 zip(matrices[1],matrices[2],strict=True)],sweep_ns=[r[2] for r in readings],
+                 exact=readings[1][0]==readings[2][0],dense=relative(c,a),cubic=relative(c,b))
+    run_cases(Analytic)
+
+def pressure():
+    from submediant.modal_ports import BaffledPanelReceiver, ModalPortsConfig
+    receiver=get_injector(ModalPortsConfig()).inject(BaffledPanelReceiver)
+    receivers(lambda board,hz,v:receiver.coefficients(board,hz,v,10.))
+
 if __name__=='__main__':
     if sys.argv[1]=='baseline':
         controls()
         receivers()
     elif sys.argv[1]=='timing':
         run_cases(PreparedMomentBridge)
+    elif sys.argv[1]=='analytic':analytic()
+    elif sys.argv[1]=='pressure':pressure()
+    else:raise ValueError('Select baseline, timing, analytic or pressure')

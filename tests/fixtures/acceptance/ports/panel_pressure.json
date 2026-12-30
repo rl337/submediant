@@ -1,0 +1,15 @@
+{
+  "id": "taloneth_panel_pressure",
+  "persona": "taloneth",
+  "requirement": "LUT-10",
+  "title": "Check which soundboard vibrations reach a distant listener",
+  "description": "Taloneth is simplifying a piano model so players can hear edits sooner. A string sensor tells him how the bridge moves, but a listener hears the pressure radiated by the whole board. Two halves of the board moving in opposite directions can cancel for a listener centered above the piano. Moving to the side changes their arrival times and can reveal that same vibration. Before dropping a vibration from the model, Taloneth checks whether his virtual microphone preserves this directional difference and the delay to the listener.",
+  "implementation": "Use the injected BaffledPanelReceiver on a flat six-mode soundboard. Calculate the complex pressure at three frequencies and three directions for each mode moving with unit velocity. Repeat at two distances.",
+  "control": "Integrate each sine shape over the board with independent two-dimensional Gauss quadrature and propagation phase. A substituted receiver that always faces the board on axis must fail.",
+  "validation": "At each distance require all 54 complex coefficients, relative error below 1e-10 per direction and second-mode response below 1e-12 Pa on axis and above 0.001 Pa off axis at 1 m/s. This is a numerical far-field check for a baffled plate.",
+  "sources": ["src/submediant/modal_ports.py", "src/submediant/luthier_bridge.py", "src/submediant/piano_panel_radiation.py"],
+  "steps": [
+    {"do": "panel_pressure", "with": {"distance_m": 10.0}, "expect": {"rows": {"eq": 54}, "error": {"lt": 1e-10}, "null": {"lt": 1e-12}, "active": {"gt": 0.001}}},
+    {"do": "panel_pressure", "with": {"distance_m": 20.0}, "expect": {"rows": {"eq": 54}, "error": {"lt": 1e-10}, "null": {"lt": 1e-12}, "active": {"gt": 0.001}}}
+  ]
+}
