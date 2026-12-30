@@ -142,7 +142,10 @@ class InvestigationPlanTests(unittest.TestCase):
         _, done, parents, _, _ = dependencies(plan)
         waiting = {key: missing for key, missing, _ in retests(plan)}
         ranked = {key for key, _, _ in ready(plan)}
-        for prerequisite, downstream in (("RE53", ("RE43", "RE44")), ("RE54", ("RE40",))):
+        for prerequisite, downstream in (
+            ("RE53", ("RE43", "RE44")), ("RE54", ("RE40",)),
+            ("RE60", ("RE43", "RE44")), ("RE61", ("RE40",)),
+        ):
             for key in downstream:
                 with self.subTest(key=key):
                     self.assertIn(prerequisite, parents[key])

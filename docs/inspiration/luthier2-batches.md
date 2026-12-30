@@ -443,6 +443,28 @@ RE35 can now test end-to-end editing and full releases. RE55–RE59 retain
 the remaining failed questions. Require the specified controls before scoring.
 Neither a better estimator nor a faster timing run changes playback defaults.
 
+## Batch 34 retries
+
+Eight paired investigations started from `391d71b`. Three passed within
+their declared scope. Five failed. Preserve the negative rows and the
+separate measurement limits in the reports.
+
+| Study | Passed | Refuted | Replay revision |
+|---|---|---|---|
+| [Jet return](luthier2-jet-return.md) | — | RE53 | [d72ebf9](https://github.com/rl337/submediant/tree/d72ebf9/scripts) |
+| [Lip history and brass attacks](luthier2-brass-continuation.md) | RE58 with measured cutoff | RE54 | [d72ebf9](https://github.com/rl337/submediant/tree/d72ebf9/scripts) |
+| [Edit costs](luthier2-edit-cost.md) | RE35 and warm RE56 | — | [e488404](https://github.com/rl337/submediant/tree/e488404/scripts) |
+| [Piano boundaries](luthier2-piano-boundaries.md) | — | RE55, RE57, RE59 | [02012a3](https://github.com/rl337/submediant/tree/02012a3/scripts) |
+
+The 42 open items are 26 continuing obligations or evidence holds, nine
+blocked retries and seven available questions. Start with RE60 and RE61.
+Keep RE43 and RE44 behind first-pass timing and RE40 behind distinct
+sustained lip branches. RE62 and RE63 need independent point and board
+controls. Retire the specific RE57 ordering after three contrary comparisons.
+XK34 tests another physical receiver, XK35 targets board replacement costs
+and XA38 tests prediction of the measured cutoff. No preview or playback
+default changed. See the [skill review](../guides/luthier2.md#batch-34--continuous-controls-and-calibrated-pressure).
+
 ## Why change the order?
 
 At the start of batch 12, only five of 160 ready items had unfinished descendants. The ranking put 155 at the same priority. REF15 has just one downstream checkbox, but REF16 expands into a separate reference and native reproduction task for every eligible engine. Start that work now alongside playback checks and the highest-ranked measurement prerequisites.

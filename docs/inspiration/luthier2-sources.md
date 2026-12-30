@@ -73,6 +73,8 @@ A physical piano by cyrcule / Nefoxya. Two nearby bridge pins exchange impulses 
 
 **Batch 30.** [REF22](luthier2-piano-ports.md) separated local velocity, pressure and microphone filtering with synchronous taps at three bridge locations. Key dependence remains even with the microphone held fixed. [REF19](luthier2-piano-sources.md) records remaining primary-source limits.
 
+[Batch 34 · RE55, RE57 and RE59](luthier2-piano-boundaries.md) measured pressure and velocity on the corresponding bridge pins. Pin thinning still dominated modal deletion at the third string. Point loading had not converged by 512 modes. [RE35 and RE56](luthier2-edit-cost.md) found savings in repeated spatial orders and unchanged board layouts. Changing the board still invalidates the preparation.
+
 **Next check.** Isolate the effect of changing the force history from the effect of spatial averaging. Keep board work and each wire’s velocity observable before fitting radiation.
 
 **[Batch 15](luthier2-ports.md).** P02b found greater transfer error from thinning linear pins than from removing three modes. CORE02 saved allocation but missed the assembly speed target.
@@ -230,6 +232,8 @@ A multi-family synthesizer by jyrkialakuijala. The guitar returns directional br
 **Batch 30.** [XA37](luthier2-jet-search.md) retained the synthetic safeguards but recovered no usable development timings. Require independent timing evidence in RE52 before using these observations for forecasts.
 
 **Batch 31.** [REF24](luthier2-string-ports.md) separates the acoustic body from a magnetic pickup. [String and bell references](luthier2-string-evidence.md) still lack independent measured controls. [XK33](luthier2-control-audit.md) distinguishes simultaneous tip and hoop work from a rendered click.
+
+[Batch 34 · RE53](luthier2-jet-return.md) found the expected direction of the late return at two faces, but the peaks lay beyond the original causal window. The slower early ramps reached both search boundaries. Isolate a known first pass before using jet timing as an onset predictor.
 
 **Next check.** Start with [the stationary hand](luthier2-review.md#first-experiment-in-detail). Compare pressure and flow without a player for [air trial 1](luthier2-review-air.md#ranked-experiments).
 
@@ -1165,7 +1169,9 @@ A hybrid synthesizer approximates brass brightness with a modulated delay, sampl
 
 **Batch 30.** [XA27](luthier2-brass-color.md) isolated the digital bell and diode. More drive reduced the high-frequency power fraction in the measured low-pass configuration. The full brass loop remains a separate question.
 
-**Next check.** Separate excitation spectrum from nonlinear transport on the same hybrid attack. Keep the three missed drive settings and measure intermediate stations.
+[Batch 34 · RE58](luthier2-brass-continuation.md) isolated the changing cutoff and low-pass and band-pass mixture. With the measured schedule the native excitation passed seven attacks. XA38 still needs an independent source for the control trajectory.
+
+**Next check.** Predict the block cutoff from native controls, then compare the same intermediate stations on fresh attacks.
 
 ### Simplified Trumpet Lab
 

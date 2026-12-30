@@ -939,6 +939,41 @@ missed the original timing rule even though the longer warm runs improved.
 The [batch schedule](../inspiration/luthier2-batches.md#batch-33-retries)
 records the other controls, including the independent wind spacing.
 
+### Batch 34 · Continuous controls and calibrated pressure
+
+The [brass experiments](../inspiration/luthier2-brass-continuation.md)
+added two operations to existing injected services. GuideBreath.follow
+carries lip and air history through tuning changes. The two approaches
+did not establish distinct sustained registers. DiodeLowpass.modulated
+preserves both integrator states while updating cutoff per block, with
+separate low-pass and band-pass gains. The reference is
+[Brazz](https://github.com/GreasyCratez/Brazz/blob/5c122f1f166f64498f68c04e12d691ee62b506aa/src/br_engine.h#L822-L833).
+Its measured cutoff schedule is still needed for the seven-attack result.
+
+[PortTransfer.radiate](../../src/submediant/piano_ports.py) integrates a
+held force over each frame before replaying an impulse-calibrated pressure
+response. Match clock, force direction, measurement point and calibration.
+Preserve delay and pressure polarity. The [isolated board study](../inspiration/luthier2-piano-boundaries.md)
+uses [Resonant Grand](https://github.com/cyrcule/ResonantGand/blob/1f0ba8f7daed7e1bf708101642479e5c3047859d/src/board.cpp#L150-L189)
+as a numerical receiver. A successful impulse control alone cannot qualify
+a new piano. These operations are available for analysis. Playback defaults
+and timing budgets are unchanged.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 PYTHONPATH=src:tests
+python -m acceptance run taloneth_approach_note
+python -m acceptance run taloneth_move_cutoff
+python -m acceptance run taloneth_bridge_pressure
+python -m unittest test_register_tracks test_brass_color test_piano_ports
+```
+
+Reviewed modeling, DI ownership, stories and acceptance. Added the three
+operations to modeling skill navigation. The existing DI and story rules
+cover trajectory substitution, state resets and force unit errors.
+Checked the live Luthier list, compare help and invalid acceptance input.
+No skill performance claim. See the [batch record](../inspiration/luthier2-batches.md#batch-34-retries)
+for limits on generalization and the next independent controls.
+
 ### Future skill evaluation cases
 
 For a material revision, use the [skill evaluation gate](../../.cursor/skills/skill-eval-gate/SKILL.md). The current change adds navigation only. No isolated skill effectiveness result is claimed. Freeze the following cases as `L2-skill-v1` against the pre-link skill at `e5f0fa7` (SHA-256 `1d94ceb433101a45dd7b8bee9b1a79ad2387983c9f0d84a875472717f26cab63`).
